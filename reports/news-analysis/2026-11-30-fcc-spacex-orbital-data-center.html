@@ -1,0 +1,847 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>FCC 核准 SpaceX 軌道資料中心解析</title>
+<style>
+:root{
+  --bg:#f5f6f8; --card:#ffffff; --ink:#1b2230; --muted:#5a6577; --line:#dfe3ea; --soft:#eef1f5;
+  --acc:#1a5fd0; --acc-bg:#e1ecfd;
+  --tw:#c2410c; --tw-bg:#fdecdb;
+  --ok:#14804a; --ok-bg:#dcf3e6;
+  --mid:#a86b00; --mid-bg:#fbefd4;
+  --bad:#c0392b; --bad-bg:#fbe3df;
+  --b-net:#1a5fd0; --b-add:#8fb3ef; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#1a5fd0; --s-new:#c2410c;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+    --acc:#86b4ff; --acc-bg:#172a4b;
+    --tw:#ffa06b; --tw-bg:#3e2815;
+    --ok:#4cc586; --ok-bg:#12341f;
+    --mid:#e8ab3c; --mid-bg:#3a2c0c;
+    --bad:#ff7b6e; --bad-bg:#3d1a16;
+    --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+    --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+  --acc:#86b4ff; --acc-bg:#172a4b;
+  --tw:#ffa06b; --tw-bg:#3e2815;
+  --ok:#4cc586; --ok-bg:#12341f;
+  --mid:#e8ab3c; --mid-bg:#3a2c0c;
+  --bad:#ff7b6e; --bad-bg:#3d1a16;
+  --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;overflow-wrap:anywhere}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 64px}
+h1,h2,h3,h4,p{margin:0}
+sup{font-size:.7em;line-height:0}
+sup a{color:var(--acc);text-decoration:none;padding:0 1px}
+sup a + a::before{content:",";color:var(--muted);padding-right:1px}
+.kicker{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.03em}
+h1{font-size:clamp(23px,3.3vw,33px);line-height:1.32;margin-top:4px}
+.trial{margin-top:12px;font-size:14px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
+.trial b{color:var(--ink)}
+.three{margin-top:16px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.three h2{font-size:17px}
+.three ol{margin:8px 0 0;padding-left:1.4em;display:grid;gap:8px;font-size:16px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:14px;align-items:center;font-size:13px;color:var(--muted)}
+.lv{display:inline-flex;align-items:center;font-size:12px;font-weight:700;border-radius:6px;padding:0 7px;line-height:1.7;white-space:nowrap}
+.lvA{color:var(--ok);background:var(--ok-bg)}
+.lvB{color:var(--acc);background:var(--acc-bg)}
+.lvC{color:var(--mid);background:var(--mid-bg)}
+.lvU{color:var(--tw);background:var(--tw-bg)}
+.rj{background:var(--mid-bg);border-radius:4px;padding:0 4px;font-size:.92em;white-space:nowrap}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.toc a{font-size:13.5px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:3px 11px}
+
+section{margin-top:42px}
+h2.sec{font-size:clamp(20px,2.4vw,24px);line-height:1.35}
+.take{margin-top:8px;font-size:16px;max-width:54em}
+.note{margin-top:10px;font-size:13.5px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+
+/* 進度 */
+.ladder{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.ladder li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 10px 12px;font-size:13px;line-height:1.5}
+.ladder li b{display:block;font-size:14.5px;line-height:1.35;margin-bottom:3px}
+.ladder li span{color:var(--muted)}
+.ladder li.done{border-top:5px solid var(--ok)}
+.ladder li.now{border:2px solid var(--tw);border-top-width:5px;background:var(--tw-bg)}
+.ladder li.now::before{content:"現在在這";position:absolute;top:-13px;left:8px;background:var(--tw);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:0 8px;line-height:1.8}
+.ladder li.next{border-top:5px dashed var(--line)}
+
+/* 稅率比較 */
+.rates{margin-top:16px;padding:14px 16px}
+.rr{display:grid;grid-template-columns:92px minmax(0,1fr) 128px;gap:10px;align-items:center;padding:4px 0}
+.rr .nm{font-size:14.5px;font-weight:700;text-align:right}
+.rr.tw .nm{color:var(--tw)}
+.rr .tr{position:relative;height:24px;background:var(--soft);border-radius:6px;overflow:hidden}
+.rr .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.rr .tr i.net{background:var(--b-net)}
+.rr .tr i.add{background:var(--b-add)}
+.rr .tr i.oth{background:var(--b-oth)}
+.rr.tw .tr{outline:2px solid var(--tw);outline-offset:1px}
+.rr .v{font-size:14px;line-height:1.35}
+.rr .v b{font-size:15.5px}
+.rr .v small{display:block;color:var(--muted);font-size:12px}
+.rkey{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13.5px}
+.rkey span{display:inline-flex;align-items:center;gap:6px}
+.rkey i{width:14px;height:12px;border-radius:3px;display:inline-block}
+
+/* 不疊加的算法 */
+.stk{margin-top:16px;padding:14px 16px;display:grid;gap:10px}
+.sr{display:grid;grid-template-columns:150px minmax(0,1fr) 58px;gap:10px;align-items:center}
+.sr .nm{font-size:14px;line-height:1.4;font-weight:700}
+.sr .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.sr .bar{display:flex;height:30px;border-radius:6px;overflow:hidden;background:var(--soft)}
+.sr .bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;min-width:0}
+.sr .bar .mfn{background:var(--s-mfn)}
+.sr .bar .old{background:var(--s-old)}
+.sr .bar .new{background:var(--s-new)}
+.sr .tot{font-size:18px;font-weight:800;text-align:right}
+
+/* 時間線 */
+.tl{list-style:none;margin:16px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:131px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl li{position:relative;display:grid;grid-template-columns:118px minmax(0,1fr);gap:28px;padding:6px 0}
+.tl li::before{content:"";position:absolute;left:126px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--muted)}
+.tl li.us::before{border-color:var(--acc);background:var(--acc)}
+.tl li.tw::before{border-color:var(--tw);background:var(--tw)}
+.tl li.fut::before{border-style:dashed;background:var(--card)}
+.tl li.big::before{width:16px;height:16px;left:124px;top:12px;border-color:var(--tw);background:var(--tw);box-shadow:0 0 0 4px var(--tw-bg)}
+.tl .d{font-size:14px;font-weight:700;text-align:right;line-height:1.5;padding-top:4px}
+.tl .d small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.tl .e{font-size:15px;line-height:1.6;padding-top:3px}
+.tl .e .lv{margin-left:6px;vertical-align:1px}
+
+/* 豁免三欄 */
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.gc{padding:14px 16px;border-top:5px solid var(--c)}
+.gc h3{font-size:16px;color:var(--c);line-height:1.4}
+.gc p.sub{font-size:13px;color:var(--muted);margin-top:2px}
+.gc ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.gc li{font-size:14px;line-height:1.55;padding-left:12px;border-left:3px solid var(--line)}
+.gc li small{color:var(--muted)}
+.gok{--c:var(--ok)} .g232{--c:var(--acc)} .gno{--c:var(--bad)}
+.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.cnt div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.cnt b{display:block;font-size:22px;line-height:1.2}
+.cnt span{font-size:13px;color:var(--muted)}
+
+/* 標題對原文 */
+.vs{display:grid;gap:10px;margin-top:16px}
+.vr{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+.vr .h{background:var(--soft);padding:12px 14px;font-size:15px;font-weight:700;line-height:1.5}
+.vr .h small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.vr .o{padding:12px 16px;font-size:14.5px;line-height:1.65}
+.vr .o small{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+.vr .o q{font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;color:var(--muted);quotes:"“" "”"}
+
+/* 官方說法 */
+.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.cc{padding:12px 16px}
+.cc .top{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.cc p{font-size:14.5px;line-height:1.65}
+.cc p.chk{font-size:13px;color:var(--muted);margin-top:6px}
+
+/* 接下來 */
+.nx{display:grid;gap:8px;margin-top:16px}
+.nr{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.nr .d{font-weight:700;font-size:14.5px}
+.nr .d.u{color:var(--muted)}
+.nr .t{font-size:14.5px;line-height:1.6}
+.miss{margin-top:16px;background:var(--soft);border:1px dashed var(--muted);border-radius:12px;padding:12px 16px}
+.miss h3{font-size:15.5px}
+.miss ul{margin:6px 0 0;padding-left:1.2em;font-size:14.5px;display:grid;gap:4px}
+
+/* 來源 */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.stat b{display:block;font-size:clamp(19px,5vw,23px);line-height:1.25;white-space:nowrap}
+.stat span{display:block;font-size:13px;color:var(--muted)}
+.fn{margin-top:16px;padding:12px 16px}
+.fn ol{margin:0;padding-left:1.8em;display:grid;gap:7px;font-size:13.5px;line-height:1.6}
+.fn li .lv{margin-right:4px}
+.fn a{color:var(--acc);word-break:break-all}
+.foot{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.7}
+
+/* 新增：先搞懂背景與 17 項產品舉例 */
+.subh{margin-top:22px;font-size:16.5px;line-height:1.4}
+.bg-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.bgc{padding:14px 16px;display:grid;gap:8px;align-content:start}
+.bgc h3{font-size:16px;line-height:1.4}
+.bgc p{font-size:14.5px;line-height:1.65}
+.bgc ul{margin:0;padding-left:1.2em;display:grid;gap:5px;font-size:14px;line-height:1.55}
+.myth{margin-top:14px;background:var(--tw-bg);border:1px solid var(--tw);border-radius:12px;padding:12px 16px;font-size:14.5px;line-height:1.65}
+.myth h3{font-size:15.5px;color:var(--tw);margin-bottom:4px}
+.myth ul{margin:4px 0 0;padding-left:1.25em;display:grid;gap:5px}
+
+.tbl-wrap{margin-top:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.ctbl,.ptbl{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.55}
+.ctbl{min-width:540px}
+.ptbl{min-width:760px}
+.ctbl th,.ctbl td,.ptbl th,.ptbl td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ctbl thead th,.ptbl thead th{background:var(--soft);font-size:13px;font-weight:700;white-space:nowrap}
+.ctbl tbody tr:last-child td,.ptbl tbody tr:last-child td{border-bottom:none}
+.ptbl th.num,.ptbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ptbl td.num b{font-size:14.5px}
+.ptbl tr.grp td{background:var(--soft);font-weight:700;font-size:13.5px;color:var(--ink);padding:7px 11px}
+.ptbl .code{display:block;font-size:12px;color:var(--muted);font-family:Consolas,"Cascadia Mono",monospace}
+.ptbl .subv{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
+.ptbl .hi{color:var(--tw)}
+.ptbl .ok{color:var(--ok)}
+.ptbl .bad{color:var(--bad)}
+
+.chain{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.chain li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;box-shadow:var(--shadow)}
+.chain li .step{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.chain li .num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;flex-shrink:0}
+.chain li.now-step{border:2px solid var(--tw);background:var(--tw-bg)}
+.chain li.now-step .num{background:var(--tw)}
+.chain li b{display:block;font-size:15px;line-height:1.4;margin-bottom:4px}
+.chain li .src{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:12px;color:var(--muted)}
+
+.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.gloss div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.6}
+.gloss b{display:block;font-size:14.5px;margin-bottom:2px}
+
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.fc{padding:12px 14px;border-top:4px solid var(--c)}
+.fc h3{font-size:15px;color:var(--c);line-height:1.35}
+.fc p{font-size:13.5px;line-height:1.6;margin-top:5px}
+.fc .eq{margin-top:6px;background:var(--soft);border-radius:8px;padding:6px 9px;font-size:13px;font-weight:700}
+.f-now{--c:var(--s-old)} .f-prop{--c:var(--tw)} .f-alt{--c:var(--bad)}
+
+.assume{margin-top:14px;background:var(--mid-bg);border:1px dashed var(--mid);border-radius:12px;padding:11px 15px;font-size:14px;line-height:1.65}
+.assume b{color:var(--ink)}
+
+.pchart{margin-top:16px;padding:14px 16px;display:grid;gap:14px}
+.pr{display:grid;grid-template-columns:168px minmax(0,1fr);gap:12px;align-items:center}
+.pr .pn{font-size:14px;font-weight:700;line-height:1.4}
+.pr .pn small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.pr .bars{display:grid;gap:5px}
+.pr .br{display:grid;grid-template-columns:56px minmax(0,1fr) 48px;gap:8px;align-items:center;font-size:12.5px}
+.pr .br .lb{color:var(--muted);text-align:right;white-space:nowrap}
+.pr .br .tr{height:16px;background:var(--soft);border-radius:5px;overflow:hidden;position:relative}
+.pr .br .tr i{display:block;height:100%;border-radius:5px}
+.pr .br .tr i.c-now{background:var(--s-old)}
+.pr .br .tr i.c-prop{background:var(--s-new)}
+.pr .br .tr i.c-alt{background:var(--bad)}
+.pr .br .tr i.c-zero{background:var(--ok);min-width:4px}
+.pr .br .val{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll-hint{font-size:12.5px;color:var(--muted);margin-top:12px}
+
+@media (max-width:900px){
+  .ladder{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}
+  .g3,.cnt,.bg-cards,.chain,.f3{grid-template-columns:minmax(0,1fr)}
+  .cl,.gloss{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .ladder{grid-template-columns:minmax(0,1fr);row-gap:14px}
+  .ladder li.now{margin-top:6px}
+  .rr{grid-template-columns:64px minmax(0,1fr) 96px;gap:8px}
+  .rr .nm{font-size:13.5px}
+  .rr .v{font-size:13px}
+  .sr{grid-template-columns:minmax(0,1fr) 52px;row-gap:4px}
+  .sr .nm{grid-column:1 / -1}
+  .pr{grid-template-columns:minmax(0,1fr);gap:6px}
+  .pr .br{grid-template-columns:50px minmax(0,1fr) 46px;gap:6px}
+  .tl::before{left:7px}
+  .tl li{grid-template-columns:minmax(0,1fr);gap:2px;padding:6px 0 6px 28px}
+  .tl li::before{left:2px}
+  .tl li.big::before{left:0}
+  .tl .d{text-align:left}
+  .vr{grid-template-columns:minmax(0,1fr)}
+  .nr{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+/* 本篇追加 */
+/* 針對極小比例橫條保留最低可視寬度，不影響百分比比例標示 */
+.bar-min{min-width:4px}
+
+/* 台股四日漲跌雙向橫條圖（零軸置中，以台灣股市紅漲綠跌習慣呈現） */
+.br-bi{display:grid;grid-template-columns:46px minmax(0,1fr) 108px;gap:8px;align-items:center;font-size:12.5px}
+.tr-bi{position:relative;height:16px;background:var(--soft);border-radius:5px;overflow:hidden}
+.tr-bi::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line)}
+.bi-pos,.bi-neg,.bi-zero{position:absolute;top:0;bottom:0;display:block}
+.bi-pos{left:50%;background:var(--bad);border-radius:0 4px 4px 0}
+.bi-neg{right:50%;background:var(--ok);border-radius:4px 0 0 4px}
+.bi-zero{left:calc(50% - 1.5px);width:3px;background:var(--muted);border-radius:2px}
+.val-bi{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.val-up{color:var(--bad)}
+.val-dn{color:var(--ok)}
+
+/* 台股表格漲停／跌停標記 */
+.lim-up,.lim-dn{display:inline-block;margin-top:2px;padding:0 5px;border-radius:4px;font-size:11px;font-weight:700;line-height:1.6}
+.lim-up{background:var(--bad-bg);color:var(--bad)}
+.lim-dn{background:var(--ok-bg);color:var(--ok)}
+
+@media (max-width:640px){
+  .br-bi{grid-template-columns:42px minmax(0,1fr) 96px;gap:6px;font-size:12px}
+}
+.backlink{margin:0 0 8px;font-size:14px}.backlink a{color:var(--acc);text-decoration:none}.backlink a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="backlink"><a href="../../category.html?cat=news-analysis">← 新聞解析</a></p>
+  <p class="kicker">新聞解析｜資料截至 2026-11-30 00:30（台灣時間）</p>
+  <h1>FCC 核准 SpaceX「100 萬顆太空資料中心」：原文准的是備援無線電，600 公里以上處置規則還沒過</h1>
+  <p class="trial"><b>這篇怎麼寫的：</b>核准範圍、條件、里程碑與反對意見全部回到美國聯邦通訊委員會（FCC）官方文件原文核對，引用的英文句逐字比對；台股四日收盤價取自證交所與櫃買中心官方資料，漲跌幅、倍數與期限換算皆標註研究者推算。本文沒有核對任何台股公司與 SpaceX 的實際供貨關係，也不做買賣建議。</p>
+
+  <div class="three">
+    <h2>三句話結論</h2>
+    <ol>
+      <li><b>這不是「無條件准許發射 100 萬顆」：</b>FCC 太空局 2026-11-25（美東）核發的是「部分核准、部分延後、附條件」的<b>備援與緊急遙測、追蹤、指令（TT&amp;C）無線電通訊權限</b>，並非替運算硬體、發射或電力發照；600 公里以上衛星改走處置軌道或太陽繞行軌道的豁免被延後，部署前須另提修改申請。<sup><a href="#fn1">1</a></sup></li>
+      <li><b>離 100 萬顆在軌還隔著四道硬期限：</b>目前在軌 Starlink 近 11,200 顆（軌道追蹤者統計，<span class="lv lvC">C</span>），這次核准上限是它的約 89.3 倍 <span class="rj">研究者推算</span>；SpaceX 須在 2033-11-25 前部署至少 1 顆、2035 前達 10%（換算 10 萬顆）、2038 前達 50%（換算 50 萬顆）<span class="rj">研究者推算</span>、2040 前全部就位，未達標授權即失效。<sup><a href="#fn1">1</a><a href="#fn11">11</a></sup></li>
+      <li><b>核准文件沒有提到任何台灣公司，11/26 漲停須對照大盤與前日跌停：</b>媒體 11/26 點名的 10 檔台股中，有 5 檔在前一交易日（11/25）才收在跌停、當天漲停後收盤價仍低於 11/24，且加權指數同期從 -1,926.92 點反彈 +956.38 點。<sup><a href="#fn1">1</a><a href="#fn7">7</a><a href="#fn8">8</a><a href="#fn9">9</a><a href="#fn15">15</a></sup></li>
+    </ol>
+  </div>
+
+  <div class="legend">
+    <span>來源等級：</span>
+    <span class="lv lvA">A 當事機關原文</span>
+    <span class="lv lvB">B 兩個以上來源一致</span>
+    <span class="lv lvC">C 單一媒體或事務所</span>
+    <span class="lv lvU">單方說法</span>
+    <span class="rj">研究者推算／整理</span>
+  </div>
+  <nav class="toc">
+    <a href="#s0">先搞懂背景</a><a href="#s1">走到哪一步</a><a href="#s2">100 萬顆規模對比</a><a href="#s3">原文核准與延後</a><a href="#s4">時間線</a>
+    <a href="#s5">新聞稿、標題與原文差在哪</a><a href="#s6">反對意見與各方說法</a><a href="#s7">對台灣的影響</a><a href="#s8">接下來看什麼</a><a href="#sources">來源與核對</a>
+  </nav>
+</header>
+
+<section id="s0">
+  <h2 class="sec">先搞懂背景：FCC 只管無線電與軌道，不替「太空算力」或火箭發射背書</h2>
+  <p class="take">SpaceX 申請的「Starmind」軌道資料中心平常靠雷射光傳輸資料，只有在光學連結故障時才需要無線電備援，這也是它向 FCC 申請執照的法律原因；本案由太空局依授權規定直接作成，並非委員會全體委員投票。<sup><a href="#fn1">1</a><a href="#fn6">6</a></sup></p>
+
+  <div class="bg-cards">
+    <div class="card bgc">
+      <h3>1. FCC 太空局實際管什麼？</h3>
+      <p><b>法律權限：</b>依美國《1934 年通訊法》，只要太空站或地面站使用無線電傳送訊號，就必須向 FCC 取得執照。<sup><a href="#fn1">1</a></sup></p>
+      <p><b>誰做的決定：</b>這份文號 DA 26-1273 的核准命令由 FCC 太空局局長（Courtney Reinhard）依「授權規定」（47 CFR §0.261）簽發，發布當天即生效，不是委員會全體表決。<sup><a href="#fn1">1</a></sup></p>
+      <p><b>不管什麼：</b>火箭發射的環境審查屬美國聯邦航空總署（FAA）；至於軌道資料中心技術可不可行、商模能不能賺錢，FCC 在命令中明寫不在其權責範圍。<sup><a href="#fn1">1</a></sup></p>
+    </div>
+
+    <div class="card bgc">
+      <h3>2. Starmind 怎麼連線？</h3>
+      <p><b>主通道是雷射光：</b>SpaceX 規劃 Starmind 星座平常透過「光學星間連結」（雷射光束），在軌道資料中心衛星彼此之間、以及與第一代和第二代 Starlink 衛星之間傳遞資料。<sup><a href="#fn1">1</a><a href="#fn3">3</a></sup></p>
+      <p><b>無線電只當備援：</b>SpaceX 在 2026-05-29 補充信中稱，申請的 Ka 頻段無線電只作「冷備援」（cold backup），僅在光學連結故障或緊急狀況下用於遙測、追蹤與指令（TT&amp;C）。<span class="lv lvU">單方說法</span><sup><a href="#fn1">1</a><a href="#fn6">6</a></sup></p>
+      <p><b>共用既有地面站：</b>SpaceX 稱罕見啟用 Ka 頻段時，將直接連回第一、二代 Starlink 既有閘道地面站；但核准文件明訂，通訊前須另取得地面站授權。<sup><a href="#fn1">1</a></sup></p>
+    </div>
+
+    <div class="card bgc">
+      <h3>3. 不只 SpaceX 一家在提計畫</h3>
+      <p><b>三家軌道資料中心計畫：</b>FCC 主席 Brendan Carr 於 2026-03-26 在另一項法規提案（FCC 26-13）聲明中，並列點名三家公司的太空資料中心計畫：SpaceX 100 萬顆、Starcloud 88,000 顆、Blue Origin 51,000 顆。<sup><a href="#fn4">4</a></sup></p>
+      <p><b>為何另開修法：</b>Carr 在 3 月聲明提到，非傳統太空任務雖然不是通訊衛星，但仍需要穩定的商業頻譜做安全控管（TT&amp;C），FCC 因此另案討論商業頻譜用於獨立 TT&amp;C 的通案規則。<sup><a href="#fn4">4</a></sup></p>
+      <p><b>後續審查：</b>FCC 在 11/25 新聞稿表示，目前仍在審查其他軌道資料中心提案，將依常規程序儘速決定。<sup><a href="#fn2">2</a></sup></p>
+    </div>
+  </div>
+
+  <div class="myth">
+    <h3>讀者最容易誤會的三件事</h3>
+    <ul>
+      <li><b>誤會一：「FCC 核准 100 萬顆，代表全案無條件過關？」</b>不是。文件裁決明寫是「部分核准、部分延後」（GRANTED-IN-PART and DEFERRED-IN-PART）且附帶 11 項條件；高於 600 公里的衛星處置方式還沒有准，SpaceX 部署前必須再遞修改申請。<sup><a href="#fn1">1</a></sup></li>
+      <li><b>誤會二：「FCC 已經替太空 AI 運算與發射背書？」</b>不是。授權範圍只涵蓋備援與緊急 TT&amp;C 無線電通訊；命令也明講，火箭發射環境影響屬 FAA 管轄，FCC 拒絕替民間企業判斷商業模式是否可行。<sup><a href="#fn1">1</a></sup></li>
+      <li><b>誤會三：「卡爾達肖夫二型文明、超級智慧（Super Intelligence）是官方技術認定？」</b>不是。「Kardashev II」出自 SpaceX 申請書與 FCC 新聞稿，「super intelligence」出自 FCC 新聞稿與主席聲明，皆為修辭用語，不應當成技術事實陳述。<sup><a href="#fn2">2</a><a href="#fn3">3</a></sup></li>
+    </ul>
+  </div>
+
+  <h3 class="subh">六個關鍵名詞，一句話看懂</h3>
+  <div class="gloss">
+    <div><b>NGSO（非同步軌道衛星）</b>不固定在赤道上空同一點、而是繞著地球高速運行的衛星系統，包含本次核准的 500～1,002 公里低地球軌道（LEO）。<sup><a href="#fn1">1</a></sup></div>
+    <div><b>TT&amp;C（遙測、追蹤與指令）</b>地面用來回傳衛星健康狀態、追蹤軌道位置並發送控制指令的基礎無線電通訊通道。<sup><a href="#fn1">1</a><a href="#fn4">4</a></sup></div>
+    <div><b>光學星間連結（Optical ISLs）</b>衛星之間以雷射光傳輸資料，不佔用無線電頻譜；Starmind 以此為主通道，Ka 頻段無線電僅作故障備援。<sup><a href="#fn1">1</a><a href="#fn6">6</a></sup></div>
+    <div><b>處理輪（Processing Round）</b>FCC 審查非同步軌道頻譜申請的批次排隊與分頻程序；SpaceX 獲准跳過此程序，條件是沒有優先權、必須保護既有與未來業者。<sup><a href="#fn1">1</a></sup></div>
+    <div><b>保證金（Surety Bond）與部署里程碑</b>FCC 用來防止業者「圈地囤頻譜」的兩道防線；本案免繳保證金，改適用 2026 年新通過的四階段部署里程碑。<sup><a href="#fn1">1</a></sup></div>
+    <div><b>授權規定（Delegated Authority）</b>依美國《聯邦法規》47 CFR §0.261，由 FCC 轄下太空局直接作成核准命令並於發布即生效，無須經委員會全體投票。<sup><a href="#fn1">1</a></sup></div>
+  </div>
+</section>
+
+<section id="s1">
+  <h2 class="sec">走到哪一步：執照已發布生效，但還要過補件與四道里程碑，逾期即失效</h2>
+  <p class="take">2026-11-25（美東）核准命令發布即生效，SpaceX 有 30 天決定是否拒絕附條件授權。但這張許可不等於馬上發射百萬顆：600 公里以上軌道須另提修改申請，且 2033 至 2040 年間設有四道部署門檻，任何一關未達標，整張授權即告失效。<sup><a href="#fn1">1</a></sup></p>
+
+  <ol class="ladder">
+    <li class="done"><b>遞件與受理</b><span>2026-01-30 遞件，02-04 公告徵求意見</span></li>
+    <li class="now"><b>附條件部分核准</b><span>2026-11-25（美東）發布即生效；30 天內可拒絕</span></li>
+    <li class="next"><b>600 km 以上補件</b><span>部署高於 600 km 衛星前須另提修改申請</span></li>
+    <li class="next"><b>里程碑一：至少 1 顆</b><span>2033-11-25 前入軌運作，起算 15 年執照</span></li>
+    <li class="next"><b>里程碑二：10%</b><span>2035-11-25 前（換算 10 萬顆）</span></li>
+    <li class="next"><b>里程碑三：50%</b><span>2038-11-25 前（換算 50 萬顆）</span></li>
+    <li class="next"><b>里程碑四：100%</b><span>2040-11-25 前全數入軌，逾期授權失效</span></li>
+  </ol>
+
+  <p class="note"><b>四個關鍵期限細節：</b>① <b>10%＝100,000 顆、50%＝500,000 顆</b>為以核准上限 1,000,000 顆換算之數值 <span class="rj">研究者推算</span>，核准文件原文僅寫比例；② 發布日起 30 天可書面拒絕附條件授權（推算期限約在 <b>2026-12-25 前後</b> <span class="rj">研究者推算</span>），逾期未回應視為正式接受（<q>Licensee/grantee is afforded thirty (30) days from the date of release of this action to decline the grant as</q>）；③ <b>15 年授權期限</b>並非從 2026-11-25 起算，而是從 SpaceX 向 FCC 證明第一顆 Starmind 衛星入軌並合規運作當天的美東時間凌晨 3 點起算（須於運作後 5 個工作日內申報）；④ 未達任何一道里程碑，授權即告無效（<q>SpaceX’s authorization will therefore become null and void if the</q>）。此外，SpaceX 須在每年 1/1 與 7/1 提交半年報。<sup><a href="#fn1">1</a></sup></p>
+</section>
+
+<section id="s2">
+  <h2 class="sec">100 萬顆有多大：核准上限是現有在軌 Starlink 的約 89.3 倍、第二代已核准數的 66.7 倍</h2>
+  <p class="take">把這次核准上限和既有衛星規模放在同一把尺上，差距非常懸殊：先前已核准的第二代 Starlink 總數只有 15,000 顆，目前實際在軌的 Starlink 衛星更只有近 11,200 顆（軌道追蹤者統計），在線性比例尺上不到橫條總長的 1.5%。<sup><a href="#fn1">1</a><a href="#fn4">4</a><a href="#fn5">5</a><a href="#fn11">11</a></sup></p>
+
+  <div class="card rates" role="img" aria-label="軌道資料中心與 Starlink 衛星規模對比（線性比例，最大值 1,000,000 顆）：SpaceX Starmind 本次核准上限 1,000,000 顆（100%）；Starcloud 計畫 88,000 顆（8.8%）；Blue Origin 計畫 51,000 顆（5.1%）；第二代 Starlink 已核准總數 15,000 顆（1.5%）；目前在軌 Starlink 近 11,200 顆（1.12%）">
+    <div class="rr tw"><div class="nm">Starmind</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>1,000,000 顆</b><small>本次核准上限 [A]</small></div></div>
+    <div class="rr"><div class="nm">Starcloud</div><div class="tr"><i class="add" style="width:8.8%"></i></div><div class="v"><b>88,000 顆</b><small>約 1/11.4｜僅計畫 [A]</small></div></div>
+    <div class="rr"><div class="nm">Blue Origin</div><div class="tr"><i class="add" style="width:5.1%"></i></div><div class="v"><b>51,000 顆</b><small>約 1/19.6｜僅計畫 [A]</small></div></div>
+    <div class="rr"><div class="nm">Gen2 已核准</div><div class="tr"><i class="net bar-min" style="width:1.5%"></i></div><div class="v"><b>15,000 顆</b><small>1.5%｜約 1/66.7 [A]</small></div></div>
+    <div class="rr"><div class="nm">在軌 Starlink</div><div class="tr"><i class="oth bar-min" style="width:1.12%"></i></div><div class="v"><b>近 11,200 顆</b><small>1.1%｜約 1/89.3 [C]</small></div></div>
+    <div class="rkey">
+      <span><i style="background:var(--b-net)"></i>FCC 已核准上限（官方文件 A）</span>
+      <span><i style="background:var(--b-add)"></i>FCC 主席聲明提及之競爭者計畫（尚未核准）</span>
+      <span><i style="background:var(--b-oth)"></i>目前實際在軌數（軌道追蹤者統計，媒體引述 C）</span>
+    </div>
+  </div>
+
+  <p class="note"><b>讀圖提醒：</b>本圖採線性比例（滿條 100%＝1,000,000 顆）。最下方兩列「Gen2 已核准」與「在軌 Starlink」實際占比僅 1.5% 與 1.12%，為避免在手機螢幕上細到看不見而保留 4px 最低可視寬度。右欄倍數皆為 <span class="rj">研究者推算</span>：Starmind 核准上限約為 Starcloud 計畫的 <b>11.4 倍</b>、Blue Origin 計畫的 <b>19.6 倍</b>、已核准第二代 Starlink（2026-01-09 DA 26-36 將總數由 7,500 顆增至 15,000 顆）的 <b>66.7 倍</b>、目前在軌 Starlink（Dr. Jonathan McDowell 統計近 11,200 顆）的 <b>89.3 倍</b>。三種數字性質不同——「已核准上限」「已宣布計畫」「實際在軌數」不能混為一談。<sup><a href="#fn1">1</a><a href="#fn4">4</a><a href="#fn5">5</a><a href="#fn11">11</a></sup></p>
+</section>
+
+<section id="s3">
+  <h2 class="sec">原文到底核准了什麼：准了備援頻段與三項程序豁免，延後 600 公里以上處置方式</h2>
+  <p class="take">把 14 頁的核准文件（DA 26-1273）拆成「准了什麼、加了什麼條件、延後了什麼」三欄，就能看出這份文件既給了大規模頻譜與程序放行，也把高軌處置與無線電干擾責任留作硬門檻。<sup><a href="#fn1">1</a></sup></p>
+
+  <div class="g3">
+    <div class="card gc gok">
+      <h3>核准與豁免項目</h3>
+      <p class="sub">DA 26-1273 已生效部分</p>
+      <ul>
+        <li><b>授權標的：</b>1,000,000 顆非同步軌道（NGSO）衛星之備援與緊急 TT&amp;C 無線電通訊權限，分層部署於各厚 50 公里、高度 500～1,002 公里的軌道殼層（表列六組額定高度最低 550–568 公里、最高 967–1,002 公里、傾角 99.4°）。<sup><a href="#fn1">1</a></sup></li>
+        <li><b>Ka 頻段與分配表豁免：</b>核准下行 18.8–19.3 GHz、上行 28.6–29.1 GHz；太空局依職權豁免美國頻率分配表（47 CFR §2.106(a)），僅限此二頻段作獨立 TT&amp;C。<sup><a href="#fn1">1</a></sup></li>
+        <li><b>600 公里以下碎片計畫：</b>認定 600 公里以下 Starmind 衛星的軌道碎片減緩計畫符合 FCC 規則。<sup><a href="#fn1">1</a></sup></li>
+        <li><b>三項程序豁免：</b>免走處理輪（47 CFR §§25.156, 25.157）、免繳保證金（§25.165）、免受舊 Schedule S 表單軟體限制（§25.114(a)(1)），並准改適用新部署里程碑（§25.164）。<sup><a href="#fn1">1</a></sup></li>
+      </ul>
+    </div>
+
+    <div class="card gc g232">
+      <h3>附帶條件與硬限制</h3>
+      <p class="sub">違反即須停發或失去授權</p>
+      <ul>
+        <li><b>無保護、不得干擾：</b>Ka 頻段運作不得主張免受干擾，也不得干擾既有與未來業者（<q>SpaceX may not claim protection from or cause interference to any other operator in</q>）；收到書面干擾通報須立即停發並通報 FCC。<sup><a href="#fn1">1</a></sup></li>
+        <li><b>聯邦系統保護與協調：</b>上行不得干擾美國聯邦系統；啟用 18.8–19.3 GHz 下行前須完成與國安或生命安全聯邦機構之協調，完成後 30 天內通報 FCC 與 NTIA，啟用前兩週須提供全天候（24/7）聯絡窗口。<sup><a href="#fn1">1</a></sup></li>
+        <li><b>四道部署里程碑：</b>2033 至少 1 顆、2035 達 10%、2038 達 50%、2040 達 100%；未達標授權失效。<sup><a href="#fn1">1</a></sup></li>
+        <li><b>半年申報與其他許可：</b>每年 1/1、7/1 申報接近事件、避碰操作、除役與再入數、已部署總數及使用 Ka 頻段衛星數；連回閘道站前須另取得地面站授權，並符合 ITU 申報。<sup><a href="#fn1">1</a></sup></li>
+      </ul>
+    </div>
+
+    <div class="card gc gno">
+      <h3>延後或不在核准範圍</h3>
+      <p class="sub">尚未過關或非 FCC 權責</p>
+      <ul>
+        <li><b>600 公里以上處置豁免「延後」：</b>FCC 規則要求 2,000 公里以下任務結束須採大氣層再入處置；SpaceX 請求豁免以將 600 公里以上衛星改送地球處置軌道或太陽繞行軌道，FCC 以資料不足延後（<q>2000 km be disposed of via atmospheric re-entry is DEFERRED.</q>）。<sup><a href="#fn1">1</a></sup></li>
+        <li><b>高軌部署前須另提修改申請：</b>部署任何高於 600 公里、或非以大氣層再入處置的衛星前，SpaceX 須先提交授權修改申請、完整碎片減緩計畫與豁免理由。<sup><a href="#fn1">1</a></sup></li>
+        <li><b>非無線電事項：</b>運算硬體、電力、商業可行性、光學天文保護及火箭發射環評（屬 FAA）均不在本次核發執照範圍。<sup><a href="#fn1">1</a></sup></li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 class="subh">從 1 月申請到 11 月核准，條件怎麼變？</h3>
+  <div class="tbl-wrap">
+    <table class="ctbl">
+      <thead>
+        <tr>
+          <th>比較項目</th>
+          <th>2026-01-30 申請／02-04 受理公告（DA 26-113）</th>
+          <th>2026-11-25 核准文件（DA 26-1273）</th>
+          <th>變化與不一致處</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>軌道高度範圍</b></td>
+          <td>500～2,000 公里（各殼層最厚 50 公里）<sup><a href="#fn3">3</a></sup></td>
+          <td>500～1,002 公里（六組額定高度介於 550–568 公里至 967–1,002 公里）<sup><a href="#fn1">1</a></sup></td>
+          <td><b>高度上限減半（降到 1,002 公里）</b>；原文寫 <q>spanning 50 km at altitudes from 500 to 1,002 km and</q>。<sup><a href="#fn1">1</a></sup></td>
+        </tr>
+        <tr>
+          <td><b>下行無線電頻段</b></td>
+          <td>18.3–19.3 GHz（太空對地球）；上行 28.6–29.1 GHz<sup><a href="#fn3">3</a></sup></td>
+          <td>18.8–19.3 GHz（太空對地球）；上行 28.6–29.1 GHz<sup><a href="#fn1">1</a></sup></td>
+          <td><b>兩份官方文件不一致</b>：2/4 公告寫 <q>SpaceX requests authority to use the 18.3-19.3 GHz (space-to-Earth) and 28.6-29.1</q>，11/25 核准文件、新聞稿與 SpaceX 5/29 信函都寫 18.8–19.3 GHz（下緣相差 0.5 GHz）。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a><a href="#fn6">6</a></sup></td>
+        </tr>
+        <tr>
+          <td><b>部署里程碑</b></td>
+          <td>申請完全豁免 47 CFR §25.164 部署里程碑<sup><a href="#fn3">3</a></sup></td>
+          <td>適用新通過的四階段里程碑（2033／2035／2038／2040）<sup><a href="#fn1">1</a></sup></td>
+          <td><b>SpaceX 自行撤回完全豁免</b>（10/19 補件改申請適用新里程碑規則），太空局據此准許。<sup><a href="#fn1">1</a></sup></td>
+        </tr>
+        <tr>
+          <td><b>600 公里以上處置</b></td>
+          <td>5/29 補件請求豁免大氣層再入，保留改送地球處置軌道或太陽繞行軌道之彈性 <span class="lv lvU">單方說法</span><sup><a href="#fn6">6</a></sup></td>
+          <td>600 公里以下合規；600 公里以上豁免延後（DEFERRED）<sup><a href="#fn1">1</a></sup></td>
+          <td>高於 600 公里之衛星部署前須另提修改申請與最終碎片減緩計畫。<sup><a href="#fn1">1</a></sup></td>
+        </tr>
+        <tr>
+          <td><b>衛星數量上限</b></td>
+          <td>最多 1,000,000 顆<sup><a href="#fn3">3</a></sup></td>
+          <td>1,000,000 顆（<q>of 1,000,000 satellites deployed into orbital shells each</q>）<sup><a href="#fn1">1</a></sup></td>
+          <td>上限未刪減，但附帶四道逾期失效里程碑。<sup><a href="#fn1">1</a></sup></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="s4">
+  <h2 class="sec">時間線：從 1 月遞件、11 月核准，一路排到 2040 年的最後期限</h2>
+  <p class="take">本案從遞件到太空局簽發耗時約 10 個月，但真正決定星座能不能成形的里程碑落在 7 年後至 14 年後；發布後 30 天內則是 SpaceX 確認接受條件的短期節點。<sup><a href="#fn1">1</a><a href="#fn3">3</a></sup></p>
+
+  <ol class="tl">
+    <li class="us"><div class="d">2026-01-09<small>美東時間</small></div><div class="e">FCC 太空局核准第二代 Starlink 升級（DA 26-36），新增第二批 7,500 顆，將已核准 Gen2 Starlink 總數提高到 15,000 顆。<span class="lv lvA">A</span><sup><a href="#fn5">5</a></sup></div></li>
+    <li class="us"><div class="d">2026-01-30<small>美東時間</small></div><div class="e">SpaceX 遞交「軌道資料中心系統」申請（案號 SAT-LOA-20260108-00016），申請最多 100 萬顆、高度 500～2,000 公里。<span class="lv lvA">A</span><sup><a href="#fn1">1</a><a href="#fn3">3</a></sup></div></li>
+    <li class="us"><div class="d">2026-02-04<small>美東時間</small></div><div class="e">FCC 太空局發布受理公告（DA 26-113）並徵求公眾意見，載明請願截止日為 3/6。<span class="lv lvA">A</span><sup><a href="#fn3">3</a></sup></div></li>
+    <li class="us"><div class="d">2026-03-06<small>美東時間</small></div><div class="e">Kuiper（Amazon Leo）、Viasat、美國天文學會（AAS）同日提交「駁回申請請願」；SpaceX 於 3/16 提出綜合答辯。<span class="lv lvA">A</span><sup><a href="#fn1">1</a></sup></div></li>
+    <li class="us"><div class="d">2026-03-26<small>美東時間</small></div><div class="e">FCC 主席 Brendan Carr 在另一項法規提案聲明（FCC 26-13）中，並列提及 SpaceX 100 萬、Starcloud 88,000、Blue Origin 51,000 三家軌道資料中心計畫。<span class="lv lvA">A</span><sup><a href="#fn4">4</a></sup></div></li>
+    <li class="us"><div class="d">2026-05-29<small>美東時間</small></div><div class="e">SpaceX 提交補充信，稱 Ka 頻段僅作冷備援、「同一時間用無線電發射的衛星標稱數量是零」，並請求 600 公里以上衛星豁免大氣層再入規則。<span class="lv lvU">單方說法</span><sup><a href="#fn6">6</a></sup></div></li>
+    <li class="big"><div class="d">2026-11-25<small>美東時間</small></div><div class="e"><b>FCC 太空局發布 DA 26-1273「部分核准、部分延後」附條件授權</b>，發布即生效，駁回三份請願；FCC 同步發布新聞稿與主席聲明。<span class="lv lvA">A</span><sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></div></li>
+    <li class="tw"><div class="d">2026-11-26<small>台灣時間</small></div><div class="e">台灣媒體報導「美批准部署 100 萬顆衛星」，媒體點名的 10 檔個股中有 8 檔收在漲停（其中 5 檔前一日收跌停）；加權指數同日反彈 956.38 點。<span class="lv lvA">A</span><span class="lv lvC">C</span><sup><a href="#fn7">7</a><a href="#fn8">8</a><a href="#fn9">9</a><a href="#fn13">13</a><a href="#fn15">15</a></sup></div></li>
+    <li class="fut"><div class="d">2026-12-25 前後<small>美東時間</small></div><div class="e">發布日起 30 天屆滿 <span class="rj">研究者推算</span>：SpaceX 可書面拒絕附條件授權的期限，逾期未回應視為接受。<span class="lv lvA">A</span><sup><a href="#fn1">1</a></sup></div></li>
+    <li class="fut"><div class="d">2033-11-25<small>美東時間</small></div><div class="e">里程碑一：至少 1 顆 Starmind 衛星入軌並合規運作。<span class="lv lvA">A</span><sup><a href="#fn1">1</a></sup></div></li>
+    <li class="fut"><div class="d">2035-11-25<small>美東時間</small></div><div class="e">里程碑二：部署達核准上限 10%（換算 10 萬顆 <span class="rj">研究者推算</span>）。<span class="lv lvA">A</span><sup><a href="#fn1">1</a></sup></div></li>
+    <li class="fut"><div class="d">2038-11-25<small>美東時間</small></div><div class="e">里程碑三：部署達核准上限 50%（換算 50 萬顆 <span class="rj">研究者推算</span>）。<span class="lv lvA">A</span><sup><a href="#fn1">1</a></sup></div></li>
+    <li class="fut"><div class="d">2040-11-25<small>美東時間</small></div><div class="e">里程碑四：其餘衛星全部發射、就位並運作；任一里程碑未達標，授權即失效。<span class="lv lvA">A</span><sup><a href="#fn1">1</a></sup></div></li>
+  </ol>
+</section>
+
+<section id="s5">
+  <h2 class="sec">新聞稿、媒體標題和核准文件差在哪</h2>
+  <p class="take">不只是媒體標題省掉限制條件，連 FCC 同一天發布的「新聞稿」和具有法律效力的「核准文件（DA 26-1273）」，兩份官方文件本身的粗細度就有明顯落差。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></p>
+
+  <div class="vs">
+    <div class="vr">
+      <div class="h">「核准部署 100 萬個軌道運算模組／100 萬顆衛星」<small>FCC 新聞稿與多數台灣、外媒標題</small></div>
+      <div class="o"><small>兩份官方文件並排對照</small>FCC 新聞稿寫「授權 SpaceX 部署 1,000,000 個軌道運算模組」（<q>granting SpaceX authorization to deploy 1,000,000 orbital compute modules</q>），但 DA 26-1273 的「授權範圍」（Scope of Grant）實際核發的是「備援與緊急 TT&amp;C 無線電通訊權限」（<q>Authority for radiofrequency communications for backup and emergency telemetry,</q>），對象是 100 萬顆、高度 500～1,002 公里的星座。FCC 管無線電與軌道，不替運算、發射或電力發照。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn13">13</a><a href="#fn14">14</a></sup></div>
+    </div>
+
+    <div class="vr">
+      <div class="h">「系統符合 FCC 軌道碎片規則」<small>FCC 11/25 新聞稿</small></div>
+      <div class="o"><small>兩份官方文件並排對照</small>新聞稿只寫一句 <q>The system also operates consistent with the FCC’s orbital debris rules.</q>，沒有區分高度。但核准文件本體寫明本案是「部分核准、部分延後」（<q>GRANTED-IN-PART and DEFERRED-IN-PART, to the extent set forth above</q>）：只認定 <b>600 公里以下</b>合規（<q>below 600 km complies with the Commission’s orbital debris mitigation rules.</q>），600 公里以上改送處置軌道或太陽繞行軌道的豁免被延後，部署前須另提修改申請。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></div>
+    </div>
+
+    <div class="vr">
+      <div class="h">「FCC 正式批准」<small>台灣與外媒標題常見寫法</small></div>
+      <div class="o"><small>核准文件原文</small>本案是太空局依授權規定作成，並非委員會全體委員投票決定（<q>This action is taken pursuant to Section 0.261 of the Commission’s rules on delegated authority, 47 CFR § 0.261,</q>），發布即生效，附帶 11 項條件，且 SpaceX 有 30 天可以拒絕。<sup><a href="#fn1">1</a><a href="#fn10">10</a><a href="#fn13">13</a></sup></div>
+    </div>
+
+    <div class="vr">
+      <div class="h">「高度 500～2,000 公里／下行 18.3–19.3 GHz」<small>2026-02-04 受理公告（DA 26-113）</small></div>
+      <div class="o"><small>核准文件原文</small>核准時高度上限降到 1,002 公里。下行頻段在 2/4 公告寫 18.3–19.3 GHz，11/25 核准文件寫 18.8–19.3 GHz，兩份官方文件下緣不一致（SpaceX 5/29 補件信與 FCC 新聞稿皆寫 18.8–19.3 GHz）。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a><a href="#fn6">6</a></sup></div>
+    </div>
+
+    <div class="vr">
+      <div class="h">「邁向卡爾達肖夫二型文明、超級智慧經濟」<small>FCC 新聞稿與 SpaceX 申請書修辭</small></div>
+      <div class="o"><small>核准文件原文</small>「Kardashev II」「super intelligence」是 FCC 新聞稿與 SpaceX 申請書的修辭用語，不應當成既定技術事實；DA 26-1273 本文明寫不替民間企業判斷商業模式是否可行（<q>viability of business endeavors for that of the applicant and private enterprise.</q>）。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a></sup></div>
+    </div>
+  </div>
+</section>
+
+<section id="s6">
+  <h2 class="sec">誰反對、FCC 怎麼回應：三份請願全遭駁回，天文學會會後表示「失望且沮喪」</h2>
+  <p class="take">2026-03-06 共有 Kuiper（Amazon Leo）、Viasat 與美國天文學會（AAS）提出駁回請願，加上多筆針對軌道擁擠、環評與技術可行性的公眾意見，太空局在核准命令中全數駁回或認定不屬 FCC 權限。<sup><a href="#fn1">1</a></sup></p>
+
+  <div class="cl">
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A 核准文件記載</span></div>
+      <p><b>反對意見一：軌道太擠、碎片風險與管理能力（Kuiper、Viasat 與公眾意見）</b><br>請願方與公眾意見質疑 100 萬顆衛星將造成軌道擁擠、增加碰撞與處置失敗風險，也質疑 SpaceX 同時管理既有星座與 Starmind 的能力。</p>
+      <p class="chk"><b>FCC 回應：</b>規則對相近軌道參數的衛星數量沒有上限，太空局明言不在個案裁決中創設事實上的新規則（<q>declines to invent a de facto rule in this adjudicatory licensing proceeding.</q>）；600 公里以下合規、600 公里以上須另提修改申請；對管理能力質疑則欠缺具體證據。三份請願全部駁回。<sup><a href="#fn1">1</a></sup></p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A 核准文件記載</span></div>
+      <p><b>反對意見二：要求依 NEPA 進行環境審查（AAS 與公眾意見）</b><br>請願與意見要求 FCC 依《國家環境政策法》（NEPA）審查頻繁發射排氣、衛星再入大氣層燃燒對環境的影響。</p>
+      <p class="chk"><b>FCC 回應：</b>依 FCC 於 2026 年 10 月通過的新 NEPA 命令，太空活動屬域外活動，不觸發 FCC 環評義務，駁回環評主張（<q>with the NEPA Order, we dismiss arguments on the record that the Commission must conduct an environmental</q>）。火箭發射環評屬 FAA 權責，衛星再入燃燒的大氣影響在紀錄中仍屬推測。<sup><a href="#fn1">1</a></sup></p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A 核准文件記載</span><span class="lv lvB">B 事後回應兩家媒體一致</span></div>
+      <p><b>反對意見三：影響光學與紅外線天文觀測（美國天文學會 AAS）</b><br>AAS 請願指大量衛星的廢熱可能拉高天空紅外線背景、威脅科學觀測。11/25 核准後，AAS 發聲明表示「失望且沮喪」（disheartened and dismayed），並憂心執照缺乏正式協調要求。</p>
+      <p class="chk"><b>FCC 回應：</b>認定 SpaceX 承諾與美國國家科學基金會（NSF）協調已足夠，不另加條件；並重申 FCC 規則不涵蓋光學天文保護，紅外線廢熱屬非頻譜影響，超出授權審查範圍。AAS 事後回應經 Spaceflight Now 與 GeekWire 兩家媒體一致引述。<sup><a href="#fn1">1</a><a href="#fn11">11</a><a href="#fn12">12</a></sup></p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvU">單方說法</span><span class="lv lvC">C 單一媒體</span></div>
+      <p><b>SpaceX 立場：Ka 頻段只是冷備援；馬斯克在 X 回覆感謝</b><br>SpaceX 在 5/29 補件信稱，因只在光學連結故障時啟用無線電，「同一時間用無線電發射的衛星標稱數量是零」（<q>links, the nominal number of space stations transmitting via radiofrequency at any one time is zero.</q>）。CNBC 報導，核准後馬斯克在 X 回覆主席 Carr 稱「Much appreciated」。</p>
+      <p class="chk"><b>FCC 核對與條件：</b>太空局同意，光學通訊大規模故障到 100 萬顆衛星同時需要改用 Ka 頻段的情況不太可能發生，但仍強制要求「無保護、不得干擾」，並在半年報中逐期申報實際使用 Ka 頻段的衛星數。<sup><a href="#fn1">1</a><a href="#fn6">6</a><a href="#fn10">10</a></sup></p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A 官方新聞稿</span><span class="lv lvC">C 單一媒體</span></div>
+      <p><b>FCC 主席 Brendan Carr：強調「軌道運算模組」與 AI 領先</b><br>Carr 在 11/25 新聞稿稱這是首度核准部署 100 萬個軌道運算模組，並說 SpaceX 與競爭者正順應這個時刻（<q>By moving compute capacity beyond Earth, SpaceX and the many competitors working on their own orbital data centers are meeting the moment.</q>）。CNBC 另引述他在 X 上稱這些星座將用太陽能擴大美國在 AI 的領先。</p>
+      <p class="chk"><b>核對：</b>主席聲明屬政策口徑；核准命令本文並未審查太陽能發電或 AI 算力硬體，實際授權標的為備援 TT&amp;C 無線電。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn10">10</a></sup></p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A 核准文件記載</span></div>
+      <p><b>公眾意見：質疑太空資料中心技術與商業可行性</b><br>多筆意見質疑軌道資料中心的散熱處理、技術成熟度、相較地面資料中心的效率與經濟合理性。</p>
+      <p class="chk"><b>FCC 回應：</b>太空局稱這些議題與國會授予 FCC 監管無線電通訊的有限權限無關，拒絕由政府代替申請人與民間企業判斷商業模式是否可行。<sup><a href="#fn1">1</a></sup></p>
+    </div>
+  </div>
+</section>
+
+<section id="s7">
+  <h2 class="sec">對台灣的影響：核准文件沒提任何台廠，11/26 漲停前多檔才剛跌停、大盤同日大漲 956 點</h2>
+  <p class="take">FCC 核准文件與新聞稿<b>沒有提到任何供應商、採購對象或台灣公司</b>。把 11/24～11/27 四個交易日攤開來看，11/26 媒體點名漲停的 10 檔「低軌衛星概念股」中，有 5 檔在前一天（11/25）才收在跌停、當天漲停收盤價仍低於 11/24，且台股加權指數同期也劇烈震盪，不能把 11/26 漲停直接歸因於單一新聞。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn7">7</a><a href="#fn8">8</a><a href="#fn9">9</a><a href="#fn15">15</a></sup></p>
+
+  <div class="assume">
+    <b>看股價前先釐清三件事：</b>① 下列 10 檔股票來自 11/26～11/27 台灣媒體（中央社、鉅亨網、工商時報、自由時報、MoneyDJ）新聞標題點名，<b>本文沒有核對這些公司與 SpaceX 的實際供貨關係</b>。<sup><a href="#fn13">13</a><a href="#fn15">15</a></sup> ② 自由時報 11/26 報導提到「華通在 SpaceX 的 PCB 板市占率逾 90%」，此為媒體敘述（<span class="lv lvC">C</span>），本文未見公司官方公告。<sup><a href="#fn13">13</a></sup> ③ 核准文件的第一個硬性部署期限在 <b>2033-11-25 前 1 顆</b>、10% 在 <b>2035 年</b>，授權本身<b>沒有規定每年要發射多少顆</b>。<sup><a href="#fn1">1</a></sup>
+  </div>
+
+  <h3 class="subh">拉長四天看反彈背景：加權指數與 4 檔代表股的單日漲跌幅</h3>
+  <div class="card pchart" role="img" aria-label="11月24日至11月27日台股加權指數與4檔代表個股單日漲跌幅（研究者依官方收盤價推算，零軸置中，滿格為正負10%）：加權指數 +8.99%、-4.80%、+2.50%、+0.40%；華通（2313）+9.71%漲停、-9.73%跌停、+9.80%漲停、+9.82%漲停；啟碁（6285）+9.89%漲停、-9.77%跌停、+9.97%漲停、+4.15%；穩懋（3105）+9.91%漲停、-9.91%跌停、+9.89%漲停、0.00%；台光電（2383）+9.87%漲停、-1.18%、+9.09%、-1.50%">
+    <div class="pr">
+      <div class="pn">加權指數（大盤）<small>四日累計 +6.78%</small></div>
+      <div class="bars">
+        <div class="br-bi"><span class="lb">11/24</span><div class="tr-bi"><i class="bi-pos" style="width:44.95%"></i></div><span class="val-bi val-up">+8.99%</span></div>
+        <div class="br-bi"><span class="lb">11/25</span><div class="tr-bi"><i class="bi-neg" style="width:24%"></i></div><span class="val-bi val-dn">-4.80%</span></div>
+        <div class="br-bi"><span class="lb">11/26</span><div class="tr-bi"><i class="bi-pos" style="width:12.5%"></i></div><span class="val-bi val-up">+2.50%</span></div>
+        <div class="br-bi"><span class="lb">11/27</span><div class="tr-bi"><i class="bi-pos" style="width:2%"></i></div><span class="val-bi val-up">+0.40%</span></div>
+      </div>
+    </div>
+
+    <div class="pr">
+      <div class="pn">華通（2313）<small>四日累計 +19.42%</small></div>
+      <div class="bars">
+        <div class="br-bi"><span class="lb">11/24</span><div class="tr-bi"><i class="bi-pos" style="width:48.55%"></i></div><span class="val-bi val-up">+9.71% 漲停</span></div>
+        <div class="br-bi"><span class="lb">11/25</span><div class="tr-bi"><i class="bi-neg" style="width:48.65%"></i></div><span class="val-bi val-dn">-9.73% 跌停</span></div>
+        <div class="br-bi"><span class="lb">11/26</span><div class="tr-bi"><i class="bi-pos" style="width:49%"></i></div><span class="val-bi val-up">+9.80% 漲停</span></div>
+        <div class="br-bi"><span class="lb">11/27</span><div class="tr-bi"><i class="bi-pos" style="width:49.1%"></i></div><span class="val-bi val-up">+9.82% 漲停</span></div>
+      </div>
+    </div>
+
+    <div class="pr">
+      <div class="pn">啟碁（6285）<small>四日累計 +13.56%</small></div>
+      <div class="bars">
+        <div class="br-bi"><span class="lb">11/24</span><div class="tr-bi"><i class="bi-pos" style="width:49.45%"></i></div><span class="val-bi val-up">+9.89% 漲停</span></div>
+        <div class="br-bi"><span class="lb">11/25</span><div class="tr-bi"><i class="bi-neg" style="width:48.85%"></i></div><span class="val-bi val-dn">-9.77% 跌停</span></div>
+        <div class="br-bi"><span class="lb">11/26</span><div class="tr-bi"><i class="bi-pos" style="width:49.85%"></i></div><span class="val-bi val-up">+9.97% 漲停</span></div>
+        <div class="br-bi"><span class="lb">11/27</span><div class="tr-bi"><i class="bi-pos" style="width:20.75%"></i></div><span class="val-bi val-up">+4.15%</span></div>
+      </div>
+    </div>
+
+    <div class="pr">
+      <div class="pn">穩懋（3105）<small>四日累計 +8.81%</small></div>
+      <div class="bars">
+        <div class="br-bi"><span class="lb">11/24</span><div class="tr-bi"><i class="bi-pos" style="width:49.55%"></i></div><span class="val-bi val-up">+9.91% 漲停</span></div>
+        <div class="br-bi"><span class="lb">11/25</span><div class="tr-bi"><i class="bi-neg" style="width:49.55%"></i></div><span class="val-bi val-dn">-9.91% 跌停</span></div>
+        <div class="br-bi"><span class="lb">11/26</span><div class="tr-bi"><i class="bi-pos" style="width:49.45%"></i></div><span class="val-bi val-up">+9.89% 漲停</span></div>
+        <div class="br-bi"><span class="lb">11/27</span><div class="tr-bi"><i class="bi-zero"></i></div><span class="val-bi">0.00%</span></div>
+      </div>
+    </div>
+
+    <div class="pr">
+      <div class="pn">台光電（2383）<small>四日累計 +16.67%</small></div>
+      <div class="bars">
+        <div class="br-bi"><span class="lb">11/24</span><div class="tr-bi"><i class="bi-pos" style="width:49.35%"></i></div><span class="val-bi val-up">+9.87% 漲停</span></div>
+        <div class="br-bi"><span class="lb">11/25</span><div class="tr-bi"><i class="bi-neg" style="width:5.9%"></i></div><span class="val-bi val-dn">-1.18%</span></div>
+        <div class="br-bi"><span class="lb">11/26</span><div class="tr-bi"><i class="bi-pos" style="width:45.45%"></i></div><span class="val-bi val-up">+9.09%</span></div>
+        <div class="br-bi"><span class="lb">11/27</span><div class="tr-bi"><i class="bi-neg" style="width:7.5%"></i></div><span class="val-bi val-dn">-1.50%</span></div>
+      </div>
+    </div>
+
+    <div class="rkey">
+      <span><i style="background:var(--bad)"></i>上漲（自中線向右，滿格 +10%，採台灣股市紅漲綠跌習慣）</span>
+      <span><i style="background:var(--ok)"></i>下跌（自中線向左，滿格 -10%）</span>
+    </div>
+  </div>
+
+  <p class="note">收盤價取自證交所與櫃買中心官方資料，日漲跌幅、四日累計漲跌（相對 11/23 收盤）與漲跌停判定皆為 <span class="rj">研究者推算</span>。以華通（2313）為例：11/24 漲停收 169.5 元、11/25 跌停收 153.0 元、11/26 消息見報日漲停收 168.0 元（仍低於 11/24 收盤價 169.5 元）、11/27 再漲停收 184.5 元。同一期間加權指數 11/24 大漲 3,310.46 點、11/25 大跌 1,926.92 點、11/26 反彈 956.38 點、11/27 續漲 156.27 點。<sup><a href="#fn7">7</a><a href="#fn8">8</a><a href="#fn9">9</a></sup></p>
+
+  <h3 class="subh">10 檔媒體點名台股與加權指數四日表現總表（11/24～11/27）</h3>
+  <p class="scroll-hint">提示：手機版可左右滑動表格查看完整欄位。各日收盤價與大盤漲跌點數為官方資料；日漲跌幅、相對 11/23 累計漲跌與漲跌停標記皆為 <span class="rj">研究者推算</span>。<sup><a href="#fn7">7</a><a href="#fn8">8</a><a href="#fn9">9</a></sup></p>
+  <div class="tbl-wrap">
+    <table class="ptbl">
+      <thead>
+        <tr>
+          <th>標的與代號</th>
+          <th class="num">11/23<br>基準收盤</th>
+          <th class="num">11/24<br>（消息前兩日）</th>
+          <th class="num">11/25<br>（消息前一日）</th>
+          <th class="num">11/26<br>（見報日）</th>
+          <th class="num">11/27<br>（隔日）</th>
+          <th class="num">相對 11/23<br>四日累計</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="grp"><td colspan="7">大盤對照（臺灣證券交易所官方資料）</td></tr>
+        <tr>
+          <td><b>發行量加權股價指數</b><span class="code">TWSE 大盤</span></td>
+          <td class="num">36,811.89</td>
+          <td class="num bad"><b>+8.99%</b><span class="subv">40,122.35（+3,310.46）</span></td>
+          <td class="num ok"><b>-4.80%</b><span class="subv">38,195.43（-1,926.92）</span></td>
+          <td class="num bad"><b>+2.50%</b><span class="subv">39,151.81（+956.38）</span></td>
+          <td class="num bad"><b>+0.40%</b><span class="subv">39,308.08（+156.27）</span></td>
+          <td class="num bad"><b>+6.78%</b><span class="subv">+2,496.19 點</span></td>
+        </tr>
+
+        <tr class="grp"><td colspan="7">媒體點名上市個股（5 檔，收盤價取自證交所；未核對實際供貨關係）</td></tr>
+        <tr>
+          <td><b>華通</b><span class="code">2313</span></td>
+          <td class="num">154.5</td>
+          <td class="num bad"><b>+9.71%</b><span class="subv">收 169.5</span><span class="lim-up">漲停</span></td>
+          <td class="num ok"><b>-9.73%</b><span class="subv">收 153.0</span><span class="lim-dn">跌停</span></td>
+          <td class="num bad"><b>+9.80%</b><span class="subv">收 168.0</span><span class="lim-up">漲停</span></td>
+          <td class="num bad"><b>+9.82%</b><span class="subv">收 184.5</span><span class="lim-up">漲停</span></td>
+          <td class="num bad"><b>+19.42%</b></td>
+        </tr>
+        <tr>
+          <td><b>啟碁</b><span class="code">6285</span></td>
+          <td class="num">177.0</td>
+          <td class="num bad"><b>+9.89%</b><span class="subv">收 194.5</span><span class="lim-up">漲停</span></td>
+          <td class="num ok"><b>-9.77%</b><span class="subv">收 175.5</span><span class="lim-dn">跌停</span></td>
+          <td class="num bad"><b>+9.97%</b><span class="subv">收 193.0</span><span class="lim-up">漲停</span></td>
+          <td class="num bad"><b>+4.15%</b><span class="subv">收 201.0</span></td>
+          <td class="num bad"><b>+13.56%</b></td>
+        </tr>
+        <tr>
+          <td><b>兆赫</b><span class="code">2485</span></td>
+          <td class="num">24.1</td>
+          <td class="num bad"><b>+9.96%</b><span class="subv">收 26.5</span><span class="lim-up">漲停</span></td>
+          <td class="num ok"><b>-9.81%</b><span class="subv">收 23.9</span></td>
+          <td class="num bad"><b>+9.83%</b><span class="subv">收 26.25</span><span class="lim-up">漲停</span></td>
+          <td class="num bad"><b>+9.90%</b><span class="subv">收 28.85</span><span class="lim-up">漲停</span></td>
+          <td class="num bad"><b>+19.71%</b></td>
+        </tr>
+        <tr>
+          <td><b>友訊</b><span class="code">2332</span></td>
+          <td class="num">14.6</td>
+          <td class="num bad"><b>+8.56%</b><span class="subv">收 15.85</span></td>
+          <td class="num ok"><b>-7.57%</b><span class="subv">收 14.65</span></td>
+          <td class="num bad"><b>+9.90%</b><span class="subv">收 16.1</span><span class="lim-up">漲停</span></td>
+          <td class="num ok"><b>-0.31%</b><span class="subv">收 16.05</span></td>
+          <td class="num bad"><b>+9.93%</b></td>
+        </tr>
+        <tr>
+          <td><b>台光電</b><span class="code">2383</span></td>
+          <td class="num">3,090.0</td>
+          <td class="num bad"><b>+9.87%</b><span class="subv">收 3,395.0</span><span class="lim-up">漲停</span></td>
+          <td class="num ok"><b>-1.18%</b><span class="subv">收 3,355.0</span></td>
+          <td class="num bad"><b>+9.09%</b><span class="subv">收 3,660.0</span></td>
+          <td class="num ok"><b>-1.50%</b><span class="subv">收 3,605.0</span></td>
+          <td class="num bad"><b>+16.67%</b></td>
+        </tr>
+
+        <tr class="grp"><td colspan="7">媒體點名上櫃個股（5 檔，收盤價取自櫃買中心；未核對實際供貨關係）</td></tr>
+        <tr>
+          <td><b>穩懋</b><span class="code">3105</span></td>
+          <td class="num">408.5</td>
+          <td class="num bad"><b>+9.91%</b><span class="subv">收 449.0</span><span class="lim-up">漲停</span></td>
+          <td class="num ok"><b>-9.91%</b><span class="subv">收 404.5</span><span class="lim-dn">跌停</span></td>
+          <td class="num bad"><b>+9.89%</b><span class="subv">收 444.5</span><span class="lim-up">漲停</span></td>
+          <td class="num"><b>0.00%</b><span class="subv">收 444.5</span></td>
+          <td class="num bad"><b>+8.81%</b></td>
+        </tr>
+        <tr>
+          <td><b>萊德光電-KY</b><span class="code">7717</span></td>
+          <td class="num">465.0</td>
+          <td class="num bad"><b>+9.89%</b><span class="subv">收 511.0</span><span class="lim-up">漲停</span></td>
+          <td class="num ok"><b>-9.98%</b><span class="subv">收 460.0</span><span class="lim-dn">跌停</span></td>
+          <td class="num bad"><b>+10.00%</b><span class="subv">收 506.0</span><span class="lim-up">漲停</span></td>
+          <td class="num bad"><b>+9.88%</b><span class="subv">收 556.0</span><span class="lim-up">漲停</span></td>
+          <td class="num bad"><b>+19.57%</b></td>
+        </tr>
+        <tr>
+          <td><b>萬泰科</b><span class="code">6190</span></td>
+          <td class="num">56.9</td>
+          <td class="num bad"><b>+9.84%</b><span class="subv">收 62.5</span><span class="lim-up">漲停</span></td>
+          <td class="num ok"><b>-9.92%</b><span class="subv">收 56.3</span><span class="lim-dn">跌停</span></td>
+          <td class="num bad"><b>+9.95%</b><span class="subv">收 61.9</span><span class="lim-up">漲停</span></td>
+          <td class="num bad"><b>+9.85%</b><span class="subv">收 68.0</span><span class="lim-up">漲停</span></td>
+          <td class="num bad"><b>+19.51%</b></td>
+        </tr>
+        <tr>
+          <td><b>良維</b><span class="code">6290</span></td>
+          <td class="num">135.5</td>
+          <td class="num bad"><b>+9.96%</b><span class="subv">收 149.0</span><span class="lim-up">漲停</span></td>
+          <td class="num ok"><b>-4.70%</b><span class="subv">收 142.0</span></td>
+          <td class="num bad"><b>+9.86%</b><span class="subv">收 156.0</span><span class="lim-up">漲停</span></td>
+          <td class="num ok"><b>-0.64%</b><span class="subv">收 155.0</span></td>
+          <td class="num bad"><b>+14.39%</b></td>
+        </tr>
+        <tr>
+          <td><b>東典光電</b><span class="code">6588</span></td>
+          <td class="num">57.6</td>
+          <td class="num bad"><b>+9.90%</b><span class="subv">收 63.3</span><span class="lim-up">漲停</span></td>
+          <td class="num ok"><b>-6.48%</b><span class="subv">收 59.2</span></td>
+          <td class="num bad"><b>+3.38%</b><span class="subv">收 61.2</span></td>
+          <td class="num bad"><b>+9.97%</b><span class="subv">收 67.3</span><span class="lim-up">漲停</span></td>
+          <td class="num bad"><b>+16.84%</b></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="note"><b>四日對照重點：</b>10 檔中，華通、啟碁、穩懋、萊德光電-KY、萬泰科 5 檔都在 11/25 收在跌停（兆赫亦大跌 9.81%，距跌停價 23.85 元僅差一檔），這 6 檔在 11/26 漲停後的收盤價<b>全部低於 11/24 收盤價</b>，11/26 的漲停有相當比例屬於前一日重挫後的反彈回補；到了 11/27，10 檔走勢明顯分化，5 檔漲停、2 檔小漲或平盤、3 檔收黑。以上僅為交易所歷史成交事實與對照，不構成任何買賣判斷。<sup><a href="#fn7">7</a><a href="#fn8">8</a><a href="#fn9">9</a></sup></p>
+</section>
+
+<section id="s8">
+  <h2 class="sec">接下來看什麼：30 天內看接受與否，長期看 600 公里以上補件與半年報</h2>
+  <p class="take">短期內最明確的檢核點是 12 月底的 30 天拒絕期限與每年兩次的半年報；真正決定高軌部署與星座進度的，則是 600 公里以上修改申請以及 2033 年起的四道里程碑。<sup><a href="#fn1">1</a></sup></p>
+
+  <div class="nx">
+    <div class="nr"><div class="d">2026-12-25 前後</div><div class="t"><b>發布後 30 天屆滿</b> <span class="rj">研究者推算</span>：SpaceX 可書面拒絕附條件授權的截止日；未拒絕即正式接受全部條件。<sup><a href="#fn1">1</a></sup></div></div>
+    <div class="nr"><div class="d">每年 1/1、7/1</div><div class="t"><b>半年申報文件（ICFS）</b>：看 SpaceX 定期揭露的接近事件、避碰操作、除役與大氣層再入衛星數、實際在軌總數與軌道參數，以及使用 Ka 頻段與地面站通訊的衛星數。<sup><a href="#fn1">1</a></sup></div></div>
+    <div class="nr"><div class="d u">日期未定</div><div class="t"><b>600 公里以上修改申請與處置計畫</b>：部署任何高於 600 公里或非大氣層再入處置的 Starmind 衛星前，須向 FCC 遞交修改申請、完整碎片減緩計畫及豁免理由。<sup><a href="#fn1">1</a></sup></div></div>
+    <div class="nr"><div class="d u">日期未定</div><div class="t"><b>聯邦機構協調通報與地面站授權</b>：啟用 18.8–19.3 GHz 下行前須完成國安／生命安全聯邦機構協調並於 30 天內通報 FCC 與 NTIA；通訊前亦須取得閘道地面站授權。<sup><a href="#fn1">1</a></sup></div></div>
+    <div class="nr"><div class="d u">日期未定</div><div class="t"><b>競爭者軌道資料中心審查與 TT&amp;C 修法（FCC 26-13）</b>：FCC 新聞稿稱正審查其他軌道資料中心申請案（如 Starcloud、Blue Origin 計畫）；獨立 TT&amp;C 適用商業頻譜的通案規則亦仍在進行中。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn4">4</a></sup></div></div>
+    <div class="nr"><div class="d">2033～2040</div><div class="t"><b>四道硬性部署里程碑與 15 年執照起算</b>：2033-11-25（至少 1 顆）、2035-11-25（10%）、2038-11-25（50%）、2040-11-25（100%）；第一顆入軌運作後 5 個工作日內須申報並起算 15 年執照期。<sup><a href="#fn1">1</a></sup></div></div>
+  </div>
+
+  <div class="miss">
+    <h3>這篇沒涵蓋的</h3>
+    <ul>
+      <li>媒體點名 10 檔台股與 SpaceX 的實際供貨關係、營收占比與財報查證（本文未核對各公司法說會或年報）。</li>
+      <li>Starmind 衛星的重量、散熱、算力規格、發射次數、單顆成本與商業模式評估（FCC 核准文件未審查此部分）。</li>
+      <li>美國聯邦航空總署（FAA）對相關火箭發射頻率與環境影響的審查進度。</li>
+      <li>SpaceX 1 月申請書全文、Amazon Leo／Viasat／AAS 請願書全文，以及美國天文學會官網聲明原文（相關立場係依 FCC 核准文件記載與兩家媒體交叉核對）。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="sources">
+  <h2 class="sec">來源與核對</h2>
+  <div class="stats">
+    <div class="stat"><b>18／18</b><span>文中引用的英文原文句，逐字核對過</span></div>
+    <div class="stat"><b>17 份</b><span>官方與監理紀錄（5 份 FCC＋1 份 SpaceX 補件信＋11 份交易所資料）</span></div>
+    <div class="stat"><b>6 類</b><span>媒體與外界來源（標 C 或兩家一致列 B）</span></div>
+    <div class="stat"><b>15</b><span>則文末註腳，網址全取自原始來源清單</span></div>
+  </div>
+
+  <div class="card fn">
+    <ol>
+      <li id="fn1"><span class="lv lvA">A</span>FCC 太空局（Space Bureau），Memorandum Opinion and Order and Authorization（DA 26-1273，ICFS File No. SAT-LOA-20260108-00016，呼號 S00798），2026-11-25，<a href="https://docs.fcc.gov/public/attachments/DA-26-1273A1.pdf">docs.fcc.gov/…/DA-26-1273A1.pdf</a>。核准範圍、條件、里程碑、延後項目與反對請願駁回皆以此文件為準。</li>
+      <li id="fn2"><span class="lv lvA">A</span>FCC 新聞稿，FCC Authorizes 1 Million Satellites for Data Centers in Space（DOC-427572A1，含主席 Brendan Carr 聲明），2026-11-25，<a href="https://docs.fcc.gov/public/attachments/DOC-427572A1.txt">docs.fcc.gov/…/DOC-427572A1.txt</a>。</li>
+      <li id="fn3"><span class="lv lvA">A</span>FCC 太空局受理公告，Space Bureau Accepts for Filing SpaceX’s Application for Orbital Data Centers（DA 26-113），2026-02-04，<a href="https://docs.fcc.gov/public/attachments/DA-26-113A1.pdf">docs.fcc.gov/…/DA-26-113A1.pdf</a>。</li>
+      <li id="fn4"><span class="lv lvA">A</span>FCC 主席 Brendan Carr 聲明，Re: Spectrum Abundance for Weird Space Stuff（FCC 26-13 / DOC-420134A2），2026-03-26，<a href="https://docs.fcc.gov/public/attachments/DOC-420134A2.pdf">docs.fcc.gov/…/DOC-420134A2.pdf</a>。提及 SpaceX 100 萬、Starcloud 88,000、Blue Origin 51,000 計畫。</li>
+      <li id="fn5"><span class="lv lvA">A</span>FCC 太空局，Authorization and Order（DA 26-36，SpaceX Gen2 NGSO Satellite System），2026-01-09，<a href="https://docs.fcc.gov/public/attachments/DA-26-36A1.pdf">docs.fcc.gov/…/DA-26-36A1.pdf</a>。已核准第二代 Starlink 衛星總數提高至 15,000 顆。</li>
+      <li id="fn6"><span class="lv lvU">單方</span>SpaceX 致 FCC 秘書處補充信（ICFS File No. SAT-LOA-20260108-00016 附件），2026-05-29，<a href="https://api-prod.fcc.gov/icfs-attachment/exp/api/v1/52755717cf894b1068ecb8a42f851ce9">api-prod.fcc.gov/…/52755717…</a>。Ka 頻段冷備援說明與 600 公里以上處置豁免請求。</li>
+      <li id="fn7"><span class="lv lvA">A</span>臺灣證券交易所，115 年 11 月每日市場成交資訊（發行量加權股價指數與漲跌點數），<a href="https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20261126&amp;response=json">twse.com.tw/…/FMTQIK</a>。大盤日漲跌幅與四日累計為本文依收盤指數推算。</li>
+      <li id="fn8"><span class="lv lvA">A</span>臺灣證券交易所，115 年 11 月上市個股日成交資訊（華通 2313、啟碁 6285、兆赫 2485、友訊 2332、台光電 2383），<a href="https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20261126&amp;stockNo=2313&amp;response=json">twse.com.tw/…/STOCK_DAY（2313 等 5 檔）</a>。其餘 4 檔為同路徑對應股號之官方資料；日漲跌幅、累計漲跌與漲跌停判定係本文依收盤價推算。</li>
+      <li id="fn9"><span class="lv lvA">A</span>證券櫃檯買賣中心，115 年 11 月上櫃個股日成交資訊（穩懋 3105、萊德光電-KY 7717、萬泰科 6190、良維 6290、東典光電 6588），<a href="https://www.tpex.org.tw/www/zh-tw/afterTrading/tradingStock?code=3105&amp;date=2026%2F11%2F01&amp;response=json">tpex.org.tw/…/tradingStock（3105 等 5 檔）</a>。其餘 4 檔為同路徑對應股號之官方資料；日漲跌幅、累計漲跌與漲跌停判定係本文依收盤價推算。</li>
+      <li id="fn10"><span class="lv lvC">C</span>CNBC，SpaceX wins FCC approval to deploy 1 million orbital data center satellites，2026-11-25（美東），<a href="https://www.cnbc.com/2026/11/25/spacex-fcc-satellite-approval.html">cnbc.com</a>。引述主席 Carr 於 X 貼文與馬斯克回覆。</li>
+      <li id="fn11"><span class="lv lvC">C</span>Spaceflight Now，FCC green lights SpaceX’s plan to launch 1 million ‘Starmind’ data center satellites，2026-11-26，<a href="https://spaceflightnow.com/2026/11/26/fcc-green-lights-spacexs-plan-to-launch-1-million-starmind-data-center-satellites/">spaceflightnow.com</a>。引述軌道追蹤者 Dr. Jonathan McDowell 統計之目前在軌 Starlink 近 11,200 顆，及美國天文學會回應。</li>
+      <li id="fn12"><span class="lv lvC">C</span>GeekWire，FCC clears SpaceX to put up to a million satellites in orbit for Starmind data center network，2026-11-25，<a href="https://www.geekwire.com/2026/fcc-clears-spacex-million-satellites-starmind-data-center/">geekwire.com</a>。與 [11] 交叉確認美國天文學會「disheartened and dismayed」回應，合列 B 級。</li>
+      <li id="fn13"><span class="lv lvC">C</span>自由時報，〈焦點股》華通：SpaceX獲准發射100萬顆衛星 股價直奔漲停〉，2026-11-26 09:48（台灣時間），<a href="https://ec.ltn.com.tw/article/breakingnews/5653754">ec.ltn.com.tw</a>。台灣媒體標題及文中對華通 PCB 市占之敘述（未見公司公告原文）。</li>
+      <li id="fn14"><span class="lv lvC">C</span>Via Satellite，FCC Approves SpaceX’s 1-Million Satellite Orbital Data Center Constellation，2026-11-25，<a href="https://www.satellitetoday.com/connectivity/2026/11/25/fcc-approves-spacexs-1-million-satellite-orbital-data-center-constellation/">satellitetoday.com</a>。產業媒體標題對照。</li>
+      <li id="fn15"><span class="lv lvC">C</span>台灣媒體 2026-11-26～11-27 報導標題彙整：中央社、鉅亨網、MoneyDJ、工商時報、自由時報（僅引媒體名稱、刊出日期與標題點名個股清單，未附外部網址）。</li>
+    </ol>
+  </div>
+  <p class="foot">FCC 官方文件與台灣交易所資料以原文及官方日成交數據為準；媒體報導僅作標題對照、在軌數引述與事後回應交叉核對並附連結。這頁是資訊整理，不是投資建議。</p>
+</section>
+
+</div>
+</body>
+</html>
