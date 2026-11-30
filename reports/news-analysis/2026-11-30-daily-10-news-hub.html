@@ -1,0 +1,2335 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>每日十則重點新聞深度解析總覽｜2026-11-30 盤前版</title>
+  <style>
+    /* =========================================================================
+       1. 設計系統變數（財經研究簡報標準色票，零外部依賴）
+       ========================================================================= */
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-muted: #f1f5f9;
+      --surface-dark: #0f172a;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+
+      --ok: #15803d;
+      --ok-soft: #f0fdf4;
+      --ok-border: #bbf7d0;
+
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --warn-border: #fde68a;
+
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --danger-border: #fecaca;
+
+      --radius-sm: 6px;
+      --radius: 10px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.14);
+      --max-hub: 1120px;
+      --sidebar-w: 264px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Inter", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    button { font-family: inherit; }
+
+    /* =========================================================================
+       2. 全站頂部深色導覽列（#0f172a）
+       ========================================================================= */
+    .global-header {
+      background: var(--surface-dark);
+      color: #f8fafc;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .global-header-inner {
+      max-width: var(--max-hub);
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+    }
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      cursor: pointer;
+    }
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: #94a3b8;
+    }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .hdr-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.12s;
+      min-height: 36px;
+    }
+    .hdr-btn.secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+    }
+    .hdr-btn.secondary:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+    }
+    .hdr-btn.primary {
+      background: var(--accent);
+      color: #ffffff;
+      border: 1px solid #3b82f6;
+    }
+    .hdr-btn.primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    /* =========================================================================
+       3. 總目錄首頁視圖（#index）
+       ========================================================================= */
+    .hub-container {
+      max-width: var(--max-hub);
+      margin: 0 auto;
+      padding: 24px 18px 80px;
+    }
+    .hub-hidden { display: none !important; }
+
+    /* 本週關鍵檢核行事曆快覽橫條 */
+    .calendar-strip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .calendar-strip-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .calendar-strip-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .calendar-strip-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .cal-item {
+      appearance: none;
+      text-align: left;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .cal-item:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .cal-date {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .cal-text {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.4;
+    }
+    .cal-ref {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    /* 搜尋列與分類篩選膠囊 */
+    .filter-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .search-box {
+      position: relative;
+      flex: 1 1 260px;
+      max-width: 380px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 9px 14px 9px 36px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 14px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 14px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+    .cat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .cat-pill {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-secondary);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .cat-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .cat-pill.active {
+      background: var(--surface-dark);
+      color: #ffffff;
+      border-color: var(--surface-dark);
+    }
+
+    /* 10 則新聞雙欄卡片網格 */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .news-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.16s, transform 0.16s, box-shadow 0.16s;
+      cursor: pointer;
+    }
+    .news-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+    }
+    .card-top-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .card-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .num-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 800;
+      background: var(--surface-dark);
+      color: #ffffff;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .cat-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+    .cat-badge.reg { background: var(--danger-soft); color: var(--danger); border-color: var(--danger-border); }
+    .cat-badge.mac { background: var(--warn-soft); color: var(--warn); border-color: var(--warn-border); }
+    .check-date-tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .card-headline {
+      margin: 0;
+      font-size: 16.5px;
+      line-height: 1.45;
+      color: var(--text);
+      font-weight: 800;
+    }
+    .card-takeaway {
+      margin: 0;
+      font-size: 13.8px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+    .card-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .verdict-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--surface-muted);
+      color: var(--text);
+      padding: 3px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    .read-cta {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      color: var(--text-muted);
+    }
+
+    /* =========================================================================
+       4. 文章閱讀器視圖（#news-01 ~ #news-10）：桌機左側目錄 ＋ 右側 6 節正文
+       ========================================================================= */
+    .reader-layout {
+      max-width: var(--max-hub);
+      margin: 0 auto;
+      padding: 20px 18px 88px;
+      display: grid;
+      grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* 桌機左側吸頂總目錄 */
+    .sidebar-toc {
+      position: sticky;
+      top: 76px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      box-shadow: var(--shadow-sm);
+      max-height: calc(100vh - 96px);
+      overflow-y: auto;
+    }
+    .sidebar-back-btn {
+      width: 100%;
+      appearance: none;
+      background: var(--surface-muted);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+      margin-bottom: 10px;
+      transition: all 0.15s;
+    }
+    .sidebar-back-btn:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .sidebar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .sidebar-item {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      line-height: 1.4;
+      transition: all 0.15s;
+    }
+    .sidebar-item:hover {
+      background: var(--surface-muted);
+      color: var(--text);
+    }
+    .sidebar-item.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .sidebar-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      font-weight: 800;
+      opacity: 0.8;
+      flex-shrink: 0;
+    }
+
+    /* 手機端頂部快速切換膠囊列（桌機隱藏） */
+    .mobile-switcher-wrap {
+      display: none;
+      position: sticky;
+      top: 58px;
+      z-index: 32;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 14px;
+    }
+    .mobile-switcher {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .mobile-switcher::-webkit-scrollbar { display: none; }
+    .m-pill {
+      flex: 0 0 auto;
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-muted);
+      color: var(--text-secondary);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .m-pill.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    .m-pill.home {
+      background: var(--surface-dark);
+      color: #ffffff;
+      border-color: var(--surface-dark);
+    }
+
+    /* =========================================================================
+       5. 文章內部 6 節精簡結構樣式
+       ========================================================================= */
+    .article-main {
+      min-width: 0;
+    }
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--warn-soft);
+      color: var(--warn);
+      border: 1px solid var(--warn-border);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .status-pill::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--warn);
+      flex-shrink: 0;
+    }
+
+    /* 來源分級彈出說明卡 */
+    .grade-popover { position: relative; display: inline-block; }
+    .grade-popover summary {
+      list-style: none;
+      cursor: pointer;
+      user-select: none;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 2px 9px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .grade-popover summary::-webkit-details-marker { display: none; }
+    .grade-popover-body {
+      position: absolute;
+      left: 0;
+      top: calc(100% + 6px);
+      width: min(330px, 86vw);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      box-shadow: var(--shadow-md);
+      z-index: 35;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--text);
+    }
+    .grade-popover-body p { margin: 5px 0; display: flex; gap: 6px; align-items: flex-start; }
+
+    /* 來源角標 */
+    .src-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.4;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--surface-muted);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      vertical-align: 1px;
+      margin-left: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .src-tag.grade-a { background: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
+    .src-tag.grade-b { background: #dcfce7; color: #15803d; border-color: #bbf7d0; }
+    .src-tag.grade-c { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+    .src-tag.claim   { background: #ffedd5; color: #9a3412; border-color: #fed7aa; }
+    .src-tag.calc    { background: #f3e8ff; color: #6b21a8; border-color: #e9d5ff; }
+
+    .article-h1 {
+      font-size: clamp(21px, 3.6vw, 28px);
+      line-height: 1.36;
+      margin: 0 0 12px;
+      letter-spacing: -0.015em;
+    }
+    .methodology-note {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: var(--radius);
+      margin: 0 0 16px;
+    }
+
+    /* 三句話結論 */
+    .tldr-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .tldr-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .tldr-card h2 { margin: 0; font-size: 16.5px; color: var(--accent); }
+    .tldr-hint { font-size: 12px; color: var(--text-muted); }
+    .tldr-card ol { margin: 0; padding-left: 20px; }
+    .tldr-card li { margin-bottom: 8px; }
+    .tldr-card li:last-child { margin-bottom: 0; }
+
+    /* 首屏雙向分流按鈕 */
+    .route-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .route-btn {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      text-decoration: none;
+      padding: 12px 14px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      transition: all 0.15s;
+    }
+    .route-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateY(-1px);
+    }
+    .route-btn strong {
+      font-size: 14.5px;
+      color: var(--accent);
+      display: flex;
+      justify-content: space-between;
+    }
+    .route-btn span { font-size: 12.5px; color: var(--text-secondary); }
+
+    /* 吸頂 6 節文內目錄 */
+    .sticky-toc {
+      position: sticky;
+      top: 60px;
+      z-index: 20;
+      background: rgba(248, 250, 252, 0.94);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin: 0 0 26px;
+      padding: 8px 0;
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .sticky-toc::-webkit-scrollbar { display: none; }
+    .sticky-toc a {
+      flex: 0 0 auto;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .sticky-toc a:hover { border-color: var(--accent); color: var(--accent); }
+    .sticky-toc a.active { background: var(--surface-dark); color: #ffffff; border-color: var(--surface-dark); }
+
+    /* 章節樣式 */
+    section.report-sec {
+      scroll-margin-top: 120px;
+      margin-bottom: 38px;
+    }
+    section.report-sec > h2 {
+      font-size: 19px;
+      margin: 0 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    /* 表格 */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 480px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--surface-muted); font-weight: 700; font-size: 13px; color: var(--text-secondary); }
+    tr:last-child td { border-bottom: none; }
+
+    /* 三欄狀態卡 */
+    .tri-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .tri-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      font-size: 13.8px;
+      box-shadow: var(--shadow-sm);
+    }
+    .tri-card.ok     { border-top-color: var(--ok); }
+    .tri-card.warn   { border-top-color: var(--warn); }
+    .tri-card.danger { border-top-color: var(--danger); }
+    .tri-card h3 { margin: 0 0 8px; font-size: 14.5px; }
+    .tri-card.ok h3     { color: var(--ok); }
+    .tri-card.warn h3   { color: var(--warn); }
+    .tri-card.danger h3 { color: var(--danger); }
+    .tri-card ul { margin: 0; padding-left: 17px; }
+    .tri-card li { margin-bottom: 6px; }
+    .tri-card li:last-child { margin-bottom: 0; }
+
+    /* SVG 圖表容器 */
+    .figure-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin: 14px 0 0;
+      box-shadow: var(--shadow-sm);
+    }
+    .figure-title { font-size: 14px; font-weight: 700; margin: 0 0 10px; color: var(--text); }
+    .svg-wrap { width: 100%; overflow-x: auto; }
+    .svg-wrap svg { display: block; width: 100%; min-width: 560px; height: auto; }
+
+    /* 折疊原文引述與附錄 */
+    .quote-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin: 12px 0 14px;
+      overflow: hidden;
+    }
+    .quote-box summary {
+      cursor: pointer;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      background: var(--surface-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      list-style: none;
+      user-select: none;
+    }
+    .quote-box summary::-webkit-details-marker { display: none; }
+    .quote-box summary::after { content: "展開 ▾"; font-size: 12px; color: var(--accent); flex-shrink: 0; }
+    .quote-box[open] summary::after { content: "收合 ▴"; }
+    .quote-ref {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-left: 6px;
+    }
+    .quote-content { padding: 13px 15px; border-top: 1px solid var(--border); font-size: 13.8px; }
+    .quote-en {
+      margin: 0 0 8px;
+      padding: 8px 12px;
+      background: #f8fafc;
+      border-left: 3px solid var(--accent);
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      color: #1e293b;
+    }
+    .quote-zh { margin: 0; color: var(--text-secondary); }
+
+    /* 第 3 節：數據視覺化（橫條圖／指標卡）與垂直時間軸 */
+    .bar-chart {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .bar-row { margin-bottom: 11px; }
+    .bar-row:last-child { margin-bottom: 0; }
+    .bar-label { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px; gap: 8px; }
+    .bar-track { height: 12px; background: var(--surface-muted); border-radius: 6px; overflow: hidden; }
+    .bar-fill { height: 100%; min-width: 4px; border-radius: 6px; background: var(--accent); }
+    .bar-fill.ok { background: var(--ok); }
+    .bar-fill.warn { background: var(--warn); }
+    .bar-fill.danger { background: var(--danger); }
+
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .m-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .m-card span { display: block; font-size: 12px; color: var(--text-muted); }
+    .m-card strong { font-size: 17px; color: var(--text); }
+
+    .timeline-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+    .milestone-list {
+      list-style: none;
+      margin: 0;
+      padding: 0 0 0 18px;
+      border-left: 2px solid var(--border-strong);
+    }
+    .milestone-list li { position: relative; padding-bottom: 12px; font-size: 14px; }
+    .milestone-list li:last-child { padding-bottom: 0; }
+    .milestone-list li::before {
+      content: "";
+      position: absolute;
+      left: -25px;
+      top: 6px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--surface);
+    }
+
+    /* 深色 3 欄市場定性卡 */
+    .market-verdict {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      background: var(--surface-dark);
+      color: #f8fafc;
+      padding: 16px 18px;
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+    }
+    .market-verdict div span { display: block; font-size: 12px; color: #94a3b8; margin-bottom: 3px; }
+    .market-verdict div strong { font-size: 14.5px; color: #fde68a; line-height: 1.4; }
+
+    /* 文末上一則／總目錄／下一則導覽 */
+    .article-pager {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 10px;
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+    .pager-btn {
+      appearance: none;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .pager-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .pager-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .pager-btn.next { text-align: right; }
+    .pager-btn.prev { text-align: left; }
+
+    /* =========================================================================
+       6. 跨裝置行內名詞 Tooltip 與 Toast 通知
+       ========================================================================= */
+    .term-btn {
+      appearance: none;
+      background: none;
+      border: none;
+      padding: 0 2px;
+      font: inherit;
+      font-weight: 600;
+      color: var(--accent);
+      border-bottom: 1.5px dashed var(--accent);
+      cursor: help;
+    }
+    .term-btn:hover { background: var(--accent-soft); border-radius: 3px; }
+
+    .term-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.42);
+      z-index: 49;
+    }
+    .term-popover {
+      display: none;
+      position: fixed;
+      z-index: 50;
+      width: 320px;
+      max-width: calc(100vw - 24px);
+      background: var(--surface-dark);
+      color: #f8fafc;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.34);
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+    .term-popover.is-open { display: block; }
+    .term-popover-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+    }
+    .term-title { font-weight: 700; color: #93c5fd; font-size: 14px; }
+    .term-close {
+      background: rgba(255, 255, 255, 0.12);
+      border: none;
+      color: #e2e8f0;
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .toast-msg {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 60;
+      background: var(--surface-dark);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .toast-msg.show { opacity: 1; transform: translateY(0); }
+
+    /* =========================================================================
+       7. 響應式斷點
+       ========================================================================= */
+    @media (max-width: 920px) {
+      .calendar-grid { grid-template-columns: repeat(2, 1fr); }
+      .reader-layout { grid-template-columns: 1fr; padding-top: 14px; }
+      .sidebar-toc { display: none; }
+      .mobile-switcher-wrap { display: block; }
+      .sticky-toc { top: 106px; }
+    }
+    @media (max-width: 720px) {
+      .cards-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .calendar-grid,
+      .route-grid,
+      .tri-grid,
+      .metrics-strip,
+      .market-verdict { grid-template-columns: 1fr; }
+      .article-pager { grid-template-columns: 1fr; }
+      .pager-btn.prev, .pager-btn.next { text-align: center; }
+
+      /* 手機端 Tooltip 自動切換為底部固定抽屜 */
+      .term-popover.is-open {
+        left: 12px !important;
+        right: 12px !important;
+        top: auto !important;
+        bottom: 16px !important;
+        width: auto;
+        max-width: none;
+        padding: 16px 18px;
+        border-radius: 14px;
+      }
+      .term-backdrop.is-open { display: block; }
+    }
+  </style>
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<div style="background:#ffffff;border-bottom:1px solid #e2e8f0;padding:6px 16px;font:14px/1.6 'Noto Sans TC','Microsoft JhengHei',sans-serif"><a href="../../category.html?cat=news-analysis" style="color:#1d4ed8;text-decoration:none">← 新聞解析</a></div>
+
+  <!-- ==================== 全站頂部導覽列 ==================== -->
+  <header class="global-header">
+    <div class="global-header-inner">
+      <div class="brand-block" id="brandHomeBtn" role="button" tabindex="0" title="回到總目錄">
+        <span class="brand-title">每日十則重點新聞深度解析｜2026-11-30 盤前版</span>
+        <span class="brand-sub">資料截至 2026-11-30 07:00（台灣時間）｜6 節精簡去重架構</span>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="hdr-btn secondary" id="backToIndexBtn">📑 回到總目錄</button>
+        <button type="button" class="hdr-btn primary" id="downloadHtmlBtn">⬇ 下載完整整合 HTML</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 手機端專用：頂部 10 則新聞快速切換列（僅在文章閱讀視圖顯示） -->
+  <div class="mobile-switcher-wrap hub-hidden" id="mobileSwitcherWrap">
+    <div class="mobile-switcher" id="mobileSwitcher"></div>
+  </div>
+
+  <!-- ==================== 視圖一：總目錄首頁（#index） ==================== -->
+  <section class="hub-container" id="viewIndex">
+    <!-- 本週關鍵檢核行事曆快覽 -->
+    <div class="calendar-strip">
+      <div class="calendar-strip-head">
+        <span class="calendar-strip-title">📅 本週關鍵檢核行事曆快覽</span>
+        <span class="calendar-strip-hint">點擊節點可直接跳轉至對應深度解析</span>
+      </div>
+      <div class="calendar-grid">
+        <button type="button" class="cal-item" data-jump="05">
+          <span class="cal-date">11/30（一）今日</span>
+          <span class="cal-text">台股九合一選後開盤</span>
+          <span class="cal-ref">檢視 #05 外資籌碼與作帳 →</span>
+        </button>
+        <button type="button" class="cal-item" data-jump="02">
+          <span class="cal-date">12/01（二）</span>
+          <span class="cal-text">黃仁勳眾院三委員會閉門質詢</span>
+          <span class="cal-ref">檢視 #02 國會連環質詢 →</span>
+        </button>
+        <button type="button" class="cal-item" data-jump="01">
+          <span class="cal-date">12/03（四）</span>
+          <span class="cal-text">黃仁勳參院銀行委公開聽證</span>
+          <span class="cal-ref">檢視 #01 白宮與國會拉鋸 →</span>
+        </button>
+        <button type="button" class="cal-item" data-jump="06">
+          <span class="cal-date">12/04（五）</span>
+          <span class="cal-text">美國 11 月非農 &amp; 台積電亞利桑那動土</span>
+          <span class="cal-ref">檢視 #06 非農情境 / #03 動土 →</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 搜尋列與分類篩選膠囊 -->
+    <div class="filter-toolbar">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="search" id="searchInput" class="search-input" placeholder="搜尋關鍵字（如：輝達、台積電、非農、博通、HBM...）" aria-label="搜尋十則新聞" value="">
+      </div>
+      <div class="cat-pills" id="catPills"></div>
+    </div>
+
+    <!-- 10 則新聞總目錄卡片網格 -->
+    <div class="cards-grid" id="cardsGrid"></div>
+  </section>
+
+  <!-- ==================== 視圖二：文章閱讀器（#news-01 ~ #news-10） ==================== -->
+  <div class="reader-layout hub-hidden" id="viewReader">
+    <aside class="sidebar-toc" aria-label="十則新聞側邊總目錄">
+      <button type="button" class="sidebar-back-btn" id="sidebarBackBtn">← 返回總目錄</button>
+      <div class="sidebar-list" id="sidebarList"></div>
+    </aside>
+
+    <article class="article-main" id="articleContainer"></article>
+  </div>
+
+  <!-- ==================== 共用浮層：跨裝置名詞 Tooltip 與 Toast ==================== -->
+  <div class="term-backdrop" id="termBackdrop" aria-hidden="true"></div>
+  <div class="term-popover" id="termPopover" role="dialog" aria-modal="false" aria-labelledby="termTitle">
+    <div class="term-popover-head">
+      <span class="term-title" id="termTitle"></span>
+      <button type="button" class="term-close" id="termClose" aria-label="關閉名詞解釋">×</button>
+    </div>
+    <div id="termBody"></div>
+  </div>
+  <div class="toast-msg" id="toastMsg" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =========================================================================
+       完整 10 則新聞資料（2026-11-30 盤前版）＋ 每則專屬靜態 SVG 架構圖
+       ========================================================================= */
+    const REPORTS = [
+      {
+        id: "01",
+        category: "美國監管與國會",
+        catClass: "reg",
+        shortTitle: "白宮談輝達 Blackwell",
+        nextCheck: "2026-12-03 參院聽證",
+        status: "追蹤中｜下個檢核日：2026-12-03（參院公開聽證）",
+        headline: "白宮經濟顧問：若證實輝達最先進晶片流入中國將收緊管制，但未證實流向且淡化短期衝擊",
+        takeaway: "哈塞特稱「若證實」將收緊管制，但未證實流入事實且淡化短期衝擊。",
+        method: "本則比對白宮國家經濟會議（NEC）主席哈塞特 11/29 CNN 專訪原話與彭博、中央社報導，區分「假設性表態」與「已確認違規」。",
+        tldr: [
+          "<strong>表態屬條件句而非定罪：</strong>哈塞特稱「若確有其事（if it verifies）」絕對會收緊出口管制，但並未證實輝達 <button type='button' class='term-btn' data-term='Blackwell 架構晶片' data-def='輝達最新一代旗艦 AI 運算架構（含 B200、GB200），效能遠超上一代 Hopper，目前受美國出口管制限制禁止輸往中國。'>Blackwell</button> 晶片已流入中國。<span class='src-tag grade-b'>B</span>",
+          "<strong>白宮同時替輝達降溫：</strong>哈塞特強調晶片迭代極快，即便上一代產品外流也只會短期縮小美國領先優勢，且下一代銷售審查會更嚴。<span class='src-tag grade-b'>B</span>",
+          "<strong>政治壓力來自國會跨黨派：</strong>共和黨參議員芮基茲與眾議員麥考爾均在聽證會前放話，明年 1 月新國會就任後恐推動更嚴格立法。<span class='src-tag grade-b'>B</span>"
+        ],
+        myths: [
+          ["「白宮已認定輝達違反出口管制」", "哈塞特全程使用假設語氣（if it verifies），並未證實上海資料中心案屬實。", "官方條件表態"],
+          ["「川普政府將立刻重罰輝達」", "白宮實質上在替復職的黃仁勳緩頰，強調絕大多數晶片銷往美國並淡化短期衝擊。", "行政端降溫、國會端施壓"]
+        ],
+        quoteRef: "CNN State of the Union · 2026-11-29",
+        quoteEn: "If some previous-generation chips were to end up in the wrong hands, the technology is moving so quickly that it's a short-term closing of a big advantage that the U.S. has.",
+        quoteZh: "哈塞特淡化影響：即便部分上一代晶片落入不當人士手中，技術演進極快，僅會短期縮小美國的巨大領先優勢。",
+        scope: {
+          ok: ["白宮維持對黃仁勳領導能力的政治背書。", "現行出口管制未於本週立即加碼新禁令。"],
+          warn: ["下一代先進 AI 晶片銷售審查將趨嚴。", "需觀察 2027 年 1 月新國會跨黨派修法力道。"],
+          danger: ["彭博指控兩家陸企於上海資料中心部署 Blackwell。", "國會鷹派要求追查新加坡轉口與失蹤晶片去向。"]
+        },
+        svgTitle: "圖｜白宮行政降溫 vs. 國會跨黨派施壓拉鋸圖",
+        svg: `<svg viewBox="0 0 720 220" role="img" aria-label="白宮NEC降溫與國會跨黨派施壓拉鋸圖">
+          <rect width="720" height="220" rx="8" fill="#ffffff"/>
+          <rect x="14" y="16" width="230" height="86" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+          <text x="26" y="38" font-size="12" font-weight="700" fill="#15803d">行政端：白宮 NEC（降溫緩衝）</text>
+          <text x="26" y="60" font-size="11.5" fill="#166534">• 條件句表態，未證實流入中國</text>
+          <text x="26" y="80" font-size="11.5" fill="#166534">• 淡化短期衝擊、未立即加碼禁令</text>
+          <rect x="14" y="118" width="230" height="86" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+          <text x="26" y="140" font-size="12" font-weight="700" fill="#b91c1c">立法端：美國國會（跨黨派施壓）</text>
+          <text x="26" y="162" font-size="11.5" fill="#991b1b">• 追查上海案與新加坡轉口鏈</text>
+          <text x="26" y="182" font-size="11.5" fill="#991b1b">• 2027/01 新國會恐推動更嚴立法</text>
+          <path d="M 244 59 C 300 59, 300 95, 360 95" fill="none" stroke="#15803d" stroke-width="2"/>
+          <path d="M 244 161 C 300 161, 300 125, 360 125" fill="none" stroke="#b91c1c" stroke-width="2" stroke-dasharray="5 3"/>
+          <rect x="366" y="28" width="340" height="164" rx="8" fill="#f8fafc" stroke="#1d4ed8" stroke-width="1.6"/>
+          <rect x="366" y="28" width="340" height="32" rx="8" fill="#eff6ff"/>
+          <text x="380" y="49" font-size="13" font-weight="700" fill="#1d4ed8">市場與供應鏈傳導結果</text>
+          <rect x="380" y="72" width="312" height="48" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+          <text x="392" y="92" font-size="12" font-weight="700" fill="#0f172a">1. 輝達鏈短線波動（盤中一度跌約 2%）</text>
+          <text x="392" y="110" font-size="11" fill="#475569">聽證會前獲利了結與政治雜訊干擾升高</text>
+          <rect x="380" y="130" width="312" height="48" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+          <text x="392" y="150" font-size="12" font-weight="700" fill="#0f172a">2. 資金防禦輪動（博通 &amp; 台積電 ADR 走強）</text>
+          <text x="392" y="168" font-size="11" fill="#475569">資金轉進客製化 ASIC 與晶圓代工，未撤出 AI</text>
+        </svg>`,
+        metrics: [
+          ["白宮立場", "條件句／未定罪"],
+          ["輝達盤中反應", "一度回檔約 2%"],
+          ["資金避風港", "博通 & 台積電 ADR"]
+        ],
+        timeline: [
+          "<strong>2026-11-24：</strong>黃仁勳重掌輝達執行長，台股單日大漲逾 3,300 點。",
+          "<strong>2026-11-29：</strong>哈塞特上 CNN 表態「若證實則收緊」，同步淡化短期衝擊。",
+          "<strong>2026-12-01～03：</strong>黃仁勳赴眾院閉門質詢與參院銀行委員會公開作證。",
+          "<strong>2027-01：</strong>美國新一屆國會就任，觀察跨黨派修法力道。"
+        ],
+        market: {
+          horizon: "短線事件波動（本週聽證會）",
+          impact: "輝達供應鏈（台積電、鴻海、廣達）",
+          verdict: "基本面未變／政治雜訊主導",
+          rows: [
+            ["美股反應", "Blackwell 上海案消息傳出時輝達盤中一度回檔約 2%，博通與台積電 ADR 逆勢走強。", "資金偏向分散至客製化 ASIC 與晶圓代工。"],
+            ["台股觀察", "11/30 開盤須留意輝達鏈是否因聽證會不確定性出現獲利了結。", "觀察外資期現貨是否同步避險。"]
+          ]
+        },
+        watch: [
+          ["2026-12-03", "參院銀行委員會公開聽證", "是否揭露具體走私數量或點名特定轉口商。"],
+          ["2027-01", "美國新一屆國會就任", "觀察跨黨派是否提出新一輪 AI 晶片出口管制法案。"]
+        ],
+        sources: "中央社（2026-11-30）、Bloomberg News、AP / MPR News（2026-11-29）。"
+      },
+      {
+        id: "02",
+        category: "美國監管與國會",
+        catClass: "reg",
+        shortTitle: "黃仁勳國會聽證",
+        nextCheck: "2026-12-01 眾院閉門",
+        status: "本週核心催化劑｜12/01 眾院閉門、12/03 參院公開",
+        headline: "黃仁勳本週迎美國國會連環質詢：聚焦新加坡轉口、資訊外洩疑雲與出口合規",
+        takeaway: "12/1 眾院三委員會閉門質詢、12/3 參院銀行委公開聽證；聚焦出口管制與新加坡轉口。",
+        method: "彙整衛報（The Guardian）、美聯社與國會議員公開聲明，釐清本週聽證日程與實際質詢焦點。",
+        tldr: [
+          "<strong>兩階段國會行程：</strong>黃仁勳將於 12/1（週二）出席眾議院三個委員會閉門文字訪談，12/3（週四）出席參議院銀行委員會公開聽證。<span class='src-tag grade-b'>B</span>",
+          "<strong>質詢核心鎖定轉口鏈：</strong>兩黨議員將追問輝達晶片是否透過新加坡及 Megaspeed International 流向中國資料中心，並檢視 <button type='button' class='term-btn' data-term='出口管制 KYC' data-def='Know Your Customer，要求晶片商與系統廠核查代理商與資料中心的最終實際使用者，防範繞道新加坡等地轉口至受限地區。'>出口管制 KYC</button>。<span class='src-tag grade-b'>B</span>",
+          "<strong>GTC 華盛頓大會同週登場：</strong>政治聽證與產品技術大會撞期，短線消息面多空交錯將放大美股與台股 AI 族群振幅。<span class='src-tag grade-b'>B</span>"
+        ],
+        myths: [
+          ["「聽證會將直接裁決輝達違法」", "國會聽證屬調查與政治問責程序，無司法定罪權，但會影響後續立法與商務部執法。", "政治問責程序"],
+          ["「只有民主黨在打黃仁勳」", "共和黨參議員芮基茲與眾議員麥考爾同樣公開質疑國安風險與晶片流向。", "跨黨派鷹派施壓"]
+        ],
+        quoteRef: "House Intelligence Committee / Sen. Ricketts · 2026-11-29",
+        quoteEn: "We need to know what Nvidia has done with regard to export controls, if they've been able to account for the chips that have apparently gone missing here.",
+        quoteZh: "參議員芮基茲表示，國會必須了解輝達在出口管制上的作為，以及能否交代疑似流向不明的晶片去向。",
+        scope: {
+          ok: ["公開聽證有助一次攤開合規機制，消除市場最怕的未知黑箱。", "同週 GTC 華盛頓大會提供基本面與產品路線圖對沖。"],
+          warn: ["閉門質詢內容若遭媒體片段外洩，易引發盤中劇烈洗盤。", "商務部與財政部對黑名單延遲的內部究責恐波及供應鏈審查。"],
+          danger: ["若聽證出現新的確鑿轉口證據，商務部恐被迫追加實體清單。"]
+        },
+        svgTitle: "圖｜本週雙軌事件對撞圖（政治聽證 vs. GTC 華盛頓大會）",
+        svg: `<svg viewBox="0 0 720 220" role="img" aria-label="本週政治聽證與GTC華盛頓大會雙軌對撞架構圖">
+          <rect width="720" height="220" rx="8" fill="#ffffff"/>
+          <rect x="14" y="14" width="336" height="122" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+          <text x="28" y="38" font-size="12.5" font-weight="700" fill="#b91c1c">政治監管線（雜訊與波動源）</text>
+          <text x="28" y="62" font-size="11.5" font-weight="700" fill="#7f1d1d">• 12/01 眾院三委員會閉門訪談（防片段外洩）</text>
+          <text x="28" y="84" font-size="11.5" font-weight="700" fill="#7f1d1d">• 12/03 參院銀行委員會公開聽證（直球對決）</text>
+          <text x="28" y="106" font-size="11.5" fill="#991b1b">• 焦點：新加坡轉口、Megaspeed 與 KYC 追蹤</text>
+          <text x="28" y="124" font-size="11" fill="#b91c1c">權責邊界：無直接司法定罪權，但可施壓 BIS 執法</text>
+          <rect x="370" y="14" width="336" height="122" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+          <text x="384" y="38" font-size="12.5" font-weight="700" fill="#15803d">商業基本面線（多頭對沖源）</text>
+          <text x="384" y="62" font-size="11.5" font-weight="700" fill="#14532d">• 同週登場：輝達 GTC 華盛頓大會</text>
+          <text x="384" y="84" font-size="11.5" fill="#166534">• 釋出次世代產品路線圖與主權 AI 合作</text>
+          <text x="384" y="106" font-size="11.5" fill="#166534">• 搭配美系 CSP 算力資本支出實質需求</text>
+          <text x="384" y="124" font-size="11" fill="#15803d">市場作用：以實質訂單能見度對沖國會政治雜訊</text>
+          <rect x="14" y="152" width="692" height="54" rx="8" fill="#0f172a"/>
+          <text x="360" y="175" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fde68a">盤面傳導：選擇權 IV 放大 ＋ 盤中雙向洗盤 ＋ 防禦資金輪動至 ASIC / 晶圓代工</text>
+          <text x="360" y="195" text-anchor="middle" font-size="11" fill="#94a3b8">事件落地（12/03 會後）須留意選擇權波動率回落（IV Crush）</text>
+        </svg>`,
+        metrics: [
+          ["眾院閉門訪談", "2026-12-01（二）"],
+          ["參院公開聽證", "2026-12-03（四）"],
+          ["同週基本面活動", "GTC 華盛頓大會"]
+        ],
+        timeline: [
+          "<strong>2026-12-01（二）：</strong>眾議院三個委員會閉門文字紀錄訪談（防會後議員片段放話）。",
+          "<strong>2026-12-03（四）：</strong>參議院銀行委員會公開聽證會（全程直播）。",
+          "<strong>2026-12 本週同步：</strong>輝達 GTC 華盛頓大會舉行，與 12/04 美國非農疊加波動。"
+        ],
+        market: {
+          horizon: "1～5 個交易日事件風險",
+          impact: "輝達（NVDA）、費半指數與台股 AI 伺服器權值股",
+          verdict: "高波動事件週／留意選擇權 IV",
+          rows: [
+            ["籌碼結構", "上週因黃仁勳復職大漲後，本週進入聽證會驗證期。", "避免在週二～週四盤中追高，觀察回測支撐力道。"],
+            ["對沖視角", "若輝達因聽證承壓，留意資金是否輪動至客製化 ASIC（博通、世芯、創意）。", "關注族群強弱分歧與 IV 變化。"]
+          ]
+        },
+        watch: [
+          ["2026-12-01", "眾院閉門質詢會後議員受訪", "觀察兩黨議員會後語氣是否緩和或升級。"],
+          ["2026-12-03", "參院銀行委員會直播聽證", "確認黃仁勳對晶片流向追蹤（KYC）的具體承諾。"]
+        ],
+        sources: "The Guardian（2026-11-29）、AP News（2026-11-29）、香港經濟日報（2026-11-29）。"
+      },
+      {
+        id: "03",
+        category: "AI 與半導體",
+        catClass: "ai",
+        shortTitle: "台積電亞利桑那動土",
+        nextCheck: "2026-12-04 Phase 5 動土",
+        status: "追蹤中｜下個檢核日：2026-12-04（Phase 5 動土典禮）",
+        headline: "川普 12/4 出席台積電亞利桑那 Phase 5 動土：2,650 億美元是長期總額，短線先看毛利率稀釋",
+        takeaway: "12/4 動土為南區建廠里程碑，2,650 億美元屬全美 12 廠長期總額；財務端須留意海外廠稀釋毛利率 3%～4%。",
+        method: "核對台積電 10/15 法說會財務指引與白宮行程公告，拆解「2,650 億美元」涵蓋範圍與實際量產時程。",
+        tldr: [
+          "<strong>動土不等於立即貢獻產能：</strong>12/4 典禮為鳳凰城南區專案（Phase 5）建廠里程碑；亞利桑那二廠要到 <strong>2027 年第 3 季</strong>才進入量產。<span class='src-tag grade-b'>B</span>",
+          "<strong>2,650 億美元屬全美 12 座設施總計畫：</strong>包含今年 7 月追加的 1,000 億美元，並非單一 Phase 5 廠區投資額。<span class='src-tag grade-b'>B</span>",
+          "<strong>財務面須留意毛利稀釋：</strong>台積電財務長在 10 月法說已明言，隨美國廠陸續量產，未來數年海外廠對 <button type='button' class='term-btn' data-term='毛利率稀釋' data-def='海外新廠因建廠、人力與折舊成本高於台灣本廠，量產初期會拉低公司整體合併毛利率的財務現象。'>毛利率稀釋</button> 將達 <strong>3%～4%</strong>。<span class='src-tag grade-a'>A</span>"
+        ],
+        myths: [
+          ["「台積電再砸 2,650 億美元蓋新廠」", "2,650 億美元是 2026 年 7 月累計至今的全美總投資框架，涵蓋 12 座設施。", "累計總額，非新增資本支出"],
+          ["「動土將立即解決 AI 晶片缺貨」", "二廠量產須等 2027 Q3，Phase 5 貢獻營收更在數年之後。", "長線地緣政治避險"]
+        ],
+        quoteRef: "TSMC Q3 Earnings Call · 2026-10-15",
+        quoteEn: "Most of our large customers are in the U.S., and they request that TSMC increase capacity. Dilution from overseas fabs should extend to 3% to 4% in the next few years.",
+        quoteZh: "魏哲家表示多數大客戶都在美國並要求擴產；財務長則提醒未來幾年海外廠對毛利率的稀釋幅度將擴大至 3%～4%。",
+        scope: {
+          ok: ["強化與川普政府政治互信，降低關稅與地緣政策風險。", "Q4 營收指引維持 523～543 億美元高檔，短期基本面強勁。"],
+          warn: ["海外建廠與人力成本墊高，毛利率稀釋 3%～4% 為已知逆風。", "美國廠供應鏈在地化進度影響折舊與良率爬坡。"],
+          danger: ["若現場政治喊話要求進一步提前先進製程赴美，恐引發市場對 2027 CapEx 暴增的擔憂。"]
+        },
+        svgTitle: "圖｜台積電美國擴產時間差與毛利率稀釋平衡圖",
+        svg: `<svg viewBox="0 0 720 220" role="img" aria-label="台積電亞利桑那動土時間差與毛利稀釋圖">
+          <rect width="720" height="220" rx="8" fill="#ffffff"/>
+          <rect x="14" y="14" width="390" height="192" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+          <rect x="14" y="14" width="390" height="36" rx="8" fill="#eff6ff"/>
+          <text x="26" y="37" font-size="12.5" font-weight="700" fill="#1d4ed8">全美 12 座設施長期總額：2,650 億美元（含 7 月追加 1,000 億）</text>
+          <rect x="26" y="62" width="366" height="38" rx="6" fill="#ffffff" stroke="#93c5fd"/>
+          <text x="36" y="85" font-size="12" font-weight="700" fill="#0f172a">2026-12-04｜Phase 5 動土典禮（建廠啟動，尚無產出）</text>
+          <rect x="26" y="110" width="366" height="38" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+          <text x="36" y="133" font-size="12" font-weight="700" fill="#334155">2027 Q3｜亞利桑那二廠量產（開始驗證良率與折舊）</text>
+          <rect x="26" y="158" width="366" height="38" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+          <text x="36" y="181" font-size="12" fill="#64748b">數年之後｜Phase 5 完工量產貢獻營收</text>
+          <rect x="424" y="14" width="282" height="90" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+          <text x="438" y="38" font-size="12.5" font-weight="700" fill="#15803d">短線正向：政治與關稅風險降溫</text>
+          <text x="438" y="60" font-size="11.5" fill="#166534">• 強化與川普政府互信，ADR 站上 $353</text>
+          <text x="438" y="80" font-size="11.5" fill="#166534">• 漢唐、帆宣、家登等廠務鏈先享題材</text>
+          <rect x="424" y="116" width="282" height="90" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+          <text x="438" y="140" font-size="12.5" font-weight="700" fill="#b45309">中線逆風：海外廠毛利稀釋 3%～4%</text>
+          <text x="438" y="162" font-size="11.5" fill="#92400e">• 10/15 法說已明言未來數年折舊壓力</text>
+          <text x="438" y="182" font-size="11.5" fill="#92400e">• 留意 2027 年 CapEx 是否超出預期</text>
+        </svg>`,
+        bars: [
+          { label: "全美 12 座設施總投資計畫", val: "2,650 億美元 (100%)", pct: 100, cls: "" },
+          { label: "2026 年 7 月單次追加投資", val: "1,000 億美元 (37.7%)", pct: 37.7, cls: "warn" },
+          { label: "2026 Q4 單季營收指引中位數", val: "約 533 億美元 (20.1%)", pct: 20.1, cls: "ok" }
+        ],
+        timeline: [
+          "<strong>2026-07：</strong>台積電宣布追加 1,000 億美元，全美總投資計畫達 2,650 億美元。",
+          "<strong>2026-10-15：</strong>Q3 法說釋出 Q4 營收 523～543 億美元，預告海外廠稀釋毛利率 3%～4%。",
+          "<strong>2026-12-04：</strong>川普預計與魏哲家出席鳳凰城 Phase 5 動土典禮。",
+          "<strong>2027-Q3：</strong>亞利桑那第二座晶圓廠預計進入量產。"
+        ],
+        market: {
+          horizon: "12/4 政治題材＋中長期折舊評估",
+          impact: "台積電（2330 / TSM）與赴美廠務設備鏈（漢唐、帆宣、家登）",
+          verdict: "廠務設備偏利多／台積電看毛利防守",
+          rows: [
+            ["ADR 表現", "黑五交易日台積電 ADR 上漲近 3%，股價站上 353 美元附近。", "市場目前以正向解讀政治風險緩解。"],
+            ["台股焦點", "12/4 動土前後留意赴美建廠無塵室與廠務工程族群是否有題材買盤。", "留意典禮後是否出現短線利多出盡。"]
+          ]
+        },
+        watch: [
+          ["2026-12-04", "川普與魏哲家同台致詞", "確認是否有新的製程節點承諾或關稅豁免訊息。"],
+          ["2027-01 法說", "2027 年資本支出指引", "檢視美國擴產是否推升全年 CapEx 超出市場預期。"]
+        ],
+        sources: "NeoTeo（2026-11-29）、24/7 Wall St.（2026-11-27）、New York Post / Pluang（2026-11-29）、TSMC Q3 法說紀要。"
+      },
+      {
+        id: "04",
+        category: "AI 與半導體",
+        catClass: "ai",
+        shortTitle: "台積電 A14 與 ADK",
+        nextCheck: "2027-H2 A14 試產",
+        status: "技術追蹤｜A14 預計 2027 H2 試產、2028 H2 量產",
+        headline: "台積電 OIP 展示 AI 設計套件（ADK）：輔助 1.4 奈米實體布線，不取代傳統 PDK 與 EDA",
+        takeaway: "ADK 僅覆蓋「實體布局布線」輔助，不取代 PDK/EDA；A14 維持 2027 下半年試產、2028 下半年量產。",
+        method: "比對台積電慕尼黑歐洲 OIP 研討會技術發布內容與優分析、鉅亨網報導，釐清 AI 代理在晶片設計中的真實邊界。",
+        tldr: [
+          "<strong>ADK 是「補充」而非「取代」：</strong>僅覆蓋電路完成後的 <button type='button' class='term-btn' data-term='實體布局布線' data-def='Physical Implementation，將邏輯電路轉化為實際電晶體擺放（布局）與金屬導線連接（布線）的後段工程，先進製程規則極為繁複。'>實體布局布線</button>，不涉及架構與邏輯設計，也不取代傳統 <button type='button' class='term-btn' data-term='PDK（製程設計套件）' data-def='晶圓代工廠提供給 IC 設計公司的標準技術檔案，內含電晶體模型與製造規則，確保設計出來的晶片真的能製造。'>PDK</button> 與 EDA。<span class='src-tag grade-b'>B</span>",
+          "<strong>解決先進製程複雜度爆炸：</strong>相較 N5，A14 設計規則數增至 <strong>3.6 倍</strong>、標準單元庫達 <strong>4.6 倍</strong>；自然語言即可生成過去耗時數週的參考腳本。<span class='src-tag grade-b'>B</span>",
+          "<strong>A14 時程與效能定錨：</strong>0.9 版 PDK 已就緒，預計 2027 H2 風險試產、2028 H2 量產，較 N2P 同功耗提速 14% 或同速降耗 23%。<span class='src-tag grade-b'>B</span>"
+        ],
+        myths: [
+          ["「AI 代理將取代新思、益華等 EDA 軟體」", "現場正是由 Cadence InnoStack 與 Synopsys Implementation Agent 搭配 ADK 運作，屬生態系綁定。", "強化 EDA 合作與客戶黏性"],
+          ["「ADK 已公布明確商用時間表與 PPA 降幅」", "台積電尚未公布具體性能／功耗／面積（PPA）實測改善數據與商用時程。", "技術展示階段"]
+        ],
+        quoteRef: "TSMC Europe OIP Forum · 2026-11-24",
+        quoteEn: "ADK is not meant to replace traditional Process Design Kits (PDKs), but to complement them by turning accumulated process expertise into AI-usable guidance.",
+        quoteZh: "台積電生態系負責人表示，ADK 並非取代傳統 PDK，而是將多年製程經驗轉化為 AI 可調用的指引，協助縮短開發週期。",
+        scope: {
+          ok: ["A14 0.9 版 PDK 就緒，Cadence 與 Synopsys 完成 Arm Cortex-A725 流程認證。", "台積電同步揭露 A13 衍生節點（預計 2029 下半年量產）。"],
+          warn: ["尚未公布 ADK 商用收費模式與實際縮短 Tape-out 週期數據。", "Siemens EDA 認證仍在推進中。"],
+          danger: ["AI 代理若未經嚴格最終簽核（Sign-off），無法直接取代傳統驗證引擎。"]
+        },
+        svgTitle: "圖｜晶片設計四階段流程與 ADK 作用邊界圖",
+        svg: `<svg viewBox="0 0 720 220" role="img" aria-label="晶片設計流程與ADK作用邊界圖">
+          <rect width="720" height="220" rx="8" fill="#ffffff"/>
+          <rect x="14" y="18" width="184" height="106" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="5 3"/>
+          <text x="26" y="40" font-size="11" font-weight="700" fill="#b91c1c">ADK 不介入</text>
+          <text x="26" y="62" font-size="13" font-weight="700" fill="#0f172a">1. 架構與邏輯設計</text>
+          <text x="26" y="84" font-size="11.5" fill="#475569">• 晶片規格與 RTL 撰寫</text>
+          <text x="26" y="104" font-size="11" fill="#64748b">（客戶團隊主導）</text>
+          <rect x="224" y="18" width="272" height="106" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+          <text x="236" y="40" font-size="11" font-weight="700" fill="#1d4ed8">ADK + EDA AI Agent 協作區</text>
+          <text x="236" y="62" font-size="13" font-weight="700" fill="#1e3a8a">2. 實體實現（布局與布線）</text>
+          <text x="236" y="84" font-size="11.5" fill="#1e40af">• 自然語言快速生成參考腳本</text>
+          <text x="236" y="104" font-size="11.5" fill="#1e40af">• 搭配 Cadence / Synopsys AI 代理</text>
+          <rect x="522" y="18" width="184" height="106" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+          <text x="534" y="40" font-size="11" font-weight="700" fill="#b45309">嚴格驗證不可取代</text>
+          <text x="534" y="62" font-size="13" font-weight="700" fill="#78350f">4. Sign-off 與量產</text>
+          <text x="534" y="84" font-size="11.5" fill="#92400e">• 零容錯物理時序簽核</text>
+          <text x="534" y="104" font-size="11" fill="#b45309">（傳統 EDA 簽核把關）</text>
+          <rect x="224" y="142" width="482" height="62" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+          <text x="238" y="166" font-size="12.5" font-weight="700" fill="#15803d">3. 底層基礎不變：傳統 PDK 規則約束（A14 0.9 版已就緒）</text>
+          <text x="238" y="188" font-size="11.5" fill="#166534">提供 3.6x 設計規則與 4.6x 標準單元庫；ADK 僅轉化製程經驗為 AI 指引，不取代 PDK</text>
+        </svg>`,
+        bars: [
+          { label: "N5 基準（設計規則／單元庫）", val: "1.0x", pct: 21.7, cls: "warn" },
+          { label: "A14 設計規則數量", val: "3.6x（+260%）", pct: 78.3, cls: "" },
+          { label: "A14 標準單元庫規模", val: "4.6x（+360%）", pct: 100, cls: "ok" }
+        ],
+        timeline: [
+          "<strong>2026-11-24：</strong>慕尼黑 OIP 研討會首度展示 ADK 與 A14 0.9 版 PDK。",
+          "<strong>2027-H2：</strong>1.4 奈米級 A14 進入風險試產。",
+          "<strong>2028-H2：</strong>A14 正式量產；<strong>2029-H2：</strong>A13 衍生節點量產。"
+        ],
+        market: {
+          horizon: "中長線護城河強化（2027–2029）",
+          impact: "台積電（2330）、新思（SNPS）、益華（CDNS）",
+          verdict: "強化台積電獨有生態黏性",
+          rows: [
+            ["競爭格局", "ADK 屬台積電獨有製程知識沉澱，客戶導入後轉單至三星或 Intel 門檻更高。", "長線利多台積電市佔率防守。"],
+            ["EDA 族群", "打破「AI 殺死 EDA」疑慮，證明 AI 代理是掛載在現有 EDA 平台上的增值模組。", "中性偏多看待 SNPS / CDNS。"]
+          ]
+        },
+        watch: [
+          ["2027-Q2", "台積電技術論壇（Technology Symposium）", "觀察是否公布 ADK 實測 PPA 數據與客戶導入案例。"],
+          ["2027-H2", "A14 風險試產良率進度", "驗證第二代奈米片與 NanoFlex Pro 架構量產能力。"]
+        ],
+        sources: "優分析／鉅亨網（2026-11-29）、BigGo Finance（2026-11-28）、歐洲 OIP 研討會紀錄。"
+      },
+      {
+        id: "05",
+        category: "台美盤勢與總經",
+        catClass: "mac",
+        shortTitle: "台股選後與外資籌碼",
+        nextCheck: "2026-11-30 今日開盤",
+        status: "今日盤面焦點｜2026-11-30 九合一選後首交易日",
+        headline: "台股 11/30 九合一選後開盤：歷史 20 日勝率 7 成，但須直面外資年內賣超近 3.5 兆壓力",
+        takeaway: "選後 20/60 日上漲機率約 70%，但外資年內已提款近 3.5 兆元，12 月作帳與外資回補力道是關鍵。",
+        method: "綜合 BigGo Finance、法人董事長觀點與證交所籌碼統計，將「選後慶祝行情」放回外資提款與萬點修正的大背景檢核。",
+        tldr: [
+          "<strong>歷史統計非必漲保證：</strong>過去選後 20 日與 60 日台股上漲機率約 <strong>70%</strong>，但仍有 30% 下跌情境，且本波剛經歷萬點修正。<span class='src-tag calc'>統計歸納</span>",
+          "<strong>外資籌碼仍是最大變數：</strong>截至 11/27，外資今年以來累計賣超台股近 <strong>3.5 兆元</strong>（11/25 單日即大賣 1,236.5 億元）。<span class='src-tag grade-a'>A</span>",
+          "<strong>法人策略偏向分批低接、不擴張信用：</strong>富邦、統一投顧看好 12 月集團與投信作帳，但提醒勿過度融資；台積電本益比已因 <button type='button' class='term-btn' data-term='估值壓縮' data-def='企業獲利基本面未明顯惡化，但因資金撤出或利率走高，導致市場給予的本益比倍數下修、進而壓低股價的現象。'>估值壓縮</button> 回落至約 22 倍。<span class='src-tag claim'>法人觀點</span>"
+        ],
+        myths: [
+          ["「選舉落幕不確定性消除，台股必噴四萬點」", "外資賣壓是否止血取決於美債殖利率、本週非農與黃仁勳聽證，而非單純台灣地方選舉。", "國際盤主導權重遠高於內政"],
+          ["「外資狂賣 3.5 兆代表基本面崩壞」", "多數分析師定調為高基期下的估值壓縮，台積電本益比已回落至約 22 倍。", "估值修正 vs. 籌碼換手"]
+        ],
+        quoteRef: "BigGo Finance / TWSE Data · 2026-11-29",
+        quoteEn: "Foreign investors have pulled nearly NT$3.5 trillion from Taiwan stocks year-to-date through November 27; analysts cite valuation compression rather than weakening fundamentals.",
+        quoteZh: "截至 11/27 外資年內自台股提款近 3.5 兆新台幣；分析師認為主因是估值壓縮而非基本面轉弱。",
+        scope: {
+          ok: ["美股黑五強彈（費半 +4.69%、台積電 ADR +3%）提供 11/30 開盤跳空保護墊。", "12 月進入投信與集團作帳傳統旺季。"],
+          warn: ["11/24 單日暴漲逾 3,300 點後、11/25 即重挫 1,926 點，短線籌碼極不穩定。", "外資尚未出現連續性回補訊號。"],
+          danger: ["若開高後外資趁機倒貨，易形成選後「利多出盡」長黑 K。"]
+        },
+        svgTitle: "圖｜11/30 台股選後開盤多空拉鋸架構圖",
+        svg: `<svg viewBox="0 0 720 210" role="img" aria-label="台股11月30日選後開盤多空拉鋸圖">
+          <rect width="720" height="210" rx="8" fill="#ffffff"/>
+          <rect x="14" y="14" width="234" height="182" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+          <text x="28" y="38" font-size="12.5" font-weight="700" fill="#15803d">多方支撐力道</text>
+          <text x="28" y="66" font-size="11.5" fill="#166534">• 黑五費半 +4.69%、ADR +3%</text>
+          <text x="28" y="92" font-size="11.5" fill="#166534">• 選後 20/60 日歷史勝率 70%</text>
+          <text x="28" y="118" font-size="11.5" fill="#166534">• 12 月投信與集團作帳啟動</text>
+          <text x="28" y="144" font-size="11.5" fill="#166534">• 台積電 P/E 回落至約 22 倍</text>
+          <rect x="276" y="34" width="168" height="142" rx="10" fill="#0f172a" stroke="#1d4ed8" stroke-width="2"/>
+          <text x="360" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#93c5fd">11/30 開盤檢核樞紐</text>
+          <text x="360" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#fde68a">09:30 開盤區間防守</text>
+          <text x="360" y="118" text-anchor="middle" font-size="11" fill="#cbd5e1">防範開高走低隔日沖</text>
+          <text x="360" y="150" text-anchor="middle" font-size="12" font-weight="700" fill="#86efac">盤後外資是否轉買</text>
+          <rect x="472" y="14" width="234" height="182" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+          <text x="486" y="38" font-size="12.5" font-weight="700" fill="#b91c1c">空方籌碼壓力</text>
+          <text x="486" y="66" font-size="11.5" fill="#991b1b">• 外資年內累計賣超近 3.5 兆</text>
+          <text x="486" y="92" font-size="11.5" fill="#991b1b">• 11/25 單日賣超 1,236.5 億</text>
+          <text x="486" y="118" font-size="11.5" fill="#991b1b">• 前週 +3,300/-1,926 洗盤</text>
+          <text x="486" y="144" font-size="11.5" fill="#991b1b">• 黃仁勳聽證與 12/4 非農變數</text>
+        </svg>`,
+        bars: [
+          { label: "歷屆選後 20/60 日上漲機率", val: "約 70%", pct: 70, cls: "ok" },
+          { label: "11/24（大漲逾 3,300 點）外資仍賣超", val: "503.9 億元", pct: 40.8, cls: "warn" },
+          { label: "11/25（重挫 1,926 點）外資單日大賣", val: "1,236.5 億元", pct: 100, cls: "danger" }
+        ],
+        timeline: [
+          "<strong>2026-11-24：</strong>黃仁勳復職激勵加權大漲逾 3,300 點，外資仍逆勢賣超 503.9 億元。",
+          "<strong>2026-11-25：</strong>大盤重挫逾 1,900 點，外資單日大賣 1,236.5 億元。",
+          "<strong>2026-11-30：</strong>九合一選後開盤，迎來 12 月作帳與國際事件雙重考驗。"
+        ],
+        market: {
+          horizon: "11/30 當日開盤～12 月作帳行情",
+          impact: "加權指數、台積電（2330）、聯發科（2454）及超跌 AI 供應鏈",
+          verdict: "開高勿追／盯緊外資現貨買賣超",
+          rows: [
+            ["當沖／短線", "11/30 早盤反應美股黑五與費半大漲，觀察 09:30 後是否守穩開盤區間。", "防範開高走低隔日沖出貨。"],
+            ["波段配置", "法人建議週一至週三逢拉回分批承接，避開高融資標的。", "關注 12 月投信連買股與外資止賣訊號。"]
+          ]
+        },
+        watch: [
+          ["2026-11-30 盤後", "三大法人買賣超", "檢視外資是否由連賣轉為實質回補。"],
+          ["2026-12-04", "美國非農就業報告", "決定 12 月 Fed 降息預期與外資年底動向。"]
+        ],
+        sources: "BigGo Finance（2026-11-29）、Focus Taiwan / 中央社（2026-11-25）、Gate.tr（2026-11-28）、證交所籌碼統計。"
+      },
+      {
+        id: "06",
+        category: "台美盤勢與總經",
+        catClass: "mac",
+        shortTitle: "美股黑五與非農週",
+        nextCheck: "2026-12-04 非農報告",
+        status: "本週總經核心｜2026-12-04 公布 11 月非農",
+        headline: "美股感恩節週飆漲 5.6% 後迎考驗：12/4 非農報告將定調聯準會 12 月議息路徑",
+        takeaway: "費半黑五單日漲 4.69%，本週五（12/4）公布 12 月降息前最後一份非農（市場預期新增降至 9 萬人）。",
+        method: "彙整香港電台（RTHK）、香港經濟日報與市場共識數據，標記本週每日總經數據發布時間與市場預期基準。",
+        tldr: [
+          "<strong>上週量縮強彈：</strong>感恩節 3.5 個交易日內，道瓊漲 <strong>5.5%</strong>、標普漲 <strong>5.6%</strong>、那指飆近 <strong>6.7%</strong>，費半於黑五單日大漲 <strong>4.69%</strong>。<span class='src-tag grade-b'>B</span>",
+          "<strong>12 月議息前最後一份非農：</strong>市場共識預期 11 月 <button type='button' class='term-btn' data-term='非農就業報告（NFP）' data-def='美國勞工統計局每月第一個週五發布的非農業部門新增就業與失業率報告，是聯準會決定 12 月是否降息的最核心依據。'>非農就業報告</button> 新增就業將由前值 16.5 萬人降至 <strong>9 萬人</strong>，失業率維持 <strong>4.1%</strong>。<span class='src-tag grade-b'>B</span>",
+          "<strong>科技大會與總經撞期：</strong>除總經數據外，本週還有輝達 GTC、亞馬遜 AWS 技術大會與特斯拉股東會，單一類股輪動將加劇。<span class='src-tag grade-b'>B</span>"
+        ],
+        myths: [
+          ["「黑五大漲代表多頭已全面無阻」", "感恩節半日市成交量偏低，機構資金週一（11/30）歸隊後的真實量能才具代表性。", "低量反彈需補量確認"],
+          ["「非農數據越差對股市越好」", "若新增就業遠低於 9 萬人且失業率跳升，市場會從『期待降息』轉為『擔憂衰退』。", "防範過冷引發衰退交易"]
+        ],
+        quoteRef: "RTHK Market Preview · 2026-11-30",
+        quoteEn: "Markets expect November nonfarm payrolls to slow from 165,000 to 90,000, with the unemployment rate holding steady at 4.1% ahead of the December FOMC meeting.",
+        quoteZh: "市場預期 11 月非農新增職位將由 16.5 萬減至 9 萬，失業率維持 4.1%，為 12 月聯準會議息前最重要依據。",
+        scope: {
+          ok: ["標普與那指技術面迅速收復失土，市場風險偏好回溫。", "亞馬遜 AWS 與輝達 GTC 預期釋出新一代 AI 雲端需求訊號。"],
+          warn: ["週二 ISM 製造業與 JOLTS、週三 ADP 就業將提前牽動美債殖利率。", "週五非農若大幅高於預期，將打擊 12 月降息機率。"],
+          danger: ["上週漲幅過急，本週任何總經數據意外都可能觸發程式化獲利回吐。"]
+        },
+        svgTitle: "圖｜11 月非農新增就業三種情境光譜圖（共識 9 萬 vs. 前值 16.5 萬）",
+        svg: `<svg viewBox="0 0 720 220" role="img" aria-label="11月非農新增就業三情境光譜圖">
+          <rect width="720" height="220" rx="8" fill="#ffffff"/>
+          <rect x="260" y="10" width="132" height="22" rx="11" fill="#1d4ed8"/>
+          <text x="326" y="25" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">本次共識：9 萬人</text>
+          <rect x="520" y="10" width="128" height="22" rx="11" fill="#475569"/>
+          <text x="584" y="25" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">前值：16.5 萬人</text>
+          <rect x="16" y="46" width="175" height="30" rx="4" fill="#fee2e2" stroke="#dc2626"/>
+          <text x="103" y="65" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c">過冷（&lt; 5 萬）</text>
+          <rect x="191" y="46" width="90" height="30" fill="#f1f5f9" stroke="#cbd5e1"/>
+          <rect x="281" y="46" width="118" height="30" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+          <text x="340" y="65" text-anchor="middle" font-size="11.5" font-weight="700" fill="#15803d">8–11 萬 最佳</text>
+          <rect x="399" y="46" width="130" height="30" fill="#f1f5f9" stroke="#cbd5e1"/>
+          <rect x="529" y="46" width="175" height="30" rx="4" fill="#fef3c7" stroke="#d97706"/>
+          <text x="616" y="65" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b45309">過熱（&gt; 15 萬）</text>
+          <rect x="16" y="94" width="218" height="110" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+          <text x="28" y="118" font-size="12" font-weight="700" fill="#b91c1c">情境 A｜衰退交易</text>
+          <text x="28" y="140" font-size="11.5" fill="#991b1b">• 擔憂就業失速、資金避險</text>
+          <text x="28" y="160" font-size="11.5" fill="#991b1b">• 高估值科技股承壓</text>
+          <text x="28" y="180" font-size="11.5" fill="#991b1b">• 防禦股與美債勝出</text>
+          <rect x="251" y="94" width="218" height="110" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+          <text x="263" y="118" font-size="12" font-weight="700" fill="#15803d">情境 B｜金髮女孩區間</text>
+          <text x="263" y="140" font-size="11.5" fill="#166534">• 搭配失業率維持 4.1%</text>
+          <text x="263" y="160" font-size="11.5" fill="#166534">• 軟著陸＋12 月降息穩固</text>
+          <text x="263" y="180" font-size="11.5" font-weight="700" fill="#15803d">• 最利多科技股與台股權值</text>
+          <rect x="486" y="94" width="218" height="110" rx="8" fill="#fffbeb" stroke="#fcd34d"/>
+          <text x="498" y="118" font-size="12" font-weight="700" fill="#b45309">情境 C｜降息預期降溫</text>
+          <text x="498" y="140" font-size="11.5" fill="#92400e">• 勞動市場依舊緊繃</text>
+          <text x="498" y="160" font-size="11.5" fill="#92400e">• 美債殖利率與美元反彈</text>
+          <text x="498" y="180" font-size="11.5" fill="#92400e">• 成長股面臨估值回檔</text>
+        </svg>`,
+        bars: [
+          { label: "那斯達克指數（感恩節週）", val: "+6.70%", pct: 100, cls: "" },
+          { label: "標普 500 指數（感恩節週）", val: "+5.60%", pct: 83.6, cls: "" },
+          { label: "道瓊工業指數（感恩節週）", val: "+5.50%", pct: 82.1, cls: "" },
+          { label: "費城半導體指數（黑五單日）", val: "+4.69%", pct: 70.0, cls: "ok" }
+        ],
+        timeline: [
+          "<strong>2026-12-01（二）：</strong>美國 ISM 製造業指數、JOLTS 職位空缺數。",
+          "<strong>2026-12-02（三）：</strong>ADP 小非農就業報告。",
+          "<strong>2026-12-04（五）21:30：</strong>11 月官方非農就業數據與失業率公布。"
+        ],
+        market: {
+          horizon: "11/30～12/04 全週",
+          impact: "美債殖利率、美元指數、費半與台股科技權值",
+          verdict: "週五非農前偏向區間震盪",
+          rows: [
+            ["基準線判斷", "非農落在 8～11 萬人＋失業率 4.1% 屬『金髮女孩』最利多股市區間。", "過熱（>15萬）或過冷（<5萬）皆易震盪。"],
+            ["關聯事件", "AWS 大會關注雲端巨頭自研晶片（Trainium/Graviton）資本支出訊號。", "連動台股 AI 伺服器與矽智財。"]
+          ]
+        },
+        watch: [
+          ["2026-12-01", "ISM 與 JOLTS 數據", "觀察製造業景氣與勞動市場降溫斜率。"],
+          ["2026-12-04 21:30", "11 月非農與失業率", "直接定調 12 月 FOMC 利率決議預期。"]
+        ],
+        sources: "香港電台 RTHK（2026-11-30）、香港經濟日報（2026-11-29）、CMoney（2026-11-29）。"
+      },
+      {
+        id: "07",
+        category: "AI 與半導體",
+        catClass: "ai",
+        shortTitle: "鎧俠攜輝達測快閃",
+        nextCheck: "2027-Q4 GP2 樣品",
+        status: "技術驗證期｜GP2 樣品預計 2027 年底交付",
+        headline: "鎧俠攜手輝達測試 NAND Flash 擴充 AI 記憶體：瞄準 HBM 成本痛點，但商用尚早",
+        takeaway: "目標以高容量快閃記憶體分擔 HBM 成本，但仍處測試階段，GP2 評估樣品要到 2027 年底才交付。",
+        method: "比對 Motley Fool、KuCoin News 與鎧俠／SanDisk 產品路線圖，區分「實驗室測試」與「量產替代 HBM」。",
+        tldr: [
+          "<strong>核心訴求是分擔 HBM 高成本：</strong>鎧俠與輝達正測試讓 GPU 直接存取高容量 NAND Flash（容量達現有方案 <strong>80 倍以上</strong>），處理約 <strong>2 兆筆</strong>向量資料庫。<span class='src-tag grade-b'>B</span>",
+          "<strong>尚處早期測試、沒有效能承諾：</strong>鎧俠尚未公布單顆 GPU 可存取的快閃容量、延遲速度或具體商用時程。<span class='src-tag grade-b'>B</span>",
+          "<strong>樣品最快 2027 年底才出爐：</strong>針對 GPU 最佳化的 GP2 系列 <button type='button' class='term-btn' data-term='HBM vs. eSSD' data-def='HBM 具備極低延遲與超高頻寬，是 AI 訓練不可取代的核心層；企業級 SSD（eSSD）容量大、成本低但延遲較高，本次定位為推理溫／冷資料擴充層，兩者屬上下互補而非取代。'>eSSD</button>（逾 1,800 萬 IOPS）評估樣品預計 <strong>2027 年底</strong>才交付特定客戶。<span class='src-tag grade-b'>B</span>"
+        ],
+        myths: [
+          ["「NAND Flash 即將取代韓國 HBM」", "NAND 延遲遠高於 HBM，定位是『AI 推理冷／溫資料擴充層』，無法取代訓練端 HBM。", "互補架構，非直接取代"],
+          ["「2027 年將立即貢獻鎧俠與 SanDisk 大量營收」", "2027 年底僅為『特定客戶評估樣品』，真正放量貢獻財報須待 2028 年後。", "遠期技術題材"]
+        ],
+        quoteRef: "The Motley Fool / Kioxia Report · 2026-11-28",
+        quoteEn: "Kioxia hasn't said how much flash each GPU can reach, how fast it responds, or when a product could follow. Evaluation samples of its separate GP2 drive are set to reach select customers by the end of 2027.",
+        quoteZh: "鎧俠尚未說明單顆 GPU 可觸及的快閃容量、響應速度或量產時程；GP2 評估樣品預計 2027 年底才提供給特定客戶。",
+        scope: {
+          ok: ["日經與美股記憶體族群（Kioxia、SanDisk）受消息激勵，黑五 SanDisk 勁揚逾 6%。", "確認 AI 推理時代對高速企業級 SSD（eSSD）的長期剛需。"],
+          warn: ["物理延遲瓶頸尚未公布實測數據，能否大規模導入仍待驗證。", "SK 海力士與三星同樣具備企業級 NAND 產能，並非鎧俠獨佔。"],
+          danger: ["短線股價若因『取代 HBM』誤解而急漲，易面臨基本面時間差修正。"]
+        },
+        svgTitle: "圖｜AI 記憶體金字塔階層與 GPU 直連 NAND 互補邊界",
+        svg: `<svg viewBox="0 0 720 225" role="img" aria-label="AI記憶體階層金字塔圖">
+          <rect width="720" height="225" rx="8" fill="#ffffff"/>
+          <rect x="14" y="14" width="466" height="58" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+          <text x="28" y="37" font-size="12.5" font-weight="700" fill="#15803d">第一層｜GPU ＋ HBM（高頻寬記憶體）〔不可取代〕</text>
+          <text x="28" y="58" font-size="11.5" fill="#166534">極低延遲、高單位成本；AI 模型訓練與即時推論權重核心</text>
+          <rect x="14" y="82" width="466" height="50" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4"/>
+          <text x="28" y="103" font-size="12.5" font-weight="700" fill="#334155">第二層｜系統 DRAM（中繼緩衝層）</text>
+          <text x="28" y="122" font-size="11.5" fill="#475569">承接 CPU 與 GPU 之間的中速資料交換與批次快取</text>
+          <rect x="14" y="142" width="466" height="68" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+          <text x="28" y="165" font-size="12.5" font-weight="700" fill="#1d4ed8">第三層｜GPU Direct NAND / GP2 eSSD（本次測試）</text>
+          <text x="28" y="185" font-size="11.5" fill="#1e40af">容量 80x+、2 兆筆向量資料庫、1,800 萬+ IOPS（2027 底才出樣品）</text>
+          <text x="28" y="202" font-size="10.5" fill="#475569">定位：AI 推理冷／溫資料擴充層，分擔昂貴 HBM 容量壓力</text>
+          <rect x="498" y="14" width="208" height="196" rx="8" fill="#0f172a"/>
+          <text x="602" y="42" text-anchor="middle" font-size="12.5" font-weight="700" fill="#93c5fd">架構定調</text>
+          <rect x="512" y="58" width="180" height="60" rx="6" fill="rgba(22,163,74,0.22)" stroke="#4ade80"/>
+          <text x="602" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="#86efac">✓ 互補分擔成本</text>
+          <text x="602" y="102" text-anchor="middle" font-size="11" fill="#e2e8f0">承載龐大推理資料庫</text>
+          <rect x="512" y="132" width="180" height="62" rx="6" fill="rgba(220,38,38,0.22)" stroke="#f87171"/>
+          <text x="602" y="155" text-anchor="middle" font-size="12" font-weight="700" fill="#fca5a5">✕ 非取代 HBM</text>
+          <text x="602" y="177" text-anchor="middle" font-size="11" fill="#fde68a">樣品 2027 年底才交付</text>
+        </svg>`,
+        metrics: [
+          ["容量擴充目標", "80 倍以上（2 兆筆向量）"],
+          ["GP2 隨機讀寫", "逾 1,800 萬 IOPS"],
+          ["鎧俠／SanDisk 投資", "逾 310 億美元（日本）"]
+        ],
+        timeline: [
+          "<strong>2026-08：</strong>鎧俠與 SanDisk 宣布在日投資逾 310 億美元擴產。",
+          "<strong>2026-11-28：</strong>傳出與輝達測試 GPU 直連高容量 NAND Flash 架構。",
+          "<strong>2027-Q4：</strong>GP2 系列評估樣品預計交付特定客戶測試。"
+        ],
+        market: {
+          horizon: "短線題材點火／實質營收在 2028+",
+          impact: "鎧俠（285A.T）、SanDisk（SNDK）、台股 NAND 控制 IC（群聯）",
+          verdict: "利多企業級 SSD 敘事／勿當短期業績",
+          rows: [
+            ["美日股反應", "黑五 SanDisk 大漲逾 6%，日股鎧俠受指數調整與 AI 題材雙重推升。", "短線資金動能強，提防時間差修正。"],
+            ["台股連動", "留意群聯（8299）等企業級 SSD 與 AI 儲存方案概念股是否跟進表態。", "區分遠期題材與現貨 NAND 報價。"]
+          ]
+        },
+        watch: [
+          ["2027-Q1", "鎧俠與 SanDisk 法說會", "追蹤企業級 SSD 報價與 AI 伺服器訂單佔比。"],
+          ["2027-Q4", "GP2 樣品交付進度", "驗證輝達次世代平台是否正式納入支援清單。"]
+        ],
+        sources: "The Motley Fool（2026-11-28）、KuCoin News（2026-11-29）、SanDisk Newsroom。"
+      },
+      {
+        id: "08",
+        category: "美國監管與國會",
+        catClass: "reg",
+        shortTitle: "美遠端算力與反蒸餾",
+        nextCheck: "2027-02-17 緩衝屆滿",
+        status: "法規緩衝期｜既有業者 90 天內須申辦執照（2027-02-17）",
+        headline: "美國商務部遠端算力管制與反蒸餾圍堵發酵：納管海外 750 顆 H100 等效門檻，東南亞五國入列",
+        takeaway: "納管海外逾約 750 顆 H100 等效算力之資料中心，既有業者享 90 天申請執照緩衝期。",
+        method: "回溯美國聯邦法規 15 CFR Part 744、路透社與 Taipei Times 報導，拆解新規門檻、緩衝期與對中企 AI 模型的實質延遲。",
+        tldr: [
+          "<strong>堵死「海外租算力」漏洞：</strong>美國商務部新規納管所有位於美國境外、向受限對象提供逾約 <button type='button' class='term-btn' data-term='遠端算力門檻' data-def='依美國聯邦法規 15 CFR Part 744 新規，凡位於美國境外、提供相當於 750 顆輝達 H100 以上算力給受限對象之資料中心安排，均納入出口執照管制。'>750 顆 H100</button> 等效算力的資料中心。<span class='src-tag grade-a'>A</span>",
+          "<strong>東南亞與巴西納入許可清單：</strong>先進晶片出口至馬來西亞、新加坡、印尼、泰國與巴西全面導入執照要求（符合條件之美系 CSP 享豁免）。<span class='src-tag grade-a'>A</span>",
+          "<strong>90 天緩衝期與反蒸餾雙重夾擊：</strong>既有算力商須於 <strong>90 天內</strong>取得執照；配合美方 AI 實驗室 <button type='button' class='term-btn' data-term='反蒸餾（Anti-distillation）' data-def='美系前沿 AI 實驗室採取的技術與條款防護，防止對手透過高頻呼叫 API 收集輸出資料、低成本訓練出能力近似的競品模型。'>反蒸餾</button> 措施，路透指已實質延緩中國 AI 新模型進度。<span class='src-tag grade-b'>B</span>"
+        ],
+        myths: [
+          ["「新規只針對中國本土資料中心」", "新規核心正是打擊中國企業赴馬來西亞、新加坡等地租用海外雲端算力。", "全球長臂管轄"],
+          ["「所有東南亞資料中心建置立刻喊停」", "符合資格的美國雲端巨頭（CSP）仍享豁免，受創最重的是中資與第三方白牌算力租賃商。", "結構性洗牌，美系 CSP 反受惠"]
+        ],
+        quoteRef: "Taipei Times / Reuters · 2026-11-27",
+        quoteEn: "The rule covers computing arrangements at data centres outside the US above a threshold roughly equivalent to 750 of Nvidia's H100 chips. Operators already providing covered computing services have 90 days to obtain licences.",
+        quoteZh: "新規涵蓋美國境外相當於 750 顆 H100 以上算力的資料中心安排；既有營運商須於 90 天內取得出口執照。",
+        scope: {
+          ok: ["符合資格的美國大型雲端業者在東南亞擴建仍保有豁免通道。", "美系前沿模型廠透過反蒸餾技術保護商業護城河。"],
+          warn: ["哈薩克於 11/26 承諾協助俄國 AI 企業，同時建置 20 億美元輝達算力中心，恐成下一個美方執法衝突點。", "伺服器代工廠須強化東南亞出貨的終端客戶 KYC 審查。"],
+          danger: ["未獲執照的海外第三方算力中心面臨斷供與訂單取消風險。"]
+        },
+        svgTitle: "圖｜美國遠端算力管制與反蒸餾雙重圍堵架構圖",
+        svg: `<svg viewBox="0 0 720 225" role="img" aria-label="美國遠端算力與反蒸餾雙重圍堵架構圖">
+          <rect width="720" height="225" rx="8" fill="#ffffff"/>
+          <rect x="14" y="12" width="338" height="68" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+          <text x="28" y="34" font-size="12" font-weight="700" fill="#1d4ed8">防線 1｜硬體遠端算力（15 CFR Part 744）</text>
+          <text x="28" y="56" font-size="11.5" fill="#1e40af">境外逾約 750 顆 H100 門檻即納管｜既有商 90 天緩衝</text>
+          <rect x="368" y="12" width="338" height="68" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+          <text x="382" y="34" font-size="12" font-weight="700" fill="#0f172a">防線 2｜美系實驗室反蒸餾防護</text>
+          <text x="382" y="56" font-size="11.5" fill="#334155">防堵高頻 API 盜取輸出｜實質延緩中國新模型進度</text>
+          <rect x="14" y="96" width="338" height="68" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+          <text x="28" y="118" font-size="12" font-weight="700" fill="#15803d">✓ 綠色豁免通道：合規美系 CSP</text>
+          <text x="28" y="140" font-size="11.5" fill="#166534">微軟、AWS、Google 等東南亞擴建享豁免保護</text>
+          <rect x="368" y="96" width="338" height="68" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+          <text x="382" y="118" font-size="12" font-weight="700" fill="#b91c1c">✕ 紅色攔截審查：中資／第三方白牌</text>
+          <text x="382" y="140" font-size="11.5" fill="#991b1b">馬／新／印／泰／巴西全面導入執照，無照恐斷供</text>
+          <rect x="14" y="176" width="692" height="36" rx="6" fill="#fffbeb" stroke="#d97706" stroke-dasharray="5 3"/>
+          <text x="360" y="199" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b45309">⚠ 新增執法熱點：哈薩克涉俄 AI 合作 ＋ 20 億美元輝達算力中心成中亞潛在衝突點</text>
+        </svg>`,
+        metrics: [
+          ["納管門檻", "約 750 顆 H100 等效"],
+          ["新增執照國", "馬／新／印／泰／巴西"],
+          ["合規緩衝期", "90 天（至 2027-02-17）"]
+        ],
+        timeline: [
+          "<strong>2026-11-19：</strong>美國商務部正式採納遠端算力限制新規（15 CFR Part 744）。",
+          "<strong>2026-11-26：</strong>哈薩克與俄國 AI 合作引發合規摩擦。",
+          "<strong>2027-02-17 前後：</strong>既有海外算力營運商 90 天執照申請緩衝期屆滿。"
+        ],
+        market: {
+          horizon: "90 天合規調整期（2026 Q4～2027 Q1）",
+          impact: "東南亞 AI 伺服器出貨鏈、美系 CSP 供應商（鴻海、廣達、緯穎）",
+          verdict: "利空二線轉口商／利多美系主權與 CSP 鏈",
+          rows: [
+            ["供應鏈影響", "台廠一線 AI 伺服器（鴻海、廣達、緯穎）主要對接美系四大 CSP，受豁免保護，衝擊有限。", "留意二線白牌與中資關聯訂單曝險。"],
+            ["地緣風險", "中亞（哈薩克）與東南亞合規審查將成常態。", "合規與 KYC 成本小幅墊高。"]
+          ]
+        },
+        watch: [
+          ["2027-02-17 前後", "90 天緩衝期屆滿", "觀察商務部核發或駁回海外資料中心執照的實際比例。"],
+          ["持續追蹤", "中亞與東南亞實體清單更新", "是否新增涉俄或涉中轉口資料中心名單。"]
+        ],
+        sources: "Latham & Watkins（2026-11-19）、Taipei Times / Reuters（2026-11-27）、CASRAI（2026-11-27）。"
+      },
+      {
+        id: "09",
+        category: "AI 與半導體",
+        catClass: "ai",
+        shortTitle: "博通客製化 XPU 指引",
+        nextCheck: "下季財報驗證 580 億",
+        status: "基本面追蹤｜關注下一季財報驗證 580 億美元目標",
+        headline: "博通 AI 半導體 Q3 營收年增 221%：客製化 XPU 鎖定 Google／OpenAI／Anthropic，2026 目標 580 億美元",
+        takeaway: "Q3 AI 半導體營收年增 221%，管理層預期 2026 年達 580 億美元；與輝達出口管制爭議形成資金對比。",
+        method: "核對博通最新財報數據與管理層 2026–2028 年 AI 營收展望，對照輝達近期地緣政治雜訊下的資金輪動邏輯。",
+        tldr: [
+          "<strong>客製化晶片（<button type='button' class='term-btn' data-term='XPU / ASIC' data-def='博通為超大規模雲端與模型巨頭量身打造的客製化 AI 運算晶片（ASIC），針對特定推理與內部訓練工作負載最佳化能耗與成本。'>XPU</button>）爆發：</strong>博通 Q3 AI 半導體營收年增 <strong>221%</strong>，客戶涵蓋 Google、OpenAI 與 Anthropic 等一線模型巨頭。<span class='src-tag grade-b'>B</span>",
+          "<strong>三年倍增藍圖：</strong>管理層預期 AI 營收將從 2026 年的 <strong>580 億美元</strong>，一路攀升至 2027 年 <strong>1,150 億美元</strong>與 2028 年 <strong>2,300 億美元</strong>。<span class='src-tag claim'>公司指引</span>",
+          "<strong>成輝達雜訊下的避風港：</strong>當輝達因高層與出口管制新聞回檔時，資金明顯轉向博通（AVGO）與台積電（TSM）承接 AI 算力多頭。<span class='src-tag grade-b'>B</span>"
+        ],
+        myths: [
+          ["「博通 XPU 將全面淘汰輝達 GPU」", "XPU 主攻大型雲端廠特定推理與內部訓練工作負載，與輝達通用 GPU 屬雙軌並進。", "雲端巨頭去單一化策略"],
+          ["「2028 年 2,300 億美元是已簽約保證營收」", "屬管理層基於客戶長期藍圖的預期值，仍高度依賴 CSP 資本支出持續性與先進封裝產能。", "需逐季驗證"]
+        ],
+        quoteRef: "Broadcom Management Outlook · 2026-11-29",
+        quoteEn: "Broadcom's AI semiconductor revenue was up 221% in Q3. Management expects AI revenue of $58 billion in 2026, $115 billion in 2027, and $230 billion in 2028.",
+        quoteZh: "博通第三季 AI 半導體營收大增 221%，管理層預期 AI 營收將於 2026 至 2028 年呈現倍數級躍升。",
+        scope: {
+          ok: ["Anthropic 上市募資與 OpenAI 擴張直接強化博通 XPU 訂單能見度。", "全數由台積電先進製程與 CoWoS 封裝代工，台積電通吃 GPU 與 ASIC。"],
+          warn: ["高度集中於少數超大規模雲端客戶，單一客戶砍單或延期將放大波動。", "估值已反映高成長預期。"],
+          danger: ["若 2027 年 CSP 資本支出增速放緩，2,300 億美元遠期目標恐面臨下修。"]
+        },
+        svgTitle: "圖｜AI 算力雙軌並進架構（輝達 GPU vs. 博通 XPU 雙軌匯流台積電 CoWoS）",
+        svg: `<svg viewBox="0 0 720 220" role="img" aria-label="輝達GPU與博通XPU雙軌匯流台積電CoWoS架構圖">
+          <rect width="720" height="220" rx="8" fill="#ffffff"/>
+          <rect x="14" y="14" width="310" height="92" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+          <text x="28" y="37" font-size="12.5" font-weight="700" fill="#0f172a">通用 GPU 陣營｜輝達（NVDA）</text>
+          <text x="28" y="59" font-size="11.5" fill="#475569">• 汎用訓練與多元負載、CUDA 高黏性</text>
+          <text x="28" y="80" font-size="11" font-weight="700" fill="#b91c1c">• 近日上海案盤中一度 -2%</text>
+          <rect x="396" y="14" width="310" height="92" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+          <text x="410" y="37" font-size="12.5" font-weight="700" fill="#1d4ed8">客製化 XPU 陣營｜博通（AVGO）</text>
+          <text x="410" y="59" font-size="11.5" fill="#1e40af">• 鎖定 Google / OpenAI / Anthropic</text>
+          <text x="410" y="80" font-size="11" font-weight="700" fill="#15803d">• 輝達回檔當日逆勢 +2%（資金避風港）</text>
+          <rect x="330" y="46" width="60" height="24" rx="12" fill="#fffbeb" stroke="#fcd34d"/>
+          <text x="360" y="62" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">蹺蹺板</text>
+          <rect x="14" y="126" width="340" height="80" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+          <text x="28" y="150" font-size="12.5" font-weight="700" fill="#15803d">雙軌通吃底座｜台積電（2330 / TSM）</text>
+          <text x="28" y="172" font-size="11.5" fill="#166534">先進製程 ＋ CoWoS 封裝全數承接 GPU 與 XPU</text>
+          <text x="28" y="192" font-size="11" fill="#15803d">→ 兩大陣營競爭下最確定的晶圓代工贏家</text>
+          <rect x="366" y="126" width="340" height="80" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+          <text x="380" y="150" font-size="12.5" font-weight="700" fill="#1d4ed8">台股高速傳輸外溢受惠</text>
+          <text x="380" y="172" font-size="11.5" fill="#1e40af">800G / 1.6T 交換器（智邦）＋ 高階 CCL（台光電）</text>
+          <text x="380" y="192" font-size="11" fill="#3b82f6">→ XPU 集群互連推升網通與 PCB 上游規格</text>
+        </svg>`,
+        bars: [
+          { label: "2026 年管理層預期 AI 營收", val: "580 億美元 (1.0x)", pct: 25.2, cls: "warn" },
+          { label: "2027 年管理層預期 AI 營收", val: "1,150 億美元 (2.0x)", pct: 50.0, cls: "" },
+          { label: "2028 年管理層預期 AI 營收", val: "2,300 億美元 (4.0x)", pct: 100, cls: "ok" }
+        ],
+        timeline: [
+          "<strong>2026-Q3：</strong>博通 AI 半導體營收年增 221%。",
+          "<strong>2026 全年：</strong>管理層預期 AI 營收達 580 億美元。",
+          "<strong>2027～2028：</strong>預期邁向 1,150 億與 2,300 億美元規模。"
+        ],
+        market: {
+          horizon: "中長線 ASIC 趨勢＋短線資金避風港",
+          impact: "博通（AVGO）、台積電（2330）、智邦、台光電",
+          verdict: "ASIC 趨勢明確／與輝達形成蹺蹺板",
+          rows: [
+            ["盤面觀察", "近日輝達因上海晶片案跌 2% 當日，博通逆勢上漲 2%。", "明確展現資金在 AI 陣營內的防禦性輪動。"],
+            ["台股受惠", "XPU 放量同步帶動高階交換器（800G/1.6T）與銅箔基板升級需求。", "關注網通與 PCB 上游財報。"]
+          ]
+        },
+        watch: [
+          ["下季財報", "AI 營收實際達成率", "檢視單季營收是否穩步對齊全年 580 億美元軌道。"],
+          ["2027-Q1", "台積電 CoWoS 產能分配", "確認博通與輝達在先進封裝產能的消長。"]
+        ],
+        sources: "The Motley Fool（2026-11-29）、Pluang Market News（2026-11-29）。"
+      },
+      {
+        id: "10",
+        category: "美國監管與國會",
+        catClass: "reg",
+        shortTitle: "英港納管 Agentic AI",
+        nextCheck: "2026-12 沙盒啟動",
+        status: "監管落地｜英國 FCA 警告生效、香港 HKMA 啟動沙盒++",
+        headline: "英國 FCA 與香港 HKMA 同步出手：自主 AI 代理若執行交易或信貸，即觸發強制金融執照",
+        takeaway: "自主 AI 代理若涉及執行交易或安排信貸，即觸發強制金融執照，軟體標籤不再是免責護盾。",
+        method: "回溯英國金融行為監管局（FCA）11/24 官方聲明與 Bloomberg 11 月全球監管簡報，釐清 Agentic AI 的合規紅線。",
+        tldr: [
+          "<strong>軟體標籤不再是免責護盾：</strong>英國 FCA 明確警告，只要 <button type='button' class='term-btn' data-term='Agentic AI（代理型 AI）' data-def='能自主拆解目標、跨系統呼叫工具並直接執行下單、轉帳或信貸安排等多步驟金融動作的自主 AI 系統。'>Agentic AI</button> 超越資訊提供、進一步發起交易、移轉資金或安排借貸，即觸發強制金融授權。<span class='src-tag grade-a'>A</span>",
+          "<strong>董事會負最終責任：</strong>香港金管局（HKMA）同步發布 Agentic AI 治理指引，規定董事會與高階主管負最終問責，並導入「AI 監督 AI」防範提示詞注入。<span class='src-tag grade-b'>B</span>",
+          "<strong>監管與沙盒並行：</strong>FCA 啟動 Agentic Policy Sprint，香港推出 GenAI Sandbox++，明確要求合規測試先於大規模商用。<span class='src-tag grade-a'>A</span>"
+        ],
+        myths: [
+          ["「監管機構全面禁止金融業使用 AI 代理」", "FCA 與 HKMA 均明言歡迎創新並提供測試沙盒，核心是『同業務、同監管』，而非一刀切禁止。", "劃定執照邊界，非全面封殺"],
+          ["「只要加註『非投資建議』免責聲明就沒事」", "FCA 強調 LLM 高度擬人化易模糊資訊與受監管建議的界線，除免責聲明外更須具備實質防護與執照。", "實質行為認定原則"]
+        ],
+        quoteRef: "UK FCA Official Guidance · 2026-11-24",
+        quoteEn: "As AI becomes capable of moving beyond providing information to initiating transactions, moving money, arranging borrowing or making investment decisions, firms must understand which activities require authorisation.",
+        quoteZh: "當 AI 從提供資訊跨足到發起交易、移轉資金、安排借貸或做出投資決策時，企業必須釐清哪些行為需要取得監管授權，否則 FCA 將動用干預權。",
+        scope: {
+          ok: ["大型合規金融機構（銀行、券商）既有執照優勢放大。", "合規資安、AI 稽核與「AI 監督 AI」測試工具需求浮現。"],
+          warn: ["未持牌的金融科技新創、社群平台內建 AI 助理面臨高合規成本。", "歐盟同步將 USDC 納入 MiCA 雙重監管，全球數位金融進入強合規期。"],
+          danger: ["無照透過 AI 代理提供實質投顧或自動下單服務的科技商，面臨強制下架與裁罰風險。"]
+        },
+        svgTitle: "圖｜Agentic AI 金融合規紅線圖（安全資訊區 vs. 強制持牌受監管區）",
+        svg: `<svg viewBox="0 0 720 220" role="img" aria-label="Agentic AI 金融合規紅線圖">
+          <rect width="720" height="220" rx="8" fill="#ffffff"/>
+          <rect x="14" y="14" width="286" height="126" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+          <text x="28" y="38" font-size="12.5" font-weight="700" fill="#15803d">安全區｜純資訊整理與分析</text>
+          <text x="28" y="64" font-size="11.5" fill="#166534">• 新聞摘要與公開財報整理</text>
+          <text x="28" y="86" font-size="11.5" fill="#166534">• 市場數據查詢與視覺化分析</text>
+          <text x="28" y="108" font-size="11.5" fill="#166534">• 未涉及資金移動與實質決策執行</text>
+          <line x1="360" y1="14" x2="360" y2="140" stroke="#b91c1c" stroke-width="2.2" stroke-dasharray="5 4"/>
+          <rect x="308" y="54" width="104" height="44" rx="6" fill="#b91c1c"/>
+          <text x="360" y="73" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">合規紅線</text>
+          <text x="360" y="90" text-anchor="middle" font-size="10.5" fill="#fde68a">觸發強制執照</text>
+          <rect x="420" y="14" width="286" height="126" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+          <text x="434" y="38" font-size="12.5" font-weight="700" fill="#b91c1c">受監管區｜自主執行金融行為</text>
+          <text x="434" y="64" font-size="11.5" font-weight="700" fill="#7f1d1d">• 發起交易 / 移轉資金</text>
+          <text x="434" y="86" font-size="11.5" font-weight="700" fill="#7f1d1d">• 安排借貸 / 個人化投資決策</text>
+          <text x="434" y="108" font-size="11" fill="#b91c1c">無照越線即面臨強制下架與裁罰</text>
+          <rect x="14" y="154" width="338" height="52" rx="8" fill="#eff6ff" stroke="#1d4ed8"/>
+          <text x="28" y="176" font-size="12" font-weight="700" fill="#1d4ed8">英國 FCA｜Agentic Policy Sprint</text>
+          <text x="28" y="196" font-size="11" fill="#1e40af">實質行為認定，免責聲明不再是萬靈丹</text>
+          <rect x="368" y="154" width="338" height="52" rx="8" fill="#0f172a"/>
+          <text x="382" y="176" font-size="12" font-weight="700" fill="#93c5fd">香港 HKMA｜GenAI Sandbox++</text>
+          <text x="382" y="196" font-size="11" fill="#fde68a">董事會最終問責 ＋「AI 監督 AI」防提示詞注入</text>
+        </svg>`,
+        metrics: [
+          ["監管原則", "同業務、同監管"],
+          ["問責層級", "董事會與高階主管"],
+          ["歐盟同步", "USDC 納入 MiCA"]
+        ],
+        timeline: [
+          "<strong>2026-11-12：</strong>歐盟 EBA 正式將 USDC 納入 MiCA 雙重監管。",
+          "<strong>2026-11-24：</strong>英國 FCA 發布 Agentic AI 監管紅線與警告。",
+          "<strong>2026-12：</strong>香港 GenAI Sandbox++ 與英國 Agentic Policy Sprint 陸續展開。"
+        ],
+        market: {
+          horizon: "2026 Q4～2027 金融科技合規重塑",
+          impact: "持牌大型銀行／券商、FinTech 與 AI 資安廠商",
+          verdict: "利空無照野蠻生長／利多持牌巨頭與資安",
+          rows: [
+            ["產業影響", "新規直接墊高無照純軟體新創的金融准入門檻。", "持牌大型金控與券商護城河反被加固。"],
+            ["開發者提醒", "面向公眾的 AI 投資工具須嚴格區分『資訊整理』與『代客操作／投顧』紅線。", "合規與防注入設計必須前置。"]
+          ]
+        },
+        watch: [
+          ["2026-12", "FCA Agentic Policy Sprint 啟動", "觀察是否針對 LLM 免責聲明與自動下單訂出明確技術標準。"],
+          ["2027-H1", "亞洲各國金管機構跟進動向", "留意新加坡 MAS 與台灣金管會是否參照香港 HKMA 發布類似指引。"]
+        ],
+        sources: "UK FCA Official Website（2026-11-24）、Bloomberg Professional Services（2026-11-25）、CASRAI（2026-11-24）。"
+      }
+    ];
+
+    /* =========================================================================
+       核心應用程式狀態與渲染控制器
+       ========================================================================= */
+    (function () {
+      "use strict";
+
+      const viewIndex = document.getElementById("viewIndex");
+      const viewReader = document.getElementById("viewReader");
+      const mobileSwitcherWrap = document.getElementById("mobileSwitcherWrap");
+      const mobileSwitcher = document.getElementById("mobileSwitcher");
+      const sidebarList = document.getElementById("sidebarList");
+      const articleContainer = document.getElementById("articleContainer");
+      const cardsGrid = document.getElementById("cardsGrid");
+      const catPills = document.getElementById("catPills");
+      const searchInput = document.getElementById("searchInput");
+
+      let currentCategory = "全部";
+      let currentQuery = "";
+      let currentReportId = null;
+      let scrollSpyObserver = null;
+
+      /* 計算分類清單與精準筆數 */
+      const categories = ["全部", "AI 與半導體", "美國監管與國會", "台美盤勢與總經"];
+
+      function renderCategoryPills() {
+        catPills.innerHTML = categories.map(cat => {
+          const count = cat === "全部"
+            ? REPORTS.length
+            : REPORTS.filter(r => r.category === cat).length;
+          const active = cat === currentCategory ? "active" : "";
+          return `<button type="button" class="cat-pill ${active}" data-cat="${cat}">${cat} (${count})</button>`;
+        }).join("");
+      }
+
+      /* 渲染總目錄 10 張卡片 */
+      function renderIndexCards() {
+        const q = currentQuery.trim().toLowerCase();
+        const filtered = REPORTS.filter(r => {
+          const matchCat = currentCategory === "全部" || r.category === currentCategory;
+          const haystack = (r.headline + r.takeaway + r.shortTitle + r.market.impact + r.category).toLowerCase();
+          const matchQuery = !q || haystack.includes(q);
+          return matchCat && matchQuery;
+        });
+
+        if (filtered.length === 0) {
+          cardsGrid.innerHTML = `<div class="empty-state">找不到符合「${currentQuery}」的新聞解析，請嘗試其他關鍵字或重設分類。</div>`;
+          return;
+        }
+
+        cardsGrid.innerHTML = filtered.map(r => `
+          <div class="news-card" data-open="${r.id}" role="button" tabindex="0">
+            <div>
+              <div class="card-top-meta">
+                <div class="card-badges">
+                  <span class="num-badge">#${r.id}</span>
+                  <span class="cat-badge ${r.catClass}">${r.category}</span>
+                </div>
+                <span class="check-date-tag">📅 ${r.nextCheck}</span>
+              </div>
+              <h3 class="card-headline" style="margin-top:10px;">${r.headline}</h3>
+              <p class="card-takeaway" style="margin-top:8px;">${r.takeaway}</p>
+            </div>
+            <div class="card-footer">
+              <span class="verdict-pill">${r.market.verdict}</span>
+              <span class="read-cta">閱讀深度解析 →</span>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      /* 渲染桌機左側目錄與手機頂部切換列 */
+      function renderReaderNavs(activeId) {
+        sidebarList.innerHTML = REPORTS.map(r => `
+          <button type="button" class="sidebar-item ${r.id === activeId ? "active" : ""}" data-open="${r.id}">
+            <span class="sidebar-num">#${r.id}</span>
+            <span>${r.shortTitle}</span>
+          </button>
+        `).join("");
+
+        mobileSwitcher.innerHTML = `
+          <button type="button" class="m-pill home" id="mobileHomeBtn">← 總目錄</button>
+          ${REPORTS.map(r => `
+            <button type="button" class="m-pill ${r.id === activeId ? "active" : ""}" data-open="${r.id}">#${r.id} ${r.shortTitle}</button>
+          `).join("")}
+        `;
+      }
+
+      /* 渲染單篇完整 6 節深度解析 */
+      function renderArticle(id) {
+        const idx = REPORTS.findIndex(r => r.id === id);
+        if (idx === -1) return showIndex();
+        const r = REPORTS[idx];
+        const prev = idx > 0 ? REPORTS[idx - 1] : null;
+        const next = idx < REPORTS.length - 1 ? REPORTS[idx + 1] : null;
+        currentReportId = id;
+
+        // 切換視圖
+        viewIndex.classList.add("hub-hidden");
+        viewReader.classList.remove("hub-hidden");
+        mobileSwitcherWrap.classList.remove("hub-hidden");
+        renderReaderNavs(id);
+
+        // 第 3 節視覺化（線性橫條圖 或 三格重點指標）
+        const visualBlock = r.bars
+          ? `<div class="bar-chart">
+              ${r.bars.map(b => `
+                <div class="bar-row">
+                  <div class="bar-label"><strong>${b.label}</strong><span>${b.val}</span></div>
+                  <div class="bar-track"><div class="bar-fill ${b.cls}" style="width:${b.pct}%;"></div></div>
+                </div>
+              `).join("")}
+            </div>`
+          : `<div class="metrics-strip">
+              ${r.metrics.map(m => `<div class="m-card"><span>${m[0]}</span><strong>${m[1]}</strong></div>`).join("")}
+            </div>`;
+
+        articleContainer.innerHTML = `
+          <div class="meta-bar">
+            <span>新聞深度解析 #${r.id}｜資料截至 2026-11-30 07:00（台灣時間）</span>
+            <span class="status-pill">${r.status}</span>
+            <details class="grade-popover">
+              <summary>ⓘ 來源分級說明</summary>
+              <div class="grade-popover-body">
+                <p><span class="src-tag grade-a">A</span><span>當事機關官方文件、法規或交易所原始數據</span></p>
+                <p><span class="src-tag grade-b">B</span><span>兩家以上獨立主流媒體或機構交叉一致</span></p>
+                <p><span class="src-tag grade-c">C</span><span>單一媒體報導或外部統計</span></p>
+                <p><span class="src-tag claim">公司指引／單方說法</span><span>單方預期或法人觀點，非既定事實</span></p>
+                <p><span class="src-tag calc">統計歸納</span><span>歷史統計或研究者依原數據推算</span></p>
+              </div>
+            </details>
+          </div>
+
+          <h1 class="article-h1">${r.headline}</h1>
+          <p class="methodology-note"><strong>查核邊界：</strong>${r.method} 本文不做個別標的買賣建議。</p>
+
+          <div class="tldr-card">
+            <div class="tldr-head">
+              <h2>三句話結論</h2>
+              <span class="tldr-hint">點擊虛線名詞可看白話解釋</span>
+            </div>
+            <ol>${r.tldr.map(item => `<li>${item}</li>`).join("")}</ol>
+          </div>
+
+          <nav class="route-grid" aria-label="首屏閱讀分流">
+            <a class="route-btn" href="#sec-market">
+              <strong>直接看台股與市場反應檢核 <span>↓</span></strong>
+              <span>盤面定性、核心連動族群與交易解讀</span>
+            </a>
+            <a class="route-btn" href="#sec-scope">
+              <strong>直接看核心範圍與門檻拆解 <span>↓</span></strong>
+              <span>正向支撐、觀察變數、風險紅線與架構圖</span>
+            </a>
+          </nav>
+
+          <nav class="sticky-toc" aria-label="文內六節目錄">
+            <a href="#sec-myth">1. 標題 vs. 原文</a>
+            <a href="#sec-scope">2. 範圍與門檻</a>
+            <a href="#sec-time">3. 規模與時間軸</a>
+            <a href="#sec-market">4. 市場反應檢核</a>
+            <a href="#sec-watch">5. 檢核行事曆</a>
+            <a href="#sec-src">6. 來源附錄</a>
+          </nav>
+
+          <section class="report-sec" id="sec-myth">
+            <h2>1. 標題黨 vs. 原文實況</h2>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th style="width:28%;">市場常見標題／誤解</th><th style="width:48%;">原始來源核對實況</th><th style="width:24%;">性質定調</th></tr></thead>
+                <tbody>
+                  ${r.myths.map(m => `<tr><td><strong>${m[0]}</strong></td><td>${m[1]}</td><td><strong>${m[2]}</strong></td></tr>`).join("")}
+                </tbody>
+              </table>
+            </div>
+            <details class="quote-box">
+              <summary><span>檢視完整原文引述 <span class="quote-ref">${r.quoteRef}</span></span></summary>
+              <div class="quote-content">
+                <p class="quote-en">"${r.quoteEn}"</p>
+                <p class="quote-zh"><strong>白話對照：</strong>${r.quoteZh}</p>
+              </div>
+            </details>
+          </section>
+
+          <section class="report-sec" id="sec-scope">
+            <h2>2. 核心範圍與門檻拆解</h2>
+            <div class="tri-grid">
+              <div class="tri-card ok"><h3>已確認／正向支撐</h3><ul>${r.scope.ok.map(x => `<li>${x}</li>`).join("")}</ul></div>
+              <div class="tri-card warn"><h3>附帶條件／觀察變數</h3><ul>${r.scope.warn.map(x => `<li>${x}</li>`).join("")}</ul></div>
+              <div class="tri-card danger"><h3>風險紅線／尚未過關</h3><ul>${r.scope.danger.map(x => `<li>${x}</li>`).join("")}</ul></div>
+            </div>
+            <figure class="figure-card">
+              <p class="figure-title">${r.svgTitle}</p>
+              <div class="svg-wrap">${r.svg}</div>
+            </figure>
+          </section>
+
+          <section class="report-sec" id="sec-time">
+            <h2>3. 規模與關鍵時間軸</h2>
+            ${visualBlock}
+            <div class="timeline-card">
+              <ul class="milestone-list">
+                ${r.timeline.map(t => `<li>${t}</li>`).join("")}
+              </ul>
+            </div>
+          </section>
+
+          <section class="report-sec" id="sec-market">
+            <h2>4. 台股與市場反應檢核</h2>
+            <div class="market-verdict">
+              <div><span>時間維度</span><strong>${r.market.horizon}</strong></div>
+              <div><span>核心連動族群</span><strong>${r.market.impact}</strong></div>
+              <div><span>市場屬性定性</span><strong>${r.market.verdict}</strong></div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th style="width:22%;">觀察面向</th><th style="width:44%;">盤面與數據現象</th><th style="width:34%;">交易解讀重點</th></tr></thead>
+                <tbody>
+                  ${r.market.rows.map(row => `<tr><td><strong>${row[0]}</strong></td><td>${row[1]}</td><td>${row[2]}</td></tr>`).join("")}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="report-sec" id="sec-watch">
+            <h2>5. 接下來看什麼（檢核行事曆）</h2>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th style="width:22%;">預期時間點</th><th style="width:34%;">追蹤事件</th><th style="width:44%;">證偽／推進觀察重點</th></tr></thead>
+                <tbody>
+                  ${r.watch.map(w => `<tr><td><strong>${w[0]}</strong></td><td>${w[1]}</td><td>${w[2]}</td></tr>`).join("")}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="report-sec" id="sec-src">
+            <h2>6. 來源附錄</h2>
+            <details class="quote-box">
+              <summary><span>展開：本則新聞原始核對來源</span></summary>
+              <div class="quote-content"><p class="quote-zh">${r.sources}</p></div>
+            </details>
+          </section>
+
+          <nav class="article-pager" aria-label="上下篇導覽">
+            <button type="button" class="pager-btn prev" ${prev ? `data-open="${prev.id}"` : "disabled"}>
+              ${prev ? `← 上一則：#${prev.id} ${prev.shortTitle}` : "← 已是第一則"}
+            </button>
+            <button type="button" class="pager-btn" id="pagerHomeBtn">📑 回到總目錄</button>
+            <button type="button" class="pager-btn next" ${next ? `data-open="${next.id}"` : "disabled"}>
+              ${next ? `下一則：#${next.id} ${next.shortTitle} →` : "已是最後一則 →"}
+            </button>
+          </nav>
+        `;
+
+        setupScrollSpy();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      /* 顯示總目錄首頁 */
+      function showIndex() {
+        currentReportId = null;
+        viewReader.classList.add("hub-hidden");
+        mobileSwitcherWrap.classList.add("hub-hidden");
+        viewIndex.classList.remove("hub-hidden");
+        renderCategoryPills();
+        renderIndexCards();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      /* 同步 URL Hash 路由（支援瀏覽器上一頁／下一頁） */
+      function navigateTo(hash) {
+        if (window.location.hash !== hash) {
+          window.location.hash = hash;
+        } else {
+          handleHashChange();
+        }
+      }
+
+      function handleHashChange() {
+        closeTerm();
+        const h = window.location.hash || "#index";
+        const match = h.match(/^#news-(\d{2})$/);
+        if (match) {
+          renderArticle(match[1]);
+        } else if (h.startsWith("#sec-") && currentReportId) {
+          // 文內錨點捲動不重繪整篇文章
+          const target = document.querySelector(h);
+          if (target) target.scrollIntoView({ behavior: "smooth" });
+        } else {
+          showIndex();
+        }
+      }
+
+      /* 文內吸頂目錄自動亮燈 */
+      function setupScrollSpy() {
+        if (scrollSpyObserver) scrollSpyObserver.disconnect();
+        const secs = articleContainer.querySelectorAll("section.report-sec");
+        const links = articleContainer.querySelectorAll(".sticky-toc a");
+        if (!("IntersectionObserver" in window) || !secs.length) return;
+        scrollSpyObserver = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const href = "#" + entry.target.id;
+              links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === href));
+            }
+          });
+        }, { rootMargin: "-20% 0px -65% 0px", threshold: 0.01 });
+        secs.forEach(s => scrollSpyObserver.observe(s));
+      }
+
+      /* =========================================================================
+         跨裝置行內名詞 Tooltip 控制器
+         ========================================================================= */
+      const popover = document.getElementById("termPopover");
+      const backdrop = document.getElementById("termBackdrop");
+      const termTitle = document.getElementById("termTitle");
+      const termBody = document.getElementById("termBody");
+      const termClose = document.getElementById("termClose");
+      let activeTermBtn = null;
+
+      function closeTerm() {
+        popover.classList.remove("is-open");
+        backdrop.classList.remove("is-open");
+        popover.style.left = "";
+        popover.style.top = "";
+        activeTermBtn = null;
+      }
+
+      function openTerm(btn) {
+        if (activeTermBtn === btn) return closeTerm();
+        activeTermBtn = btn;
+        termTitle.textContent = btn.dataset.term || btn.textContent.trim();
+        termBody.textContent = btn.dataset.def || "";
+        popover.classList.add("is-open");
+        backdrop.classList.add("is-open");
+
+        if (window.innerWidth > 640) {
+          const rect = btn.getBoundingClientRect();
+          const popRect = popover.getBoundingClientRect();
+          const margin = 12;
+          let left = Math.max(margin, Math.min(rect.left + rect.width / 2 - popRect.width / 2, window.innerWidth - popRect.width - margin));
+          let top = rect.top - popRect.height - 10;
+          if (top < margin) top = rect.bottom + 10;
+          if (top + popRect.height > window.innerHeight - margin) top = Math.max(margin, window.innerHeight - popRect.height - margin);
+          popover.style.left = Math.round(left) + "px";
+          popover.style.top = Math.round(top) + "px";
+        }
+      }
+
+      /* =========================================================================
+         全域事件委派
+         ========================================================================= */
+      document.addEventListener("click", function (e) {
+        const termBtn = e.target.closest(".term-btn");
+        if (termBtn) {
+          e.stopPropagation();
+          openTerm(termBtn);
+          return;
+        }
+        if (activeTermBtn && !e.target.closest("#termPopover")) {
+          closeTerm();
+        }
+
+        const catBtn = e.target.closest(".cat-pill");
+        if (catBtn) {
+          currentCategory = catBtn.dataset.cat;
+          renderCategoryPills();
+          renderIndexCards();
+          return;
+        }
+
+        const openEl = e.target.closest("[data-open]");
+        if (openEl) {
+          navigateTo("#news-" + openEl.dataset.open);
+          return;
+        }
+
+        const jumpEl = e.target.closest("[data-jump]");
+        if (jumpEl) {
+          navigateTo("#news-" + jumpEl.dataset.jump);
+          return;
+        }
+
+        if (e.target.closest("#backToIndexBtn, #brandHomeBtn, #sidebarBackBtn, #mobileHomeBtn, #pagerHomeBtn")) {
+          navigateTo("#index");
+        }
+      });
+
+      searchInput.addEventListener("input", function (e) {
+        currentQuery = e.target.value;
+        renderIndexCards();
+      });
+
+      termClose.addEventListener("click", closeTerm);
+      backdrop.addEventListener("click", closeTerm);
+      document.addEventListener("keydown", e => { if (e.key === "Escape") closeTerm(); });
+      window.addEventListener("resize", closeTerm);
+      window.addEventListener("scroll", () => { if (activeTermBtn && window.innerWidth > 640) closeTerm(); }, { passive: true });
+      window.addEventListener("hashchange", handleHashChange);
+
+      /* =========================================================================
+         一鍵下載完整離線單檔 HTML（自動清理暫時動態狀態）
+         ========================================================================= */
+      const toastMsg = document.getElementById("toastMsg");
+      let toastTimer = null;
+      function showToast(text) {
+        toastMsg.textContent = text;
+        toastMsg.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastMsg.classList.remove("show"), 2800);
+      }
+
+      document.getElementById("downloadHtmlBtn").addEventListener("click", function () {
+        try {
+          const clone = document.documentElement.cloneNode(true);
+          // 清理動態渲染與暫時彈窗狀態，確保離線開啟時乾淨初始化
+          const cPop = clone.querySelector("#termPopover");
+          const cBack = clone.querySelector("#termBackdrop");
+          const cToast = clone.querySelector("#toastMsg");
+          const cSearch = clone.querySelector("#searchInput");
+          if (cPop) { cPop.classList.remove("is-open"); cPop.removeAttribute("style"); }
+          if (cBack) cBack.classList.remove("is-open");
+          if (cToast) { cToast.classList.remove("show"); cToast.textContent = ""; }
+          if (cSearch) cSearch.setAttribute("value", "");
+          clone.querySelector("#cardsGrid").innerHTML = "";
+          clone.querySelector("#catPills").innerHTML = "";
+          clone.querySelector("#sidebarList").innerHTML = "";
+          clone.querySelector("#mobileSwitcher").innerHTML = "";
+          clone.querySelector("#articleContainer").innerHTML = "";
+          clone.querySelector("#viewIndex").classList.remove("hub-hidden");
+          clone.querySelector("#viewReader").classList.add("hub-hidden");
+          clone.querySelector("#mobileSwitcherWrap").classList.add("hub-hidden");
+
+          const blob = new Blob(["<!DOCTYPE html>\n" + clone.outerHTML], { type: "text/html;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "2026-11-30-daily-10-news-hub.html";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast("已下載 2026-11-30-daily-10-news-hub.html");
+        } catch (err) {
+          showToast("下載失敗，請改用瀏覽器另存網頁");
+        }
+      });
+
+      /* 初始載入 */
+      handleHashChange();
+    })();
+  </script>
+
+</body></html>
