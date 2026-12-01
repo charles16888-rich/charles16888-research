@@ -268,10 +268,116 @@ h2.sec{font-size:clamp(20px,2.4vw,24px);line-height:1.35}
   .vr{grid-template-columns:minmax(0,1fr)}
   .nr{grid-template-columns:minmax(0,1fr);gap:2px}
 }
+/* ===== 共用追加樣式（301 那篇沒有、之後每篇都用）。init_template.py 會把這個檔併進 template\head.html ===== */
+
+/* 長引文自己一行 */
 .qline{display:block;margin-top:6px;font-family:Consolas,"Cascadia Mono",monospace;font-size:12.5px;line-height:1.6;color:var(--muted);quotes:"\201c" "\201d"}
+
+/* --- v2 結構：首屏四問、跳轉按鈕、收合的來源等級／名詞速查／原文 --- */
+.four{margin-top:14px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.four h2{font-size:17px}
+.four dl{margin:8px 0 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 12px}
+.four dt{font-size:13.5px;font-weight:800;color:var(--acc);padding-top:1px}
+.four dd{margin:0;font-size:15.5px;line-height:1.65}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.jump a{flex:1 1 220px;display:block;text-decoration:none;font-size:14.5px;font-weight:700;color:var(--acc);background:var(--acc-bg);border:1px solid var(--acc);border-radius:10px;padding:9px 12px}
+.legend-pop,.gloss-pop{margin-top:12px;font-size:13.5px}
+.legend-pop summary,.gloss-pop summary{cursor:pointer;color:var(--acc);font-weight:700}
+.legend-pop>div,.legend-pop>ul,.gloss-pop>dl{margin:8px 0 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.legend-pop>div,.legend-pop>ul{display:grid;gap:6px;list-style:none}
+.gloss-pop dl{display:grid;gap:6px}
+.gloss-pop dt{font-weight:700}
+.gloss-pop dd{margin:0 0 4px;color:var(--muted)}
+.oq{margin:6px 0 2px;font-size:13px}
+.oq summary{cursor:pointer;color:var(--muted);font-weight:600}
+.oq q{display:block;margin-top:6px;padding:8px 12px;background:var(--soft);border-left:3px solid var(--acc);border-radius:6px;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.6;color:var(--ink);quotes:"\201c" "\201d"}
+
+/* --- v3 圖像元件（2026-12-01）。顏色語意固定：綠＝准或已確認、黃＝附條件或延後、紅＝駁回或沒准、灰＝不在權限或媒體說法、藍＝中性數字 --- */
+
+/* 1 首屏：三個大數字＋進度條 */
+.hero3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.hero3 div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow)}
+.hero3 b{display:block;font-size:clamp(19px,5.6vw,28px);line-height:1.2}
+.hero3 span{display:block;font-size:12.5px;color:var(--muted);line-height:1.45}
+.hero3 .ok b{color:var(--ok)} .hero3 .mid b{color:var(--mid)} .hero3 .bad b{color:var(--bad)} .hero3 .num b{color:var(--acc)}
+.steps{display:flex;gap:4px;margin:10px 0 0;padding:0;list-style:none}
+.steps li{flex:1 1 0;min-width:0;font-size:11.5px;line-height:1.35;text-align:center;padding:6px 3px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.steps li b{display:block;font-size:12.5px}
+.steps li.done{background:var(--ok-bg);color:var(--ok)}
+.steps li.now{background:var(--tw);color:var(--card)}
+
+/* 2 範圍帶：把一段範圍（高度、金額、稅率區間）照比例切成幾段 */
+.band{margin-top:14px;padding:16px 16px 14px}
+.band .rowlab{font-size:13px;font-weight:700;margin:10px 0 4px}
+.band .rowlab:first-child{margin-top:0}
+.band .track{position:relative;display:flex;height:30px;border-radius:7px;overflow:hidden;background:var(--soft)}
+.band .seg{height:100%}
+.seg.ok{background:var(--ok)} .seg.mid{background:var(--mid)} .seg.bad{background:var(--bad)} .seg.ask{background:var(--b-add)} .seg.num{background:var(--b-net)}
+.seg.no{background:repeating-linear-gradient(45deg,var(--b-oth) 0 6px,transparent 6px 12px)}
+.band .ticks{position:relative;height:34px;font-size:11.5px;color:var(--muted)}
+.band .ticks span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
+.band .ticks span.low{top:17px}
+.band .ticks span:first-child{transform:none}
+.band .ticks span:last-child{transform:translateX(-100%)}
+.keyl{display:grid;gap:5px;margin-top:10px;font-size:13.5px}
+.keyl span{display:flex;gap:8px;align-items:baseline}
+.keyl i{flex:0 0 14px;height:12px;border-radius:3px;display:inline-block;transform:translateY(1px)}
+
+/* 3 單位圖：一格代表固定數量，量級差很多時用（橫條會細到看不見） */
+.units{margin-top:14px;padding:14px 16px;display:grid;gap:12px}
+.urow{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:start}
+.urow .nm{font-size:13.5px;font-weight:700;line-height:1.4}
+.urow .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:2px;max-width:560px}
+.cells i{aspect-ratio:1;border-radius:2px;background:var(--b-net)}
+.cells.plan i{background:var(--b-add)}
+.cells.real i{background:var(--b-oth)}
+.cells i.half{background:linear-gradient(90deg,var(--b-net) 50%,var(--soft) 50%)}
+.cells.plan i.half{background:linear-gradient(90deg,var(--b-add) 50%,var(--soft) 50%)}
+.cells.real i.half{background:linear-gradient(90deg,var(--b-oth) 50%,var(--soft) 50%)}
+
+/* 4 階梯圖＋時間尺：幾個期限各要做到多少、彼此隔多久 */
+.ms{margin-top:14px;padding:16px}
+.ms .bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;align-items:end;height:150px;border-bottom:2px solid var(--line)}
+.ms .bars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.ms .bars b{font-size:14px;margin-bottom:3px}
+.ms .bars i{display:block;background:var(--b-net);border-radius:6px 6px 0 0;min-height:4px}
+.ms .lab{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;text-align:center;font-size:12.5px;margin-top:6px}
+.ms .lab small{display:block;color:var(--muted);font-size:11.5px}
+.ruler{display:flex;margin-top:14px;font-size:11.5px;color:var(--muted);text-align:center}
+.ruler span{border-top:4px solid var(--b-add);padding-top:4px;min-width:0}
+.ruler span.wait{border-top-color:var(--mid)}
+
+/* 5 裁決列：一列一個爭點，中間的色塊是結果 */
+.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)} .chip.mid{background:var(--mid-bg);color:var(--mid)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)} .chip.out{background:var(--soft);color:var(--muted)}
+.rul{display:grid;gap:8px;margin-top:14px}
+.rul .r{display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(0,1.6fr);gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.rul .r .chip{justify-self:start}
+.rul .issue{font-size:14.5px;font-weight:700;line-height:1.4}
+.rul .issue small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.rul .why{font-size:13.5px;line-height:1.5;color:var(--muted)}
+
+/* 6 來源強度條：這篇有多少靠官方原文 */
+.srcbar{margin-top:14px;padding:14px 16px}
+.srcbar .track{display:flex;height:26px;border-radius:7px;overflow:hidden}
+.srcbar .track i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:var(--card);min-width:0;white-space:nowrap;overflow:hidden}
+.srcbar .track i.a{background:var(--ok)} .srcbar .track i.b{background:var(--acc)} .srcbar .track i.u{background:var(--tw)} .srcbar .track i.c{background:var(--mid)}
+
+@media (max-width:640px){
+  .four dl{grid-template-columns:minmax(0,1fr);gap:2px}
+  .four dd{margin-bottom:8px}
+  .hero3{grid-template-columns:minmax(0,1fr)}
+  .hero3 div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center}
+  .hero3 b{font-size:20px;line-height:1.25}
+  .steps li{font-size:10.5px}
+  .steps li b{font-size:11.5px}
+  .urow{grid-template-columns:minmax(0,1fr);gap:4px}
+  .rul .r{grid-template-columns:minmax(0,1fr);gap:4px}
+}
 /* 本篇追加 */
-/* 針對極小比例橫條保留最低可視寬度，不影響百分比比例標示 */
-.bar-min{min-width:4px}
+/* 本篇全數使用共用樣式，無須新增自訂樣式。 */
 .backlink{margin:0 0 8px;font-size:14px}.backlink a{color:var(--acc);text-decoration:none}.backlink a:hover{text-decoration:underline}
 </style>
 </head>
@@ -280,360 +386,534 @@ h2.sec{font-size:clamp(20px,2.4vw,24px);line-height:1.35}
 
 <header>
   <p class="backlink"><a href="../../category.html?cat=news-analysis">← 新聞解析</a></p>
-  <p class="kicker">新聞解析｜資料截至 2026-11-30 00:30（台灣時間）</p>
-  <h1>FCC 核准 SpaceX「100 萬顆太空資料中心」：原文准的是備援無線電，600 公里以上處置規則還沒過</h1>
-  <p class="trial"><b>這篇怎麼寫的：</b>核准範圍、條件、里程碑與反對意見全部回到美國聯邦通訊委員會（FCC）官方文件原文核對，引用的英文句逐字比對；倍數與期限換算標註研究者推算。本文沒有核對任何台灣公司與 SpaceX 的供貨關係，也不討論個股與股價。</p>
+  <p class="kicker">新聞解析｜資料截至 2026-11-30 17:00（台灣時間）</p>
+  <h1>FCC 核准 SpaceX「Starmind」：准的是備援無線電權限，600 公里以上處置還沒過</h1>
 
-  <div class="three">
-    <h2>三句話結論</h2>
-    <ol>
-      <li><b>這不是「無條件准許發射 100 萬顆」：</b>FCC 太空局 2026-11-25（美東）核發的是「部分核准、部分延後、附條件」的<b>備援與緊急遙測、追蹤、指令（TT&amp;C）無線電通訊權限</b>，並非替運算硬體、發射或電力發照；600 公里以上衛星改走處置軌道或太陽繞行軌道的豁免被延後，部署前須另提修改申請。<sup><a href="#fn1">1</a></sup></li>
-      <li><b>離 100 萬顆在軌還隔著四道硬期限：</b>目前在軌 Starlink 近 11,200 顆（軌道追蹤者統計，<span class="lv lvC">C</span>），這次核准上限是它的約 89.3 倍 <span class="rj">研究者推算</span>；SpaceX 須在 2033-11-25 前部署至少 1 顆、2035 前達 10%（換算 10 萬顆）、2038 前達 50%（換算 50 萬顆）<span class="rj">研究者推算</span>、2040 前全部就位，未達標授權即失效。<sup><a href="#fn1">1</a><a href="#fn8">8</a></sup></li>
-      <li><b>文件裡沒有任何供應商或台灣公司：</b>FCC 管的是無線電與軌道，核准文件與新聞稿都沒有採購或供應鏈的內容。台灣媒體把這則新聞和個別公司連在一起，本文沒有核對供貨關係，也不討論股價。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn12">12</a></sup></li>
-    </ol>
+  <div class="hero3" role="img" aria-label="三個重點：核准備援無線電上限 100 萬顆、高度 500 至 1,002 公里；第一道部署期限 2033-11-25，至少 1 顆入軌運作；600 公里以上處置豁免還沒過，部署前須另提修改申請">
+    <div class="ok"><b>100 萬顆</b><span>備援無線電上限<br>高度 500～1,002 公里</span></div>
+    <div class="mid"><b>2033-11-25</b><span>第一道部署期限<br>至少 1 顆入軌運作</span></div>
+    <div class="bad"><b>600 公里以上</b><span>處置豁免還沒過<br>須另提修改申請</span></div>
   </div>
-
-  <div class="legend">
-    <span>來源等級：</span>
-    <span class="lv lvA">A 當事機關原文</span>
-    <span class="lv lvB">B 兩個以上來源一致</span>
-    <span class="lv lvC">C 單一媒體或事務所</span>
-    <span class="lv lvU">單方說法</span>
-    <span class="rj">研究者推算／整理</span>
-  </div>
-  <nav class="toc">
-    <a href="#s0">先搞懂背景</a><a href="#s1">走到哪一步</a><a href="#s2">100 萬顆規模對比</a><a href="#s3">原文核准與延後</a><a href="#s4">時間線</a>
-    <a href="#s5">新聞稿、標題與原文差在哪</a><a href="#s6">反對意見與各方說法</a><a href="#s7">對台灣的影響</a><a href="#s8">接下來看什麼</a><a href="#sources">來源與核對</a>
-  </nav>
-</header>
-
-<section id="s0">
-  <h2 class="sec">先搞懂背景：FCC 只管無線電與軌道，不替「太空算力」或火箭發射背書</h2>
-  <p class="take">SpaceX 申請的「Starmind」軌道資料中心平常靠雷射光傳輸資料，只有在光學連結故障時才需要無線電備援，這也是它向 FCC 申請執照的法律原因；本案由太空局依授權規定直接作成，並非委員會全體委員投票。<sup><a href="#fn1">1</a><a href="#fn6">6</a></sup></p>
-
-  <div class="bg-cards">
-    <div class="card bgc">
-      <h3>1. FCC 太空局實際管什麼？</h3>
-      <p><b>法律權限：</b>依美國《1934 年通訊法》，只要太空站或地面站使用無線電傳送訊號，就必須向 FCC 取得執照。<sup><a href="#fn1">1</a></sup></p>
-      <p><b>誰做的決定：</b>這份文號 DA 26-1273 的核准命令由 FCC 太空局局長（Courtney Reinhard）依「授權規定」（47 CFR §0.261）簽發，發布當天即生效，不是委員會全體表決。<sup><a href="#fn1">1</a></sup></p>
-      <p><b>不管什麼：</b>火箭發射的環境審查屬美國聯邦航空總署（FAA）；至於軌道資料中心技術可不可行、商模能不能賺錢，FCC 在命令中明寫不在其權責範圍。<sup><a href="#fn1">1</a></sup></p>
-    </div>
-
-    <div class="card bgc">
-      <h3>2. Starmind 怎麼連線？</h3>
-      <p><b>主通道是雷射光：</b>SpaceX 規劃 Starmind 星座平常透過「光學星間連結」（雷射光束），在軌道資料中心衛星彼此之間、以及與第一代和第二代 Starlink 衛星之間傳遞資料。<sup><a href="#fn1">1</a><a href="#fn3">3</a></sup></p>
-      <p><b>無線電只當備援：</b>SpaceX 在 2026-05-29 補充信中稱，申請的 Ka 頻段無線電只作「冷備援」（cold backup），僅在光學連結故障或緊急狀況下用於遙測、追蹤與指令（TT&amp;C）。<span class="lv lvU">單方說法</span><sup><a href="#fn1">1</a><a href="#fn6">6</a></sup></p>
-      <p><b>共用既有地面站：</b>SpaceX 稱罕見啟用 Ka 頻段時，將直接連回第一、二代 Starlink 既有閘道地面站；但核准文件明訂，通訊前須另取得地面站授權。<sup><a href="#fn1">1</a></sup></p>
-    </div>
-
-    <div class="card bgc">
-      <h3>3. 不只 SpaceX 一家在提計畫</h3>
-      <p><b>三家軌道資料中心計畫：</b>FCC 主席 Brendan Carr 於 2026-03-26 在另一項法規提案（FCC 26-13）聲明中，並列點名三家公司的太空資料中心計畫：SpaceX 100 萬顆、Starcloud 88,000 顆、Blue Origin 51,000 顆。<sup><a href="#fn4">4</a></sup></p>
-      <p><b>為何另開修法：</b>Carr 在 3 月聲明提到，非傳統太空任務雖然不是通訊衛星，但仍需要穩定的商業頻譜做安全控管（TT&amp;C），FCC 因此另案討論商業頻譜用於獨立 TT&amp;C 的通案規則。<sup><a href="#fn4">4</a></sup></p>
-      <p><b>後續審查：</b>FCC 在 11/25 新聞稿表示，目前仍在審查其他軌道資料中心提案，將依常規程序儘速決定。<sup><a href="#fn2">2</a></sup></p>
-    </div>
-  </div>
-
-  <div class="myth">
-    <h3>讀者最容易誤會的三件事</h3>
-    <ul>
-      <li><b>誤會一：「FCC 核准 100 萬顆，代表全案無條件過關？」</b>不是。文件裁決明寫是「部分核准、部分延後」（GRANTED-IN-PART and DEFERRED-IN-PART）且附帶 11 項條件；高於 600 公里的衛星處置方式還沒有准，SpaceX 部署前必須再遞修改申請。<sup><a href="#fn1">1</a></sup></li>
-      <li><b>誤會二：「FCC 已經替太空 AI 運算與發射背書？」</b>不是。授權範圍只涵蓋備援與緊急 TT&amp;C 無線電通訊；命令也明講，火箭發射環境影響屬 FAA 管轄，FCC 拒絕替民間企業判斷商業模式是否可行。<sup><a href="#fn1">1</a></sup></li>
-      <li><b>誤會三：「卡爾達肖夫二型文明、超級智慧（Super Intelligence）是官方技術認定？」</b>不是。「Kardashev II」出自 SpaceX 申請書與 FCC 新聞稿，「super intelligence」出自 FCC 新聞稿與主席聲明，皆為修辭用語，不應當成技術事實陳述。<sup><a href="#fn2">2</a><a href="#fn3">3</a></sup></li>
-    </ul>
-  </div>
-
-  <h3 class="subh">六個關鍵名詞，一句話看懂</h3>
-  <div class="gloss">
-    <div><b>NGSO（非同步軌道衛星）</b>不固定在赤道上空同一點、而是繞著地球高速運行的衛星系統，包含本次核准的 500～1,002 公里低地球軌道（LEO）。<sup><a href="#fn1">1</a></sup></div>
-    <div><b>TT&amp;C（遙測、追蹤與指令）</b>地面用來回傳衛星健康狀態、追蹤軌道位置並發送控制指令的基礎無線電通訊通道。<sup><a href="#fn1">1</a><a href="#fn4">4</a></sup></div>
-    <div><b>光學星間連結（Optical ISLs）</b>衛星之間以雷射光傳輸資料，不佔用無線電頻譜；Starmind 以此為主通道，Ka 頻段無線電僅作故障備援。<sup><a href="#fn1">1</a><a href="#fn6">6</a></sup></div>
-    <div><b>處理輪（Processing Round）</b>FCC 審查非同步軌道頻譜申請的批次排隊與分頻程序；SpaceX 獲准跳過此程序，條件是沒有優先權、必須保護既有與未來業者。<sup><a href="#fn1">1</a></sup></div>
-    <div><b>保證金（Surety Bond）與部署里程碑</b>FCC 用來防止業者「圈地囤頻譜」的兩道防線；本案免繳保證金，改適用 2026 年新通過的四階段部署里程碑。<sup><a href="#fn1">1</a></sup></div>
-    <div><b>授權規定（Delegated Authority）</b>依美國《聯邦法規》47 CFR §0.261，由 FCC 轄下太空局直接作成核准命令並於發布即生效，無須經委員會全體投票。<sup><a href="#fn1">1</a></sup></div>
-  </div>
-</section>
-
-<section id="s1">
-  <h2 class="sec">走到哪一步：執照已發布生效，但還要過補件與四道里程碑，逾期即失效</h2>
-  <p class="take">2026-11-25（美東）核准命令發布即生效，SpaceX 有 30 天決定是否拒絕附條件授權。但這張許可不等於馬上發射百萬顆：600 公里以上軌道須另提修改申請，且 2033 至 2040 年間設有四道部署門檻，任何一關未達標，整張授權即告失效。<sup><a href="#fn1">1</a></sup></p>
-
-  <ol class="ladder">
-    <li class="done"><b>遞件與受理</b><span>2026-01-30 遞件，02-04 公告徵求意見</span></li>
-    <li class="now"><b>附條件部分核准</b><span>2026-11-25（美東）發布即生效；30 天內可拒絕</span></li>
-    <li class="next"><b>600 km 以上補件</b><span>部署高於 600 km 衛星前須另提修改申請</span></li>
-    <li class="next"><b>里程碑一：至少 1 顆</b><span>2033-11-25 前入軌運作，起算 15 年執照</span></li>
-    <li class="next"><b>里程碑二：10%</b><span>2035-11-25 前（換算 10 萬顆）</span></li>
-    <li class="next"><b>里程碑三：50%</b><span>2038-11-25 前（換算 50 萬顆）</span></li>
-    <li class="next"><b>里程碑四：100%</b><span>2040-11-25 前全數入軌，逾期授權失效</span></li>
+  <ol class="steps" aria-label="程序進度：2026-01-30 遞件申請、2026-02-04 公告受理、2026-11-25 附條件核准（目前階段）、約 2026-12-25 前可拒絕、補提修改申請日期未定、2033 年起四道部署期限">
+    <li class="done"><b>遞件申請</b>01-30</li>
+    <li class="done"><b>公告受理</b>02-04</li>
+    <li class="now"><b>附條件核准</b>11-25</li>
+    <li><b>可拒絕</b>約 12-25 前</li>
+    <li><b>補提修改</b>未定</li>
+    <li><b>部署期限</b>2033 起</li>
   </ol>
 
-  <p class="note"><b>四個關鍵期限細節：</b>① <b>10%＝100,000 顆、50%＝500,000 顆</b>為以核准上限 1,000,000 顆換算之數值 <span class="rj">研究者推算</span>，核准文件原文僅寫比例；② 發布日起 30 天可書面拒絕附條件授權（推算期限約在 <b>2026-12-25 前後</b> <span class="rj">研究者推算</span>），逾期未回應視為正式接受（<q>Licensee/grantee is afforded thirty (30) days from the date of release of this action to decline the grant as conditioned.</q>）；③ <b>15 年授權期限</b>並非從 2026-11-25 起算，而是從 SpaceX 向 FCC 證明第一顆 Starmind 衛星入軌並合規運作當天的美東時間凌晨 3 點起算（須於運作後 5 個工作日內申報）；④ 未達任何一道里程碑，授權即告無效（<q>SpaceX’s authorization will therefore become null and void if the authorized space stations are not deployed and operated as follows:</q>）。此外，SpaceX 須在每年 1/1 與 7/1 提交半年報。<sup><a href="#fn1">1</a></sup></p>
-</section>
-
-<section id="s2">
-  <h2 class="sec">100 萬顆有多大：核准上限是現有在軌 Starlink 的約 89.3 倍、第二代已核准數的 66.7 倍</h2>
-  <p class="take">把這次核准上限和既有衛星規模放在同一把尺上，差距非常懸殊：先前已核准的第二代 Starlink 總數只有 15,000 顆，目前實際在軌的 Starlink 衛星更只有近 11,200 顆（軌道追蹤者統計），在線性比例尺上不到橫條總長的 1.5%。<sup><a href="#fn1">1</a><a href="#fn4">4</a><a href="#fn5">5</a><a href="#fn8">8</a></sup></p>
-
-  <div class="card rates" role="img" aria-label="軌道資料中心與 Starlink 衛星規模對比（線性比例，最大值 1,000,000 顆）：SpaceX Starmind 本次核准上限 1,000,000 顆（100%）；Starcloud 計畫 88,000 顆（8.8%）；Blue Origin 計畫 51,000 顆（5.1%）；第二代 Starlink 已核准總數 15,000 顆（1.5%）；目前在軌 Starlink 近 11,200 顆（1.12%）">
-    <div class="rr tw"><div class="nm">Starmind</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>1,000,000 顆</b><small>本次核准上限 [A]</small></div></div>
-    <div class="rr"><div class="nm">Starcloud</div><div class="tr"><i class="add" style="width:8.8%"></i></div><div class="v"><b>88,000 顆</b><small>約 1/11.4｜僅計畫 [A]</small></div></div>
-    <div class="rr"><div class="nm">Blue Origin</div><div class="tr"><i class="add" style="width:5.1%"></i></div><div class="v"><b>51,000 顆</b><small>約 1/19.6｜僅計畫 [A]</small></div></div>
-    <div class="rr"><div class="nm">Gen2 已核准</div><div class="tr"><i class="net bar-min" style="width:1.5%"></i></div><div class="v"><b>15,000 顆</b><small>1.5%｜約 1/66.7 [A]</small></div></div>
-    <div class="rr"><div class="nm">在軌 Starlink</div><div class="tr"><i class="oth bar-min" style="width:1.12%"></i></div><div class="v"><b>近 11,200 顆</b><small>1.1%｜約 1/89.3 [C]</small></div></div>
-    <div class="rkey">
-      <span><i style="background:var(--b-net)"></i>FCC 已核准上限（官方文件 A）</span>
-      <span><i style="background:var(--b-add)"></i>FCC 主席聲明提及之競爭者計畫（尚未核准）</span>
-      <span><i style="background:var(--b-oth)"></i>目前實際在軌數（軌道追蹤者統計，媒體引述 C）</span>
-    </div>
+  <div class="four">
+    <h2>先看結論</h2>
+    <dl>
+      <dt>之前已經知道的</dt>
+      <dd>SpaceX 在 2026-01-30 遞件申請最多 100 萬顆、高度 500～2,000 公里的軌道資料中心星座，FCC 太空局 02-04 公告受理；FCC 主席 03-26 的公開聲明也已點名這項 100 萬顆計畫。<sup><a href="#fn2">2</a><a href="#fn3">3</a></sup></dd>
+      <dt>這次新增的</dt>
+      <dd>2026-11-25（美東時間），FCC 太空局做成「部分核准、部分延後」的附條件授權並即生效：准的是 100 萬顆上限的備援與緊急 TT&amp;C（遙測、追蹤與指令，地面控制衛星用的通訊）無線電權限，高度上限降到 1,002 公里，並設下 2033～2040 年四道部署期限。<sup><a href="#fn1">1</a></sup></dd>
+      <dt>還沒定的</dt>
+      <dd>高度 600 公里以上衛星的除役處置豁免被延後，部署前須另提修改申請；透過關口地面站（gateway earth stations）與 Starmind 通訊前，也須另行取得地面站授權。<sup><a href="#fn1">1</a></sup></dd>
+      <dt>下一個驗證點</dt>
+      <dd>發布後 30 天內 SpaceX 可拒絕這份附條件授權（約 2026-12-25，美東時間）。<span class="rj">研究者推算</span> 之後看每年 1/1、7/1 的半年報，以及 2033-11-25 首顆衛星須入軌運作的第一道期限。<sup><a href="#fn1">1</a></sup></dd>
+    </dl>
   </div>
 
-  <p class="note"><b>讀圖提醒：</b>本圖採線性比例（滿條 100%＝1,000,000 顆）。最下方兩列「Gen2 已核准」與「在軌 Starlink」實際占比僅 1.5% 與 1.12%，為避免在手機螢幕上細到看不見而保留 4px 最低可視寬度。右欄倍數皆為 <span class="rj">研究者推算</span>：Starmind 核准上限約為 Starcloud 計畫的 <b>11.4 倍</b>、Blue Origin 計畫的 <b>19.6 倍</b>、已核准第二代 Starlink（2026-01-09 DA 26-36 將總數由 7,500 顆增至 15,000 顆）的 <b>66.7 倍</b>、目前在軌 Starlink（Dr. Jonathan McDowell 統計近 11,200 顆）的 <b>89.3 倍</b>。三種數字性質不同——「已核准上限」「已宣布計畫」「實際在軌數」不能混為一談。<sup><a href="#fn1">1</a><a href="#fn4">4</a><a href="#fn5">5</a><a href="#fn8">8</a></sup></p>
-</section>
+  <nav class="jump">
+    <a href="#s1">看原文准了什麼、沒准什麼 ↓</a>
+    <a href="#s2">媒體標題與原文差在哪 ↓</a>
+    <a href="#s3">規模對比與四道期限 ↓</a>
+  </nav>
 
-<section id="s3">
-  <h2 class="sec">原文到底核准了什麼：准了備援頻段與三項程序豁免，延後 600 公里以上處置方式</h2>
-  <p class="take">把 14 頁的核准文件（DA 26-1273）拆成「准了什麼、加了什麼條件、延後了什麼」三欄，就能看出這份文件既給了大規模頻譜與程序放行，也把高軌處置與無線電干擾責任留作硬門檻。<sup><a href="#fn1">1</a></sup></p>
+  <nav class="toc">
+    <a href="#s1">原文寫了什麼</a>
+    <a href="#s2">標題與原文差在哪</a>
+    <a href="#s3">規模與時間線</a>
+    <a href="#s4">各方說法</a>
+    <a href="#s5">對台灣的影響</a>
+    <a href="#s6">接下來看什麼</a>
+    <a href="#sources">來源與核對</a>
+  </nav>
+
+  <details class="legend-pop">
+    <summary>ⓘ 來源等級說明</summary>
+    <ul>
+      <li><span class="lv lvA">A</span> 當事機關或公司原始文件</li>
+      <li><span class="lv lvB">B</span> 兩個以上獨立來源一致</li>
+      <li><span class="lv lvC">C</span> 單一媒體，或多家媒體轉述同一份聲明</li>
+      <li><span class="lv lvU">單方說法</span> 當事人自己的主張或承諾</li>
+      <li><span class="rj">研究者推算</span> 依官方文件日期或數字自行換算、推算</li>
+    </ul>
+  </details>
+</header>
+
+<section id="s1">
+  <h2 class="sec">原文寫了什麼：准的是備援無線電權限，不是替算力或發射發照</h2>
+  <p class="take">FCC 太空局（Space Bureau）2026-11-25 通過並發布的核准文件（文號 DA 26-1273，案號 ICFS File No. SAT-LOA-20260108-00016，呼號 S00798），性質是「部分核准、部分延後」（附條件）。這份決定由太空局局長依授權規定（47 CFR § 0.261）直接作成，發布當天即生效，不是委員會全體表決；SpaceX 有 30 天可選擇拒絕，逾期未回覆就視為正式接受全部條件。<sup><a href="#fn1">1</a></sup></p>
+
+  <div class="card band" role="img" aria-label="軌道高度範圍對照：1 月 30 日申請（2 月 4 日公告）為 500 至 2,000 公里；11 月 25 日核准為 500 至 1,002 公里，其中 500 至 600 公里碎片減緩計畫符合規則，600 至 1,002 公里處置豁免延後、部署前須另提修改申請，1,002 至 2,000 公里不在核准範圍">
+    <div class="rowlab">1/30 申請（2/4 公告）</div>
+    <div class="track"><div class="seg ask" style="width:100%"></div></div>
+    <div class="rowlab">11/25 核准（DA 26-1273）</div>
+    <div class="track">
+      <div class="seg ok" style="width:6.67%"></div><div class="seg mid" style="width:26.8%"></div><div class="seg no" style="width:66.53%"></div>
+    </div>
+    <div class="ticks"><span style="left:0">500</span><span class="low" style="left:6.67%">600</span><span style="left:33.47%">1,002</span><span style="left:100%">2,000 公里</span></div>
+    <div class="keyl">
+      <span><i style="background:var(--ok)"></i>500～600 公里：在核准範圍內，碎片減緩計畫認定符合規則</span>
+      <span><i style="background:var(--mid)"></i>600～1,002 公里：在核准高度範圍內，但非大氣層再入處置豁免延後，部署前須另提修改申請</span>
+      <span><i style="background:var(--b-oth)"></i>1,002～2,000 公里：1/30 申請與 2/4 公告涵蓋、11/25 核准未納入（5/29 補充信上限已降為 1,002 公里）</span>
+    </div>
+  </div>
+  <p class="note">帶子以 500～2,000 公里（全長 1,500 公里）等比例換算：500～600 公里（100 公里）佔 6.67%、600～1,002 公里（402 公里）佔 26.8%、1,002～2,000 公里（998 公里）佔 66.53%。<span class="rj">研究者推算</span> 高度範圍與 600 公里分界依核准文件、受理公告與 SpaceX 補充信整理。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn6">6</a></sup></p>
 
   <div class="g3">
     <div class="card gc gok">
-      <h3>核准與豁免項目</h3>
-      <p class="sub">DA 26-1273 已生效部分</p>
+      <h3>這次准了什麼</h3>
+      <p class="sub">限備援與緊急 TT&amp;C 無線電通訊</p>
       <ul>
-        <li><b>授權標的：</b>1,000,000 顆非同步軌道（NGSO）衛星之備援與緊急 TT&amp;C 無線電通訊權限，分層部署於各厚 50 公里、高度 500～1,002 公里的軌道殼層（表列六組額定高度最低 550–568 公里、最高 967–1,002 公里、傾角 99.4°）。<sup><a href="#fn1">1</a></sup></li>
-        <li><b>Ka 頻段與分配表豁免：</b>核准下行 18.8–19.3 GHz、上行 28.6–29.1 GHz；太空局依職權豁免美國頻率分配表（47 CFR §2.106(a)），僅限此二頻段作獨立 TT&amp;C。<sup><a href="#fn1">1</a></sup></li>
-        <li><b>600 公里以下碎片計畫：</b>認定 600 公里以下 Starmind 衛星的軌道碎片減緩計畫符合 FCC 規則。<sup><a href="#fn1">1</a></sup></li>
-        <li><b>三項程序豁免：</b>免走處理輪（47 CFR §§25.156, 25.157）、免繳保證金（§25.165）、免受舊 Schedule S 表單軟體限制（§25.114(a)(1)），並准改適用新部署里程碑（§25.164）。<sup><a href="#fn1">1</a></sup></li>
+        <li><b>授權範圍（Scope of Grant）：</b>准許 Space Exploration Holdings, LLC（SpaceX）為上限 1,000,000 顆非同步軌道（NGSO，不固定在單一上空的繞地軌道）衛星（「Starmind」軌道資料中心星座），使用備援與緊急 TT&amp;C 無線電通訊權限，不是替運算、發射或供電本身發照。<sup><a href="#fn1">1</a></sup></li>
+        <li><b>核准軌道高度：</b>涵蓋 500～1,002 公里，分成各厚 50 公里的軌道殼層，包含 30 度與太陽同步傾角；表列 6 組額定運作高度，最低 550–568 公里（傾角 26–32°）、最高 967–1,002 公里（傾角 99.4°）。<sup><a href="#fn1">1</a></sup></li>
+        <li><b>頻段與職權豁免：</b>限用 Ka 頻段 18.8–19.3 GHz（下行）與 28.6–29.1 GHz（上行）。太空局依職權豁免美國頻率分配表（47 CFR § 2.106(a)），僅准許在這兩段單獨做 TT&amp;C。<sup><a href="#fn1">1</a></sup></li>
+        <li><b>三項程序與財務豁免：</b>免走 NGSO 處理輪（processing round，分批協調頻譜的程序）；免繳履約保證金（surety bond）；免適用舊版里程碑，改用 FCC 2026 年 7 月新通過的部署里程碑。<sup><a href="#fn1">1</a></sup></li>
+        <li><b>600 公里以下碎片計畫過關：</b>太空局認定 600 公里以下運作的 Starmind 衛星，其軌道碎片減緩計畫符合 FCC 規則（含任務結束後 5 年內大氣層再入處置）。<sup><a href="#fn1">1</a></sup></li>
       </ul>
     </div>
 
     <div class="card gc g232">
-      <h3>附帶條件與硬限制</h3>
-      <p class="sub">違反即須停發或失去授權</p>
+      <h3>附帶條件與義務</h3>
+      <p class="sub">沒做到就停用或授權失效</p>
       <ul>
-        <li><b>無保護、不得干擾：</b>Ka 頻段運作不得主張免受干擾，也不得干擾既有與未來業者（<q>SpaceX may not claim protection from or cause interference to any other operator in these bands.</q>）；收到書面干擾通報須立即停發並通報 FCC。<sup><a href="#fn1">1</a></sup></li>
-        <li><b>聯邦系統保護與協調：</b>上行不得干擾美國聯邦系統；啟用 18.8–19.3 GHz 下行前須完成與國安或生命安全聯邦機構之協調，完成後 30 天內通報 FCC 與 NTIA，啟用前兩週須提供全天候（24/7）聯絡窗口。<sup><a href="#fn1">1</a></sup></li>
-        <li><b>四道部署里程碑：</b>2033 至少 1 顆、2035 達 10%、2038 達 50%、2040 達 100%；未達標授權失效。<sup><a href="#fn1">1</a></sup></li>
-        <li><b>半年申報與其他許可：</b>每年 1/1、7/1 申報接近事件、避碰操作、除役與再入數、已部署總數及使用 Ka 頻段衛星數；連回閘道站前須另取得地面站授權，並符合 ITU 申報。<sup><a href="#fn1">1</a></sup></li>
+        <li><b>無保護、不得干擾：</b>Ka 頻段僅限無保護、不得干擾基礎使用，SpaceX 沒有處理輪優先權，不得向其他業者主張干擾保護；接獲具紀錄的有害干擾通報時，須立即停止該作業並書面通知 FCC。<sup><a href="#fn1">1</a></sup></li>
+        <li><b>與美國聯邦系統協調：</b>28.6–29.1 GHz 不得干擾現行或未來的美國聯邦系統；18.8–19.3 GHz 啟用前須先與涉國安或生命安全的聯邦機構完成協調，完成後 30 天內通報 FCC、NTIA（國家電信暨資訊管理局）及相關單位，啟用前兩週須提供 24 小時聯絡窗口。<sup><a href="#fn1">1</a></sup></li>
+        <li><b>每年兩次半年報：</b>每年 1/1、7/1 須申報前半年（6/1–11/30、12/1–5/31）的接近事件與閃避次數、除役或剔除部署衛星數、再入大氣層數、累計部署總數與軌道參數，以及曾動用 Ka 頻段與地面站通訊的衛星數。<sup><a href="#fn1">1</a></sup></li>
+        <li><b>四道期限與 15 年執照：</b>2033～2040 年四道部署期限任一未達標，授權即失效（<q>null and void</q>）；15 年執照自第一顆衛星入軌合規並向 FCC 證明日起算（詳見<a href="#s3">規模與時間線</a>）。<sup><a href="#fn1">1</a></sup></li>
+        <li><b>須與 ITU 申報一致：</b>部署與運作須符合國際電信聯盟（ITU）申報文件；調整配置前須先向 FCC 提交修改後的 ITU 申報。<sup><a href="#fn1">1</a></sup></li>
       </ul>
     </div>
 
     <div class="card gc gno">
-      <h3>延後或不在核准範圍</h3>
-      <p class="sub">尚未過關或非 FCC 權責</p>
+      <h3>沒准與延後的項目</h3>
+      <p class="sub">部署前還有未過關卡</p>
       <ul>
-        <li><b>600 公里以上處置豁免「延後」：</b>FCC 規則要求 2,000 公里以下任務結束須採大氣層再入處置；SpaceX 請求豁免以將 600 公里以上衛星改送地球處置軌道或太陽繞行軌道，FCC 以資料不足延後（<q>SpaceX’s request for waiver of the Commission’s rule requiring that satellites ending their mission below 2000 km be disposed of via atmospheric re-entry is DEFERRED.</q>）。<sup><a href="#fn1">1</a></sup></li>
-        <li><b>高軌部署前須另提修改申請：</b>部署任何高於 600 公里、或非以大氣層再入處置的衛星前，SpaceX 須先提交授權修改申請、完整碎片減緩計畫與豁免理由。<sup><a href="#fn1">1</a></sup></li>
-        <li><b>非無線電事項：</b>運算硬體、電力、商業可行性、光學天文保護及火箭發射環評（屬 FAA）均不在本次核發執照範圍。<sup><a href="#fn1">1</a></sup></li>
+        <li><b>600 公里以上處置豁免延後：</b>FCC 規則要求在 2,000 公里以下結束任務的衛星須於 5 年內大氣層再入處置；SpaceX 請求豁免、盼把 600 公里以上衛星送往地球處置軌道或太陽繞行軌道，但因佐證資料不足被裁定延後（<q>DEFERRED</q>）。<sup><a href="#fn1">1</a></sup></li>
+        <li><b>600 公里以上須另提修改申請：</b>在部署任何 600 公里以上、或非採大氣層再入處置的 Starmind 衛星前，SpaceX 必須另提修改申請，補齊最終碎片減緩計畫與豁免理由。<sup><a href="#fn1">1</a></sup></li>
+        <li><b>地面站授權尚未取得：</b>緊急情況下若 Starmind 需透過既有的 Starlink 關口地面站（gateway earth stations）通訊，SpaceX 在通訊前必須另行取得所需的地面站授權。<sup><a href="#fn1">1</a></sup></li>
+        <li><b>光學鏈路與火箭發射不在內：</b>衛星間主要靠光學星間鏈路（雷射通訊），不在無線電授權範圍；火箭發射與相關環評屬美國聯邦航空總署（FAA）權責，不在 FCC 管轄內。<sup><a href="#fn1">1</a></sup></li>
       </ul>
     </div>
   </div>
 
-  <h3 class="subh">從 1 月申請到 11 月核准，條件怎麼變？</h3>
+  <details class="oq">
+    <summary>原文：核准文件（DA 26-1273）第 2 頁，Scope of Grant</summary>
+    <q>Authority for radiofrequency communications for backup and emergency telemetry, tracking, &amp; command (TT&amp;C) for a constellation of 1,000,000 NGSO satellites to operate as data centers in space.</q>
+  </details>
+  <details class="oq">
+    <summary>原文：核准文件（DA 26-1273）第 4 頁，條件第 4 項（600 公里以上處置豁免延後）</summary>
+    <q>SpaceX’s request for waiver of the Commission’s rule requiring that satellites ending their mission below 2000 km be disposed of via atmospheric re-entry is DEFERRED. … Prior to deploying and operating any Starmind satellites that will not be disposed via atmospheric re-entry, SpaceX must file an application for modification of this authorization and provide sufficient justification for any requested waiver(s) of the Commission’s rules.</q>
+  </details>
+  <details class="oq">
+    <summary>原文：核准文件（DA 26-1273）第 3 頁，註腳 7（地面站授權前提）</summary>
+    <q>SpaceX must obtain the required earth station authorizations prior to communicating with any gateway earth stations with the Starmind satellites.</q>
+  </details>
+  <details class="oq">
+    <summary>原文：核准文件（DA 26-1273）第 5 頁，授權規定即生效與 30 天拒絕權</summary>
+    <q>Licensee/grantee is afforded thirty (30) days from the date of release of this action to decline the grant as conditioned. Failure to respond within this period will constitute formal acceptance of the grant as conditioned. This action is taken pursuant to Section 0.261 of the Commission’s rules on delegated authority, 47 CFR § 0.261, and is effective upon release.</q>
+  </details>
+
+  <h3 class="subh">從 1 月遞件到 11 月核准，哪些條件變了？</h3>
   <div class="tbl-wrap">
     <table class="ctbl">
       <thead>
         <tr>
-          <th>比較項目</th>
-          <th>2026-01-30 申請／02-04 受理公告（DA 26-113）</th>
-          <th>2026-11-25 核准文件（DA 26-1273）</th>
-          <th>變化與不一致處</th>
+          <th>項目</th>
+          <th>11/25 核准結果（DA 26-1273）</th>
+          <th>1/30 申請與 2/4 公告原貌</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td><b>軌道高度範圍</b></td>
-          <td>500～2,000 公里（各殼層最厚 50 公里）<sup><a href="#fn3">3</a></sup></td>
-          <td>500～1,002 公里（六組額定高度介於 550–568 公里至 967–1,002 公里）<sup><a href="#fn1">1</a></sup></td>
-          <td><b>高度上限減半（降到 1,002 公里）</b>；原文寫 <q>orbital shells each spanning 50 km at altitudes from 500 to 1,002 km</q>。<sup><a href="#fn1">1</a></sup></td>
-        </tr>
-        <tr>
-          <td><b>下行無線電頻段</b></td>
-          <td>18.3–19.3 GHz（太空對地球）；上行 28.6–29.1 GHz<sup><a href="#fn3">3</a></sup></td>
-          <td>18.8–19.3 GHz（太空對地球）；上行 28.6–29.1 GHz<sup><a href="#fn1">1</a></sup></td>
-          <td><b>兩份官方文件不一致</b>：2/4 公告寫 <q>the requested use of the 18.3-19.3 GHz and 28.6-29.1 GHz frequency bands outside of a processing round.</q>，11/25 核准文件、新聞稿與 SpaceX 5/29 信函都寫 18.8–19.3 GHz（下緣相差 0.5 GHz）。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a><a href="#fn6">6</a></sup></td>
+          <td><b>軌道高度上限</b></td>
+          <td><b>500～1,002 公里</b>（表列 6 組額定高度，最高 967–1,002 公里）<sup><a href="#fn1">1</a></sup></td>
+          <td>2/4 受理公告寫 500～2,000 公里；SpaceX 在 5/29 補充信提出最新 6 組軌道表，上限即為 1,002 公里<sup><a href="#fn2">2</a><a href="#fn6">6</a></sup></td>
         </tr>
         <tr>
           <td><b>部署里程碑</b></td>
-          <td>申請完全豁免 47 CFR §25.164 部署里程碑<sup><a href="#fn3">3</a></sup></td>
-          <td>適用新通過的四階段里程碑（2033／2035／2038／2040）<sup><a href="#fn1">1</a></sup></td>
-          <td><b>SpaceX 自行撤回完全豁免</b>（10/19 補件改申請適用新里程碑規則），太空局據此准許。<sup><a href="#fn1">1</a></sup></td>
+          <td><b>適用新制四道期限（2033～2040）</b><sup><a href="#fn1">1</a></sup></td>
+          <td>原申請要求完全豁免里程碑（47 CFR § 25.164）；SpaceX 於 10/19 自行撤回完全豁免，改申請適用 FCC 7 月新通過的里程碑規則<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></td>
+        </tr>
+        <tr>
+          <td><b>下行頻段下緣</b></td>
+          <td><b>18.8–19.3 GHz</b>（SpaceX 5/29 補充信與 FCC 11/25 新聞稿亦寫 18.8）<sup><a href="#fn1">1</a><a href="#fn4">4</a><a href="#fn6">6</a></sup></td>
+          <td>2/4 受理公告（DA 26-113）寫 18.3–19.3 GHz；兩份 FCC 官方文件頻段下緣不一致<sup><a href="#fn2">2</a></sup></td>
         </tr>
         <tr>
           <td><b>600 公里以上處置</b></td>
-          <td>5/29 補件請求豁免大氣層再入，保留改送地球處置軌道或太陽繞行軌道之彈性 <span class="lv lvU">單方說法</span><sup><a href="#fn6">6</a></sup></td>
-          <td>600 公里以下合規；600 公里以上豁免延後（DEFERRED）<sup><a href="#fn1">1</a></sup></td>
-          <td>高於 600 公里之衛星部署前須另提修改申請與最終碎片減緩計畫。<sup><a href="#fn1">1</a></sup></td>
+          <td><b>豁免延後，部署前須另提修改申請</b><sup><a href="#fn1">1</a></sup></td>
+          <td>SpaceX 在 5/29 補充信請求豁免大氣層再入規則，爭取改送地球處置軌道或太陽繞行軌道<sup><a href="#fn1">1</a><a href="#fn6">6</a></sup></td>
         </tr>
         <tr>
-          <td><b>衛星數量上限</b></td>
-          <td>最多 1,000,000 顆<sup><a href="#fn3">3</a></sup></td>
-          <td>1,000,000 顆（<q>constellation of 1,000,000 satellites</q>）<sup><a href="#fn1">1</a></sup></td>
-          <td>上限未刪減，但附帶四道逾期失效里程碑。<sup><a href="#fn1">1</a></sup></td>
+          <td><b>FSS 頻段單獨做 TT&amp;C</b></td>
+          <td><b>太空局依職權給予規則豁免</b>（不預作通案認定）<sup><a href="#fn1">1</a></sup></td>
+          <td>SpaceX 主張依既有 FSS 定義不需豁免；因委員會另有規則制定案徵求意見中，太空局改以個案職權豁免處理<sup><a href="#fn1">1</a><a href="#fn6">6</a></sup></td>
         </tr>
       </tbody>
     </table>
   </div>
+
+  <details class="gloss-pop">
+    <summary>名詞速查（本文術語一句話看懂）</summary>
+    <dl>
+      <dt>TT&amp;C（遙測、追蹤與指令）</dt>
+      <dd>Telemetry, Tracking, &amp; Command。地面監控衛星狀態、追蹤位置並下達控制指令的通訊鏈路，是衛星安全運作的基本控制通道。<sup><a href="#fn1">1</a><a href="#fn3">3</a></sup></dd>
+      <dt>NGSO（非同步軌道）</dt>
+      <dd>Non-Geostationary Satellite Orbit。不固定在地球赤道上空單一位置的軌道（包含低地球軌道 LEO），衛星會持續繞行地球。<sup><a href="#fn1">1</a></sup></dd>
+      <dt>Ka 頻段與 FSS（固定衛星業務）</dt>
+      <dd>本案核准的 18.8–19.3 GHz 與 28.6–29.1 GHz 屬 Ka 頻段，在美國頻率分配表原主要分配給固定地點間的衛星通訊（Fixed-Satellite Service）。<sup><a href="#fn1">1</a></sup></dd>
+      <dt>光學星間鏈路（Optical ISLs）</dt>
+      <dd>衛星之間以雷射光傳輸資料，不佔用無線電頻譜；SpaceX 表示 Starmind 平常主要靠光學鏈路互連並串接第一、二代 Starlink。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></dd>
+      <dt>處理輪（Processing Round）</dt>
+      <dd>FCC 把申請同一頻段的 NGSO 系統分批截收、讓同輪業者協調共享頻譜的程序；豁免不走處理輪者通常沒有頻譜優先權。<sup><a href="#fn1">1</a></sup></dd>
+      <dt>履約保證金（Surety Bond）</dt>
+      <dd>原規定衛星業者拿照後 30 天內須向美國財政部繳交的保證金，用來防止囤積頻譜與軌道資源；FCC 2026 年新制放寬非處理輪業者的保證金要求。<sup><a href="#fn1">1</a></sup></dd>
+      <dt>授權規定（Delegated Authority，47 CFR § 0.261）</dt>
+      <dd>FCC 規則授權太空局局長直接核發特定衛星執照，不需全體委員表決，且文件發布當天即生效。<sup><a href="#fn1">1</a></sup></dd>
+      <dt>NEPA（《國家環境政策法》）</dt>
+      <dd>要求美國聯邦機構評估重大聯邦行動環境影響的法律；FCC 2026 年 10 月新令認定太空營運屬美國境外「域外活動」，不觸發 FCC 環評義務。<sup><a href="#fn1">1</a></sup></dd>
+      <dt>卡爾達肖夫二級文明（Kardashev II civilization）</dt>
+      <dd>1964 年提出的假設性文明能量分級，二級指能完全運用母恆星能量的文明；本案中僅為 SpaceX 申請書與 FCC 新聞稿引用的願景修辭，非核准條件。<sup><a href="#fn2">2</a><a href="#fn4">4</a></sup></dd>
+    </dl>
+  </details>
 </section>
 
-<section id="s4">
-  <h2 class="sec">時間線：從 1 月遞件、11 月核准，一路排到 2040 年的最後期限</h2>
-  <p class="take">本案從遞件到太空局簽發耗時約 10 個月，但真正決定星座能不能成形的里程碑落在 7 年後至 14 年後；發布後 30 天內則是 SpaceX 確認接受條件的短期節點。<sup><a href="#fn1">1</a><a href="#fn3">3</a></sup></p>
-
-  <ol class="tl">
-    <li class="us"><div class="d">2026-01-09<small>美東時間</small></div><div class="e">FCC 太空局核准第二代 Starlink 升級（DA 26-36），新增第二批 7,500 顆，將已核准 Gen2 Starlink 總數提高到 15,000 顆。<span class="lv lvA">A</span><sup><a href="#fn5">5</a></sup></div></li>
-    <li class="us"><div class="d">2026-01-30<small>美東時間</small></div><div class="e">SpaceX 遞交「軌道資料中心系統」申請（案號 SAT-LOA-20260108-00016），申請最多 100 萬顆、高度 500～2,000 公里。<span class="lv lvA">A</span><sup><a href="#fn1">1</a><a href="#fn3">3</a></sup></div></li>
-    <li class="us"><div class="d">2026-02-04<small>美東時間</small></div><div class="e">FCC 太空局發布受理公告（DA 26-113）並徵求公眾意見，載明請願截止日為 3/6。<span class="lv lvA">A</span><sup><a href="#fn3">3</a></sup></div></li>
-    <li class="us"><div class="d">2026-03-06<small>美東時間</small></div><div class="e">Kuiper（Amazon Leo）、Viasat、美國天文學會（AAS）同日提交「駁回申請請願」；SpaceX 於 3/16 提出綜合答辯。<span class="lv lvA">A</span><sup><a href="#fn1">1</a></sup></div></li>
-    <li class="us"><div class="d">2026-03-26<small>美東時間</small></div><div class="e">FCC 主席 Brendan Carr 在另一項法規提案聲明（FCC 26-13）中，並列提及 SpaceX 100 萬、Starcloud 88,000、Blue Origin 51,000 三家軌道資料中心計畫。<span class="lv lvA">A</span><sup><a href="#fn4">4</a></sup></div></li>
-    <li class="us"><div class="d">2026-05-29<small>美東時間</small></div><div class="e">SpaceX 提交補充信，稱 Ka 頻段僅作冷備援、「同一時間用無線電發射的衛星標稱數量是零」，並請求 600 公里以上衛星豁免大氣層再入規則。<span class="lv lvU">單方說法</span><sup><a href="#fn6">6</a></sup></div></li>
-    <li class="big"><div class="d">2026-11-25<small>美東時間</small></div><div class="e"><b>FCC 太空局發布 DA 26-1273「部分核准、部分延後」附條件授權</b>，發布即生效，駁回三份請願；FCC 同步發布新聞稿與主席聲明。<span class="lv lvA">A</span><sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></div></li>
-    <li class="tw"><div class="d">2026-11-26<small>台灣時間</small></div><div class="e">台灣媒體報導「美批准 SpaceX 部署 100 萬顆衛星」。<span class="lv lvC">C</span><sup><a href="#fn10">10</a><a href="#fn12">12</a></sup></div></li>
-    <li class="fut"><div class="d">2026-12-25 前後<small>美東時間</small></div><div class="e">發布日起 30 天屆滿 <span class="rj">研究者推算</span>：SpaceX 可書面拒絕附條件授權的期限，逾期未回應視為接受。<span class="lv lvA">A</span><sup><a href="#fn1">1</a></sup></div></li>
-    <li class="fut"><div class="d">2033-11-25<small>美東時間</small></div><div class="e">里程碑一：至少 1 顆 Starmind 衛星入軌並合規運作。<span class="lv lvA">A</span><sup><a href="#fn1">1</a></sup></div></li>
-    <li class="fut"><div class="d">2035-11-25<small>美東時間</small></div><div class="e">里程碑二：部署達核准上限 10%（換算 10 萬顆 <span class="rj">研究者推算</span>）。<span class="lv lvA">A</span><sup><a href="#fn1">1</a></sup></div></li>
-    <li class="fut"><div class="d">2038-11-25<small>美東時間</small></div><div class="e">里程碑三：部署達核准上限 50%（換算 50 萬顆 <span class="rj">研究者推算</span>）。<span class="lv lvA">A</span><sup><a href="#fn1">1</a></sup></div></li>
-    <li class="fut"><div class="d">2040-11-25<small>美東時間</small></div><div class="e">里程碑四：其餘衛星全部發射、就位並運作；任一里程碑未達標，授權即失效。<span class="lv lvA">A</span><sup><a href="#fn1">1</a></sup></div></li>
-  </ol>
-</section>
-
-<section id="s5">
-  <h2 class="sec">新聞稿、媒體標題和核准文件差在哪</h2>
-  <p class="take">不只是媒體標題省掉限制條件，連 FCC 同一天發布的「新聞稿」和具有法律效力的「核准文件（DA 26-1273）」，兩份官方文件本身的粗細度就有明顯落差。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></p>
+<section id="s2">
+  <h2 class="sec">標題與原文差在哪：媒體與新聞稿講「部署 100 萬顆」，核准文件只准備援無線電且部分延後</h2>
+  <p class="take">11/26 台灣媒體與前一日外媒標題多直接寫成「批准部署 100 萬顆衛星」；不只媒體如此，連 FCC 自己的 11/25 新聞稿都寫得比 14 頁核准文件寬鬆許多。把常見說法和核准文件原文並排，六處落差最影響判斷。<sup><a href="#fn1">1</a><a href="#fn4">4</a></sup></p>
 
   <div class="vs">
     <div class="vr">
-      <div class="h">「核准部署 100 萬個軌道運算模組／100 萬顆衛星」<small>FCC 新聞稿與多數台灣、外媒標題</small></div>
-      <div class="o"><small>兩份官方文件並排對照</small>FCC 新聞稿寫「授權 SpaceX 部署 1,000,000 個軌道運算模組」（<q>the FCC is granting SpaceX authorization to deploy 1,000,000 orbital compute modules to process massive amounts of data to be used back here on Earth.</q>），但 DA 26-1273 的「授權範圍」（Scope of Grant）實際核發的是「備援與緊急 TT&amp;C 無線電通訊權限」（<q>Authority for radiofrequency communications for backup and emergency telemetry, tracking, &amp; command (TT&amp;C) for a constellation of 1,000,000 NGSO satellites to operate as data centers in space.</q>），對象是 100 萬顆、高度 500～1,002 公里的星座。FCC 管無線電與軌道，不替運算、發射或電力發照。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn10">10</a><a href="#fn11">11</a></sup></div>
+      <div class="h">「美批准 SpaceX 部署 100 萬顆衛星」<small>台灣與外媒常見標題；FCC 新聞稿稱核准部署 100 萬個「軌道運算模組」</small></div>
+      <div class="o">
+        <small>核准文件原文 vs. FCC 新聞稿</small>
+        FCC 11/25 新聞稿確實寫了核准 <q>deploy 1,000,000 orbital compute modules</q>，但 14 頁核准文件（DA 26-1273）的授權範圍（Scope of Grant）只涵蓋「備援與緊急 TT&amp;C 無線電通訊權限」，並未替太空運算、火箭發射或電力系統發照；文件也明寫 FCC 依《通訊法》僅管轄無線電通訊，火箭發射歸 FAA 主管。<sup><a href="#fn1">1</a><a href="#fn4">4</a><a href="#fn7">7</a><a href="#fn8">8</a><a href="#fn10">10</a></sup>
+        <details class="oq">
+          <summary>原文：FCC 2026-11-25 新聞稿，第 1 段（對照上節 Scope of Grant）</summary>
+          <q>Today, the Federal Communications Commission granted the first authorization in U.S. history for a constellation of data centers in space. … the FCC is granting SpaceX authorization to deploy 1,000,000 orbital compute modules to process massive amounts of data to be used back here on Earth.</q>
+        </details>
+      </div>
     </div>
 
     <div class="vr">
-      <div class="h">「系統符合 FCC 軌道碎片規則」<small>FCC 11/25 新聞稿</small></div>
-      <div class="o"><small>兩份官方文件並排對照</small>新聞稿只寫一句 <q>The system also operates consistent with the FCC’s orbital debris rules.</q>，沒有區分高度。但核准文件本體寫明本案是「部分核准、部分延後」（<q>GRANTED-IN-PART and DEFERRED-IN-PART, to the extent set forth above</q>）：只認定 <b>600 公里以下</b>合規（<q>We find that SpaceX’s orbital debris mitigation plan for Starmind satellites that will operate below 600 km complies with the Commission’s orbital debris mitigation rules.</q>），600 公里以上改送處置軌道或太陽繞行軌道的豁免被延後，部署前須另提修改申請。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></div>
+      <div class="h">「全案過關，符合軌道碎片規則」<small>FCC 新聞稿寫「系統運作符合 FCC 軌道碎片規則」</small></div>
+      <div class="o">
+        <small>核准文件原文</small>
+        兩份官方文件粗細不同：新聞稿只寫系統符合軌道碎片規則，但核准文件明寫是「部分核准、部分延後（附條件）」。太空局只認定 <b>600 公里以下</b>衛星符合碎片規則；<b>600 公里以上</b>改用非大氣層再入處置的豁免請求被延後，部署前須另提修改申請。<sup><a href="#fn1">1</a><a href="#fn4">4</a></sup>
+        <details class="oq">
+          <summary>原文：核准文件（DA 26-1273）第 11 頁，第 11 段</summary>
+          <q>We find that SpaceX’s orbital debris mitigation plan for Starmind satellites that will operate below 600 km complies with the Commission’s orbital debris mitigation rules.</q>
+        </details>
+      </div>
     </div>
 
     <div class="vr">
-      <div class="h">「FCC 正式批准」<small>台灣與外媒標題常見寫法</small></div>
-      <div class="o"><small>核准文件原文</small>本案是太空局依授權規定作成，並非委員會全體委員投票決定（<q>This action is taken pursuant to Section 0.261 of the Commission’s rules on delegated authority, 47 CFR § 0.261, and is effective upon release.</q>），發布即生效，附帶 11 項條件，且 SpaceX 有 30 天可以拒絕。<sup><a href="#fn1">1</a><a href="#fn7">7</a><a href="#fn10">10</a></sup></div>
+      <div class="h">「軌道高度 500～2,000 公里」<small>沿用 1 月遞件與 2 月受理公告的舊規格</small></div>
+      <div class="o">
+        <small>核准文件原文</small>
+        核准文件將高度上限壓低近半，改為 <q>altitudes from 500 to 1,002 km</q>（表列 6 組額定高度最高為 967–1,002 公里）；2,000 公里是 2/4 受理公告時的申請範圍，已不是核准後的運作高度。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup>
+      </div>
     </div>
 
     <div class="vr">
-      <div class="h">「高度 500～2,000 公里／下行 18.3–19.3 GHz」<small>2026-02-04 受理公告（DA 26-113）</small></div>
-      <div class="o"><small>核准文件原文</small>核准時高度上限降到 1,002 公里。下行頻段在 2/4 公告寫 18.3–19.3 GHz，11/25 核准文件寫 18.8–19.3 GHz，兩份官方文件下緣不一致（SpaceX 5/29 補件信與 FCC 新聞稿皆寫 18.8–19.3 GHz）。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a><a href="#fn6">6</a></sup></div>
+      <div class="h">「拿照就能馬上部署、連回地面」<small>讀者常見誤解</small></div>
+      <div class="o">
+        <small>核准文件原文</small>
+        即便先做 600 公里以下，18.8–19.3 GHz 啟用前須先完成與美國聯邦機構的協調、啟用前兩週提供 24 小時聯絡窗口，且與關口地面站通訊前必須另行取得地面站授權。此外，100 萬顆是「最高上限」，四道強制期限橫跨到 2040 年，核准文件並未記載 SpaceX 預計何時首發。<sup><a href="#fn1">1</a></sup>
+      </div>
     </div>
 
     <div class="vr">
-      <div class="h">「邁向卡爾達肖夫二型文明、超級智慧經濟」<small>FCC 新聞稿與 SpaceX 申請書修辭</small></div>
-      <div class="o"><small>核准文件原文</small>「Kardashev II」「super intelligence」是 FCC 新聞稿與 SpaceX 申請書的修辭用語，不應當成既定技術事實；DA 26-1273 本文明寫不替民間企業判斷商業模式是否可行（<q>In many cases, the comments seek to substitute the government’s judgment regarding the viability of business endeavors for that of the applicant and private enterprise.</q>）。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a></sup></div>
+      <div class="h">「FCC 全體委員會表決通過」<small>容易誤以為經全體委員投票</small></div>
+      <div class="o">
+        <small>核准文件原文</small>
+        這份命令由太空局局長 Courtney Reinhard 依授權規定（47 CFR § 0.261）簽發，發布當天即生效，沒有經過委員會全體表決；且 SpaceX 在發布起 30 天內仍可拒絕這份附條件授權。<sup><a href="#fn1">1</a></sup>
+      </div>
+    </div>
+
+    <div class="vr">
+      <div class="h">「超級智慧、卡爾達肖夫二級文明」<small>FCC 新聞稿與 SpaceX 申請書用語</small></div>
+      <div class="o">
+        <small>原文脈絡</small>
+        <q>Kardashev II civilization</q> 最早出自 SpaceX 申請書序言、由 2/4 受理公告引述；<q>super intelligence</q> 與上述說法則出現在 11/25 FCC 新聞稿與主席聲明。兩者都是願景修辭，不是核准文件條文裡的審查門檻或技術規格。<sup><a href="#fn2">2</a><a href="#fn4">4</a></sup>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="s3">
+  <h2 class="sec">規模與時間線：核准上限是現有 Starlink 在軌數的約 89 倍，四道期限拉到 2040 年</h2>
+  <p class="take">把 100 萬顆核准上限放到現有星座與其他業者計畫裡對照，量級差距極大：它是 SpaceX 第二代 Starlink 已核准總數（15,000 顆）的約 66.7 倍、目前在軌 Starlink（近 11,200 顆）的約 89 倍。<span class="rj">研究者推算</span> 但這只是紙面核准上限，實際部署被拉長成 2033～2040 年四道關卡。<sup><a href="#fn1">1</a><a href="#fn3">3</a><a href="#fn5">5</a><a href="#fn8">8</a></sup></p>
+
+  <h3 class="subh">規模對比：核准上限、競爭者計畫與現有 Starlink</h3>
+  <div class="card units" role="img" aria-label="衛星規模單位圖，一格代表 5,000 顆：Starmind 本次部分核准上限 1,000,000 顆為 200 格；Starcloud 僅為計畫、未核准 88,000 顆約 17.6 格；Blue Origin 僅為計畫、未核准 51,000 顆約 10.2 格；Gen2 Starlink 1 月 9 日已核准總數 15,000 顆為 3 格；Starlink 目前在軌近 11,200 顆約 2.24 格">
+    <div class="urow"><div class="nm">Starmind<small>1,000,000 顆｜200 格｜本次部分核准上限（備援 TT&amp;C）</small></div><div class="cells" data-n="200"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="urow"><div class="nm">Starcloud<small>88,000 顆｜約 17.6 格｜僅為計畫，未核准</small></div><div class="cells plan" data-n="17.6"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="half"></i></div></div>
+    <div class="urow"><div class="nm">Blue Origin<small>51,000 顆｜約 10.2 格｜僅為計畫，未核准</small></div><div class="cells plan" data-n="10.2"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="urow"><div class="nm">Gen2 Starlink<small>15,000 顆｜3 格｜1/9 已核准總數</small></div><div class="cells" data-n="3"><i></i><i></i><i></i></div></div>
+    <div class="urow"><div class="nm">Starlink 在軌<small>近 11,200 顆｜約 2.24 格｜軌道追蹤者統計（C）</small></div><div class="cells real" data-n="2.24"><i></i><i></i></div></div>
+    <div class="keyl">
+      <span><i style="background:var(--b-net)"></i>深藍：官方已核准上限（Starmind 為本次部分核准上限、限備援 TT&amp;C；Gen2 Starlink 為 SpaceX 既有 1/9 核准總數）</span>
+      <span><i style="background:var(--b-add)"></i>淺藍：FCC 主席 3/26 聲明提及的計畫（僅為計畫，非核准數）</span>
+      <span><i style="background:var(--b-oth)"></i>灰：SpaceX 既有 Starlink 目前在軌實際數（軌道追蹤者統計，C）</span>
+    </div>
+  </div>
+  <p class="note">一格代表 5,000 顆，格數＝衛星數÷5,000（Starmind 200 格、Starcloud 約 17.6 格、Blue Origin 約 10.2 格、Gen2 Starlink 3 格、Starlink 在軌約 2.24 格），滿半格畫半格，不足半格不畫。<span class="rj">研究者推算</span> 三種數字性質不同（官方核准上限、未核准計畫、實際在軌數），放在一起只為了看量級。<sup><a href="#fn1">1</a><a href="#fn3">3</a><a href="#fn5">5</a><a href="#fn8">8</a></sup></p>
+  <p class="note">口徑提醒：Starcloud（88,000）與 Blue Origin（51,000）出自 FCC 主席 Brendan Carr 2026-03-26 聲明，原文皆稱「計畫」（<q>Starcloud followed with a plan for 88,000 orbital data centers.</q>），不是已核准數字。<sup><a href="#fn3">3</a></sup> Gen2 Starlink 15,000 顆是 FCC 2026-01-09 核准第二批 7,500 顆後的累計核准上限。<sup><a href="#fn5">5</a></sup> 「近 11,200 顆」是天文學家兼軌道追蹤者 Jonathan McDowell 的在軌統計，由 Spaceflight Now 引述（非 FCC 官方數字，且「在軌數」與「核准上限」不可混為一談）。<span class="lv lvC">C</span><sup><a href="#fn8">8</a></sup></p>
+
+  <h3 class="subh">四道部署期限與 15 年執照起算點</h3>
+  <div class="card ms" role="img" aria-label="四道部署期限階梯圖與時間尺：2033-11-25 前至少 1 顆入軌；2035-11-25 前達 10%（換算 10 萬顆）；2038-11-25 前達 50%（換算 50 萬顆）；2040-11-25 前達 100%（100 萬顆）。2026-11-25 核准後至第一道期限相隔 7 年，之後依序間隔 2 年、3 年、2 年">
+    <div class="bars">
+      <div><b>1 顆</b><i style="height:0%"></i></div>
+      <div><b>10%</b><i style="height:10%"></i></div>
+      <div><b>50%</b><i style="height:50%"></i></div>
+      <div><b>100%</b><i style="height:100%"></i></div>
+    </div>
+    <div class="lab">
+      <div>2033-11-25<small>至少 1 顆入軌</small></div><div>2035-11-25<small>換算 10 萬顆</small></div><div>2038-11-25<small>換算 50 萬顆</small></div><div>2040-11-25<small>全部 100 萬顆</small></div>
+    </div>
+    <div class="ruler" aria-hidden="true">
+      <span class="wait" style="flex:7">核准後 7 年沒有硬性期限</span><span style="flex:2">2 年</span><span style="flex:3">3 年</span><span style="flex:2">2 年</span>
+    </div>
+  </div>
+  <p class="note">柱高照各道門檻佔核准上限比例計算：1 顆約 0.0001%（以最低細條顯示）、10%（換算 10 萬顆）、50%（換算 50 萬顆）、100%（100 萬顆）；時間尺依 2026-11-25 核准日起算間隔年數比例繪製（7 年、2 年、3 年、2 年，共 14 年）。<span class="rj">研究者推算</span> 任一道未達標，授權即失效。<sup><a href="#fn1">1</a></sup></p>
+  <div class="tbl-wrap">
+    <table class="ctbl">
+      <thead>
+        <tr>
+          <th>里程碑</th>
+          <th>期限</th>
+          <th>核准文件要求</th>
+          <th>以 100 萬顆上限換算</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>第一道</b></td>
+          <td>2033-11-25 前</td>
+          <td>至少 1 顆核准衛星入軌並合規運作<sup><a href="#fn1">1</a></sup></td>
+          <td>至少 1 顆（0.0001%）<span class="rj">研究者推算</span></td>
+        </tr>
+        <tr>
+          <td><b>第二道</b></td>
+          <td>2035-11-25 前</td>
+          <td>部署核准最大數量的 10% 並運作<sup><a href="#fn1">1</a></sup></td>
+          <td>100,000 顆 <span class="rj">研究者推算</span></td>
+        </tr>
+        <tr>
+          <td><b>第三道</b></td>
+          <td>2038-11-25 前</td>
+          <td>部署核准最大數量的 50% 並運作<sup><a href="#fn1">1</a></sup></td>
+          <td>500,000 顆 <span class="rj">研究者推算</span></td>
+        </tr>
+        <tr>
+          <td><b>第四道</b></td>
+          <td>2040-11-25 前</td>
+          <td>剩餘衛星全數發射、就位並運作<sup><a href="#fn1">1</a></sup></td>
+          <td>1,000,000 顆 <span class="rj">研究者推算</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">條件第 10 項明定，上述任一道里程碑未達標，授權即失效（<q>null and void</q>）。條件第 11 項另規定，15 年執照期從 SpaceX 向 FCC 證明第一顆 Starmind 衛星已成功入軌且完全合規運作當天美東時間凌晨 3 點起算（SpaceX 須於運作後 5 個工作日內提交證明），不是從 2026-11-25 核准日起算。<sup><a href="#fn1">1</a></sup></p>
+  <details class="oq">
+    <summary>原文：核准文件（DA 26-1273）第 5 頁，條件第 11 項（15 年執照起算）</summary>
+    <q>The license term is 15 years and will begin at 3 a.m. EST on the date SpaceX certifies to the Commission that the first Starmind satellite has been successfully placed into orbit and its operations fully conform to the terms and conditions of this authorization.</q>
+  </details>
+
+  <h3 class="subh">時間線：從 1 月遞件到 2040 年部署期限</h3>
+  <ol class="tl">
+    <li class="us"><div class="d">2026-01-09</div><div class="e">FCC 太空局核准第二批 7,500 顆 Gen2 Starlink（DA 26-36），累計已核准數達 15,000 顆。<span class="lv lvA">A</span><sup><a href="#fn5">5</a></sup></div></li>
+    <li class="us"><div class="d">2026-01-30</div><div class="e">SpaceX 遞件申請 Starmind 軌道資料中心星座（最多 100 萬顆、高度 500～2,000 公里）。<span class="lv lvA">A</span><sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></div></li>
+    <li class="us"><div class="d">2026-02-04</div><div class="e">太空局發布受理公告（DA 26-113）徵求意見；公告載明下行頻段為 18.3–19.3 GHz。<span class="lv lvA">A</span><sup><a href="#fn2">2</a></sup></div></li>
+    <li class="us"><div class="d">2026-03-06</div><div class="e">意見與請願截止；Kuiper（亞馬遜 Leo）、Viasat、美國天文學會（AAS）同日提交駁回請願。<span class="lv lvA">A</span><sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></div></li>
+    <li class="us"><div class="d">2026-03-16</div><div class="e">SpaceX 提交綜合反駁意見回覆請願與公眾意見。<span class="lv lvA">A</span><sup><a href="#fn1">1</a></sup></div></li>
+    <li class="us"><div class="d">2026-03-26</div><div class="e">FCC 主席 Brendan Carr 就非常規太空業務頻譜提案（FCC 26-13）發聲明，點名 SpaceX（100 萬）、Starcloud（88,000）、Blue Origin（51,000）的計畫。<span class="lv lvA">A</span><sup><a href="#fn3">3</a></sup></div></li>
+    <li class="us"><div class="d">2026-05-29</div><div class="e">SpaceX 回覆 FCC 補件：列出 6 組高度上限 1,002 公里的軌道表，說明 Ka 頻段為冷備援，並請求 600 公里以上處置豁免。<span class="lv lvU">單方說法</span><sup><a href="#fn6">6</a></sup></div></li>
+    <li class="us"><div class="d">2026-07～10</div><div class="e">FCC 07-23 通過新部署里程碑規則、10-01 通過新 NEPA 環評令；SpaceX 於 10-19 撤回完全豁免里程碑請求，改申請適用新制。<span class="lv lvA">A</span><sup><a href="#fn1">1</a></sup></div></li>
+    <li class="big"><div class="d">2026-11-25<small>美東時間</small></div><div class="e"><b>太空局發布 DA 26-1273「部分核准、部分延後」並即生效</b>，駁回三份反對請願；FCC 同日發新聞稿稱首度核准 100 萬個軌道運算模組。<span class="lv lvA">A</span><sup><a href="#fn1">1</a><a href="#fn4">4</a></sup></div></li>
+    <li class="tw"><div class="d">2026-11-26<small>台灣時間</small></div><div class="e">台灣媒體多以「美批准 SpaceX 部署 100 萬顆衛星」報導（詳見上節對照）。</div></li>
+    <li class="fut"><div class="d">約 2026-12-25<small>美東時間</small></div><div class="e">發布起 30 天屆滿，SpaceX 拒絕附條件授權的期限；逾期不回應即視為正式接受。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a></sup></div></li>
+    <li class="fut"><div class="d">每年 1/1、7/1</div><div class="e">SpaceX 須提交半年報，揭露接近事件、再入數、累計部署數與 Ka 頻段使用數。<span class="lv lvA">A</span><sup><a href="#fn1">1</a></sup></div></li>
+    <li class="fut"><div class="d">2033-11-25</div><div class="e">第一道部署期限：至少 1 顆核准衛星入軌並運作。<span class="lv lvA">A</span><sup><a href="#fn1">1</a></sup></div></li>
+    <li class="fut"><div class="d">2035～2040</div><div class="e">後續三道部署期限：2035-11-25 達 10%、2038-11-25 達 50%、2040-11-25 完成其餘部署。<span class="lv lvA">A</span><sup><a href="#fn1">1</a></sup></div></li>
+  </ol>
+</section>
+
+<section id="s4">
+  <h2 class="sec">各方說法：三份駁回請願全遭太空局否決，軌道擁擠、環評與天文觀測各有回應</h2>
+  <p class="take">3/6 截止前，競爭對手 Kuiper（亞馬遜 Leo）、Viasat 與美國天文學會（AAS）各提一份駁回請願，核准文件已將三份全部駁回。太空局把無線電干擾與 600 公里以下碎片留在審查核心，其餘多歸為「現行規則未設上限」或「不在 FCC 權限內」。<sup><a href="#fn1">1</a></sup></p>
+
+  <div class="rul" role="region" aria-label="各方爭點與太空局裁決總覽：共 7 項爭點，Ka 頻段干擾與管理能力請願駁回；豁免部署里程碑由 SpaceX 自行撤回；600 公里以上處置豁免延後；100 萬顆軌道擁擠與豁免過多不採納；NEPA 環境審查駁回；光學天文與紅外線廢熱不另加條件；散熱與商業可行性不在權限">
+    <div class="r"><div class="issue">Ka 頻段干擾與星座管理<small>Viasat 3/6 駁回請願</small></div><span class="chip bad">駁回請願</span><div class="why">以無保護、不得干擾與半年報控管；管理能力質疑缺乏具體證據。<sup><a href="#fn1">1</a></sup></div></div>
+    <div class="r"><div class="issue">豁免部署里程碑<small>Kuiper 3/6 駁回請願反對</small></div><span class="chip out">已撤回</span><div class="why">SpaceX 10/19 自行撤回完全豁免，改適用 FCC 7 月新通過的里程碑規則。<sup><a href="#fn1">1</a></sup></div></div>
+    <div class="r"><div class="issue">600 公里以上處置豁免<small>SpaceX 請求；Kuiper、Viasat 質疑碎片</small></div><span class="chip mid">延後</span><div class="why">佐證資料不足，部署 600 公里以上或非大氣層再入衛星前須另提修改申請。<sup><a href="#fn1">1</a><a href="#fn6">6</a></sup></div></div>
+    <div class="r"><div class="issue">100 萬顆擁擠與豁免過多<small>Secure World Foundation 等意見</small></div><span class="chip bad">不採納</span><div class="why">現行規則未設衛星或豁免數量上限，太空局拒絕在個案中發明新規則。<sup><a href="#fn1">1</a></sup></div></div>
+    <div class="r"><div class="issue">NEPA 環境審查與發射<small>AAS、Dark Sky 等主張</small></div><span class="chip bad">駁回</span><div class="why">依 10/1 新 NEPA 命令，太空營運屬域外活動不觸發 FCC 環評；火箭發射歸 FAA 主管。<sup><a href="#fn1">1</a></sup></div></div>
+    <div class="r"><div class="issue">光學天文與紅外線廢熱<small>美國天文學會 3/6 駁回請願</small></div><span class="chip out">不另加條件</span><div class="why">請願駁回；光學天文認定與 NSF 協調已足夠，紅外線廢熱屬非頻譜影響、不在審查範圍。<sup><a href="#fn1">1</a></sup></div></div>
+    <div class="r"><div class="issue">散熱與商業可行性<small>公眾意見質疑</small></div><span class="chip out">不在權限</span><div class="why">太空局拒絕以政府判斷取代民間企業的商業決定。<sup><a href="#fn1">1</a></sup></div></div>
+  </div>
+  <p class="note">本表依核准文件（DA 26-1273）彙整太空局對各項爭點的處置結果；各方完整主張與原文見下方卡片。<sup><a href="#fn1">1</a><a href="#fn6">6</a></sup></p>
+
+  <div class="cl">
+    <div class="card cc">
+      <div class="top"><span class="lv lvU">單方說法</span><span class="lv lvA">見 5/29 補充信</span></div>
+      <p><b>SpaceX（申請人）：</b>Ka 頻段只是「冷備援」，只在光學星間鏈路故障時啟用，因此同一時間透過無線電發射的衛星標稱數量是零。另在紀錄中承諾採受控離軌、瞄準海洋再入，且設計使衛星再入時完全燒毀。<sup><a href="#fn1">1</a><a href="#fn6">6</a></sup></p>
+      <details class="oq">
+        <summary>原文：SpaceX 2026-05-29 補充信，第 1 頁</summary>
+        <q>Because SpaceX will only transmit in the Ka-band to address an issue with its optical intersatellite links, the nominal number of space stations transmitting via radiofrequency at any one time is zero.</q>
+      </details>
+      <p class="chk">核對：太空局採信不會 100 萬顆同時以 Ka 頻段發射，但仍規定半年報必須申報「實際以 Ka 頻段與地面站通訊的衛星數」。<sup><a href="#fn1">1</a></sup> 馬斯克 11/25 在 X 回覆主席貼文僅寫「Much appreciated」（CNBC 報導）。<span class="lv lvC">C</span><sup><a href="#fn7">7</a></sup></p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A 官方聲明</span></div>
+      <p><b>FCC 主席 Brendan Carr：</b>在 11/25 新聞稿聲明稱，這是美國史上首度核准部署 100 萬個軌道運算模組，支援美國在「超級智慧」時代的領先，SpaceX 與其他競爭者「正順應這個時刻」（<q>are meeting the moment</q>）。<sup><a href="#fn4">4</a></sup> CNBC 另報導他在 X 稱 Starmind 與競爭者將以太陽能擴大美國 AI 領先。<span class="lv lvC">C</span><sup><a href="#fn7">7</a></sup></p>
+      <p class="chk">核對：14 頁核准文件本體未提「超級智慧」或「太陽能」，且性質為「部分核准、部分延後」，新聞稿說法比核准文件樂觀簡化。<sup><a href="#fn1">1</a><a href="#fn4">4</a></sup></p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A 載於核准文件</span></div>
+      <p><b>Kuiper（亞馬遜 Leo）與 Viasat（3/6 駁回請願）：</b>Viasat 擔憂 100 萬顆衛星造成 Ka 頻段累積干擾，並質疑 SpaceX 能否同時管理新舊星座；兩家皆提出軌道碎片、碰撞與處置失敗風險；Kuiper 另反對豁免部署里程碑，指這會干擾其他業者規劃未來任務。<sup><a href="#fn1">1</a></sup></p>
+      <p class="chk">太空局回應：兩份請願全部駁回。干擾風險以「無保護、不得干擾」與半年報控管；里程碑因 SpaceX 10/19 改採新制而使反對論點失其依據；對管理能力的質疑則認為缺乏具體證據。<sup><a href="#fn1">1</a></sup></p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">請願載於核准文件</span><span class="lv lvC">C 事後回應僅媒體轉述</span></div>
+      <p><b>美國天文學會（AAS，3/6 駁回請願）：</b>主張須做環境審查、憂心衝擊光學與無線電天文，並指大量衛星廢熱形成的「熱特徵」（<q>thermal signature</q>）恐拉高天空紅外線背景、威脅科學觀測。11/25 核准後，AAS 聲明對決定「失望且沮喪」，指此星座與合作善意背道而馳並擔憂缺乏正式協調要求——此段為 Spaceflight Now 與 GeekWire 轉述同一份聲明，本文未查得 AAS 原始聲明頁，故標 C 級。<sup><a href="#fn1">1</a><a href="#fn8">8</a><a href="#fn9">9</a></sup></p>
+      <p class="chk">太空局回應：請願駁回；光學天文認定 SpaceX 承諾與美國國家科學基金會（NSF）協調已足夠，不另加條件；紅外線廢熱屬「非頻譜相關影響」，不在無線電作業審查範圍內。<sup><a href="#fn1">1</a></sup></p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A 載於核准文件</span></div>
+      <p><b>軌道擁擠與豁免過多的質疑：</b>多位公眾與組織（含 Secure World Foundation、Dark Sky International）質疑 100 萬顆衛星將導致低軌擁擠，並稱疊加多項豁免等於移除對未驗證技術的監管護欄；另有意見質疑軌道資料中心的散熱與商業可行性。<sup><a href="#fn1">1</a></sup></p>
+      <details class="oq">
+        <summary>原文：核准文件（DA 26-1273）第 11 頁，註腳 29（回應軌道擁擠）</summary>
+        <q>In addition, comments also express concern about orbital congestion posed by one million ODCs, … but the Commission’s rules do not place limits on the number of space stations that can be authorized with similar orbital parameters and the Space Bureau declines to invent a de facto rule in this adjudicatory licensing proceeding.</q>
+      </details>
+      <p class="chk">太空局回應：現行規則未設衛星數量上限，不在個案裁決中「發明」事實上的新規則；規則也未限制申請案的豁免數量；商業可行性則拒絕以政府判斷取代民間企業。<sup><a href="#fn1">1</a></sup></p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A 官方原文</span></div>
+      <p><b>環境審查（NEPA）爭議：</b>AAS 與 Dark Sky 等主張 FCC 應依《國家環境政策法》（NEPA）審查頻繁發射廢氣與衛星再入燒毀對大氣的影響。<sup><a href="#fn1">1</a></sup></p>
+      <details class="oq">
+        <summary>原文：核准文件（DA 26-1273）第 12 頁，第 14 段（駁回環評主張）</summary>
+        <q>Consistent with the NEPA Order, we dismiss arguments on the record that the Commission must conduct an environmental review of the proposed ODC system pursuant to its NEPA obligations.</q>
+      </details>
+      <p class="chk">太空局回應：依 FCC 2026-10-01 新 NEPA 命令，太空營運屬美國境外「域外活動」，不觸發 FCC 環評義務；火箭發射環境影響歸 FAA 主管，衛星再入燒毀的大氣影響則被認定仍屬推測、缺乏紀錄支持。<sup><a href="#fn1">1</a></sup></p>
+    </div>
+  </div>
+</section>
+
+<section id="s5">
+  <h2 class="sec">對台灣的影響：官方文件未提台灣或供應商，實際部署還有長時程與未過關卡</h2>
+  <p class="take">台灣媒體 11/26 多以「美批准 SpaceX 部署 100 萬顆衛星」為題，並將消息與個別公司、股價表現連結；但回頭核對本次六份官方文件，內文沒有提到台灣、供應商或任何採購名單，本文也不討論個股與股價。<sup><a href="#fn1">1</a></sup></p>
+
+  <div class="g3">
+    <div class="card gc g232">
+      <h3>官方文件沒有提到供應商</h3>
+      <p class="sub">未涉製造與採購細節</p>
+      <ul>
+        <li>核准文件（DA 26-1273）規範的是 SpaceX 在美國管轄下的 TT&amp;C 無線電頻譜權限與碎片減緩條件，全文沒有出現台灣，也沒有記載任何衛星製造商、零組件供應商、採購金額或資本支出計畫。<sup><a href="#fn1">1</a></sup></li>
+      </ul>
+    </div>
+
+    <div class="card gc gno">
+      <h3>長時程與尚未通過的關卡</h3>
+      <p class="sub">文件載明的現實限制</p>
+      <ul>
+        <li>100 萬顆只是上限，四道部署期限拉長到 <b>2033～2040 年</b>（首顆入軌期限是 2033-11-25）。<sup><a href="#fn1">1</a></sup></li>
+        <li>高度 <b>600 公里以上</b>衛星的除役處置豁免被延後、部署前須另提修改申請；連回關口地面站須另取授權；18.8–19.3 GHz 須先完成聯邦機構協調。<sup><a href="#fn1">1</a></sup></li>
+      </ul>
+    </div>
+
+    <div class="card gc g232">
+      <h3>本地報導與本文的界線</h3>
+      <p class="sub">資訊整理，不涉個股</p>
+      <ul>
+        <li>台灣媒體 11/26 多以「美批准 100 萬顆衛星」為題並延伸談論個別公司與股價；相關內容均不在 FCC 官方文件中，本文只核對官方文件看得到的事，不列公司名單，也不討論個股與股價。</li>
+      </ul>
     </div>
   </div>
 </section>
 
 <section id="s6">
-  <h2 class="sec">誰反對、FCC 怎麼回應：三份請願全遭駁回，天文學會會後表示「失望且沮喪」</h2>
-  <p class="take">2026-03-06 共有 Kuiper（Amazon Leo）、Viasat 與美國天文學會（AAS）提出駁回請願，加上多筆針對軌道擁擠、環評與技術可行性的公眾意見，太空局在核准命令中全數駁回或認定不屬 FCC 權限。<sup><a href="#fn1">1</a></sup></p>
-
-  <div class="cl">
-    <div class="card cc">
-      <div class="top"><span class="lv lvA">A 核准文件記載</span></div>
-      <p><b>反對意見一：軌道太擠、碎片風險與管理能力（Kuiper、Viasat 與公眾意見）</b><br>請願方與公眾意見質疑 100 萬顆衛星將造成軌道擁擠、增加碰撞與處置失敗風險，也質疑 SpaceX 同時管理既有星座與 Starmind 的能力。</p>
-      <p class="chk"><b>FCC 回應：</b>規則對相近軌道參數的衛星數量沒有上限，太空局明言不在個案裁決中創設事實上的新規則（<q>the Commission’s rules do not place limits on the number of space stations that can be authorized with similar orbital parameters and the Space Bureau declines to invent a de facto rule in this adjudicatory licensing proceeding.</q>）；600 公里以下合規、600 公里以上須另提修改申請；對管理能力質疑則欠缺具體證據。三份請願全部駁回。<sup><a href="#fn1">1</a></sup></p>
-    </div>
-
-    <div class="card cc">
-      <div class="top"><span class="lv lvA">A 核准文件記載</span></div>
-      <p><b>反對意見二：要求依 NEPA 進行環境審查（AAS 與公眾意見）</b><br>請願與意見要求 FCC 依《國家環境政策法》（NEPA）審查頻繁發射排氣、衛星再入大氣層燃燒對環境的影響。</p>
-      <p class="chk"><b>FCC 回應：</b>依 FCC 於 2026 年 10 月通過的新 NEPA 命令，太空活動屬域外活動，不觸發 FCC 環評義務，駁回環評主張（<q>Consistent with the NEPA Order, we dismiss arguments on the record that the Commission must conduct an environmental review of the proposed ODC system pursuant to its NEPA obligations.</q>）。火箭發射環評屬 FAA 權責，衛星再入燃燒的大氣影響在紀錄中仍屬推測。<sup><a href="#fn1">1</a></sup></p>
-    </div>
-
-    <div class="card cc">
-      <div class="top"><span class="lv lvA">A 核准文件記載</span><span class="lv lvB">B 事後回應兩家媒體一致</span></div>
-      <p><b>反對意見三：影響光學與紅外線天文觀測（美國天文學會 AAS）</b><br>AAS 請願指大量衛星的廢熱可能拉高天空紅外線背景、威脅科學觀測。11/25 核准後，AAS 發聲明表示「失望且沮喪」（disheartened and dismayed），並憂心執照缺乏正式協調要求。</p>
-      <p class="chk"><b>FCC 回應：</b>認定 SpaceX 承諾與美國國家科學基金會（NSF）協調已足夠，不另加條件；並重申 FCC 規則不涵蓋光學天文保護，紅外線廢熱屬非頻譜影響，超出授權審查範圍。AAS 事後回應經 Spaceflight Now 與 GeekWire 兩家媒體一致引述。<sup><a href="#fn1">1</a><a href="#fn8">8</a><a href="#fn9">9</a></sup></p>
-    </div>
-
-    <div class="card cc">
-      <div class="top"><span class="lv lvU">單方說法</span><span class="lv lvC">C 單一媒體</span></div>
-      <p><b>SpaceX 立場：Ka 頻段只是冷備援；馬斯克在 X 回覆感謝</b><br>SpaceX 在 5/29 補件信稱，因只在光學連結故障時啟用無線電，「同一時間用無線電發射的衛星標稱數量是零」（<q>Because SpaceX will only transmit in the Ka-band to address an issue with its optical intersatellite links, the nominal number of space stations transmitting via radiofrequency at any one time is zero.</q>）。CNBC 報導，核准後馬斯克在 X 回覆主席 Carr 稱「Much appreciated」。</p>
-      <p class="chk"><b>FCC 核對與條件：</b>太空局同意，光學通訊大規模故障到 100 萬顆衛星同時需要改用 Ka 頻段的情況不太可能發生，但仍強制要求「無保護、不得干擾」，並在半年報中逐期申報實際使用 Ka 頻段的衛星數。<sup><a href="#fn1">1</a><a href="#fn6">6</a><a href="#fn7">7</a></sup></p>
-    </div>
-
-    <div class="card cc">
-      <div class="top"><span class="lv lvA">A 官方新聞稿</span><span class="lv lvC">C 單一媒體</span></div>
-      <p><b>FCC 主席 Brendan Carr：強調「軌道運算模組」與 AI 領先</b><br>Carr 在 11/25 新聞稿稱這是首度核准部署 100 萬個軌道運算模組，並說 SpaceX 與競爭者正順應這個時刻（<q>By moving compute capacity beyond Earth, SpaceX and the many competitors working on their own orbital data centers are meeting the moment.</q>）。CNBC 另引述他在 X 上稱這些星座將用太陽能擴大美國在 AI 的領先。</p>
-      <p class="chk"><b>核對：</b>主席聲明屬政策口徑；核准命令本文並未審查太陽能發電或 AI 算力硬體，實際授權標的為備援 TT&amp;C 無線電。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn7">7</a></sup></p>
-    </div>
-
-    <div class="card cc">
-      <div class="top"><span class="lv lvA">A 核准文件記載</span></div>
-      <p><b>公眾意見：質疑太空資料中心技術與商業可行性</b><br>多筆意見質疑軌道資料中心的散熱處理、技術成熟度、相較地面資料中心的效率與經濟合理性。</p>
-      <p class="chk"><b>FCC 回應：</b>太空局稱這些議題與國會授予 FCC 監管無線電通訊的有限權限無關，拒絕由政府代替申請人與民間企業判斷商業模式是否可行。<sup><a href="#fn1">1</a></sup></p>
-    </div>
-  </div>
-</section>
-
-<section id="s7">
-  <h2 class="sec">對台灣的影響：文件沒有提到任何供應商，能確定的只有時程</h2>
-  <p class="take">FCC 的核准文件與新聞稿，管的是無線電頻率與軌道使用，沒有任何採購、供應商或台灣公司的內容。對台灣讀者來說，這份文件能確定的是時程和還沒過的關卡，不是訂單。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></p>
-  <div class="cl">
-    <div class="card cc"><div class="top"><span class="lv lvA">A 核准文件</span></div><p><b>文件沒寫的：</b>誰來製造衛星、用哪些零組件、向誰採購、花多少錢。這些不在 FCC 的審查範圍，文件裡查不到。</p><p class="chk">FCC 在文件中表明，不替申請人判斷這門生意做不做得起來。<sup><a href="#fn1">1</a></sup></p></div>
-    <div class="card cc"><div class="top"><span class="lv lvA">A 核准文件</span></div><p><b>文件有寫的時程：</b>第一個硬性期限是 2033-11-25 前至少 1 顆入軌運作，10% 的期限在 2035-11-25。授權沒有規定每年要發射多少顆。</p><p class="chk">這些是「最晚」期限，不是預定進度；SpaceX 自己打算多快，不在這份文件裡。<sup><a href="#fn1">1</a></sup></p></div>
-    <div class="card cc"><div class="top"><span class="lv lvA">A 核准文件</span></div><p><b>還沒過的關卡：</b>高於 600 公里的衛星，部署前要另外提修改申請；用 Ka 頻段連回地面站之前，要另外取得地面站授權。</p><p class="chk">這兩項文件都沒有給時間表。<sup><a href="#fn1">1</a></sup></p></div>
-    <div class="card cc"><div class="top"><span class="lv lvC">C 媒體標題</span></div><p><b>台灣媒體怎麼報：</b>11/26 起，台灣媒體多以「美批准 SpaceX 部署 100 萬顆衛星」為題，部分報導把這則消息和個別公司放在同一個標題裡。</p><p class="chk">本文沒有核對任何台灣公司與 SpaceX 的供貨關係，也不討論個股與股價。<sup><a href="#fn10">10</a><a href="#fn12">12</a></sup></p></div>
-  </div>
-  <p class="note">要判斷這件事對台灣供應鏈的實際影響，需要各公司自己公開的資料（年報、法說會、重大訊息），那些不在本文的查核範圍。</p>
-</section>
-
-<section id="s8">
-  <h2 class="sec">接下來看什麼：30 天內看接受與否，長期看 600 公里以上補件與半年報</h2>
-  <p class="take">短期內最明確的檢核點是 12 月底的 30 天拒絕期限與每年兩次的半年報；真正決定高軌部署與星座進度的，則是 600 公里以上修改申請以及 2033 年起的四道里程碑。<sup><a href="#fn1">1</a></sup></p>
+  <h2 class="sec">接下來看什麼：30 天內看 SpaceX 是否接受條件，中長期看 600 公里以上修改案與半年報</h2>
+  <p class="take">這份授權已經生效，但真正決定 Starmind 能不能從紙上 100 萬顆走向實際部署的，是下面七個時間點與文件。<sup><a href="#fn1">1</a></sup></p>
 
   <div class="nx">
-    <div class="nr"><div class="d">2026-12-25 前後</div><div class="t"><b>發布後 30 天屆滿</b> <span class="rj">研究者推算</span>：SpaceX 可書面拒絕附條件授權的截止日；未拒絕即正式接受全部條件。<sup><a href="#fn1">1</a></sup></div></div>
-    <div class="nr"><div class="d">每年 1/1、7/1</div><div class="t"><b>半年申報文件（ICFS）</b>：看 SpaceX 定期揭露的接近事件、避碰操作、除役與大氣層再入衛星數、實際在軌總數與軌道參數，以及使用 Ka 頻段與地面站通訊的衛星數。<sup><a href="#fn1">1</a></sup></div></div>
-    <div class="nr"><div class="d u">日期未定</div><div class="t"><b>600 公里以上修改申請與處置計畫</b>：部署任何高於 600 公里或非大氣層再入處置的 Starmind 衛星前，須向 FCC 遞交修改申請、完整碎片減緩計畫及豁免理由。<sup><a href="#fn1">1</a></sup></div></div>
-    <div class="nr"><div class="d u">日期未定</div><div class="t"><b>聯邦機構協調通報與地面站授權</b>：啟用 18.8–19.3 GHz 下行前須完成國安／生命安全聯邦機構協調並於 30 天內通報 FCC 與 NTIA；通訊前亦須取得閘道地面站授權。<sup><a href="#fn1">1</a></sup></div></div>
-    <div class="nr"><div class="d u">日期未定</div><div class="t"><b>競爭者軌道資料中心審查與 TT&amp;C 修法（FCC 26-13）</b>：FCC 新聞稿稱正審查其他軌道資料中心申請案（如 Starcloud、Blue Origin 計畫）；獨立 TT&amp;C 適用商業頻譜的通案規則亦仍在進行中。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn4">4</a></sup></div></div>
-    <div class="nr"><div class="d">2033～2040</div><div class="t"><b>四道硬性部署里程碑與 15 年執照起算</b>：2033-11-25（至少 1 顆）、2035-11-25（10%）、2038-11-25（50%）、2040-11-25（100%）；第一顆入軌運作後 5 個工作日內須申報並起算 15 年執照期。<sup><a href="#fn1">1</a></sup></div></div>
+    <div class="nr"><div class="d">約 2026-12-25</div><div class="t">美東時間。看 FCC 國際通訊申報系統（ICFS，案號 SAT-LOA-20260108-00016）。發布起 30 天內 SpaceX 可拒絕這份附條件授權；若未遞件拒絕即視為正式接受，若拒絕則本案授權生變。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a></sup></div></div>
+    <div class="nr"><div class="d">每年 1/1、7/1</div><div class="t">看 SpaceX 依條件第 6 項提交至 ICFS 的半年報。報告會揭露累計已部署衛星數、軌道參數、再入大氣層數、接近事件與閃避次數，以及動用 Ka 頻段的衛星數；數字若長期掛零或異常攀升，都是檢驗部署進度與干擾風險的直接依據。<sup><a href="#fn1">1</a></sup></div></div>
+    <div class="nr"><div class="d">2033-11-25</div><div class="t">看 ICFS 的首顆衛星入軌合規證明（須於運作後 5 個工作日內申報，15 年執照從該日美東時間凌晨 3 點起算）。若 2033 年未能有至少 1 顆入軌運作，或後續 2035（10%）、2038（50%）、2040（全部）任一期限未達標，授權將直接失效。<sup><a href="#fn1">1</a></sup></div></div>
+    <div class="nr"><div class="d u">日期未定</div><div class="t">看 SpaceX 針對 <b>600 公里以上衛星</b>提交的修改申請（application for modification）與 FCC 裁定。在此案核准前，SpaceX 不能部署任何 600 公里以上或非採大氣層再入處置的 Starmind 衛星。<sup><a href="#fn1">1</a></sup></div></div>
+    <div class="nr"><div class="d u">日期未定</div><div class="t">看 SpaceX 的<b>關口地面站授權申請</b>，以及 18.8–19.3 GHz 完成聯邦機構協調後的 30 日內 ICFS 通報（抄送 NTIA）。這兩項未到位前，備援 Ka 頻段無法實際啟用。<sup><a href="#fn1">1</a></sup></div></div>
+    <div class="nr"><div class="d u">日期未定</div><div class="t">看 FCC 兩項關聯案：一是「非常規太空業務頻譜規則制定案」（FCC 26-13，討論 FSS 頻段能否常態做單獨 TT&amp;C）；二是新聞稿提到 FCC 正續審的其他軌道資料中心申請（如主席 3/26 聲明點名的 Starcloud、Blue Origin 計畫）。<sup><a href="#fn1">1</a><a href="#fn3">3</a><a href="#fn4">4</a></sup></div></div>
+    <div class="nr"><div class="d u">日期未定</div><div class="t">看 Kuiper（亞馬遜 Leo）、Viasat、AAS 等反對者是否對這份太空局決定提出覆議或委員會審查，以及 FAA 對相關火箭發射所做的許可與環評審查。<sup><a href="#fn1">1</a></sup></div></div>
   </div>
 
   <div class="miss">
     <h3>這篇沒涵蓋的</h3>
     <ul>
-      <li>台灣哪些公司實際供貨給 SpaceX、占營收多少（本文沒有查核，也不討論個股與股價）。</li>
-      <li>Starmind 衛星的重量、散熱、算力規格、發射次數、單顆成本與商業模式評估（FCC 核准文件未審查此部分）。</li>
-      <li>美國聯邦航空總署（FAA）對相關火箭發射頻率與環境影響的審查進度。</li>
-      <li>SpaceX 1 月申請書全文、Amazon Leo／Viasat／AAS 請願書全文，以及美國天文學會官網聲明原文（相關立場係依 FCC 核准文件記載與兩家媒體交叉核對）。</li>
+      <li>台灣個股、供應鏈名單、股價與大盤走勢（官方文件未提及，本文不討論）</li>
+      <li>Starmind 衛星的量產重量、算力、散熱細節、建置成本、發射次數、SpaceX 營收與預計首發時間（核准文件未記載）</li>
+      <li>Kuiper（亞馬遜 Leo）、Viasat、美國天文學會 3/6 駁回請願書全文，以及美國天文學會 11/25 事後聲明原始網頁（本文僅引用核准文件內記載的反對要點，與兩家媒體轉述的同一份事後聲明）</li>
+      <li>Starcloud（88,000 顆）與 Blue Origin（51,000 顆）兩項軌道資料中心計畫的個別申請書全文與審查進度</li>
     </ul>
   </div>
 </section>
 
 <section id="sources">
   <h2 class="sec">來源與核對</h2>
+  <p class="trial"><b>這篇怎麼寫的：</b>重要事實與條件均回到 FCC 太空局 14 頁核准文件、受理公告、主席聲明、新聞稿、第二代 Starlink 核准文件與 SpaceX 補充信等六份原始文件核對，文中引用的每一段英文原文均逐字比對過；媒體報導僅用於標題對照與官方文件未載之外部統計或轉述，並標明來源等級。本文不討論個別股票與股價。</p>
+
+  <div class="card srcbar" role="img" aria-label="註腳 10 則：A 官方原文 5 則（50%）、當事人單方說法 1 則（10%）、C 單一媒體 4 則（40%）">
+    <div class="track">
+      <i class="a" style="width:50%">官方原文 5</i><i class="u" style="width:10%">1</i><i class="c" style="width:40%">媒體 4</i>
+    </div>
+    <div class="keyl">
+      <span><i style="background:var(--ok)"></i>A 當事機關原文：5 則（50%）</span>
+      <span><i style="background:var(--tw)"></i>當事人單方說法：1 則（10%）</span>
+      <span><i style="background:var(--mid)"></i>C 單一媒體：4 則（40%）</span>
+    </div>
+  </div>
+  <p class="note">各段寬度依文末 10 則註腳的等級佔比計算：A 級 5 則（50%）、單方說法 1 則（10%）、C 級 4 則（40%），無 B 級來源。<span class="rj">研究者推算</span></p>
+
   <div class="stats">
-    <div class="stat"><b>18／18</b><span>文中引用的英文原文句，逐字核對過</span></div>
-    <div class="stat"><b>6 份</b><span>官方文件（5 份 FCC 文件＋1 份 SpaceX 補件信）</span></div>
-    <div class="stat"><b>6 類</b><span>媒體與外界來源（標 C 或兩家一致列 B）</span></div>
-    <div class="stat"><b>12</b><span>則文末註腳，網址全取自原始來源清單</span></div>
+    <div class="stat"><b>20／20</b><span>文中引用的官方原文，逐字核對過</span></div>
+    <div class="stat"><b>6 份</b><span>官方與當事人原始文件（A／單方說法）</span></div>
+    <div class="stat"><b>4 則</b><span>媒體來源（標題對照與外部轉述，標 C）</span></div>
+    <div class="stat"><b>0 次</b><span>未另以搜尋摘要作為事實來源</span></div>
   </div>
 
   <div class="card fn">
     <ol>
-      <li id="fn1"><span class="lv lvA">A</span>FCC 太空局（Space Bureau），Memorandum Opinion and Order and Authorization（DA 26-1273，ICFS File No. SAT-LOA-20260108-00016，呼號 S00798），2026-11-25，<a href="https://docs.fcc.gov/public/attachments/DA-26-1273A1.pdf">docs.fcc.gov/…/DA-26-1273A1.pdf</a>。核准範圍、條件、里程碑、延後項目與反對請願駁回皆以此文件為準。</li>
-      <li id="fn2"><span class="lv lvA">A</span>FCC 新聞稿，FCC Authorizes 1 Million Satellites for Data Centers in Space（DOC-427572A1，含主席 Brendan Carr 聲明），2026-11-25，<a href="https://docs.fcc.gov/public/attachments/DOC-427572A1.txt">docs.fcc.gov/…/DOC-427572A1.txt</a>。</li>
-      <li id="fn3"><span class="lv lvA">A</span>FCC 太空局受理公告，Space Bureau Accepts for Filing SpaceX’s Application for Orbital Data Centers（DA 26-113），2026-02-04，<a href="https://docs.fcc.gov/public/attachments/DA-26-113A1.pdf">docs.fcc.gov/…/DA-26-113A1.pdf</a>。</li>
-      <li id="fn4"><span class="lv lvA">A</span>FCC 主席 Brendan Carr 聲明，Re: Spectrum Abundance for Weird Space Stuff（FCC 26-13 / DOC-420134A2），2026-03-26，<a href="https://docs.fcc.gov/public/attachments/DOC-420134A2.pdf">docs.fcc.gov/…/DOC-420134A2.pdf</a>。提及 SpaceX 100 萬、Starcloud 88,000、Blue Origin 51,000 計畫。</li>
-      <li id="fn5"><span class="lv lvA">A</span>FCC 太空局，Authorization and Order（DA 26-36，SpaceX Gen2 NGSO Satellite System），2026-01-09，<a href="https://docs.fcc.gov/public/attachments/DA-26-36A1.pdf">docs.fcc.gov/…/DA-26-36A1.pdf</a>。已核准第二代 Starlink 衛星總數提高至 15,000 顆。</li>
-      <li id="fn6"><span class="lv lvU">單方</span>SpaceX 致 FCC 秘書處補充信（ICFS File No. SAT-LOA-20260108-00016 附件），2026-05-29，<a href="https://api-prod.fcc.gov/icfs-attachment/exp/api/v1/52755717cf894b1068ecb8a42f851ce9">api-prod.fcc.gov/…/52755717…</a>。Ka 頻段冷備援說明與 600 公里以上處置豁免請求。</li>
-      <li id="fn7"><span class="lv lvC">C</span>CNBC，SpaceX wins FCC approval to deploy 1 million orbital data center satellites，2026-11-25（美東），<a href="https://www.cnbc.com/2026/11/25/spacex-fcc-satellite-approval.html">cnbc.com</a>。引述主席 Carr 於 X 貼文與馬斯克回覆。</li>
-      <li id="fn8"><span class="lv lvC">C</span>Spaceflight Now，FCC green lights SpaceX’s plan to launch 1 million ‘Starmind’ data center satellites，2026-11-26，<a href="https://spaceflightnow.com/2026/11/26/fcc-green-lights-spacexs-plan-to-launch-1-million-starmind-data-center-satellites/">spaceflightnow.com</a>。引述軌道追蹤者 Dr. Jonathan McDowell 統計之目前在軌 Starlink 近 11,200 顆，及美國天文學會回應。</li>
-      <li id="fn9"><span class="lv lvC">C</span>GeekWire，FCC clears SpaceX to put up to a million satellites in orbit for Starmind data center network，2026-11-25，<a href="https://www.geekwire.com/2026/fcc-clears-spacex-million-satellites-starmind-data-center/">geekwire.com</a>。與 [8] 交叉確認美國天文學會「disheartened and dismayed」回應，合列 B 級。</li>
-      <li id="fn10"><span class="lv lvC">C</span>自由時報，〈焦點股》華通：SpaceX獲准發射100萬顆衛星 股價直奔漲停〉，2026-11-26 09:48（台灣時間），<a href="https://ec.ltn.com.tw/article/breakingnews/5653754">ec.ltn.com.tw</a>。台灣媒體標題對照。</li>
-      <li id="fn11"><span class="lv lvC">C</span>Via Satellite，FCC Approves SpaceX’s 1-Million Satellite Orbital Data Center Constellation，2026-11-25，<a href="https://www.satellitetoday.com/connectivity/2026/11/25/fcc-approves-spacexs-1-million-satellite-orbital-data-center-constellation/">satellitetoday.com</a>。產業媒體標題對照。</li>
-      <li id="fn12"><span class="lv lvC">C</span>台灣媒體 2026-11-26～11-27 報導標題彙整：中央社、鉅亨網、MoneyDJ、工商時報、自由時報（僅引媒體名稱、刊出日期與標題，未附外部網址）。</li>
+      <li id="fn1"><span class="lv lvA">A</span>FCC 太空局，《Memorandum Opinion and Order and Authorization》（文號 DA 26-1273，案號 ICFS File No. SAT-LOA-20260108-00016，呼號 S00798，14 頁），2026-11-25 通過並發布，<a href="https://docs.fcc.gov/public/attachments/DA-26-1273A1.pdf">docs.fcc.gov/…/DA-26-1273A1.pdf</a>。</li>
+      <li id="fn2"><span class="lv lvA">A</span>FCC 太空局受理公告，《Space Bureau Accepts for Filing SpaceX’s Application for Orbital Data Centers》（文號 DA 26-113，2 頁），2026-02-04 發布，<a href="https://docs.fcc.gov/public/attachments/DA-26-113A1.pdf">docs.fcc.gov/…/DA-26-113A1.pdf</a>。</li>
+      <li id="fn3"><span class="lv lvA">A</span>FCC 主席 Brendan Carr 聲明，《Statement of Chairman Brendan Carr, Re: Spectrum Abundance for Weird Space Stuff, Notice of Proposed Rulemaking》（FCC 26-13，SB Docket No. 26-54，1 頁），2026-03-26，<a href="https://docs.fcc.gov/public/attachments/DOC-420134A2.pdf">docs.fcc.gov/…/DOC-420134A2.pdf</a>。提及 Starcloud（88,000）與 Blue Origin（51,000）計畫。</li>
+      <li id="fn4"><span class="lv lvA">A</span>FCC 新聞稿，《FCC Authorizes 1 Million Satellites for Data Centers in Space》（DOC-427572A1，含主席 Brendan Carr 聲明），2026-11-25，<a href="https://docs.fcc.gov/public/attachments/DOC-427572A1.txt">docs.fcc.gov/…/DOC-427572A1.txt</a>。</li>
+      <li id="fn5"><span class="lv lvA">A</span>FCC 太空局，SpaceX 第二代 Starlink 升級核准文件（文號 DA 26-36，34 頁），2026-01-09 通過並發布，<a href="https://docs.fcc.gov/public/attachments/DA-26-36A1.pdf">docs.fcc.gov/…/DA-26-36A1.pdf</a>。核准第二批 7,500 顆，累計已核准 15,000 顆。</li>
+      <li id="fn6"><span class="lv lvU">單方說法</span>SpaceX 致 FCC 秘書長補充信（案號 ICFS File No. SAT-LOA-20260108-00016，7 頁），2026-05-29 遞交，<a href="https://api-prod.fcc.gov/icfs-attachment/exp/api/v1/52755717cf894b1068ecb8a42f851ce9">api-prod.fcc.gov/icfs-attachment/…</a>。含 6 組高度上限 1,002 公里軌道表、Ka 頻段冷備援說明與 600 公里以上處置豁免請求。</li>
+      <li id="fn7"><span class="lv lvC">C</span>CNBC，〈SpaceX wins FCC approval to deploy 1 million orbital data center satellites〉，2026-11-25（美東），<a href="https://www.cnbc.com/2026/11/25/spacex-fcc-satellite-approval.html">cnbc.com</a>。標題對照，並引述主席 Carr 在 X 的貼文與馬斯克回覆。</li>
+      <li id="fn8"><span class="lv lvC">C</span>Spaceflight Now，〈FCC green lights SpaceX’s plan to launch 1 million ‘Starmind’ data center satellites〉，2026-11-26，<a href="https://spaceflightnow.com/2026/11/26/fcc-green-lights-spacexs-plan-to-launch-1-million-starmind-data-center-satellites/">spaceflightnow.com</a>。標題對照、引述軌道追蹤者 Jonathan McDowell 統計目前在軌 Starlink 近 11,200 顆，並轉述美國天文學會（AAS）事後聲明。</li>
+      <li id="fn9"><span class="lv lvC">C</span>GeekWire，〈FCC clears SpaceX to put up to a million satellites in orbit for Starmind data center network〉，2026-11-25／26，<a href="https://www.geekwire.com/2026/fcc-clears-spacex-million-satellites-starmind-data-center/">geekwire.com</a>。與 [8] 轉述同一份美國天文學會事後聲明，不重複計為獨立來源。</li>
+      <li id="fn10"><span class="lv lvC">C</span>Via Satellite，〈FCC Approves SpaceX’s 1-Million Satellite Orbital Data Center Constellation〉，2026-11-25，<a href="https://www.satellitetoday.com/connectivity/2026/11/25/fcc-approves-spacexs-1-million-satellite-orbital-data-center-constellation/">satellitetoday.com</a>。產業媒體標題對照。</li>
     </ol>
   </div>
-  <p class="foot">FCC 官方文件以原文為準；媒體報導僅作標題對照、在軌數引述與事後回應交叉核對並附連結。這頁是資訊整理，不是投資建議。</p>
+  <p class="foot">本文官方文件內容均以 FCC 與當事人原始公開文本為準；媒體報導僅做標題對照與短述並附連結。這頁是資訊整理，不是投資建議。</p>
 </section>
 
 </div>
