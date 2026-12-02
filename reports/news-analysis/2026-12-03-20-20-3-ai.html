@@ -1,0 +1,867 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>銅報價事件</title>
+<style>
+:root{
+  --bg:#f5f6f8; --card:#ffffff; --ink:#1b2230; --muted:#5a6577; --line:#dfe3ea; --soft:#eef1f5;
+  --acc:#1a5fd0; --acc-bg:#e1ecfd;
+  --tw:#c2410c; --tw-bg:#fdecdb;
+  --ok:#14804a; --ok-bg:#dcf3e6;
+  --mid:#a86b00; --mid-bg:#fbefd4;
+  --bad:#c0392b; --bad-bg:#fbe3df;
+  --b-net:#1a5fd0; --b-add:#8fb3ef; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#1a5fd0; --s-new:#c2410c;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+    --acc:#86b4ff; --acc-bg:#172a4b;
+    --tw:#ffa06b; --tw-bg:#3e2815;
+    --ok:#4cc586; --ok-bg:#12341f;
+    --mid:#e8ab3c; --mid-bg:#3a2c0c;
+    --bad:#ff7b6e; --bad-bg:#3d1a16;
+    --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+    --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+  --acc:#86b4ff; --acc-bg:#172a4b;
+  --tw:#ffa06b; --tw-bg:#3e2815;
+  --ok:#4cc586; --ok-bg:#12341f;
+  --mid:#e8ab3c; --mid-bg:#3a2c0c;
+  --bad:#ff7b6e; --bad-bg:#3d1a16;
+  --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;overflow-wrap:anywhere}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 64px}
+h1,h2,h3,h4,p{margin:0}
+sup{font-size:.7em;line-height:0}
+sup a{color:var(--acc);text-decoration:none;padding:0 1px}
+sup a + a::before{content:",";color:var(--muted);padding-right:1px}
+.kicker{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.03em}
+h1{font-size:clamp(23px,3.3vw,33px);line-height:1.32;margin-top:4px}
+.trial{margin-top:12px;font-size:14px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
+.trial b{color:var(--ink)}
+.three{margin-top:16px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.three h2{font-size:17px}
+.three ol{margin:8px 0 0;padding-left:1.4em;display:grid;gap:8px;font-size:16px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:14px;align-items:center;font-size:13px;color:var(--muted)}
+.lv{display:inline-flex;align-items:center;font-size:12px;font-weight:700;border-radius:6px;padding:0 7px;line-height:1.7;white-space:nowrap}
+.lvA{color:var(--ok);background:var(--ok-bg)}
+.lvB{color:var(--acc);background:var(--acc-bg)}
+.lvC{color:var(--mid);background:var(--mid-bg)}
+.lvU{color:var(--tw);background:var(--tw-bg)}
+.rj{background:var(--mid-bg);border-radius:4px;padding:0 4px;font-size:.92em;white-space:nowrap}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.toc a{font-size:13.5px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:3px 11px}
+
+section{margin-top:42px}
+h2.sec{font-size:clamp(20px,2.4vw,24px);line-height:1.35}
+.take{margin-top:8px;font-size:16px;max-width:54em}
+.note{margin-top:10px;font-size:13.5px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+
+/* 進度 */
+.ladder{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.ladder li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 10px 12px;font-size:13px;line-height:1.5}
+.ladder li b{display:block;font-size:14.5px;line-height:1.35;margin-bottom:3px}
+.ladder li span{color:var(--muted)}
+.ladder li.done{border-top:5px solid var(--ok)}
+.ladder li.now{border:2px solid var(--tw);border-top-width:5px;background:var(--tw-bg)}
+.ladder li.now::before{content:"現在在這";position:absolute;top:-13px;left:8px;background:var(--tw);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:0 8px;line-height:1.8}
+.ladder li.next{border-top:5px dashed var(--line)}
+
+/* 稅率比較 */
+.rates{margin-top:16px;padding:14px 16px}
+.rr{display:grid;grid-template-columns:92px minmax(0,1fr) 128px;gap:10px;align-items:center;padding:4px 0}
+.rr .nm{font-size:14.5px;font-weight:700;text-align:right}
+.rr.tw .nm{color:var(--tw)}
+.rr .tr{position:relative;height:24px;background:var(--soft);border-radius:6px;overflow:hidden}
+.rr .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.rr .tr i.net{background:var(--b-net)}
+.rr .tr i.add{background:var(--b-add)}
+.rr .tr i.oth{background:var(--b-oth)}
+.rr.tw .tr{outline:2px solid var(--tw);outline-offset:1px}
+.rr .v{font-size:14px;line-height:1.35}
+.rr .v b{font-size:15.5px}
+.rr .v small{display:block;color:var(--muted);font-size:12px}
+.rkey{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13.5px}
+.rkey span{display:inline-flex;align-items:center;gap:6px}
+.rkey i{width:14px;height:12px;border-radius:3px;display:inline-block}
+
+/* 不疊加的算法 */
+.stk{margin-top:16px;padding:14px 16px;display:grid;gap:10px}
+.sr{display:grid;grid-template-columns:150px minmax(0,1fr) 58px;gap:10px;align-items:center}
+.sr .nm{font-size:14px;line-height:1.4;font-weight:700}
+.sr .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.sr .bar{display:flex;height:30px;border-radius:6px;overflow:hidden;background:var(--soft)}
+.sr .bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;min-width:0}
+.sr .bar .mfn{background:var(--s-mfn)}
+.sr .bar .old{background:var(--s-old)}
+.sr .bar .new{background:var(--s-new)}
+.sr .tot{font-size:18px;font-weight:800;text-align:right}
+
+/* 時間線 */
+.tl{list-style:none;margin:16px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:131px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl li{position:relative;display:grid;grid-template-columns:118px minmax(0,1fr);gap:28px;padding:6px 0}
+.tl li::before{content:"";position:absolute;left:126px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--muted)}
+.tl li.us::before{border-color:var(--acc);background:var(--acc)}
+.tl li.tw::before{border-color:var(--tw);background:var(--tw)}
+.tl li.fut::before{border-style:dashed;background:var(--card)}
+.tl li.big::before{width:16px;height:16px;left:124px;top:12px;border-color:var(--tw);background:var(--tw);box-shadow:0 0 0 4px var(--tw-bg)}
+.tl .d{font-size:14px;font-weight:700;text-align:right;line-height:1.5;padding-top:4px}
+.tl .d small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.tl .e{font-size:15px;line-height:1.6;padding-top:3px}
+.tl .e .lv{margin-left:6px;vertical-align:1px}
+
+/* 豁免三欄 */
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.gc{padding:14px 16px;border-top:5px solid var(--c)}
+.gc h3{font-size:16px;color:var(--c);line-height:1.4}
+.gc p.sub{font-size:13px;color:var(--muted);margin-top:2px}
+.gc ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.gc li{font-size:14px;line-height:1.55;padding-left:12px;border-left:3px solid var(--line)}
+.gc li small{color:var(--muted)}
+.gok{--c:var(--ok)} .g232{--c:var(--acc)} .gno{--c:var(--bad)}
+.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.cnt div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.cnt b{display:block;font-size:22px;line-height:1.2}
+.cnt span{font-size:13px;color:var(--muted)}
+
+/* 標題對原文 */
+.vs{display:grid;gap:10px;margin-top:16px}
+.vr{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+.vr .h{background:var(--soft);padding:12px 14px;font-size:15px;font-weight:700;line-height:1.5}
+.vr .h small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.vr .o{padding:12px 16px;font-size:14.5px;line-height:1.65}
+.vr .o small{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+.vr .o q{font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;color:var(--muted);quotes:"“" "”"}
+
+/* 官方說法 */
+.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.cc{padding:12px 16px}
+.cc .top{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.cc p{font-size:14.5px;line-height:1.65}
+.cc p.chk{font-size:13px;color:var(--muted);margin-top:6px}
+
+/* 接下來 */
+.nx{display:grid;gap:8px;margin-top:16px}
+.nr{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.nr .d{font-weight:700;font-size:14.5px}
+.nr .d.u{color:var(--muted)}
+.nr .t{font-size:14.5px;line-height:1.6}
+.miss{margin-top:16px;background:var(--soft);border:1px dashed var(--muted);border-radius:12px;padding:12px 16px}
+.miss h3{font-size:15.5px}
+.miss ul{margin:6px 0 0;padding-left:1.2em;font-size:14.5px;display:grid;gap:4px}
+
+/* 來源 */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.stat b{display:block;font-size:clamp(19px,5vw,23px);line-height:1.25;white-space:nowrap}
+.stat span{display:block;font-size:13px;color:var(--muted)}
+.fn{margin-top:16px;padding:12px 16px}
+.fn ol{margin:0;padding-left:1.8em;display:grid;gap:7px;font-size:13.5px;line-height:1.6}
+.fn li .lv{margin-right:4px}
+.fn a{color:var(--acc);word-break:break-all}
+.foot{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.7}
+
+/* 新增：先搞懂背景與 17 項產品舉例 */
+.subh{margin-top:22px;font-size:16.5px;line-height:1.4}
+.bg-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.bgc{padding:14px 16px;display:grid;gap:8px;align-content:start}
+.bgc h3{font-size:16px;line-height:1.4}
+.bgc p{font-size:14.5px;line-height:1.65}
+.bgc ul{margin:0;padding-left:1.2em;display:grid;gap:5px;font-size:14px;line-height:1.55}
+.myth{margin-top:14px;background:var(--tw-bg);border:1px solid var(--tw);border-radius:12px;padding:12px 16px;font-size:14.5px;line-height:1.65}
+.myth h3{font-size:15.5px;color:var(--tw);margin-bottom:4px}
+.myth ul{margin:4px 0 0;padding-left:1.25em;display:grid;gap:5px}
+
+.tbl-wrap{margin-top:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.ctbl,.ptbl{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.55}
+.ctbl{min-width:540px}
+.ptbl{min-width:760px}
+.ctbl th,.ctbl td,.ptbl th,.ptbl td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ctbl thead th,.ptbl thead th{background:var(--soft);font-size:13px;font-weight:700;white-space:nowrap}
+.ctbl tbody tr:last-child td,.ptbl tbody tr:last-child td{border-bottom:none}
+.ptbl th.num,.ptbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ptbl td.num b{font-size:14.5px}
+.ptbl tr.grp td{background:var(--soft);font-weight:700;font-size:13.5px;color:var(--ink);padding:7px 11px}
+.ptbl .code{display:block;font-size:12px;color:var(--muted);font-family:Consolas,"Cascadia Mono",monospace}
+.ptbl .subv{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
+.ptbl .hi{color:var(--tw)}
+.ptbl .ok{color:var(--ok)}
+.ptbl .bad{color:var(--bad)}
+
+.chain{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.chain li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;box-shadow:var(--shadow)}
+.chain li .step{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.chain li .num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;flex-shrink:0}
+.chain li.now-step{border:2px solid var(--tw);background:var(--tw-bg)}
+.chain li.now-step .num{background:var(--tw)}
+.chain li b{display:block;font-size:15px;line-height:1.4;margin-bottom:4px}
+.chain li .src{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:12px;color:var(--muted)}
+
+.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.gloss div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.6}
+.gloss b{display:block;font-size:14.5px;margin-bottom:2px}
+
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.fc{padding:12px 14px;border-top:4px solid var(--c)}
+.fc h3{font-size:15px;color:var(--c);line-height:1.35}
+.fc p{font-size:13.5px;line-height:1.6;margin-top:5px}
+.fc .eq{margin-top:6px;background:var(--soft);border-radius:8px;padding:6px 9px;font-size:13px;font-weight:700}
+.f-now{--c:var(--s-old)} .f-prop{--c:var(--tw)} .f-alt{--c:var(--bad)}
+
+.assume{margin-top:14px;background:var(--mid-bg);border:1px dashed var(--mid);border-radius:12px;padding:11px 15px;font-size:14px;line-height:1.65}
+.assume b{color:var(--ink)}
+
+.pchart{margin-top:16px;padding:14px 16px;display:grid;gap:14px}
+.pr{display:grid;grid-template-columns:168px minmax(0,1fr);gap:12px;align-items:center}
+.pr .pn{font-size:14px;font-weight:700;line-height:1.4}
+.pr .pn small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.pr .bars{display:grid;gap:5px}
+.pr .br{display:grid;grid-template-columns:56px minmax(0,1fr) 48px;gap:8px;align-items:center;font-size:12.5px}
+.pr .br .lb{color:var(--muted);text-align:right;white-space:nowrap}
+.pr .br .tr{height:16px;background:var(--soft);border-radius:5px;overflow:hidden;position:relative}
+.pr .br .tr i{display:block;height:100%;border-radius:5px}
+.pr .br .tr i.c-now{background:var(--s-old)}
+.pr .br .tr i.c-prop{background:var(--s-new)}
+.pr .br .tr i.c-alt{background:var(--bad)}
+.pr .br .tr i.c-zero{background:var(--ok);min-width:4px}
+.pr .br .val{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll-hint{font-size:12.5px;color:var(--muted);margin-top:12px}
+
+@media (max-width:900px){
+  .ladder{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}
+  .g3,.cnt,.bg-cards,.chain,.f3{grid-template-columns:minmax(0,1fr)}
+  .cl,.gloss{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .ladder{grid-template-columns:minmax(0,1fr);row-gap:14px}
+  .ladder li.now{margin-top:6px}
+  .rr{grid-template-columns:64px minmax(0,1fr) 96px;gap:8px}
+  .rr .nm{font-size:13.5px}
+  .rr .v{font-size:13px}
+  .sr{grid-template-columns:minmax(0,1fr) 52px;row-gap:4px}
+  .sr .nm{grid-column:1 / -1}
+  .pr{grid-template-columns:minmax(0,1fr);gap:6px}
+  .pr .br{grid-template-columns:50px minmax(0,1fr) 46px;gap:6px}
+  .tl::before{left:7px}
+  .tl li{grid-template-columns:minmax(0,1fr);gap:2px;padding:6px 0 6px 28px}
+  .tl li::before{left:2px}
+  .tl li.big::before{left:0}
+  .tl .d{text-align:left}
+  .vr{grid-template-columns:minmax(0,1fr)}
+  .nr{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+/* ===== 共用追加樣式（301 那篇沒有、之後每篇都用）。init_template.py 會把這個檔併進 template\head.html ===== */
+
+/* 長引文自己一行 */
+.qline{display:block;margin-top:6px;font-family:Consolas,"Cascadia Mono",monospace;font-size:12.5px;line-height:1.6;color:var(--muted);quotes:"\201c" "\201d"}
+
+/* --- v2 結構：首屏四問、跳轉按鈕、收合的來源等級／名詞速查／原文 --- */
+.four{margin-top:14px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.four h2{font-size:17px}
+.four dl{margin:8px 0 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 12px}
+.four dt{font-size:13.5px;font-weight:800;color:var(--acc);padding-top:1px}
+.four dd{margin:0;font-size:15.5px;line-height:1.65}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.jump a{flex:1 1 220px;display:block;text-decoration:none;font-size:14.5px;font-weight:700;color:var(--acc);background:var(--acc-bg);border:1px solid var(--acc);border-radius:10px;padding:9px 12px}
+.legend-pop,.gloss-pop{margin-top:12px;font-size:13.5px}
+.legend-pop summary,.gloss-pop summary{cursor:pointer;color:var(--acc);font-weight:700}
+.legend-pop>div,.legend-pop>ul,.gloss-pop>dl{margin:8px 0 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.legend-pop>div,.legend-pop>ul{display:grid;gap:6px;list-style:none}
+.gloss-pop dl{display:grid;gap:6px}
+.gloss-pop dt{font-weight:700}
+.gloss-pop dd{margin:0 0 4px;color:var(--muted)}
+.oq{margin:6px 0 2px;font-size:13px}
+.oq summary{cursor:pointer;color:var(--muted);font-weight:600}
+.oq q{display:block;margin-top:6px;padding:8px 12px;background:var(--soft);border-left:3px solid var(--acc);border-radius:6px;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.6;color:var(--ink);quotes:"\201c" "\201d"}
+
+/* --- v3 圖像元件（2026-12-01）。顏色語意固定：綠＝准或已確認、黃＝附條件或延後、紅＝駁回或沒准、灰＝不在權限或媒體說法、藍＝中性數字 --- */
+
+/* 1 首屏：三個大數字＋進度條 */
+.hero3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.hero3 div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow)}
+.hero3 b{display:block;font-size:clamp(19px,5.6vw,28px);line-height:1.2}
+.hero3 span{display:block;font-size:12.5px;color:var(--muted);line-height:1.45}
+.hero3 .ok b{color:var(--ok)} .hero3 .mid b{color:var(--mid)} .hero3 .bad b{color:var(--bad)} .hero3 .num b{color:var(--acc)}
+.steps{display:flex;gap:4px;margin:10px 0 0;padding:0;list-style:none}
+.steps li{flex:1 1 0;min-width:0;font-size:11.5px;line-height:1.35;text-align:center;padding:6px 3px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.steps li b{display:block;font-size:12.5px}
+.steps li.done{background:var(--ok-bg);color:var(--ok)}
+.steps li.now{background:var(--tw);color:var(--card)}
+
+/* 2 範圍帶：把一段範圍（高度、金額、稅率區間）照比例切成幾段 */
+.band{margin-top:14px;padding:16px 16px 14px}
+.band .rowlab{font-size:13px;font-weight:700;margin:10px 0 4px}
+.band .rowlab:first-child{margin-top:0}
+.band .track{position:relative;display:flex;height:30px;border-radius:7px;overflow:hidden;background:var(--soft)}
+.band .seg{height:100%}
+.seg.ok{background:var(--ok)} .seg.mid{background:var(--mid)} .seg.bad{background:var(--bad)} .seg.ask{background:var(--b-add)} .seg.num{background:var(--b-net)}
+.seg.no{background:repeating-linear-gradient(45deg,var(--b-oth) 0 6px,transparent 6px 12px)}
+.band .ticks{position:relative;height:34px;font-size:11.5px;color:var(--muted)}
+.band .ticks span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
+.band .ticks span.low{top:17px}
+.band .ticks span:first-child{transform:none}
+.band .ticks span:last-child{transform:translateX(-100%)}
+.keyl{display:grid;gap:5px;margin-top:10px;font-size:13.5px}
+.keyl span{display:flex;gap:8px;align-items:baseline}
+.keyl i{flex:0 0 14px;height:12px;border-radius:3px;display:inline-block;transform:translateY(1px)}
+
+/* 3 單位圖：一格代表固定數量，量級差很多時用（橫條會細到看不見） */
+.units{margin-top:14px;padding:14px 16px;display:grid;gap:12px}
+.urow{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:start}
+.urow .nm{font-size:13.5px;font-weight:700;line-height:1.4}
+.urow .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:2px;max-width:560px}
+.cells i{aspect-ratio:1;border-radius:2px;background:var(--b-net)}
+.cells.plan i{background:var(--b-add)}
+.cells.real i{background:var(--b-oth)}
+.cells i.half{background:linear-gradient(90deg,var(--b-net) 50%,var(--soft) 50%)}
+.cells.plan i.half{background:linear-gradient(90deg,var(--b-add) 50%,var(--soft) 50%)}
+.cells.real i.half{background:linear-gradient(90deg,var(--b-oth) 50%,var(--soft) 50%)}
+
+/* 4 階梯圖＋時間尺：幾個期限各要做到多少、彼此隔多久 */
+.ms{margin-top:14px;padding:16px}
+.ms .bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;align-items:end;height:150px;border-bottom:2px solid var(--line)}
+.ms .bars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.ms .bars b{font-size:14px;margin-bottom:3px}
+.ms .bars i{display:block;background:var(--b-net);border-radius:6px 6px 0 0;min-height:4px}
+.ms .lab{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;text-align:center;font-size:12.5px;margin-top:6px}
+.ms .lab small{display:block;color:var(--muted);font-size:11.5px}
+.ruler{display:flex;margin-top:14px;font-size:11.5px;color:var(--muted);text-align:center}
+.ruler span{border-top:4px solid var(--b-add);padding-top:4px;min-width:0}
+.ruler span.wait{border-top-color:var(--mid)}
+
+/* 5 裁決列：一列一個爭點，中間的色塊是結果 */
+.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)} .chip.mid{background:var(--mid-bg);color:var(--mid)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)} .chip.out{background:var(--soft);color:var(--muted)}
+.rul{display:grid;gap:8px;margin-top:14px}
+.rul .r{display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(0,1.6fr);gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.rul .r .chip{justify-self:start}
+.rul .issue{font-size:14.5px;font-weight:700;line-height:1.4}
+.rul .issue small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.rul .why{font-size:13.5px;line-height:1.5;color:var(--muted)}
+
+/* 6 來源強度條：這篇有多少靠官方原文 */
+.srcbar{margin-top:14px;padding:14px 16px}
+.srcbar .track{display:flex;height:26px;border-radius:7px;overflow:hidden}
+.srcbar .track i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:var(--card);min-width:0;white-space:nowrap;overflow:hidden}
+.srcbar .track i.a{background:var(--ok)} .srcbar .track i.b{background:var(--acc)} .srcbar .track i.u{background:var(--tw)} .srcbar .track i.c{background:var(--mid)}
+
+@media (max-width:640px){
+  .four dl{grid-template-columns:minmax(0,1fr);gap:2px}
+  .four dd{margin-bottom:8px}
+  .hero3{grid-template-columns:minmax(0,1fr)}
+  .hero3 div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center}
+  .hero3 b{font-size:20px;line-height:1.25}
+  .steps li{font-size:10.5px}
+  .steps li b{font-size:11.5px}
+  .urow{grid-template-columns:minmax(0,1fr);gap:4px}
+  .rul .r{grid-template-columns:minmax(0,1fr);gap:4px}
+}
+/* 本篇追加 */
+/* 本篇全數沿用共用樣式元件，無需新增自訂樣式。 */
+
+.pe-chart{padding:12px 14px}
+.pe-chart .pe-cap{margin:0 0 6px;font-weight:600}
+.pe-chart svg{width:100%;height:auto;display:block}
+.pe-chart .ax{fill:var(--muted);font-size:11px}
+.pe-chart .gl{stroke:var(--line);stroke-width:1}
+.pe-chart .ln{fill:none;stroke:var(--acc);stroke-width:2;stroke-linejoin:round}
+.pe-chart .win{fill:var(--mid-bg)}
+.pe-chart .pt{fill:var(--acc);stroke:var(--card);stroke-width:2}
+.pe-chart .lab{fill:var(--ink);font-size:12px;font-weight:600}
+.pe-stocks .dots{letter-spacing:1px;color:var(--acc);white-space:nowrap}
+.pe-stocks td small{display:block;color:var(--muted);line-height:1.45}
+.pe-stocks .role{white-space:nowrap}
+.backlink{margin:0 0 8px;font-size:14px}.backlink a{color:var(--acc);text-decoration:none}.backlink a:hover{text-decoration:underline}
+</style>
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<div style="background:#ffffff;border-bottom:1px solid #e2e8f0;padding:6px 16px;font:14px/1.6 'Noto Sans TC','Microsoft JhengHei',sans-serif"><a href="../../category.html?cat=news-analysis" style="color:#1d4ed8;text-decoration:none">← 新聞解析</a></div>
+<div class="wrap">
+
+<header>
+  <p class="backlink"><a href="../../category.html?cat=price-events">← 報價事件</a></p>
+  <p class="kicker">報價事件｜資料截至 2026-12-02 19:56（台灣時間）</p>
+  <h1>銅價 20 個交易日跌 20.3%：AI 預期重估與升息壓力主導，非礦場突然增產</h1>
+
+  <div class="hero3" role="img" aria-label="三個重點：LME 銅現貨 20 個交易日下跌 20.3%，由 14,675.5 跌至 11,703.0 美元/噸；波動約 3.9 倍標準差，為 2022 年 7 月以來最大跌幅，大於 2008 年以來 98.9% 的同長度期間；同期 LME 銅庫存增加 24.1%，增加 65,300 噸至 336,750 噸">
+    <div class="bad"><b>−20.3%</b><span>LME 銅現貨 20 交易日<br>14,675.5→11,703 美元/噸</span></div>
+    <div class="mid"><b>3.9 倍標準差</b><span>2022-07 以來最大跌幅<br>大於 2008 年來 98.9% 期間</span></div>
+    <div class="num"><b>+24.1%</b><span>LME 銅庫存同期大增<br>增 65,300 噸至 336,750 噸</span></div>
+  </div>
+
+  <div class="four">
+    <h2>先看結論</h2>
+    <dl>
+      <dt>之前已經知道的</dt>
+      <dd>10/14 國際銅業研究組織（ICSG）即維持 2027 年精煉銅過剩 36.8 萬噸的預測，與 4 月相同；10/19 起倫敦金屬交易所（LME）銅庫存已轉為增加，10/22 媒體也已把庫存回升與 AI 科技股拋售並列為銅價壓力。<sup><a href="#fn1">1</a><a href="#fn11">11</a><a href="#fn26">26</a></sup></dd>
+      <dt>這次新增的</dt>
+      <dd>2026-10-28 至 11-25 的 20 個交易日內，LME 銅現貨跌 20.3%、上海期貨交易所（上期所）銅主力跌 19.5%，錫更跌逾 25%。期間輝達執行長短暫異動（11/12 辭任、11/23 復任）、中國 1–10 月固定資產投資年減 8.1%（11/16）、聯準會 10 月會議紀錄呈現通膨與升息壓力（11/18 公開），LME 庫存再增 65,300 噸且現貨對三個月由升水 +191.5 美元轉為貼水 −55.0 美元/噸。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn5">5</a><a href="#fn7">7</a><a href="#fn8">8</a></sup></dd>
+      <dt>還沒定的</dt>
+      <dd>目前沒有資料可拆分 AI 預期、美元利率、庫存與中國數據各自貢獻多少跌幅；美國是否對精煉銅實施 2027 年 15% 分階段關稅尚未有正式決定，LME 倉庫分項與交易所原始基金淨部位也未取得原文複核。<sup><a href="#fn12">12</a><a href="#fn22">22</a></sup></dd>
+      <dt>下一個驗證點</dt>
+      <dd>12/04（台灣 09:30）中國 11 月下旬生產資料價格旬報、12/10（台灣 03:00）美國聯準會 FOMC 利率決策與記者會，以及 12/15（台灣 10:00）中國 11 月投資與工業數據，將檢驗金融緊縮與實體需求哪一方主導後續走勢。<sup><a href="#fn4">4</a><a href="#fn10">10</a></sup></dd>
+    </dl>
+  </div>
+
+  <nav class="jump">
+    <a href="#s1">看全球銅與有色金屬跌多深 ↓</a>
+    <a href="#s2">看四個原因誰站得住 ↓</a>
+    <a href="#s5">看會傳到哪些台灣產業與公司 ↓</a>
+  </nav>
+
+  <nav class="toc">
+    <a href="#s1">漲跌有多不尋常</a>
+    <a href="#s2">為什麼跌</a>
+    <a href="#s3">時間線</a>
+    <a href="#s4">各方說法</a>
+    <a href="#s5">對台灣產業與公司</a>
+    <a href="#s6">接下來看什麼</a>
+    <a href="#sources">來源與核對</a>
+  </nav>
+
+  <details class="legend-pop">
+    <summary>ⓘ 來源等級說明</summary>
+    <ul>
+      <li><span class="lv lvA">A</span> 當事機關、交易所、官方統計或公司原始文件（僅代表原始發布者，不等於因果推論已獲證明）</li>
+      <li><span class="lv lvB">B</span> 兩個以上獨立來源查證一致</li>
+      <li><span class="lv lvC">C</span> 單一媒體報導或二手轉述</li>
+      <li><span class="lv lvU">單方說法</span> 分析師評論、產業協會觀點或當事人主張</li>
+      <li><span class="rj">研究者推算</span> 本文依公開序列或文件數字換算之差額、比例與圖表尺度</li>
+    </ul>
+  </details>
+</header>
+
+<section id="s1">
+  <h2 class="sec">漲跌有多不尋常：20 個交易日跌 20.3%，倫敦與中國同步大跌</h2>
+  <p class="take">這不是一般一個月的技術回檔。2026-10-28 至 2026-11-25 共 20 個交易日，LME 銅現貨結算價下跌 20.3%，波動幅度約為過去一年日常波動的 3.9 倍標準差，而且倫敦、上海與整個有色金屬族群同步走低，其中以銅和錫跌得最深。<sup><a href="#fn1">1</a></sup></p>
+
+  <div class="card pe-chart" role="img" aria-label="LME 銅 現貨結算價近一年走勢，單位美元/噸；2026-10-28 到 2026-11-25 從 14,676 到 11,703，−20.3%"><p class="pe-cap">LME 銅 現貨結算價：近一年走勢（美元/噸）</p><svg viewBox="0 0 720 270" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="win" x="611.8" y="16" width="44.2" height="226"/><line class="gl" x1="56" x2="656" y1="242.0" y2="242.0"/><text class="ax" x="50" y="246.0" text-anchor="end">10,313</text><line class="gl" x1="56" x2="656" y1="185.5" y2="185.5"/><text class="ax" x="50" y="189.5" text-anchor="end">11,531</text><line class="gl" x1="56" x2="656" y1="129.0" y2="129.0"/><text class="ax" x="50" y="133.0" text-anchor="end">12,750</text><line class="gl" x1="56" x2="656" y1="72.5" y2="72.5"/><text class="ax" x="50" y="76.5" text-anchor="end">13,968</text><line class="gl" x1="56" x2="656" y1="16.0" y2="16.0"/><text class="ax" x="50" y="20.0" text-anchor="end">15,186</text><text class="ax" x="56.0" y="262" text-anchor="middle">25/11</text><text class="ax" x="139.7" y="262" text-anchor="middle">26/01</text><text class="ax" x="232.8" y="262" text-anchor="middle">26/03</text><text class="ax" x="327.6" y="262" text-anchor="middle">26/05</text><text class="ax" x="423.9" y="262" text-anchor="middle">26/07</text><text class="ax" x="476.0" y="262" text-anchor="middle">26/08</text><text class="ax" x="569.2" y="262" text-anchor="middle">26/10</text><path class="ln" d="M56.0,219.4 L57.6,220.5 L59.2,217.9 L60.7,212.8 L62.3,217.0 L67.1,219.5 L68.6,226.4 L70.2,220.2 L71.8,219.9 L73.4,224.7 L78.1,219.6 L79.7,215.9 L81.3,211.2 L82.8,213.2 L84.4,210.0 L89.2,196.3 L90.7,196.9 L92.3,189.9 L93.9,188.2 L95.5,180.2 L100.2,177.9 L101.8,184.0 L103.4,180.2 L104.9,175.8 L106.5,172.3 L111.3,174.2 L112.8,180.6 L114.4,176.7 L116.0,176.7 L117.6,170.9 L122.3,166.5 L123.9,160.5 L125.5,152.0 L133.4,149.6 L134.9,140.0 L136.5,140.4 L139.7,137.3 L144.4,122.8 L146.0,104.9 L147.6,110.7 L149.2,122.7 L150.7,114.6 L155.5,103.0 L157.1,103.0 L158.6,101.8 L160.2,107.9 L161.8,117.4 L166.5,117.4 L168.1,114.6 L169.7,122.1 L171.3,134.4 L172.8,121.1 L177.6,108.3 L179.2,118.3 L180.7,117.7 L182.3,78.2 L183.9,100.2 L188.6,118.0 L190.2,103.7 L191.8,105.9 L193.4,125.6 L194.9,124.8 L199.7,118.3 L201.3,117.3 L202.8,102.2 L204.4,109.4 L206.0,130.4 L210.7,128.7 L212.3,137.7 L213.9,135.8 L215.5,134.7 L217.1,129.0 L221.8,125.2 L223.4,116.9 L224.9,109.5 L226.5,107.4 L228.1,97.0 L232.8,106.7 L234.4,125.7 L236.0,119.2 L237.6,124.8 L239.2,126.3 L243.9,129.0 L245.5,121.1 L247.1,124.3 L248.6,122.2 L250.2,128.6 L254.9,128.5 L256.5,132.4 L258.1,140.4 L259.7,171.8 L261.3,162.8 L266.0,168.8 L267.6,169.4 L269.2,157.5 L270.7,158.8 L272.3,161.6 L277.1,157.4 L278.6,156.3 L280.2,151.2 L281.8,156.9 L289.7,152.1 L291.3,138.2 L292.8,142.7 L294.4,133.1 L299.2,125.7 L300.7,113.0 L302.3,110.2 L303.9,109.0 L305.5,110.5 L310.2,109.8 L311.8,108.1 L313.4,108.2 L314.9,108.6 L316.5,106.7 L321.3,107.6 L322.8,122.5 L324.4,117.8 L326.0,116.7 L327.6,122.3 L333.9,118.8 L335.5,101.1 L337.1,102.3 L338.6,96.7 L343.4,86.2 L344.9,76.9 L346.5,66.5 L348.1,71.7 L349.7,91.7 L354.4,97.5 L356.0,98.4 L357.6,98.0 L359.2,97.6 L360.7,92.1 L367.1,90.9 L368.6,92.3 L370.2,93.6 L371.8,88.9 L376.5,79.4 L378.1,72.6 L379.7,74.7 L381.3,76.9 L382.8,83.5 L387.6,86.7 L389.2,84.2 L390.7,100.2 L392.3,97.9 L393.9,89.4 L398.6,84.3 L400.2,85.8 L401.8,83.2 L403.4,89.0 L404.9,92.8 L409.7,87.6 L411.3,101.9 L412.8,109.0 L414.4,108.4 L416.0,104.1 L420.7,103.4 L422.3,101.6 L423.9,109.5 L425.5,108.0 L427.1,103.5 L431.8,103.0 L433.4,103.1 L434.9,113.2 L436.5,100.8 L438.1,98.4 L442.8,96.0 L444.4,92.3 L446.0,92.5 L447.6,91.2 L449.2,100.1 L453.9,88.2 L455.5,77.7 L457.1,75.9 L458.6,82.8 L460.2,88.8 L464.9,79.8 L466.5,87.5 L468.1,88.0 L469.7,80.5 L471.3,78.7 L476.0,73.6 L477.6,62.0 L479.2,63.2 L480.7,49.9 L482.3,59.9 L487.1,57.6 L488.6,51.3 L490.2,53.6 L491.8,57.8 L493.4,45.7 L498.1,31.6 L499.7,55.5 L501.3,62.7 L502.8,63.1 L504.4,57.5 L509.2,55.1 L510.7,51.3 L512.3,46.7 L513.9,48.3 L515.5,46.2 L521.8,52.7 L523.4,54.5 L524.9,54.4 L526.5,53.8 L531.3,46.0 L532.8,36.8 L534.4,39.8 L536.0,52.9 L537.6,59.9 L542.3,69.0 L543.9,68.9 L545.5,60.5 L547.1,52.4 L548.6,46.5 L553.4,34.5 L554.9,34.0 L556.5,36.9 L558.1,35.5 L559.7,36.7 L564.4,45.8 L566.0,49.0 L567.6,48.4 L569.2,55.5 L570.7,54.5 L575.5,51.1 L577.1,47.6 L578.6,47.4 L580.2,46.6 L581.8,39.1 L586.5,32.9 L588.1,36.6 L589.7,36.2 L591.3,46.0 L592.8,43.4 L597.6,48.0 L599.2,46.0 L600.7,50.6 L602.3,61.0 L603.9,51.8 L608.6,47.8 L610.2,42.0 L611.8,39.7 L613.4,45.0 L614.9,50.2 L619.7,53.4 L621.3,65.9 L622.8,61.7 L624.4,65.9 L626.0,73.1 L630.7,69.6 L632.3,71.4 L633.9,76.8 L635.5,84.4 L637.1,89.1 L641.8,100.0 L643.4,106.9 L644.9,129.0 L646.5,137.3 L648.1,153.1 L652.8,156.1 L654.4,162.1 L656.0,177.5"/><circle class="pt" cx="611.8" cy="39.7" r="4.5"/><text class="lab" x="603.8" y="29.7" text-anchor="end">14,676</text><circle class="pt" cx="656.0" cy="177.5" r="4.5"/><text class="lab" x="664.0" y="193.5" text-anchor="start">11,703</text></svg><p class="note">塗色區間＝這次的異常期間（2026-10-28 到 2026-11-25，−20.3%）。資料最後一天 2026-11-25。</p></div>
+
+  <p class="note">代表序列為倫敦金屬交易所（LME，Westmetall 整理）銅現貨結算價：2026-10-28 為 14,675.5 美元/噸，2026-11-25 跌至 11,703.0 美元/噸，跌幅 −20.3%（精確值 −20.25%）。上一次同方向、同長度的跌幅這麼大，是在 2022-07-15 結束的那一段；在 2008 年以來所有 20 個交易日區間中，這次漲跌的絕對值大於約 98.9% 的期間。須注意 98.9% 比的是漲跌「絕對值」，不能直接解讀為下跌機率或未來反彈機率；本文亦未另查證 2022 年那段下跌的背景原因，不作歷史事件類比。<sup><a href="#fn1">1</a></sup></p>
+
+  <h3 class="subh">把 20 個交易日放進 2026 年全年看：吐回 3 月以來漲幅並跌破前低</h3>
+  <div class="card band" role="img" aria-label="2026 年 LME 銅現貨結算價區間比較，尺規 11,500 到 15,000 美元/噸：事件前 1 月至 10 月 27 日區間為 11,826 到 14,850 美元/噸；本次 10 月 28 日至 11 月 25 日由 14,675.5 跌至 11,703.0 美元/噸，跌破 3 月 19 日前低 11,826 美元/噸">
+    <div class="rowlab">事件前（2026-01-02～10-27 結算價區間）</div>
+    <div class="track">
+      <div class="seg" style="width:9.3%"></div><div class="seg num" style="width:86.4%"></div><div class="seg" style="width:4.3%"></div>
+    </div>
+    <div class="rowlab">本次 20 個交易日跌掉的範圍（10-28→11-25）</div>
+    <div class="track">
+      <div class="seg" style="width:5.8%"></div><div class="seg bad" style="width:3.5%"></div><div class="seg mid" style="width:81.4%"></div><div class="seg" style="width:9.3%"></div>
+    </div>
+    <div class="ticks">
+      <span style="left:0%">11,500</span>
+      <span class="low" style="left:5.8%">11,703</span>
+      <span style="left:42.9%">13,000</span>
+      <span style="left:71.4%">14,000</span>
+      <span class="low" style="left:90.7%">14,675.5</span>
+      <span style="left:100%">15,000 美元/噸</span>
+    </div>
+    <div class="keyl">
+      <span><i style="background:var(--b-net)"></i>11,826～14,850 美元/噸：2026 年事件前高低區間（3/19 低點至 8/17 高點）</span>
+      <span><i style="background:var(--mid)"></i>11,826～14,675.5 美元/噸：本次回吐 3 月低點以來的漲幅</span>
+      <span><i style="background:var(--bad)"></i>11,703～11,826 美元/噸：11/25 跌破 3 月前低，創 2026 年以來收盤新低</span>
+    </div>
+  </div>
+  <p class="note">尺規為 11,500～15,000 美元/噸（總寬 3,500 美元/噸），各段照價差等比例計算；11/25 的 11,703.0 美元/噸較 8/17 高點 14,850.0 美元/噸回落 21.2%。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a><a href="#fn25">25</a></sup></p>
+
+  <h3 class="subh">期貨主力合約、換月與持倉檢查</h3>
+  <p class="note">上期所銅主力合約於 11/17 由 CU2612 切換為 CU2701（換月），當日跨合約變動不能算成同合約跌幅；但切換後的 CU2701 從 11/17 至 11/25 仍由 100,830 跌至 87,950 元/噸，同合約跌幅達 12.77%（<span class="rj">研究者推算</span>），同期持倉量（未平倉合約數）反由 176,475 口增至 224,057 口、成交量由 98,095 口升至 380,766 口。另一方面，上海國際能源交易中心國際銅（BC）整個窗口都維持 BC2612（未換月），仍由 97,950 跌至 80,560 元/噸（−17.75%），持倉量由 13,196 口降至 9,985 口。由於 LME 報價序列不含持倉與成交欄，且上期所總持倉增加，不能把這波下跌簡化成「所有市場的多頭同步離場」，但跨市場齊跌足以排除單純換月造成的假象。上期所的 −19.5% 是期間頭尾兩天主力合約價格直接相除（109,200→87,950 元/噸，含 11/17 換月），和上面用同一合約計算的 12.77% 口徑不同。<sup><a href="#fn1">1</a></sup></p>
+
+  <h3 class="subh">不是只有銅在跌：全球銅與同產業有色金屬同期表現</h3>
+  <div class="card rates" role="img" aria-label="2026-10-28 至 2026-11-25 銅本組與同產業有色金屬變動：LME 錫現貨 −26.1%，上期所錫 −25.4%，LME 銅現貨 −20.3%，上期所銅 −19.5%，LME 銅三個月 −18.8%，國際銅 BC −17.8%，上期所鋁 −12.5%，LME 鋅現貨 −11.1%，上期所鋅 −10.6%，LME 鋁現貨 −8.1%，LME 鉛現貨 −6.2%，LME 鎳現貨 −3.5%；同期 LME 銅庫存正向增加 +24.1%">
+    <div class="rr"><div class="nm">LME 錫現貨</div><div class="tr"><i class="oth" style="width:100%"></i></div><div class="v"><b>−26.1%</b><small>51,700→38,200 美元</small></div></div>
+    <div class="rr"><div class="nm">上期所錫</div><div class="tr"><i class="oth" style="width:97.3%"></i></div><div class="v"><b>−25.4%</b><small>387,450→288,990 元</small></div></div>
+    <div class="rr tw"><div class="nm">LME 銅現貨</div><div class="tr"><i class="net" style="width:77.6%"></i></div><div class="v"><b>−20.3%</b><small>14,675.5→11,703 美元</small></div></div>
+    <div class="rr"><div class="nm">上期所銅</div><div class="tr"><i class="net" style="width:74.5%"></i></div><div class="v"><b>−19.5%</b><small>109,200→87,950 元</small></div></div>
+    <div class="rr"><div class="nm">LME 銅 3M</div><div class="tr"><i class="net" style="width:72.1%"></i></div><div class="v"><b>−18.8%</b><small>14,484→11,758 美元</small></div></div>
+    <div class="rr"><div class="nm">國際銅 BC</div><div class="tr"><i class="net" style="width:68.0%"></i></div><div class="v"><b>−17.8%</b><small>97,950→80,560 元</small></div></div>
+    <div class="rr"><div class="nm">上期所鋁</div><div class="tr"><i class="oth" style="width:47.8%"></i></div><div class="v"><b>−12.5%</b><small>23,540→20,600 元</small></div></div>
+    <div class="rr"><div class="nm">LME 鋅現貨</div><div class="tr"><i class="oth" style="width:42.5%"></i></div><div class="v"><b>−11.1%</b><small>3,960→3,520.5 美元</small></div></div>
+    <div class="rr"><div class="nm">上期所鋅</div><div class="tr"><i class="oth" style="width:40.4%"></i></div><div class="v"><b>−10.6%</b><small>25,935→23,195 元</small></div></div>
+    <div class="rr"><div class="nm">LME 鋁現貨</div><div class="tr"><i class="oth" style="width:31.1%"></i></div><div class="v"><b>−8.1%</b><small>3,101→2,849 美元</small></div></div>
+    <div class="rr"><div class="nm">LME 鉛現貨</div><div class="tr"><i class="oth" style="width:23.7%"></i></div><div class="v"><b>−6.2%</b><small>1,910→1,792 美元</small></div></div>
+    <div class="rr"><div class="nm">LME 鎳現貨</div><div class="tr"><i class="oth" style="width:13.4%"></i></div><div class="v"><b>−3.5%</b><small>15,580→15,035 美元</small></div></div>
+    <div class="rr"><div class="nm">LME 銅庫存</div><div class="tr"><i class="add" style="width:92.1%"></i></div><div class="v"><b>+24.1%</b><small>271,450→336,750 噸</small></div></div>
+    <div class="rkey">
+      <span><i style="background:var(--b-net)"></i>本組銅價下跌（負向）</span>
+      <span><i style="background:var(--b-oth)"></i>同產業其他有色金屬下跌（負向）</span>
+      <span><i style="background:var(--b-add)"></i>本組 LME 銅庫存增加（正向）</span>
+    </div>
+  </div>
+  <p class="note">橫條長度依變動絕對值除以該圖最大值 26.11% 計算。<span class="rj">研究者推算</span> 未列入圖中的同產業品項亦普遍走弱：上期所鑄造鋁合金 −11.5%、鉛 −7.2%、鎳 −3.4%、氧化鋁 −2.1%，LME 錫／鋅／鋁／鉛／鎳三個月期價亦同向回落。這顯示這是一場跨市場、跨金屬的同步修正，特別集中在與電子及 AI 題材連結較深的銅與錫；不過此表只呈現期現貨報價與交易所庫存，缺少銅精礦加工費、銅桿、銅箔成品報價、COMEX 序列與匯率，不能單憑報價齊跌推論整條銅產業鏈需求同步衰退。<sup><a href="#fn1">1</a></sup></p>
+
+  <details class="gloss-pop">
+    <summary>名詞速查</summary>
+    <dl>
+      <dt>主力合約</dt>
+      <dd>期貨市場中成交量與持倉量最大、流動性最好的到期月份合約。本文上期所銅在 11/17 由 CU2612（2026 年 12 月到期）切換為 CU2701（2027 年 1 月到期）。</dd>
+      <dt>持倉量（未平倉合約數）</dt>
+      <dd>市場上尚未平倉了結的期貨合約總口數。持倉量同時包含多空雙方，總持倉增加不一定代表多頭加碼，也可能是新空頭進場。</dd>
+      <dt>標準差</dt>
+      <dd>衡量價格日常波動幅度的統計尺規。本次 20 日跌幅約為過去一年日常波動的 3.9 倍標準差，一般統計上把 3 倍以上視為很少見的波動。</dd>
+      <dt>現貨升貼水（Cash-to-3M 價差）</dt>
+      <dd>LME 現貨結算價減去三個月期價的差額。正值稱「現貨升水」，通常反映近期可交割現貨較緊；負值稱「現貨貼水」，代表近端稀缺壓力緩解。</dd>
+      <dt>換月</dt>
+      <dd>主力合約由近月切換到次月。因不同月份合約存在價差，跨合約當日的價格跳動不能直接當成市場單日漲跌。</dd>
+      <dt>SPAN 保證金參數與集中度保證金</dt>
+      <dd>交易所用來計算交易人最低應繳保證金的風險參數；集中度保證金則是針對單一帳戶部位過大時額外收取的風險緩衝。</dd>
+    </dl>
+  </details>
+</section>
+
+<section id="s2">
+  <h2 class="sec">為什麼跌：AI 預期重估與升息壓力最能解釋加速段，礦場突增產沒有證據</h2>
+  <p class="take">把四個候選原因對照時間先後與公開原文，最站得住的解釋是「AI 投資預期重估疊加美元及升息壓力」驅動風險部位減碼，加上「LME 庫存增加與近端升水消退」削弱下檔支撐、「中國投資數據偏弱」在中段補刀；至於「礦場突然大量增產」或「單純換月與調保證金」，目前證據不足或被反證排除。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn8">8</a><a href="#fn11">11</a><a href="#fn22">22</a></sup></p>
+
+  <div class="rul">
+    <div class="r">
+      <div class="issue">AI 預期重估＋美元與升息壓力<small>候選原因 1｜資金與總經定價</small></div>
+      <span class="chip mid">中偏強</span>
+      <div class="why">符合銅錫齊跌與加速段時序，有評論、聯準會紀錄與輝達人事公告互補，但無法精算各自貢獻，且輝達已公布季報仍高成長。<sup><a href="#fn2">2</a><a href="#fn5">5</a><a href="#fn6">6</a><a href="#fn22">22</a><a href="#fn29">29</a></sup></div>
+    </div>
+    <div class="r">
+      <div class="issue">LME 庫存增加與近端升水消退<small>候選原因 2｜交易所結構與關稅退潮</small></div>
+      <span class="chip ok">觀察強</span>
+      <div class="why">LME 庫存增 65,300 噸、現貨對三個月由升水轉貼水有直接數據；關稅套利退潮屬中度證據，未見 11 月正式取消關稅原文。<sup><a href="#fn1">1</a><a href="#fn12">12</a><a href="#fn24">24</a></sup></div>
+    </div>
+    <div class="r">
+      <div class="issue">中國固定資產投資偏弱<small>候選原因 3｜實體需求背景</small></div>
+      <span class="chip mid">證據中</span>
+      <div class="why">11/16 官方數據確屬疲弱，可作中段推波助瀾，但晚於 10 月底起跌，且名目投資金額不能直接換算成銅消費噸數。<sup><a href="#fn8">8</a><a href="#fn9">9</a></sup></div>
+    </div>
+    <div class="r">
+      <div class="issue">交易所保證金調整與主力換月<small>候選原因 4｜交易機制</small></div>
+      <span class="chip bad">證據弱</span>
+      <div class="why">LME 11/05 公告未列出銅參數調升或調降；未換月的國際銅（BC）與 LME 同跌，排除了單純換月。<sup><a href="#fn1">1</a><a href="#fn14">14</a></sup></div>
+    </div>
+    <div class="r">
+      <div class="issue">礦場突然大量增產或復產<small>常見誤解｜供給面</small></div>
+      <span class="chip bad">不支持</span>
+      <div class="why">ICSG 10 月反而下修 2026 年礦產成長至 1.3%，Freeport 擴建案工期約 3.5 年、2030 年中才投產。<sup><a href="#fn11">11</a><a href="#fn13">13</a></sup></div>
+    </div>
+  </div>
+
+  <div class="cl">
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A</span><span class="lv lvU">單方說法</span><span class="lv lvC">C</span><span class="chip mid">強弱：中偏強</span></div>
+      <p><b>1. AI 預期轉弱，疊加美元與升息預期賣壓</b></p>
+      <p>原本押注資料中心與電力建設用銅的多頭，在 AI 投資報酬疑慮、融資成本上升與美元走強夾擊下縮減部位；這說的是「預期與部位重新定價」，而非已有資料中心取消或實體用銅崩跌的訂單證據。10/22（起跌前 6 天）媒體已將 AI 科技股拋售連結至銅價走低；11/12 輝達公告黃仁勳辭任、財務長 Colette Kress 出任代理執行長，衝擊落在跌勢中段。11/18 ING 評論同時點名美元走強、AI 相關資產情緒轉弱與中國需求疑慮，並指出投機部位轉軟（稱截至 11/13 銅淨多部位連降兩週至 33,428 口，惟未取得 LME 原始報表複核）；路透同日引述盛寶銀行分析師 Ole Hansen，認為技術價位失守放大動能賣壓，通膨與融資成本才是主驅動。聯準會 10/27–28 會議紀錄亦證實與會者承認通膨仍偏高並討論 AI 投資風險與年底升息定價，但該紀錄於美東 11/18 14:00（台灣 11/19 03:00）才公開，可補強政策背景，不能倒寫成 11/18 亞洲盤或 10 月底起跌的觸發原因。<sup><a href="#fn2">2</a><a href="#fn3">3</a><a href="#fn5">5</a><a href="#fn22">22</a><a href="#fn26">26</a><a href="#fn29">29</a></sup></p>
+      <details class="oq"><summary>原文：ING 評論（2026-11-18，PDF 第 2 頁）</summary><q>Speculative positioning also points to softer sentiment across base metals.</q></details>
+      <details class="oq"><summary>原文：聯準會 10 月會議紀錄（PDF 第 8 頁）</summary><q>Participants acknowledged that inflation remained elevated.</q></details>
+      <details class="oq"><summary>原文：輝達 CEO 異動公告（2026-11-12，第 2 段）</summary><q>Colette Kress, current Executive Vice President and Chief Financial Officer of NVIDIA, has agreed to serve as Interim Chief Executive Officer.</q></details>
+      <p class="chk"><b>反證與限制：</b>輝達 11/17 公布截至 10/25 的第三季資料中心營收達 1,076 億美元（季增 21%、年增 110%），反駁「已公布營收崩落」；11/23 黃仁勳復任僅帶來短暫反彈，隨後銅價續跌。不同分析師對 AI 與通膨誰是主因看法不一，本文亦無法精算各因素各自造成幾個百分點跌幅。<sup><a href="#fn6">6</a><a href="#fn7">7</a><a href="#fn25">25</a><a href="#fn29">29</a></sup></p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A</span><span class="lv lvU">單方說法</span><span class="lv lvC">C</span><span class="chip ok">觀察強</span></div>
+      <p><b>2. LME 庫存增加、近端升水轉貼水，與美國關稅交易退潮</b></p>
+      <p>LME 銅庫存早在 10/19 即開始回升，10/28 至 11/25 再增 65,300 噸（+24.1%）至 336,750 噸；同期 LME 現貨減三個月價差從 +191.5 美元/噸反轉為 −55.0 美元/噸（<span class="rj">研究者推算</span>），顯示 LME 近端稀缺溢價消退。澳洲國際銅業協會（ICAA）週報整理美國庫存偏高與中國庫存分化、COMEX 相對 LME 溢價消退（屬協會轉引，未列交易所複核數據）。回到政策原文，2025-07-30 白宮銅進口公告已對銅半成品及衍生品課徵 50% 關稅，但對精煉銅僅要求商務部長於 2026 年 6 月底前更新市場評估，供總統決定是否實施 2027 年 15%、2028 年 30% 分階段稅率；本次未查到 11 月正式取消精煉銅關稅的原文。至於供給面，ICSG 10/14 預測 2027 年過剩 36.8 萬噸早於起跌兩週且與 4 月相同，反而將 2026 年礦產成長由 1.6% 下修至 1.3%；Freeport 於 11/04 核准 45 億美元 Bagdad 擴建案，工期約 3.5 年、2030 年中才目標投產，都不是 11 月現貨突然寬鬆的證據。<sup><a href="#fn1">1</a><a href="#fn11">11</a><a href="#fn12">12</a><a href="#fn13">13</a><a href="#fn24">24</a></sup></p>
+      <details class="oq"><summary>原文：ICSG 銅市場預測新聞稿（2026-10-14，PDF 第 1 頁）</summary><q>ICSG currently expects the market to present a higher surplus of about 368,000 tonnes in 2027, in line with the April 2026 forecast.</q></details>
+      <details class="oq"><summary>原文：Freeport Bagdad 擴建公告（2026-11-04，PDF 第 1 頁）</summary><q>The brownfield project is designed to maximize the full potential of the resource and is expected to more than double Bagdad’s mining and milling rates.</q></details>
+      <p class="chk"><b>反證與限制：</b>LME 總庫存增加不等於全球供給增 24%，未取得倉庫地點、註銷倉單與保稅分項，不能認定庫存都是新礦產或已回流亞洲。ING 11/26 回顧與媒體報導皆指出中國近端與部分實體市場仍偏緊。另 10/22 媒體稱 LME 兩日庫存增 70,100 噸，與 LME 序列端點可算的 39,150 噸（272,950−233,800）不符，本文不採該增量。<sup><a href="#fn1">1</a><a href="#fn23">23</a><a href="#fn26">26</a><a href="#fn28">28</a></sup></p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A</span><span class="lv lvC">C</span><span class="chip mid">強弱：中</span></div>
+      <p><b>3. 中國固定資產投資偏弱：跌勢中段的實體需求壓力</b></p>
+      <p>11/16 台灣 10:00 中國國家統計局公布，2026 年 1–10 月全國固定資產投資（不含農戶）年減 8.1%，工業投資年減 3.6%，其中製造業投資年減 2.9%、電力、熱力、燃氣及水生產和供應業投資年減 7.7%。當日晚間媒體即將中國數據與科技股拋售、美元走強並列為銅價走低的壓力來源。從時序看，11/16 晚於 10 月底起跌，早於 11/18 至 11/25 加速段，適合當成中段推波助瀾，而非最初的起跌點。11/30 公布的中國 11 月製造業 PMI 為 49.4%，較前月略升 0.1 個百分點但仍低於 50，屬事件結束後更新，既未顯示全面復甦，也不支持需求單向加速崩跌。<sup><a href="#fn8">8</a><a href="#fn9">9</a><a href="#fn28">28</a></sup></p>
+      <details class="oq"><summary>原文：中國國家統計局固定資產投資公告（2026-11-16，第 1 段）</summary><q>1—10月份，全国固定资产投资（不含农户）364824亿元，同比下降8.1%（按可比口径计算，详见附注7）。</q></details>
+      <details class="oq"><summary>原文：中國國家統計局固定資產投資公告（2026-11-16，第 3 段）</summary><q>其中，采矿业投资增长2.5%，制造业投资下降2.9%，电力、热力、燃气及水生产和供应业投资下降7.7%。</q></details>
+      <details class="oq"><summary>原文：中國國家統計局 11 月 PMI 公告（2026-11-30，第 1 段）</summary><q>11月份，制造业采购经理指数（PMI）为49.4%，比上月上升0.1个百分点，制造业景气水平略有回升。</q></details>
+      <p class="chk"><b>反證與限制：</b>官方統計表註明增速未扣除價格因素，無法直接換算為銅消費噸數；分項中設備工器具購置仍年增 8.9%、採礦業年增 2.5%，且中國近端現貨偏緊，不能把總體投資偏弱等同於當下現貨賣不掉。<sup><a href="#fn8">8</a><a href="#fn28">28</a></sup></p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A</span><span class="lv lvC">C</span><span class="chip bad">強弱：弱</span></div>
+      <p><b>4. 交易所保證金、交割與換月：有公告但尚無主因證據</b></p>
+      <p>提高保證金或交割限制可能放大去槓桿，但必須核對銅合約的具體參數與調整方向才能下結論。LME Clear 於 11/05 發布 Risk 26-045 通知，新版 SPAN 保證金參數於 11/06 收盤生效、11/09 早上反映於追繳，同份參數試算表亦涵蓋集中度保證金門檻與費用。另外，11/16 媒體也報導中國近月合約出現交割擠壓。從時序看，LME 通知早於 11 月中下旬加速大跌，但時間在前不代表因果成立。<sup><a href="#fn14">14</a><a href="#fn28">28</a></sup></p>
+      <details class="oq"><summary>原文：LME Clear 通知 Risk 26-045（2026-11-05，PDF 第 1 頁）</summary><q>The SPAN Margin Parameter spreadsheet also provides details on the thresholds and charges for concentration margin that will take effect on the same date.</q></details>
+      <p class="chk"><b>反證與限制：</b>LME Clear 通知正文未列出銅的調整前後數值，本文未能取得外連試算表，無法確認銅保證金是調升、調降或不變；上期所業務參數查詢頁無法取得可用正文，也未找到證明交易所干預造成此輪跌幅的正式公告。至於換月，未換月的 BC 銅與 LME 現貨同步大跌已構成反證。<sup><a href="#fn1">1</a><a href="#fn14">14</a></sup></p>
+    </div>
+  </div>
+
+  <h3 class="subh">支撐弱化軌跡：LME 銅庫存自 10/16 低點一路攀升至 336,750 噸</h3>
+  <div class="card rates" role="img" aria-label="LME 銅庫存關鍵日期變化：10 月 16 日 225,425 噸，10 月 22 日 272,950 噸，10 月 28 日窗口起點 271,450 噸，11 月 5 日 318,675 噸，11 月 13 日 329,100 噸，11 月 25 日窗口終點 336,750 噸">
+    <div class="rr"><div class="nm">10/16</div><div class="tr"><i class="oth" style="width:66.9%"></i></div><div class="v"><b>225,425 噸</b><small>事件前低點</small></div></div>
+    <div class="rr"><div class="nm">10/22</div><div class="tr"><i class="oth" style="width:81.1%"></i></div><div class="v"><b>272,950 噸</b><small>媒體首度聚焦</small></div></div>
+    <div class="rr"><div class="nm">10/28</div><div class="tr"><i class="add" style="width:80.6%"></i></div><div class="v"><b>271,450 噸</b><small>20 日窗口起點</small></div></div>
+    <div class="rr"><div class="nm">11/05</div><div class="tr"><i class="net" style="width:94.6%"></i></div><div class="v"><b>318,675 噸</b><small>LME 保證金公告</small></div></div>
+    <div class="rr"><div class="nm">11/13</div><div class="tr"><i class="net" style="width:97.7%"></i></div><div class="v"><b>329,100 噸</b><small>輝達異動隔日</small></div></div>
+    <div class="rr tw"><div class="nm">11/25</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>336,750 噸</b><small>窗口終點（+24.1%）</small></div></div>
+    <div class="rkey">
+      <span><i style="background:var(--b-oth)"></i>窗口前庫存回升</span>
+      <span><i style="background:var(--b-add)"></i>20 日窗口起點</span>
+      <span><i style="background:var(--b-net)"></i>窗口內持續累庫</span>
+    </div>
+  </div>
+  <p class="note">橫條寬度＝當日庫存÷336,750 噸×100%。同步對照 LME 現貨對三個月價差，10/28 為升水 +191.5 美元/噸（14,675.5−14,484.0），11/25 反轉為貼水 −55.0 美元/噸（11,703.0−11,758.0）。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a></sup></p>
+
+  <h3 class="subh">中國需求背景：1–10 月固定資產投資總量走弱，但分項冷熱不一</h3>
+  <div class="card rates" role="img" aria-label="中國 2026 年 1 至 10 月固定資產投資主要項目年增率：民間投資 −11.4%，建築安裝工程 −11.0%，全國固定資產投資 −8.1%，電力等公用事業 −7.7%，基礎設施 −5.1%，製造業 −2.9%；採礦業 +2.5%，設備工器具購置 +8.9%">
+    <div class="rr"><div class="nm">民間投資</div><div class="tr"><i class="oth" style="width:100%"></i></div><div class="v"><b>−11.4%</b><small>年減幅最深</small></div></div>
+    <div class="rr"><div class="nm">建築安裝</div><div class="tr"><i class="oth" style="width:96.5%"></i></div><div class="v"><b>−11.0%</b><small>按構成項目</small></div></div>
+    <div class="rr tw"><div class="nm">全國投資</div><div class="tr"><i class="net" style="width:71.1%"></i></div><div class="v"><b>−8.1%</b><small>不含農戶，總量</small></div></div>
+    <div class="rr"><div class="nm">電力等公用</div><div class="tr"><i class="net" style="width:67.5%"></i></div><div class="v"><b>−7.7%</b><small>電力熱力燃氣水</small></div></div>
+    <div class="rr"><div class="nm">基礎設施</div><div class="tr"><i class="oth" style="width:44.7%"></i></div><div class="v"><b>−5.1%</b><small>可比口徑</small></div></div>
+    <div class="rr"><div class="nm">製造業</div><div class="tr"><i class="net" style="width:25.4%"></i></div><div class="v"><b>−2.9%</b><small>工業投資分項</small></div></div>
+    <div class="rr"><div class="nm">採礦業</div><div class="tr"><i class="add" style="width:21.9%"></i></div><div class="v"><b>+2.5%</b><small>正成長項目</small></div></div>
+    <div class="rr"><div class="nm">設備購置</div><div class="tr"><i class="add" style="width:78.1%"></i></div><div class="v"><b>+8.9%</b><small>設備工器具購置</small></div></div>
+    <div class="rkey">
+      <span><i style="background:var(--b-net)"></i>總量與主要用銅相關分項（負成長）</span>
+      <span><i style="background:var(--b-oth)"></i>其他主要負成長分項</span>
+      <span><i style="background:var(--b-add)"></i>正成長分項</span>
+    </div>
+  </div>
+  <p class="note">橫條寬度＝各項目年增率絕對值÷11.4%×100%。<span class="rj">研究者推算</span> 數據出自中國國家統計局 11/16 可比口徑主稿（未扣除價格因素）；另有部分細項如資訊傳輸業年增 32.0%、電腦通信電子設備製造業年增 9.9%，未繪入同尺規圖以免壓縮其餘橫條。<sup><a href="#fn8">8</a></sup></p>
+</section>
+
+<section id="s3">
+  <h2 class="sec">時間線：從 10 月中旬庫存轉增，到 12 月美中驗證節點</h2>
+  <p class="take">對齊事件前兩週、20 個交易日跌勢與 12 月已知排程後，可以看出庫存轉增與 AI 賣壓早在起跌前就已出現，而 11/18 至 11/25 是跌勢加速段；聯準會 10 月會議紀錄公開晚於 11/18 亞洲盤，中國 11 月 PMI 則在窗口結束後公布，時序不可倒置。<sup><a href="#fn1">1</a><a href="#fn3">3</a><a href="#fn9">9</a></sup></p>
+
+  <ol class="tl">
+    <li class="us"><div class="d">2026-10-14</div><div class="e">ICSG 發布 2026/2027 銅市場預測，維持 2027 年精煉銅過剩 36.8 萬噸（與 4 月相同），同時下修 2026 年礦產成長至 1.3%。<span class="lv lvA">A</span><sup><a href="#fn11">11</a></sup></div></li>
+    <li class="us"><div class="d">2026-10-14～22</div><div class="e">LME 銅庫存先於 10/16 降至 225,425 噸，10/19 起轉增，10/22 達 272,950 噸；當日媒體已將庫存上升與 AI 科技股拋售連結至銅價走低。<span class="lv lvC">C</span><sup><a href="#fn1">1</a><a href="#fn26">26</a></sup></div></li>
+    <li class="us"><div class="d">2026-10-27～28</div><div class="e">美國聯準會召開 10 月 FOMC 會議，以 10 比 2 維持聯邦資金利率目標區間於 3.75%–4.00%（完整紀錄於 11/18 才公開）。<span class="lv lvA">A</span><sup><a href="#fn2">2</a><a href="#fn3">3</a></sup></div></li>
+    <li class="big"><div class="d">2026-10-28<small>窗口起點</small></div><div class="e"><b>20 個交易日起點</b>：LME 銅現貨結算價 14,675.5 美元/噸、三個月 14,484.0 美元/噸（升水 +191.5 美元/噸），LME 庫存 271,450 噸。<span class="lv lvA">A</span><sup><a href="#fn1">1</a></sup></div></li>
+    <li class="us"><div class="d">2026-11-04</div><div class="e">Freeport 核准美國亞利桑那州 Bagdad 礦區 45 億美元擴建案，初始生產目標訂於 2030 年中（屬中長期供給計畫）。<span class="lv lvA">A</span><sup><a href="#fn13">13</a></sup></div></li>
+    <li class="us"><div class="d">2026-11-05～09</div><div class="e">LME Clear 公告新 SPAN 保證金參數（11/05），11/06 收盤生效、11/09 早上反映於追繳；銅參數調整方向未在正文揭露。<span class="lv lvA">A</span><sup><a href="#fn14">14</a></sup></div></li>
+    <li class="us"><div class="d">2026-11-12～13</div><div class="e">輝達 11/12 公告黃仁勳辭任、Colette Kress 代理執行長；隔日（11/13）媒體將人事風波與升息預期並列為銅價連跌主因。<span class="lv lvA">A</span><sup><a href="#fn5">5</a><a href="#fn27">27</a></sup></div></li>
+    <li class="us"><div class="d">2026-11-16<small>10:00 台灣時間</small></div><div class="e">中國國家統計局公布 1–10 月固定資產投資年減 8.1%、製造業年減 2.9%、電力等公用事業年減 7.7%；當晚媒體同時報導中國近月交割偏緊。<span class="lv lvA">A</span><sup><a href="#fn8">8</a><a href="#fn28">28</a></sup></div></li>
+    <li class="us"><div class="d">2026-11-17</div><div class="e">上期所銅主力由 CU2612 切換為 CU2701；輝達（美國時間 11/17）公布第三季資料中心營收 1,076 億美元（季增 21%、年增 110%）。<span class="lv lvA">A</span><sup><a href="#fn1">1</a><a href="#fn6">6</a></sup></div></li>
+    <li class="big"><div class="d">2026-11-18<small>加速下跌日</small></div><div class="e"><b>LME 銅現貨單日下移至 12,750.0 美元/噸</b>（較前日 13,225.5 跌 3.6%，<span class="rj">研究者推算</span>）；ING 同日評論點名美元、AI 情緒與中國需求，路透報導投機賣壓與通膨擔憂。<span class="lv lvU">單方說法</span><sup><a href="#fn1">1</a><a href="#fn22">22</a><a href="#fn29">29</a></sup></div></li>
+    <li class="us"><div class="d">2026-11-19<small>03:00 台灣時間</small></div><div class="e">聯準會公開 10 月 FOMC 會議紀錄（美東 11/18 14:00），確認會中討論通膨偏高與 AI 融資風險；公開時刻晚於 11/18 台灣白天。<span class="lv lvA">A</span><sup><a href="#fn2">2</a><a href="#fn3">3</a></sup></div></li>
+    <li class="us"><div class="d">2026-11-23</div><div class="e">輝達董事會公告黃仁勳復任執行長；ICAA 週報記載銅價盤中一度反彈，但次日隨即回落、未扭轉跌勢。<span class="lv lvA">A</span><sup><a href="#fn7">7</a><a href="#fn25">25</a></sup></div></li>
+    <li class="big"><div class="d">2026-11-25<small>窗口終點</small></div><div class="e"><b>20 個交易日終點</b>：LME 銅現貨收 11,703.0 美元/噸（20 日累計 −20.3%）、三個月 11,758.0 美元/噸（轉為貼水 −55.0 美元/噸），LME 庫存升至 336,750 噸（+24.1%）。<span class="lv lvA">A</span><sup><a href="#fn1">1</a></sup></div></li>
+    <li class="us"><div class="d">2026-11-26</div><div class="e">ING 與 ICAA 發表事後回顧，均認為本月跌勢由部位重估主導，與部分實體市場偏緊形成對比。<span class="lv lvU">單方說法</span><sup><a href="#fn23">23</a><a href="#fn25">25</a></sup></div></li>
+    <li class="us"><div class="d">2026-11-30<small>09:30 台灣時間</small></div><div class="e">中國國家統計局公布 11 月製造業 PMI 為 49.4%（月升 0.1 個百分點，仍低於 50）；屬窗口外更新。<span class="lv lvA">A</span><sup><a href="#fn9">9</a></sup></div></li>
+    <li class="fut"><div class="d">2026-12-04<small>09:30 台灣時間</small></div><div class="e">中國國家統計局依年度排程預定發布 11 月下旬重要生產資料市場價格旬報。<span class="lv lvA">A</span><sup><a href="#fn10">10</a></sup></div></li>
+    <li class="fut"><div class="d">2026-12-10<small>03:00 台灣時間</small></div><div class="e">美國聯準會（美東 12/08–09 FOMC 會議）公布利率決策，03:30 召開記者會。<span class="lv lvA">A</span><sup><a href="#fn4">4</a></sup></div></li>
+    <li class="fut"><div class="d">2026-12-15<small>10:00 台灣時間</small></div><div class="e">中國國家統計局預定發布 11 月工業、固定資產投資、房地產與零售月度數據（初步排程）。<span class="lv lvA">A</span><sup><a href="#fn10">10</a></sup></div></li>
+    <li class="fut"><div class="d">2026-12-31<small>03:00／09:30</small></div><div class="e">聯準會預定公開 12 月 FOMC 會議紀錄（美東 12/30 14:00）；中國統計局預定發布 12 月 PMI（初步排程）。<span class="lv lvA">A</span><sup><a href="#fn4">4</a><a href="#fn10">10</a></sup></div></li>
+  </ol>
+  <p class="note">日期原則採發布地日期，有精確時刻者標註台灣時間；結算價與盤中報導非同一時點。ICAA 週報另記載 11/10 美國通膨數據加重升息預期，惟美國勞工統計局（BLS）官網原文存取受限，未取得可核對文件，故未將 11/10 CPI 與 12 月 BLS 排程列為官方確認節點。<sup><a href="#fn24">24</a></sup></p>
+</section>
+
+<section id="s4">
+  <h2 class="sec">各方說法：金融部位重估與實體市場偏緊的說法拉鋸</h2>
+  <p class="take">官方與央行文件證實總體環境偏緊或偏弱，但沒有對銅價急跌下因果定論；分析師與產業協會普遍把焦點指向投資人部位重估，並提醒部分實體市場並未同步轉鬆，而對 AI 與通膨誰是主因則看法分歧。<sup><a href="#fn2">2</a><a href="#fn8">8</a><a href="#fn23">23</a><a href="#fn25">25</a><a href="#fn29">29</a></sup></p>
+
+  <div class="cl">
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A 官方原文</span></div>
+      <p><b>中國國家統計局與美國聯準會</b>：中國統計局 11/16 公布 1–10 月固定資產投資年減 8.1%、11/30 公布 11 月 PMI 為 49.4%（較前月回升 0.1 點）。美國聯準會 11/18 公開之 10 月會議紀錄記載與會者承認通膨仍偏高，且在金融穩定討論中提及 AI 相關債務與估值重估風險。<sup><a href="#fn2">2</a><a href="#fn8">8</a><a href="#fn9">9</a></sup></p>
+      <p class="chk">核對：兩方官方文件皆未宣布銅需求減少兩成，亦未對 11 月銅價跌幅作因果認定；聯準會紀錄反映 10 月底會議當時資訊。</p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A 交易所公告</span></div>
+      <p><b>LME Clear</b>：11/05 發布 Risk 26-045 會員通告，通知新 SPAN 保證金參數於 11/06 收盤生效、11/09 早上反映於追繳，並指向包含集中度保證金門檻與費用的試算表。<sup><a href="#fn14">14</a></sup></p>
+      <p class="chk">核對：通知正文無銅參數前後數字，且未取得外連試算表；上期所業務參數查詢頁無法取得可用正文，亦無交易所針對本次跌價原因的官方說明。</p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A</span><span class="lv lvU">單方說法</span></div>
+      <p><b>ICSG 與澳洲國際銅業協會（ICAA）</b>：ICSG 於 10/14 維持 2027 年精煉銅過剩 36.8 萬噸預測（2026 年過剩 10.4 萬噸），但下修 2026 年礦產成長至 1.3%，並提醒中國未申報庫存未計入表觀需求。ICAA 於 11/26 週報指出，傳統基本面模型建構在礦山、冶煉廠與電纜需求上，但這個月的價格是由部位決定。<sup><a href="#fn11">11</a><a href="#fn25">25</a></sup></p>
+      <details class="oq"><summary>原文：ICAA 週報（2026-11-26，Forecasting copper 段）</summary><q>The models are built on mines, smelters and cable demand, and this month the price was set by positioning.</q></details>
+      <p class="chk">核對：ICSG 屬跌勢前預測；ICAA 屬產業協會觀點，其週報轉引之各家投行預測與出貨估算未取到第一手研報，本文不將其標為已核實事實。</p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A 公司公告</span></div>
+      <p><b>Freeport 與輝達（NVIDIA）</b>：礦商 Freeport 於 11/04 核准 45 億美元 Bagdad 礦區擴建，預期採選量逾倍增，但工期約 3.5 年、目標 2030 年中投產。輝達 11/12 公告黃仁勳辭任、11/23 公告復任；其 11/17 發布之第三季財報顯示資料中心營收達 1,076 億美元，季增 21%、年增 110%。<sup><a href="#fn5">5</a><a href="#fn6">6</a><a href="#fn7">7</a><a href="#fn13">13</a></sup></p>
+      <details class="oq"><summary>原文：輝達第三季財報公告（2026-11-17，Highlights – Data Center）</summary><q>Third-quarter revenue was $107.6 billion, up 21% from the previous quarter and up 110% from a year ago.</q></details>
+      <p class="chk">核對：Freeport 擴建案屬長期計畫，不代表當月新增供給；輝達財報涵蓋截至 10/25 的已實現營收，反駁「已公布營收崩跌」，但不等同未來建設保證。</p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvU">單方說法</span></div>
+      <p><b>ING 大宗商品策略師（Ewa Manthey、Warren Patterson）</b>：11/18 評論把美元走強、AI 相關資產情緒轉弱與中國需求疑慮並列，並稱截至 11/13 銅淨多部位連降兩週至 33,428 口；11/26 回顧指出，近期下跌規模與部分實體銅市場仍偏緊的情況形成落差。<sup><a href="#fn22">22</a><a href="#fn23">23</a></sup></p>
+      <details class="oq"><summary>原文：ING 評論（2026-11-26，PDF 第 2 頁）</summary><q>The scale of the recent decline contrasts with relatively tight conditions in parts of the physical copper market.</q></details>
+      <p class="chk">核對：屬分析師原始評論；33,428 口淨多部位尚未從 LME 官網原始報表完成複核。</p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvC">C 單一媒體</span></div>
+      <p><b>路透與鉅亨網報導</b>：路透 11/18 報導（〈Copper tumbles to seven-month low on speculative selling and inflation fears〉）引述盛寶銀行分析師 Ole Hansen 稱 <q>AI was a trigger, but it’s not really the driver.</q>，強調通膨與融資成本更核心。鉅亨網 10/22、11/13、11/16 三篇報導分別聚焦庫存激增與科技股拋售、輝達人事與升息預期，以及中國數據疲軟與近月擠壓。<sup><a href="#fn26">26</a><a href="#fn27">27</a><a href="#fn28">28</a><a href="#fn29">29</a></sup></p>
+      <p class="chk">核對：皆為單一媒體報導或轉述，其中 10/22 報導所述 LME 兩日庫存增量 70,100 噸與交易所序列端點差額 39,150 噸不符，不予採用。</p>
+    </div>
+  </div>
+</section>
+
+<section id="s5">
+  <h2 class="sec">會傳到台灣哪些產業與公司：依售價、成本與庫存三條路徑拆解</h2>
+  <p class="take">銅價下跌兩成會透過「售價面」「成本面」「庫存面」三條不同路徑傳導至台灣電線電纜、銅片合金、銅箔與含銅回收業者。須先釐清兩件事：第一，年報揭露的產品營收比重不等於銅原料成本比重；第二，多數公司並未公開固定調價天數與轉嫁比率，且加工含銅品、回收銅與 LME 精煉銅並非同一個價格。<sup><a href="#fn15">15</a><a href="#fn16">16</a><a href="#fn17">17</a><a href="#fn19">19</a></sup></p>
+
+  <div class="bg-cards">
+    <div class="card bgc">
+      <h3>一、售價面（6 家）</h3>
+      <p>產品售價隨銅價重訂，但能否同步轉嫁取決於接單鎖價、合約條款與原料組合：</p>
+      <ul>
+        <li><b>華榮（1608）</b>：2025 年銅線 15%、銅片 22%、電力電纜 48%（合計占營收 85%，非銅成本率）。年報明言銅鋁波動進入成本與報價，無法即時轉嫁會壓縮獲利；重新接單或議價時可能反映，未揭露固定天數。<sup><a href="#fn15">15</a></sup></li>
+        <li><b>華新（1605）</b>：電線電纜占 2025 年營收 27.4%。年報揭露收到訂單即鎖定銅價並回應客戶報價，輔以長約穩定供需；既有鎖價單與新接訂單須分開看，整體交期與落帳未量化。<sup><a href="#fn16">16</a></sup></li>
+        <li><b>太空梭（2440）</b>：絞銅線占 2025 年營收 92.05%。年報揭露即時追蹤物料市場、落實採購端與銷售端價格聯動，未公開固定調價頻率或轉嫁率。<sup><a href="#fn20">20</a></sup></li>
+        <li><b>第一銅（2009）</b>：2025 年黃銅片 5%、紅銅片 23%、高性能銅片 24%、鍍錫銅片 18%（合計 70%）。原料含電解銅板、廢線與鋅、錫、鎳，成品屬合金加工品，不能與 LME 精煉銅一對一套算；年報有採銷存與避險管理，未見固定售價公式。<sup><a href="#fn19">19</a></sup></li>
+        <li><b>金益鼎（8390）</b>：回收含銅金屬占 2025 年營收 44.7%。年報證實採購進貨同樣參考國際銅價、品質與合作關係，售價與進貨成本兩端均會重訂，未披露固定公式與折價時差。<sup><a href="#fn21">21</a></sup></li>
+        <li><b>晟鈦（3229）</b>：PCB 電鍍用磷銅球占 2025 年營收 61.52%，屬加工含銅產品；本次未能取得官網簡報原文補證，調價機制與時差不明。</li>
+      </ul>
+    </div>
+
+    <div class="card bgc">
+      <h3>二、成本面（2 家）</h3>
+      <p>以銅材或回收銅線為主要投入原料，原料購入成本可能隨報價下移，但須同時看客戶報價是否連動與採購出貨時差：</p>
+      <ul>
+        <li><b>大亞（1609）</b>：2025 年塑膠、交連、橡膠電纜、裸銅線及漆包線合計占營收 96.52%（非銅成本占比）。年報將銅價變化列為 2026 年接單重點參考，並依出貨資訊對應銅價與避險；新進原料成本下降的同時，新接單報價也可能調整，採購至出貨之間並未公開固定週期。<sup><a href="#fn17">17</a></sup></li>
+        <li><b>金居（8358）</b>：電解銅箔占 2025 年營收 100%，以回收銅線為主要原料。因公司官網年報下載入口出現憑證驗證錯誤未能取得原文，本次僅保留產品與原料連結，回收銅線定價、加工費、轉嫁率與時差一律不推估。</li>
+      </ul>
+    </div>
+
+    <div class="card bgc">
+      <h3>三、庫存面（存貨評價與避險）</h3>
+      <p>銅價急跌可能透過期末存貨評價與銷貨成本影響帳面，但須待財報期末按實際成本、淨變現價值與避險部位綜合計算：</p>
+      <ul>
+        <li><b>大亞（1609）</b>：2025 年度個體財報會計師查核報告明確將存貨評價列為關鍵查核事項，採成本與淨變現價值孰低衡量、主要受國際銅價影響。這代表跌價影響須於期末逐批評估，不能把 LME 跌 20.3% 直接套算成存貨打八折或認定當季已有特定損失。<sup><a href="#fn18">18</a></sup></li>
+        <li><b>華新、第一銅與其餘公司</b>：華新揭露接單鎖價、縮短交期與減少庫存政策，第一銅亦有採銷存與避險管理描述；惟上述年報皆為事件前的年度制度資料，非 2026 年 11 月實際庫存量、單位成本或避險有效性快照，本文不逐家推估存貨損益。<sup><a href="#fn16">16</a><a href="#fn19">19</a></sup></li>
+      </ul>
+    </div>
+  </div>
+
+  <details class="oq"><summary>原文：華榮 2025 年報（PDF 第 7 頁／印刷第 4 頁）</summary><q>電線電纜主要原料為銅、鋁等金屬，國際價格波動直接影響生產成本，若無法即時轉嫁成本，將壓縮企業獲利。</q></details>
+  <details class="oq"><summary>原文：華新麗華 2025 年報（印刷第 94 頁）</summary><q>善用資訊工具迅速掌握銅價波動回應客戶報價，收到訂單時即鎖定銅價，製造智能化縮短產品交期、減少庫存，與客戶及供應商議訂⻑約穩定供需，把「銅價風險」轉成可控的管理項目。</q></details>
+  <details class="oq"><summary>原文：太空梭 2025 年報（印刷第 59 頁）</summary><q>因應措施：公司採取「價值鏈優化」策略，即時追蹤物料市場波動，落實採購端與銷售端之價格聯動機制。</q></details>
+  <details class="oq"><summary>原文：第一銅 2025 年報（印刷第 67 頁）</summary><q>銅合金原料主要是電解銅板、廢線、鋅、錫與鎳。</q></details>
+  <details class="oq"><summary>原文：金益鼎 2025 年報（PDF 第 104 頁／印刷第 100 頁）</summary><q>本公司在採購進貨品項時，會參考目前國際銅價之市場報價、供應商產品品質水準及合作關係等，作為本公司採購依據，供應商進貨金額之增減變化，主要係考量供應商之進貨價格以及產品品質水準而向不同供貨來源之供應商進貨所致。</q></details>
+  <details class="oq"><summary>原文：大亞 2025 年報（印刷第 117 頁）</summary><q>銅價在全球政經風險的影響下，將持續呈現不穩定的情況，銅價變化為未來2026年接單重點參考。</q></details>
+  <details class="oq"><summary>原文：大亞 2025 年度個體財報暨會計師查核報告（PDF 第 4 頁）</summary><q>大亞公司係以成本與淨變現價值孰低衡量存貨之評價，其存貨之評價主要受國際銅價影響，惟國際銅材市場價格波動頻繁，致存貨淨變現價值之評估涉及重大判斷及估計，故存貨之評價係本年度進行個體財務報告查核需高度關注之事項。</q></details>
+
+  <h3 class="subh">相關台股與銅報價關係一覽</h3>
+  <div class="card pe-stocks"><p class="pe-cap"><b>相關台股（依關聯強度排序）</b></p><div class="tbl-wrap"><table class="ctbl"><thead><tr><th>公司</th><th>關係</th><th>占營收與價格怎麼傳過去</th></tr></thead><tbody><tr><td>1608 華榮<small class="dots" title="關聯強度">●●●</small></td><td class="role">產品售價<small>要看能不能轉嫁</small></td><td>2025 年銅線15%、銅片22%、電力電纜48%，三項合計85%；是相關產品營收而非銅成本率。<small>銅、鋁成本進入銅材與電纜報價；年報提醒無法即時轉嫁會壓縮獲利，未揭露固定調價公式或時滯。</small></td></tr><tr><td>2009 第一銅<small class="dots" title="關聯強度">●●●</small></td><td class="role">產品售價<small>要看能不能轉嫁</small></td><td>2025 年黃銅片5%、紅銅片23%、高性能銅片24%、鍍錫銅片18%，合計70%。</td></tr><tr><td>2440 太空梭<small class="dots" title="關聯強度">●●●</small></td><td class="role">產品售價<small>要看能不能轉嫁</small></td><td>絞銅線占 2025 年營收92.05%。<small>年報揭露即時追蹤物料市場並落實採購與銷售價格聯動，未披露固定頻率與時滯。</small></td></tr><tr><td>3229 晟鈦<small class="dots" title="關聯強度">●●●</small></td><td class="role">產品售價<small>要看能不能轉嫁</small></td><td>磷銅球占 2025 年營收61.52%。</td></tr><tr><td>8390 金益鼎<small class="dots" title="關聯強度">●●●</small></td><td class="role">產品售價<small>要看能不能轉嫁</small></td><td>銅產品占 2025 年營收44.7%。</td></tr><tr><td>1609 大亞<small class="dots" title="關聯強度">●●●</small></td><td class="role">原料成本<small>要看能不能轉嫁</small></td><td>2025 年塑膠、交連、橡膠電纜、裸銅線及漆包線合計占營收96.52%；非銅成本占比。<small>公司以國際銅價作接單參考並採銅價對應與避險，仍有採購及出貨時差；未查到固定轉嫁週期。</small></td></tr><tr><td>8358 金居<small class="dots" title="關聯強度">●●●</small></td><td class="role">原料成本<small>成本跟著報價走</small></td><td>電解銅箔占 2025 年營收100%，以回收銅線為主要原料。</td></tr><tr><td>1605 華新<small class="dots" title="關聯強度">●●○</small></td><td class="role">產品售價<small>要看能不能轉嫁</small></td><td>電線電纜事業占 2025 年營收27.4%，並非銅原料成本比率。<small>年報明列銅價波動反映客戶報價、收到訂單即鎖定銅價，並以縮短交期及長約控管庫存風險。</small></td></tr></tbody></table></div><p class="note">名單來自各公司年報營業比重、公司公告等公開資料整理（●●● 關聯最強）。只說明公司和這個報價的關係，不是投資建議。</p></div>
+  <p class="note">上表依公司年報與產品關係整理，僅呈現公司業務與銅報價的連結機制。相關公司近期公開重大訊息清單僅見標題，未見對本次 11 月銅價急跌影響的正式說明。</p>
+</section>
+
+<section id="s6">
+  <h2 class="sec">接下來看什麼：12 月五個排程驗證金融壓力與實體需求誰主導</h2>
+  <p class="take">若這波急跌主要由資金部位與利率預期驅動，當美國緊縮壓力緩解時銅價應有反應；若實體需求與庫存壓力持續擴大，則會在中國月度數據、現貨報價與跨洋物流中顯現。以下是 12 月可核對的五個排程節點與四項尚未定日期的觀察指標。<sup><a href="#fn4">4</a><a href="#fn10">10</a></sup></p>
+
+  <div class="nx">
+    <div class="nr">
+      <div class="d">2026-12-04<small>09:30 台灣時間</small></div>
+      <div class="t"><b>中國 11 月下旬重要生產資料市場價格旬報</b>（國家統計局年度排程）。留意銅相關品項：若中國現貨報價與國際期貨持續明顯分歧，須提高「地區供需與金融定價分化」的權重；不過報價本身仍不等於實際消費噸數。<sup><a href="#fn10">10</a></sup></div>
+    </div>
+    <div class="nr">
+      <div class="d">2026-12-10<small>03:00／03:30 台灣</small></div>
+      <div class="t"><b>美國聯準會 FOMC 利率決策與記者會</b>（美東 12/08–09 會議）。若利率路徑低於原先擔憂且銅價止跌反彈，將支持金融與利率壓力主導的判斷；若利率風險緩解但銅價仍弱，則須提高實體需求與庫存的權重。<sup><a href="#fn2">2</a><a href="#fn4">4</a></sup></div>
+    </div>
+    <div class="nr">
+      <div class="d">2026-12-15<small>10:00 台灣時間</small></div>
+      <div class="t"><b>中國 11 月工業、固定資產投資、房地產與零售數據</b>（初步排程）。若投資與相關產業持續惡化，實體需求拖累的權重須上調；若跌幅收斂，則降低「需求全面轉弱」的可信度，仍需對照銅材產銷量。<sup><a href="#fn10">10</a></sup></div>
+    </div>
+    <div class="nr">
+      <div class="d">2026-12-31<small>03:00 台灣時間</small></div>
+      <div class="t"><b>聯準會 12 月 FOMC 會議紀錄</b>（美東 12/30 14:00）。檢視決策官員對資金成本、AI 投資與金融條件的最新討論；屬回顧文件，不應用來倒推先前盤勢。<sup><a href="#fn4">4</a></sup></div>
+    </div>
+    <div class="nr">
+      <div class="d">2026-12-31<small>09:30 台灣時間</small></div>
+      <div class="t"><b>中國 12 月製造業 PMI</b>（初步排程）。若新訂單、原料庫存與總指數同步回升，需求拖累判斷應下修；只看總指數跨越 50 仍不夠。<sup><a href="#fn10">10</a></sup></div>
+    </div>
+    <div class="nr">
+      <div class="d u">日期未定</div>
+      <div class="t"><b>四項無固定公告日的追蹤項目</b>：①美國對精煉銅分階段關稅的正式決定；②銅實際由美國運往亞洲的海關與倉庫分項資料；③2027 年銅精礦冶煉加工費年度協議；④台灣相關公司後續財報對庫存與避險部位的揭露。以上皆未查到官方公告日，不自行編排時程。</div>
+    </div>
+  </div>
+
+  <div class="miss">
+    <h3>這篇沒涵蓋的</h3>
+    <ul>
+      <li>無法將本次 −20.3% 跌幅拆算為 AI 預期、美元利率、庫存與中國數據各自貢獻多少個百分點。</li>
+      <li>LME 各倉庫地點、完稅／保稅、有效／註銷倉單分項，以及 COMEX 價格序列與跨交易所去重後的全球總庫存。</li>
+      <li>LME 原始基金淨部位報表（官網為驗證挑戰頁未能取得原文），以及美國勞工統計局 10 月 CPI 與 12 月發布時程（官網存取受限，未列為正式驗證來源）。</li>
+      <li>銅精礦加工費、銅桿與銅箔成品報價、下游實際訂單量，以及台灣 8 家公司 2026 年 11 月當時的實際庫存量、單位成本與避險損益（金居與晟鈦此次亦未取得官網年報或簡報原文）。</li>
+      <li>11/25 之後截至 12/02 收盤的每日價格序列，以及 2022 年 7 月歷史同長度下跌的背景比較。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="sources">
+  <h2 class="sec">來源與核對</h2>
+  <p class="trial"><b>這篇怎麼寫的：</b>銅價 20 個交易日異常波動與跨市場同步跌幅由報價統計整理，原因排序、時間線與台灣產業傳導則交叉核對官方統計、央行紀錄、交易所通告、產業組織報告、公司年報與媒體報導。文中所有直接引文均回到原始文件逐字比對；未能取得原文或僅見快訊的數字不列為已核實事實。</p>
+
+  <div class="card srcbar" role="img" aria-label="註腳 29 則：官方與公司原文 21 則（72.4%）、分析師與產業協會單方說法 4 則（13.8%）、單一媒體報導 4 則（13.8%）">
+    <div class="track">
+      <i class="a" style="width:72.4%">官方與公司原文 21</i><i class="u" style="width:13.8%">4</i><i class="c" style="width:13.8%">4</i>
+    </div>
+    <div class="keyl">
+      <span><i style="background:var(--ok)"></i>A 官方、交易所、國際組織或公司原文：21 則（72.4%）</span>
+      <span><i style="background:var(--tw)"></i>單方說法（分析師評論與產業協會週報）：4 則（13.8%）</span>
+      <span><i style="background:var(--mid)"></i>C 單一媒體報導：4 則（13.8%）</span>
+    </div>
+  </div>
+  <p class="note">各段寬度＝該等級註腳數÷29×100%，小於 18% 者色條內僅顯示則數。<span class="rj">研究者推算</span></p>
+
+  <div class="stats">
+    <div class="stat"><b>29 則</b><span>註腳來源（官方與公司原文 21 則）</span></div>
+    <div class="stat"><b>20 句</b><span>文中直接引文，全數逐字核對</span></div>
+    <div class="stat"><b>8 家</b><span>相關台股（6 家附公開年報原文）</span></div>
+    <div class="stat"><b>6 張</b><span>內文數據與來源視覺圖表</span></div>
+  </div>
+
+  <div class="card fn">
+    <ol>
+      <li id="fn1"><span class="lv lvA">A</span>倫敦金屬交易所（Westmetall 整理）、上海期貨交易所、上海國際能源交易中心報價與庫存統計（2026-10-28 至 2026-11-25 價格、庫存、合約與持倉序列，資料截至 2026-12-02 19:34）。</li>
+      <li id="fn2"><span class="lv lvA">A</span>美國聯準會（Federal Reserve），Minutes of the Federal Open Market Committee, October 27–28, 2026，2026-11-18 發布（PDF 共 15 頁），<a href="https://www.federalreserve.gov/monetarypolicy/files/fomcminutes20261028.pdf">federalreserve.gov PDF</a>。</li>
+      <li id="fn3"><span class="lv lvA">A</span>美國聯準會，Minutes of the Federal Open Market Committee, October 27–28, 2026（發布新聞稿），2026-11-18 14:00 EST，<a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261118a.htm">federalreserve.gov 新聞稿</a>。</li>
+      <li id="fn4"><span class="lv lvA">A</span>美國聯準會，Calendar — December 2026（頁尾更新 2025-06-24），<a href="https://www.federalreserve.gov/newsevents/2026-december.htm">federalreserve.gov 行事曆</a>。</li>
+      <li id="fn5"><span class="lv lvA">A</span>輝達（NVIDIA），NVIDIA Announces CEO Transition，2026-11-12，<a href="https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-CEO-Transition/default.aspx">investor.nvidia.com</a>。</li>
+      <li id="fn6"><span class="lv lvA">A</span>輝達（NVIDIA），NVIDIA Announces Financial Results for Third Quarter Fiscal 2027，2026-11-17（季度截至 2026-10-25），<a href="https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/">investor.nvidia.com</a>。</li>
+      <li id="fn7"><span class="lv lvA">A</span>輝達（NVIDIA），NVIDIA Board Reinstates Jensen Huang as President, CEO and Board Director，2026-11-23，<a href="https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director">nvidianews.nvidia.com</a>。</li>
+      <li id="fn8"><span class="lv lvA">A</span>中國國家統計局，〈2026年1—10月份全国固定资产投资基本情况〉，2026-11-16 10:00（按可比口徑計算），<a href="https://www.stats.gov.cn/sj/zxfb/202611/t20261116_1965841.html">stats.gov.cn</a>。</li>
+      <li id="fn9"><span class="lv lvA">A</span>中國國家統計局，〈2026年11月中国采购经理指数运行情况〉，2026-11-30 09:30，<a href="https://www.stats.gov.cn/sj/zxfb/202611/t20261130_1965955.html">stats.gov.cn</a>。</li>
+      <li id="fn10"><span class="lv lvA">A</span>中國國家統計局，〈2026年国家统计局主要统计信息发布日程表〉，2025-12-25 09:30（初步排程），<a href="https://www.stats.gov.cn/xw/tjxw/tzgg/202512/t20251224_1962137.html">stats.gov.cn</a>。</li>
+      <li id="fn11"><span class="lv lvA">A</span>國際銅業研究組織（ICSG），Copper Market Forecast 2026/2027，2026-10-14（PDF 共 2 頁），<a href="https://icsg.org/download/2026-10-14-press-release-icsg-copper-market-forecast-2026-2027/?wpdmdl=9365&amp;ind=6acf5c9ee4a67&amp;refresh=3a174773&amp;filename=2026-10-14-ICSG-Forecast-Press-Release.pdf">icsg.org PDF</a>。</li>
+      <li id="fn12"><span class="lv lvA">A</span>美國白宮，Adjusting Imports of Copper into the United States，2025-07-30（歷史政策公告，第 7 段載明精煉銅關稅評估機制），<a href="https://www.whitehouse.gov/presidential-actions/2025/07/adjusting-imports-of-copper-into-the-united-states/">whitehouse.gov</a>。</li>
+      <li id="fn13"><span class="lv lvA">A</span>Freeport-McMoRan，Freeport Announces Plans to Boost U.S. Copper &amp; Molybdenum Production，2026-11-04（PDF 共 3 頁），<a href="https://s22.q4cdn.com/529358580/files/doc_news/2026/FCX_261104.pdf">s22.q4cdn.com PDF</a>。</li>
+      <li id="fn14"><span class="lv lvA">A</span>LME Clear，Risk 26-045 — SPAN Margin Parameters，2026-11-05（僅正文通知，未取得外連試算表），<a href="https://www.lme.com/-/media/files/news/member-circulars/2026/risk-26-045-lme-clear-margin-parameters-november-26-v1.pdf">lme.com PDF</a>。</li>
+      <li id="fn15"><span class="lv lvA">A</span>華榮，2025 年度年報（2026-05-10 刊印，PDF 共 96 頁），<a href="https://www.hegroup.com.tw/userfiles/Investor/H2025AnnRep.pdf">hegroup.com.tw PDF</a>。</li>
+      <li id="fn16"><span class="lv lvA">A</span>華新麗華，2025 年度年報（114 年年報，PDF 共 127 頁），<a href="https://www.walsin.com/2025annual-report/files/pdf/zh-tw/%E8%8F%AF%E6%96%B0%E9%BA%97%E8%8F%AF114%E5%B9%B4%E5%B9%B4%E5%A0%B1.pdf">walsin.com PDF</a>。</li>
+      <li id="fn17"><span class="lv lvA">A</span>大亞，民國 114 年度年報（2025 年度，PDF 共 158 頁），<a href="https://www.taya.com.tw/storage/architecture/page~101/page~177/page~192/2026/2026_03.pdf">taya.com.tw PDF</a>。</li>
+      <li id="fn18"><span class="lv lvA">A</span>大亞／資誠聯合會計師事務所，2025 年度個體財務報告暨會計師查核報告（PDF 共 101 頁，存貨關鍵查核事項於第 4 頁），<a href="https://www.taya.com.tw/storage/architecture/page~101/page~178/page~187/2025/2025_Q4_TAYA.pdf">taya.com.tw PDF</a>。</li>
+      <li id="fn19"><span class="lv lvA">A</span>第一銅，2025 年度年報（2026-05-10 刊印，PDF 共 91 頁），<a href="https://www.fcht.com.tw/userfiles/Investors/F2025AR.pdf">fcht.com.tw PDF</a>。</li>
+      <li id="fn20"><span class="lv lvA">A</span>太空梭，2025 年度年報（115 年股東會版本，PDF 共 69 頁），<a href="http://webbuilder2.asiannet.com/ftp/1348/115_AnnualReports.pdf">asiannet.com PDF</a>。</li>
+      <li id="fn21"><span class="lv lvA">A</span>金益鼎，114 年度年報（2025 年度，PDF 共 120 頁），<a href="https://www.jyd.com.tw/storage/system/PDF/2026/114-tw-edit.pdf">jyd.com.tw PDF</a>。</li>
+      <li id="fn22"><span class="lv lvU">單方說法</span>ING，The Commodities Feed: Copper hits six-month low; improving supply weighs on oil，2026-11-18（PDF 共 3 頁；分析師原始評論，部位數字尚未由 LME 原始報表複核），<a href="https://think.ing.com/downloads/pdf/article/the-commodities-feed-copper-hits-five-month-low-improving-supply-weighs-on-oil">think.ing.com PDF</a>。</li>
+      <li id="fn23"><span class="lv lvU">單方說法</span>ING，The Commodities Feed: Oil extends rally as copper rebounds，2026-11-26（PDF 共 3 頁；標題依 PDF 正文，網址保留舊 slug），<a href="https://think.ing.com/downloads/pdf/article/the-commodities-feed-gold-slumps-below-3500-oz">think.ing.com PDF</a>。</li>
+      <li id="fn24"><span class="lv lvU">單方說法</span>澳洲國際銅業協會（International Copper Association Australia），〈銅市週報（截至 2026-11-12）〉，2026-11-12（僅採協會自身觀點，轉引銀行與統計未列第一手），<a href="https://copper.com.au/news/mining/copper-weekly-brief-to-12-november-2026/">copper.com.au</a>。</li>
+      <li id="fn25"><span class="lv lvU">單方說法</span>澳洲國際銅業協會（International Copper Association Australia），〈銅市週報（2026-11-26）〉，2026-11-26（僅採協會自身觀點，轉引銀行預測未列核實事實），<a href="https://copper.com.au/news/mining/copper-weekly-brief-26-november-2026/">copper.com.au</a>。</li>
+      <li id="fn26"><span class="lv lvC">C</span>鉅亨網，〈全球庫存激增+科技股拋售 倫敦銅價下挫近2%〉，2026-10-22 19:20（台灣時間；所稱兩日庫存增量與 LME 序列不符，未採用該數字），<a href="https://news.cnyes.com/news/id/6635937">news.cnyes.com</a>。</li>
+      <li id="fn27"><span class="lv lvC">C</span>鉅亨網，〈周線連五黑！受黃仁勳風波與升息預期拖累　銅價將創近兩年最長跌勢〉，2026-11-13 19:00（台灣時間），<a href="https://news.cnyes.com/news/id/6661718">news.cnyes.com</a>。</li>
+      <li id="fn28"><span class="lv lvC">C</span>鉅亨網，〈科技股拋售與中國數據疲軟拖累 國際銅價跌至4個月新低〉，2026-11-16 19:00（台灣時間），<a href="https://news.cnyes.com/news/id/6664039">news.cnyes.com</a>。</li>
+      <li id="fn29"><span class="lv lvC">C</span>Reuters／Business Recorder 轉載，〈Copper tumbles to seven-month low on speculative selling and inflation fears〉，2026-11-18，<a href="https://www.brecorder.com/news/40449557">brecorder.com</a>。</li>
+    </ol>
+  </div>
+  <p class="foot">官方公告、央行紀錄、交易所通告與公司年報以原文為準；分析師評論、產業協會觀點與媒體報導均標明性質與限制。這頁是資訊整理，不是投資建議。</p>
+</section>
+
+</div>
+</body>
+</html>
