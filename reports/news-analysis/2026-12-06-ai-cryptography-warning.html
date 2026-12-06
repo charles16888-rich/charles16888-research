@@ -1,0 +1,1016 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>AI 與加密警告解析</title>
+<style>
+:root{
+  --bg:#f5f6f8; --card:#ffffff; --ink:#1b2230; --muted:#5a6577; --line:#dfe3ea; --soft:#eef1f5;
+  --acc:#1a5fd0; --acc-bg:#e1ecfd;
+  --tw:#c2410c; --tw-bg:#fdecdb;
+  --ok:#14804a; --ok-bg:#dcf3e6;
+  --mid:#a86b00; --mid-bg:#fbefd4;
+  --bad:#c0392b; --bad-bg:#fbe3df;
+  --b-net:#1a5fd0; --b-add:#8fb3ef; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#1a5fd0; --s-new:#c2410c;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+    --acc:#86b4ff; --acc-bg:#172a4b;
+    --tw:#ffa06b; --tw-bg:#3e2815;
+    --ok:#4cc586; --ok-bg:#12341f;
+    --mid:#e8ab3c; --mid-bg:#3a2c0c;
+    --bad:#ff7b6e; --bad-bg:#3d1a16;
+    --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+    --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+  --acc:#86b4ff; --acc-bg:#172a4b;
+  --tw:#ffa06b; --tw-bg:#3e2815;
+  --ok:#4cc586; --ok-bg:#12341f;
+  --mid:#e8ab3c; --mid-bg:#3a2c0c;
+  --bad:#ff7b6e; --bad-bg:#3d1a16;
+  --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;overflow-wrap:anywhere}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 64px}
+h1,h2,h3,h4,p{margin:0}
+sup{font-size:.7em;line-height:0}
+sup a{color:var(--acc);text-decoration:none;padding:0 1px}
+sup a + a::before{content:",";color:var(--muted);padding-right:1px}
+.kicker{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.03em}
+h1{font-size:clamp(23px,3.3vw,33px);line-height:1.32;margin-top:4px}
+.trial{margin-top:12px;font-size:14px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
+.trial b{color:var(--ink)}
+.three{margin-top:16px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.three h2{font-size:17px}
+.three ol{margin:8px 0 0;padding-left:1.4em;display:grid;gap:8px;font-size:16px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:14px;align-items:center;font-size:13px;color:var(--muted)}
+.lv{display:inline-flex;align-items:center;font-size:12px;font-weight:700;border-radius:6px;padding:0 7px;line-height:1.7;white-space:nowrap}
+.lvA{color:var(--ok);background:var(--ok-bg)}
+.lvB{color:var(--acc);background:var(--acc-bg)}
+.lvC{color:var(--mid);background:var(--mid-bg)}
+.lvU{color:var(--tw);background:var(--tw-bg)}
+.rj{background:var(--mid-bg);border-radius:4px;padding:0 4px;font-size:.92em;white-space:nowrap}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.toc a{font-size:13.5px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:3px 11px}
+
+section{margin-top:42px}
+h2.sec{font-size:clamp(20px,2.4vw,24px);line-height:1.35}
+.take{margin-top:8px;font-size:16px;max-width:54em}
+.note{margin-top:10px;font-size:13.5px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+
+/* 進度 */
+.ladder{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.ladder li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 10px 12px;font-size:13px;line-height:1.5}
+.ladder li b{display:block;font-size:14.5px;line-height:1.35;margin-bottom:3px}
+.ladder li span{color:var(--muted)}
+.ladder li.done{border-top:5px solid var(--ok)}
+.ladder li.now{border:2px solid var(--tw);border-top-width:5px;background:var(--tw-bg)}
+.ladder li.now::before{content:"現在在這";position:absolute;top:-13px;left:8px;background:var(--tw);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:0 8px;line-height:1.8}
+.ladder li.next{border-top:5px dashed var(--line)}
+
+/* 稅率比較 */
+.rates{margin-top:16px;padding:14px 16px}
+.rr{display:grid;grid-template-columns:92px minmax(0,1fr) 128px;gap:10px;align-items:center;padding:4px 0}
+.rr .nm{font-size:14.5px;font-weight:700;text-align:right}
+.rr.tw .nm{color:var(--tw)}
+.rr .tr{position:relative;height:24px;background:var(--soft);border-radius:6px;overflow:hidden}
+.rr .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.rr .tr i.net{background:var(--b-net)}
+.rr .tr i.add{background:var(--b-add)}
+.rr .tr i.oth{background:var(--b-oth)}
+.rr.tw .tr{outline:2px solid var(--tw);outline-offset:1px}
+.rr .v{font-size:14px;line-height:1.35}
+.rr .v b{font-size:15.5px}
+.rr .v small{display:block;color:var(--muted);font-size:12px}
+.rkey{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13.5px}
+.rkey span{display:inline-flex;align-items:center;gap:6px}
+.rkey i{width:14px;height:12px;border-radius:3px;display:inline-block}
+
+/* 不疊加的算法 */
+.stk{margin-top:16px;padding:14px 16px;display:grid;gap:10px}
+.sr{display:grid;grid-template-columns:150px minmax(0,1fr) 58px;gap:10px;align-items:center}
+.sr .nm{font-size:14px;line-height:1.4;font-weight:700}
+.sr .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.sr .bar{display:flex;height:30px;border-radius:6px;overflow:hidden;background:var(--soft)}
+.sr .bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;min-width:0}
+.sr .bar .mfn{background:var(--s-mfn)}
+.sr .bar .old{background:var(--s-old)}
+.sr .bar .new{background:var(--s-new)}
+.sr .tot{font-size:18px;font-weight:800;text-align:right}
+
+/* 時間線 */
+.tl{list-style:none;margin:16px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:131px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl li{position:relative;display:grid;grid-template-columns:118px minmax(0,1fr);gap:28px;padding:6px 0}
+.tl li::before{content:"";position:absolute;left:126px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--muted)}
+.tl li.us::before{border-color:var(--acc);background:var(--acc)}
+.tl li.tw::before{border-color:var(--tw);background:var(--tw)}
+.tl li.fut::before{border-style:dashed;background:var(--card)}
+.tl li.big::before{width:16px;height:16px;left:124px;top:12px;border-color:var(--tw);background:var(--tw);box-shadow:0 0 0 4px var(--tw-bg)}
+.tl .d{font-size:14px;font-weight:700;text-align:right;line-height:1.5;padding-top:4px}
+.tl .d small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.tl .e{font-size:15px;line-height:1.6;padding-top:3px}
+.tl .e .lv{margin-left:6px;vertical-align:1px}
+
+/* 豁免三欄 */
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.gc{padding:14px 16px;border-top:5px solid var(--c)}
+.gc h3{font-size:16px;color:var(--c);line-height:1.4}
+.gc p.sub{font-size:13px;color:var(--muted);margin-top:2px}
+.gc ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.gc li{font-size:14px;line-height:1.55;padding-left:12px;border-left:3px solid var(--line)}
+.gc li small{color:var(--muted)}
+.gok{--c:var(--ok)} .g232{--c:var(--acc)} .gno{--c:var(--bad)}
+.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.cnt div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.cnt b{display:block;font-size:22px;line-height:1.2}
+.cnt span{font-size:13px;color:var(--muted)}
+
+/* 標題對原文 */
+.vs{display:grid;gap:10px;margin-top:16px}
+.vr{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+.vr .h{background:var(--soft);padding:12px 14px;font-size:15px;font-weight:700;line-height:1.5}
+.vr .h small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.vr .o{padding:12px 16px;font-size:14.5px;line-height:1.65}
+.vr .o small{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+.vr .o q{font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;color:var(--muted);quotes:"“" "”"}
+
+/* 官方說法 */
+.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.cc{padding:12px 16px}
+.cc .top{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.cc p{font-size:14.5px;line-height:1.65}
+.cc p.chk{font-size:13px;color:var(--muted);margin-top:6px}
+
+/* 接下來 */
+.nx{display:grid;gap:8px;margin-top:16px}
+.nr{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.nr .d{font-weight:700;font-size:14.5px}
+.nr .d.u{color:var(--muted)}
+.nr .t{font-size:14.5px;line-height:1.6}
+.miss{margin-top:16px;background:var(--soft);border:1px dashed var(--muted);border-radius:12px;padding:12px 16px}
+.miss h3{font-size:15.5px}
+.miss ul{margin:6px 0 0;padding-left:1.2em;font-size:14.5px;display:grid;gap:4px}
+
+/* 來源 */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.stat b{display:block;font-size:clamp(19px,5vw,23px);line-height:1.25;white-space:nowrap}
+.stat span{display:block;font-size:13px;color:var(--muted)}
+.fn{margin-top:16px;padding:12px 16px}
+.fn ol{margin:0;padding-left:1.8em;display:grid;gap:7px;font-size:13.5px;line-height:1.6}
+.fn li .lv{margin-right:4px}
+.fn a{color:var(--acc);word-break:break-all}
+.foot{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.7}
+
+/* 新增：先搞懂背景與 17 項產品舉例 */
+.subh{margin-top:22px;font-size:16.5px;line-height:1.4}
+.bg-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.bgc{padding:14px 16px;display:grid;gap:8px;align-content:start}
+.bgc h3{font-size:16px;line-height:1.4}
+.bgc p{font-size:14.5px;line-height:1.65}
+.bgc ul{margin:0;padding-left:1.2em;display:grid;gap:5px;font-size:14px;line-height:1.55}
+.myth{margin-top:14px;background:var(--tw-bg);border:1px solid var(--tw);border-radius:12px;padding:12px 16px;font-size:14.5px;line-height:1.65}
+.myth h3{font-size:15.5px;color:var(--tw);margin-bottom:4px}
+.myth ul{margin:4px 0 0;padding-left:1.25em;display:grid;gap:5px}
+
+.tbl-wrap{margin-top:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.ctbl,.ptbl{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.55}
+.ctbl{min-width:540px}
+.ptbl{min-width:760px}
+.ctbl th,.ctbl td,.ptbl th,.ptbl td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ctbl thead th,.ptbl thead th{background:var(--soft);font-size:13px;font-weight:700;white-space:nowrap}
+.ctbl tbody tr:last-child td,.ptbl tbody tr:last-child td{border-bottom:none}
+.ptbl th.num,.ptbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ptbl td.num b{font-size:14.5px}
+.ptbl tr.grp td{background:var(--soft);font-weight:700;font-size:13.5px;color:var(--ink);padding:7px 11px}
+.ptbl .code{display:block;font-size:12px;color:var(--muted);font-family:Consolas,"Cascadia Mono",monospace}
+.ptbl .subv{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
+.ptbl .hi{color:var(--tw)}
+.ptbl .ok{color:var(--ok)}
+.ptbl .bad{color:var(--bad)}
+
+.chain{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.chain li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;box-shadow:var(--shadow)}
+.chain li .step{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.chain li .num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;flex-shrink:0}
+.chain li.now-step{border:2px solid var(--tw);background:var(--tw-bg)}
+.chain li.now-step .num{background:var(--tw)}
+.chain li b{display:block;font-size:15px;line-height:1.4;margin-bottom:4px}
+.chain li .src{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:12px;color:var(--muted)}
+
+.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.gloss div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.6}
+.gloss b{display:block;font-size:14.5px;margin-bottom:2px}
+
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.fc{padding:12px 14px;border-top:4px solid var(--c)}
+.fc h3{font-size:15px;color:var(--c);line-height:1.35}
+.fc p{font-size:13.5px;line-height:1.6;margin-top:5px}
+.fc .eq{margin-top:6px;background:var(--soft);border-radius:8px;padding:6px 9px;font-size:13px;font-weight:700}
+.f-now{--c:var(--s-old)} .f-prop{--c:var(--tw)} .f-alt{--c:var(--bad)}
+
+.assume{margin-top:14px;background:var(--mid-bg);border:1px dashed var(--mid);border-radius:12px;padding:11px 15px;font-size:14px;line-height:1.65}
+.assume b{color:var(--ink)}
+
+.pchart{margin-top:16px;padding:14px 16px;display:grid;gap:14px}
+.pr{display:grid;grid-template-columns:168px minmax(0,1fr);gap:12px;align-items:center}
+.pr .pn{font-size:14px;font-weight:700;line-height:1.4}
+.pr .pn small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.pr .bars{display:grid;gap:5px}
+.pr .br{display:grid;grid-template-columns:56px minmax(0,1fr) 48px;gap:8px;align-items:center;font-size:12.5px}
+.pr .br .lb{color:var(--muted);text-align:right;white-space:nowrap}
+.pr .br .tr{height:16px;background:var(--soft);border-radius:5px;overflow:hidden;position:relative}
+.pr .br .tr i{display:block;height:100%;border-radius:5px}
+.pr .br .tr i.c-now{background:var(--s-old)}
+.pr .br .tr i.c-prop{background:var(--s-new)}
+.pr .br .tr i.c-alt{background:var(--bad)}
+.pr .br .tr i.c-zero{background:var(--ok);min-width:4px}
+.pr .br .val{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll-hint{font-size:12.5px;color:var(--muted);margin-top:12px}
+
+@media (max-width:900px){
+  .ladder{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}
+  .g3,.cnt,.bg-cards,.chain,.f3{grid-template-columns:minmax(0,1fr)}
+  .cl,.gloss{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .ladder{grid-template-columns:minmax(0,1fr);row-gap:14px}
+  .ladder li.now{margin-top:6px}
+  .rr{grid-template-columns:64px minmax(0,1fr) 96px;gap:8px}
+  .rr .nm{font-size:13.5px}
+  .rr .v{font-size:13px}
+  .sr{grid-template-columns:minmax(0,1fr) 52px;row-gap:4px}
+  .sr .nm{grid-column:1 / -1}
+  .pr{grid-template-columns:minmax(0,1fr);gap:6px}
+  .pr .br{grid-template-columns:50px minmax(0,1fr) 46px;gap:6px}
+  .tl::before{left:7px}
+  .tl li{grid-template-columns:minmax(0,1fr);gap:2px;padding:6px 0 6px 28px}
+  .tl li::before{left:2px}
+  .tl li.big::before{left:0}
+  .tl .d{text-align:left}
+  .vr{grid-template-columns:minmax(0,1fr)}
+  .nr{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+/* ===== 共用追加樣式（301 那篇沒有、之後每篇都用）。init_template.py 會把這個檔併進 template\head.html ===== */
+
+/* 長引文自己一行 */
+.qline{display:block;margin-top:6px;font-family:Consolas,"Cascadia Mono",monospace;font-size:12.5px;line-height:1.6;color:var(--muted);quotes:"\201c" "\201d"}
+
+/* --- v2 結構：首屏四問、跳轉按鈕、收合的來源等級／名詞速查／原文 --- */
+.four{margin-top:14px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.four h2{font-size:17px}
+.four dl{margin:8px 0 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 12px}
+.four dt{font-size:13.5px;font-weight:800;color:var(--acc);padding-top:1px}
+.four dd{margin:0;font-size:15.5px;line-height:1.65}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.jump a{flex:1 1 220px;display:block;text-decoration:none;font-size:14.5px;font-weight:700;color:var(--acc);background:var(--acc-bg);border:1px solid var(--acc);border-radius:10px;padding:9px 12px}
+.legend-pop,.gloss-pop{margin-top:12px;font-size:13.5px}
+.legend-pop summary,.gloss-pop summary{cursor:pointer;color:var(--acc);font-weight:700}
+.legend-pop>div,.legend-pop>ul,.gloss-pop>dl{margin:8px 0 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.legend-pop>div,.legend-pop>ul{display:grid;gap:6px;list-style:none}
+.gloss-pop dl{display:grid;gap:6px}
+.gloss-pop dt{font-weight:700}
+.gloss-pop dd{margin:0 0 4px;color:var(--muted)}
+.oq{margin:6px 0 2px;font-size:13px}
+.oq summary{cursor:pointer;color:var(--muted);font-weight:600}
+.oq q{display:block;margin-top:6px;padding:8px 12px;background:var(--soft);border-left:3px solid var(--acc);border-radius:6px;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.6;color:var(--ink);quotes:"\201c" "\201d"}
+
+/* --- v3 圖像元件（2026-12-01）。顏色語意固定：綠＝准或已確認、黃＝附條件或延後、紅＝駁回或沒准、灰＝不在權限或媒體說法、藍＝中性數字 --- */
+
+/* 1 首屏：三個大數字＋進度條 */
+.hero3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.hero3 div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow)}
+.hero3 b{display:block;font-size:clamp(19px,5.6vw,28px);line-height:1.2}
+.hero3 span{display:block;font-size:12.5px;color:var(--muted);line-height:1.45}
+.hero3 .ok b{color:var(--ok)} .hero3 .mid b{color:var(--mid)} .hero3 .bad b{color:var(--bad)} .hero3 .num b{color:var(--acc)}
+.steps{display:flex;gap:4px;margin:10px 0 0;padding:0;list-style:none}
+.steps li{flex:1 1 0;min-width:0;font-size:11.5px;line-height:1.35;text-align:center;padding:6px 3px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.steps li b{display:block;font-size:12.5px}
+.steps li.done{background:var(--ok-bg);color:var(--ok)}
+.steps li.now{background:var(--tw);color:var(--card)}
+
+/* 2 範圍帶：把一段範圍（高度、金額、稅率區間）照比例切成幾段 */
+.band{margin-top:14px;padding:16px 16px 14px}
+.band .rowlab{font-size:13px;font-weight:700;margin:10px 0 4px}
+.band .rowlab:first-child{margin-top:0}
+.band .track{position:relative;display:flex;height:30px;border-radius:7px;overflow:hidden;background:var(--soft)}
+.band .seg{height:100%}
+.seg.ok{background:var(--ok)} .seg.mid{background:var(--mid)} .seg.bad{background:var(--bad)} .seg.ask{background:var(--b-add)} .seg.num{background:var(--b-net)}
+.seg.no{background:repeating-linear-gradient(45deg,var(--b-oth) 0 6px,transparent 6px 12px)}
+.band .ticks{position:relative;height:34px;font-size:11.5px;color:var(--muted)}
+.band .ticks span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
+.band .ticks span.low{top:17px}
+.band .ticks span:first-child{transform:none}
+.band .ticks span:last-child{transform:translateX(-100%)}
+.keyl{display:grid;gap:5px;margin-top:10px;font-size:13.5px}
+.keyl span{display:flex;gap:8px;align-items:baseline}
+.keyl i{flex:0 0 14px;height:12px;border-radius:3px;display:inline-block;transform:translateY(1px)}
+
+/* 3 單位圖：一格代表固定數量，量級差很多時用（橫條會細到看不見） */
+.units{margin-top:14px;padding:14px 16px;display:grid;gap:12px}
+.urow{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:start}
+.urow .nm{font-size:13.5px;font-weight:700;line-height:1.4}
+.urow .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:2px;max-width:560px}
+.cells i{aspect-ratio:1;border-radius:2px;background:var(--b-net)}
+.cells.plan i{background:var(--b-add)}
+.cells.real i{background:var(--b-oth)}
+.cells i.half{background:linear-gradient(90deg,var(--b-net) 50%,var(--soft) 50%)}
+.cells.plan i.half{background:linear-gradient(90deg,var(--b-add) 50%,var(--soft) 50%)}
+.cells.real i.half{background:linear-gradient(90deg,var(--b-oth) 50%,var(--soft) 50%)}
+
+/* 4 階梯圖＋時間尺：幾個期限各要做到多少、彼此隔多久 */
+.ms{margin-top:14px;padding:16px}
+.ms .bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;align-items:end;height:150px;border-bottom:2px solid var(--line)}
+.ms .bars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.ms .bars b{font-size:14px;margin-bottom:3px}
+.ms .bars i{display:block;background:var(--b-net);border-radius:6px 6px 0 0;min-height:4px}
+.ms .lab{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;text-align:center;font-size:12.5px;margin-top:6px}
+.ms .lab small{display:block;color:var(--muted);font-size:11.5px}
+.ruler{display:flex;margin-top:14px;font-size:11.5px;color:var(--muted);text-align:center}
+.ruler span{border-top:4px solid var(--b-add);padding-top:4px;min-width:0}
+.ruler span.wait{border-top-color:var(--mid)}
+
+/* 5 裁決列：一列一個爭點，中間的色塊是結果 */
+.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)} .chip.mid{background:var(--mid-bg);color:var(--mid)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)} .chip.out{background:var(--soft);color:var(--muted)}
+.rul{display:grid;gap:8px;margin-top:14px}
+.rul .r{display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(0,1.6fr);gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.rul .r .chip{justify-self:start}
+.rul .issue{font-size:14.5px;font-weight:700;line-height:1.4}
+.rul .issue small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.rul .why{font-size:13.5px;line-height:1.5;color:var(--muted)}
+
+/* 6 來源強度條：這篇有多少靠官方原文 */
+.srcbar{margin-top:14px;padding:14px 16px}
+.srcbar .track{display:flex;height:26px;border-radius:7px;overflow:hidden}
+.srcbar .track i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:var(--card);min-width:0;white-space:nowrap;overflow:hidden}
+.srcbar .track i.a{background:var(--ok)} .srcbar .track i.b{background:var(--acc)} .srcbar .track i.u{background:var(--tw)} .srcbar .track i.c{background:var(--mid)}
+
+@media (max-width:640px){
+  .four dl{grid-template-columns:minmax(0,1fr);gap:2px}
+  .four dd{margin-bottom:8px}
+  .hero3{grid-template-columns:minmax(0,1fr)}
+  .hero3 div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center}
+  .hero3 b{font-size:20px;line-height:1.25}
+  .steps li{font-size:10.5px}
+  .steps li b{font-size:11.5px}
+  .urow{grid-template-columns:minmax(0,1fr);gap:4px}
+  .rul .r{grid-template-columns:minmax(0,1fr);gap:4px}
+}
+/* 本篇追加 */
+/* 僅新增原版型未定義之三欄卡黃色邊框（用於附條件／語氣並存欄） */
+.gmid{--c:var(--mid)}
+.backlink{margin:0 0 8px;font-size:14px}.backlink a{color:var(--acc);text-decoration:none}.backlink a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="backlink"><a href="../../category.html?cat=news-analysis">← 新聞解析</a></p>
+  <p class="kicker">新聞解析｜資料截至 2026-12-06 17:15（台灣時間）</p>
+  <h1>官方沒說 AI 已破解加密：12 月新警告沒有新期限，真正有日期的是 Chrome 的 2027-03-15</h1>
+
+  <div class="hero3" role="img" aria-label="三個重點：12 月 2 日兩份美國官方新警告新增的期限數是 0 個；Google Chrome 訂於 2027-03-15 起不再信任 ECDSA P-256 憑證機構；美國聯邦高敏感系統金鑰建立改用後量子密碼的既有期限是 2030-12-31">
+    <div class="num"><b>0 個</b><span>12/2 官方新警告<br>新增的期限數</span></div>
+    <div class="mid"><b>2027-03-15</b><span>Chrome 停信 P-256 CA<br>公司端新訂日期</span></div>
+    <div class="ok"><b>2030-12-31</b><span>聯邦金鑰建立轉 PQC<br>6 月行政命令既有期限</span></div>
+  </div>
+
+  <ol class="steps" aria-label="進度：論文公開與英國聲明（11/30～12/1）、美國官方與九家公司聲明（12/2，台灣 12/3）、NIST 預告與公司新日期（12/3，目前進度）、行政命令 180 天事項到期（推算 12/19）、NIST 新棄用時程（未訂日）、首批期限（2027 年 1 至 3 月）">
+    <li class="done"><b>論文公開</b>11/30～12/1</li>
+    <li class="done"><b>美官方聲明</b>12/2（台12/3）</li>
+    <li class="now"><b>NIST預告</b>12/3（現況）</li>
+    <li><b>命令180天</b>12/19 推算</li>
+    <li><b>新棄用時程</b>NIST 未訂</li>
+    <li><b>首批期限</b>2027/1～3</li>
+  </ol>
+
+  <div class="four">
+    <h2>先看結論</h2>
+    <dl>
+      <dt>之前已經知道的</dt>
+      <dd>美國政府早有兩條後量子密碼（PQC，設計用來抵擋量子電腦與傳統電腦攻擊的新一代加密演算法）遷移軌道：國家安全系統（NSS）新採購 2027-01-01 起須符合 CNSA 2.0<sup><a href="#fn16">16</a></sup>；2026-06-22 簽署的第 14412 號行政命令要求聯邦非國安高敏感系統 2030-12-31 前金鑰建立、2031-12-31 前數位簽章改用 PQC，NIST 則訂 2030 年後棄用、2035 年後禁用舊公鑰密碼。<sup><a href="#fn12">12</a><a href="#fn14">14</a></sup></dd>
+      <dt>這次新增的</dt>
+      <dd>美東 12/2（台灣 12/3）白宮國家網路主任辦公室（ONCD）、NSA 與 CISA 發布聯合聲明，NSA 同日另發新聞稿與技術公告，承認前沿 AI 公司揭露了影響「部分現行使用中密碼」的發現並要求加速升級，但官方文件新增的日期是 0 個。<span class="rj">研究者逐字核對</span><sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a></sup> 真正訂出新日期的是科技公司：Google Chrome 12/3 宣布 2027-03-15 起不再信任 ECDSA P-256 憑證機構（距 12/6 為 99 天，<span class="rj">研究者推算</span>），Cloudflare 同日把自家完全後量子目標由 2029 提前到 2027。<sup><a href="#fn6">6</a><a href="#fn7">7</a></sup></dd>
+      <dt>還沒定的</dt>
+      <dd>官方沒有公開「AI 找到了什麼」——全文沒有公司名、演算法名，也沒說明屬於軟體實作漏洞還是演算法本身弱點，或是否需要量子電腦。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a></sup> NIST 12/3 聲明預告「很快」會發布更積極的舊密碼棄用時程，但尚未訂出日期。<sup><a href="#fn5">5</a></sup></dd>
+      <dt>下一個驗證點</dt>
+      <dd>2026-12-19（<span class="rj">研究者推算</span>，6/22 行政命令滿 180 天）聯邦採購規則委員會（FAR Council）須公告承包商 PQC 合規擬議規則，NSA 須繳交首份 NSS 遷移報告<sup><a href="#fn12">12</a></sup>；另看 NIST 何時公布修訂棄用時程，以及美方是否補充揭露「發現」細節。<sup><a href="#fn5">5</a></sup></dd>
+    </dl>
+  </div>
+
+  <nav class="jump">
+    <a href="#s1">看原文寫了什麼、沒寫什麼 ↓</a>
+    <a href="#s3">看各國與公司期限表與時間線 ↓</a>
+    <a href="#s5">看對台灣供應鏈與指引的影響 ↓</a>
+  </nav>
+
+  <nav class="toc">
+    <a href="#s1">1 原文寫了什麼</a>
+    <a href="#s2">2 標題與原文差在哪</a>
+    <a href="#s3">3 規模與時間線</a>
+    <a href="#s4">4 各方說法</a>
+    <a href="#s5">5 對台灣的影響</a>
+    <a href="#s6">6 接下來看什麼</a>
+    <a href="#sources">來源與核對</a>
+  </nav>
+
+  <details class="legend-pop">
+    <summary>ⓘ 來源等級說明</summary>
+    <ul>
+      <li><span class="lv lvA">A</span> 當事機關或公司官方原文（含公開 PDF、新聞稿、官方部落格與程式碼說明檔）。</li>
+      <li><span class="lv lvB">B</span> 兩個以上獨立來源一致，或獨立專家小組公開聲明且與官方說法相符。</li>
+      <li><span class="lv lvC">C</span> 單一媒體報導或轉述（包含僅見於媒體之官員口頭說法與匿名消息）。</li>
+      <li><span class="lv lvU">單方說法</span> 當事人、業者、個人部落格或單方專家的主張、預測與解讀。</li>
+      <li><span class="rj">研究者推算／核對</span> 依官方文件規則推算的天數、年份差距或逐字比對結果。</li>
+    </ul>
+  </details>
+</header>
+
+<section id="s1">
+  <h2 class="sec">1　原文寫了什麼：承認 AI 有發現、要求加速，但沒點名演算法也沒給新日期</h2>
+  <p class="take">美東 2026-12-02（台灣 12/3）美國政府發出兩批文件：三機關聯合聲明評估目前「不構成立即且廣泛的威脅」，NSA 自己的新聞稿與技術公告語氣較重、稱之為「重大威脅」並要國安系統「立即加速」。兩份文件並存、都沒有寫新日期；次日 NIST 聲明則預告「很快」會縮短舊密碼棄用時程。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a><a href="#fn5">5</a></sup></p>
+
+  <div class="g3">
+    <div class="card gc gok">
+      <h3>官方說了的</h3>
+      <p class="sub">文件明文寫出的事實與行動要求</p>
+      <ul>
+        <li>美國前沿 AI（官方文件稱 SI，Super Intelligence）公司最近揭露了影響「部分現行使用中密碼」安全性的發現。<sup><a href="#fn1">1</a></sup></li>
+        <li>聯合聲明要求產業與政府「儘速」升級數位基礎設施與資安能力，並點名 6 月簽署的第 14412 號行政命令。<sup><a href="#fn1">1</a></sup></li>
+        <li>NSA 要求國家安全系統（NSS，處理機密與軍事情報的政府系統）擁有者、營運者與廠商「立即加速」遷移至 PQC，並提出六項行動：先盤點、升 TLS 1.3、建置 PQC 憑證機構、重簽憑證與韌體、更新軟體韌體、隔離無法升級的系統並監控弱加密。<sup><a href="#fn2">2</a><a href="#fn3">3</a></sup></li>
+        <li>NSA 明指對手「已經在蒐集」加密資料，待未來具備解密能力時破解（先存後解）。<sup><a href="#fn3">3</a></sup></li>
+        <li>NIST 12/3 聲明確認已評估 Anthropic 回報的研究，對 NIST 後量子密碼標準的安全性「仍有信心」。<sup><a href="#fn5">5</a></sup></li>
+      </ul>
+    </div>
+
+    <div class="card gc gmid">
+      <h3>附條件或語氣並存的</h3>
+      <p class="sub">限定詞、兩份文件落差與未定預告</p>
+      <ul>
+        <li>聯合聲明與科技公司諮詢後的評估是：近期前沿 AI 進展目前「不構成立即且廣泛的威脅」。<sup><a href="#fn1">1</a></sup></li>
+        <li>NSA 同日新聞稿把這項威脅與既有的量子運算疑慮並列，稱為對保護敏感資訊密碼系統的「重大威脅」。兩份官方文件語氣不同，彼此並存。<sup><a href="#fn1">1</a><a href="#fn3">3</a></sup></li>
+        <li>NIST 12/3 聲明預告正在重新評估現行易受量子攻擊加密標準的壽命，「很快」會發布更積極的棄用時程，但沒有寫公布日或新年份。<sup><a href="#fn5">5</a></sup></li>
+        <li>NSA 公告 PP-26-4956 要求盤點不在 CNSA 2.0 或 CNSA 1.0 核准清單上的演算法（例舉 DSA、P-384／P-521 以外的橢圓曲線、EdDSA 等），這是盤點清單，不是「已被破解」名單。<sup><a href="#fn2">2</a></sup></li>
+      </ul>
+    </div>
+
+    <div class="card gc gno">
+      <h3>官方沒說的</h3>
+      <p class="sub">三份新官方文件全文空白之處</p>
+      <ul>
+        <li>沒有點名是哪幾家前沿 AI 公司向政府揭露了發現。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a></sup></li>
+        <li>沒有說明受影響的「現行使用中密碼」是哪一個演算法。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a></sup></li>
+        <li>沒有交代發現屬於程式「實作漏洞」還是演算法本身的「數學弱點」，也沒說明利用該發現是否需要量子電腦。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a></sup></li>
+        <li>12/2 聯合聲明、NSA 新聞稿、NSA 公告 PP-26-4956 與 12/3 NIST 聲明都沒有訂出任何新的截止日期。<span class="rj">研究者逐字核對</span><sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a><a href="#fn5">5</a></sup></li>
+      </ul>
+    </div>
+  </div>
+
+  <details class="oq">
+    <summary>原文：白宮 ONCD／NSA／CISA 聯合聲明（2026-12-02），第 1 頁第 5 段</summary>
+    <q>Recently, American SI companies have disclosed discoveries that impact the security of some cryptography currently in use. Our current assessment, in consultation with these technology companies, is that recent SI advances do not present an immediate and widespread threat to that cryptography.</q>
+  </details>
+  <details class="oq">
+    <summary>原文：NSA 新聞稿（2026-12-02），第 2 段</summary>
+    <q>This threat, alongside the existing concerns about quantum computing, presents a significant threat to cryptographic systems protecting sensitive information.</q>
+  </details>
+  <details class="oq">
+    <summary>原文：NSA 網路安全公告 PP-26-4956（2026 年 12 月），第 1 頁行動第 1 項</summary>
+    <q>Record which algorithms each system uses for key establishment, signatures, and certificates, particularly checking for algorithms not approved in CNSA 2.0 or CNSA 1.0 (e.g., DSA, elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA, deprecated Diffie-Hellman groups, pairing-based cryptography).</q>
+  </details>
+  <details class="oq">
+    <summary>原文：NIST 聲明（2026-12-03），末段</summary>
+    <q>NIST is assessing the adequacy of current quantum-vulnerable encryption standards and will soon release a revised and more aggressive deprecation timeline that emphasizes PQC deployment.</q>
+  </details>
+
+  <h3 class="subh">AI 到底找到了什麼？已公開的論文與未公開的發現不是同一件事</h3>
+  <p class="take">官方沒有公開觸發警告的細節，目前外界唯一能逐字核對的公開研究，是 Anthropic 在 11/30 發布的四篇格密碼論文——但它針對的是新一代後量子標準，不是官方說的「現行使用中密碼」。<sup><a href="#fn1">1</a><a href="#fn8">8</a></sup></p>
+  <div class="tbl-wrap">
+    <table class="ctbl">
+      <thead>
+        <tr>
+          <th>項目與日期</th>
+          <th>針對哪類密碼</th>
+          <th>弱點類型與量子需求</th>
+          <th>各方評估與來源等級</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>Anthropic 四篇格密碼論文</b><br>2026-11-30（美東／英國）</td>
+          <td>新一代後量子標準 ML-KEM、ML-DSA 背後的模組格（Module-LWE／Module-SIS）結構<sup><a href="#fn7">7</a><a href="#fn8">8</a></sup></td>
+          <td><b>演算法數學結構的理論研究</b>（非軟體實作漏洞），且屬<b>量子演算法</b>，需要大規模量子運算（Cloudflare 估算至少數十億邏輯量子位元）<sup><a href="#fn7">7</a><a href="#fn9">9</a></sup></td>
+          <td>Anthropic 明言屬漸近理論、對實際參數不實用；NIST、英國 NCSC 與 CIRG（21 位學者）均稱不威脅現行 NIST 標準。<span class="lv lvA">A</span> <span class="lv lvB">B</span><sup><a href="#fn5">5</a><a href="#fn8">8</a><a href="#fn9">9</a><a href="#fn10">10</a></sup></td>
+        </tr>
+        <tr>
+          <td><b>Anthropic 先前研究（HAWK 與 AES）</b><br>2026-07-28</td>
+          <td>NIST 後量子簽章第三輪備選 HAWK，以及縮減為 7 輪的 AES（非完整 10 輪）<sup><a href="#fn11">11</a></sup></td>
+          <td><b>演算法數學層弱點</b>（非實作漏洞）；由 Anthropic 的 AI 模型半自主與自主發現<sup><a href="#fn11">11</a></sup></td>
+          <td>公司明說對現今任何運作中的系統都沒有實際影響，屬更早的獨立研究，非 12 月警告內容。<span class="lv lvA">A</span><sup><a href="#fn11">11</a></sup></td>
+        </tr>
+        <tr>
+          <td><b>觸發 12/2 官方警告的「發現」</b><br>2026-12-02 揭露存在</td>
+          <td>官方僅稱「部分現行使用中密碼」<sup><a href="#fn1">1</a></sup>；英國 NCSC 技術長口頭稱是「現行使用中的其他演算法」，與 11/30 論文不在同一等級<sup><a href="#fn20">20</a></sup></td>
+          <td><b>官方未公開</b>（不知屬實作漏洞或演算法弱點）。NCSC 技術長拒絕說是否涉及量子電腦<sup><a href="#fn20">20</a></sup>；衛報匿名專家稱不用量子電腦就能破傳統密碼（<span class="lv lvU">單方說法</span>）<sup><a href="#fn22">22</a></sup></td>
+          <td>金融時報匿名消息稱來自 OpenAI 與 Anthropic，不是 11/30 論文、未破 RSA-2048；官方尚未證實。<span class="lv lvC">C</span><sup><a href="#fn20">20</a><a href="#fn22">22</a></sup></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="subh">要誰做什麼、有沒有期限與強制力？</h3>
+  <div class="tbl-wrap">
+    <table class="ctbl">
+      <thead>
+        <tr>
+          <th>發布方與日期（美東／當地）</th>
+          <th>要求對象</th>
+          <th>具體動作</th>
+          <th>新期限與拘束力</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>ONCD／NSA／CISA 聯合聲明</b><br>2026-12-02（台 12/3）<sup><a href="#fn1">1</a></sup></td>
+          <td>產業與政府</td>
+          <td>儘速升級數位基礎設施與資安能力</td>
+          <td><b>無日期</b>；聯合聲明，無罰則</td>
+        </tr>
+        <tr>
+          <td><b>NSA 新聞稿＋公告 PP-26-4956</b><br>2026-12-02（台 12/3）<sup><a href="#fn2">2</a><a href="#fn3">3</a></sup></td>
+          <td>NSS 擁有者、營運者與廠商</td>
+          <td>立即加速遷移 PQC；先盤點、升 TLS 1.3、建置 PQC CA、重簽憑證與韌體、更新軟韌體、隔離無法升級系統</td>
+          <td><b>無新日期</b>（寫「立即」）；NSS 受既有 CNSSP 15 規範（2027 起），公告本身為行動建議<sup><a href="#fn16">16</a></sup></td>
+        </tr>
+        <tr>
+          <td><b>NIST 聲明</b><br>2026-12-03（台 12/3）<sup><a href="#fn5">5</a></sup></td>
+          <td>全部組織</td>
+          <td>積極加速遷移（優先高風險系統）；NIST 重新評估舊標準壽命</td>
+          <td><b>未訂日</b>（預告「很快」發布更積極的棄用時程）；聲明無強制力</td>
+        </tr>
+        <tr>
+          <td><b>Amazon 等 9 家公司聯合聲明</b><br>2026-12-02（台 12/3）<sup><a href="#fn4">4</a></sup></td>
+          <td>各組織</td>
+          <td>改用 NIST PQC 標準並儘快加速遷移（全文僅兩句）</td>
+          <td><b>無日期</b>；無個別公司承諾，無強制力</td>
+        </tr>
+        <tr>
+          <td><b>Google Chrome 安全團隊</b><br>2026-12-03（台 12/3）<sup><a href="#fn6">6</a></sup></td>
+          <td>網站營運者與憑證機構（CA）</td>
+          <td>換掉憑證鏈上有 ECDSA P-256 CA 的憑證；建議改用混合式 ML-KEM（X25519MLKEM768）</td>
+          <td><b>2027-03-15（新訂）</b>；對 Chrome 使用者生效（逾期跳全頁警告）</td>
+        </tr>
+        <tr>
+          <td><b>Cloudflare 部落格更新</b><br>2026-12-03（台 12/3）<sup><a href="#fn7">7</a></sup></td>
+          <td>Cloudflare 自家服務</td>
+          <td>完全後量子時程由 2029 提前至 2027（目前 73% 人類流量已後量子加密）</td>
+          <td><b>2027（新提前）</b>；公司自訂目標</td>
+        </tr>
+        <tr>
+          <td><b>英國 NCSC 技術長書面聲明</b><br>2026-12-01（台 12/1）<sup><a href="#fn10">10</a></sup></td>
+          <td>英國組織</td>
+          <td>維持原時程，盤點資料、資產與供應商，並落實密碼敏捷性</td>
+          <td><b>2031（既有不變）</b>；指引性質</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <details class="gloss-pop">
+    <summary>名詞速查（本文 10 個關鍵術語）</summary>
+    <dl>
+      <dt>後量子密碼（PQC，Post-Quantum Cryptography）</dt>
+      <dd>跑在現有一般電腦上、但設計目標是同時抵擋傳統電腦與未來量子電腦攻擊的加密與簽章演算法。<sup><a href="#fn12">12</a><a href="#fn16">16</a></sup></dd>
+      <dt>ML-KEM／ML-DSA（及 SLH-DSA）</dt>
+      <dd>美國 NIST 於 2024-08-13 正式發布的第一批後量子密碼標準：FIPS 203（ML-KEM，用於金鑰建立）、FIPS 204（ML-DSA，用於數位簽章）、FIPS 205（SLH-DSA，雜湊式簽章）。<sup><a href="#fn14">14</a><a href="#fn15">15</a></sup></dd>
+      <dt>格密碼（Lattice-based cryptography）</dt>
+      <dd>以高維幾何「格點」數學難題為安全基礎的密碼學家族，ML-KEM 與 ML-DSA 皆屬其中的「結構化格（模組格）」；Anthropic 11/30 論文研究的正是這類數學問題。<sup><a href="#fn7">7</a><a href="#fn9">9</a></sup></dd>
+      <dt>國家安全系統（NSS，National Security Systems）</dt>
+      <dd>美國處理機密資訊、軍事、情報或指揮管制任務的聯邦資訊系統；由 NSA 依 CNSSP 15 管理，與一般聯邦民用機關分開走不同軌道。<sup><a href="#fn12">12</a><a href="#fn13">13</a><a href="#fn16">16</a></sup></dd>
+      <dt>CNSA 2.0（商業國家安全演算法套件 2.0）</dt>
+      <dd>NSA 核准給 NSS 使用的後量子演算法清單（包含 AES-256、ML-KEM-1024、ML-DSA-87、SHA-384/512 及軟體韌體簽章用的 LMS／XMSS）；舊版 CNSA 1.0 則為過渡期傳統演算法套件（如 P-384、RSA 3072 以上）。<sup><a href="#fn2">2</a><a href="#fn16">16</a></sup></dd>
+      <dt>先存後解（Harvest Now, Decrypt Later，HNDL）</dt>
+      <dd>對手現在先攔截並儲存難以破解的加密通訊，等到未來量子電腦或新破解技術成熟後再回頭解密；這也是官方要求長壽命敏感資料提前升級的原因。<sup><a href="#fn3">3</a><a href="#fn14">14</a></sup></dd>
+      <dt>韌體簽章與硬體信任根（Firmware signatures &amp; Hardware roots of trust）</dt>
+      <dd>寫進晶片或開機驗證鏈的底層安全檢查，用來確認設備執行的韌體沒有遭竄改；因為硬體出廠後往往難以或無法更換底層演算法，NSA 將其列為最難升級的項目。<sup><a href="#fn3">3</a><a href="#fn16">16</a></sup></dd>
+      <dt>橢圓曲線與 P-256（ECC / ECDSA P-256）</dt>
+      <dd>目前網際網路 HTTPS 憑證廣泛使用的傳統公開金鑰演算法之一；P-256（secp256r1）是其中最常見的曲線規格，強度低於 NSA CNSA 1.0 要求的 P-384。<sup><a href="#fn2">2</a><a href="#fn6">6</a></sup></dd>
+      <dt>密碼敏捷性（Cryptographic agility）</dt>
+      <dd>系統在不必大規模重寫或汰換硬體的前提下，能快速替換底層加密演算法與憑證的能力（包含預留足夠運算力、記憶體與更新機制）。<sup><a href="#fn3">3</a><a href="#fn10">10</a></sup></dd>
+      <dt>前沿 AI／SI（Super Intelligence）</dt>
+      <dd>白宮聯合聲明、NSA 與 NIST 12 月官方文件稱最新一代前沿 AI 模型為 Super Intelligence（簡稱 SI）；本文一律寫「前沿 AI（官方文件稱 SI）」。<sup><a href="#fn1">1</a><a href="#fn3">3</a><a href="#fn5">5</a></sup></dd>
+    </dl>
+  </details>
+</section>
+
+<section id="s2">
+  <h2 class="sec">2　標題與原文差在哪：省掉限定詞與適用對象，把公開論文和未公開發現混成一件事</h2>
+  <p class="take">2026-12-03 至 12-04 台灣與英文媒體標題點出「AI 威脅加密」「美政府籲升級」的大方向，但省略了官方的風險限定詞、實際要求對象與「沒有新日期」的事實，也容易讓讀者誤把另案 ARTEX 混進密碼警告。<sup><a href="#fn1">1</a><a href="#fn22">22</a><a href="#fn24">24</a></sup></p>
+
+  <div class="vs">
+    <div class="vr">
+      <div class="h">「AI 比量子電腦更早威脅加密？」<small>台灣媒體標題；iThome 副標稱「可能比預期更早威脅」<sup><a href="#fn22">22</a></sup></small></div>
+      <div class="o"><small>原文怎麼寫</small>官方文件沒有比較 AI 與量子電腦誰比較早。聯合聲明評估目前不構成立即且廣泛的威脅；NSA 稱這項威脅是「加上」既有量子疑慮才構成重大威脅。<sup><a href="#fn1">1</a><a href="#fn3">3</a></sup> Anthropic 公開的四篇論文屬量子演算法，本身仍需大規模量子運算。<sup><a href="#fn9">9</a></sup>「不用量子電腦就能破解」僅見於衛報引述的匿名專家（<span class="lv lvU">單方說法</span>），英國 NCSC 技術長則拒絕說明是否涉及量子電腦（<span class="lv lvC">C</span>）。<sup><a href="#fn20">20</a><a href="#fn22">22</a></sup><br><q>do not present an immediate and widespread threat</q></div>
+    </div>
+    <div class="vr">
+      <div class="h">「美政府籲升級」<small>台灣媒體常見標題</small></div>
+      <div class="o"><small>原文怎麼寫</small>兩份官方文件對象不同、都沒有新截止日：聯合聲明呼籲「產業與政府」儘速升級，無強制力；NSA 公告與新聞稿的對象是國家安全系統（NSS）擁有者、營運者與廠商，寫的是「立即加速」，並未對一般企業或民眾訂出日期。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a></sup><details class="oq"><summary>原文：NSA 新聞稿（2026-12-02），第 1 段</summary><q>NSA advises National Security Systems (NSS) owners, operators, and vendors to immediately accelerate the transition to post-quantum cryptography (PQC).</q></details></div>
+    </div>
+    <div class="vr">
+      <div class="h">「蘋果、Google、Anthropic 響應」<small>台灣媒體標題</small></div>
+      <div class="o"><small>原文怎麼寫</small>刊於 Anthropic 網站的公司聯合聲明全文只有兩句，只表達支持美國政府指引與儘快遷移，沒有日期、沒有各公司具體措施。<sup><a href="#fn4">4</a></sup> 12/3 真正端出新日期的只有 Google（Chrome 2027-03-15 停信 P-256 CA）與 Cloudflare（自家完全後量子 2029→2027）；Apple 在聯合聲明之外，媒體報導尚無新增措施（<span class="lv lvC">C</span>）。<sup><a href="#fn6">6</a><a href="#fn7">7</a><a href="#fn23">23</a></sup></div>
+    </div>
+    <div class="vr">
+      <div class="h">「8 家科技巨頭聯合聲明」<small>9to5Mac、iThome 等多數媒體<sup><a href="#fn22">22</a><a href="#fn23">23</a></sup></small></div>
+      <div class="o"><small>原文怎麼寫</small>Anthropic 網站上的聯合聲明頁面目前列出 <b>9 家</b>公司（含 Meta）：Amazon、Anthropic、Apple、Cloudflare、Google、Meta、Microsoft、OpenAI、Oracle。<sup><a href="#fn4">4</a></sup> 多數媒體報導少列了 Meta；是頁面後來補上還是媒體漏列，本文未查到說明。<details class="oq"><summary>原文：Anthropic 網站聯合聲明頁（2026-12-02），首句</summary><q>A joint statement from Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI, and Oracle</q></details></div>
+    </div>
+    <div class="vr">
+      <div class="h">「AI 揭加密漏洞」<small>台灣部分媒體標題</small></div>
+      <div class="o"><small>原文怎麼寫</small>官方原文沒有說找到可立即利用的軟體漏洞，而是稱 AI 公司揭露了「影響部分現行使用中密碼安全性的發現」，且目前評估不構成立即且廣泛的威脅。<sup><a href="#fn1">1</a></sup> 另有台灣媒體把這則新聞與個別公司股價連在一起；官方文件沒有這個內容，本文不討論個股與股價。<br><q>disclosed discoveries that impact the security of some cryptography currently in use</q></div>
+    </div>
+    <div class="vr">
+      <div class="h">「中國駭客疑用 AI 工具 ARTEX 入侵 CIA、FBI 及農業部」<small>紐約時報 12/4 報導（台灣 12/5 轉載）<sup><a href="#fn24">24</a></sup></small></div>
+      <div class="o"><small>原文怎麼寫</small><b>這是另一件事。</b>紐約時報報導（SecurityInfoWatch 轉述，<span class="lv lvC">C</span>）指美國官員懷疑與中國有關的駭客使用開源 AI 框架 ARTEX 自動化執行網路入侵，屬指控、嚴重程度未明，中國駐美使館已否認。<sup><a href="#fn24">24</a></sup> 美國官方 12/2 的密碼警告文件完全沒有提到 ARTEX。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a></sup></div>
+    </div>
+  </div>
+</section>
+
+<section id="s3">
+  <h2 class="sec">3　規模與時間線：聯邦與國安期限都是既有的，這次只有兩家公司訂出新日期</h2>
+  <p class="take">把各國政府與科技公司的遷移目標排在同一把尺上，從 2027 年的國安採購到 2035 年的 NIST 禁用，全數在 12 月以前就已經生效或公布；這次真正新增日期的只有 Cloudflare（2027）與 Google Chrome（2027-03-15），官方端僅 NIST 預告將縮短舊密碼棄用時程但尚未定案。<sup><a href="#fn5">5</a><a href="#fn6">6</a><a href="#fn7">7</a><a href="#fn12">12</a><a href="#fn16">16</a></sup></p>
+
+  <h3 class="subh">各方目標年份比較：距 2026 年還有幾年？</h3>
+  <div class="card rates" role="img" aria-label="各機關與公司後量子密碼目標年份距 2026 年數（最大值 9 年）：Cloudflare 2027 年（1 年，12/3 新增提前）；NSA 國安新採購 2027-01-01（1 年，既有）；Google Chrome 停信 P-256 CA 2027-03-15（1 年，12/3 新增）；Google 與 Microsoft 各自 2029 年（3 年，既有）；美國聯邦金鑰建立、歐盟關鍵基礎設施與 NSA 設備淘汰均為 2030-12-31（4 年，既有）；英國 NCSC 書面 2031 年、美國聯邦數位簽章與 NSA 強制使用均為 2031 年（5 年，既有）；NIST 禁用與美國聯邦及國安全面完成均為 2035 年（9 年，既有）">
+    <div class="rr tw"><div class="nm">Cloudflare</div><div class="tr"><i class="add" style="width:11.1%"></i></div><div class="v"><b>2027</b><small>距 1 年｜12/3 提前</small></div></div>
+    <div class="rr tw"><div class="nm">Chrome</div><div class="tr"><i class="add" style="width:11.1%"></i></div><div class="v"><b>2027-03-15</b><small>距 1 年｜12/3 新訂</small></div></div>
+    <div class="rr"><div class="nm">NSA 採購</div><div class="tr"><i class="net" style="width:11.1%"></i></div><div class="v"><b>2027-01-01</b><small>距 1 年｜NSS 既有</small></div></div>
+    <div class="rr"><div class="nm">Google</div><div class="tr"><i class="add" style="width:33.3%"></i></div><div class="v"><b>2029</b><small>距 3 年｜自家目標</small></div></div>
+    <div class="rr"><div class="nm">Microsoft</div><div class="tr"><i class="add" style="width:33.3%"></i></div><div class="v"><b>2029</b><small>距 3 年｜自家目標</small></div></div>
+    <div class="rr"><div class="nm">美聯邦金鑰</div><div class="tr"><i class="net" style="width:44.4%"></i></div><div class="v"><b>2030-12-31</b><small>距 4 年｜非 NSS 既有</small></div></div>
+    <div class="rr"><div class="nm">NSA 淘汰</div><div class="tr"><i class="net" style="width:44.4%"></i></div><div class="v"><b>2030-12-31</b><small>距 4 年｜NSS 既有</small></div></div>
+    <div class="rr"><div class="nm">歐盟關鍵</div><div class="tr"><i class="oth" style="width:44.4%"></i></div><div class="v"><b>2030-12-31</b><small>距 4 年｜建議路線圖</small></div></div>
+    <div class="rr"><div class="nm">英 NCSC*</div><div class="tr"><i class="oth" style="width:55.6%"></i></div><div class="v"><b>2031</b><small>距 5 年｜書面指引</small></div></div>
+    <div class="rr"><div class="nm">美聯邦簽章</div><div class="tr"><i class="net" style="width:55.6%"></i></div><div class="v"><b>2031-12-31</b><small>距 5 年｜非 NSS 既有</small></div></div>
+    <div class="rr"><div class="nm">NSA 強制</div><div class="tr"><i class="net" style="width:55.6%"></i></div><div class="v"><b>2031-12-31</b><small>距 5 年｜NSS 既有</small></div></div>
+    <div class="rr"><div class="nm">NIST／全美</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>2035</b><small>距 9 年｜禁用／全面</small></div></div>
+    <div class="rkey">
+      <span><i style="background:var(--b-net)"></i>美國官方已生效標準或期限</span>
+      <span><i style="background:var(--b-add)"></i>科技公司自訂或瀏覽器預定（橘框為 12/3 新增）</span>
+      <span><i style="background:var(--b-oth)"></i>其他國家指引或建議性路線圖</span>
+    </div>
+  </div>
+  <p class="note">橫條寬度＝（目標年 − 2026）÷ 9 × 100%。<span class="rj">研究者推算</span> 注意各軌道性質不同、不能混用：CNSA 2.0 僅規範國家安全系統（NSS），第 14412 號行政命令與 OMB 備忘錄明文排除 NSS、適用一般聯邦機關與承包商；NIST 2030／2035 屬聯邦技術標準，不是對所有民間企業的法律罰則；Chrome 2027-03-15 僅對 Chrome 使用者與網站生效；Cloudflare、Google、Microsoft 皆為公司自訂時程。*英國 NCSC 書面聲明寫 2031 年，但 The Record 轉述技術長說明會寫「2030 年底前」（<span class="lv lvC">C</span>），本圖以書面原文為準。<sup><a href="#fn6">6</a><a href="#fn7">7</a><a href="#fn10">10</a><a href="#fn12">12</a><a href="#fn13">13</a><a href="#fn14">14</a><a href="#fn16">16</a><a href="#fn17">17</a><a href="#fn18">18</a><a href="#fn20">20</a></sup></p>
+
+  <h3 class="subh">未來期限階梯（一）：接下來 103 天內的 4 道節點，僅 1 道是 12/3 新增</h3>
+  <div class="card ms" role="img" aria-label="未來 103 天內的四道期限（距 2026-12-06 天數）：2026-12-19 推算為行政命令 14412 的 180 天事項（距 13 天，既有）；2027-01-01 為 NSA 國安系統新採購符合 CNSA 2.0（距 26 天，既有）；2027-03-15 為 Google Chrome 不再信任 P-256 CA（距 99 天，新增）；2027-03-19 推算為行政命令 14412 的 270 天事項（距 103 天，既有）">
+    <div class="bars">
+      <div><b>13 天</b><i style="height:12.6%"></i></div>
+      <div><b>26 天</b><i style="height:25.2%"></i></div>
+      <div><b>99 天</b><i style="height:96.1%;background:var(--mid)"></i></div>
+      <div><b>103 天</b><i style="height:100%"></i></div>
+    </div>
+    <div class="lab">
+      <div>2026-12-19*<small>既有｜EO 180 天</small></div>
+      <div>2027-01-01<small>既有｜NSS 採購</small></div>
+      <div>2027-03-15<small>新增｜Chrome P-256</small></div>
+      <div>2027-03-19*<small>既有｜EO 270 天</small></div>
+    </div>
+    <div class="ruler" aria-hidden="true">
+      <span class="wait" style="flex:13">13 天</span><span style="flex:13">13 天</span><span style="flex:77">隔 77 天（3/15 與 3/19 僅差 4 天）</span>
+    </div>
+  </div>
+  <p class="note">柱高＝距 2026-12-06 天數 ÷ 103 × 100%。*2026-12-19（6/22＋180 天）與 2027-03-19（6/22＋270 天）及 99 天均為 <span class="rj">研究者推算</span>。黃色柱代表 12/3 新增的公司預定日期，其餘三道皆為 12/2 以前已生效或簽署之既有節點。<sup><a href="#fn6">6</a><a href="#fn12">12</a><a href="#fn16">16</a></sup></p>
+
+  <h3 class="subh">未來期限階梯（二）：2030～2035 年 4 道聯邦與標準大限，全數為既有日期</h3>
+  <div class="card ms" role="img" aria-label="2030 至 2035 年四道既有中長期期限（距 2026 年 12 月月數）：2030-01-02 聯邦機關須支援 TLS 1.3（距 37 個月，既有）；2030-12-31 聯邦金鑰建立、承包商合規與國安設備淘汰（距 48 個月，既有）；2031-12-31 聯邦簽章與國安強制 CNSA 2.0（距 60 個月，既有）；2035 年 NIST 禁用與全美全面完成（距 108 個月，既有）">
+    <div class="bars">
+      <div><b>37 個月</b><i style="height:34.3%"></i></div>
+      <div><b>48 個月</b><i style="height:44.4%"></i></div>
+      <div><b>60 個月</b><i style="height:55.6%"></i></div>
+      <div><b>108 個月</b><i style="height:100%"></i></div>
+    </div>
+    <div class="lab">
+      <div>2030-01-02<small>既有｜聯邦 TLS 1.3</small></div>
+      <div>2030-12-31<small>既有｜金鑰／淘汰</small></div>
+      <div>2031-12-31<small>既有｜簽章／強制</small></div>
+      <div>2035<small>既有｜禁用／全面</small></div>
+    </div>
+    <div class="ruler" aria-hidden="true">
+      <span class="wait" style="flex:37">距今 37 個月</span><span style="flex:11">11 月</span><span style="flex:12">1 年</span><span style="flex:48">4 年過渡窗（NIST 預告重估）</span>
+    </div>
+  </div>
+  <p class="note">柱高＝距 2026-12 月數 ÷ 108 × 100%（2035 採年底計 108 個月）。<span class="rj">研究者推算</span> 四道大限均在 12/2 以前訂定；NIST 12/3 已預告「很快」會發布更積極的棄用時程，屆時 2030～2035 過渡窗可能縮短。<sup><a href="#fn5">5</a><a href="#fn12">12</a><a href="#fn13">13</a><a href="#fn14">14</a><a href="#fn16">16</a></sup></p>
+
+  <h3 class="subh">既有官方期限一覽：各文件管誰、哪一天到期</h3>
+  <div class="tbl-wrap">
+    <table class="ptbl">
+      <thead>
+        <tr>
+          <th>文件與發布日</th>
+          <th>適用對象</th>
+          <th>核心期限與規定</th>
+          <th>12/2 後是否改變</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>NIST FIPS 203／204／205</b><span class="subv">2024-08-13 發布<sup><a href="#fn15">15</a></sup></span></td>
+          <td>全球標準參考；美國聯邦基準</td>
+          <td>正式發布第一批後量子標準：ML-KEM（金鑰封裝）、ML-DSA（簽章）、SLH-DSA（雜湊式簽章）</td>
+          <td class="ok">不變（NIST 12/3 重申有信心）<sup><a href="#fn5">5</a></sup></td>
+        </tr>
+        <tr>
+          <td><b>NIST IR 8547 正式版</b><span class="subv">2026-10（頁面記 10-27）<sup><a href="#fn14">14</a></sup></span></td>
+          <td>聯邦資訊系統與各界參考</td>
+          <td>易受量子攻擊的公鑰演算法（含 RSA、ECDSA、EdDSA）於 <b>2030 年後棄用</b>、<b>2035 年後禁用</b></td>
+          <td class="hi">預告修訂（NIST 12/3 稱「很快」發布更積極棄用時程，日期未訂）<sup><a href="#fn5">5</a></sup></td>
+        </tr>
+        <tr>
+          <td><b>第 14412 號行政命令</b><span class="subv">2026-06-22 簽署<sup><a href="#fn12">12</a></sup></span></td>
+          <td>美國聯邦機關（明文排除 NSS）與涵蓋承包商</td>
+          <td>聯邦高價值資產與高影響系統：<b>2030-12-31</b> 金鑰建立、<b>2031-12-31</b> 簽章改 PQC；承包商 <b>2030-12-31</b> 符合 PQC FIPS（擬議規則 180 天內即推算 2026-12-19）；CISA 270 天內（推算 2027-03-19）發布 CBOM 最低要素；NIST 試點 2027-12-31 完成</td>
+          <td class="ok">未改（12/2 聯合聲明直接引用本命令）<sup><a href="#fn1">1</a></sup></td>
+        </tr>
+        <tr>
+          <td><b>OMB M-26-15 備忘錄</b><span class="subv">2026-06-24 發布<sup><a href="#fn13">13</a></sup></span></td>
+          <td>美國聯邦民用機關（不含 NSS）</td>
+          <td>落實 EO 14412，分五階段遷移：<b>2030-01-02</b> 前須支援 TLS 1.3<sup><a href="#fn14">14</a></sup>；<b>2030-12-31</b> 盡量降低量子風險；<b>2035</b> 全面完成遷移</td>
+          <td class="ok">未改<sup><a href="#fn13">13</a></sup></td>
+        </tr>
+        <tr>
+          <td><b>NSA CNSA 2.0（CNSSP 15）</b><span class="subv">FAQ v2.1（2024-12 備份）<sup><a href="#fn16">16</a></sup></span></td>
+          <td>國家安全系統（NSS）與其供應商</td>
+          <td><b>2027-01-01</b> 起所有 NSS 新採購須符合 CNSA 2.0；<b>2030-12-31</b> 前不支援之設備與服務淘汰；<b>2031-12-31</b> 起強制使用 CNSA 2.0；<b>2035</b> 全部 NSS 具量子抗性</td>
+          <td class="ok">12/2 新聞稿未改日期（註：未取得 2026-10 v2.2 FAQ，需再核）<sup><a href="#fn3">3</a><a href="#fn16">16</a></sup></td>
+        </tr>
+        <tr>
+          <td><b>歐盟 PQC 協調路線圖</b><span class="subv">2025-06-23 發布<sup><a href="#fn17">17</a></sup></span></td>
+          <td>歐盟會員國</td>
+          <td>會員國 <b>2026 年底前</b>開始遷移；關鍵基礎設施最晚 <b>2030 年底前</b>完成遷移（建議性）</td>
+          <td>12 月後新聲明未查到</td>
+        </tr>
+        <tr>
+          <td><b>英國 NCSC 遷移時程</b><span class="subv">2026-12-01 書面重申<sup><a href="#fn10">10</a></sup></span></td>
+          <td>英國組織</td>
+          <td>書面聲明聚焦 <b>2031</b> 年前遷移高優先系統與服務（媒體轉述說明會寫 2030 年底）<sup><a href="#fn20">20</a></sup></td>
+          <td class="ok">維持不變<sup><a href="#fn10">10</a></sup></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="subh">完整時間線：從 2024 年標準發布到 2035 年全面禁用</h3>
+  <ol class="tl">
+    <li class="us"><div class="d">2024-08-13<small>美東</small></div><div class="e">NIST 正式發布首批三項後量子密碼標準：FIPS 203（ML-KEM）、FIPS 204（ML-DSA）、FIPS 205（SLH-DSA）。<span class="lv lvA">A</span><sup><a href="#fn15">15</a></sup></div></li>
+    <li class="us"><div class="d">2024-11-12<small>美東</small></div><div class="e">NIST 公布 NIST IR 8547 初步公開草案，提出 2030 棄用、2035 禁用框架。<span class="lv lvA">A</span><sup><a href="#fn14">14</a></sup></div></li>
+    <li class="tw"><div class="d">2025-04-16<small>台灣</small></div><div class="e">台灣後量子資安產業聯盟與資策會（數產署支持）發行《後量子密碼遷移指引》v1.00，屬產業指引、非法規。<span class="lv lvA">A</span><sup><a href="#fn19">19</a></sup></div></li>
+    <li class="us"><div class="d">2025-06-23<small>歐盟</small></div><div class="e">歐盟執委會與會員國發布 PQC 協調路線圖：2026 年底前啟動、關鍵基礎設施最晚 2030 年底前遷移。<span class="lv lvA">A</span><sup><a href="#fn17">17</a></sup></div></li>
+    <li class="us"><div class="d">2026-03-25<small>美東</small></div><div class="e">Google 宣布自家後量子密碼遷移時程訂在 2029 年。<span class="lv lvA">A</span><sup><a href="#fn18">18</a></sup></div></li>
+    <li class="us"><div class="d">2026-06-22<small>美東</small></div><div class="e">美國總統簽署第 14412 號行政命令：聯邦非 NSS 高敏感系統 2030-12-31 金鑰建立、2031-12-31 簽章轉 PQC；承包商 2030-12-31 合規。<span class="lv lvA">A</span><sup><a href="#fn12">12</a></sup></div></li>
+    <li class="us"><div class="d">2026-06-24<small>美東</small></div><div class="e">白宮 OMB 發布 M-26-15 備忘錄落實行政命令，訂 2030-01-02 前支援 TLS 1.3、2035 全面遷移。<span class="lv lvA">A</span><sup><a href="#fn13">13</a><a href="#fn14">14</a></sup></div></li>
+    <li class="us"><div class="d">2026-06-30<small>美東</small></div><div class="e">Microsoft 宣布量子安全計畫加速，目標 2029 年前產品與服務轉 PQC。<span class="lv lvA">A</span><sup><a href="#fn18">18</a></sup></div></li>
+    <li class="us"><div class="d">2026-07-28<small>美東</small></div><div class="e">Anthropic 發表研究，用自家 AI 模型改進對 HAWK（備選）與 7 輪 AES 的攻擊，明言不影響現有系統。<span class="lv lvA">A</span><sup><a href="#fn11">11</a></sup></div></li>
+    <li class="us"><div class="d">2026-10-27<small>美東</small></div><div class="e">NIST 發布 NIST IR 8547 正式版（10 月版），確立 2030 後棄用、2035 後禁用，並將 EdDSA 納入 2030 棄用。<span class="lv lvA">A</span><sup><a href="#fn14">14</a></sup></div></li>
+    <li class="us"><div class="d">2026-11-16<small>美東</small></div><div class="e">Anthropic 私下將格密碼數學研究結果提供給部分 CIRG 學者審查。<span class="lv lvB">B</span><sup><a href="#fn9">9</a></sup></div></li>
+    <li class="us"><div class="d">2026-11-30<small>美東／英國</small></div><div class="e">Anthropic 公開四篇格密碼論文與 Lean 4 驗證（台灣 12/1 晨間）；CIRG 21 位學者同日發布評估，稱對現行標準不實用。<span class="lv lvA">A</span> <span class="lv lvB">B</span><sup><a href="#fn8">8</a><a href="#fn9">9</a></sup></div></li>
+    <li class="us"><div class="d">2026-12-01<small>英國／美東</small></div><div class="e">英國 NCSC 技術長發表書面聲明稱 Anthropic 研究不威脅 ML-KEM／ML-DSA、時程維持 2031；Cloudflare 同日發文稱後量子仍安全。<span class="lv lvA">A</span><sup><a href="#fn7">7</a><a href="#fn10">10</a></sup></div></li>
+    <li class="big"><div class="d">2026-12-02<small>美東（台 12/3）</small></div><div class="e"><b>本次事件：</b>白宮 ONCD／NSA／CISA 發布聯合聲明；NSA 另發新聞稿與公告 PP-26-4956；Anthropic 網站刊出 9 家科技公司聯合聲明。三份新文件皆無新日期。<span class="lv lvA">A</span><sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a><a href="#fn4">4</a></sup></div></li>
+    <li class="us"><div class="d">2026-12-03<small>美東／英國</small></div><div class="e">NIST 重申信心並預告「很快」發布更積極棄用時程；Google Chrome 宣布 2027-03-15 起停信 ECDSA P-256 CA；Cloudflare 提前完全後量子至 2027；NCSC 技術長向記者口頭稱觸發警告的是其他現行演算法。<span class="lv lvA">A</span> <span class="lv lvC">C</span><sup><a href="#fn5">5</a><a href="#fn6">6</a><a href="#fn7">7</a><a href="#fn20">20</a></sup></div></li>
+    <li class="fut"><div class="d">2026-12-19<small>推算（美東）</small></div><div class="e">第 14412 號行政命令 180 天事項到期：FAR 承包商擬議規則、NIST 試點啟動、CMVP 驗證加速、NSA 首份 NSS 報告。<span class="rj">研究者推算</span> <span class="lv lvA">A</span><sup><a href="#fn12">12</a></sup></div></li>
+    <li class="fut"><div class="d">2027-01-01<small>美東</small></div><div class="e">NSA CNSA 2.0 既有期限：所有 NSS 新採購須符合 CNSA 2.0。<span class="lv lvA">A</span><sup><a href="#fn16">16</a></sup></div></li>
+    <li class="fut"><div class="d">2027-03-15<small>美東</small></div><div class="e"><b>12/3 新增：</b>Google Chrome 不再信任使用 ECDSA P-256 金鑰的憑證機構，受影響網站跳全頁警告。<span class="lv lvA">A</span><sup><a href="#fn6">6</a></sup></div></li>
+    <li class="fut"><div class="d">2027-03-19<small>推算（美東）</small></div><div class="e">行政命令 270 天事項到期：CISA 密碼物料清單（CBOM）最低要素指引與 FAR 承包商漏洞揭露規則。<span class="rj">研究者推算</span> <span class="lv lvA">A</span><sup><a href="#fn12">12</a></sup></div></li>
+    <li class="fut"><div class="d">2027～2029<small>公司目標</small></div><div class="e">Cloudflare 完全後量子目標（2027，12/3 提前）；NIST 內部試點完成（2027-12-31）；Google、Microsoft 自家目標（2029）。<span class="lv lvA">A</span><sup><a href="#fn7">7</a><a href="#fn12">12</a><a href="#fn18">18</a></sup></div></li>
+    <li class="fut"><div class="d">2030～2031<small>美／歐／英</small></div><div class="e">2030-01-02 美國聯邦支援 TLS 1.3；2030-12-31 美國聯邦金鑰建立、承包商合規、NSS 設備淘汰與歐盟關鍵基礎設施；2031 英國 NCSC 高優先系統；2031-12-31 美國聯邦簽章與 NSS 強制 CNSA 2.0。<span class="lv lvA">A</span><sup><a href="#fn10">10</a><a href="#fn12">12</a><a href="#fn14">14</a><a href="#fn16">16</a><a href="#fn17">17</a></sup></div></li>
+    <li class="fut"><div class="d">2035<small>美東</small></div><div class="e">NIST 禁用易受量子攻擊演算法、OMB 聯邦全面遷移、NSA 所有 NSS 具量子抗性。<span class="lv lvA">A</span><sup><a href="#fn13">13</a><a href="#fn14">14</a><a href="#fn16">16</a></sup></div></li>
+    <li class="fut"><div class="d">日期未定<small>美東</small></div><div class="e"><b>12/3 預告：</b>NIST 發布修訂後、更積極的舊密碼棄用時程。<span class="lv lvA">A</span><sup><a href="#fn5">5</a></sup></div></li>
+  </ol>
+</section>
+
+<section id="s4">
+  <h2 class="sec">4　各方說法：官方語氣分歧、專家給新標準背書，匿名傳聞尚無證實</h2>
+  <p class="take">把 7 個最常被討論的說法逐一對照原始文件，多數「已破解」「有新期限」的講法目前都不成立或缺乏官方證實；各方政府與科技公司的公開立場則存在明顯落差，兩說須並列看待。<sup><a href="#fn1">1</a><a href="#fn3">3</a><a href="#fn5">5</a><a href="#fn6">6</a><a href="#fn21">21</a></sup></p>
+
+  <h3 class="subh">七個流傳說法核對總覽</h3>
+  <div class="rul">
+    <div class="r"><div class="issue">AI 已經破解現行加密<small>部分中文與英文媒體標題</small></div><span class="chip bad">不成立</span><div class="why">白宮 ONCD／NSA／CISA 聯合聲明評估目前「不構成立即且廣泛的威脅」（NSA 另稱疊加量子疑慮為重大威脅，也未稱已破解）。<span class="lv lvA">A</span><sup><a href="#fn1">1</a><a href="#fn3">3</a></sup></div></div>
+    <div class="r"><div class="issue">Anthropic 論文攻破 ML-KEM／ML-DSA<small>部分網路解讀</small></div><span class="chip bad">不成立</span><div class="why">Anthropic 自言對實際參數不實用；NIST、英國 NCSC 與 CIRG 21 位學者皆稱不威脅現行標準。<span class="lv lvA">A</span> <span class="lv lvB">B</span><sup><a href="#fn5">5</a><a href="#fn8">8</a><a href="#fn9">9</a><a href="#fn10">10</a></sup></div></div>
+    <div class="r"><div class="issue">美國政府訂出新的遷移期限<small>「美政府籲升級」延伸解讀</small></div><span class="chip bad">不成立（目前）</span><div class="why">12/2 聯合聲明與 NSA 公告均無新日期；僅 NIST 12/3 預告「很快」發布更積極棄用時程，日期未定。<span class="lv lvA">A</span><sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn5">5</a></sup></div></div>
+    <div class="r"><div class="issue">AI 比量子電腦更早威脅加密<small>台灣媒體標題<sup><a href="#fn22">22</a></sup></small></div><span class="chip mid">未證實</span><div class="why">公開的 Anthropic 結果本身需大規模量子運算；未公開發現是否需量子電腦，官方沒說、NCSC 技術長拒絕回答，僅衛報匿名專家稱不需量子。<span class="lv lvA">A</span> <span class="lv lvC">C</span><sup><a href="#fn9">9</a><a href="#fn20">20</a><a href="#fn22">22</a></sup></div></div>
+    <div class="r"><div class="issue">RSA-2048 或 P-256 已被破解<small>網路傳言與個人部落格<sup><a href="#fn21">21</a></sup></small></div><span class="chip out">傳聞未證實</span><div class="why">金融時報匿名消息稱未破 RSA-2048；Google 停信 P-256 CA 未說原因；NSA 僅把 P-384／P-521 以外曲線列為盤點對象。Schneier 稱聽聞 P-256 被破但自承不知細節，密碼學者 Adam Back 反駁稱 NSA 清單 2015 年起就不含 P-256。<span class="lv lvC">C</span> <span class="lv lvU">單方說法</span><sup><a href="#fn2">2</a><a href="#fn6">6</a><a href="#fn21">21</a><a href="#fn22">22</a></sup></div></div>
+    <div class="r"><div class="issue">NSA 要求 OpenAI／Anthropic 暫停密碼學研究<small>紐約時報匿名消息（iThome 轉述）<sup><a href="#fn22">22</a></sup></small></div><span class="chip out">傳聞未證實</span><div class="why">NSA 新聞稿與公告未提及此事；NSA 與兩家公司是否證實，本文未查到公開回應。<span class="lv lvC">C</span><sup><a href="#fn3">3</a><a href="#fn22">22</a></sup></div></div>
+    <div class="r"><div class="issue">科技公司聯合聲明是 8 家<small>9to5Mac、iThome 等媒體<sup><a href="#fn22">22</a><a href="#fn23">23</a></sup></small></div><span class="chip mid">對不上</span><div class="why">Anthropic 官網聲明頁目前列出 9 家（多出 Meta），與媒體名單不符，原因未查到。<span class="lv lvA">A</span> vs <span class="lv lvC">C</span><sup><a href="#fn4">4</a><a href="#fn23">23</a></sup></div></div>
+  </div>
+
+  <h3 class="subh">各機關、專家與公司立場卡片</h3>
+  <div class="cl">
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A 官方原文</span><b>白宮 ONCD／NSA／CISA 聯合聲明（12/2）</b></div>
+      <p>承認美國前沿 AI 公司揭露影響「部分現行使用中密碼」的發現，但與公司諮詢後評估「不構成立即且廣泛的威脅」；呼籲產業與政府儘速升級，未提出新日期。<sup><a href="#fn1">1</a></sup></p>
+      <p class="chk">核對：全文 2 頁，沒有公司名、演算法名與新期限，僅提及 6 月簽署的第 14412 號行政命令。</p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A 官方原文</span><b>NSA 新聞稿與公告 PP-26-4956（12/2）</b></div>
+      <p>語氣比聯合聲明更重：把這項威脅疊加量子運算疑慮稱為「重大威脅」，要求 NSS 擁有者、營運者與廠商「立即加速」遷移至 PQC，並給出六項即刻行動與採購、韌體簽章提醒。<sup><a href="#fn2">2</a><a href="#fn3">3</a></sup></p>
+      <p class="chk">核對：兩份文件均未改動既有 CNSA 2.0 的 2027-01-01 採購日期，也未點名特定已破解演算法。</p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A 官方原文</span><b>NIST 聲明（12/3）</b></div>
+      <p>評估過 Anthropic 回報的研究結果後，對 NIST 後量子標準的安全性「仍有信心」；要求公私部門積極加速遷移並優先處理高風險系統，並預告「很快」發布修訂後、更積極的舊密碼棄用時程。<sup><a href="#fn5">5</a></sup></p>
+      <p class="chk">核對：這是本次唯一明文預告官方時程會提前的文件，但實際日期與修訂幅度尚未公布。</p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A 公司原文</span><b>Anthropic（11/30 與 12/2）</b></div>
+      <p>11/30 公開由內部研究用 AI 模型發現的四篇格密碼論文與 Lean 4 驗證，說明檔明寫屬漸近理論、對 ML-KEM 與 ML-DSA 實際參數不實用；12/2 網站刊出 9 家公司聯合聲明。<sup><a href="#fn4">4</a><a href="#fn8">8</a></sup></p>
+      <p class="chk">核對：媒體（9to5Mac，<span class="lv lvC">C</span>）另轉述 Anthropic 稱該研究降低了對結構化格的長期信心，該原文貼文本次未取得。<sup><a href="#fn23">23</a></sup></p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvB">B 獨立專家小組</span><b>CIRG 密碼事件審查小組（11/30）</b></div>
+      <p>21 位學者以個人名義指出，Anthropic 的攻擊需要大規模量子運算，在最小參數（ML-KEM-512／ML-DSA-44）上成本遠超 2<sup>1000</sup> 次量子運算，遠達不到攻破現行 NIST 標準；建議繼續遷移、選擇最高安全等級並設計密碼敏捷系統，同時呼籲 AI 實驗室公開曾嘗試過哪些系統。<sup><a href="#fn9">9</a></sup></p>
+      <p class="chk">核對：與 NIST、英國 NCSC、Cloudflare 對該論文的技術判斷一致。</p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A 公司原文</span><b>Cloudflare（12/1，12/3 更新）</b></div>
+      <p>12/1 發文指 Anthropic 研究純屬理論、屬於實際上無法執行的「銀河級演算法」，不影響已部署系統，且自家 73% 人類流量已採後量子加密；12/3 加註因自家風險分析與 NSA 聯合聲明，把完全後量子目標從 2029 提前到 2027。<sup><a href="#fn7">7</a></sup></p>
+      <p class="chk">核對：屬公司自訂時程，是目前兩家明確提前日期的企業之一。</p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A 公司原文</span><b>Google Chrome 安全團隊（12/3）</b></div>
+      <p>宣布自 2027-03-15 起 Chrome 不再信任使用 ECDSA P-256 金鑰的憑證機構，建議換發符合 CNSA 1.0 的 CA 憑證，並鼓勵網站採用混合式 ML-KEM（X25519MLKEM768）；文中稱反映「更高的緊迫性」。<sup><a href="#fn6">6</a></sup></p>
+      <p class="chk">核對：文章未點名 NSA，也沒有解釋為何單挑 P-256。The Record 推測可能只是對齊 NSA 既有標準而非特定弱點；Schneier 稱聽聞 P-256 被破但自承不知細節，Adam Back 反駁（<span class="lv lvC">C</span>／<span class="lv lvU">單方說法</span>）。<sup><a href="#fn21">21</a></sup></p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A 書面</span><span class="lv lvC">C 口頭轉述</span><b>英國 NCSC（12/1 與 12/3）</b></div>
+      <p>12/1 技術長 Ollie Whitehouse 書面聲明稱 Anthropic 研究不構成威脅、建議不變，高優先系統聚焦 2031 年遷移。<sup><a href="#fn10">10</a></sup> 12/3 The Record 轉述其記者說明會，稱觸發美方警告的發現來自機密管道、涉及「現行使用中的其他演算法」、「新且有效」，但無立即威脅、一般民眾不必擔心銀行帳戶。<sup><a href="#fn20">20</a></sup></p>
+      <p class="chk">核對：兩處差異並存——書面寫 2031，The Record 轉述寫 2030 年底前；且口頭說法不見於 NCSC 書面文件。</p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A 既有原文</span><b>歐盟執委會與會員國（2025-06-23）</b></div>
+      <p>既有協調路線圖要求會員國 2026 年底前啟動 PQC 遷移、關鍵基礎設施最晚 2030 年底前完成。<sup><a href="#fn17">17</a></sup></p>
+      <p class="chk">核對：這是早於本次事件的既定路線圖；歐盟與法國主管機關對 12/2 美國警告的新聲明，本次未查到官方原文。</p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A 聯合聲明</span><b>Apple、Microsoft、OpenAI、Amazon、Oracle、Meta</b></div>
+      <p>六家公司均列於 Anthropic 網站 12/2 兩句話聯合聲明名單（Microsoft 另於 2026-06-30 已宣布自家 2029 年 PQC 目標）。<sup><a href="#fn4">4</a><a href="#fn18">18</a></sup></p>
+      <p class="chk">核對：12/2 之後六家公司各自的獨立新公告均未查到；9to5Mac（<span class="lv lvC">C</span>）稱 Apple 在聯合聲明之外尚未宣布新措施（iMessage 已於 2024 年導入 PQ3）。<sup><a href="#fn23">23</a></sup></p>
+    </div>
+  </div>
+</section>
+
+<section id="s5">
+  <h2 class="sec">5　對台灣的影響：美方文件沒點名台灣，但採購與硬體設計條件落在供應鏈</h2>
+  <p class="take">12/2 美國官方文件沒有提到台灣或任何國家的供應商，台灣數發部、資安署與金管會對這次警告也尚未查到公開回應。目前能從文件核對的實質連動，集中在美國國安與聯邦採購對韌體、晶片與標準合規的條件，以及台灣既有指引的版本落差。<sup><a href="#fn3">3</a><a href="#fn12">12</a><a href="#fn19">19</a></sup></p>
+
+  <div class="g3">
+    <div class="card gc gok">
+      <h3>美方對「廠商」的既有條件</h3>
+      <p class="sub">文件沒點名國家，但條件落在硬體與網通供應鏈</p>
+      <ul>
+        <li><b>NSS 採購與準備度：</b>NSA 要求 NSS 單位在採購時指定 CNSA 2.0 並確認廠商 PQC 準備度；2027-01-01 起所有 NSS 新採購須符合 CNSA 2.0。<sup><a href="#fn3">3</a><a href="#fn16">16</a></sup></li>
+        <li><b>韌體簽章與硬體信任根：</b>NSA 特別點出寫進晶片、出廠後難更新的韌體簽章與硬體信任根風險，若採購時無量子抗性保護，未來可能得付費換硬體；這直接對應晶片、網通設備與伺服器的設計與密碼敏捷性要求。<sup><a href="#fn3">3</a></sup></li>
+        <li><b>聯邦承包商規則：</b>第 14412 號行政命令要求 FAR 擬議規則在 180 天內（推算 2026-12-19）公告，要求涵蓋承包商於 2030-12-31 前符合含 PQC 的 NIST FIPS；270 天內（推算 2027-03-19）由 CISA 訂出密碼物料清單（CBOM）最低要素。<sup><a href="#fn12">12</a></sup></li>
+      </ul>
+    </div>
+
+    <div class="card gc gmid">
+      <h3>台灣既有指引與版本落差</h3>
+      <p class="sub">屬產業指引非法規，引用的仍是 NIST 2024 草案</p>
+      <ul>
+        <li><b>既有文件：</b>2025-04-16《後量子密碼遷移指引》v1.00，由後量子資安產業聯盟與資策會發行、數發部數位產業署支持，檔案置於數發部網站，但性質為產業指引、不是法規。<sup><a href="#fn19">19</a></sup></li>
+        <li><b>四步驟框架：</b>涵蓋建立量子準備計畫、盤點加密資產清單、與技術供應商討論、確認供應鏈準備程度。<sup><a href="#fn19">19</a></sup></li>
+        <li><b>與 NIST 正式版差一道棄用：</b>指引引用 2024-11-12 的 NIST IR 8547 草案，當時 128 位元以上 EdDSA 只列「2035 年後禁用」；但 2026-10 正式版已改為「2030 年後棄用、2035 年後禁用」。台灣指引尚未見更新版。<span class="rj">研究者逐列比對</span><sup><a href="#fn14">14</a><a href="#fn19">19</a></sup></li>
+      </ul>
+    </div>
+
+    <div class="card gc gno">
+      <h3>兩說並列與尚未查到的部分</h3>
+      <p class="sub">避免把採購規範寫成出口管制</p>
+      <ul>
+        <li><b>「出口限制」vs.「NSS 新採購」：</b>資策會人員 2025-04-16 向中央社解讀，2027 年起未具 PQC 保護的資通訊產品外銷可能面臨「出口限制」（<span class="lv lvC">C</span> <span class="lv lvU">單方說法</span>）<sup><a href="#fn25">25</a></sup>；但 NSA 官方文件寫的是美國 NSS「新採購」須符合 CNSA 2.0，不是對外出口管制（<span class="lv lvA">A</span>），兩說須並列區分。<sup><a href="#fn16">16</a></sup></li>
+        <li><b>國內晶片研發：</b>媒體報導 2026 年 9 月國內業者與工研院發表同時支援 FIPS 203／204／205 三項標準的國產 PQC 晶片（<span class="lv lvC">C</span> <span class="lv lvU">單方說法</span>；依專欄原則不點名個別公司）。<sup><a href="#fn26">26</a></sup></li>
+        <li><b>台灣官方回應未查到：</b>截稿前未查到數發部、資安署或金管會針對 12/2 美國警告的回應；金管會 2026 年 6 月的 PQC 指引亦僅見媒體轉述，未取得原文（<span class="lv lvC">C</span>）。<sup><a href="#fn26">26</a></sup></li>
+      </ul>
+    </div>
+  </div>
+  <p class="note">台灣晶片、網通設備與伺服器廠是否實際落在美方 NSS 供應商或聯邦承包商範圍，取決於個別產品是否供貨給美國國安或聯邦體系；美方官方文件並未點名台灣或任何特定業者。<sup><a href="#fn3">3</a><a href="#fn12">12</a><a href="#fn16">16</a></sup></p>
+</section>
+
+<section id="s6">
+  <h2 class="sec">6　接下來看什麼：近期盯 12/19 行政命令到期與 NIST 新棄用時程</h2>
+  <p class="take">這次警告目前停在「口頭要求加速＋兩家公司提前日期」，會不會變成全面提前的硬性門檻，取決於接下來七個具體節點。<sup><a href="#fn5">5</a><a href="#fn6">6</a><a href="#fn12">12</a></sup></p>
+
+  <div class="nx">
+    <div class="nr"><div class="d">2026-12-19<small>（推算）</small></div><div class="t"><b>第 14412 號行政命令 180 天事項到期：</b>看 FAR 聯邦承包商 PQC 擬議規則與 NSA 首份 NSS 遷移報告。若擬議規則把 2030-12-31 往前移，代表「官方期限提前」正式成立。<span class="rj">研究者推算</span><sup><a href="#fn12">12</a></sup></div></div>
+    <div class="nr"><div class="d u">日期未定</div><div class="t"><b>NIST 修訂棄用時程（聲明稱「soon」）：</b>看 NIST IR 8547 修訂版或 SP 800-131A 更新。若將 2030 棄用／2035 禁用提前，台灣指引與全球業者規劃都須重排。<sup><a href="#fn5">5</a><a href="#fn14">14</a></sup></div></div>
+    <div class="nr"><div class="d u">日期未定</div><div class="t"><b>ONCD／NSA／CISA 是否公開「發現」細節：</b>看後續公告是否點名受影響演算法，並說明是否需要量子電腦。若點名現行廣泛使用的演算法，本文「AI 找到了什麼」判斷須重寫。<sup><a href="#fn1">1</a><a href="#fn3">3</a></sup></div></div>
+    <div class="nr"><div class="d">2027-01-01</div><div class="t"><b>NSS 新採購須符合 CNSA 2.0 生效：</b>同步核對 2026-10 的 CNSA 2.0 FAQ v2.2 原文是否更動既有日期；若提前，供應鏈合規條件將改變。<sup><a href="#fn2">2</a><a href="#fn16">16</a></sup></div></div>
+    <div class="nr"><div class="d">2027-03-15</div><div class="t"><b>Google Chrome 停信 ECDSA P-256 CA 生效：</b>看受影響憑證機構與網站數量，以及 Google 是否補充說明停信原因。若證實源於特定弱點，P-256 傳聞將升級為實證風險。<sup><a href="#fn6">6</a></sup></div></div>
+    <div class="nr"><div class="d">2027-03-19<small>（推算）</small></div><div class="t"><b>行政命令 270 天事項到期：</b>看 CISA 密碼物料清單（CBOM）最低要素指引與 FAR 承包商漏洞揭露規則。CBOM 規格將直接影響軟硬體供應商交付清單。<span class="rj">研究者推算</span><sup><a href="#fn12">12</a></sup></div></div>
+    <div class="nr"><div class="d u">日期未定</div><div class="t"><b>台灣數發部、資安署與金管會動態：</b>看是否回應 12/2 美國警告、更新《後量子密碼遷移指引》，或公布具強制力的官方時程；有官方公告才能寫「台灣要求」。<sup><a href="#fn19">19</a></sup></div></div>
+  </div>
+
+  <div class="miss">
+    <h3>這篇沒涵蓋的</h3>
+    <ul>
+      <li>官方未公開的「發現」技術細節（揭露公司名單、受影響演算法、實作或數學層歸類，以及是否需要量子電腦）</li>
+      <li>金融時報、紐約時報、衛報關於匿名消息的原報導全文（本次僅見台灣媒體轉述）</li>
+      <li>NSA《CNSA 2.0 與量子運算 FAQ》2026 年 10 月 v2.2 版原文（本次僅取得 2024 年 12 月 v2.1 網頁備份複本）</li>
+      <li>Anthropic 11/30 當天的 X 貼文與部落格原文（本次核對的是 GitHub 說明檔與獨立學者聲明）</li>
+      <li>歐盟與法國主管機關對 12/2 美國警告的新聲明（歐盟僅取得 2025-06-23 既有路線圖；法國僅見媒體一句提及）</li>
+      <li>台灣數發部、資安署、金管會對這次警告的公開回應，以及金管會 2026 年 6 月指引原文</li>
+      <li>Apple、Microsoft、OpenAI、Amazon、Oracle、Meta 在 12/2 之後各自的獨立公告</li>
+      <li>紐約時報 12/4 報導的 ARTEX 入侵指控（與密碼學警告屬不同案件），以及個別公司股價或任何市場價格反應（本文不討論個股與股價）</li>
+    </ul>
+  </div>
+</section>
+
+<section id="sources">
+  <h2 class="sec">來源與核對</h2>
+  <p class="trial"><b>這篇怎麼寫的：</b>核心論點與引文均回到美國、英國、歐盟、台灣官方文件及科技公司公告原文逐字核對；因 nsa.gov 與 media.defense.gov 對自動讀取回傳 403，相關 NSA 文件採用 Wayback Machine 網頁備份複本並於註腳標明。媒體匿名消息、個人部落格與業者解讀均標註等級，不當作已證實事實，全文亦不討論個股與股價。</p>
+
+  <div class="card srcbar" role="img" aria-label="註腳共 26 則：A 級官方與公司原文 18 則（佔 69.2%）、B 級獨立專家小組原文 1 則（佔 3.9%）、C 級媒體報導與轉述 7 則（佔 26.9%）">
+    <div class="track">
+      <i class="a" style="width:69.2%">官方與公司原文 18</i><i class="b" style="width:3.9%">1</i><i class="c" style="width:26.9%">媒體轉述 7</i>
+    </div>
+    <div class="keyl">
+      <span><i style="background:var(--ok)"></i>A 官方與公司原文：18 則（69.2%）</span>
+      <span><i style="background:var(--acc)"></i>B 獨立專家小組原文：1 則（3.9%）</span>
+      <span><i style="background:var(--mid)"></i>C 單一媒體與轉述：7 則（26.9%）</span>
+    </div>
+  </div>
+  <p class="note">比例＝各等級註腳數 ÷ 26 × 100%。<span class="rj">研究者推算</span></p>
+
+  <div class="stats">
+    <div class="stat"><b>26 則</b><span>文末來源（A 級 18、B 級 1、C 級 7）</span></div>
+    <div class="stat"><b>8／8</b><span>可點開與對照原文句逐字核對</span></div>
+    <div class="stat"><b>0 個</b><span>12/2 官方新警告新增期限數</span></div>
+    <div class="stat"><b>0 次</b><span>外部搜尋使用次數（全採原始文件）</span></div>
+  </div>
+
+  <div class="card fn">
+    <ol>
+      <li id="fn1"><span class="lv lvA">A</span>白宮 ONCD／NSA／CISA 聯合聲明，《Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities》，2026-12-02（美東），<a href="https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf">whitehouse.gov/…/Encryption-Statement.pdf</a>。</li>
+      <li id="fn2"><span class="lv lvA">A</span>NSA 網路安全公告 PP-26-4956（Ver 1.0），《Immediate Actions to Push Toward Post-Quantum》，2026 年 12 月（原址 media.defense.gov 限制存取，採 Wayback Machine 2026-12-04 PDF 網頁備份複本），<a href="https://web.archive.org/web/20261204023737id_/https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF">web.archive.org/…/CSA_Immediate_Actions_Push_Toward_PQC.PDF</a>。</li>
+      <li id="fn3"><span class="lv lvA">A</span>NSA 新聞稿，《NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems》，2026-12-02（美東；原址 nsa.gov 限制存取，採 Wayback Machine 2026-12-06 網頁備份複本），<a href="https://web.archive.org/web/2026/https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">web.archive.org/…/nsa.gov 新聞稿</a>。</li>
+      <li id="fn4"><span class="lv lvA">A</span>九家科技公司聯合聲明（刊於 Anthropic 網站），《Joint statement on transition to post-quantum cryptography》，2026-12-02（美東），<a href="https://www.anthropic.com/news/joint-statement-post-quantum-cryptography">anthropic.com/news/joint-statement-post-quantum-cryptography</a>。</li>
+      <li id="fn5"><span class="lv lvA">A</span>NIST 聲明，《NIST Statement on Implications of Recent Research on Cryptographic Security》，2026-12-03（美東），<a href="https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security">nist.gov/pqc/…/cryptographic-security</a>。</li>
+      <li id="fn6"><span class="lv lvA">A</span>Google 官方部落格（Chrome 安全團隊），《Keeping HTTPS Connections Safe in Chrome》，2026-12-03（美東），<a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/">blog.google/security/keeping-https-connections-safe-in-chrome/</a>。</li>
+      <li id="fn7"><span class="lv lvA">A</span>Cloudflare 官方部落格，《Post-quantum cryptography is still safe》，2026-12-01（12/3 加註提前至 2027），<a href="https://blog.cloudflare.com/pq-is-still-safe/">blog.cloudflare.com/pq-is-still-safe/</a>。</li>
+      <li id="fn8"><span class="lv lvA">A</span>Anthropic GitHub 專案說明檔（四篇格密碼論文與 Lean 4 驗證），2026-11-30，<a href="https://raw.githubusercontent.com/anthropics/formal-math/main/lattices/README.md">raw.githubusercontent.com/anthropics/formal-math/main/lattices/README.md</a>（專案首頁見 <a href="https://github.com/anthropics/formal-math">github.com/anthropics/formal-math</a>）。</li>
+      <li id="fn9"><span class="lv lvB">B</span>密碼事件審查小組（CIRG，21 位學者以個人名義），《Initial Assessment of Anthropic’s Findings on Lattice Cryptography》，2026-11-30，<a href="https://cirg.org/statements/1/">cirg.org/statements/1/</a>（成員名單見 <a href="https://cirg.org">cirg.org</a>）。</li>
+      <li id="fn10"><span class="lv lvA">A</span>英國國家網路安全中心（NCSC）技術長 Ollie Whitehouse 書面聲明，《NCSC statement on recent post-quantum cryptography research》，2026-12-01，<a href="https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research">ncsc.gov.uk 聲明</a>（另見 NCSC 密碼敏捷性文件 <a href="https://www.ncsc.gov.uk/sites/default/files/2026-12/Cryptographic-agility-part-of-your-PQC-migration.pdf">Cryptographic-agility-part-of-your-PQC-migration.pdf</a>）。</li>
+      <li id="fn11"><span class="lv lvA">A</span>Anthropic 研究文章（以自家 AI 模型分析 HAWK 與縮減輪數 AES），2026-07-28，<a href="https://www.anthropic.com/research/discovering-cryptographic-weaknesses">anthropic.com/research/discovering-cryptographic-weaknesses</a>。</li>
+      <li id="fn12"><span class="lv lvA">A</span>美國白宮第 14412 號行政命令（Executive Order 14412），《Securing the Nation Against Advanced Cryptographic Attacks》，2026-06-22，<a href="https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/">whitehouse.gov/…/securing-the-nation-against-advanced-cryptographic-attacks/</a>。</li>
+      <li id="fn13"><span class="lv lvA">A</span>美國白宮管理及預算局（OMB）備忘錄 M-26-15，《Execution of the Migration to Post-Quantum Cryptography》，2026-06-24，<a href="https://www.whitehouse.gov/wp-content/uploads/2026/06/M-26-15-Execution-of-the-Migration-to-Post-Quantum-Cryptography.pdf">whitehouse.gov/…/M-26-15.pdf</a>。</li>
+      <li id="fn14"><span class="lv lvA">A</span>NIST IR 8547 正式版，《Transition to Post-Quantum Cryptography Standards》，2026-10（頁面歷程記 2026-10-27 發布），<a href="https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf">nvlpubs.nist.gov/…/NIST.IR.8547.pdf</a>（官方介紹頁見 <a href="https://csrc.nist.gov/pubs/ir/8547/final">csrc.nist.gov/pubs/ir/8547/final</a>）。</li>
+      <li id="fn15"><span class="lv lvA">A</span>NIST 後量子密碼標準 FIPS 203（ML-KEM）、FIPS 204（ML-DSA）、FIPS 205（SLH-DSA），2024-08-13 發布，<a href="https://csrc.nist.gov/pubs/fips/203/final">csrc.nist.gov/pubs/fips/203/final</a>（FIPS 204：<a href="https://csrc.nist.gov/pubs/fips/204/final">fips/204/final</a>；FIPS 205：<a href="https://csrc.nist.gov/pubs/fips/205/final">fips/205/final</a>）。</li>
+      <li id="fn16"><span class="lv lvA">A</span>NSA，《The Commercial National Security Algorithm Suite 2.0 and Quantum Computing FAQ》（v2.1，2024 年 12 月；原址限制存取，採 Wayback Machine PDF 網頁備份複本；NSA 12/2 公告引用的 2026-10 v2.2 版本次未取得），<a href="https://web.archive.org/web/2025id_/https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF">web.archive.org/…/CSI_CNSA_2.0_FAQ_.PDF</a>。</li>
+      <li id="fn17"><span class="lv lvA">A</span>歐盟執委會新聞稿，《EU reinforces its cybersecurity with post-quantum cryptography》，2025-06-23，<a href="https://digital-strategy.ec.europa.eu/en/news/eu-reinforces-its-cybersecurity-post-quantum-cryptography">digital-strategy.ec.europa.eu 新聞稿</a>。</li>
+      <li id="fn18"><span class="lv lvA">A</span>Google 官方部落格（2029 遷移時程，2026-03-25，<a href="https://blog.google/innovation-and-ai/technology/safety-security/cryptography-migration-timeline/">blog.google/…/cryptography-migration-timeline/</a>）與 Microsoft 安全部落格（2029 遷移時程，2026-06-30，<a href="https://www.microsoft.com/en-us/security/blog/2026/06/30/microsoft-advances-quantum-safe-security-as-the-risk-timeline-shifts">microsoft.com/…/quantum-safe-security</a>）。</li>
+      <li id="fn19"><span class="lv lvA">A</span>後量子資安產業聯盟、資策會（數發部數位產業署支持），《後量子密碼遷移指引》v1.00，2025-04-16（刊於數發部網站），<a href="https://www-api.moda.gov.tw/File/Get/adi/zh-tw/3m7h6KvGXJUUWmU">moda.gov.tw 指引 PDF</a>。</li>
+      <li id="fn20"><span class="lv lvC">C</span>The Record，〈UK cyber agency confirms new encryption threat, separate from Anthropic research〉，2026-12-03，<a href="https://therecord.media/uk-cryptography-cyber-encryption">therecord.media/uk-cryptography-cyber-encryption</a>（轉述英國 NCSC 技術長說明會說法與 2030 年底時程）。</li>
+      <li id="fn21"><span class="lv lvC">C</span>The Record，〈Chrome to ditch widely used cryptography as rumors of ‘break’ circulate〉，2026-12-04，<a href="https://therecord.media/cryptography-google-chrome-security">therecord.media/cryptography-google-chrome-security</a>（轉述 Bruce Schneier 個人部落格與 Adam Back 回應）。</li>
+      <li id="fn22"><span class="lv lvC">C</span>iThome，〈8家科技巨頭聯合呼籲加速後量子密碼學轉型〉，2026-12-04，<a href="https://www.ithome.com.tw/news/181008">ithome.com.tw/news/181008</a>（轉述金融時報、紐約時報、衛報之匿名消息）。</li>
+      <li id="fn23"><span class="lv lvC">C</span>9to5Mac，〈Apple and other tech giants back US government’s new encryption guidance〉，2026-12-02（美西晚間），<a href="https://9to5mac.com/2026/12/02/apple-and-other-tech-giants-back-us-governments-new-encryption-guidance/">9to5mac.com</a>（名單寫 8 家、Apple 尚無新增措施、轉述 Anthropic 說法）。</li>
+      <li id="fn24"><span class="lv lvC">C</span>SecurityInfoWatch，〈China-Linked Hackers Suspected in AI-Assisted Breaches of Federal Agencies〉，2026-12-04，<a href="https://www.securityinfowatch.com/cybersecurity/news/55423265/china-linked-hackers-suspected-in-ai-assisted-breaches-of-federal-agencies">securityinfowatch.com</a>（轉述紐約時報 ARTEX 報導與中國使館否認）。</li>
+      <li id="fn25"><span class="lv lvC">C</span>中央社（經 Yahoo 轉載），〈加密機制恐遭破解 數發部公布後量子密碼遷移指引〉，2025-04-16，<a href="https://tw.stock.yahoo.com/news/%E5%8A%A0%E5%AF%86%E6%A9%9F%E5%88%B6%E6%81%90%E9%81%AD%E7%A0%B4%E8%A7%A3-%E6%95%B8%E7%99%BC%E9%83%A8%E5%85%AC%E5%B8%83%E5%BE%8C%E9%87%8F%E5%AD%90%E5%AF%86%E7%A2%BC%E9%81%B7%E7%A7%BB%E6%8C%87%E5%BC%95-111514117.html">tw.stock.yahoo.com</a>（資策會人員談 2027 年外銷與「出口限制」解讀）。</li>
+      <li id="fn26"><span class="lv lvC">C</span>iThome 兩篇報導：國內支援三項 PQC 標準晶片發表（2026-09-03，<a href="https://www.ithome.com.tw/news/178680">ithome.com.tw/news/178680</a>，屬業者說法）與提及金管會 2026-06 指引之專題（2026-08-18，<a href="https://www.ithome.com.tw/news/178224">ithome.com.tw/news/178224</a>）。</li>
+    </ol>
+  </div>
+
+  <p class="foot">本文所引各國官方與公司文件以原文為準；匿名消息、個人部落格與業者說法僅作轉述並標示等級，不構成已證實事實。這頁是資訊整理，不是投資建議。</p>
+</section>
+
+</div>
+</body>
+</html>

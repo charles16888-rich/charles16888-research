@@ -1,0 +1,1015 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>台灣 GDP 結構解析</title>
+<style>
+:root{
+  --bg:#f5f6f8; --card:#ffffff; --ink:#1b2230; --muted:#5a6577; --line:#dfe3ea; --soft:#eef1f5;
+  --acc:#1a5fd0; --acc-bg:#e1ecfd;
+  --tw:#c2410c; --tw-bg:#fdecdb;
+  --ok:#14804a; --ok-bg:#dcf3e6;
+  --mid:#a86b00; --mid-bg:#fbefd4;
+  --bad:#c0392b; --bad-bg:#fbe3df;
+  --b-net:#1a5fd0; --b-add:#8fb3ef; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#1a5fd0; --s-new:#c2410c;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+    --acc:#86b4ff; --acc-bg:#172a4b;
+    --tw:#ffa06b; --tw-bg:#3e2815;
+    --ok:#4cc586; --ok-bg:#12341f;
+    --mid:#e8ab3c; --mid-bg:#3a2c0c;
+    --bad:#ff7b6e; --bad-bg:#3d1a16;
+    --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+    --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+  --acc:#86b4ff; --acc-bg:#172a4b;
+  --tw:#ffa06b; --tw-bg:#3e2815;
+  --ok:#4cc586; --ok-bg:#12341f;
+  --mid:#e8ab3c; --mid-bg:#3a2c0c;
+  --bad:#ff7b6e; --bad-bg:#3d1a16;
+  --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;overflow-wrap:anywhere}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 64px}
+h1,h2,h3,h4,p{margin:0}
+sup{font-size:.7em;line-height:0}
+sup a{color:var(--acc);text-decoration:none;padding:0 1px}
+sup a + a::before{content:",";color:var(--muted);padding-right:1px}
+.kicker{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.03em}
+h1{font-size:clamp(23px,3.3vw,33px);line-height:1.32;margin-top:4px}
+.trial{margin-top:12px;font-size:14px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
+.trial b{color:var(--ink)}
+.three{margin-top:16px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.three h2{font-size:17px}
+.three ol{margin:8px 0 0;padding-left:1.4em;display:grid;gap:8px;font-size:16px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:14px;align-items:center;font-size:13px;color:var(--muted)}
+.lv{display:inline-flex;align-items:center;font-size:12px;font-weight:700;border-radius:6px;padding:0 7px;line-height:1.7;white-space:nowrap}
+.lvA{color:var(--ok);background:var(--ok-bg)}
+.lvB{color:var(--acc);background:var(--acc-bg)}
+.lvC{color:var(--mid);background:var(--mid-bg)}
+.lvU{color:var(--tw);background:var(--tw-bg)}
+.rj{background:var(--mid-bg);border-radius:4px;padding:0 4px;font-size:.92em;white-space:nowrap}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.toc a{font-size:13.5px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:3px 11px}
+
+section{margin-top:42px}
+h2.sec{font-size:clamp(20px,2.4vw,24px);line-height:1.35}
+.take{margin-top:8px;font-size:16px;max-width:54em}
+.note{margin-top:10px;font-size:13.5px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+
+/* 進度 */
+.ladder{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.ladder li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 10px 12px;font-size:13px;line-height:1.5}
+.ladder li b{display:block;font-size:14.5px;line-height:1.35;margin-bottom:3px}
+.ladder li span{color:var(--muted)}
+.ladder li.done{border-top:5px solid var(--ok)}
+.ladder li.now{border:2px solid var(--tw);border-top-width:5px;background:var(--tw-bg)}
+.ladder li.now::before{content:"現在在這";position:absolute;top:-13px;left:8px;background:var(--tw);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:0 8px;line-height:1.8}
+.ladder li.next{border-top:5px dashed var(--line)}
+
+/* 稅率比較 */
+.rates{margin-top:16px;padding:14px 16px}
+.rr{display:grid;grid-template-columns:92px minmax(0,1fr) 128px;gap:10px;align-items:center;padding:4px 0}
+.rr .nm{font-size:14.5px;font-weight:700;text-align:right}
+.rr.tw .nm{color:var(--tw)}
+.rr .tr{position:relative;height:24px;background:var(--soft);border-radius:6px;overflow:hidden}
+.rr .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.rr .tr i.net{background:var(--b-net)}
+.rr .tr i.add{background:var(--b-add)}
+.rr .tr i.oth{background:var(--b-oth)}
+.rr.tw .tr{outline:2px solid var(--tw);outline-offset:1px}
+.rr .v{font-size:14px;line-height:1.35}
+.rr .v b{font-size:15.5px}
+.rr .v small{display:block;color:var(--muted);font-size:12px}
+.rkey{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13.5px}
+.rkey span{display:inline-flex;align-items:center;gap:6px}
+.rkey i{width:14px;height:12px;border-radius:3px;display:inline-block}
+
+/* 不疊加的算法 */
+.stk{margin-top:16px;padding:14px 16px;display:grid;gap:10px}
+.sr{display:grid;grid-template-columns:150px minmax(0,1fr) 58px;gap:10px;align-items:center}
+.sr .nm{font-size:14px;line-height:1.4;font-weight:700}
+.sr .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.sr .bar{display:flex;height:30px;border-radius:6px;overflow:hidden;background:var(--soft)}
+.sr .bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;min-width:0}
+.sr .bar .mfn{background:var(--s-mfn)}
+.sr .bar .old{background:var(--s-old)}
+.sr .bar .new{background:var(--s-new)}
+.sr .tot{font-size:18px;font-weight:800;text-align:right}
+
+/* 時間線 */
+.tl{list-style:none;margin:16px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:131px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl li{position:relative;display:grid;grid-template-columns:118px minmax(0,1fr);gap:28px;padding:6px 0}
+.tl li::before{content:"";position:absolute;left:126px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--muted)}
+.tl li.us::before{border-color:var(--acc);background:var(--acc)}
+.tl li.tw::before{border-color:var(--tw);background:var(--tw)}
+.tl li.fut::before{border-style:dashed;background:var(--card)}
+.tl li.big::before{width:16px;height:16px;left:124px;top:12px;border-color:var(--tw);background:var(--tw);box-shadow:0 0 0 4px var(--tw-bg)}
+.tl .d{font-size:14px;font-weight:700;text-align:right;line-height:1.5;padding-top:4px}
+.tl .d small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.tl .e{font-size:15px;line-height:1.6;padding-top:3px}
+.tl .e .lv{margin-left:6px;vertical-align:1px}
+
+/* 豁免三欄 */
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.gc{padding:14px 16px;border-top:5px solid var(--c)}
+.gc h3{font-size:16px;color:var(--c);line-height:1.4}
+.gc p.sub{font-size:13px;color:var(--muted);margin-top:2px}
+.gc ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.gc li{font-size:14px;line-height:1.55;padding-left:12px;border-left:3px solid var(--line)}
+.gc li small{color:var(--muted)}
+.gok{--c:var(--ok)} .g232{--c:var(--acc)} .gno{--c:var(--bad)}
+.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.cnt div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.cnt b{display:block;font-size:22px;line-height:1.2}
+.cnt span{font-size:13px;color:var(--muted)}
+
+/* 標題對原文 */
+.vs{display:grid;gap:10px;margin-top:16px}
+.vr{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+.vr .h{background:var(--soft);padding:12px 14px;font-size:15px;font-weight:700;line-height:1.5}
+.vr .h small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.vr .o{padding:12px 16px;font-size:14.5px;line-height:1.65}
+.vr .o small{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+.vr .o q{font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;color:var(--muted);quotes:"“" "”"}
+
+/* 官方說法 */
+.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.cc{padding:12px 16px}
+.cc .top{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.cc p{font-size:14.5px;line-height:1.65}
+.cc p.chk{font-size:13px;color:var(--muted);margin-top:6px}
+
+/* 接下來 */
+.nx{display:grid;gap:8px;margin-top:16px}
+.nr{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.nr .d{font-weight:700;font-size:14.5px}
+.nr .d.u{color:var(--muted)}
+.nr .t{font-size:14.5px;line-height:1.6}
+.miss{margin-top:16px;background:var(--soft);border:1px dashed var(--muted);border-radius:12px;padding:12px 16px}
+.miss h3{font-size:15.5px}
+.miss ul{margin:6px 0 0;padding-left:1.2em;font-size:14.5px;display:grid;gap:4px}
+
+/* 來源 */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.stat b{display:block;font-size:clamp(19px,5vw,23px);line-height:1.25;white-space:nowrap}
+.stat span{display:block;font-size:13px;color:var(--muted)}
+.fn{margin-top:16px;padding:12px 16px}
+.fn ol{margin:0;padding-left:1.8em;display:grid;gap:7px;font-size:13.5px;line-height:1.6}
+.fn li .lv{margin-right:4px}
+.fn a{color:var(--acc);word-break:break-all}
+.foot{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.7}
+
+/* 新增：先搞懂背景與 17 項產品舉例 */
+.subh{margin-top:22px;font-size:16.5px;line-height:1.4}
+.bg-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.bgc{padding:14px 16px;display:grid;gap:8px;align-content:start}
+.bgc h3{font-size:16px;line-height:1.4}
+.bgc p{font-size:14.5px;line-height:1.65}
+.bgc ul{margin:0;padding-left:1.2em;display:grid;gap:5px;font-size:14px;line-height:1.55}
+.myth{margin-top:14px;background:var(--tw-bg);border:1px solid var(--tw);border-radius:12px;padding:12px 16px;font-size:14.5px;line-height:1.65}
+.myth h3{font-size:15.5px;color:var(--tw);margin-bottom:4px}
+.myth ul{margin:4px 0 0;padding-left:1.25em;display:grid;gap:5px}
+
+.tbl-wrap{margin-top:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.ctbl,.ptbl{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.55}
+.ctbl{min-width:540px}
+.ptbl{min-width:760px}
+.ctbl th,.ctbl td,.ptbl th,.ptbl td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ctbl thead th,.ptbl thead th{background:var(--soft);font-size:13px;font-weight:700;white-space:nowrap}
+.ctbl tbody tr:last-child td,.ptbl tbody tr:last-child td{border-bottom:none}
+.ptbl th.num,.ptbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ptbl td.num b{font-size:14.5px}
+.ptbl tr.grp td{background:var(--soft);font-weight:700;font-size:13.5px;color:var(--ink);padding:7px 11px}
+.ptbl .code{display:block;font-size:12px;color:var(--muted);font-family:Consolas,"Cascadia Mono",monospace}
+.ptbl .subv{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
+.ptbl .hi{color:var(--tw)}
+.ptbl .ok{color:var(--ok)}
+.ptbl .bad{color:var(--bad)}
+
+.chain{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.chain li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;box-shadow:var(--shadow)}
+.chain li .step{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.chain li .num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;flex-shrink:0}
+.chain li.now-step{border:2px solid var(--tw);background:var(--tw-bg)}
+.chain li.now-step .num{background:var(--tw)}
+.chain li b{display:block;font-size:15px;line-height:1.4;margin-bottom:4px}
+.chain li .src{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:12px;color:var(--muted)}
+
+.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.gloss div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.6}
+.gloss b{display:block;font-size:14.5px;margin-bottom:2px}
+
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.fc{padding:12px 14px;border-top:4px solid var(--c)}
+.fc h3{font-size:15px;color:var(--c);line-height:1.35}
+.fc p{font-size:13.5px;line-height:1.6;margin-top:5px}
+.fc .eq{margin-top:6px;background:var(--soft);border-radius:8px;padding:6px 9px;font-size:13px;font-weight:700}
+.f-now{--c:var(--s-old)} .f-prop{--c:var(--tw)} .f-alt{--c:var(--bad)}
+
+.assume{margin-top:14px;background:var(--mid-bg);border:1px dashed var(--mid);border-radius:12px;padding:11px 15px;font-size:14px;line-height:1.65}
+.assume b{color:var(--ink)}
+
+.pchart{margin-top:16px;padding:14px 16px;display:grid;gap:14px}
+.pr{display:grid;grid-template-columns:168px minmax(0,1fr);gap:12px;align-items:center}
+.pr .pn{font-size:14px;font-weight:700;line-height:1.4}
+.pr .pn small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.pr .bars{display:grid;gap:5px}
+.pr .br{display:grid;grid-template-columns:56px minmax(0,1fr) 48px;gap:8px;align-items:center;font-size:12.5px}
+.pr .br .lb{color:var(--muted);text-align:right;white-space:nowrap}
+.pr .br .tr{height:16px;background:var(--soft);border-radius:5px;overflow:hidden;position:relative}
+.pr .br .tr i{display:block;height:100%;border-radius:5px}
+.pr .br .tr i.c-now{background:var(--s-old)}
+.pr .br .tr i.c-prop{background:var(--s-new)}
+.pr .br .tr i.c-alt{background:var(--bad)}
+.pr .br .tr i.c-zero{background:var(--ok);min-width:4px}
+.pr .br .val{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll-hint{font-size:12.5px;color:var(--muted);margin-top:12px}
+
+@media (max-width:900px){
+  .ladder{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}
+  .g3,.cnt,.bg-cards,.chain,.f3{grid-template-columns:minmax(0,1fr)}
+  .cl,.gloss{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .ladder{grid-template-columns:minmax(0,1fr);row-gap:14px}
+  .ladder li.now{margin-top:6px}
+  .rr{grid-template-columns:64px minmax(0,1fr) 96px;gap:8px}
+  .rr .nm{font-size:13.5px}
+  .rr .v{font-size:13px}
+  .sr{grid-template-columns:minmax(0,1fr) 52px;row-gap:4px}
+  .sr .nm{grid-column:1 / -1}
+  .pr{grid-template-columns:minmax(0,1fr);gap:6px}
+  .pr .br{grid-template-columns:50px minmax(0,1fr) 46px;gap:6px}
+  .tl::before{left:7px}
+  .tl li{grid-template-columns:minmax(0,1fr);gap:2px;padding:6px 0 6px 28px}
+  .tl li::before{left:2px}
+  .tl li.big::before{left:0}
+  .tl .d{text-align:left}
+  .vr{grid-template-columns:minmax(0,1fr)}
+  .nr{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+/* ===== 共用追加樣式（301 那篇沒有、之後每篇都用）。init_template.py 會把這個檔併進 template\head.html ===== */
+
+/* 長引文自己一行 */
+.qline{display:block;margin-top:6px;font-family:Consolas,"Cascadia Mono",monospace;font-size:12.5px;line-height:1.6;color:var(--muted);quotes:"\201c" "\201d"}
+
+/* --- v2 結構：首屏四問、跳轉按鈕、收合的來源等級／名詞速查／原文 --- */
+.four{margin-top:14px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.four h2{font-size:17px}
+.four dl{margin:8px 0 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 12px}
+.four dt{font-size:13.5px;font-weight:800;color:var(--acc);padding-top:1px}
+.four dd{margin:0;font-size:15.5px;line-height:1.65}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.jump a{flex:1 1 220px;display:block;text-decoration:none;font-size:14.5px;font-weight:700;color:var(--acc);background:var(--acc-bg);border:1px solid var(--acc);border-radius:10px;padding:9px 12px}
+.legend-pop,.gloss-pop{margin-top:12px;font-size:13.5px}
+.legend-pop summary,.gloss-pop summary{cursor:pointer;color:var(--acc);font-weight:700}
+.legend-pop>div,.legend-pop>ul,.gloss-pop>dl{margin:8px 0 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.legend-pop>div,.legend-pop>ul{display:grid;gap:6px;list-style:none}
+.gloss-pop dl{display:grid;gap:6px}
+.gloss-pop dt{font-weight:700}
+.gloss-pop dd{margin:0 0 4px;color:var(--muted)}
+.oq{margin:6px 0 2px;font-size:13px}
+.oq summary{cursor:pointer;color:var(--muted);font-weight:600}
+.oq q{display:block;margin-top:6px;padding:8px 12px;background:var(--soft);border-left:3px solid var(--acc);border-radius:6px;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.6;color:var(--ink);quotes:"\201c" "\201d"}
+
+/* --- v3 圖像元件（2026-12-01）。顏色語意固定：綠＝准或已確認、黃＝附條件或延後、紅＝駁回或沒准、灰＝不在權限或媒體說法、藍＝中性數字 --- */
+
+/* 1 首屏：三個大數字＋進度條 */
+.hero3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.hero3 div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow)}
+.hero3 b{display:block;font-size:clamp(19px,5.6vw,28px);line-height:1.2}
+.hero3 span{display:block;font-size:12.5px;color:var(--muted);line-height:1.45}
+.hero3 .ok b{color:var(--ok)} .hero3 .mid b{color:var(--mid)} .hero3 .bad b{color:var(--bad)} .hero3 .num b{color:var(--acc)}
+.steps{display:flex;gap:4px;margin:10px 0 0;padding:0;list-style:none}
+.steps li{flex:1 1 0;min-width:0;font-size:11.5px;line-height:1.35;text-align:center;padding:6px 3px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.steps li b{display:block;font-size:12.5px}
+.steps li.done{background:var(--ok-bg);color:var(--ok)}
+.steps li.now{background:var(--tw);color:var(--card)}
+
+/* 2 範圍帶：把一段範圍（高度、金額、稅率區間）照比例切成幾段 */
+.band{margin-top:14px;padding:16px 16px 14px}
+.band .rowlab{font-size:13px;font-weight:700;margin:10px 0 4px}
+.band .rowlab:first-child{margin-top:0}
+.band .track{position:relative;display:flex;height:30px;border-radius:7px;overflow:hidden;background:var(--soft)}
+.band .seg{height:100%}
+.seg.ok{background:var(--ok)} .seg.mid{background:var(--mid)} .seg.bad{background:var(--bad)} .seg.ask{background:var(--b-add)} .seg.num{background:var(--b-net)}
+.seg.no{background:repeating-linear-gradient(45deg,var(--b-oth) 0 6px,transparent 6px 12px)}
+.band .ticks{position:relative;height:34px;font-size:11.5px;color:var(--muted)}
+.band .ticks span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
+.band .ticks span.low{top:17px}
+.band .ticks span:first-child{transform:none}
+.band .ticks span:last-child{transform:translateX(-100%)}
+.keyl{display:grid;gap:5px;margin-top:10px;font-size:13.5px}
+.keyl span{display:flex;gap:8px;align-items:baseline}
+.keyl i{flex:0 0 14px;height:12px;border-radius:3px;display:inline-block;transform:translateY(1px)}
+
+/* 3 單位圖：一格代表固定數量，量級差很多時用（橫條會細到看不見） */
+.units{margin-top:14px;padding:14px 16px;display:grid;gap:12px}
+.urow{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:start}
+.urow .nm{font-size:13.5px;font-weight:700;line-height:1.4}
+.urow .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:2px;max-width:560px}
+.cells i{aspect-ratio:1;border-radius:2px;background:var(--b-net)}
+.cells.plan i{background:var(--b-add)}
+.cells.real i{background:var(--b-oth)}
+.cells i.half{background:linear-gradient(90deg,var(--b-net) 50%,var(--soft) 50%)}
+.cells.plan i.half{background:linear-gradient(90deg,var(--b-add) 50%,var(--soft) 50%)}
+.cells.real i.half{background:linear-gradient(90deg,var(--b-oth) 50%,var(--soft) 50%)}
+
+/* 4 階梯圖＋時間尺：幾個期限各要做到多少、彼此隔多久 */
+.ms{margin-top:14px;padding:16px}
+.ms .bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;align-items:end;height:150px;border-bottom:2px solid var(--line)}
+.ms .bars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.ms .bars b{font-size:14px;margin-bottom:3px}
+.ms .bars i{display:block;background:var(--b-net);border-radius:6px 6px 0 0;min-height:4px}
+.ms .lab{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;text-align:center;font-size:12.5px;margin-top:6px}
+.ms .lab small{display:block;color:var(--muted);font-size:11.5px}
+.ruler{display:flex;margin-top:14px;font-size:11.5px;color:var(--muted);text-align:center}
+.ruler span{border-top:4px solid var(--b-add);padding-top:4px;min-width:0}
+.ruler span.wait{border-top-color:var(--mid)}
+
+/* 5 裁決列：一列一個爭點，中間的色塊是結果 */
+.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)} .chip.mid{background:var(--mid-bg);color:var(--mid)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)} .chip.out{background:var(--soft);color:var(--muted)}
+.rul{display:grid;gap:8px;margin-top:14px}
+.rul .r{display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(0,1.6fr);gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.rul .r .chip{justify-self:start}
+.rul .issue{font-size:14.5px;font-weight:700;line-height:1.4}
+.rul .issue small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.rul .why{font-size:13.5px;line-height:1.5;color:var(--muted)}
+
+/* 6 來源強度條：這篇有多少靠官方原文 */
+.srcbar{margin-top:14px;padding:14px 16px}
+.srcbar .track{display:flex;height:26px;border-radius:7px;overflow:hidden}
+.srcbar .track i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:var(--card);min-width:0;white-space:nowrap;overflow:hidden}
+.srcbar .track i.a{background:var(--ok)} .srcbar .track i.b{background:var(--acc)} .srcbar .track i.u{background:var(--tw)} .srcbar .track i.c{background:var(--mid)}
+
+@media (max-width:640px){
+  .four dl{grid-template-columns:minmax(0,1fr);gap:2px}
+  .four dd{margin-bottom:8px}
+  .hero3{grid-template-columns:minmax(0,1fr)}
+  .hero3 div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center}
+  .hero3 b{font-size:20px;line-height:1.25}
+  .steps li{font-size:10.5px}
+  .steps li b{font-size:11.5px}
+  .urow{grid-template-columns:minmax(0,1fr);gap:4px}
+  .rul .r{grid-template-columns:minmax(0,1fr);gap:4px}
+}
+/* 本篇追加 */
+/* 僅新增疊加條第 4 段（固定資本消耗）配色，沿用既定 CSS 變數 */
+.sr .bar .seg-dep{background:var(--b-add);color:var(--ink)}
+.backlink{margin:0 0 8px;font-size:14px}.backlink a{color:var(--acc);text-decoration:none}.backlink a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="backlink"><a href="../../category.html?cat=news-analysis">← 新聞解析</a></p>
+  <p class="kicker">新聞解析｜資料截至 2026-12-06 17:20（台灣時間）</p>
+  <h1>民間消費占比估跌破四成、受僱報酬占比探底：主要是分母長得快，官方附表怎麼讀</h1>
+
+  <div class="hero3" role="img" aria-label="三個核心數字（口徑不同、不可相加）：2026年民間消費占GDP預測38.43%（支出面名目）；2025年受僱人員報酬占GDP初步41.27%（所得面，官方取得數列最低）；2026年全年經濟成長預測13.28%（實質，分母擴張主因）">
+    <div class="mid"><b>38.43%</b><span>2026 民間消費占 GDP<br>預測，支出面名目</span></div>
+    <div class="num"><b>41.27%</b><span>2025 受僱報酬占 GDP<br>初步，官方數列最低</span></div>
+    <div class="num"><b>13.28%</b><span>2026 經濟成長預測<br>實質，分母擴張主因</span></div>
+  </div>
+  <p class="note">三個數字口徑不同（名目支出面占比、所得面占比、實質成長率），不可相加或直接比較。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></p>
+
+  <ol class="steps" aria-label="數字發布與驗證進度：2026-10-30 Q3概估14.36%（已完成）、2026-11-27 評審會與附表發布（已完成）、2026-11-30 薪資中位數發布（已完成）、2026-12-03至04 媒體解讀（現在）、約2026-12-17推估 央行理監事會、約2027-01-30推估 Q4概估">
+    <li class="done"><b>Q3 概估</b>10-30</li>
+    <li class="done"><b>評審會附表</b>11-27</li>
+    <li class="done"><b>薪資中位數</b>11-30</li>
+    <li class="now"><b>媒體解讀</b>12-03～04</li>
+    <li><b>央行理監事</b>12-17 推估</li>
+    <li><b>Q4 概估</b>1/30 推估</li>
+  </ol>
+
+  <div class="four">
+    <h2>先看結論</h2>
+    <dl>
+      <dt>之前已經知道的</dt>
+      <dd>主計總處 8/14 已把 2026 年成長率上修至 11.05%（預測）<sup><a href="#fn6">6</a></sup>；2024 年受僱人員報酬占 GDP 已降至 43.03%（11/27 修正數，8 月摘要版為 43.10%）<sup><a href="#fn2">2</a><a href="#fn3">3</a></sup>。</dd>
+      <dt>這次新增的</dt>
+      <dd>11/27 官方附表首次公布 2025 年 GDP 所得面初步數（受僱人員報酬 41.27%、營業盈餘 38.19%），以及 2026 年支出面預測（民間消費占比 38.43%、全年實質成長 13.28%）；12/3～12/4 媒體據此報導「消費占比跌破四成」與「報酬占比探底」<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn12">12</a><a href="#fn13">13</a></sup>。</dd>
+      <dt>還沒定的</dt>
+      <dd>2026 年第 4 季與全年仍是預測數，2025 年所得面為初步數、日後仍可能修正<sup><a href="#fn2">2</a></sup>；牽動 2027 年消費預測的普發現金版本（行政院編列 1 萬元 vs. 立法院三讀 2 萬元）尚未塵埃落定<sup><a href="#fn10">10</a><a href="#fn17">17</a></sup>。</dd>
+      <dt>下一個驗證點</dt>
+      <dd>約 2027-01-30（推估）主計總處公布 2026 年第 4 季概估與全年統計，確認全年成長 13.28% 與消費占比是否真的低於四成<sup><a href="#fn6">6</a></sup>；近期則先看約 12/17（推估）央行理監事會最新預測<sup><a href="#fn7">7</a></sup>。</dd>
+    </dl>
+  </div>
+
+  <nav class="jump">
+    <a href="#s1">看官方附表寫了什麼 ↓</a>
+    <a href="#s2">看標題與原文差在哪 ↓</a>
+    <a href="#s3">看圖表、薪資對照與時間線 ↓</a>
+  </nav>
+
+  <nav class="toc">
+    <a href="#s1">原文寫了什麼</a>
+    <a href="#s2">標題與原文差在哪</a>
+    <a href="#s3">規模與時間線</a>
+    <a href="#s4">各方說法</a>
+    <a href="#s5">對台灣的影響</a>
+    <a href="#s6">接下來看什麼</a>
+    <a href="#sources">來源與核對</a>
+  </nav>
+
+  <details class="legend-pop">
+    <summary>ⓘ 來源等級說明</summary>
+    <ul>
+      <li><span class="lv lvA">A</span> 當事機關或官方正式發布文件（新聞稿、附表、統計摘要、預算報告）。</li>
+      <li><span class="lv lvB">B</span> 兩個以上獨立來源查證一致。</li>
+      <li><span class="lv lvC">C</span> 單一媒體報導或轉述（同源新聞轉載不重複計算）。</li>
+      <li><span class="lv lvU">單方說法</span> 當事人、智庫學者或勞資代表的主張、評論與預測。</li>
+      <li><span class="rj">研究者推算</span> 依官方原始數字自行計算的比率、差額、年增率或拆解占比。</li>
+    </ul>
+  </details>
+</header>
+
+<section id="s1">
+  <h2 class="sec">原文寫了什麼：三個數字都在官方附表，新聞稿本文只談成長與貢獻</h2>
+  <p class="take">12/3～12/4 媒體熱議的三組數字，全部出自主計總處 11/27 公布的國民所得附表，並非媒體自行估算。但新聞稿主文談的是實質成長率與各部門貢獻——2026 年全年預測成長 13.28%、第 3 季初步成長 14.39%、2027 年預測 6.51%，主文並未出現「占 GDP 比重」字眼，也未對占比下降下結論。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></p>
+
+  <div class="card band" role="img" aria-label="受僱人員報酬占GDP歷年區間（以40%到50%為尺）：1998年至2024年連續官方數列落在43.03%至48.20%；2025年初步數41.27%，較前低43.03%再降1.76個百分點；1981年為48.61%，媒體稱1990年代初期曾達50%但官方原數未取得">
+    <div class="rowlab">1998～2024 年官方連續數列（民國 87～113 年）</div>
+    <div class="track">
+      <div class="seg" style="width:30.3%"></div><div class="seg num" style="width:51.7%"></div><div class="seg" style="width:18%"></div>
+    </div>
+    <div class="rowlab">2025 年初步數（民國 114 年）與未查證區間對照</div>
+    <div class="track">
+      <div class="seg" style="width:12.7%"></div><div class="seg mid" style="width:17.6%"></div><div class="seg ask" style="width:51.7%"></div><div class="seg no" style="width:18%"></div>
+    </div>
+    <div class="ticks">
+      <span style="left:0">40%</span>
+      <span class="low" style="left:12.7%">41.27%</span>
+      <span style="left:30.3%">43.03%</span>
+      <span class="low" style="left:82%">48.20%</span>
+      <span style="left:100%">50%</span>
+    </div>
+    <div class="keyl">
+      <span><i style="background:var(--b-net)"></i>43.03%～48.20%：1998（87 年）至 2024（113 年修正）官方連續數列區間</span>
+      <span><i style="background:var(--mid)"></i>41.27%～43.03%：2025（114 年初步）再降 1.76 個百分點，為取得數列最低</span>
+      <span><i style="background:var(--b-oth)"></i>48.20%～50%：高於 1998 年水準；官方摘要另列 1981 年 48.61%，1990 年代初期「曾 50%」僅媒體說法</span>
+    </div>
+  </div>
+  <p class="note">尺長 10 個百分點（40%～50%）：12.7%、17.6%、51.7%、18.0% 依各段百分點寬度除以 10 換算。<span class="rj">研究者推算</span><sup><a href="#fn2">2</a><a href="#fn3">3</a><a href="#fn12">12</a></sup></p>
+
+  <div class="g3">
+    <div class="card gc gok">
+      <h3>支出面：附表列占比，主文看成長</h3>
+      <p class="sub">來源：11/27 新聞稿主文與附表 3-2（名目）</p>
+      <ul>
+        <li><b>民間消費占 GDP</b>：2025 年（修正）<b>43.36%</b>、2026 年（預測）<b>38.43%</b>、2027 年（預測）<b>36.31%</b>。<sup><a href="#fn2">2</a></sup></li>
+        <li><b>商品及服務輸出占 GDP</b>：2025 年 73.49%、2026 年（預測）<b>89.57%</b>、2027 年（預測）<b>97.04%</b>。<sup><a href="#fn2">2</a></sup></li>
+        <li><b>全年成長預測（實質）</b>：2026 年 <b>13.28%</b>（較 8 月上修 2.23 個百分點，第 4 季 10.42%，每人 GDP 4 萬 6,767 美元，CPI +2.07%）；2027 年 <b>6.51%</b>（上修 0.47 個百分點，每人 GDP 5 萬 779 美元，CPI +1.96%）。<sup><a href="#fn1">1</a></sup></li>
+        <li><b>第 3 季初步統計</b>：實質 GDP 年增 <b>14.39%</b>（較 10 月概估 14.36% 多 0.03 個百分點）；資本形成（固定投資加存貨變動）貢獻 6.41 個百分點、國外淨需求（輸出減輸入）貢獻 4.84 個百分點、民間消費貢獻 2.35 個百分點。<sup><a href="#fn1">1</a></sup></li>
+      </ul>
+    </div>
+
+    <div class="card gc g232">
+      <h3>分配面：2025 年初步數</h3>
+      <p class="sub">來源：11/27 附表 7-1 與 7-3（當期價格）</p>
+      <ul>
+        <li><b>GDP 所得面合計</b>：28 兆 4,541 億元（28,454,064 百萬元，不含統計差異）。<sup><a href="#fn2">2</a></sup></li>
+        <li><b>受僱人員報酬</b>（發給受僱者的薪資、獎金與雇主負擔社保）：11 兆 7,440 億元，占 <b>41.27%</b>，較 2024 年修正數 43.03% 下降。<sup><a href="#fn2">2</a></sup></li>
+        <li><b>營業盈餘</b>（企業營運利潤與資產報酬等剩餘所得）：10 兆 8,674 億元，占 <b>38.19%</b>，超越 2021 年前高 35.94%。<sup><a href="#fn2">2</a></sup></li>
+        <li><b>固定資本消耗</b>（機器、廠房等折舊）：4 兆 5,732 億元，占 <b>16.07%</b>；<b>生產及進口稅淨額</b>：1 兆 2,695 億元，占 <b>4.46%</b>。<sup><a href="#fn2">2</a></sup></li>
+      </ul>
+    </div>
+
+    <div class="card gc gno">
+      <h3>新聞稿本文沒有寫的事</h3>
+      <p class="sub">核對 13 頁主文與 38 頁附表後的缺口</p>
+      <ul>
+        <li><b>沒寫「占 GDP 比重」</b>：主文摘要與內文全篇未出現「民間消費占 GDP 比重」或「跌破四成」字眼，比重只列在附表 3-2。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></li>
+        <li><b>沒下結構好壞的結論</b>：官方未把消費占比或報酬占比下降定性成好或壞。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></li>
+        <li><b>沒附分配面專文解釋</b>：主計總處官員對 41.27% 的說明目前僅見媒體轉述，官方原文本篇未查到。<sup><a href="#fn6">6</a><a href="#fn12">12</a></sup></li>
+        <li><b>沒有 2026 年所得面</b>：所得面統計每年只公布至前一年，2026 年報酬與盈餘占比預計要到 2027 年底才看得到。<sup><a href="#fn2">2</a></sup></li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 class="subh">2026 年第 3 季與前 3 季：誰拉動了 14.39% 的成長？</h3>
+  <div class="tbl-wrap">
+    <table class="ptbl">
+      <thead>
+        <tr>
+          <th>支出項目（實質口徑）</th>
+          <th class="num">2026 Q3 成長率</th>
+          <th class="num">2026 Q3 貢獻</th>
+          <th class="num">2026 前 3 季貢獻</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>實質 GDP 合計</b></td>
+          <td class="num hi"><b>14.39%</b></td>
+          <td class="num hi"><b>14.39 個百分點</b></td>
+          <td class="num hi"><b>14.36 個百分點</b></td>
+        </tr>
+        <tr>
+          <td><b>資本形成</b><span class="subv">固定投資（+20.12%）＋存貨變動</span></td>
+          <td class="num">26.74%</td>
+          <td class="num"><b>6.41 個百分點</b><span class="subv">固定投資占 4.96</span></td>
+          <td class="num">4.45 個百分點<span class="subv">固定投資占 3.51</span></td>
+        </tr>
+        <tr>
+          <td><b>國外淨需求</b><span class="subv">輸出（+21.65%）減輸入（+21.10%）</span></td>
+          <td class="num">—</td>
+          <td class="num"><b>4.84 個百分點</b></td>
+          <td class="num">6.99 個百分點</td>
+        </tr>
+        <tr>
+          <td><b>民間消費</b><span class="subv">國內 +4.85%、國外 +15.54%</span></td>
+          <td class="num">5.50%</td>
+          <td class="num"><b>2.35 個百分點</b></td>
+          <td class="num">2.36 個百分點</td>
+        </tr>
+        <tr>
+          <td><b>政府消費</b></td>
+          <td class="num">6.40%</td>
+          <td class="num">0.78 個百分點</td>
+          <td class="num">0.56 個百分點</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">來源：主計總處 11/27 新聞稿第 3～4 頁；2026 年 Q3 與前 3 季皆為初步統計數，Q1～Q2 為修正數。因四捨五入，各項貢獻加總與合計容有微小尾差。<sup><a href="#fn1">1</a></sup></p>
+
+  <h3 class="subh">關鍵官方原文（點開核對）</h3>
+  <details class="oq">
+    <summary>原文：主計總處 11/27 新聞稿第 3 頁，第 3 季民間消費（含國內外消費拆解）</summary>
+    <q>企業獲利表現亮眼，推升股市創高，就業市場亦持續改善，挹注家庭財富與所得，加上車市買氣回升及手機新品熱銷，第3季零售業及餐飲業營業額分別續增7.85％及3.91％；資通訊、休閒娛樂及交通運輸等相關消費持續增長，金融市場交易熱絡亦帶動證券、基金等手續費大幅成長；另跨境旅遊熱潮延續推升國人國外消費，併計各項並剔除來臺旅客消費影響及物價因素後，初步統計第3季民間消費實質成長5.50％，對經濟成長貢獻2.35個百分點；其中國人在國內消費實質成長4.85％，國人在國外消費實質成長15.54％。</q>
+  </details>
+  <details class="oq">
+    <summary>原文：主計總處 11/27 新聞稿第 3 頁，第 3 季輸出（明載產品價格上漲效應）</summary>
+    <q>受惠於人工智慧(AI)、高效能運算及雲端服務等應用商機持續擴展，加上消費性電子新品備貨需求升溫及產品價格上漲效應，第3季按美元計價商品出口年增44.63％(以新臺幣計價增55.40％)，三角貿易表現亦佳，併計經所有權調整之商品及服務，並剔除物價因素後，商品及服務輸出實質成長21.65％。</q>
+  </details>
+  <details class="oq">
+    <summary>原文：主計總處 11/27 新聞稿第 8 頁，115 與 116 年民間消費預測（明載普發現金）</summary>
+    <q>企業獲利表現亮眼，有利薪資調升及股利發放金額增加，推升家庭可支配所得，加上車市回溫，以及國人跨境旅遊熱潮延續，均支撐消費成長動能，惟近期金融市場波動劇烈，抵銷部分增幅，預測115年第4季民間消費實質成長2.98％，併計前3季，全年成長4.74％(下修0.02個百分點)；116年國內就業市場持續穩健，加上政府普發現金挹注消費動能，預測實質成長3.00％(上修0.19個百分點)。</q>
+  </details>
+  <details class="oq">
+    <summary>原文：主計總處 11/27 附表 3-2（附表-5）支出面構成比與附表 7-3（附表-16）所得面結構</summary>
+    <q>115年(f) 100.00 75.14 38.43 10.98 24.93 20.86 1.39 2.68 0.81 24.86 89.57 64.72</q>
+    <q>116年(f) 100.00 72.05 36.31 10.57 24.43 20.56 1.37 2.51 0.73 27.95 97.04 69.09</q>
+    <q>114年(p) 100.00 4.46 16.07 41.27 38.19</q>
+  </details>
+  <p class="note">附表 3-2 欄位依序為：GDP、國內需求、民間消費、政府消費、固定資本形成（小計、民間、公營、政府）、存貨變動、國外淨需求、輸出、輸入。附表 7-3 欄位依序為：GDP、生產及進口稅淨額、固定資本消耗、受僱人員報酬、營業盈餘。<sup><a href="#fn2">2</a></sup></p>
+
+  <details class="gloss-pop">
+    <summary>名詞速查（8 個關鍵名詞）</summary>
+    <dl>
+      <dt>名目與實質</dt>
+      <dd>名目金額按當年實際價格計算，包含漲跌價效果；實質成長率會剔除物價變動，反映真實數量的增減。民間消費占比是名目口徑，經濟成長率是實質口徑。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></dd>
+      <dt>支出面（GDP 支出法）</dt>
+      <dd>從「錢花到哪裡」計算 GDP，等於民間消費＋政府消費＋資本形成（固定投資＋存貨變動）＋國外淨需求（輸出減輸入）。<sup><a href="#fn2">2</a></sup></dd>
+      <dt>所得面（分配面）</dt>
+      <dd>從「產出變成誰的所得」拆解 GDP，分為生產及進口稅淨額、固定資本消耗、受僱人員報酬、營業盈餘四項。<sup><a href="#fn2">2</a></sup></dd>
+      <dt>受僱人員報酬</dt>
+      <dd>全國受僱者領到的薪資、獎金與雇主負擔的社會保險等「總額」，不是單一員工的平均薪資，與受僱人數及每人薪資兩者有關。<sup><a href="#fn2">2</a></sup></dd>
+      <dt>營業盈餘</dt>
+      <dd>GDP 所得面扣除稅淨額、固定資本消耗與受僱人員報酬後，歸屬生產單位與資本的盈餘項目（官方附表未細列獨資合夥之歸類細則，本文不另推論）。<sup><a href="#fn2">2</a></sup></dd>
+      <dt>固定資本消耗</dt>
+      <dd>廠房、機器設備在生產過程中損耗的折舊提列；資本密集產業擴廠越多，這一項的金額通常越高。<sup><a href="#fn2">2</a></sup></dd>
+      <dt>國外淨需求</dt>
+      <dd>商品及服務「輸出」減去「輸入」的差額，也就是貿易順差對 GDP 的淨額貢獻。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></dd>
+      <dt>初步數、修正數與預測數</dt>
+      <dd>附表標示 (p) 為初步統計、(r) 為依最新調查修正、(f) 為預測值。主計總處循例於每年 11 月修正前兩年統計，初步數與預測數日後都可能調整。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></dd>
+    </dl>
+  </details>
+</section>
+
+<section id="s2">
+  <h2 class="sec">標題與原文差在哪：數字多來自附表，但口徑、版本與解讀有 6 個落差</h2>
+  <p class="take">12/4 媒體報導的核心百分比都能在官方附表找到，並非憑空捏造；但標題省略了「預測」「初步」「名目含漲價」「兩套 GDP 分母不同」等前提，容易讓讀者誤判消費或薪資正在衰退。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a></sup></p>
+
+  <div class="vs">
+    <div class="vr">
+      <div class="h">「民間消費占 GDP 比重今年估跌破四成」<small>經濟日報／聯合報 12/4</small></div>
+      <div class="o"><small>核對官方附表</small>數字確實出自主計總處附表 3-2（2026 年 38.43%，算式 13,363,478 ÷ 34,774,954 ＝ 38.43%，並非媒體自己估計）。<span class="rj">研究者推算</span> 但這是<b>預測數</b>（2026 年第 4 季尚未結束），且新聞稿主文沒有「占 GDP 比重」或「跌破四成」字眼，那是媒體讀附表的說法。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn13">13</a></sup></div>
+    </div>
+
+    <div class="vr">
+      <div class="h">「AI 改寫經濟結構」<small>媒體解讀用語</small></div>
+      <div class="o"><small>核對官方主文</small>主計總處新聞稿把高速成長歸因於 AI、高效能運算與雲端商機帶動出口及設備投資，同時指出消費受企業獲利、就業等支撐；全文沒有「改寫經濟結構」的字眼，也沒有評價占比變動是好是壞。<sup><a href="#fn1">1</a></sup></div>
+    </div>
+
+    <div class="vr">
+      <div class="h">「受僱人員報酬占比探底、營業盈餘創高」<small>中央社 12/4</small></div>
+      <div class="o"><small>核對官方附表與版本差異</small>2025 年 41.27% 與 38.19% 與附表 7-3 一致，確實是取得之官方數列最低與最高。但有兩點容易漏看：① 2025 年是<b>初步數</b>，未來仍會修正；② 官方不同版本有微幅修訂，2024 年報酬占比在 8 月統計摘要為 43.10%、11/27 修正為 43.03%（2025 年消費占比亦由 43.30% 修正為 43.36%）。<sup><a href="#fn2">2</a><a href="#fn3">3</a><a href="#fn12">12</a></sup></div>
+    </div>
+
+    <div class="vr">
+      <div class="h">「1990 年代初期曾站在 50%」<small>中央社 12/4</small></div>
+      <div class="o"><small>核對官方歷年摘要</small>本篇取得的官方《國民所得統計摘要》僅列 1981 年（70 年）48.61%，以及 1998 年（87 年）48.20% 起的逐年數據，中間 1990 年代初期的官方年表未能取得。「曾站在 50%」目前僅為媒體說法。<sup><a href="#fn3">3</a><a href="#fn12">12</a></sup></div>
+    </div>
+
+    <div class="vr">
+      <div class="h">「中經院連賢明：2027 年經濟成長率估近 6%」<small>工商時報 12/4</small></div>
+      <div class="o"><small>核對時間與出處</small>5.97% 是中經院早在 10/16 就上修公布的預測（由 7 月 3.71% 上調），12/4 只是在論壇重述，並非 12 月新預測；中經院中文原稿未查到。另中經院英文網頁 11/11 評論所寫的 11.05%、6.04% 實為主計總處 8 月預測，並非中經院自己的數字。<sup><a href="#fn6">6</a><a href="#fn11">11</a><a href="#fn15">15</a><a href="#fn16">16</a></sup></div>
+    </div>
+
+    <div class="vr">
+      <div class="h">把「消費占比 43.36%」與「報酬占比 41.27%」放一起比<small>常見閱讀誤區</small></div>
+      <div class="o"><small>核對兩套 GDP 分母</small>2025 年支出面名目 GDP 為 28,824,931 百萬元（含統計差異），所得面（不含統計差異）為 28,454,064 百萬元，兩者差 370,867 百萬元（約 1.29%）。<span class="rj">研究者推算</span> 分母不同，這兩個占比不可相加，也不能畫在同一個 100% 圖表裡。<sup><a href="#fn2">2</a></sup></div>
+    </div>
+  </div>
+</section>
+
+<section id="s3">
+  <h2 class="sec">規模與時間線：消費與報酬總額都在成長，只是出口與企業盈餘跑更快</h2>
+  <p class="take">把分子和分母拆開看，就不會誤以為內需或薪資萎縮：2026 年民間消費實質預測仍長 4.74%（名目 +6.91%），2025 年受僱人員報酬總額也長 6.15%；占比下滑，是因為 AI 出口、價格效應與企業營業盈餘把分母拉大了兩成。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></p>
+
+  <h3 class="subh">1. 民間消費占名目 GDP 比重：2000 年逾五成五，2026 年預測 38.43%</h3>
+  <div class="card rates" role="img" aria-label="台灣民間消費占名目GDP比重：2000年55.24%、2007年53.81%、2013年53.98%、2019年52.42%、2021年44.96%、2024年修正47.00%、2025年修正43.36%、2026年預測38.43%、2027年預測36.31%">
+    <div class="rr"><div class="nm">2000 年</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>55.24%</b><small>實績（89 年）</small></div></div>
+    <div class="rr"><div class="nm">2007 年</div><div class="tr"><i class="net" style="width:97.4%"></i></div><div class="v"><b>53.81%</b><small>實績（96 年）</small></div></div>
+    <div class="rr"><div class="nm">2013 年</div><div class="tr"><i class="net" style="width:97.7%"></i></div><div class="v"><b>53.98%</b><small>實績（102 年）</small></div></div>
+    <div class="rr"><div class="nm">2019 年</div><div class="tr"><i class="net" style="width:94.9%"></i></div><div class="v"><b>52.42%</b><small>實績（108 年）</small></div></div>
+    <div class="rr"><div class="nm">2021 年</div><div class="tr"><i class="net" style="width:81.4%"></i></div><div class="v"><b>44.96%</b><small>實績（110 年）</small></div></div>
+    <div class="rr"><div class="nm">2024 年</div><div class="tr"><i class="net" style="width:85.1%"></i></div><div class="v"><b>47.00%</b><small>修正（113 年）</small></div></div>
+    <div class="rr"><div class="nm">2025 年</div><div class="tr"><i class="net" style="width:78.5%"></i></div><div class="v"><b>43.36%</b><small>修正（114 年）</small></div></div>
+    <div class="rr tw"><div class="nm">2026 預測</div><div class="tr"><i class="add" style="width:69.6%"></i></div><div class="v"><b>38.43%</b><small>預測（115 年）</small></div></div>
+    <div class="rr"><div class="nm">2027 預測</div><div class="tr"><i class="add" style="width:65.7%"></i></div><div class="v"><b>36.31%</b><small>預測（116 年）</small></div></div>
+    <div class="rkey">
+      <span><i style="background:var(--b-net)"></i>實績／修正數</span>
+      <span><i style="background:var(--b-add)"></i>官方預測數</span>
+    </div>
+  </div>
+  <p class="note">橫條寬度＝各年占比÷最大值 55.24%×100%。資料採主計總處 11/27 附表 3-2（2019～2027 年）與 8 月摘要表 3-3（2000～2013 年）。名目占比包含物價與出口產品漲價效果：官方指出第 3 季出口有「產品價格上漲效應」，2026 年名目 GDP 年增 20.64%、實質成長 13.28%，隱含價格上漲約 6.5%（官方附表 2 預測 GDP 平減指數漲 6.49%，其中輸出價格漲 18.62%）。<span class="rj">研究者推算</span> 另民間消費包含國人在國外消費（2026 Q3 實質 +15.54%），不等於純國內零售。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a></sup></p>
+
+  <h3 class="subh">2. GDP 所得面結構：受僱報酬占比緩降，2025 年營業盈餘跳升至 38.19%</h3>
+  <div class="card stk" role="img" aria-label="GDP所得面四項占比（不含統計差異）：1998年受僱報酬48.20%、營業盈餘33.31%、固定資本消耗11.20%、稅淨額7.29%；2007年45.08%、34.59%、14.98%、5.35%；2021年43.66%、35.94%、15.76%、4.64%；2024年修正43.03%、35.18%、16.77%、5.03%；2025年初步41.27%、38.19%、16.07%、4.46%">
+    <div class="sr"><div class="nm">1998（87 年）<small>實績</small></div><div class="bar"><i class="old" style="width:48.20%">48.2</i><i class="new" style="width:33.31%">33.3</i><i class="seg-dep" style="width:11.20%">11.2</i><i class="mfn" style="width:7.29%"></i></div><div class="tot">100%</div></div>
+    <div class="sr"><div class="nm">2007（96 年）<small>實績</small></div><div class="bar"><i class="old" style="width:45.08%">45.1</i><i class="new" style="width:34.59%">34.6</i><i class="seg-dep" style="width:14.98%">15.0</i><i class="mfn" style="width:5.35%"></i></div><div class="tot">100%</div></div>
+    <div class="sr"><div class="nm">2021（110 年）<small>實績，盈餘前高</small></div><div class="bar"><i class="old" style="width:43.66%">43.7</i><i class="new" style="width:35.94%">35.9</i><i class="seg-dep" style="width:15.76%">15.8</i><i class="mfn" style="width:4.64%"></i></div><div class="tot">100%</div></div>
+    <div class="sr"><div class="nm">2024（113 年）<small>修正，報酬前低</small></div><div class="bar"><i class="old" style="width:43.03%">43.0</i><i class="new" style="width:35.18%">35.2</i><i class="seg-dep" style="width:16.77%">16.8</i><i class="mfn" style="width:5.03%"></i></div><div class="tot">100%</div></div>
+    <div class="sr"><div class="nm">2025（114 年）<small>初步數</small></div><div class="bar"><i class="old" style="width:41.27%">41.3</i><i class="new" style="width:38.19%">38.2</i><i class="seg-dep" style="width:16.07%">16.1</i><i class="mfn" style="width:4.46%"></i></div><div class="tot">100%</div></div>
+    <div class="rkey">
+      <span><i style="background:var(--s-old)"></i>受僱人員報酬</span>
+      <span><i style="background:var(--s-new)"></i>營業盈餘</span>
+      <span><i style="background:var(--b-add)"></i>固定資本消耗（折舊）</span>
+      <span><i style="background:var(--s-mfn)"></i>生產及進口稅淨額（7.3%→4.5%）</span>
+    </div>
+  </div>
+  <p class="note">各段寬度即該項占所得面 GDP 百分比（最右灰色段為稅淨額，依序為 7.29%、5.35%、4.64%、5.03%、4.46%，因寬度小於 8% 不在條內標字）。本圖基底為「不含統計差異」的 GDP 所得面，與前一張支出面分母不同，不可合併比較。<sup><a href="#fn2">2</a><a href="#fn3">3</a></sup></p>
+
+  <h3 class="subh">3. 為什麼比重掉下來？拆開看「分子」與「分母」的增速</h3>
+  <div class="card rates" role="img" aria-label="2025年GDP所得面各項名目年增率：營業盈餘正20.15%、GDP所得面合計正10.66%、受僱人員報酬正6.15%">
+    <div class="rr tw"><div class="nm">營業盈餘</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>+20.15%</b><small>10.87 兆元（初步）</small></div></div>
+    <div class="rr"><div class="nm">所得面合計</div><div class="tr"><i class="add" style="width:52.9%"></i></div><div class="v"><b>+10.66%</b><small>28.45 兆元（初步）</small></div></div>
+    <div class="rr"><div class="nm">受僱報酬</div><div class="tr"><i class="oth" style="width:30.5%"></i></div><div class="v"><b>+6.15%</b><small>11.74 兆元（初步）</small></div></div>
+  </div>
+  <p class="note">橫條寬度＝各項年增率÷最大值 20.15%×100%，依附表 7-1 金額推算（與附表 7-2 官方所列增率完全相同）。<span class="rj">研究者推算</span> 2025 年受僱人員報酬總額仍增逾 6,805 億元（+6.15%），並非萎縮；只是營業盈餘跳增逾兩成（+20.15%），拉低了報酬占比。另固定資本消耗 +6.08%、生產及進口稅淨額 −1.87% 未畫入本圖。<sup><a href="#fn2">2</a></sup></p>
+
+  <div class="card rates" role="img" aria-label="2025年到2026年名目GDP預估增加5.95兆元的來源拆解：國外淨需求3.13兆元占52.5%、固定資本形成1.23兆元占20.7%、民間消費0.86兆元占14.5%、存貨變動0.44兆元占7.4%、政府消費0.29兆元占4.9%">
+    <div class="rr tw"><div class="nm">國外淨需求</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>+3.13 兆</b><small>占增加額 52.5%</small></div></div>
+    <div class="rr"><div class="nm">固定投資</div><div class="tr"><i class="net" style="width:39.3%"></i></div><div class="v"><b>+1.23 兆</b><small>占增加額 20.7%</small></div></div>
+    <div class="rr"><div class="nm">民間消費</div><div class="tr"><i class="add" style="width:27.6%"></i></div><div class="v"><b>+0.86 兆</b><small>占增加額 14.5%</small></div></div>
+    <div class="rr"><div class="nm">存貨變動</div><div class="tr"><i class="oth" style="width:14.1%"></i></div><div class="v"><b>+0.44 兆</b><small>占增加額 7.4%</small></div></div>
+    <div class="rr"><div class="nm">政府消費</div><div class="tr"><i class="oth" style="width:9.3%"></i></div><div class="v"><b>+0.29 兆</b><small>占增加額 4.9%</small></div></div>
+  </div>
+  <p class="note">橫條寬度＝各項增加額÷最大值 3,125,985 百萬元×100%，依附表 3-1 計算（2026 年為預測數）。<span class="rj">研究者推算</span> 名目 GDP 合計預估增加 5.95 兆元（+20.64%），其中輸出增加 9.96 兆元、輸入增加 6.84 兆元，兩者相抵得國外淨需求增加 3.13 兆元（不與進出口分項重複畫在同一張圖）。民間消費雖名目增加 0.86 兆元（+6.91%），但在新增 GDP 中只占 14.5%。<sup><a href="#fn2">2</a></sup></p>
+
+  <h3 class="subh">4. 薪資統計對照：每人薪資溫和成長，量級遠低於名目 GDP 增速</h3>
+  <div class="card rates" role="img" aria-label="2026年前3季名目GDP與受僱員工薪資年增率對照（不同口徑，僅示意量級）：前3季名目GDP約正20.81%、1至9月累計總薪資平均正4.54%、經常性薪資中位數正3.36%">
+    <div class="rr tw"><div class="nm">名目 GDP</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>+20.81%</b><small>前 3 季，推算</small></div></div>
+    <div class="rr"><div class="nm">總薪資平均</div><div class="tr"><i class="add" style="width:21.8%"></i></div><div class="v"><b>+4.54%</b><small>1～9 月，實質 +2.55%</small></div></div>
+    <div class="rr"><div class="nm">經常薪中位</div><div class="tr"><i class="oth" style="width:16.1%"></i></div><div class="v"><b>+3.36%</b><small>1～9 月，實質 +1.40%</small></div></div>
+  </div>
+  <p class="note">橫條寬度＝數值÷最大值 20.81%×100%；前 3 季名目 GDP 年增率依附表 3-1 各季金額推算。<span class="rj">研究者推算</span> <b>不同口徑，僅示意量級</b>：名目 GDP 衡量整體經濟產值（含企業盈餘、折舊與漲價），薪資統計則是工業及服務業本國籍全時受僱員工「每人」薪資（不含農林漁牧及政府機關），兩者定義不同，不可直接相減。另主計總處 11/30 公布 2025 全年本國籍全時員工總薪資中位數為 60.2 萬元（+2.80%、實質 +1.12%）、平均數 80.6 萬元（+3.88%、實質 +2.19%），低於平均數的員工比率為 68.11%。<sup><a href="#fn2">2</a><a href="#fn4">4</a><a href="#fn5">5</a></sup></p>
+
+  <h3 class="subh">5. 預測怎麼一路上修？2026 年連升五次，2027 年各機構看 5.8%～6.5%</h3>
+  <div class="card rates" role="img" aria-label="主計總處對2026年經濟成長率的五次預測：2025年11月3.54%、2026年2月7.71%、5月9.64%、8月11.05%、11月13.28%">
+    <div class="rr"><div class="nm">2025-11</div><div class="tr"><i class="add" style="width:26.7%"></i></div><div class="v"><b>3.54%</b><small>預測</small></div></div>
+    <div class="rr"><div class="nm">2026-02</div><div class="tr"><i class="add" style="width:58.1%"></i></div><div class="v"><b>7.71%</b><small>預測</small></div></div>
+    <div class="rr"><div class="nm">2026-05</div><div class="tr"><i class="add" style="width:72.6%"></i></div><div class="v"><b>9.64%</b><small>預測</small></div></div>
+    <div class="rr"><div class="nm">2026-08</div><div class="tr"><i class="add" style="width:83.2%"></i></div><div class="v"><b>11.05%</b><small>預測</small></div></div>
+    <div class="rr tw"><div class="nm">2026-11</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>13.28%</b><small>最新預測</small></div></div>
+  </div>
+  <p class="note">橫條寬度＝各次預測÷最大值 13.28%×100%。一年之間，主計總處對 2026 年的實質成長預測從 3.54% 一路上修至 13.28%，每次上修皆反映 AI 出口與投資超出原估。<sup><a href="#fn1">1</a><a href="#fn6">6</a></sup></p>
+
+  <div class="card rates" role="img" aria-label="各機構對2027年台灣經濟成長率預測：主計總處6.51%、台經院6.45%、中經院5.97%、央行5.82%">
+    <div class="rr tw"><div class="nm">主計總處</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>6.51%</b><small>11/27 官方預測</small></div></div>
+    <div class="rr"><div class="nm">台經院</div><div class="tr"><i class="oth" style="width:99.1%"></i></div><div class="v"><b>6.45%</b><small>11/09 預測，媒體</small></div></div>
+    <div class="rr"><div class="nm">中經院</div><div class="tr"><i class="oth" style="width:91.7%"></i></div><div class="v"><b>5.97%</b><small>10/16 預測，12/4 重述</small></div></div>
+    <div class="rr"><div class="nm">央行</div><div class="tr"><i class="add" style="width:89.4%"></i></div><div class="v"><b>5.82%</b><small>9 月官方預測</small></div></div>
+  </div>
+  <p class="note">橫條寬度＝各機構預測÷最大值 6.51%×100%，皆為預測數。央行數字為 9 月理監事會版本，尚未納入第 3 季最新統計；中經院（10/16 亦估 2026 年 12.16%）與台經院（11/09 亦估 2026 年 12.34%）為媒體轉述，中文原稿未查到。<sup><a href="#fn1">1</a><a href="#fn7">7</a><a href="#fn14">14</a><a href="#fn15">15</a><a href="#fn16">16</a></sup></p>
+
+  <h3 class="subh">6. 完整時間線：從 8 月上修、最低工資審議到 12 月媒體解讀</h3>
+  <ol class="tl">
+    <li class="us"><div class="d">2026-08-14</div><div class="e">主計總處預測 2026 年成長 11.05%、2027 年 6.04%；同月編製《國民所得統計摘要》列 2024 年報酬占比 43.10%、2025 年消費占比 43.30%（後來於 11/27 修正）。<span class="lv lvA">A</span><sup><a href="#fn3">3</a><a href="#fn6">6</a></sup></div></li>
+    <li class="us"><div class="d">2026-09</div><div class="e">央行第 3 季理監事會把 2026 年預測由 6 月 9.45% 上修至 11.48%，估 2027 年成長 5.82%、民間消費 +2.77%。<span class="lv lvA">A</span><sup><a href="#fn7">7</a></sup></div></li>
+    <li class="us"><div class="d">2026-09-24</div><div class="e">勞動部最低工資審議會決議 2027 年起月薪調升至 30,900 元（+4.745%）、時薪 205 元；新聞稿記錄勞資針對「經濟成長果實分享」與「產業 K 型化」交鋒。10/14 行政院網站公告核定。<span class="lv lvA">A</span><sup><a href="#fn8">8</a><a href="#fn9">9</a></sup></div></li>
+    <li class="tw"><div class="d">2026-10-16</div><div class="e">中經院上修 2026 年成長預測至 12.16%、2027 年至 5.97%（台北時報 10/17 報導）。<span class="lv lvC">C</span><sup><a href="#fn15">15</a></sup></div></li>
+    <li class="us"><div class="d">2026-10-27</div><div class="e">行政院長卓榮泰向立法院報告 116 年度總預算案，編列 2,357 億元普發現金每人 1 萬元，並調升軍公教待遇 4%。<span class="lv lvA">A</span><sup><a href="#fn10">10</a></sup></div></li>
+    <li class="us"><div class="d">2026-10-30</div><div class="e">主計總處發布 2026 年第 3 季概估成長率 14.36%。<span class="lv lvA">A</span><sup><a href="#fn6">6</a></sup></div></li>
+    <li class="tw"><div class="d">2026-11-09</div><div class="e">台經院上修 2026 年預測至 12.34%、2027 年 6.45%（公視報導）。<span class="lv lvC">C</span><sup><a href="#fn14">14</a></sup></div></li>
+    <li class="us"><div class="d">2026-11-11</div><div class="e">主計總處公布 9 月薪資統計（1～9 月累計總薪資平均 +4.54%、經常性薪資中位數 +3.36%）。同日中經院英文網頁刊出區域發展研究中心主任劉大年評論。<span class="lv lvA">A</span><span class="lv lvU">單方說法</span><sup><a href="#fn5">5</a><a href="#fn11">11</a></sup></div></li>
+    <li class="tw"><div class="d">2026-11-20</div><div class="e">立法院三讀通過普發現金 2 萬元的「全民共享經濟成果及穩定民生特別條例」（中央社報導）。<span class="lv lvC">C</span><sup><a href="#fn17">17</a></sup></div></li>
+    <li class="big"><div class="d">2026-11-27<small>16:00</small></div><div class="e"><b>主計總處評審會公布最新統計與附表</b>：第 3 季初步 14.39%、2026 全年預測 13.28%、2027 年 6.51%；附表首度列出 2025 年所得面（報酬 41.27%、盈餘 38.19%）與 2026 年消費占比預測 38.43%。<span class="lv lvA">A</span><sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></div></li>
+    <li class="us"><div class="d">2026-11-30</div><div class="e">主計總處公布 2025 全年本國籍全時員工總薪資中位數 60.2 萬元（+2.80%）、平均數 80.6 萬元（+3.88%）。<span class="lv lvA">A</span><sup><a href="#fn4">4</a></sup></div></li>
+    <li class="tw"><div class="d">2026-12-03～04</div><div class="e">台灣媒體陸續解讀 11/27 附表，聚焦消費占比估跌破四成、報酬占比探底、中經院論壇談 2027 年，以及政院回應普發 2 萬元。<span class="lv lvC">C</span><sup><a href="#fn12">12</a><a href="#fn13">13</a><a href="#fn16">16</a><a href="#fn17">17</a></sup></div></li>
+    <li class="fut"><div class="d">2026-12-06</div><div class="e">普發 2 萬元特別條例行政院副署決定期限（依中央社 12/4 報導推算）；截稿時結果未取得。<span class="lv lvC">C</span><sup><a href="#fn17">17</a></sup></div></li>
+    <li class="fut"><div class="d">2027-01-01</div><div class="e">行政院核定之最低工資 30,900 元、時薪 205 元正式生效。<span class="lv lvA">A</span><sup><a href="#fn9">9</a></sup></div></li>
+  </ol>
+</section>
+
+<section id="s4">
+  <h2 class="sec">各方說法：官方歸因「產業結構」，勞資與智庫聚焦「紅利有沒有外溢」</h2>
+  <p class="take">面對同一批數字，官方與產學勞資的切入點明顯不同：主計總處與央行從 AI 資本密集度與外需驅動解釋，政府政策語言強調「全民共享」，勞方與部分智庫評論則質疑企業獲利是否充分轉化為受僱者所得與廣泛消費信心。<sup><a href="#fn1">1</a><a href="#fn7">7</a><a href="#fn8">8</a><a href="#fn11">11</a><a href="#fn12">12</a></sup></p>
+
+  <div class="rul">
+    <div class="r">
+      <div class="issue">今年民間消費占 GDP 比重估跌破 4 成<small>經濟日報／聯合報 12/4</small></div>
+      <span class="chip ok">官方預測表</span>
+      <div class="why">附表 3-2 預測 2026 年為 38.43%，確實低於四成；但屬預測數，且新聞稿本文未提此詞。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn13">13</a></sup></div>
+    </div>
+    <div class="r">
+      <div class="issue">受僱人員報酬占比探底、營業盈餘創高<small>中央社 12/4</small></div>
+      <span class="chip ok">官方初步數</span>
+      <div class="why">附表 7-3 顯示 2025 年報酬 41.27% 為官方取得數列最低、盈餘 38.19% 創高；惟屬初步數，日後仍會修正。<sup><a href="#fn2">2</a><a href="#fn3">3</a><a href="#fn12">12</a></sup></div>
+    </div>
+    <div class="r">
+      <div class="issue">AI 改寫經濟結構<small>媒體概括用語</small></div>
+      <span class="chip mid">媒體概括</span>
+      <div class="why">官方將成長歸因於 AI 出口與投資，但新聞稿未用「改寫結構」結論，亦未定性好壞。<sup><a href="#fn1">1</a></sup></div>
+    </div>
+    <div class="r">
+      <div class="issue">占比下降等於消費變差、薪資沒漲<small>常見解讀誤會</small></div>
+      <span class="chip bad">不成立</span>
+      <div class="why">2026 年民間消費實質預測 +4.74%、2025 年受僱報酬總額 +6.15%；占比下降是因分母與營業盈餘成長更快。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></div>
+    </div>
+  </div>
+
+  <div class="cl">
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A 官方原文</span><b>主計總處（11/27 新聞稿）</b></div>
+      <p>全球 AI 基礎設施布建與算力需求帶動電子資通出口及設備投資，推升全年成長預測至 13.28%。民間消費則受企業獲利、股市熱絡、就業改善、車市回溫與跨境旅遊支撐，2026 年實質預測 +4.74%，2027 年納入普發現金挹注後預測 +3.00%。<sup><a href="#fn1">1</a></sup></p>
+      <p class="chk">核對：主文只說明各部門實質成長與貢獻，未對消費或報酬占比下評價。</p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvC">C 媒體轉述</span><b>主計總處綜合統計處處長蔡鈺泰</b></div>
+      <p>GDP 分配面與產業結構有關：服務業勞動投入多，2025 年報酬占比為 47.3%；製造業資本投入多，報酬占比為 32.7%，營業盈餘與折舊占比較高。AI 帶動電子資通產業高速成長，自然拉升營業盈餘占比；且企業盈餘也會透過股利流入家庭，只看報酬占比未必反映全貌。<sup><a href="#fn12">12</a></sup></p>
+      <p class="chk">核對：出自中央社 12/4 報導（中華日報同日轉載同一稿），官方原文本篇未查到；32.7% 與 47.3% 未在 11/27 附表出現。</p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A 官方原文</span><b>中央銀行（9 月理監事會參考資料）</b></div>
+      <p>AI 相關產品需求強勁，帶動出口與供應鏈投資，民間消費隨之擴張；2026 年上半年國外淨需求與資本形成分別貢獻 8.05 與 3.26 個百分點。預估 2027 年成長 5.82%，民間消費在企業調薪與股利、軍公教調薪、最低工資、免稅額調高與普發現金支撐下溫和成長 2.77%。<sup><a href="#fn7">7</a></sup></p>
+      <p class="chk">核對：央行亦把國外淨需求與投資視為主要驅動力，與主計總處方向一致；9 月預測尚未反映第 3 季新數。</p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A 官方原文</span><span class="lv lvC">C 媒體轉述</span><b>行政院（總預算報告與立院回應）</b></div>
+      <p>院長卓榮泰 10/27 報告總預算案時，以「公平分配」「讓 AI 紅利全民共享」為由，編列 2,357 億元普發現金每人 1 萬元及軍公教調薪 4%。面對立法院 11/20 三讀普發 2 萬元，中央社 12/4 轉述卓榮泰強調預算是政院編製、立院審議「不能亂了這個角色」，政院發言人指出 2 萬元需 4,700 億元，高於今年可動用歲計賸餘 857 億元。<sup><a href="#fn10">10</a><a href="#fn17">17</a></sup></p>
+      <p class="chk">核對：1 萬元普發見官方報告原文；2 萬元財源估算與 12/4 說法來自中央社報導，12/6 副署結果未取得。</p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A 官方紀錄</span><span class="lv lvU">單方說法</span><b>最低工資審議：勞方委員</b></div>
+      <p>近年民生物價持續上漲，基層及低所得勞工的實質薪資反而倒退，明顯感受生活壓力；今年經濟大幅成長，極力爭取經濟成長的果實必須合理與勞工分享。<sup><a href="#fn8">8</a></sup></p>
+      <p class="chk">核對：載於勞動部 9/24 官方新聞稿，反映分配面討論中「要求分享成長果實」的立場。</p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A 官方紀錄</span><span class="lv lvU">單方說法</span><b>最低工資審議：資方委員與學者</b></div>
+      <p>資方稱目前產業呈 K 型化，經濟成長主要來自少數 AI 及高科技產業，僱用絕大多數勞工的中小企業與部分傳產表現較差、甚至衰退，調薪應兼顧承受能力；學者代表則呼籲正視產業發展差異擴大趨勢。<sup><a href="#fn8">8</a></sup></p>
+      <p class="chk">核對：載於勞動部 9/24 官方新聞稿，與主計總處行業薪資分化數據方向相呼應。</p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvC">C 媒體轉述</span><span class="lv lvU">單方說法</span><b>中經院與台經院（預測與論壇）</b></div>
+      <p>中經院 10/16 預測 2026 年成長 12.16%、2027 年 5.97%，院長連賢明 12/4 重述 2027 年仍有機會維持 5%～6.5%，關鍵在資料中心興建與 AI 實際需求，並稱台灣呈現 K 型發展、資通訊出口占比逾八成、石化等傳產面臨裁員壓力。台經院 11/09 則估 2026 年 12.34%、2027 年 6.45%。<sup><a href="#fn14">14</a><a href="#fn15">15</a><a href="#fn16">16</a></sup></p>
+      <p class="chk">核對：兩家智庫皆僅取得媒體轉述。台北時報另轉述中經院稱 2026 年內需貢獻 55%、淨外需 45%，與主計總處前 3 季內需 7.37 對淨外需 6.99（約 51% 對 49%）略有差異。</p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvU">單方說法</span><b>中經院區域發展研究中心主任劉大年（11/11 評論）</b></div>
+      <p>2027 年面對高基期不能只依賴科技出口，要看出口成長能否有效帶動內需；若企業獲利上升卻未轉為員工所得改善，加上家庭面臨居住與生活費壓力，整體成長未必會轉成廣泛的消費信心，應關注實質薪資、工作品質與民間消費。<sup><a href="#fn11">11</a></sup></p>
+      <p class="chk">核對：刊於中經院英文網頁（標註來源為聯合報）；該頁所列 11.05%、6.04% 與主計總處 8 月預測相同，本文僅引論點。</p>
+    </div>
+  </div>
+
+  <details class="oq">
+    <summary>原文：勞動部 9/24 最低工資審議新聞稿（勞資雙方意見）</summary>
+    <q>勞方委員表示，最低工資旨在保障勞工基本生活，近年民生物價持續上漲，基層及低所得勞工的實質薪資反而倒退，明顯感受到生活壓力，另外，今年經濟成長率大幅成長，極力爭取經濟成長的果實必須合理與勞工分享；資方委員則提出數據表示，目前產業發展呈現K型化，經濟成長主要是來自於少數AI及高科技產業的貢獻，至於中小企業的發展沒那麼好、甚至部分傳產呈現衰退，僱用勞工人數占比卻是絕大多數，再加上面臨原物料成本增加、國際競爭及人力短缺等壓力，最低工資調整應兼顧不同產業承受能力。</q>
+  </details>
+  <details class="oq">
+    <summary>原文：中經院英文網頁 11/11（劉大年評論）</summary>
+    <q>Conversely, if corporate profits rise without corresponding improvements in employee income, while households continue to face pressure from housing and living expenses, overall economic growth may not translate into broad-based consumer confidence.</q>
+  </details>
+</section>
+
+<section id="s5">
+  <h2 class="sec">對台灣的影響：成長與調薪集中在電子資通與金融，內需與政策走向仍在分歧</h2>
+  <p class="take">從官方統計可以看到清楚的「冷熱不均」：製造業與電子零組件帶動產值與薪資雙升，金融業受惠交易熱絡，但住宿餐飲與部分服務業的產值與薪資增幅都在 2% 以下；政策上已核定最低工資調漲，普發現金版本則成年底焦點。<sup><a href="#fn1">1</a><a href="#fn4">4</a><a href="#fn5">5</a><a href="#fn9">9</a><a href="#fn10">10</a></sup></p>
+
+  <div class="g3">
+    <div class="card gc g232">
+      <h3>產業：AI 製造領跑，服務業內部分化</h3>
+      <p class="sub">2026 年第 3 季生產面初步統計</p>
+      <ul>
+        <li><b>製造業</b>：實質毛額年增 21.39%，單一產業就貢獻經濟成長 <b>8.52 個百分點</b>（資本設備進口年增 58.72%、半導體設備增 36.04%）。<sup><a href="#fn1">1</a></sup></li>
+        <li><b>批發零售與金融</b>：服務業整體 +10.85%（貢獻 5.86 個百分點），但主要靠批發及零售業 +21.77%（貢獻 2.63，AI 帶動批發業營業額增 57.85%）與金融及保險業 +18.96%（貢獻 1.26，官方將股市交易熱絡列為手續費與證券業營收因素之一）。<sup><a href="#fn1">1</a></sup></li>
+        <li><b>住宿餐飲落後</b>：住宿及餐飲業第 3 季實質毛額僅年增 <b>1.49%</b>（貢獻 0.04 個百分點）。<sup><a href="#fn1">1</a></sup></li>
+      </ul>
+    </div>
+
+    <div class="card gc gok">
+      <h3>內需：溫和擴張，但仰賴政策前提</h3>
+      <p class="sub">主計總處與央行對民間消費的評估</p>
+      <ul>
+        <li><b>主計總處</b>：預測民間消費 2026 年實質 +4.74%（第 4 季降至 +2.98%）、2027 年 <b>+3.00%</b>，明載「政府普發現金」挹注消費動能。<sup><a href="#fn1">1</a></sup></li>
+        <li><b>央行</b>：9 月預測 2027 年民間消費成長 <b>+2.77%</b>，理由包含企業調薪與股利、軍公教調薪、最低工資調升、綜所稅免稅額調高與普發現金。<sup><a href="#fn7">7</a></sup></li>
+        <li><b>出國消費占比提高</b>：2026 Q3 國人在國外消費實質 +15.54%，高於國內消費 +4.85%，消費成長有相當比例流向跨境旅遊。<sup><a href="#fn1">1</a></sup></li>
+      </ul>
+    </div>
+
+    <div class="card gc gno">
+      <h3>政策：工資定案，普發現金兩案拉鋸</h3>
+      <p class="sub">政府強調共享，未設定報酬占比目標</p>
+      <ul>
+        <li><b>最低工資（已核定）</b>：2027-01-01 起月薪 30,900 元（+4.745%）、時薪 205 元，預估逾 261 萬名勞工受惠（本國勞工占 84%）。<sup><a href="#fn9">9</a></sup></li>
+        <li><b>116 年度總預算案（審議中）</b>：行政院編列普發現金 2,357 億元（每人 1 萬元）、軍公教調薪 4%、中小微企業轉型升級 250 億元。<sup><a href="#fn10">10</a></sup></li>
+        <li><b>普發 2 萬元特別條例（爭議中）</b>：立法院 11/20 三讀通過，政院指需 4,700 億元、逾今年可動用歲計賸餘 857 億元；12/6 為決定是否副署期限，結果未取得。<sup><a href="#fn17">17</a></sup></li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 class="subh">行業薪資對照：電子零組件漲逾一成，住宿餐飲與不動產不到 2%</h3>
+  <div class="tbl-wrap">
+    <table class="ptbl">
+      <thead>
+        <tr>
+          <th>行業別（本國籍全時受僱員工）</th>
+          <th class="num">2025 全年總薪資中位數（年增）</th>
+          <th class="num">2026 1～9 月累計總薪資平均年增</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>工業及服務業全體</b></td>
+          <td class="num">60.2 萬元（+2.80%）</td>
+          <td class="num"><b>+4.54%</b></td>
+        </tr>
+        <tr>
+          <td><b>電子零組件製造業</b></td>
+          <td class="num ok"><b>107.7 萬元（+6.47%）</b></td>
+          <td class="num ok"><b>+11.35%</b></td>
+        </tr>
+        <tr>
+          <td><b>製造業（整體）</b></td>
+          <td class="num">67.1 萬元（+3.34%）</td>
+          <td class="num ok">+7.30%</td>
+        </tr>
+        <tr>
+          <td><b>金融及保險業</b></td>
+          <td class="num">114.3 萬元（+1.69%）</td>
+          <td class="num ok">+6.27%</td>
+        </tr>
+        <tr>
+          <td><b>批發及零售業</b></td>
+          <td class="num">54.5 萬元（+3.95%）</td>
+          <td class="num">+3.26%</td>
+        </tr>
+        <tr>
+          <td><b>其他服務業</b></td>
+          <td class="num">39.8 萬元（+3.19%）</td>
+          <td class="num bad">+1.78%</td>
+        </tr>
+        <tr>
+          <td><b>住宿及餐飲業</b></td>
+          <td class="num bad">47.6 萬元（+0.63%）</td>
+          <td class="num bad">+1.64%</td>
+        </tr>
+        <tr>
+          <td><b>不動產業</b></td>
+          <td class="num bad">54.5 萬元（+0.32%）</td>
+          <td class="num bad">+1.55%</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">來源：主計總處 11/30 全年總薪資中位數新聞稿表 2（2025 年）與 11/11 9 月薪資統計新聞稿第 3～4 頁（2026 年 1～9 月）。官方文件未設定調整「受僱人員報酬占比」的政策目標數字。部分媒體報導將本議題連結到個別台股公司，官方統計並無個股內容，本文不討論個股與股價。<sup><a href="#fn4">4</a><a href="#fn5">5</a><a href="#fn12">12</a><a href="#fn16">16</a></sup></p>
+</section>
+
+<section id="s6">
+  <h2 class="sec">接下來看什麼：6 個時間點，決定消費占比與分配爭議會不會改寫</h2>
+  <p class="take">目前「消費占比跌破四成」還是預測、「報酬占比 41.27%」還是初步數、普發現金也還沒定案；接下來一年內，這六個節點將逐一驗證現有判斷。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn6">6</a><a href="#fn17">17</a></sup></p>
+
+  <div class="nx">
+    <div class="nr">
+      <div class="d">約 2026-12-17<br>（推估）</div>
+      <div class="t"><b>央行第 4 季理監事會</b>（前三次分別於 3/19、6/18、9/17 召開，依季度第三個週四前後推估）。看央行對 2027 年成長（9 月估 5.82%）與民間消費（9 月估 2.77%）是否調整；<b>若下修消費預測，代表內需動能比主計總處預期更弱</b>。<sup><a href="#fn7">7</a></sup></div>
+    </div>
+    <div class="nr">
+      <div class="d u">2026-12 底前後<br>（日期未定）</div>
+      <div class="t"><b>普發 2 萬元法律程序與 116 年度總預算案三讀</b>。看行政院 12/6 對 2 萬元特別條例的副署決定，以及立法院最後通過 1 萬元、2 萬元或另作調整；<b>主計總處 2027 年消費 +3.00% 預測已納入普發現金，若方案延宕或生變，明年內需預測須重估</b>。<sup><a href="#fn1">1</a><a href="#fn10">10</a><a href="#fn17">17</a></sup></div>
+    </div>
+    <div class="nr">
+      <div class="d">2027-01-01</div>
+      <div class="t"><b>最低工資 30,900 元正式生效</b>（本篇唯一已確定日期的官方政策）。後續觀察能否拉動住宿餐飲、零售等低薪行業的經常性薪資增幅。<sup><a href="#fn9">9</a></sup></div>
+    </div>
+    <div class="nr">
+      <div class="d">約 2027-01-30<br>（推估）</div>
+      <div class="t"><b>主計總處 2026 年 Q4 概估與全年初步統計</b>（上一年為 1/30 概估、2/13 評審會，約 2027-02 中旬更新 2027 年預測）。看 Q4 是否達 10.42%、全年是否維持 13.28%；<b>若全年實質消費低於 4.74%，代表內需轉弱；若消費占比回到 40% 以上但實質消費未變強，則主要是出口或價格下修縮減 GDP 分母</b>。<sup><a href="#fn1">1</a><a href="#fn6">6</a></sup></div>
+    </div>
+    <div class="nr">
+      <div class="d">每月 10 日前後<br>（推估）</div>
+      <div class="t"><b>主計總處月度薪資統計</b>（前次為 11/11 發布 9 月數）。看累計總薪資平均（現 +4.54%）與服務業薪資是否追上；<b>若總薪資增幅明顯加速，代表「所得沒跟上經濟成長」的判斷需要修正</b>。<sup><a href="#fn5">5</a></sup></div>
+    </div>
+    <div class="nr">
+      <div class="d">約 2027-11 底<br>（推估）</div>
+      <div class="t"><b>主計總處公布 2026 年 GDP 所得面與 2025 年修正數</b>（循例於隔年 11 月評審會附表發布）。看 2025 年 41.27% 是否上修、2026 年是否續探低；<b>若報酬占比回升至 43% 以上，「占比探底」的判斷即須改寫</b>。<sup><a href="#fn2">2</a></sup></div>
+    </div>
+  </div>
+
+  <div class="miss">
+    <h3>這篇沒涵蓋的</h3>
+    <ul>
+      <li>主計總處針對 GDP 分配面變化的官方新聞稿或書面說明原文（本篇僅取得媒體轉述）</li>
+      <li>1990 年代初期受僱人員報酬占比的官方完整年表（本篇僅取得民國 70 年與 87～114 年官方數據）</li>
+      <li>台灣與美國、日本、南韓及 OECD 國家的受僱報酬占比國際比較（未取得原始比較文件）</li>
+      <li>國發會針對「民間消費占比下降」的專門評估（已查閱之 3 月業務報告未討論占比）</li>
+      <li>中經院與台經院經濟預測的中文新聞稿原文（僅取得媒體報導與中經院英文評論頁）</li>
+      <li>普發 2 萬元特別條例於 2026-12-06 的行政院最終副署結果</li>
+      <li>個別上市櫃公司受惠清單、獲利預估與台股指數走勢</li>
+    </ul>
+  </div>
+</section>
+
+<section id="sources">
+  <h2 class="sec">來源與核對</h2>
+  <p class="trial"><b>這篇怎麼寫的：</b>本文將 12/3～12/4 媒體對台灣經濟結構的三組說法，逐項核對回主計總處 11/27 國民所得新聞稿與附表、歷年統計摘要、薪資統計、央行理監事會參考資料、勞動部與行政院官方文件；引用的官方原文均逐字比對，自行換算的占比、差額、年增率與圖表比例均標註「研究者推算」。本文不討論個別公司與股價。</p>
+
+  <div class="card srcbar" role="img" aria-label="註腳17則：A官方原文10則占58.8%、單方說法1則占5.9%、C單一媒體6則占35.3%">
+    <div class="track">
+      <i class="a" style="width:58.8%">官方原文 10</i><i class="u" style="width:5.9%">1</i><i class="c" style="width:35.3%">媒體 6</i>
+    </div>
+    <div class="keyl">
+      <span><i style="background:var(--ok)"></i>A 當事機關官方原文：10 則（58.8%）</span>
+      <span><i style="background:var(--tw)"></i>單方說法（智庫學者評論原文）：1 則（5.9%）</span>
+      <span><i style="background:var(--mid)"></i>C 單一媒體報導或轉述：6 則（35.3%）</span>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>17 則</b><span>文末註腳總數</span></div>
+    <div class="stat"><b>10 則</b><span>標 A 的官方原始文件</span></div>
+    <div class="stat"><b>8 處</b><span>可點開的官方原文引句，逐字核對</span></div>
+    <div class="stat"><b>10 張</b><span>含真實數字之視覺圖表</span></div>
+  </div>
+
+  <div class="card fn">
+    <ol>
+      <li id="fn1"><span class="lv lvA">A</span>行政院主計總處，〈國民所得統計及國內經濟情勢展望〉新聞稿（13 頁），2026-11-27，<a href="https://ws.dgbas.gov.tw/001/Upload/463/relfile/10980/236908/news11511.pdf">ws.dgbas.gov.tw/…/news11511.pdf</a>。</li>
+      <li id="fn2"><span class="lv lvA">A</span>行政院主計總處，〈國民所得統計及國內經濟情勢展望〉新聞稿含附表（38 頁；表 1-1、表 2、表 3-1、表 3-2、表 7-1、表 7-2、表 7-3），2026-11-27，<a href="https://ws.dgbas.gov.tw/001/Upload/463/relfile/10980/236908/newstotal11511.pdf">ws.dgbas.gov.tw/…/newstotal11511.pdf</a>。</li>
+      <li id="fn3"><span class="lv lvA">A</span>行政院主計總處，〈國民所得統計摘要（民國 40～114 年）〉（表 3-3、表 7-1、表 7-2），2026-08 編製，<a href="https://ws.dgbas.gov.tw/001/Upload/463/ebook/ebook_378510/pdf/full.pdf">ws.dgbas.gov.tw/…/ebook_378510/pdf/full.pdf</a>。</li>
+      <li id="fn4"><span class="lv lvA">A</span>行政院主計總處，〈114 年工業及服務業受僱員工全年總薪資中位數及分布統計結果〉新聞稿，2026-11-30，<a href="https://ws.dgbas.gov.tw/001/Upload/463/relfile/10980/236912/114%E5%B9%B4%E5%8F%97%E5%83%B1%E5%93%A1%E5%B7%A5%E8%96%AA%E8%B3%87%E4%B8%AD%E4%BD%8D%E6%95%B8%E7%B5%B1%E8%A8%88%E7%B5%90%E6%9E%9C%E6%96%B0%E8%81%9E%E7%A8%BF.pdf">ws.dgbas.gov.tw/…/114年受僱員工薪資中位數統計結果新聞稿.pdf</a>。</li>
+      <li id="fn5"><span class="lv lvA">A</span>行政院主計總處，〈115 年 9 月工業及服務業薪資統計結果〉新聞稿，2026-11-11，<a href="https://ws.dgbas.gov.tw/001/Upload/463/relfile/10980/236856/%E8%96%AA%E8%B3%87%E5%8F%8A%E7%94%9F%E7%94%A2%E5%8A%9B%E7%B5%B1%E8%A8%88%E6%96%B0%E8%81%9E%E7%A8%BF11509.pdf">ws.dgbas.gov.tw/…/薪資及生產力統計新聞稿11509.pdf</a>。</li>
+      <li id="fn6"><span class="lv lvA">A</span>行政院主計總處，〈國民所得新聞稿列表〉（2025-11 至 2026-11 歷次預測與概估標題），2026-12-04 更新，<a href="https://www.stat.gov.tw/News.aspx?n=2677&amp;sms=10980">stat.gov.tw/News.aspx?n=2677&amp;sms=10980</a>。</li>
+      <li id="fn7"><span class="lv lvA">A</span>中央銀行，〈115 年 9 月央行理監事會後記者會參考資料：國內經濟及通膨展望〉，2026-09，<a href="https://www.cbc.gov.tw/dl-227598-390cb96431984af7b11c073e02de56ba.html">cbc.gov.tw/dl-227598-…html</a>。</li>
+      <li id="fn8"><span class="lv lvA">A</span>勞動部，〈最低工資連 11 漲！審議會決定自 116 年 1 月 1 日起，每月最低工資調升至 30,900 元，每小時最低工資調升至 205 元〉新聞稿，2026-09-24，<a href="https://www.mol.gov.tw/1607/1632/1633/99195/">mol.gov.tw/1607/1632/1633/99195/</a>。</li>
+      <li id="fn9"><span class="lv lvA">A</span>行政院網站轉載勞動部，〈最低工資，連 11 年調升〉，2026-10-14，<a href="https://www.ey.gov.tw/Page/5A8A0CB5B41DA11E/f64a5c43-ba27-48fe-8827-150818b8b1b7">ey.gov.tw/Page/…/f64a5c43-…</a>。</li>
+      <li id="fn10"><span class="lv lvA">A</span>行政院院長卓榮泰，〈116 年度中央政府總預算案報告〉（立法院第 11 屆第 6 會期），2026-10-27，<a href="https://www.ey.gov.tw/File/A0B45FA19590C3E1/e1494112-5f03-49be-b28f-1589c94b2a18?A=C">ey.gov.tw/File/…/e1494112-…</a>。</li>
+      <li id="fn11"><span class="lv lvU">單方說法</span>中華經濟研究院英文網站（劉大年評論），〈Taiwan’s 2027 Economic Growth Forecast at 6.04% as High Base Prompts Push to Strengthen Domestic Demand and Broaden Benefits〉，2026-11-11，<a href="https://www.cier.edu.tw/en/institution-en/33712/">cier.edu.tw/en/institution-en/33712/</a>。頁內 11.05%、6.04% 與主計總處 8 月預測相同，本文僅引論點。</li>
+      <li id="fn12"><span class="lv lvC">C</span>聯合新聞網（轉載中央社稿），〈GDP分配兩樣情 受僱人員報酬占比探底、營業盈餘創高〉，2026-12-04 17:02，<a href="https://udn.com/news/story/7238/9920619">udn.com/news/story/7238/9920619</a>。中華日報同日轉載同一則中央社稿，不另計獨立來源；內文提及個別公司段落未引用。</li>
+      <li id="fn13"><span class="lv lvC">C</span>經濟日報，〈民間消費占GDP比重 直直落〉，2026-12-04 02:52，<a href="https://udn.com/news/story/7238/9919089">udn.com/news/story/7238/9919089</a>。聯合報同日另有同記者相關報導〈內消外長…GDP民間消費占比 明年降至36%〉，<a href="https://udn.com/news/story/7238/9918972">udn.com/news/story/7238/9918972</a>。</li>
+      <li id="fn14"><span class="lv lvC">C</span>公視新聞網，〈台經院上修今年經濟成長率至12.34% 2027年預估6.45%〉，2026-11-09，<a href="https://news.pts.org.tw/article/834926">news.pts.org.tw/article/834926</a>。</li>
+      <li id="fn15"><span class="lv lvC">C</span>台北時報（Taipei Times），〈Economic growth to be highest in 39 years: CIER〉，2026-10-17，<a href="https://www.taipeitimes.com/News/front/archives/2026/10/17/2003866111">taipeitimes.com/…/2003866111</a>。轉述中經院 10/16 預測簡報。</li>
+      <li id="fn16"><span class="lv lvC">C</span>工商時報（旺得富），〈2027年經濟成長率估近6% 中經院連賢明：資料中心投資成關鍵〉，2026-12-04，<a href="https://wantrich.chinatimes.com/news/20261204900190-420501">wantrich.chinatimes.com/news/20261204900190-420501</a>。內文提及個別公司句子未引用。</li>
+      <li id="fn17"><span class="lv lvC">C</span>中央社，〈普發2萬 卓榮泰：預算是政院編製立院審議角色不能亂〉，2026-12-04，<a href="https://cna.com.tw/news/aipl/202612040034.aspx">cna.com.tw/news/aipl/202612040034.aspx</a>。</li>
+    </ol>
+  </div>
+  <p class="foot">本文所引官方統計以主計總處 2026-11-27 修正與初步版本為準；媒體報導僅用於對照標題說法與轉述來源並附原連結。這頁是資訊整理，不是投資建議。</p>
+</section>
+
+</div>
+</body>
+</html>
