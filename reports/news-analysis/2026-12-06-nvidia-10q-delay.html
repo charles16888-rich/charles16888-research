@@ -1,0 +1,994 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>輝達延交季報解析</title>
+<style>
+:root{
+  --bg:#f5f6f8; --card:#ffffff; --ink:#1b2230; --muted:#5a6577; --line:#dfe3ea; --soft:#eef1f5;
+  --acc:#1a5fd0; --acc-bg:#e1ecfd;
+  --tw:#c2410c; --tw-bg:#fdecdb;
+  --ok:#14804a; --ok-bg:#dcf3e6;
+  --mid:#a86b00; --mid-bg:#fbefd4;
+  --bad:#c0392b; --bad-bg:#fbe3df;
+  --b-net:#1a5fd0; --b-add:#8fb3ef; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#1a5fd0; --s-new:#c2410c;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+    --acc:#86b4ff; --acc-bg:#172a4b;
+    --tw:#ffa06b; --tw-bg:#3e2815;
+    --ok:#4cc586; --ok-bg:#12341f;
+    --mid:#e8ab3c; --mid-bg:#3a2c0c;
+    --bad:#ff7b6e; --bad-bg:#3d1a16;
+    --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+    --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+  --acc:#86b4ff; --acc-bg:#172a4b;
+  --tw:#ffa06b; --tw-bg:#3e2815;
+  --ok:#4cc586; --ok-bg:#12341f;
+  --mid:#e8ab3c; --mid-bg:#3a2c0c;
+  --bad:#ff7b6e; --bad-bg:#3d1a16;
+  --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;overflow-wrap:anywhere}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 64px}
+h1,h2,h3,h4,p{margin:0}
+sup{font-size:.7em;line-height:0}
+sup a{color:var(--acc);text-decoration:none;padding:0 1px}
+sup a + a::before{content:",";color:var(--muted);padding-right:1px}
+.kicker{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.03em}
+h1{font-size:clamp(23px,3.3vw,33px);line-height:1.32;margin-top:4px}
+.trial{margin-top:12px;font-size:14px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
+.trial b{color:var(--ink)}
+.three{margin-top:16px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.three h2{font-size:17px}
+.three ol{margin:8px 0 0;padding-left:1.4em;display:grid;gap:8px;font-size:16px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:14px;align-items:center;font-size:13px;color:var(--muted)}
+.lv{display:inline-flex;align-items:center;font-size:12px;font-weight:700;border-radius:6px;padding:0 7px;line-height:1.7;white-space:nowrap}
+.lvA{color:var(--ok);background:var(--ok-bg)}
+.lvB{color:var(--acc);background:var(--acc-bg)}
+.lvC{color:var(--mid);background:var(--mid-bg)}
+.lvU{color:var(--tw);background:var(--tw-bg)}
+.rj{background:var(--mid-bg);border-radius:4px;padding:0 4px;font-size:.92em;white-space:nowrap}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.toc a{font-size:13.5px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:3px 11px}
+
+section{margin-top:42px}
+h2.sec{font-size:clamp(20px,2.4vw,24px);line-height:1.35}
+.take{margin-top:8px;font-size:16px;max-width:54em}
+.note{margin-top:10px;font-size:13.5px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+
+/* 進度 */
+.ladder{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.ladder li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 10px 12px;font-size:13px;line-height:1.5}
+.ladder li b{display:block;font-size:14.5px;line-height:1.35;margin-bottom:3px}
+.ladder li span{color:var(--muted)}
+.ladder li.done{border-top:5px solid var(--ok)}
+.ladder li.now{border:2px solid var(--tw);border-top-width:5px;background:var(--tw-bg)}
+.ladder li.now::before{content:"現在在這";position:absolute;top:-13px;left:8px;background:var(--tw);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:0 8px;line-height:1.8}
+.ladder li.next{border-top:5px dashed var(--line)}
+
+/* 稅率比較 */
+.rates{margin-top:16px;padding:14px 16px}
+.rr{display:grid;grid-template-columns:92px minmax(0,1fr) 128px;gap:10px;align-items:center;padding:4px 0}
+.rr .nm{font-size:14.5px;font-weight:700;text-align:right}
+.rr.tw .nm{color:var(--tw)}
+.rr .tr{position:relative;height:24px;background:var(--soft);border-radius:6px;overflow:hidden}
+.rr .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.rr .tr i.net{background:var(--b-net)}
+.rr .tr i.add{background:var(--b-add)}
+.rr .tr i.oth{background:var(--b-oth)}
+.rr.tw .tr{outline:2px solid var(--tw);outline-offset:1px}
+.rr .v{font-size:14px;line-height:1.35}
+.rr .v b{font-size:15.5px}
+.rr .v small{display:block;color:var(--muted);font-size:12px}
+.rkey{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13.5px}
+.rkey span{display:inline-flex;align-items:center;gap:6px}
+.rkey i{width:14px;height:12px;border-radius:3px;display:inline-block}
+
+/* 不疊加的算法 */
+.stk{margin-top:16px;padding:14px 16px;display:grid;gap:10px}
+.sr{display:grid;grid-template-columns:150px minmax(0,1fr) 58px;gap:10px;align-items:center}
+.sr .nm{font-size:14px;line-height:1.4;font-weight:700}
+.sr .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.sr .bar{display:flex;height:30px;border-radius:6px;overflow:hidden;background:var(--soft)}
+.sr .bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;min-width:0}
+.sr .bar .mfn{background:var(--s-mfn)}
+.sr .bar .old{background:var(--s-old)}
+.sr .bar .new{background:var(--s-new)}
+.sr .tot{font-size:18px;font-weight:800;text-align:right}
+
+/* 時間線 */
+.tl{list-style:none;margin:16px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:131px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl li{position:relative;display:grid;grid-template-columns:118px minmax(0,1fr);gap:28px;padding:6px 0}
+.tl li::before{content:"";position:absolute;left:126px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--muted)}
+.tl li.us::before{border-color:var(--acc);background:var(--acc)}
+.tl li.tw::before{border-color:var(--tw);background:var(--tw)}
+.tl li.fut::before{border-style:dashed;background:var(--card)}
+.tl li.big::before{width:16px;height:16px;left:124px;top:12px;border-color:var(--tw);background:var(--tw);box-shadow:0 0 0 4px var(--tw-bg)}
+.tl .d{font-size:14px;font-weight:700;text-align:right;line-height:1.5;padding-top:4px}
+.tl .d small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.tl .e{font-size:15px;line-height:1.6;padding-top:3px}
+.tl .e .lv{margin-left:6px;vertical-align:1px}
+
+/* 豁免三欄 */
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.gc{padding:14px 16px;border-top:5px solid var(--c)}
+.gc h3{font-size:16px;color:var(--c);line-height:1.4}
+.gc p.sub{font-size:13px;color:var(--muted);margin-top:2px}
+.gc ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.gc li{font-size:14px;line-height:1.55;padding-left:12px;border-left:3px solid var(--line)}
+.gc li small{color:var(--muted)}
+.gok{--c:var(--ok)} .g232{--c:var(--acc)} .gno{--c:var(--bad)}
+.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.cnt div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.cnt b{display:block;font-size:22px;line-height:1.2}
+.cnt span{font-size:13px;color:var(--muted)}
+
+/* 標題對原文 */
+.vs{display:grid;gap:10px;margin-top:16px}
+.vr{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+.vr .h{background:var(--soft);padding:12px 14px;font-size:15px;font-weight:700;line-height:1.5}
+.vr .h small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.vr .o{padding:12px 16px;font-size:14.5px;line-height:1.65}
+.vr .o small{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+.vr .o q{font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;color:var(--muted);quotes:"“" "”"}
+
+/* 官方說法 */
+.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.cc{padding:12px 16px}
+.cc .top{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.cc p{font-size:14.5px;line-height:1.65}
+.cc p.chk{font-size:13px;color:var(--muted);margin-top:6px}
+
+/* 接下來 */
+.nx{display:grid;gap:8px;margin-top:16px}
+.nr{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.nr .d{font-weight:700;font-size:14.5px}
+.nr .d.u{color:var(--muted)}
+.nr .t{font-size:14.5px;line-height:1.6}
+.miss{margin-top:16px;background:var(--soft);border:1px dashed var(--muted);border-radius:12px;padding:12px 16px}
+.miss h3{font-size:15.5px}
+.miss ul{margin:6px 0 0;padding-left:1.2em;font-size:14.5px;display:grid;gap:4px}
+
+/* 來源 */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.stat b{display:block;font-size:clamp(19px,5vw,23px);line-height:1.25;white-space:nowrap}
+.stat span{display:block;font-size:13px;color:var(--muted)}
+.fn{margin-top:16px;padding:12px 16px}
+.fn ol{margin:0;padding-left:1.8em;display:grid;gap:7px;font-size:13.5px;line-height:1.6}
+.fn li .lv{margin-right:4px}
+.fn a{color:var(--acc);word-break:break-all}
+.foot{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.7}
+
+/* 新增：先搞懂背景與 17 項產品舉例 */
+.subh{margin-top:22px;font-size:16.5px;line-height:1.4}
+.bg-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.bgc{padding:14px 16px;display:grid;gap:8px;align-content:start}
+.bgc h3{font-size:16px;line-height:1.4}
+.bgc p{font-size:14.5px;line-height:1.65}
+.bgc ul{margin:0;padding-left:1.2em;display:grid;gap:5px;font-size:14px;line-height:1.55}
+.myth{margin-top:14px;background:var(--tw-bg);border:1px solid var(--tw);border-radius:12px;padding:12px 16px;font-size:14.5px;line-height:1.65}
+.myth h3{font-size:15.5px;color:var(--tw);margin-bottom:4px}
+.myth ul{margin:4px 0 0;padding-left:1.25em;display:grid;gap:5px}
+
+.tbl-wrap{margin-top:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.ctbl,.ptbl{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.55}
+.ctbl{min-width:540px}
+.ptbl{min-width:760px}
+.ctbl th,.ctbl td,.ptbl th,.ptbl td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ctbl thead th,.ptbl thead th{background:var(--soft);font-size:13px;font-weight:700;white-space:nowrap}
+.ctbl tbody tr:last-child td,.ptbl tbody tr:last-child td{border-bottom:none}
+.ptbl th.num,.ptbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ptbl td.num b{font-size:14.5px}
+.ptbl tr.grp td{background:var(--soft);font-weight:700;font-size:13.5px;color:var(--ink);padding:7px 11px}
+.ptbl .code{display:block;font-size:12px;color:var(--muted);font-family:Consolas,"Cascadia Mono",monospace}
+.ptbl .subv{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
+.ptbl .hi{color:var(--tw)}
+.ptbl .ok{color:var(--ok)}
+.ptbl .bad{color:var(--bad)}
+
+.chain{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.chain li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;box-shadow:var(--shadow)}
+.chain li .step{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.chain li .num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;flex-shrink:0}
+.chain li.now-step{border:2px solid var(--tw);background:var(--tw-bg)}
+.chain li.now-step .num{background:var(--tw)}
+.chain li b{display:block;font-size:15px;line-height:1.4;margin-bottom:4px}
+.chain li .src{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:12px;color:var(--muted)}
+
+.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.gloss div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.6}
+.gloss b{display:block;font-size:14.5px;margin-bottom:2px}
+
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.fc{padding:12px 14px;border-top:4px solid var(--c)}
+.fc h3{font-size:15px;color:var(--c);line-height:1.35}
+.fc p{font-size:13.5px;line-height:1.6;margin-top:5px}
+.fc .eq{margin-top:6px;background:var(--soft);border-radius:8px;padding:6px 9px;font-size:13px;font-weight:700}
+.f-now{--c:var(--s-old)} .f-prop{--c:var(--tw)} .f-alt{--c:var(--bad)}
+
+.assume{margin-top:14px;background:var(--mid-bg);border:1px dashed var(--mid);border-radius:12px;padding:11px 15px;font-size:14px;line-height:1.65}
+.assume b{color:var(--ink)}
+
+.pchart{margin-top:16px;padding:14px 16px;display:grid;gap:14px}
+.pr{display:grid;grid-template-columns:168px minmax(0,1fr);gap:12px;align-items:center}
+.pr .pn{font-size:14px;font-weight:700;line-height:1.4}
+.pr .pn small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.pr .bars{display:grid;gap:5px}
+.pr .br{display:grid;grid-template-columns:56px minmax(0,1fr) 48px;gap:8px;align-items:center;font-size:12.5px}
+.pr .br .lb{color:var(--muted);text-align:right;white-space:nowrap}
+.pr .br .tr{height:16px;background:var(--soft);border-radius:5px;overflow:hidden;position:relative}
+.pr .br .tr i{display:block;height:100%;border-radius:5px}
+.pr .br .tr i.c-now{background:var(--s-old)}
+.pr .br .tr i.c-prop{background:var(--s-new)}
+.pr .br .tr i.c-alt{background:var(--bad)}
+.pr .br .tr i.c-zero{background:var(--ok);min-width:4px}
+.pr .br .val{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll-hint{font-size:12.5px;color:var(--muted);margin-top:12px}
+
+@media (max-width:900px){
+  .ladder{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}
+  .g3,.cnt,.bg-cards,.chain,.f3{grid-template-columns:minmax(0,1fr)}
+  .cl,.gloss{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .ladder{grid-template-columns:minmax(0,1fr);row-gap:14px}
+  .ladder li.now{margin-top:6px}
+  .rr{grid-template-columns:64px minmax(0,1fr) 96px;gap:8px}
+  .rr .nm{font-size:13.5px}
+  .rr .v{font-size:13px}
+  .sr{grid-template-columns:minmax(0,1fr) 52px;row-gap:4px}
+  .sr .nm{grid-column:1 / -1}
+  .pr{grid-template-columns:minmax(0,1fr);gap:6px}
+  .pr .br{grid-template-columns:50px minmax(0,1fr) 46px;gap:6px}
+  .tl::before{left:7px}
+  .tl li{grid-template-columns:minmax(0,1fr);gap:2px;padding:6px 0 6px 28px}
+  .tl li::before{left:2px}
+  .tl li.big::before{left:0}
+  .tl .d{text-align:left}
+  .vr{grid-template-columns:minmax(0,1fr)}
+  .nr{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+/* ===== 共用追加樣式（301 那篇沒有、之後每篇都用）。init_template.py 會把這個檔併進 template\head.html ===== */
+
+/* 長引文自己一行 */
+.qline{display:block;margin-top:6px;font-family:Consolas,"Cascadia Mono",monospace;font-size:12.5px;line-height:1.6;color:var(--muted);quotes:"\201c" "\201d"}
+
+/* --- v2 結構：首屏四問、跳轉按鈕、收合的來源等級／名詞速查／原文 --- */
+.four{margin-top:14px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.four h2{font-size:17px}
+.four dl{margin:8px 0 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 12px}
+.four dt{font-size:13.5px;font-weight:800;color:var(--acc);padding-top:1px}
+.four dd{margin:0;font-size:15.5px;line-height:1.65}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.jump a{flex:1 1 220px;display:block;text-decoration:none;font-size:14.5px;font-weight:700;color:var(--acc);background:var(--acc-bg);border:1px solid var(--acc);border-radius:10px;padding:9px 12px}
+.legend-pop,.gloss-pop{margin-top:12px;font-size:13.5px}
+.legend-pop summary,.gloss-pop summary{cursor:pointer;color:var(--acc);font-weight:700}
+.legend-pop>div,.legend-pop>ul,.gloss-pop>dl{margin:8px 0 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.legend-pop>div,.legend-pop>ul{display:grid;gap:6px;list-style:none}
+.gloss-pop dl{display:grid;gap:6px}
+.gloss-pop dt{font-weight:700}
+.gloss-pop dd{margin:0 0 4px;color:var(--muted)}
+.oq{margin:6px 0 2px;font-size:13px}
+.oq summary{cursor:pointer;color:var(--muted);font-weight:600}
+.oq q{display:block;margin-top:6px;padding:8px 12px;background:var(--soft);border-left:3px solid var(--acc);border-radius:6px;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.6;color:var(--ink);quotes:"\201c" "\201d"}
+
+/* --- v3 圖像元件（2026-12-01）。顏色語意固定：綠＝准或已確認、黃＝附條件或延後、紅＝駁回或沒准、灰＝不在權限或媒體說法、藍＝中性數字 --- */
+
+/* 1 首屏：三個大數字＋進度條 */
+.hero3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.hero3 div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow)}
+.hero3 b{display:block;font-size:clamp(19px,5.6vw,28px);line-height:1.2}
+.hero3 span{display:block;font-size:12.5px;color:var(--muted);line-height:1.45}
+.hero3 .ok b{color:var(--ok)} .hero3 .mid b{color:var(--mid)} .hero3 .bad b{color:var(--bad)} .hero3 .num b{color:var(--acc)}
+.steps{display:flex;gap:4px;margin:10px 0 0;padding:0;list-style:none}
+.steps li{flex:1 1 0;min-width:0;font-size:11.5px;line-height:1.35;text-align:center;padding:6px 3px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.steps li b{display:block;font-size:12.5px}
+.steps li.done{background:var(--ok-bg);color:var(--ok)}
+.steps li.now{background:var(--tw);color:var(--card)}
+
+/* 2 範圍帶：把一段範圍（高度、金額、稅率區間）照比例切成幾段 */
+.band{margin-top:14px;padding:16px 16px 14px}
+.band .rowlab{font-size:13px;font-weight:700;margin:10px 0 4px}
+.band .rowlab:first-child{margin-top:0}
+.band .track{position:relative;display:flex;height:30px;border-radius:7px;overflow:hidden;background:var(--soft)}
+.band .seg{height:100%}
+.seg.ok{background:var(--ok)} .seg.mid{background:var(--mid)} .seg.bad{background:var(--bad)} .seg.ask{background:var(--b-add)} .seg.num{background:var(--b-net)}
+.seg.no{background:repeating-linear-gradient(45deg,var(--b-oth) 0 6px,transparent 6px 12px)}
+.band .ticks{position:relative;height:34px;font-size:11.5px;color:var(--muted)}
+.band .ticks span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
+.band .ticks span.low{top:17px}
+.band .ticks span:first-child{transform:none}
+.band .ticks span:last-child{transform:translateX(-100%)}
+.keyl{display:grid;gap:5px;margin-top:10px;font-size:13.5px}
+.keyl span{display:flex;gap:8px;align-items:baseline}
+.keyl i{flex:0 0 14px;height:12px;border-radius:3px;display:inline-block;transform:translateY(1px)}
+
+/* 3 單位圖：一格代表固定數量，量級差很多時用（橫條會細到看不見） */
+.units{margin-top:14px;padding:14px 16px;display:grid;gap:12px}
+.urow{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:start}
+.urow .nm{font-size:13.5px;font-weight:700;line-height:1.4}
+.urow .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:2px;max-width:560px}
+.cells i{aspect-ratio:1;border-radius:2px;background:var(--b-net)}
+.cells.plan i{background:var(--b-add)}
+.cells.real i{background:var(--b-oth)}
+.cells i.half{background:linear-gradient(90deg,var(--b-net) 50%,var(--soft) 50%)}
+.cells.plan i.half{background:linear-gradient(90deg,var(--b-add) 50%,var(--soft) 50%)}
+.cells.real i.half{background:linear-gradient(90deg,var(--b-oth) 50%,var(--soft) 50%)}
+
+/* 4 階梯圖＋時間尺：幾個期限各要做到多少、彼此隔多久 */
+.ms{margin-top:14px;padding:16px}
+.ms .bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;align-items:end;height:150px;border-bottom:2px solid var(--line)}
+.ms .bars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.ms .bars b{font-size:14px;margin-bottom:3px}
+.ms .bars i{display:block;background:var(--b-net);border-radius:6px 6px 0 0;min-height:4px}
+.ms .lab{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;text-align:center;font-size:12.5px;margin-top:6px}
+.ms .lab small{display:block;color:var(--muted);font-size:11.5px}
+.ruler{display:flex;margin-top:14px;font-size:11.5px;color:var(--muted);text-align:center}
+.ruler span{border-top:4px solid var(--b-add);padding-top:4px;min-width:0}
+.ruler span.wait{border-top-color:var(--mid)}
+
+/* 5 裁決列：一列一個爭點，中間的色塊是結果 */
+.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)} .chip.mid{background:var(--mid-bg);color:var(--mid)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)} .chip.out{background:var(--soft);color:var(--muted)}
+.rul{display:grid;gap:8px;margin-top:14px}
+.rul .r{display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(0,1.6fr);gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.rul .r .chip{justify-self:start}
+.rul .issue{font-size:14.5px;font-weight:700;line-height:1.4}
+.rul .issue small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.rul .why{font-size:13.5px;line-height:1.5;color:var(--muted)}
+
+/* 6 來源強度條：這篇有多少靠官方原文 */
+.srcbar{margin-top:14px;padding:14px 16px}
+.srcbar .track{display:flex;height:26px;border-radius:7px;overflow:hidden}
+.srcbar .track i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:var(--card);min-width:0;white-space:nowrap;overflow:hidden}
+.srcbar .track i.a{background:var(--ok)} .srcbar .track i.b{background:var(--acc)} .srcbar .track i.u{background:var(--tw)} .srcbar .track i.c{background:var(--mid)}
+
+@media (max-width:640px){
+  .four dl{grid-template-columns:minmax(0,1fr);gap:2px}
+  .four dd{margin-bottom:8px}
+  .hero3{grid-template-columns:minmax(0,1fr)}
+  .hero3 div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center}
+  .hero3 b{font-size:20px;line-height:1.25}
+  .steps li{font-size:10.5px}
+  .steps li b{font-size:11.5px}
+  .urow{grid-template-columns:minmax(0,1fr);gap:4px}
+  .rul .r{grid-template-columns:minmax(0,1fr);gap:4px}
+}
+
+/* 相關議題（2026-12-06）：文末延伸問題，像 Perplexity；related.md 由 assemble_page.py 放進第 6 節最後 */
+.related{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 4px;box-shadow:var(--shadow)}
+.related h3{font-size:15.5px;margin:0}
+.related h3 small{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:2px}
+.related ol{list-style:none;margin:8px 0 0;padding:0}
+.related li{position:relative;border-top:1px solid var(--line);padding:9px 56px 9px 0}
+.related li::after{content:"\5F85\89E3\6790";position:absolute;right:0;top:11px;font-size:11.5px;line-height:1.4;padding:1px 6px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.related li.done::after{content:"\2192";background:none;font-size:16px;top:8px;font-weight:700;color:var(--tw)}
+.related .rq{display:block;font-weight:600;line-height:1.5}
+.related .rw{display:block;font-size:13px;line-height:1.5;color:var(--muted);margin-top:2px}
+.related li.done a{display:block;color:inherit;text-decoration:none}
+.related li.done .rq{color:var(--tw)}
+/* 本篇追加 */
+/* 新增語意色：黃色卡片頂線（進行中／未定事項），沿用既有變數 var(--mid) */
+.gmid{--c:var(--mid)}
+.backlink{margin:0 0 8px;font-size:14px}.backlink a{color:var(--acc);text-decoration:none}.backlink a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="backlink"><a href="../../category.html?cat=news-analysis">← 新聞解析</a></p>
+  <p class="kicker">新聞解析｜資料截至 2026-12-06 23:10（台灣時間）</p>
+  <h1>輝達財報已經公布，12/4 沒交的是 10-Q：原文撤回 5 項控制結論、延長至 12/9</h1>
+
+  <div class="hero3" role="img" aria-label="三個重點：延長期限最後一天 12/9（美東 12/4 加 5 個日曆日）；5 項內控與揭露控制結論認定不應再被信賴；公司稱 0 筆已發布財報因缺失出錯，但未經獨立查核">
+    <div class="mid"><b>12/9</b><span>延長期限最後一天<br>美東 12/4＋5 個日曆日</span></div>
+    <div class="bad"><b>5 項結論</b><span>認定「不應再被信賴」<br>限內控與揭露控制結論</span></div>
+    <div class="num"><b>0 筆</b><span>公司稱已發布財報無錯<br>為公司自述，尚未經查核</span></div>
+  </div>
+
+  <ol class="steps" aria-label="進度：財季結束（10/25）、公布財報（11/17）、撤回結論（12/03）、交延交通知（12/04，現在）、延長期限（12/09）、補交 10-Q（未知）">
+    <li class="done"><b>財季結束</b>10-25</li>
+    <li class="done"><b>公布財報</b>11-17</li>
+    <li class="done"><b>撤回結論</b>12-03</li>
+    <li class="now"><b>交延交通知</b>12-04</li>
+    <li><b>延長期限</b>12-09</li>
+    <li><b>補交 10-Q</b>未知</li>
+  </ol>
+
+  <div class="four">
+    <h2>先看結論</h2>
+    <dl>
+      <dt>之前已經知道的</dt>
+      <dd>輝達（NVIDIA）第三季（FY2027 Q3）於 2026-10-25 結束，公司已於美東 11/17 公布財報新聞稿（營收 1,158 億美元，季增 20%、年增 103%），但沒有同日交出正式季報 Form 10-Q；董事會另自 11/8 起對執行長黃仁勳啟動獨立調查。<sup><a href="#fn3">3</a><a href="#fn7">7</a><a href="#fn18">18</a></sup></dd>
+      <dt>這次新增的</dt>
+      <dd>美東 12/4（40 天法定期限當天），公司提交延遲申報通知（Form 12b-25，簡稱 NT 10-Q），揭露調查範圍擴大、承認內部控制存在重大缺失，並宣布 3 份定期報告中共有 5 項控制有效性結論「不應再被信賴」；但公司稱這未造成已發布財報數字錯誤，並打算在延長期間內補交。<sup><a href="#fn1">1</a><a href="#fn15">15</a></sup></dd>
+      <dt>還沒定的</dt>
+      <dd>10-Q 能否在美東 12/9（週三）前交出、後續是否需要重編過去財報，以及董事會獨立調查、出口管制審查與「在台灣的若干受管制產品出貨」覆核的結果，目前都沒有結論。<sup><a href="#fn1">1</a><a href="#fn4">4</a></sup></dd>
+      <dt>下一個驗證點</dt>
+      <dd>美東 2026-12-09（台灣時間 12/10）是 Rule 12b-25 視同如期的最後一天。若有交出，重點看 10-Q 的「控制與程序」與台灣出貨覆核段落；若沒交出，改看 Nasdaq 是否發出缺失通知與公司公告。<sup><a href="#fn4">4</a><a href="#fn6">6</a></sup></dd>
+    </dl>
+  </div>
+
+  <nav class="jump">
+    <a href="#s1">看 NT 10-Q 原文寫了什麼、撤回哪些結論 ↓</a>
+    <a href="#s2">「財報沒公布」「不能信」跟原文差在哪 ↓</a>
+    <a href="#s3">看 12/9 期限算式與規則階梯 ↓</a>
+  </nav>
+
+  <nav class="toc">
+    <a href="#s1">原文寫了什麼</a>
+    <a href="#s2">標題與原文差在哪</a>
+    <a href="#s3">規模與時間線</a>
+    <a href="#s4">各方說法</a>
+    <a href="#s5">對台灣的影響</a>
+    <a href="#s6">接下來看什麼</a>
+    <a href="#sources">來源與核對</a>
+  </nav>
+
+  <details class="legend-pop">
+    <summary>ⓘ 來源等級說明</summary>
+    <ul>
+      <li><span class="lv lvA">A</span> 當事機關或公司官方原始文件、法規條文</li>
+      <li><span class="lv lvB">B</span> 兩個以上獨立來源查證一致</li>
+      <li><span class="lv lvC">C</span> 單一媒體報導或二手轉述（未核對原始文件）</li>
+      <li><span class="lv lvU">單方說法</span> 當事人自己的主張、自述或預測，未經第三方查核</li>
+      <li><span class="rj">研究者推算</span> 本文依官方規則或文件數字自行推算、加總或歸類</li>
+    </ul>
+  </details>
+</header>
+
+<section id="s1">
+  <h2 class="sec">原文寫了什麼：調查擴大、承認內控重大缺失，並撤回 5 項控制結論</h2>
+  <p class="take">12/4 提交的 NT 10-Q（Form 12b-25，延遲申報通知）由財務長 Colette M. Kress 簽署，內容共 5 頁，把延交理由歸納為三件事：仍在進行的董事會獨立調查、剛認定的財務報導內部控制重大缺失，以及兩項額外覆核。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></p>
+
+  <div class="g3">
+    <div class="card gc gmid">
+      <h3>董事會獨立調查（4 項範圍）</h3>
+      <p class="sub">11/8 啟動，獨立董事監督、外部律師執行，仍在進行</p>
+      <ul>
+        <li>黃仁勳與 Megaspeed International Pte. Ltd. 一名前高層的關係，是否違反美國法律或公司政策（含行為準則與利益衝突政策）<sup><a href="#fn1">1</a></sup></li>
+        <li>黃仁勳與 NVIDIA 員工的關係，涉及違反公司政策的事項<sup><a href="#fn1">1</a></sup></li>
+        <li>前全球現場營運執行副總裁 Ajay K. Puri 與伺服器廠 Super Micro Computer 一名前業務主管的關係，涉及違反公司政策<sup><a href="#fn1">1</a></sup></li>
+        <li>是否違反出口管制規定 <small>（原文未寫審查對象、地區或產品）</small><sup><a href="#fn1">1</a></sup></li>
+      </ul>
+    </div>
+
+    <div class="card gc gno">
+      <h3>內控重大缺失與缺口（公司承認）</h3>
+      <p class="sub">財務報導內部控制（ICFR，確保財報正確的內部程序）</p>
+      <ul>
+        <li><b>高層表率不足：</b>高階管理層沒有做出適當的「高層表率」（tone at the top），導致控制環境未能有效設計與維持<sup><a href="#fn1">1</a></sup></li>
+        <li><b>未依政策申報關係：</b>高階管理層未依行為準則與利益衝突政策，主動揭露可能構成實際或表象利益衝突的關係<sup><a href="#fn1">1</a></sup></li>
+        <li><b>財報端資訊未及時傳遞：</b>相關關係資訊沒有及時送到負責財報的高階財務人員與揭露委員會，無法評估會計與關係人揭露影響<sup><a href="#fn1">1</a></sup></li>
+        <li><b>檢舉專線未逐級上報：</b>Speak Up Hotline 先前涉及該前高階主管的通報結果沒有送到適當人員；政策也未規定涉及高階主管或會計、內控與揭露事項何時必須上報<sup><a href="#fn1">1</a></sup></li>
+      </ul>
+    </div>
+
+    <div class="card gc g232">
+      <h3>撤回結論與額外覆核</h3>
+      <p class="sub">12/3 與審計委員會討論後認定；已與會計師 PwC 討論</p>
+      <ul>
+        <li><b>撤回 5 項控制結論：</b>2026 年 10-K 的管理層內控結論、PwC 內控報告（僅限內控部分），以及 3 份報告的揭露控制結論，認定「不應再被信賴」<sup><a href="#fn1">1</a></sup></li>
+        <li><b>未撤回財報數字：</b>公司稱缺失未造成已發布歷史合併財報錯誤，屬公司自述；但同時明寫「可能」造成未來年度或期中財報重大錯誤而無法及時防止或發現。 <span class="lv lvU">單方說法</span><sup><a href="#fn1">1</a></sup></li>
+        <li><b>額外覆核一（台灣）：</b>重新評估「在台灣的若干受管制產品出貨」是否符合美國規定，及相關會計、財報與內控影響<sup><a href="#fn1">1</a></sup></li>
+        <li><b>額外覆核二（國會）：</b>重新評估並檢視近期美國國會委員會聽證後的揭露內容<sup><a href="#fn1">1</a></sup></li>
+      </ul>
+    </div>
+  </div>
+
+  <details class="oq">
+    <summary>原文：NT 10-Q 第 2 頁，Part III（調查起點與擴大範圍、出口管制）</summary>
+    <q>The independent members of the Board have retained outside counsel to conduct the investigation under their oversight. This investigation, which is ongoing, also includes matters related to violations of NVIDIA’s policies by Mr. Huang related to relationships with NVIDIA employees, and by Ajay K. Puri, NVIDIA’s former Executive Vice President, Worldwide Field Operations, related to a relationship with a former sales leader at Super Micro Computer, Inc. In addition, the investigation is reviewing whether there have been violations of export control rules.</q>
+  </details>
+  <details class="oq">
+    <summary>原文：NT 10-Q 第 2 頁，Part III（控制環境與高層表率重大缺失）</summary>
+    <q>NVIDIA did not design and maintain an effective control environment as senior management failed to set an appropriate tone at the top.</q>
+  </details>
+  <details class="oq">
+    <summary>原文：NT 10-Q 第 2 頁，Part III（檢舉專線通報未上報）</summary>
+    <q>In particular, the outcomes of prior reports involving the former executive officer were not escalated to the appropriate personnel, and NVIDIA’s policy did not specify when such matters must be escalated, including matters involving executive officers or matters relating to accounting, internal controls, or disclosures.</q>
+  </details>
+  <details class="oq">
+    <summary>原文：NT 10-Q 第 3 頁，Part III（未造成已發布財報錯誤，但可能造成未來重大錯誤）</summary>
+    <q>These material weaknesses did not result in a misstatement of NVIDIA’s previously issued historical consolidated financial statements. However, these material weaknesses could result in a material misstatement to NVIDIA’s annual or interim consolidated financial statements that would not be prevented or detected on a timely basis.</q>
+  </details>
+  <details class="oq">
+    <summary>原文：NT 10-Q 第 3 頁，Part III（額外覆核：台灣出貨、國會聽證與延長期間內提交意向）</summary>
+    <q>NVIDIA is re-evaluating certain shipments of controlled products in Taiwan for compliance with U.S. rules and regulations, and any associated accounting, financial reporting and control implications. NVIDIA is also re-evaluating and reviewing its disclosures following recent hearings before U.S. Congressional committees. As a result of the above, NVIDIA will need additional time to complete the preparation of its Form 10-Q for the fiscal quarter ended October 25, 2026 and intends to file its Form 10-Q within the extension period.</q>
+  </details>
+
+  <h3 class="subh">撤回了什麼、沒撤回什麼？逐項對照</h3>
+  <p class="note">「5 項不應再被信賴」分布於 3 份 2026 年定期報告，並不是 5 份獨立報告，也不是撤回財報數字本身。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a></sup></p>
+  <div class="tbl-wrap">
+    <table class="ctbl">
+      <thead>
+        <tr>
+          <th>項目與對應文件</th>
+          <th>12/3 認定狀態</th>
+          <th>NT 10-Q 原文範圍與說明</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>2026 年 10-K（截至 2026-01-25）</b><br>管理層內控有效性結論（Item 9A）</td>
+          <td><span class="chip bad">撤回</span></td>
+          <td>認定截至 2026-01-25 的 ICFR 有效性結論「不應再被信賴」。<sup><a href="#fn1">1</a></sup></td>
+        </tr>
+        <tr>
+          <td><b>2026 年 10-K（截至 2026-01-25）</b><br>PwC 內控有效性報告</td>
+          <td><span class="chip bad">撤回（限內控）</span></td>
+          <td>原文加上括號限定「僅就截至 2026-01-25 的 ICFR 有效性而言」，未撤回財務報表審計意見。<sup><a href="#fn1">1</a></sup></td>
+        </tr>
+        <tr>
+          <td><b>2026 年 10-K（截至 2026-01-25）</b><br>管理層揭露控制結論（Item 9A）</td>
+          <td><span class="chip bad">撤回</span></td>
+          <td>認定管理層對揭露控制與程序有效性的結論「不應再被信賴」。<sup><a href="#fn1">1</a></sup></td>
+        </tr>
+        <tr>
+          <td><b>2026-04-26 季度 10-Q</b><br>管理層揭露控制結論（Item 4）</td>
+          <td><span class="chip bad">撤回</span></td>
+          <td>僅撤回該季 Item 4 的揭露控制結論（季報不含年度 ICFR 結論）。<sup><a href="#fn1">1</a></sup></td>
+        </tr>
+        <tr>
+          <td><b>2026-07-26 季度 10-Q</b><br>管理層揭露控制結論（Item 4）</td>
+          <td><span class="chip bad">撤回</span></td>
+          <td>僅撤回該季 Item 4 的揭露控制結論。<sup><a href="#fn1">1</a></sup></td>
+        </tr>
+        <tr>
+          <td><b>先前已發布的歷史合併財報</b></td>
+          <td><span class="chip ok">未撤回（公司稱）</span></td>
+          <td>公司自述缺失未造成先前已發布財報錯誤，未宣布重編；但此說法未經獨立查核。 <span class="lv lvU">單方說法</span><sup><a href="#fn1">1</a></sup></td>
+        </tr>
+        <tr>
+          <td><b>台灣受管制產品出貨、國會聽證後揭露</b></td>
+          <td><span class="chip mid">覆核中</span></td>
+          <td>兩項額外覆核仍在進行，尚無合規或會計影響結論。<sup><a href="#fn1">1</a></sup></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <details class="oq">
+    <summary>原文：NT 10-Q 第 3 頁，Part III（PwC 報告限定於內控部分）</summary>
+    <q>PricewaterhouseCoopers LLP’s report included in the 2026 10-K (insofar as it relates to the effectiveness of NVIDIA’s ICFR as of January 25, 2026) should no longer be relied upon.</q>
+  </details>
+
+  <p class="note">申報表 Part IV 第 3 題勾選「是」（預期營運成果與去年同期有重大變動），但沒有附上新數字，僅指引讀者參閱 11/17 提交給美國證券交易委員會（SEC）的 Form 8-K 附件（即財報新聞稿與補充資料）。公司在風險提示段另列明，後續可能發現更多控制缺失、調查可能出現新事項，違反出口規定也可能面臨罰款。<sup><a href="#fn1">1</a></sup></p>
+
+  <details class="gloss-pop">
+    <summary>名詞速查（本文用到的 7 個制度與會計術語）</summary>
+    <dl>
+      <dt>Form 10-Q（正式季報）</dt>
+      <dd>美國上市公司每季向 SEC 提交的法定季度報告，比財報新聞稿多了完整財務附註、風險因素與「控制與程序」揭露。<sup><a href="#fn1">1</a></sup></dd>
+      <dt>NT 10-Q／Form 12b-25（延遲申報通知）</dt>
+      <dd>公司無法在期限內交出 10-Q 時提交的通知表單（NT 代表 Notification of Late Filing），須說明無法如期原因與是否預期在延長期間內補交。<sup><a href="#fn1">1</a><a href="#fn4">4</a></sup></dd>
+      <dt>內部控制重大缺失（Material Weakness）</dt>
+      <dd>公司財務內部控管有嚴重漏洞，使年度或期中財報有合理可能發生重大錯誤，卻無法及時防止或發現；它代表「控管風險」，不等於已經發生財報造假。<sup><a href="#fn1">1</a></sup></dd>
+      <dt>ICFR（財務報導內部控制）</dt>
+      <dd>Internal Control over Financial Reporting 的縮寫，指公司確保財務報表依會計準則正確編製的一整套內部流程與把關機制；年報 10-K 須附管理層與會計師對其有效性的結論。<sup><a href="#fn1">1</a></sup></dd>
+      <dt>揭露控制與程序（Disclosure Controls and Procedures）</dt>
+      <dd>確保公司該對外揭露的重大資訊能及時彙整並上報管理層、以便在定期報告中準確揭露的內部流程，每季 10-Q 與年報 10-K 都要評估是否有效。<sup><a href="#fn1">1</a></sup></dd>
+      <dt>「不應再被信賴」（Should No Longer Be Relied Upon）</dt>
+      <dd>公司正式撤回先前公開結論的用語；本案撤回的是 5 項內控與揭露控制結論，而非歷史財報數字。<sup><a href="#fn1">1</a></sup></dd>
+      <dt>Rule 12b-25 與檢舉專線（Speak Up Hotline）</dt>
+      <dd>Rule 12b-25 是聯邦證券規則（17 CFR 240.12b-25），訂出 10-Q 延遲通知與 5 個日曆日內補交視同如期的條件；Speak Up Hotline 是輝達內部供員工通報不當行為的檢舉管道。<sup><a href="#fn1">1</a><a href="#fn4">4</a></sup></dd>
+    </dl>
+  </details>
+</section>
+
+<section id="s2">
+  <h2 class="sec">標題與原文差在哪：六種常見簡化說法，都省掉了關鍵限定詞</h2>
+  <p class="take">台灣社群常見「輝達財報沒有公布」，外媒快訊也常把「控制結論不可信」簡寫成「會計師意見或三份報告不能信」；對照 NT 10-Q 與 Rule 12b-25 原文，六個地方的差別直接影響嚴重程度判斷。<sup><a href="#fn1">1</a><a href="#fn3">3</a><a href="#fn4">4</a></sup></p>
+
+  <div class="vs">
+    <div class="vr">
+      <div class="h">「輝達財報沒有公布」<small>常見中文說法</small></div>
+      <div class="o"><small>原文與官方公告</small>第三季財報新聞稿已在美東 11/17 公布（營收 1,158 億美元、季增 20%、年增 103%）；12/4 沒交的是向 SEC 提交的正式季報 Form 10-Q，差別在後者包含完整附註、風險因素與內控揭露。<sup><a href="#fn1">1</a><a href="#fn3">3</a></sup></div>
+    </div>
+    <div class="vr">
+      <div class="h">「PwC 的審計意見不能信了」<small>部分英文快訊簡化說法<sup><a href="#fn16">16</a></sup></small></div>
+      <div class="o"><small>NT 10-Q 原文</small>只撤回 PwC 在 2026 年 10-K 中「關於內部控制有效性」的報告部分，不是撤回財務報表的審計意見。<br><q>insofar as it relates to the effectiveness of NVIDIA’s ICFR</q><sup><a href="#fn1">1</a></sup></div>
+    </div>
+    <div class="vr">
+      <div class="h">「2026 年三份報告的控制結論都不能信」<small>媒體摘要寫法<sup><a href="#fn17">17</a></sup></small></div>
+      <div class="o"><small>NT 10-Q 原文</small>三份報告撤回的項目不同：2026 年 10-K 撤回管理層內控結論、PwC 內控報告與揭露控制結論（共 3 項）；4 月與 7 月兩份 10-Q 則只有 Item 4 的揭露控制結論（共 2 項），季報原本就沒有 ICFR 結論可撤回。<sup><a href="#fn1">1</a></sup></div>
+    </div>
+    <div class="vr">
+      <div class="h">「董事會調查黃仁勳的利益衝突」<small>快訊常見濃縮</small></div>
+      <div class="o"><small>NT 10-Q 原文</small>調查範圍不只利益衝突：除了黃仁勳與 Megaspeed 前高層的關係，還涵蓋黃仁勳與公司員工的關係、前執行副總裁 Ajay K. Puri 與 Super Micro 前業務主管的關係，以及「是否違反出口管制規定」。<sup><a href="#fn1">1</a></sup></div>
+    </div>
+    <div class="vr">
+      <div class="h">「內控重大缺失＝財報造假或有錯」<small>常見誤解</small></div>
+      <div class="o"><small>NT 10-Q 原文</small>公司明寫缺失沒有造成先前已發布財報錯誤（公司自述，未經查核），但同時警告缺失「可能」造成未來年度或期中財報發生重大錯誤。原文用詞是「可能」，不是「已經造成」。<br><q>could result in a material misstatement</q><sup><a href="#fn1">1</a></sup></div>
+    </div>
+    <div class="vr">
+      <div class="h">「延交季報＝已經違規」<small>常見誤解</small></div>
+      <div class="o"><small>Rule 12b-25 原文</small>提交 Form 12b-25 是聯邦規則內的正式程序；只要在原到期日後第 5 個日曆日（12/9）前補交 10-Q，法規視同在原定到期日如期提交。<br><q>deemed to be filed on the prescribed due date</q><sup><a href="#fn4">4</a></sup></div>
+    </div>
+  </div>
+</section>
+
+<section id="s3">
+  <h2 class="sec">規模與時間線：40 天到期＋5 天視同如期，12/9 是規則分水嶺</h2>
+  <p class="take">10-Q 的 40 天法定期限與 Rule 12b-25 的 5 天延長期是兩條不同規則，不能直接混稱「45 天期限」：超過 12/4 必須交延交通知並揭露原因，但只要 12/9 前補交，就不會觸發 Nasdaq 的逾期缺失程序。<sup><a href="#fn4">4</a><a href="#fn5">5</a><a href="#fn6">6</a><a href="#fn15">15</a></sup></p>
+
+  <h3 class="subh">期限階梯：從 10/25 財季結束到 12/9 延長期限</h3>
+  <div class="card ms" role="img" aria-label="從財季結束起算天數：10/25 第 0 天財季結束；11/08 第 14 天啟動調查；11/17 第 23 天公布財報；12/03 第 39 天撤回控制結論；12/04 第 40 天法定到期日並交 NT 10-Q；12/09 第 45 天延長期限最後一天">
+    <div class="bars">
+      <div><b>0 天</b><i style="height:0%"></i></div>
+      <div><b>14 天</b><i style="height:31.1%"></i></div>
+      <div><b>23 天</b><i style="height:51.1%"></i></div>
+      <div><b>39 天</b><i style="height:86.7%"></i></div>
+      <div><b>40 天</b><i style="height:88.9%"></i></div>
+      <div><b>45 天</b><i style="height:100%"></i></div>
+    </div>
+    <div class="lab">
+      <div>10/25<small>財季結束</small></div>
+      <div>11/08<small>啟動調查</small></div>
+      <div>11/17<small>公布財報</small></div>
+      <div>12/03<small>撤回結論</small></div>
+      <div>12/04<small>到期延交</small></div>
+      <div>12/09<small>延長期限</small></div>
+    </div>
+    <div class="ruler" aria-hidden="true">
+      <span style="flex:14">14 天</span>
+      <span style="flex:9">9 天</span>
+      <span style="flex:17">17 天（含 12/3 認定）</span>
+      <span class="wait" style="flex:5">+5 天</span>
+    </div>
+  </div>
+  <p class="note">所有日期皆為美東時間。直條高度按「距 10/25 財季結束天數 ÷ 45 × 100%」等比例繪製；時間尺各段為相鄰節點間隔（14＋9＋17＋5＝45 天），末段黃色為 12/4 至 12/9 的 5 個日曆日延長期。算式：10/25＋40 個日曆日（10 月剩 6 天＋11 月 30 天＋12 月 4 天）＝12/4；12/4＋5 個日曆日＝12/9（週三）。NT 10-Q 本身只寫「延長期間內」，未寫具體日期；Form 10-Q 的 40 天條文原文本次未取得，係依路透轉述與 12/4 到期日交叉吻合。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a><a href="#fn4">4</a><a href="#fn15">15</a></sup></p>
+
+  <h3 class="subh">規則天數對照：5 天延長期 vs. 逾期後的 Nasdaq 程序（1 格＝1 個日曆日）</h3>
+  <div class="card units" role="img" aria-label="規則天數單位圖，1 格代表 1 個日曆日：Rule 12b-25 10-Q 延長期 5 天（5 格）；Form 10-Q 法定期限 40 天（40 格，媒體轉述）；Nasdaq 補正計畫期限 60 天（60 格，條件式）；Nasdaq 例外期間上限 180 天（180 格，條件式上限）">
+    <div class="urow">
+      <div class="nm">12b-25 延長期<small>5 天｜5 格｜正式規則</small></div>
+      <div class="cells" data-n="5"><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="urow">
+      <div class="nm">10-Q 法定期限<small>40 天｜40 格｜媒體轉述規則</small></div>
+      <div class="cells real" data-n="40"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="urow">
+      <div class="nm">Nasdaq 補正計畫<small>60 天｜60 格｜若 12/9 沒交</small></div>
+      <div class="cells plan" data-n="60"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="urow">
+      <div class="nm">Nasdaq 例外上限<small>180 天｜180 格｜條件式上限</small></div>
+      <div class="cells plan" data-n="180"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+  <p class="note">格數＝天數 ÷ 1（1 格＝1 個日曆日，180 天為 5 天的 36 倍）。深藍＝聯邦正式規則原文；灰＝條文原文未取得、據媒體轉述之規則；淺藍＝僅在 12/9 仍未交出並收到交易所通知時才觸發的條件式規則（非對本案預測）。Nasdaq 規則引自 2025 年網路檔案館（Wayback Machine）副本，2026 年當期版本是否修訂未核對。<span class="rj">研究者推算</span><sup><a href="#fn4">4</a><a href="#fn6">6</a><a href="#fn15">15</a></sup></p>
+
+  <h3 class="subh">每一道規則階梯：哪些是事實、哪些是算式、哪些還沒發生</h3>
+  <div class="tbl-wrap">
+    <table class="ctbl">
+      <thead>
+        <tr>
+          <th>階段與規則</th>
+          <th>日期／天數（美東）</th>
+          <th>規則內容</th>
+          <th>性質與來源</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>法定到期日</b><br>Form 10-Q 40 天</td>
+          <td>2026-12-04（週五）<br>距財季結束 40 天</td>
+          <td>大型公司須於財季結束後 40 天內提交 10-Q；NVIDIA 於當天提交 NT 10-Q。<sup><a href="#fn1">1</a><a href="#fn15">15</a></sup></td>
+          <td>事實＋算式（10/25＋40）<span class="lv lvC">C</span> <span class="lv lvA">A</span></td>
+        </tr>
+        <tr>
+          <td><b>延交通知最晚日</b><br>Rule 12b-25(a)</td>
+          <td>2026-12-07（週一）<br>到期日後 1 營業日</td>
+          <td>未如期提交者，最晚須於到期日後 1 個營業日內交 Form 12b-25；NVIDIA 已提前於 12/4 當天交出。<sup><a href="#fn1">1</a><a href="#fn4">4</a></sup></td>
+          <td>規則推算（12/4 為週五）<span class="lv lvA">A</span> <span class="rj">研究者推算</span></td>
+        </tr>
+        <tr>
+          <td><b>延長期限最後一天</b><br>Rule 12b-25(b)(2)(ii)</td>
+          <td>2026-12-09（週三）<br>到期日後第 5 日曆日</td>
+          <td>在此之前補交 10-Q，視同已在原到期日如期提交，不觸發交易所缺失程序。<sup><a href="#fn4">4</a></sup></td>
+          <td>算式（12/4＋5）<span class="lv lvA">A</span> <span class="rj">研究者推算</span></td>
+        </tr>
+        <tr>
+          <td><b>Nasdaq 缺失通知</b><br>規則 5250(c)(1)／5810</td>
+          <td>通知日未知<br>（僅若 12/9 未交）</td>
+          <td>違反定期報告及時申報規定時，交易所員工發缺失通知；公司除依 SEC 規定交 8-K 外，還須發布新聞稿公開說明。<sup><a href="#fn5">5</a><a href="#fn6">6</a></sup></td>
+          <td>條件式（2025 副本）<span class="lv lvA">A</span></td>
+        </tr>
+        <tr>
+          <td><b>補正計畫期限</b><br>規則 5810(c)(2)(F)(i)</td>
+          <td>通知日＋60 日曆日<br>（員工可再延最多 15 天）</td>
+          <td>公司有 60 個日曆日提出恢復合規的計畫（若已有前案下市審查進行中則不適用）。<sup><a href="#fn6">6</a></sup></td>
+          <td>條件式（2025 副本）<span class="lv lvA">A</span></td>
+        </tr>
+        <tr>
+          <td><b>例外期間上限</b><br>規則 5810(c)(2)(F)(ii)</td>
+          <td>最長 180 日曆日<br>2027-06-07 或 06-02</td>
+          <td>交易所員工核准的例外期間合計最長 180 個日曆日；若被認定下市且涉逾期申報，申請聽證後僅暫緩下市 15 個日曆日，除非聽證小組另准延長。<sup><a href="#fn6">6</a></sup></td>
+          <td>條件式推算上限（兩說差 5 天，非預測）<span class="lv lvA">A</span> <span class="rj">研究者推算</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">關於 180 天上限的起算日有兩種讀法：規則原文寫自第一份逾期報告到期日（若適用 Rule 12b-25 則以延長後日期起算），以 12/9 起算為 2027-06-07（距原到期日 185 天）；若以原到期日 12/4 起算則為 2027-06-02，兩者相差 5 天。<span class="rj">研究者推算</span><sup><a href="#fn6">6</a></sup></p>
+
+  <details class="oq">
+    <summary>原文：17 CFR § 240.12b-25(b)(2)(ii)（10-Q 五個日曆日補交條件）</summary>
+    <q>the subject quarterly report or transition report on Form 10-Q or distribution report on Form 10-D, or portion thereof, will be filed no later than the fifth calendar day following the prescribed due date</q>
+  </details>
+  <details class="oq">
+    <summary>原文：Nasdaq 規則 5810(c)(2)(F)(ii)（2025 年副本，180 天例外上限）</summary>
+    <q>The maximum additional time provided by all exceptions granted by Staff for a deficiency described in paragraph (i) above is 180 calendar days from the due date of the first late periodic report (as extended by Rule 12b-25 under the Act, if applicable).</q>
+  </details>
+
+  <h3 class="subh">過去先例：輝達歷次延交補交天數（皆為媒體說法，僅供參考）</h3>
+  <p class="note">美股公司延交 10-Q「通常多久補交」沒有官方統計，這裡只能列出規則上限與媒體記載的輝達過去兩次個案；2002 年與 2006 年均未核對當年原始申報文件，全屬媒體轉述來源。 <span class="lv lvC">C</span><sup><a href="#fn16">16</a><a href="#fn17">17</a></sup></p>
+  <div class="card rates" role="img" aria-label="輝達歷次延交通知後到補交天數（媒體說法與本次上限對照）：2006 年 10-Q 媒體稱 79 天；2002 年 10-K 媒體稱 15 天；2026 年 10-Q 本次 Rule 12b-25 視同如期上限為最多 5 天，目前尚未補交">
+    <div class="rr">
+      <div class="nm">2006（10-Q）</div>
+      <div class="tr"><i class="oth" style="width:100%"></i></div>
+      <div class="v"><b>79 天</b><small>媒體稱：股票選擇權審查（C）</small></div>
+    </div>
+    <div class="rr">
+      <div class="nm">2002（10-K）</div>
+      <div class="tr"><i class="oth" style="width:19.0%"></i></div>
+      <div class="v"><b>15 天</b><small>媒體稱：重編往年財報（C）</small></div>
+    </div>
+    <div class="rr">
+      <div class="nm">2026（10-Q）</div>
+      <div class="tr"><i class="add" style="width:6.3%"></i></div>
+      <div class="v"><b>上限 5 天</b><small>12b-25 期限至 12/9，未補交</small></div>
+    </div>
+    <div class="rkey">
+      <span><i style="background:var(--b-oth)"></i>媒體記載之歷史補交天數（C 級，未核對當年原文）</span>
+      <span><i style="background:var(--b-add)"></i>本次 Rule 12b-25 視同如期上限（A 級規則算式，非實際天數）</span>
+    </div>
+  </div>
+  <p class="note">橫條寬度以 79 天為 100% 換算：79 天＝100%、15 天＝19.0%、5 天＝6.3%。<span class="rj">研究者推算</span> StockAnalysis 與新興網站 TECHi 皆稱這是輝達自 2006 年 9 月以來首度延交季報；TECHi 另稱 2006 年 Nasdaq 員工在延交通知當天即發函，當年耗時 79 天補交，且 2002、2006 兩次皆涉及重編。截至 12/6（週日），媒體約於 12/5 稱 EDGAR 上尚未見本次 10-Q，12/9 前實際補交天數仍屬未知。<sup><a href="#fn16">16</a><a href="#fn17">17</a><a href="#fn22">22</a></sup></p>
+
+  <h3 class="subh">完整時間線：這場延交是黃仁勳風波在公司報表端的後果</h3>
+  <p class="note">NT 10-Q 直接把調查起點寫為 11/8「依據媒體報導」，並將國會聽證後的揭露檢視列為延交原因之一；兩條線合併如下（美東時間與台灣時間差 13 小時）。<sup><a href="#fn1">1</a><a href="#fn7">7</a></sup></p>
+  <ol class="tl">
+    <li class="us"><div class="d">2026-10-25<small>美東｜台 10/26</small></div><div class="e">第三季（FY2027 Q3）財季結束，40 天 10-Q 申報起算點。 <span class="lv lvA">A</span><sup><a href="#fn1">1</a></sup></div></li>
+    <li class="us"><div class="d">2026-11-08<small>美東｜台 11/09</small></div><div class="e">董事會宣布因報導稱黃仁勳是外國情報行動目標，啟動由獨立董事監督、外部獨立律師協助的獨立調查。 <span class="lv lvA">A</span><sup><a href="#fn7">7</a></sup></div></li>
+    <li class="us"><div class="d">2026-11-12<small>美東｜台 11/13</small></div><div class="e">黃仁勳辭去總裁、執行長與董事，財務長 Colette Kress 代理執行長並續任財務長；公告同時預告 11/17 照常公布財報。 <span class="lv lvA">A</span><sup><a href="#fn8">8</a></sup></div></li>
+    <li class="us"><div class="d">2026-11-17<small>美東｜台 11/18</small></div><div class="e">公布第三季財報新聞稿（營收 1,158 億美元），董事會同日成立「國家安全與出口管制監督委員會」；但 10-Q 未同日提交（媒體轉述財務長評論稱計畫「未來幾週內」提交）。 <span class="lv lvA">A</span> <span class="lv lvC">C</span><sup><a href="#fn3">3</a><a href="#fn9">9</a><a href="#fn18">18</a></sup></div></li>
+    <li class="us"><div class="d">2026-11-23<small>美東｜台 11/24</small></div><div class="e">董事會一致決議讓黃仁勳復任總裁、執行長與董事，並重申獨立董事委員會的調查「會進行到結論」。 <span class="lv lvA">A</span><sup><a href="#fn10">10</a></sup></div></li>
+    <li class="us"><div class="d">2026-12-01<small>美東｜台 12/02</small></div><div class="e">眾議院外交委員會與中國特別委員會對黃仁勳進行逐字記錄訪談（委員會新聞稿稱於宣誓下進行）；同日媒體轉述財務長 Kress 在 UBS 會議表示 10-Q 進度順利、仍預期如期提交。 <span class="lv lvA">A</span> <span class="lv lvC">C</span><sup><a href="#fn12">12</a><a href="#fn16">16</a></sup></div></li>
+    <li class="us"><div class="d">2026-12-03<small>美東｜台 12/04</small></div><div class="e">黃仁勳出席參議院銀行委員會公開聽證（媒體轉述其稱相信有搭載公司晶片的電腦被走私）；<b>同日</b>公司與審計委員會認定 5 項內控與揭露控制結論「不應再被信賴」。 <span class="lv lvA">A</span> <span class="lv lvC">C</span><sup><a href="#fn1">1</a><a href="#fn19">19</a></sup></div></li>
+    <li class="big"><div class="d">2026-12-04<small>美東｜台 12/05</small></div><div class="e"><b>法定到期日，提交 NT 10-Q</b>：Semafor 記者先於社群披露將延交，公司隨後提交 Form 12b-25（單一新興網站稱美東 16:45＝台灣 12/5 05:45 提交）。同日眾院情報委員會公告 12/10 機密聽證，眾院兩委員會公布 12/1 訪談逐字稿。 <span class="lv lvA">A</span> <span class="lv lvC">C</span><sup><a href="#fn1">1</a><a href="#fn11">11</a><a href="#fn12">12</a><a href="#fn15">15</a><a href="#fn17">17</a></sup></div></li>
+    <li class="fut"><div class="d">2026-12-09<small>美東｜台 12/10</small></div><div class="e">Rule 12b-25 延長期限最後一天（算式 12/4＋5 個日曆日）。 <span class="lv lvA">A</span> <span class="rj">研究者推算</span><sup><a href="#fn4">4</a></sup></div></li>
+    <li class="fut"><div class="d">2026-12-10<small>美東｜台 12/11</small></div><div class="e">眾議院常設情報委員會對黃仁勳召開機密聽證（已公告，尚未發生）。 <span class="lv lvA">A</span><sup><a href="#fn11">11</a></sup></div></li>
+    <li class="fut"><div class="d">2026-12-17<small>美東｜台 12/18</small></div><div class="e">參議院銀行委員會預定商務部長 Howard Lutnick 作證；委員會 12/3 授權主席 Tim Scott 若其未出席可發傳票（媒體轉述）。 <span class="lv lvC">C</span><sup><a href="#fn19">19</a></sup></div></li>
+  </ol>
+</section>
+
+<section id="s4">
+  <h2 class="sec">各方說法：7 項核心爭點裡，控制結論已撤回、其餘大多還在查</h2>
+  <p class="take">把目前所有官方文件與媒體轉述攤開，唯一已經確定的負面結果是「5 項內控與揭露控制結論撤回」與「10-Q 未在 12/4 提交」；至於財報有沒有錯、出口管制有沒有違規、台灣出貨是否合規，全都還沒有定論。<sup><a href="#fn1">1</a></sup></p>
+
+  <div class="rul">
+    <div class="r"><div class="issue">已發布財報數字被推翻？<small>投資人最核心疑慮</small></div><span class="chip out">公司稱否</span><div class="why">NT 10-Q 明寫缺失未造成已發布歷史財報錯誤，但屬公司自述、未經獨立查核。<sup><a href="#fn1">1</a></sup></div></div>
+    <div class="r"><div class="issue">管理層內控有效性結論可信？<small>2026 年 10-K 與兩份 10-Q</small></div><span class="chip bad">已撤回</span><div class="why">12/3 認定 2026 年 10-K 的 ICFR 結論及 3 份報告的揭露控制結論不應再被信賴。<sup><a href="#fn1">1</a></sup></div></div>
+    <div class="r"><div class="issue">會計師 PwC 內控報告可信？<small>2026 年 10-K</small></div><span class="chip bad">已撤回（限內控）</span><div class="why">12/3 認定 PwC 報告中「關於 ICFR 有效性」的部分不應再被信賴；未撤回財報審計意見。<sup><a href="#fn1">1</a></sup></div></div>
+    <div class="r"><div class="issue">第三季 10-Q 如期提交？<small>40 天期限（12/4）</small></div><span class="chip bad">未如期</span><div class="why">12/4 提交 NT 10-Q 申請延長，但若於 12/9 前補交仍視同如期。<sup><a href="#fn1">1</a><a href="#fn4">4</a></sup></div></div>
+    <div class="r"><div class="issue">是否違反出口管制規定？<small>董事會獨立調查範圍</small></div><span class="chip mid">調查中</span><div class="why">NT 10-Q 僅稱調查「正在檢視是否違反出口管制規定」，無結論亦無對象清單。<sup><a href="#fn1">1</a></sup></div></div>
+    <div class="r"><div class="issue">台灣受管制產品出貨合規？<small>NT 10-Q 額外覆核</small></div><span class="chip mid">覆核中</span><div class="why">公司正在重新評估合規與會計、財報、內控影響，無結論。<sup><a href="#fn1">1</a></sup></div></div>
+    <div class="r"><div class="issue">過去財報是否重編？<small>分析師關注風險</small></div><span class="chip out">未宣布</span><div class="why">NT 10-Q 未宣布重編，也未提交財報不可依賴的 8-K；但亦未保證未來不會。<sup><a href="#fn1">1</a></sup></div></div>
+  </div>
+
+  <div class="cl">
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A 官方申報</span><span class="lv lvU">部分為公司自述</span></div>
+      <p><b>NVIDIA（NT 10-Q 原文，財務長 Kress 簽署）：</b>說明獨立調查仍在進行、承認高層表率與通報機制等內控重大缺失、撤回 5 項控制結論、啟動台灣出貨與聽證後揭露兩項覆核；同時聲明已發布歷史財報沒有錯誤，並表示「打算在延長期間內提交 10-Q」。<sup><a href="#fn1">1</a></sup></p>
+      <p class="chk">核對：原文寫的是「intends to file」（打算提交），屬意向聲明而非保證；且前瞻性風險段明列可能發現更多缺失與無法按期完成的風險。</p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvC">C 媒體轉述</span><span class="lv lvU">單方說法</span></div>
+      <p><b>財務長 Colette Kress（11/17 與 12/1 說法落差）：</b>新興網站 FourWeekMBA 轉述 11/17 財報 8-K 財務長評論稱「計畫在未來幾週內提交 10-Q」；StockAnalysis 轉述她在 12/1（週二）UBS 會議仍稱 10-Q 進度順利、預期如期。但僅隔兩天（12/3）公司即與審計委員會認定 5 項控制結論不應再被信賴，12/4 改交延交通知。<sup><a href="#fn1">1</a><a href="#fn16">16</a><a href="#fn18">18</a></sup></p>
+      <p class="chk">核對：11/17 財務長評論附件與 12/1 會議逐字稿本次均未取得原文，兩則說法皆屬媒體轉述；路透另稱 Semafor 12/4 先報將延交時，公司第一時間未回應置評。<sup><a href="#fn15">15</a></sup></p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvC">C 媒體轉述</span><span class="lv lvU">分析師觀點</span></div>
+      <p><b>D.A. Davidson 分析師 Gil Luria（路透轉述）：</b>認為這次延交「最可能是因為黃仁勳在國會作證後需要補充揭露，若是如此，延遲本身不算重大」；但投資人更擔心的，是過去任何一期財報「重編的可能性」，因為那也可能改變公司展望。<sup><a href="#fn14">14</a></sup></p>
+      <p class="chk">核對：NT 10-Q 確實把「國會聽證後的揭露檢視」列為延交原因之一，但同時並列了內控重大缺失、調查擴大與台灣出貨覆核，不只國會揭露一項。<sup><a href="#fn1">1</a></sup></p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvC">C 媒體轉述</span></div>
+      <p><b>美國證券交易委員會（SEC）：</b>路透報導，SEC 發言人對輝達延交 10-Q 一事「拒絕置評」。<sup><a href="#fn14">14</a></sup></p>
+      <p class="chk">核對：Form 12b-25 封面本身即印有標準聲明，載明表格內容不代表 SEC 已查核或確認其中資訊。<sup><a href="#fn1">1</a></sup></p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A 委員會公告</span><span class="lv lvC">C 媒體轉述</span></div>
+      <p><b>美國國會委員會：</b>眾議院常設情報委員會 12/4 公告黃仁勳訂於 12/10 出席機密聽證，主席 Rick Crawford 稱將釐清國安疑慮；眾院外交與中國特別委員會同日公布 12/1 訪談逐字稿。參院銀行委員會 12/3 則舉行公開聽證，並授權主席若商務部長 12/17 缺席可發傳票（半島電視台轉述）。<sup><a href="#fn11">11</a><a href="#fn12">12</a><a href="#fn19">19</a></sup></p>
+      <p class="chk">核對：國會聽證與 NT 10-Q 之間，文件看得到的直接連結只有 NT 10-Q 所寫「正在重新評估並檢視近期國會委員會聽證後的揭露內容」，文件未指明哪一場聽證對應哪一項修正。<sup><a href="#fn1">1</a></sup></p>
+    </div>
+  </div>
+</section>
+
+<section id="s5">
+  <h2 class="sec">對台灣的影響：原文只有一句「出貨覆核」，沒有點名任何台灣公司</h2>
+  <p class="take">整份 5 頁 NT 10-Q 裡提到台灣的只有一句話：公司正在重新評估「在台灣的若干受管制產品出貨」是否符合美國規定，以及相關會計、財報與內控影響。產品型號、客戶名單、出貨量、金額與起因，文件全部沒寫。<sup><a href="#fn1">1</a></sup></p>
+
+  <details class="oq">
+    <summary>原文：NT 10-Q 第 3 頁，Part III Additional Reviews（全文唯一提到台灣的句子）</summary>
+    <q>NVIDIA is re-evaluating certain shipments of controlled products in Taiwan for compliance with U.S. rules and regulations, and any associated accounting, financial reporting and control implications.</q>
+  </details>
+
+  <div class="cl">
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A 官方原文</span></div>
+      <p><b>文件看得到的只有範圍字面：</b>NT 10-Q 把台灣出貨覆核放在「額外覆核」（Additional Reviews）項下，與國會聽證後揭露並列，涵蓋合規評估以及衍生之會計、財報與內控影響；文件沒有點名任何台灣企業，也沒有說是否涉及特定伺服器或晶片型號。<sup><a href="#fn1">1</a></sup></p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvC">C 媒體報導（僅作背景，非因果）</span></div>
+      <p><b>同一年台灣的相關刑事起訴案：</b>美聯社報導，基隆地檢署於 2026-08-24 起訴 9 人（含 1 名 NVIDIA 人員與 2 名 Super Micro 人員），涉嫌非法出口高階 AI 伺服器至中國；檢方文件並稱購買超過 8 台高階 AI 伺服器須公司人員到客戶端現場查核。另有科技媒體 TNW 報導，台灣缺乏直接將出口 AI 晶片至中國入罪的法律，檢方改以偽造文書與背信起訴，外貿法修正案尚未通過（法案進度本次未查台灣官方）。<sup><a href="#fn20">20</a><a href="#fn21">21</a></sup></p>
+      <p class="chk">核對：<b>NT 10-Q 沒有說明「台灣出貨覆核」與基隆地檢署 8/24 起訴案是否為同一件事</b>，本文不將兩者寫為因果關係；此外，輝達 11/17 財報新聞稿本身已表明，下一季展望不假設來自中國的資料中心運算營收。<sup><a href="#fn3">3</a></sup></p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A 官方規則（政策背景）</span></div>
+      <p><b>美國最新出口管制規則脈絡：</b>美國商務部工業與安全局（BIS）於 2026-11-19 生效的遠端存取臨時最終規則，以「轉運風險」為由，對印尼、馬來西亞、新加坡、巴西、泰國五國的先進運算晶片出口新增許可證要求。<sup><a href="#fn13">13</a></sup></p>
+      <p class="chk">核對：該規則沒有點名台灣廠商，NT 10-Q 也沒有提到台灣出貨覆核與這條 11/19 規則有任何直接關聯。</p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="rj">研究者推論</span></div>
+      <p><b>對下游供應鏈的可能實務影響：</b>當主要晶片供應商在正式 SEC 申報文件中公開寫出正在「覆核在台灣的受管制產品出貨」，下游伺服器組裝與系統製造鏈在出貨合規流程上，可能被要求補充更完整的出貨紀錄與最終用戶證明文件。</p>
+      <p class="chk">界線說明：此為依文件字面所作的產業面推論；截至 12/6 沒有任何官方文件點名個別台灣公司，本文亦不討論台股個股或股價反應。</p>
+    </div>
+  </div>
+</section>
+
+<section id="s6">
+  <h2 class="sec">接下來看什麼：12/9 交不交得出 10-Q，決定這件事是技術延遲還是擴大風暴</h2>
+  <p class="take">本文不預測 12/9 會不會如期補交、也不預測會不會重編；讀者可以照下面七個節點，對照哪一份官方文件出現什麼內容，代表原先的判斷必須改寫。</p>
+
+  <div class="nx">
+    <div class="nr">
+      <div class="d">2026-12-09<br><small>美東（台 12/10）</small></div>
+      <div class="t"><b>Rule 12b-25 延長期限最後一天：</b>看第三季 Form 10-Q 是否交出。<b>有交出</b>→細讀 Item 4（控制與程序）、風險因素與台灣出貨覆核段落，確認範圍是否擴大或出現重編；<b>沒交出</b>→代表延長承諾落空，事件升級為逾期未交，改看 Nasdaq 缺失通知與公司新聞稿。<sup><a href="#fn4">4</a><a href="#fn6">6</a></sup></div>
+    </div>
+    <div class="nr">
+      <div class="d">12/9 前後</div>
+      <div class="t"><b>是否出現新的 Form 8-K：</b>若公司另行提交 Item 4.02（過去財報本身不可依賴）或 Item 4.01（會計師事務所異動），判斷就必須改成「財務數字或審計關係出現問題」；目前 NT 10-Q 僅撤回控制結論（8-K 條目屬一般規則，本次未核對條文原文）。<sup><a href="#fn1">1</a></sup></div>
+    </div>
+    <div class="nr">
+      <div class="d">2026-12-10<br><small>美東（台 12/11）</small></div>
+      <div class="t"><b>眾議院情報委員會機密聽證：</b>黃仁勳預定出席。因屬機密場合不會有公開逐字稿，須看會後委員會或公司是否釋出新聲明，以及是否再引發揭露補充。<sup><a href="#fn11">11</a></sup></div>
+    </div>
+    <div class="nr">
+      <div class="d">2026-12-17<br><small>美東（台 12/18）</small></div>
+      <div class="t"><b>參議院銀行委員會預定商務部長作證：</b>針對出口管制執法，不直接針對 10-Q 本身，但可能牽動美方對輝達出口合規的審查力道（日期來自半島電視台轉述）。 <span class="lv lvC">C</span><sup><a href="#fn19">19</a></sup></div>
+    </div>
+    <div class="nr">
+      <div class="d u">若 12/9 沒交</div>
+      <div class="t"><b>Nasdaq 缺失通知與 60／180 天時鐘：</b>依規則 5810（2025 年副本），公司收到通知後須發新聞稿公開，並於 60 個日曆日內交補正計畫，整體例外上限為 180 個日曆日；是否進入此程序，全看 12/9 結果。<sup><a href="#fn6">6</a></sup></div>
+    </div>
+    <div class="nr">
+      <div class="d u">日期未定</div>
+      <div class="t"><b>董事會獨立調查結論：</b>11/23 公告稱調查「會進行到結論」，NT 10-Q 稱「仍在進行」；看最終結論是否公開、是否新增違法或違規認定，以及是否擴大重大缺失範圍。<sup><a href="#fn1">1</a><a href="#fn10">10</a></sup></div>
+    </div>
+    <div class="nr">
+      <div class="d u">日期未定</div>
+      <div class="t"><b>內控重大缺失補救進度：</b>看 10-Q 或後續定期報告是否列出具體補救措施（如高層關係申報與檢舉專線上報流程修正）與預計完成時間表。<sup><a href="#fn1">1</a></sup></div>
+    </div>
+  </div>
+
+  <div class="miss">
+    <h3>這篇沒涵蓋的</h3>
+    <ul>
+      <li><b>SEC EDGAR 原始版本與申報時間戳：</b>本文 NT 10-Q 全文取自輝達投資人網站提供的 PDF，未與 SEC EDGAR 版本逐字比對；美東 16:45 的提交時間僅見於單一新興網站，未獲官方時間戳證實。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn17">17</a></sup></li>
+      <li><b>12/6 以後 10-Q 是否已經補交：</b>本文資料截至台灣時間 12/6 23:10（美東週日上午），12/9 之前的補交狀態未知。</li>
+      <li><b>2002 年與 2006 年延交原文：</b>兩次先例的天數、原因與 Nasdaq 來函均來自媒體轉述，本次未取得當年申報文件核對。<sup><a href="#fn16">16</a><a href="#fn17">17</a></sup></li>
+      <li><b>Nasdaq 2026 年當期規則與 Form 10-Q 40 天規定原文：</b>Nasdaq 規則係採用 2025 年網路檔案館副本，2026 年是否修訂未核對；Form 10-Q 大型公司 40 天期限的條文原文亦未取得，係依媒體轉述與日期算式互證。<sup><a href="#fn5">5</a><a href="#fn6">6</a><a href="#fn15">15</a></sup></li>
+      <li><b>台灣出貨覆核的產品、客戶與金額：</b>NT 10-Q 原文僅有一句，未揭露任何細節；與台灣 8/24 起訴案是否相關亦查無文件佐證。<sup><a href="#fn1">1</a><a href="#fn20">20</a></sup></li>
+      <li><b>SEC 或美國司法部是否另案調查：</b>僅見於二手媒體傳述，本次未取得官方文件，不列為已證實事實。</li>
+      <li><b>股價、市值、選擇權與個別台股公司曝險：</b>依專欄規範不涵蓋股價波動與個別股票評論；與案情無關的私生活細節亦不展開。</li>
+    </ul>
+  </div>
+
+  <div class="related">
+    <h3>相關議題<small>這篇沒展開、值得再追的問題；之後做成解析會在這裡加連結</small></h3>
+    <ol>
+      <li><span class="rq">近十年大型公司遞出 NT 10-Q 後，幾天內補交、多少最後重編？</span><span class="rw">能用基準比率取代未核對的 2002、2006 年舊例，判斷補交與重編的常態。</span></li>
+      <li><span class="rq">台灣檢方 8/24 起訴書的出貨期間與品項，對得上輝達說的「台灣出貨覆核」嗎？</span><span class="rw">若重疊，覆核就是特定個案的延伸；若不重疊，代表公司另有發現，風險範圍要重估。</span></li>
+      <li><span class="rq">美國商務部歷年對出口管制違規的和解與罰款，量級有多大？</span><span class="rw">NT 10-Q 把「可能的罰款或處罰」列為風險，歷史量級能判斷這項風險有多重。</span></li>
+      <li><span class="rq">輝達 11/23 復任後到 12/3 認定內控缺失，這十天的揭露時序哪裡有落差？</span><span class="rw">若缺失的資訊早已在公司內部，從董事會調查到揭露的時間差，會影響「揭露控制失效」的程度判斷。</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="sources">
+  <h2 class="sec">來源與核對</h2>
+  <p class="trial"><b>這篇怎麼寫的：</b>核心內容全數回到輝達官方 NT 10-Q 原文（取自公司投資人網站提供的 5 頁 PDF，未與 SEC EDGAR 網站版本逐字比對）、輝達官方公告、美國聯邦法規 eCFR、美國國會委員會公告、聯邦公報與 Nasdaq 規則（2025 年網路檔案館副本）逐句核對；所有英文引文均逐字查對，日期算式與天數對照標示「研究者推算」，媒體報導只作說法對照與脈絡補充。</p>
+
+  <div class="card srcbar" role="img" aria-label="註腳 22 則：官方與公司原文（A 級）13 則、單一媒體或新興網站（C 級）9 則">
+    <div class="track">
+      <i class="a" style="width:59.1%">官方原文 13</i><i class="c" style="width:40.9%">媒體 9</i>
+    </div>
+    <div class="keyl">
+      <span><i style="background:var(--ok)"></i>A 官方／公司原始文件與規則：13 則（59.1%）</span>
+      <span><i style="background:var(--mid)"></i>C 單一媒體或新興網站：9 則（40.9%）</span>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>12／12</b><span>文中英文原文引句，逐字核對過</span></div>
+    <div class="stat"><b>22</b><span>則來源；其中 13 則為 A 級官方文件</span></div>
+    <div class="stat"><b>5 頁</b><span>NT 10-Q 公司網站版 PDF 全文核對</span></div>
+    <div class="stat"><b>12/9</b><span>美東延長期限，最關鍵的下一驗證日</span></div>
+  </div>
+
+  <div class="card fn">
+    <ol>
+      <li id="fn1"><span class="lv lvA">A</span>NVIDIA，Form 12b-25（Notification of Late Filing，NT 10-Q，截至 2026-10-25 季度，共 5 頁，財務長 Colette M. Kress 簽署；取自公司投資人網站 PDF，未與 SEC EDGAR 版逐字比對），2026-12-04，<a href="https://d18rn0p25nwr6d.cloudfront.net/CIK-0001045810/d6bec06a-7276-4e4e-bd57-e81cd41ea637.pdf">cloudfront.net/…/NT 10-Q PDF</a>。</li>
+      <li id="fn2"><span class="lv lvA">A</span>NVIDIA 投資人網站，SEC Filings Details（Form NT 10-Q，Dec 04, 2026），<a href="https://investor.nvidia.com/financial-info/sec-filings/sec-filings-details/default.aspx?FilingId=19989834">investor.nvidia.com/…/FilingId=19989834</a>。</li>
+      <li id="fn3"><span class="lv lvA">A</span>NVIDIA 新聞稿，NVIDIA Announces Financial Results for Third Quarter Fiscal 2027，2026-11-17，<a href="https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/">investor.nvidia.com 第三季財報新聞稿</a>。</li>
+      <li id="fn4"><span class="lv lvA">A</span>美國聯邦法規電子版（eCFR），17 CFR § 240.12b-25（Rule 12b-25，載明更新至 2026-12-03），<a href="https://www.ecfr.gov/current/title-17/chapter-II/part-240/subpart-A/subject-group-ECFR9c4f1b5bd0e7ba7/section-240.12b-25">ecfr.gov/…/section-240.12b-25</a>。</li>
+      <li id="fn5"><span class="lv lvA">A</span>Nasdaq 上市規則 5200 系列（含 Rule 5250(c)(1)，Wayback Machine 2025 年備份副本，未核對 2026 年當期版本），<a href="https://web.archive.org/web/2025/https://listingcenter.nasdaq.com/rulebook/nasdaq/rules/nasdaq-5200-series">web.archive.org/…/nasdaq-5200-series</a>。</li>
+      <li id="fn6"><span class="lv lvA">A</span>Nasdaq 上市規則 5800 系列（含 Rule 5810、5815，Wayback Machine 2025 年備份副本，未核對 2026 年當期版本），<a href="https://web.archive.org/web/2025/https://listingcenter.nasdaq.com/rulebook/nasdaq/rules/nasdaq-5800-series">web.archive.org/…/nasdaq-5800-series</a>。</li>
+      <li id="fn7"><span class="lv lvA">A</span>NVIDIA 董事會聲明，Statement From NVIDIA Board of Directors，2026-11-08，<a href="https://nvidianews.nvidia.com/news/statement-from-nvidia-board-of-directors">nvidianews.nvidia.com 11/8 聲明</a>。</li>
+      <li id="fn8"><span class="lv lvA">A</span>NVIDIA 新聞稿，NVIDIA Announces CEO Transition，2026-11-12，<a href="https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition">nvidianews.nvidia.com 11/12 公告</a>。</li>
+      <li id="fn9"><span class="lv lvA">A</span>NVIDIA 新聞稿，NVIDIA Board of Directors Establishes National Security and Export Control Oversight Committee，2026-11-17，<a href="https://nvidianews.nvidia.com/news/nvidia-board-of-directors-establishes-national-security-and-export-control-oversight-committee">nvidianews.nvidia.com 11/17 監督委員會公告</a>。</li>
+      <li id="fn10"><span class="lv lvA">A</span>NVIDIA 新聞稿，NVIDIA Board Reinstates Jensen Huang as President, CEO and Board Director，2026-11-23，<a href="https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director">nvidianews.nvidia.com 11/23 復任公告</a>。</li>
+      <li id="fn11"><span class="lv lvA">A</span>美國聯邦眾議院常設情報委員會（HPSCI），NVIDIA’s Jensen Huang Set to Appear for Classified Hearing Before House Intel Committee on December 10，2026-12-04，<a href="https://intelligence.house.gov/2026/12/04/nvidias-jensen-huang-set-to-appear-for-classified-hearing-before-house-intel-committee-on-december-10/">intelligence.house.gov 12/4 公告</a>。</li>
+      <li id="fn12"><span class="lv lvA">A</span>美國聯邦眾議院外交委員會新聞稿，Chairmen Mast and Moolenaar Release Complete Transcript of Jensen Huang Transcribed Interview，2026-12-04（委員會主席單方說法），<a href="https://foreignaffairs.house.gov/news/press-releases/chairmen-mast-and-moolenaar-release-complete-transcript-of-jensen-huang-transcribed-interview">foreignaffairs.house.gov 12/4 新聞稿</a>。</li>
+      <li id="fn13"><span class="lv lvA">A</span>美國聯邦公報（Federal Register），Addressing Remote Access to Advanced Semiconductors（BIS 臨時最終規則，2026-11-19 生效），<a href="https://www.federalregister.gov/documents/2026/11/19/2026-23529/addressing-remote-access-to-advanced-semiconductors">federalregister.gov/…/2026-23529</a>。</li>
+      <li id="fn14"><span class="lv lvC">C</span>路透社（經香港 The Standard 轉載），Nvidia delays quarterly filing as board probes CEO Huang, export-control practices，2026-12-05，<a href="https://www.thestandard.com.hk/finance/article/350521/Nvidia-delays-quarterly-filing-as-board-probes-CEO-Huang-export-control-practices">thestandard.com.hk</a>。分析師 Gil Luria 觀點、SEC 拒絕置評。</li>
+      <li id="fn15"><span class="lv lvC">C</span>路透社（經香港 The Standard 轉載），Nvidia likely to delay its quarterly financial report, Semafor reports，2026-12-04，<a href="https://www.thestandard.com.hk/finance/article/350503/Nvidia-likely-to-delay-its-quarterly-financial-report-Semafor-reports">thestandard.com.hk</a>。Semafor 披露、大型公司 40 天期限轉述、公司當時未回應。</li>
+      <li id="fn16"><span class="lv lvC">C</span>StockAnalysis，Nvidia delays its 10-Q and reports material weaknesses in its financial controls, citing the Huang investigation，2026-12-04，<a href="https://stockanalysis.com/news/nvidia-delays-10-q-material-weaknesses">stockanalysis.com</a>。財務長 12/1 UBS 會議說法轉述、2006 年先例。</li>
+      <li id="fn17"><span class="lv lvC">C</span>TECHi，Nvidia delays 10-Q over material weaknesses, first late-filing notice since 2006，2026-12-06（新興網站，僅供交叉參考），<a href="https://www.techi.com/nvidia-delays-10-q-material-weaknesses-late-filing-notice/">techi.com</a>。美東 16:45 時間說法、2002／2006 年先例天數、三份報告簡化寫法。</li>
+      <li id="fn18"><span class="lv lvC">C</span>FourWeekMBA，Nvidia Holds Its 10-Q After 9 Same-Day Filings Due Dec 4（新興網站，僅供交叉參考），<a href="https://fourweekmba.com/ai-nvidia-holds-its-10-q-after-9-same-day-filings-due-dec-4/">fourweekmba.com</a>。轉述 11/17 財務長評論「未來幾週內提交 10-Q」。</li>
+      <li id="fn19"><span class="lv lvC">C</span>半島電視台（Al Jazeera），Nvidia CEO Jensen Huang testifies before US Senate: Key takeaways，2026-12-03，<a href="https://www.aljazeera.com/news/2026/12/3/nvidia-ceo-jensen-huang-testifies-before-us-senate-key-takeaways">aljazeera.com</a>。12/3 參院銀行委員會聽證要點與 12/17 預定作證。</li>
+      <li id="fn20"><span class="lv lvC">C</span>美聯社（AP，經 BNN Bloomberg 轉載），Taiwan charges nine over illegal AI server exports to China, including Nvidia and Super Micro staff，2026-08-24，<a href="https://www.bnnbloomberg.ca/business/company-news/2026/08/24/taiwan-charges-nine-over-illegal-ai-server-exports-to-china-including-nvidia-and-super-micro-staff/">bnnbloomberg.ca</a>。台灣基隆地檢署 8/24 起訴案與 8 台以上現場查核規定轉述。</li>
+      <li id="fn21"><span class="lv lvC">C</span>The Next Web（TNW），Taiwan detains an Nvidia employee as its chip-smuggling probe reaches the chipmaker，2026-07-28，<a href="https://thenextweb.com/news/taiwan-detains-nvidia-employee-china-chip-smuggling">thenextweb.com</a>。台灣無直接入罪法條與外貿法修正案進度轉述。</li>
+      <li id="fn22"><span class="lv lvC">C</span>Page Twenty One，Why Is Nvidia Delaying Its 10-Q?（新興網站，僅供交叉參考），<a href="https://www.pagetwentyone.com/post/why-is-nvidia-delaying-10q">pagetwentyone.com</a>。約 12/5 稱 EDGAR 上尚未見本次 10-Q。</li>
+    </ol>
+  </div>
+
+  <p class="foot">官方文件與聯邦法規以原文為準；媒體報導與二手轉述僅作短引並附連結，未經核對原文者皆標註來源等級。這頁是資訊整理，不是投資建議。</p>
+</section>
+
+</div>
+</body>
+</html>

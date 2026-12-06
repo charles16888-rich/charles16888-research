@@ -1,0 +1,1052 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>比特幣急跌與量子警告</title>
+<style>
+:root{
+  --bg:#f5f6f8; --card:#ffffff; --ink:#1b2230; --muted:#5a6577; --line:#dfe3ea; --soft:#eef1f5;
+  --acc:#1a5fd0; --acc-bg:#e1ecfd;
+  --tw:#c2410c; --tw-bg:#fdecdb;
+  --ok:#14804a; --ok-bg:#dcf3e6;
+  --mid:#a86b00; --mid-bg:#fbefd4;
+  --bad:#c0392b; --bad-bg:#fbe3df;
+  --b-net:#1a5fd0; --b-add:#8fb3ef; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#1a5fd0; --s-new:#c2410c;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+    --acc:#86b4ff; --acc-bg:#172a4b;
+    --tw:#ffa06b; --tw-bg:#3e2815;
+    --ok:#4cc586; --ok-bg:#12341f;
+    --mid:#e8ab3c; --mid-bg:#3a2c0c;
+    --bad:#ff7b6e; --bad-bg:#3d1a16;
+    --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+    --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+  --acc:#86b4ff; --acc-bg:#172a4b;
+  --tw:#ffa06b; --tw-bg:#3e2815;
+  --ok:#4cc586; --ok-bg:#12341f;
+  --mid:#e8ab3c; --mid-bg:#3a2c0c;
+  --bad:#ff7b6e; --bad-bg:#3d1a16;
+  --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;overflow-wrap:anywhere}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 64px}
+h1,h2,h3,h4,p{margin:0}
+sup{font-size:.7em;line-height:0}
+sup a{color:var(--acc);text-decoration:none;padding:0 1px}
+sup a + a::before{content:",";color:var(--muted);padding-right:1px}
+.kicker{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.03em}
+h1{font-size:clamp(23px,3.3vw,33px);line-height:1.32;margin-top:4px}
+.trial{margin-top:12px;font-size:14px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
+.trial b{color:var(--ink)}
+.three{margin-top:16px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.three h2{font-size:17px}
+.three ol{margin:8px 0 0;padding-left:1.4em;display:grid;gap:8px;font-size:16px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:14px;align-items:center;font-size:13px;color:var(--muted)}
+.lv{display:inline-flex;align-items:center;font-size:12px;font-weight:700;border-radius:6px;padding:0 7px;line-height:1.7;white-space:nowrap}
+.lvA{color:var(--ok);background:var(--ok-bg)}
+.lvB{color:var(--acc);background:var(--acc-bg)}
+.lvC{color:var(--mid);background:var(--mid-bg)}
+.lvU{color:var(--tw);background:var(--tw-bg)}
+.rj{background:var(--mid-bg);border-radius:4px;padding:0 4px;font-size:.92em;white-space:nowrap}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.toc a{font-size:13.5px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:3px 11px}
+
+section{margin-top:42px}
+h2.sec{font-size:clamp(20px,2.4vw,24px);line-height:1.35}
+.take{margin-top:8px;font-size:16px;max-width:54em}
+.note{margin-top:10px;font-size:13.5px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+
+/* 進度 */
+.ladder{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.ladder li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 10px 12px;font-size:13px;line-height:1.5}
+.ladder li b{display:block;font-size:14.5px;line-height:1.35;margin-bottom:3px}
+.ladder li span{color:var(--muted)}
+.ladder li.done{border-top:5px solid var(--ok)}
+.ladder li.now{border:2px solid var(--tw);border-top-width:5px;background:var(--tw-bg)}
+.ladder li.now::before{content:"現在在這";position:absolute;top:-13px;left:8px;background:var(--tw);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:0 8px;line-height:1.8}
+.ladder li.next{border-top:5px dashed var(--line)}
+
+/* 稅率比較 */
+.rates{margin-top:16px;padding:14px 16px}
+.rr{display:grid;grid-template-columns:92px minmax(0,1fr) 128px;gap:10px;align-items:center;padding:4px 0}
+.rr .nm{font-size:14.5px;font-weight:700;text-align:right}
+.rr.tw .nm{color:var(--tw)}
+.rr .tr{position:relative;height:24px;background:var(--soft);border-radius:6px;overflow:hidden}
+.rr .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.rr .tr i.net{background:var(--b-net)}
+.rr .tr i.add{background:var(--b-add)}
+.rr .tr i.oth{background:var(--b-oth)}
+.rr.tw .tr{outline:2px solid var(--tw);outline-offset:1px}
+.rr .v{font-size:14px;line-height:1.35}
+.rr .v b{font-size:15.5px}
+.rr .v small{display:block;color:var(--muted);font-size:12px}
+.rkey{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13.5px}
+.rkey span{display:inline-flex;align-items:center;gap:6px}
+.rkey i{width:14px;height:12px;border-radius:3px;display:inline-block}
+
+/* 不疊加的算法 */
+.stk{margin-top:16px;padding:14px 16px;display:grid;gap:10px}
+.sr{display:grid;grid-template-columns:150px minmax(0,1fr) 58px;gap:10px;align-items:center}
+.sr .nm{font-size:14px;line-height:1.4;font-weight:700}
+.sr .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.sr .bar{display:flex;height:30px;border-radius:6px;overflow:hidden;background:var(--soft)}
+.sr .bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;min-width:0}
+.sr .bar .mfn{background:var(--s-mfn)}
+.sr .bar .old{background:var(--s-old)}
+.sr .bar .new{background:var(--s-new)}
+.sr .tot{font-size:18px;font-weight:800;text-align:right}
+
+/* 時間線 */
+.tl{list-style:none;margin:16px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:131px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl li{position:relative;display:grid;grid-template-columns:118px minmax(0,1fr);gap:28px;padding:6px 0}
+.tl li::before{content:"";position:absolute;left:126px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--muted)}
+.tl li.us::before{border-color:var(--acc);background:var(--acc)}
+.tl li.tw::before{border-color:var(--tw);background:var(--tw)}
+.tl li.fut::before{border-style:dashed;background:var(--card)}
+.tl li.big::before{width:16px;height:16px;left:124px;top:12px;border-color:var(--tw);background:var(--tw);box-shadow:0 0 0 4px var(--tw-bg)}
+.tl .d{font-size:14px;font-weight:700;text-align:right;line-height:1.5;padding-top:4px}
+.tl .d small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.tl .e{font-size:15px;line-height:1.6;padding-top:3px}
+.tl .e .lv{margin-left:6px;vertical-align:1px}
+
+/* 豁免三欄 */
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.gc{padding:14px 16px;border-top:5px solid var(--c)}
+.gc h3{font-size:16px;color:var(--c);line-height:1.4}
+.gc p.sub{font-size:13px;color:var(--muted);margin-top:2px}
+.gc ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.gc li{font-size:14px;line-height:1.55;padding-left:12px;border-left:3px solid var(--line)}
+.gc li small{color:var(--muted)}
+.gok{--c:var(--ok)} .g232{--c:var(--acc)} .gno{--c:var(--bad)}
+.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.cnt div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.cnt b{display:block;font-size:22px;line-height:1.2}
+.cnt span{font-size:13px;color:var(--muted)}
+
+/* 標題對原文 */
+.vs{display:grid;gap:10px;margin-top:16px}
+.vr{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+.vr .h{background:var(--soft);padding:12px 14px;font-size:15px;font-weight:700;line-height:1.5}
+.vr .h small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.vr .o{padding:12px 16px;font-size:14.5px;line-height:1.65}
+.vr .o small{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+.vr .o q{font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;color:var(--muted);quotes:"“" "”"}
+
+/* 官方說法 */
+.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.cc{padding:12px 16px}
+.cc .top{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.cc p{font-size:14.5px;line-height:1.65}
+.cc p.chk{font-size:13px;color:var(--muted);margin-top:6px}
+
+/* 接下來 */
+.nx{display:grid;gap:8px;margin-top:16px}
+.nr{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.nr .d{font-weight:700;font-size:14.5px}
+.nr .d.u{color:var(--muted)}
+.nr .t{font-size:14.5px;line-height:1.6}
+.miss{margin-top:16px;background:var(--soft);border:1px dashed var(--muted);border-radius:12px;padding:12px 16px}
+.miss h3{font-size:15.5px}
+.miss ul{margin:6px 0 0;padding-left:1.2em;font-size:14.5px;display:grid;gap:4px}
+
+/* 來源 */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.stat b{display:block;font-size:clamp(19px,5vw,23px);line-height:1.25;white-space:nowrap}
+.stat span{display:block;font-size:13px;color:var(--muted)}
+.fn{margin-top:16px;padding:12px 16px}
+.fn ol{margin:0;padding-left:1.8em;display:grid;gap:7px;font-size:13.5px;line-height:1.6}
+.fn li .lv{margin-right:4px}
+.fn a{color:var(--acc);word-break:break-all}
+.foot{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.7}
+
+/* 新增：先搞懂背景與 17 項產品舉例 */
+.subh{margin-top:22px;font-size:16.5px;line-height:1.4}
+.bg-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.bgc{padding:14px 16px;display:grid;gap:8px;align-content:start}
+.bgc h3{font-size:16px;line-height:1.4}
+.bgc p{font-size:14.5px;line-height:1.65}
+.bgc ul{margin:0;padding-left:1.2em;display:grid;gap:5px;font-size:14px;line-height:1.55}
+.myth{margin-top:14px;background:var(--tw-bg);border:1px solid var(--tw);border-radius:12px;padding:12px 16px;font-size:14.5px;line-height:1.65}
+.myth h3{font-size:15.5px;color:var(--tw);margin-bottom:4px}
+.myth ul{margin:4px 0 0;padding-left:1.25em;display:grid;gap:5px}
+
+.tbl-wrap{margin-top:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.ctbl,.ptbl{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.55}
+.ctbl{min-width:540px}
+.ptbl{min-width:760px}
+.ctbl th,.ctbl td,.ptbl th,.ptbl td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ctbl thead th,.ptbl thead th{background:var(--soft);font-size:13px;font-weight:700;white-space:nowrap}
+.ctbl tbody tr:last-child td,.ptbl tbody tr:last-child td{border-bottom:none}
+.ptbl th.num,.ptbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ptbl td.num b{font-size:14.5px}
+.ptbl tr.grp td{background:var(--soft);font-weight:700;font-size:13.5px;color:var(--ink);padding:7px 11px}
+.ptbl .code{display:block;font-size:12px;color:var(--muted);font-family:Consolas,"Cascadia Mono",monospace}
+.ptbl .subv{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
+.ptbl .hi{color:var(--tw)}
+.ptbl .ok{color:var(--ok)}
+.ptbl .bad{color:var(--bad)}
+
+.chain{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.chain li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;box-shadow:var(--shadow)}
+.chain li .step{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.chain li .num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;flex-shrink:0}
+.chain li.now-step{border:2px solid var(--tw);background:var(--tw-bg)}
+.chain li.now-step .num{background:var(--tw)}
+.chain li b{display:block;font-size:15px;line-height:1.4;margin-bottom:4px}
+.chain li .src{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:12px;color:var(--muted)}
+
+.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.gloss div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.6}
+.gloss b{display:block;font-size:14.5px;margin-bottom:2px}
+
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.fc{padding:12px 14px;border-top:4px solid var(--c)}
+.fc h3{font-size:15px;color:var(--c);line-height:1.35}
+.fc p{font-size:13.5px;line-height:1.6;margin-top:5px}
+.fc .eq{margin-top:6px;background:var(--soft);border-radius:8px;padding:6px 9px;font-size:13px;font-weight:700}
+.f-now{--c:var(--s-old)} .f-prop{--c:var(--tw)} .f-alt{--c:var(--bad)}
+
+.assume{margin-top:14px;background:var(--mid-bg);border:1px dashed var(--mid);border-radius:12px;padding:11px 15px;font-size:14px;line-height:1.65}
+.assume b{color:var(--ink)}
+
+.pchart{margin-top:16px;padding:14px 16px;display:grid;gap:14px}
+.pr{display:grid;grid-template-columns:168px minmax(0,1fr);gap:12px;align-items:center}
+.pr .pn{font-size:14px;font-weight:700;line-height:1.4}
+.pr .pn small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.pr .bars{display:grid;gap:5px}
+.pr .br{display:grid;grid-template-columns:56px minmax(0,1fr) 48px;gap:8px;align-items:center;font-size:12.5px}
+.pr .br .lb{color:var(--muted);text-align:right;white-space:nowrap}
+.pr .br .tr{height:16px;background:var(--soft);border-radius:5px;overflow:hidden;position:relative}
+.pr .br .tr i{display:block;height:100%;border-radius:5px}
+.pr .br .tr i.c-now{background:var(--s-old)}
+.pr .br .tr i.c-prop{background:var(--s-new)}
+.pr .br .tr i.c-alt{background:var(--bad)}
+.pr .br .tr i.c-zero{background:var(--ok);min-width:4px}
+.pr .br .val{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll-hint{font-size:12.5px;color:var(--muted);margin-top:12px}
+
+@media (max-width:900px){
+  .ladder{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}
+  .g3,.cnt,.bg-cards,.chain,.f3{grid-template-columns:minmax(0,1fr)}
+  .cl,.gloss{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .ladder{grid-template-columns:minmax(0,1fr);row-gap:14px}
+  .ladder li.now{margin-top:6px}
+  .rr{grid-template-columns:64px minmax(0,1fr) 96px;gap:8px}
+  .rr .nm{font-size:13.5px}
+  .rr .v{font-size:13px}
+  .sr{grid-template-columns:minmax(0,1fr) 52px;row-gap:4px}
+  .sr .nm{grid-column:1 / -1}
+  .pr{grid-template-columns:minmax(0,1fr);gap:6px}
+  .pr .br{grid-template-columns:50px minmax(0,1fr) 46px;gap:6px}
+  .tl::before{left:7px}
+  .tl li{grid-template-columns:minmax(0,1fr);gap:2px;padding:6px 0 6px 28px}
+  .tl li::before{left:2px}
+  .tl li.big::before{left:0}
+  .tl .d{text-align:left}
+  .vr{grid-template-columns:minmax(0,1fr)}
+  .nr{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+/* ===== 共用追加樣式（301 那篇沒有、之後每篇都用）。init_template.py 會把這個檔併進 template\head.html ===== */
+
+/* 長引文自己一行 */
+.qline{display:block;margin-top:6px;font-family:Consolas,"Cascadia Mono",monospace;font-size:12.5px;line-height:1.6;color:var(--muted);quotes:"\201c" "\201d"}
+
+/* --- v2 結構：首屏四問、跳轉按鈕、收合的來源等級／名詞速查／原文 --- */
+.four{margin-top:14px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.four h2{font-size:17px}
+.four dl{margin:8px 0 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 12px}
+.four dt{font-size:13.5px;font-weight:800;color:var(--acc);padding-top:1px}
+.four dd{margin:0;font-size:15.5px;line-height:1.65}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.jump a{flex:1 1 220px;display:block;text-decoration:none;font-size:14.5px;font-weight:700;color:var(--acc);background:var(--acc-bg);border:1px solid var(--acc);border-radius:10px;padding:9px 12px}
+.legend-pop,.gloss-pop{margin-top:12px;font-size:13.5px}
+.legend-pop summary,.gloss-pop summary{cursor:pointer;color:var(--acc);font-weight:700}
+.legend-pop>div,.legend-pop>ul,.gloss-pop>dl{margin:8px 0 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.legend-pop>div,.legend-pop>ul{display:grid;gap:6px;list-style:none}
+.gloss-pop dl{display:grid;gap:6px}
+.gloss-pop dt{font-weight:700}
+.gloss-pop dd{margin:0 0 4px;color:var(--muted)}
+.oq{margin:6px 0 2px;font-size:13px}
+.oq summary{cursor:pointer;color:var(--muted);font-weight:600}
+.oq q{display:block;margin-top:6px;padding:8px 12px;background:var(--soft);border-left:3px solid var(--acc);border-radius:6px;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.6;color:var(--ink);quotes:"\201c" "\201d"}
+
+/* --- v3 圖像元件（2026-12-01）。顏色語意固定：綠＝准或已確認、黃＝附條件或延後、紅＝駁回或沒准、灰＝不在權限或媒體說法、藍＝中性數字 --- */
+
+/* 1 首屏：三個大數字＋進度條 */
+.hero3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.hero3 div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow)}
+.hero3 b{display:block;font-size:clamp(19px,5.6vw,28px);line-height:1.2}
+.hero3 span{display:block;font-size:12.5px;color:var(--muted);line-height:1.45}
+.hero3 .ok b{color:var(--ok)} .hero3 .mid b{color:var(--mid)} .hero3 .bad b{color:var(--bad)} .hero3 .num b{color:var(--acc)}
+.steps{display:flex;gap:4px;margin:10px 0 0;padding:0;list-style:none}
+.steps li{flex:1 1 0;min-width:0;font-size:11.5px;line-height:1.35;text-align:center;padding:6px 3px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.steps li b{display:block;font-size:12.5px}
+.steps li.done{background:var(--ok-bg);color:var(--ok)}
+.steps li.now{background:var(--tw);color:var(--card)}
+
+/* 2 範圍帶：把一段範圍（高度、金額、稅率區間）照比例切成幾段 */
+.band{margin-top:14px;padding:16px 16px 14px}
+.band .rowlab{font-size:13px;font-weight:700;margin:10px 0 4px}
+.band .rowlab:first-child{margin-top:0}
+.band .track{position:relative;display:flex;height:30px;border-radius:7px;overflow:hidden;background:var(--soft)}
+.band .seg{height:100%}
+.seg.ok{background:var(--ok)} .seg.mid{background:var(--mid)} .seg.bad{background:var(--bad)} .seg.ask{background:var(--b-add)} .seg.num{background:var(--b-net)}
+.seg.no{background:repeating-linear-gradient(45deg,var(--b-oth) 0 6px,transparent 6px 12px)}
+.band .ticks{position:relative;height:34px;font-size:11.5px;color:var(--muted)}
+.band .ticks span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
+.band .ticks span.low{top:17px}
+.band .ticks span:first-child{transform:none}
+.band .ticks span:last-child{transform:translateX(-100%)}
+.keyl{display:grid;gap:5px;margin-top:10px;font-size:13.5px}
+.keyl span{display:flex;gap:8px;align-items:baseline}
+.keyl i{flex:0 0 14px;height:12px;border-radius:3px;display:inline-block;transform:translateY(1px)}
+
+/* 3 單位圖：一格代表固定數量，量級差很多時用（橫條會細到看不見） */
+.units{margin-top:14px;padding:14px 16px;display:grid;gap:12px}
+.urow{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:start}
+.urow .nm{font-size:13.5px;font-weight:700;line-height:1.4}
+.urow .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:2px;max-width:560px}
+.cells i{aspect-ratio:1;border-radius:2px;background:var(--b-net)}
+.cells.plan i{background:var(--b-add)}
+.cells.real i{background:var(--b-oth)}
+.cells i.half{background:linear-gradient(90deg,var(--b-net) 50%,var(--soft) 50%)}
+.cells.plan i.half{background:linear-gradient(90deg,var(--b-add) 50%,var(--soft) 50%)}
+.cells.real i.half{background:linear-gradient(90deg,var(--b-oth) 50%,var(--soft) 50%)}
+
+/* 4 階梯圖＋時間尺：幾個期限各要做到多少、彼此隔多久 */
+.ms{margin-top:14px;padding:16px}
+.ms .bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;align-items:end;height:150px;border-bottom:2px solid var(--line)}
+.ms .bars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.ms .bars b{font-size:14px;margin-bottom:3px}
+.ms .bars i{display:block;background:var(--b-net);border-radius:6px 6px 0 0;min-height:4px}
+.ms .lab{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;text-align:center;font-size:12.5px;margin-top:6px}
+.ms .lab small{display:block;color:var(--muted);font-size:11.5px}
+.ruler{display:flex;margin-top:14px;font-size:11.5px;color:var(--muted);text-align:center}
+.ruler span{border-top:4px solid var(--b-add);padding-top:4px;min-width:0}
+.ruler span.wait{border-top-color:var(--mid)}
+
+/* 5 裁決列：一列一個爭點，中間的色塊是結果 */
+.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)} .chip.mid{background:var(--mid-bg);color:var(--mid)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)} .chip.out{background:var(--soft);color:var(--muted)}
+.rul{display:grid;gap:8px;margin-top:14px}
+.rul .r{display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(0,1.6fr);gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.rul .r .chip{justify-self:start}
+.rul .issue{font-size:14.5px;font-weight:700;line-height:1.4}
+.rul .issue small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.rul .why{font-size:13.5px;line-height:1.5;color:var(--muted)}
+
+/* 6 來源強度條：這篇有多少靠官方原文 */
+.srcbar{margin-top:14px;padding:14px 16px}
+.srcbar .track{display:flex;height:26px;border-radius:7px;overflow:hidden}
+.srcbar .track i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:var(--card);min-width:0;white-space:nowrap;overflow:hidden}
+.srcbar .track i.a{background:var(--ok)} .srcbar .track i.b{background:var(--acc)} .srcbar .track i.u{background:var(--tw)} .srcbar .track i.c{background:var(--mid)}
+
+@media (max-width:640px){
+  .four dl{grid-template-columns:minmax(0,1fr);gap:2px}
+  .four dd{margin-bottom:8px}
+  .hero3{grid-template-columns:minmax(0,1fr)}
+  .hero3 div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center}
+  .hero3 b{font-size:20px;line-height:1.25}
+  .steps li{font-size:10.5px}
+  .steps li b{font-size:11.5px}
+  .urow{grid-template-columns:minmax(0,1fr);gap:4px}
+  .rul .r{grid-template-columns:minmax(0,1fr);gap:4px}
+}
+
+/* 相關議題（2026-12-06）：文末延伸問題，像 Perplexity；related.md 由 assemble_page.py 放進第 6 節最後 */
+.related{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 4px;box-shadow:var(--shadow)}
+.related h3{font-size:15.5px;margin:0}
+.related h3 small{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:2px}
+.related ol{list-style:none;margin:8px 0 0;padding:0}
+.related li{position:relative;border-top:1px solid var(--line);padding:9px 56px 9px 0}
+.related li::after{content:"\5F85\89E3\6790";position:absolute;right:0;top:11px;font-size:11.5px;line-height:1.4;padding:1px 6px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.related li.done::after{content:"\2192";background:none;font-size:16px;top:8px;font-weight:700;color:var(--tw)}
+.related .rq{display:block;font-weight:600;line-height:1.5}
+.related .rw{display:block;font-size:13px;line-height:1.5;color:var(--muted);margin-top:2px}
+.related li.done a{display:block;color:inherit;text-decoration:none}
+.related li.done .rq{color:var(--tw)}
+/* 本篇追加 */
+/* 本篇新增樣式：傳聞（等級 D）標籤與圖表頂部提醒 */
+.lvD{color:var(--bad);background:var(--bad-bg)}
+.chart-warn{margin-top:12px;font-size:13.5px;font-weight:700;color:var(--bad);background:var(--bad-bg);border:1px solid var(--bad);border-radius:10px;padding:7px 12px}
+.backlink{margin:0 0 8px;font-size:14px}.backlink a{color:var(--acc);text-decoration:none}.backlink a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="backlink"><a href="../../category.html?cat=news-analysis">← 新聞解析</a></p>
+  <p class="kicker">新聞解析｜資料截至 2026-12-06 19:45（台灣時間）</p>
+  <h1>比特幣急跌與「AI／量子」警告：官方沒提比特幣，八成價差在事件前已跌完</h1>
+
+  <div class="hero3" role="img" aria-label="三個重點：官方五份文件提到比特幣或加密貨幣 0 次；聯合聲明發布前，Coin Metrics 比特幣日價已從高點下跌 52.8%；九位比特幣開發者承諾 2027 年 1 月底前提出後量子提案草案，並非網路啟用日">
+    <div class="ok"><b>0 次</b><span>官方五份文件<br>均未提比特幣</span></div>
+    <div class="num"><b>−52.8%</b><span>聲明前已從高點跌掉<br>Coin Metrics 日價</span></div>
+    <div class="mid"><b>2027-01 底</b><span>九位開發者草案目標<br>並非網路啟用日</span></div>
+  </div>
+  <ol class="steps" aria-label="事件進度：11 月至 12/1 跌前轉弱、12/3 早上官方聲明與急跌、12/4 傳言跌破 5 萬、12/5 至 12/6 週末探低（現在）、12/10 凌晨 03:00 FOMC 決定、2027 年 1 月底開發者草案">
+    <li class="done"><b>跌前轉弱</b>11 月～12/1</li>
+    <li class="done"><b>聲明與急跌</b>12/3</li>
+    <li class="done"><b>傳言破 5 萬</b>12/4</li>
+    <li class="now"><b>週末探低</b>12/5～12/6</li>
+    <li><b>FOMC 決定</b>12/10 03:00</li>
+    <li><b>開發者草案</b>2027-01 底</li>
+  </ol>
+  <p class="note">上圖三項指標說明：「0 次」為本文逐字檢查美方聯合聲明、NSA 新聞稿與公告、九家公司聲明及 NIST 聲明之結果（等級 A）<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a><a href="#fn4">4</a><a href="#fn5">5</a></sup>；「−52.8%」採資料商 Coin Metrics 比特幣日價（58,913÷124,824−1，2025-10-06 至 2026-12-02 標籤日，價格無官方來源，等級 B）<span class="rj">研究者推算</span><sup><a href="#fn13">13</a></sup>；「2027-01 底」為九位開發者個人承諾擬定草案的期限，非啟用日（等級 B）<sup><a href="#fn14">14</a></sup>。</p>
+
+  <div class="four">
+    <h2>先看結論</h2>
+    <dl>
+      <dt>之前已經知道的</dt>
+      <dd>在 12/3（台灣時間）美方聯合聲明前，比特幣日價已從 2025-10-06 高點 124,824 美元跌至 58,913 美元（−52.8%），連續八週收低；11 月美國現貨比特幣 ETF 單月淨流出 62 億美元創紀錄，高點至今的總價差已有 80.4% 在事件前跌完。<sup><a href="#fn13">13</a><a href="#fn22">22</a><a href="#fn23">23</a></sup> <span class="rj">研究者推算</span></dd>
+      <dt>這次新增的</dt>
+      <dd>美東 12/2（台灣 12/3 早上）白宮 ONCD、NSA、CISA 警告前沿 AI 影響部分現行密碼並要求國家安全系統加速遷移，但五份文件全文 0 次提到比特幣，且明言「不構成立即且廣泛的威脅」。12/3～12/5 日價再跌 27.3%（Binance 盤中一度見 40,833 美元），期間還交雜 12/4 遭否認的 OpenAI 傳言、非農就業標題與升息預期；九位開發者則承諾 2027-01 底前擬出抗量子草案。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn13">13</a><a href="#fn14">14</a><a href="#fn28">28</a><a href="#fn30">30</a></sup> <span class="rj">研究者推算</span></dd>
+      <dt>還沒定的</dt>
+      <dd>官方未點名受影響的具體演算法或橢圓曲線，NIST 預告的「更積極棄用時程」未給日期；比特幣社群的 BIP-360、BIP-361 全是草案，沒有任何抗量子升級的啟用日期。<sup><a href="#fn1">1</a><a href="#fn5">5</a><a href="#fn9">9</a><a href="#fn10">10</a></sup></dd>
+      <dt>下一個驗證點</dt>
+      <dd>台灣 12/7（週一）22:30 美股開盤後的 ETF 資金流，與台灣 12/10 03:00 美國聯準會（Fed）FOMC 利率決定；技術面則看官方後續文件是否點名橢圓曲線，及 2027-01 底開發者是否交出正式草案。<sup><a href="#fn11">11</a><a href="#fn14">14</a><a href="#fn27">27</a><a href="#fn30">30</a></sup> <span class="rj">研究者推算</span></dd>
+    </dl>
+  </div>
+
+  <nav class="jump">
+    <a href="#s1">看官方原文與比特幣提案 ↓</a>
+    <a href="#s2">對照媒體標題與矛盾數字 ↓</a>
+    <a href="#s3">看跌幅拆解、平倉與 ETF ↓</a>
+  </nav>
+
+  <nav class="toc">
+    <a href="#s1">原文寫了什麼</a><a href="#s2">標題與原文差在哪</a><a href="#s3">規模與時間線</a><a href="#s4">各方說法</a><a href="#s5">對台灣的影響</a><a href="#s6">接下來看什麼</a><a href="#sources">來源與核對</a>
+  </nav>
+
+  <details class="legend-pop">
+    <summary>ⓘ 來源等級說明</summary>
+    <div>
+      <span><span class="lv lvA">A</span> 當事機關、公司聲明或比特幣 BIP 提案原文</span>
+      <span><span class="lv lvB">B</span> 資料商 API 或兩個以上獨立來源一致（價格無官方來源，最高標 B）</span>
+      <span><span class="lv lvC">C</span> 單一媒體、單一交易所公開數據或機構轉述</span>
+      <span><span class="lv lvU">單方說法</span> 當事人或分析師個人主張</span>
+      <span><span class="lv lvD">D 傳聞</span> 匿名消息、無公開證據之傳聞</span>
+      <span><span class="rj">研究者推算</span> 本文依材料數字自行計算之比例、差額或時區換算</span>
+    </div>
+  </details>
+</header>
+
+<section id="s1">
+  <h2 class="sec">原文寫了什麼：官方沒提比特幣也沒有新期限，比特幣抗量子提案全是草案</h2>
+  <p class="take">12/2～12/3（美東）美國官方與九家科技公司的文件，重點是要求國家安全系統提早換上抗量子演算法，而非宣布加密已被破解；官方警告本身另見本站《官方沒說 AI 已破解加密》一文。比特幣的簽章確實使用橢圓曲線，但官方並未點名，且比特幣社群現有提案皆停在草案階段。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a><a href="#fn4">4</a><a href="#fn5">5</a><a href="#fn9">9</a><a href="#fn10">10</a></sup></p>
+
+  <div class="g3">
+    <div class="card gc gok">
+      <h3>官方文件說了什麼</h3>
+      <p class="sub">要求提早升級，未宣布已被破解</p>
+      <ul>
+        <li><b>聯合聲明（ONCD／NSA／CISA，12/2 美東）：</b>美國前沿 AI 模型（原文稱 Super Intelligence，SI）展現解決複雜數學問題的能力，AI 公司揭露影響「部分現行使用中密碼」的發現，但評估「不構成立即且廣泛的威脅」，要求產業與政府「儘速」升級。<sup><a href="#fn1">1</a></sup></li>
+        <li><b>NSA 新聞稿與公告 PP-26-4956（12/2）：</b>指示立即加速遷移至後量子密碼（PQC，能抵抗量子電腦攻擊的新一代演算法）；公告要求先盤點演算法，特別檢查不在 CNSA 2.0／1.0 清單內的項目（舉例包含 P-384、P-521 以外的橢圓曲線與 EdDSA）。<sup><a href="#fn2">2</a><a href="#fn3">3</a></sup></li>
+        <li><b>九家公司聯合聲明（12/2～12/3）：</b>Amazon、Anthropic、Apple、Cloudflare、Google、Meta、Microsoft、OpenAI、Oracle 兩句表態支持政府指引、儘快遷移至 NIST 標準。<sup><a href="#fn4">4</a></sup></li>
+        <li><b>NIST 聲明（12/3）：</b>評估 Anthropic 回報的研究結果後，對自家 PQC 標準有信心，將「很快」發布修訂後更積極的棄用時程。<sup><a href="#fn5">5</a></sup></li>
+        <li><b>Google Chrome（12/3）：</b>預定 2027-03-15 起停止信任採用 ECDSA P-256（secp256r1）金鑰的憑證機構（CA）。<sup><a href="#fn7">7</a></sup></li>
+      </ul>
+    </div>
+
+    <div class="card gc gno">
+      <h3>官方文件沒說什麼</h3>
+      <p class="sub">比特幣是媒體與市場自己連上去的</p>
+      <ul>
+        <li><b>0 次提到比特幣：</b>逐字檢查聯合聲明、NSA 新聞稿與公告、九家公司聲明、NIST 聲明五份全文，完全沒有 bitcoin、cryptocurrency、blockchain、digital asset 或 ledger 字眼。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a><a href="#fn4">4</a><a href="#fn5">5</a></sup></li>
+        <li><b>沒說「AI 已破解加密」：</b>五份文件均未宣稱任何演算法已被攻破；NSA 公告列舉非 P-384／P-521 曲線是「盤點對象」，不是「破解名單」。<sup><a href="#fn1">1</a><a href="#fn3">3</a></sup></li>
+        <li><b>沒點名 secp256k1：</b>未點名比特幣所用的橢圓曲線；Chrome 停用的 P-256（secp256r1）與比特幣用的 secp256k1 是兩條不同曲線，Google 公告也未提比特幣。<sup><a href="#fn3">3</a><a href="#fn7">7</a><a href="#fn8">8</a></sup></li>
+        <li><b>沒有新期限：</b>聯合聲明、NSA 新聞稿、九家公司聲明均未設新日期；NIST 也沒寫修訂時程何時公布。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn4">4</a><a href="#fn5">5</a></sup></li>
+      </ul>
+    </div>
+
+    <div class="card gc g232">
+      <h3>對象與既有背景</h3>
+      <p class="sub">主要針對美國政府機密系統</p>
+      <ul>
+        <li><b>NSA 指示對象是 NSS：</b>新聞稿與公告明確寫給「國家安全系統（NSS，處理機密與軍事情報的美國政府系統）的擁有者、營運者與廠商」，不是對一般企業或加密貨幣網路的規定。<sup><a href="#fn2">2</a><a href="#fn3">3</a></sup></li>
+        <li><b>舊版 FAQ 的區塊鏈條文：</b>NSA 唯一提到區塊鏈的文件是 2024-12 版《CNSA 2.0 FAQ》（v2.1，早於本次事件），把「分散式帳本或區塊鏈」列為 NSS 尚無普遍核准方案的領域，要求政府系統使用前先諮詢 NSA，同樣不規範比特幣網路。<sup><a href="#fn6">6</a></sup></li>
+        <li><b>聯合聲明合作對象：</b>列出美國科技、通訊、金融、能源、醫療等關鍵基礎設施業者。<sup><a href="#fn1">1</a></sup></li>
+      </ul>
+    </div>
+  </div>
+
+  <details class="oq">
+    <summary>原文：白宮 ONCD／NSA／CISA 聯合聲明（2026-12-02），第 1 頁，Government-Industry Collaboration 段</summary>
+    <q>Recently, American SI companies have disclosed discoveries that impact the security of some cryptography currently in use. Our current assessment, in consultation with these technology companies, is that recent SI advances do not present an immediate and widespread threat to that cryptography.</q>
+  </details>
+  <details class="oq">
+    <summary>原文：NSA 新聞稿（2026-12-02），第 1 段</summary>
+    <q>NSA advises National Security Systems (NSS) owners, operators, and vendors to immediately accelerate the transition to post-quantum cryptography (PQC).</q>
+  </details>
+  <details class="oq">
+    <summary>原文：NSA 公告 PP-26-4956（2026-12 Ver 1.0），第 1 頁，第 1 項盤點清單</summary>
+    <q>Record which algorithms each system uses for key establishment, signatures, and certificates, particularly checking for algorithms not approved in CNSA 2.0 or CNSA 1.0 (e.g., DSA, elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA, deprecated Diffie-Hellman groups, pairing-based cryptography).</q>
+  </details>
+  <details class="oq">
+    <summary>原文：九家公司聯合聲明（2026-12-02），Anthropic 官網全文第 1 句</summary>
+    <q>We strongly support the guidance issued by the U.S. government urging organizations to move to the algorithms in the National Institute of Standards and Technology (NIST) Post-Quantum Cryptography (PQC) standards and to accelerate the migration as soon as possible.</q>
+  </details>
+  <details class="oq">
+    <summary>原文：NIST 聲明（2026-12-03），末段</summary>
+    <q>NIST is assessing the adequacy of current quantum-vulnerable encryption standards and will soon release a revised and more aggressive deprecation timeline that emphasizes PQC deployment.</q>
+  </details>
+  <details class="oq">
+    <summary>原文：NSA《CNSA 2.0 與量子運算 FAQ》v2.1（2024-12），第 18 頁</summary>
+    <q>NSS owners should consult NSA before using any cryptography that CNSA 1.0 or CNSA 2.0 and other published guidance do not specify.</q>
+  </details>
+  <details class="oq">
+    <summary>原文：Google Chrome 安全團隊公告（2026-12-03），第 2 段</summary>
+    <q>As of March 15, 2027, Chrome intends to stop trusting Certification Authority (CA) keys using ECDSA P-256 (secp256r1).</q>
+  </details>
+
+  <h3 class="subh">六份官方與公開文件逐項對照</h3>
+  <div class="tbl-wrap">
+    <table class="ctbl">
+      <thead>
+        <tr>
+          <th>文件與日期</th>
+          <th>核心要求</th>
+          <th>提比特幣？</th>
+          <th>新期限</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>聯合聲明（ONCD／NSA／CISA）</b><br>2026-12-02 美東 <span class="lv lvA">A</span><sup><a href="#fn1">1</a></sup></td>
+          <td>前沿 AI 影響部分現行密碼；不構成立即且廣泛威脅；儘速升級</td>
+          <td>沒有</td>
+          <td>沒有</td>
+        </tr>
+        <tr>
+          <td><b>NSA 新聞稿</b><br>2026-12-02 美東 <span class="lv lvA">A</span><sup><a href="#fn2">2</a></sup></td>
+          <td>NSS 擁有者、營運者與廠商立即加速遷移 PQC</td>
+          <td>沒有</td>
+          <td>沒有（對象為 NSS）</td>
+        </tr>
+        <tr>
+          <td><b>NSA 公告 PP-26-4956</b><br>2026-12 Ver 1.0 <span class="lv lvA">A</span><sup><a href="#fn3">3</a></sup></td>
+          <td>先盤點演算法；檢查非 P-384／P-521 曲線與 EdDSA 等</td>
+          <td>沒有</td>
+          <td>沒有（盤點清單，非破解名單）</td>
+        </tr>
+        <tr>
+          <td><b>九家公司聯合聲明</b><br>2026-12-02～03 <span class="lv lvA">A</span><sup><a href="#fn4">4</a></sup></td>
+          <td>支持政府指引，儘快加速遷移至 NIST PQC 標準</td>
+          <td>沒有</td>
+          <td>沒有</td>
+        </tr>
+        <tr>
+          <td><b>NIST 聲明</b><br>2026-12-03 <span class="lv lvA">A</span><sup><a href="#fn5">5</a></sup></td>
+          <td>對自家 PQC 標準有信心；將發布更積極棄用時程</td>
+          <td>沒有</td>
+          <td>日期未定</td>
+        </tr>
+        <tr>
+          <td><b>Google Chrome 安全團隊</b><br>2026-12-03 <span class="lv lvA">A</span><sup><a href="#fn7">7</a></sup></td>
+          <td>停止信任使用 ECDSA P-256（secp256r1）之憑證機構</td>
+          <td>沒有（曲線不同）</td>
+          <td>2027-03-15</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="subh">比特幣自己的文件說了什麼：用哪種密碼、抗量子提案走到哪一步</h3>
+  <p class="take">比特幣使用橢圓曲線 <b>secp256k1</b> 製作數位簽章（早期用 ECDSA，2021 年 Taproot 升級起加入 BIP-340 的 Schnorr 簽章），用途是證明「這筆幣屬於你」，不是加密帳本資料。<sup><a href="#fn8">8</a><a href="#fn24">24</a></sup> 交易服務商 River 指出，保護挖礦與 2,100 萬枚總量上限的是 SHA-256 雜湊演算法，這部分不受量子威脅；理論上的量子風險集中在「數位簽章」與「已暴露在鏈上的公鑰」<sup><a href="#fn20">20</a></sup> <span class="lv lvC">C</span>。社群雖有正式 BIP（比特幣改進提案），但目前全都是草案、無一啟用。<sup><a href="#fn9">9</a><a href="#fn10">10</a><a href="#fn14">14</a></sup></p>
+
+  <details class="oq">
+    <summary>原文：BIP-360（版本 0.12.1），Motivation 段</summary>
+    <q>The primary threat to Bitcoin from Cryptographically Relevant Quantum Computers (CRQCs) is their potential to break the key cryptographic assumption which secures the digital signatures used in Bitcoin.</q>
+  </details>
+  <details class="oq">
+    <summary>原文：BIP-360（版本 0.12.1），Abstract 段</summary>
+    <q>It is worth noting that proposed P2MR outputs are only resistant to "long exposure attacks" on elliptic curve cryptography; that is, attacks on keys exposed for time periods longer than needed to confirm a spending transaction.</q>
+  </details>
+  <details class="oq">
+    <summary>原文：BIP-361（草案），Abstract 段</summary>
+    <q>This proposal follows the implementation of any post-quantum (PQ) output type and introduces a pre-announced sunset of legacy ECDSA/Schnorr signatures.</q>
+  </details>
+
+  <div class="tbl-wrap">
+    <table class="ctbl">
+      <thead>
+        <tr>
+          <th>提案／項目</th>
+          <th>目前狀態</th>
+          <th>做什麼與現有限制</th>
+          <th>等級</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>BIP-340／BIP-341</b><br>Schnorr 簽章與 Taproot<sup><a href="#fn8">8</a></sup></td>
+          <td>已生效（2021）</td>
+          <td>現行基於 secp256k1 之簽章與輸出類型；不是抗量子設計，Taproot 金鑰路徑會直接暴露公鑰。</td>
+          <td><span class="lv lvA">A</span></td>
+        </tr>
+        <tr>
+          <td><b>BIP-360（P2MR）</b><br>Pay-to-Merkle-Root<sup><a href="#fn9">9</a><a href="#fn24">24</a></sup></td>
+          <td>草案（Draft，2024-12-18 編號，v0.12.1）；已併入 BIP 倉庫審查，<b>尚未啟用</b></td>
+          <td>拿掉 Taproot 金鑰路徑以隱藏公鑰；原文寫明<b>只防「長暴露攻擊」</b>，不含後量子簽章，不防交易確認期間的短暴露。</td>
+          <td><span class="lv lvA">A</span> <span class="lv lvC">C</span></td>
+        </tr>
+        <tr>
+          <td><b>BIP-361</b><br>舊簽章日落規劃<sup><a href="#fn10">10</a></sup></td>
+          <td>草案（Draft／Informational，2026-02-11 編號）</td>
+          <td>預告在後量子輸出上線後分階段淘汰舊 ECDSA／Schnorr 簽章；但依賴一份「<b>尚未有</b>」的後量子簽章 BIP。</td>
+          <td><span class="lv lvA">A</span></td>
+        </tr>
+        <tr>
+          <td><b>九位開發者聯合承諾</b><br>含 Pieter Wuille、Matt Corallo<sup><a href="#fn14">14</a></sup></td>
+          <td>個人名義聲明（12/3）；<b>預計 2027-01 底前擬草案</b></td>
+          <td>含後量子簽章方案、腳本整合與至少一種新輸出類型；未設啟用日期。簽署者 Murch 稱只考慮雜湊式，Corallo 提 SLH-DSA 與 SHRINCS（簽章約 500～6,000 位元組，相較現行 Schnorr 約 64 位元組）。</td>
+          <td><span class="lv lvB">B</span> <span class="lv lvC">C</span></td>
+        </tr>
+        <tr>
+          <td><b>啟用門檻</b><br>共同作者 Ethan Heilman 說明<sup><a href="#fn24">24</a></sup></td>
+          <td>流程說明（無日期）</td>
+          <td>須取得礦工、節點、業者與用戶的「大致共識」，再釋出單獨的啟用軟體，通常需要約 <b>95% 持續支持</b>才會鎖定啟用。</td>
+          <td><span class="lv lvC">C</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="subh">哪些地址類型理論上較暴露？（BIP-360 長暴露攻擊對照）</h3>
+  <p class="take">根據 BIP-360 草案分類，比特幣地址的理論風險取決於「公鑰有沒有直接暴露在區塊鏈上」。只要公鑰長期公開（長暴露），攻擊者在未來取得足夠強大的量子電腦後即有充裕時間反推私鑰；至於交易送出等待確認的幾分鐘內（短暴露），多數現行地址因花費時必須揭露公鑰，理論上都存在風險。<sup><a href="#fn9">9</a></sup></p>
+
+  <div class="rul">
+    <div class="r"><div class="issue">P2PK（早期輸出）<small>前綴變化｜中本聰與早期礦工</small></div><span class="chip bad">直接暴露</span><div class="why">公鑰直接寫在鏈上，本質上易受長暴露攻擊。<sup><a href="#fn9">9</a></sup></div></div>
+    <div class="r"><div class="issue">P2TR（Taproot）<small>bc1p 開頭</small></div><span class="chip bad">直接暴露</span><div class="why">輸出本身含經調整的公鑰，金鑰路徑在理論上易受長暴露攻擊。<sup><a href="#fn9">9</a></sup></div></div>
+    <div class="r"><div class="issue">重複使用的地址與舊式 P2MS<small>曾花費過或多重簽章舊式</small></div><span class="chip bad">直接暴露</span><div class="why">舊式 P2MS 直接列出公鑰；任何地址一旦花過幣，公鑰即已留在鏈上。<sup><a href="#fn9">9</a></sup></div></div>
+    <div class="r"><div class="issue">P2PKH／P2SH／P2WPKH／P2WSH<small>1、3、bc1q 開頭</small></div><span class="chip mid">花費後暴露</span><div class="why">未花費前公鑰藏在雜湊後面；但花費、重複使用或腳本揭露公鑰後即轉為易受攻擊。<sup><a href="#fn9">9</a></sup></div></div>
+    <div class="r"><div class="issue">P2MR（BIP-360 提案）<small>bc1z 開頭｜草案未啟用</small></div><span class="chip ok">僅防長暴露</span><div class="why">拿掉 Taproot 金鑰路徑以隱藏公鑰；目前為草案尚未啟用，且不含後量子簽章。<sup><a href="#fn9">9</a></sup></div></div>
+  </div>
+
+  <details class="gloss-pop">
+    <summary>名詞速查（本文 12 個關鍵術語一句話看懂）</summary>
+    <dl>
+      <dt>橢圓曲線簽章（ECDSA、Schnorr）</dt>
+      <dd>利用橢圓曲線數學難題製作的數位簽章演算法；比特幣用它驗證轉帳授權，早期為 ECDSA，2021 年起新增 Schnorr。<sup><a href="#fn8">8</a><a href="#fn24">24</a></sup></dd>
+      <dt>secp256k1</dt>
+      <dd>比特幣選用的特定 256 位元橢圓曲線參數；與 Google Chrome 預定 2027 年停用的 P-256（secp256r1）不同。<sup><a href="#fn7">7</a><a href="#fn8">8</a></sup></dd>
+      <dt>公鑰與私鑰</dt>
+      <dd>私鑰用來簽署轉帳（絕不可外洩），公鑰由私鑰推算出來供全網驗證簽章；正常情況無法由公鑰反推私鑰。<sup><a href="#fn9">9</a></sup></dd>
+      <dt>Shor 演算法</dt>
+      <dd>一種能在足夠強大的量子電腦上運作的演算法，理論上可用遠快於傳統電腦的速度解開橢圓曲線離散對數問題、從公鑰反推私鑰。<sup><a href="#fn9">9</a></sup></dd>
+      <dt>長暴露／短暴露攻擊</dt>
+      <dd>長暴露指公鑰長期公開在鏈上，攻擊者有充裕時間破解；短暴露指公鑰只在交易待確認的幾分鐘內出現在記憶池（mempool），需極快速的量子電腦。<sup><a href="#fn9">9</a></sup></dd>
+      <dt>BIP（Bitcoin Improvement Proposal）</dt>
+      <dd>比特幣改進提案的正式編號文件；進入 BIP 倉庫並標示 Draft（草案）僅代表進入審查討論，不等於網路已經啟用。<sup><a href="#fn9">9</a><a href="#fn24">24</a></sup></dd>
+      <dt>Taproot（P2TR）</dt>
+      <dd>2021 年啟用的比特幣升級（BIP-341），地址以 bc1p 開頭，支援 Schnorr 簽章與腳本樹，但金鑰路徑會直接暴露公鑰。<sup><a href="#fn8">8</a><a href="#fn9">9</a></sup></dd>
+      <dt>P2MR（Pay-to-Merkle-Root）</dt>
+      <dd>BIP-360 提議的新輸出類型（bc1z 開頭），保留 Taproot 腳本功能但移除金鑰路徑以防長暴露，目前仍是草案。<sup><a href="#fn9">9</a></sup></dd>
+      <dt>後量子密碼（PQC）</dt>
+      <dd>能在現有一般電腦上運行、同時被認為能抵抗傳統電腦與量子電腦攻擊的新一代密碼演算法（如 NIST 標準化的 ML-KEM、ML-DSA）。<sup><a href="#fn5">5</a><a href="#fn6">6</a></sup></dd>
+      <dt>強制平倉（爆倉）</dt>
+      <dd>交易人借錢（槓桿）做多或做空期貨，當幣價觸及保證金底線時，交易所強制賣出或買回其部位，往往加速價格波動。<sup><a href="#fn30">30</a></sup></dd>
+      <dt>基差交易（Basis Trade）</dt>
+      <dd>機構同時買進現貨 ETF、賣出期貨以賺取兩者價差的套利策略，與看多或看空比特幣方向無關；平倉時會表現為 ETF 資金流出。<sup><a href="#fn23">23</a></sup></dd>
+      <dt>已實現價格（Realized Price）</dt>
+      <dd>鏈上分析指標，以每枚比特幣最後一次在鏈上移動時的價格計算之全網平均持倉成本（Glassnode 12/1 報告指其接近 5.3 萬美元）。<sup><a href="#fn22">22</a></sup></dd>
+    </dl>
+  </details>
+</section>
+
+<section id="s2">
+  <h2 class="sec">標題與原文差在哪：官方範圍被外推到幣圈，兩天低點與平倉數字常被混算</h2>
+  <p class="take">12/3～12/5 媒體報導與網路流傳的摘要，把沒點名加密貨幣的官方警告套在比特幣上，也把不同日期、不同幣種與不同幣別的數字混在一起。下表逐項對照原文與原始資料口徑。</p>
+
+  <div class="vs">
+    <div class="vr">
+      <div class="h">「NSA 與科技巨頭警告 AI 可能破解加密貨幣防線」<small>IBTimes UK（12/4 標題）</small></div>
+      <div class="o"><small>原文怎麼寫</small>美國三份核心官方文件加上九家公司與 NIST 聲明全文 0 次提到加密貨幣；聯合聲明原文說前沿 AI 影響「部分現行使用中密碼」，評估 <q>do not present an immediate and widespread threat</q>（不構成立即且廣泛的威脅）。IBTimes 內文自己也寫了官方強調無立即廣泛威脅。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a><a href="#fn16">16</a></sup></div>
+    </div>
+    <div class="vr">
+      <div class="h">「加密貨幣爆倉金額破 700 億」<small>自由時報（12/3 標題）</small></div>
+      <div class="o"><small>原文與幣別</small>標題未標明幣別；內文實際寫的是「過去 24 小時加密貨幣市場爆倉金額更突破 22 億美元（約台幣 726 億）」，700 億是新台幣，不是美元。同一篇內文也註明 NSA 強調尚未構成立即且廣泛威脅。<sup><a href="#fn17">17</a></sup></div>
+    </div>
+    <div class="vr">
+      <div class="h">「大跌當天跌到 4.1～4.3 萬美元」<small>網路常見混用說法</small></div>
+      <div class="o"><small>資料口徑對照</small>兩個日期不能混在一起。12/3（週四）當天低點在 5.09～5.29 萬美元之間（Coin Metrics 經不同媒體報 50,910～52,077、River 報 52,900）；4.1～4.3 萬是 12/4 深夜至 12/5 的 Binance 盤中價（42,000、40,833）及 12/6 UTC 00:00 Coin Metrics 固定價 42,835。<sup><a href="#fn13">13</a><a href="#fn16">16</a><a href="#fn18">18</a><a href="#fn20">20</a><a href="#fn30">30</a></sup></div>
+    </div>
+    <div class="vr">
+      <div class="h">「比特幣 24 小時暴跌 15～19%」<small>網路常見說法</small></div>
+      <div class="o"><small>資料口徑對照</small>15% 與 19% 來自不同標的。比特幣在 Blockonomi（12/3）與 FXStreet（12/4）的 24 小時跌幅約 15%；Coin Metrics 日價逐日則為 −10.1%（12/3）、−14.8%（12/4）、−5.2%（12/5）<span class="rj">研究者推算</span>。約 19% 則是 CryptoNews 報的「全幣圈總市值 24 小時 −18.7%」以及 XRP（−19.1%）、SOL（−19.8%），不是比特幣本身。<sup><a href="#fn13">13</a><a href="#fn26">26</a><a href="#fn28">28</a><a href="#fn30">30</a></sup></div>
+    </div>
+    <div class="vr">
+      <div class="h">「強制平倉金額達 36～38 億美元」<small>網路常見說法</small></div>
+      <div class="o"><small>資料口徑對照</small>各媒體轉述 CoinGlass 的口徑落在 8.29 億至 27 億美元不等，只在 FXStreet 12/5 凌晨的「過去 24 小時全市場 36.5 億美元」（其中 BTC 約 20 億、ETH 5.81 億）找到接近 36 億的數字。各口徑時間視窗重疊（例如 12/3 的 27 億與 12/4 晚的 11.2 億相加成 38.2 億屬重複計算），不能相加。<sup><a href="#fn19">19</a><a href="#fn25">25</a><a href="#fn27">27</a><a href="#fn28">28</a></sup></div>
+    </div>
+    <div class="vr">
+      <div class="h">「官方範圍包含所有 RSA 與橢圓曲線」<small>多家媒體引述 Cloudflare 執行長</small></div>
+      <div class="o"><small>原文怎麼寫</small>官方文件沒有這句。原話是 Cloudflare 執行長 Matthew Prince 在 X 上個人發文，稱「任何用 RSA 或橢圓曲線的東西」都可能受影響，遭密碼學者批評放大恐慌，他本人後來也軟化說法。<sup><a href="#fn1">1</a><a href="#fn15">15</a></sup></div>
+    </div>
+    <div class="vr">
+      <div class="h">「八家科技公司聯合聲明」<small>Bitbo、River 等報導</small></div>
+      <div class="o"><small>原文怎麼寫</small>Anthropic 官網公布的聯合聲明頁面列出 <b>9 家</b>公司：Amazon、Anthropic、Apple、Cloudflare、Google、Meta、Microsoft、OpenAI、Oracle；寫「8 家」的報導漏了 Meta。<sup><a href="#fn4">4</a><a href="#fn14">14</a><a href="#fn20">20</a></sup></div>
+    </div>
+    <div class="vr">
+      <div class="h">「12/3～12/5 崩跌全由 NSA 警告造成」<small>常見單一歸因</small></div>
+      <div class="o"><small>同期其他事件</small>12/4 的第二段下跌同期出現 Martin Shkreli 引匿名消息的 OpenAI 傳言（遭 OpenAI 人員否認）、美國 11 月非農就業減少 6,000 人的媒體標題、市場對 12 月升息的預期，以及跌前已累積的槓桿與連八週收低。各因素同時發生，無法把跌幅全算給官方警告。<sup><a href="#fn22">22</a><a href="#fn23">23</a><a href="#fn25">25</a><a href="#fn28">28</a></sup></div>
+    </div>
+  </div>
+</section>
+
+<section id="s3">
+  <h2 class="sec">規模與時間線：事件前已跌掉 52.8%，三天再跌 27.3%、平倉與流出集中爆發</h2>
+  <p class="take">把 2025-10-06 日價高點至今的總跌幅按時間切開，聯合聲明發布前已跌掉 52.8%（占總價差 80.4%），事件後三天再跌 27.3%（占總價差 19.6%）。下方四張圖依序拆解價差比例、鏈上已暴露公鑰口徑、各家平倉金額與 ETF 逐日資金流，再附上完整時間線。<sup><a href="#fn13">13</a></sup> <span class="rj">研究者推算</span></p>
+
+  <h3 class="subh">一、跌前已弱占大頭：Coin Metrics 日價高點至今的兩段切分</h3>
+  <div class="card band" role="img" aria-label="以 Coin Metrics 日價高點 124,824 美元為 100%：聯合聲明前 12/2 標籤為 58,913 美元占 47.2%（已跌 52.8%）；事件後三天 12/5 標籤為 42,835 美元占 34.3%（三天再跌 12.9 個百分點，累計跌 65.7%）。總跌掉價差 81,989 美元中，事件前占 80.4%，事件後三天占 19.6%">
+    <div class="rowlab">2025-10-06 標籤（日價高點：124,824 美元＝100%）</div>
+    <div class="track"><div class="seg ask" style="width:100%"></div></div>
+    <div class="rowlab">2026-12-02 標籤（聲明發布前：58,913 美元＝47.2%）</div>
+    <div class="track">
+      <div class="seg num" style="width:47.2%"></div><div class="seg no" style="width:52.8%"></div>
+    </div>
+    <div class="rowlab">2026-12-05 標籤（事件後三天：42,835 美元＝34.3%）</div>
+    <div class="track">
+      <div class="seg num" style="width:34.3%"></div><div class="seg bad" style="width:12.9%"></div><div class="seg no" style="width:52.8%"></div>
+    </div>
+    <div class="ticks">
+      <span style="left:0">$0</span>
+      <span class="low" style="left:34.3%">$42,835 (34.3%)</span>
+      <span style="left:47.2%">$58,913 (47.2%)</span>
+      <span style="left:100%">$124,824 (100%)</span>
+    </div>
+    <div class="keyl">
+      <span><i style="background:var(--b-net)"></i>12/5 標籤日價 42,835 美元（保留高點 34.3%；高點至今累計 −65.7%）</span>
+      <span><i style="background:var(--bad)"></i>事件後三天跌掉 16,078 美元（58,913 → 42,835，三天 −27.3%，占總跌掉價差 19.6%）</span>
+      <span><i style="background:var(--b-oth)"></i>聲明發布前已跌掉 65,911 美元（124,824 → 58,913，跌 −52.8%，占總跌掉價差 80.4%）</span>
+    </div>
+  </div>
+  <p class="note">帶子長度以 Coin Metrics 日價高點 124,824 美元為 100% 換算：事件前 58,913÷124,824＝47.2%（−52.8%）、12/5 標籤 42,835÷124,824＝34.3%（−65.7%）；總價差 81,989 美元中，事件前占 80.4%（65,911÷81,989）、事件後三天占 19.6%（16,078÷81,989）。<b>這是時間切分，不是因果切分</b>，事件後三天同時受傳言、總經與槓桿影響。Coin Metrics 標籤日 T 之數值為 T+1 日 UTC 00:00 每日固定報價（例：12/2 標籤＝台灣 12/3 08:00），與媒體引用的交易所盤中低點口徑不同，不可直接相減。（價格等級 B）<span class="rj">研究者推算</span><sup><a href="#fn13">13</a></sup></p>
+
+  <div class="tbl-wrap">
+    <table class="ptbl">
+      <thead>
+        <tr>
+          <th>階段（Coin Metrics 日價）</th>
+          <th class="num">起點價（USD）</th>
+          <th class="num">終點價（USD）</th>
+          <th class="num">變動幅度</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><b>事件前</b>（2025-10-06 → 2026-12-02 標籤）</td><td class="num">124,824</td><td class="num">58,913</td><td class="num bad"><b>−52.8%</b></td></tr>
+        <tr><td><b>事件日 12/3</b>（12/2 → 12/3 標籤）</td><td class="num">58,913</td><td class="num">52,985</td><td class="num bad"><b>−10.1%</b></td></tr>
+        <tr><td><b>12/4 週五</b>（12/3 → 12/4 標籤）</td><td class="num">52,985</td><td class="num">45,168</td><td class="num bad"><b>−14.8%</b></td></tr>
+        <tr><td><b>12/5 週六</b>（12/4 → 12/5 標籤）</td><td class="num">45,168</td><td class="num">42,835</td><td class="num bad"><b>−5.2%</b></td></tr>
+        <tr class="grp"><td>事件後三天合計（12/2 → 12/5 標籤）</td><td class="num">58,913</td><td class="num">42,835</td><td class="num bad"><b>−27.3%</b></td></tr>
+        <tr class="grp"><td>高點至 12/5 標籤合計</td><td class="num">124,824</td><td class="num">42,835</td><td class="num bad"><b>−65.7%</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">上表均取自 Coin Metrics 社群 API 每日每日固定報價（等級 B），變動幅度為 <span class="rj">研究者推算</span>。<sup><a href="#fn13">13</a></sup> 下表另列各家媒體與交易所的盤中低點（多為等級 C），顯示不同資料源與截圖時間的差異：</p>
+
+  <div class="tbl-wrap">
+    <table class="ctbl">
+      <thead>
+        <tr>
+          <th>日期</th>
+          <th>低點或跌幅說法（並列）</th>
+          <th>資料源與轉述</th>
+          <th>等級</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><b>12/3 週四</b></td><td>低點 <b>50,855～52,900</b> 美元（IBTimes 50,910、crypto.news 50,855、Bitbo／CNBC 52,077、自由時報 51,359、TMGM 52,198、River 52,900）；跌幅 11%～15%<sup><a href="#fn16">16</a><a href="#fn17">17</a><a href="#fn18">18</a><a href="#fn20">20</a><a href="#fn25">25</a><a href="#fn26">26</a><a href="#fn27">27</a></sup></td><td>Coin Metrics、CNBC、River、TMGM、Blockonomi 等</td><td><span class="lv lvC">C</span></td></tr>
+        <tr><td><b>12/4 週五</b></td><td>盤中跌破 5 萬至 <b>50,018</b>（Bitbo）與 <b>49,087</b>（crypto.news，跌約 7%）；FXStreet 報 45,000（24h −15%）；深夜 UTC 23:05（台灣 12/5 07:05）Binance 殺至 <b>42,000</b>（2024 年 2 月以來最低）<sup><a href="#fn19">19</a><a href="#fn27">27</a><a href="#fn28">28</a><a href="#fn30">30</a></sup></td><td>Coin Metrics、crypto.news、FXStreet、CryptoNews（Binance）</td><td><span class="lv lvC">C</span></td></tr>
+        <tr><td><b>12/5 週六</b></td><td>UTC 13:09（台灣 21:09）Binance 低點 <b>40,833</b> 美元（2024 年 1 月以來最低），後回升至 43,289；週五日收盤 45,500（日跌 13.9%）<sup><a href="#fn30">30</a></sup></td><td>CryptoNews（Binance 公開資料）</td><td><span class="lv lvC">C</span></td></tr>
+        <tr><td><b>12/6 08:00 台灣</b></td><td>UTC 00:00 每日固定報價 <b>42,835</b> 美元（12/5 標籤）<sup><a href="#fn13">13</a></sup></td><td>Coin Metrics（資料商）</td><td><span class="lv lvB">B</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="subh">二、鏈上已暴露公鑰比例：34% 與 36% 兩組口徑不同</h3>
+  <div class="card units" role="img" aria-label="單位圖，一格代表 1% 全部比特幣：全部比特幣基準 100 格；BIP-361 截至 2026-03-01 估計超過 34% 為 34 格；Project Eleven 經 River 轉述日期未寫，估計約 36%（約 720 萬枚）為 36 格">
+    <div class="urow"><div class="nm">全部比特幣基準<small>100%｜100 格｜比例基準</small></div><div class="cells" data-n="100"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="urow"><div class="nm">BIP-361 估計<small>逾 34%｜34 格｜截至 2026-03-01（等級 A）</small></div><div class="cells plan" data-n="34"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="urow"><div class="nm">Project Eleven 估計<small>約 36%（約 720 萬枚）｜36 格｜日期未寫（等級 C）</small></div><div class="cells real" data-n="36"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  </div>
+  <p class="note">一格代表 1% 全部比特幣（100 格＝100%）。BIP-361 草案（截至 2026-03-01，等級 A）指超過 34% 的比特幣已在鏈上揭露公鑰；River 引述 Project Eleven（日期未寫，等級 C）估計約 36%（約 720 萬枚）。兩者統計日期與方法不同，不能互相驗證，分列呈現以對照量級。<sup><a href="#fn10">10</a><a href="#fn20">20</a></sup></p>
+  <details class="oq">
+    <summary>原文：BIP-361（草案），Motivation 段</summary>
+    <q>As of March 1, 2026, over 34% of all bitcoin have revealed a public key on-chain; those UTXOs could be stolen by an attacker with a sufficiently powerful quantum computer.</q>
+  </details>
+
+  <h3 class="subh">三、強制平倉金額為什麼對不上：九組口徑並列</h3>
+  <p class="chart-warn">注意：以下所有平倉數字皆為 CoinGlass 經媒體轉述，各口徑時間視窗重疊，絕對不能相加。</p>
+  <div class="card rates" role="img" aria-label="各媒體轉述 CoinGlass 強制平倉金額並列（億美元，各口徑視窗重疊不可相加）：12/3 TMGM 8.29 億、Bitbo／CoinDesk 逾 14 億、Finance Magnates 近 15 億、Blockonomi 與 IBTimes 等逾 20 億、自由時報 22 億、Bitbo 週四單日逾 27 億；12/4 午後 FXStreet 僅 BTC 5.31 億、12/4 晚 crypto.news 11.2 億；12/5 凌晨 FXStreet 24 小時全市場 36.5 億">
+    <div class="rr"><div class="nm">12/3 TMGM</div><div class="tr"><i class="net" style="width:22.7%"></i></div><div class="v"><b>8.29 億美元</b><small>24h 全市場｜13.8 萬人</small></div></div>
+    <div class="rr"><div class="nm">12/3 CoinDesk</div><div class="tr"><i class="net" style="width:38.4%"></i></div><div class="v"><b>逾 14 億美元</b><small>24h 全市場｜9 成多單</small></div></div>
+    <div class="rr"><div class="nm">12/3 FM</div><div class="tr"><i class="net" style="width:41.1%"></i></div><div class="v"><b>近 15 億美元</b><small>24h 全市場｜逾 9 成多單</small></div></div>
+    <div class="rr"><div class="nm">12/3 三家媒體</div><div class="tr"><i class="net" style="width:54.8%"></i></div><div class="v"><b>逾 20 億美元</b><small>24h 全市場｜BTC 約 13 億</small></div></div>
+    <div class="rr"><div class="nm">12/3 自由時報</div><div class="tr"><i class="net" style="width:60.3%"></i></div><div class="v"><b>逾 22 億美元</b><small>24h 全市場｜約 726 億台幣</small></div></div>
+    <div class="rr"><div class="nm">12/3 Bitbo</div><div class="tr"><i class="add" style="width:74.0%"></i></div><div class="v"><b>逾 27 億美元</b><small>週四單日全市場</small></div></div>
+    <div class="rr"><div class="nm">12/4 午後</div><div class="tr"><i class="oth" style="width:14.5%"></i></div><div class="v"><b>5.31 億美元</b><small>24h 僅 BTC｜FXStreet</small></div></div>
+    <div class="rr"><div class="nm">12/4 晚間</div><div class="tr"><i class="net" style="width:30.7%"></i></div><div class="v"><b>11.2 億美元</b><small>24h 全市場｜crypto.news</small></div></div>
+    <div class="rr tw"><div class="nm">12/5 凌晨</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>36.5 億美元</b><small>24h 全市場｜BTC 約 20 億</small></div></div>
+    <div class="rkey">
+      <span><i style="background:var(--b-net)"></i>24 小時全市場（截圖時點各異）</span>
+      <span><i style="background:var(--b-add)"></i>週四單日全市場</span>
+      <span><i style="background:var(--b-oth)"></i>24 小時僅計比特幣</span>
+    </div>
+  </div>
+  <p class="note">橫條寬度以最大口徑 36.5 億美元為 100% 等比例計算（等級 C）<span class="rj">研究者推算</span>。上圖三家媒體指 Blockonomi、IBTimes 與 The Block；FM 指 Finance Magnates；12/5 凌晨 36.5 億美元出自 FXStreet（含比特幣約 20 億、以太幣 5.81 億）。<sup><a href="#fn15">15</a><a href="#fn16">16</a><a href="#fn17">17</a><a href="#fn18">18</a><a href="#fn19">19</a><a href="#fn25">25</a><a href="#fn26">26</a><a href="#fn27">27</a><a href="#fn28">28</a></sup> 另須區分：Glassnode 統計 12/3 持有人「實現虧損」約 40 億美元、12/4 約 50 億美元，這代表鏈上認賠賣出，<b>不等於強制平倉金額，也不等於 ETF 流出</b>。<sup><a href="#fn19">19</a><a href="#fn30">30</a></sup> 槓桿方面，CryptoNews 引 Binance 公開資料指 12/2～12/4 永續合約未平倉量反而由 102,130 BTC 增至 124,239 BTC（+21.6%），做多帳戶比例由 69% 升至約 81%，但最大額度的交易者沒有跟進，使價格走低觸發保證金底線時出現連環多單強平。<sup><a href="#fn30">30</a></sup></p>
+
+  <h3 class="subh">四、美國現貨比特幣 ETF 逐日淨流量（12/1～12/4）</h3>
+  <div class="card rates" role="img" aria-label="美國現貨比特幣 ETF 12/1 至 12/4 逐日淨流量（億美元）：12/1 流出 3.144 億、12/2 流入 1.902 億、12/3 流出 7.156 億（均為媒體轉述 Farside，等級 B）；12/4 推算流出約 5.35 億（等級 C，研究者推算）">
+    <div class="rr"><div class="nm">12/1 週二</div><div class="tr"><i class="net" style="width:43.9%"></i></div><div class="v"><b>−3.144 億美元</b><small>連 10 日流出｜IBIT −3.984 億</small></div></div>
+    <div class="rr"><div class="nm">12/2 週三</div><div class="tr"><i class="add" style="width:26.6%"></i></div><div class="v"><b>+1.902 億美元</b><small>單日轉流入｜IBIT +2.215 億</small></div></div>
+    <div class="rr tw"><div class="nm">12/3 週四</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>−7.156 億美元</b><small>5/27 後最大｜IBIT −4.204 億</small></div></div>
+    <div class="rr"><div class="nm">12/4 推算</div><div class="tr"><i class="oth" style="width:74.7%"></i></div><div class="v"><b>約 −5.35 億美元</b><small>等級 C｜13 日累計倒推</small></div></div>
+    <div class="rkey">
+      <span><i style="background:var(--b-net)"></i>淨流出（多家媒體轉述 Farside，等級 B）</span>
+      <span><i style="background:var(--b-add)"></i>淨流入（多家媒體轉述 Farside，等級 B）</span>
+      <span><i style="background:var(--b-oth)"></i>12/4 推算淨流出（單日官方表未查到，等級 C＋研究者推算）</span>
+    </div>
+  </div>
+  <p class="note">橫條寬度以 12/3 單日流出 7.156 億美元為 100% 計算（12/3 貝萊德 IBIT 流出 4.204 億、富達 FBTC 流出 2.036 億；12/1～12/3 合計淨流出 8.398 億）。跌前資金已連續撤出：11 月整月淨流出 62 億美元創紀錄，11/17～12/1 連 10 個交易日流出約 41.8 億美元。12/4 單日因 Farside 官網表未取到數字，係由 CryptoNews 轉述 11/17～12/4 共 13 個交易日累計流出 52.4 億美元倒推：5,240−(4,180−190.2+715.6)＝534.6 百萬美元（約 5.35 億，誤差約 ±2,000 萬美元，等級 C）<span class="rj">研究者推算</span><sup><a href="#fn15">15</a><a href="#fn23">23</a><a href="#fn30">30</a></sup>。Glassnode 另指出，10 月初以來 ETF 流出最多約 40% 可能是避險基金結束基差交易，並非全數看壞。<sup><a href="#fn23">23</a></sup></p>
+
+  <h3 class="subh">五、完整時間線（台灣時間 UTC+8）</h3>
+  <ol class="tl">
+    <li class="us"><div class="d">2025-10-06</div><div class="e">比特幣創日價高點：Coin Metrics 標籤日 124,824 美元；交易所盤中最高約 126,000～126,200 美元。<span class="lv lvB">B</span><sup><a href="#fn13">13</a><a href="#fn19">19</a><a href="#fn30">30</a></sup></div></li>
+    <li class="us"><div class="d">2026-11 整月</div><div class="e">比特幣單月下跌 23.1%；美國現貨 ETF 單月淨流出 62 億美元，創上市以來最大紀錄。<span class="lv lvC">C</span><sup><a href="#fn23">23</a></sup></div></li>
+    <li class="us"><div class="d">2026-12-01</div><div class="e">ETF 連續第 10 個交易日淨流出（11/17 起累計約 41.8 億美元）；比特幣約 6 萬美元，Glassnode 稱已連八週收低（史上第二長）。<span class="lv lvC">C</span><sup><a href="#fn15">15</a><a href="#fn22">22</a></sup></div></li>
+    <li class="big"><div class="d">2026-12-03<small>約 07:00（台灣）</small></div><div class="e"><b>白宮 ONCD／NSA／CISA 聯合聲明、NSA 新聞稿與公告 PP-26-4956 發布</b>（美東 12/2 晚間），全文未提比特幣。<span class="lv lvA">A</span><sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a></sup></div></li>
+    <li class="us"><div class="d">2026-12-03<small>白天～夜間</small></div><div class="e">九家公司聯合聲明與 NIST、Chrome 公告發布；比特幣急跌至 5.09～5.29 萬美元，ETF 單日淨流出 7.156 億；九位比特幣開發者承諾 2027-01 底擬草案；早期沉睡地址轉出（Whale Alert 稱 13 個、CoinDesk 稱 4 個）。<span class="lv lvA">A</span> <span class="lv lvB">B</span> <span class="lv lvC">C</span><sup><a href="#fn4">4</a><a href="#fn5">5</a><a href="#fn7">7</a><a href="#fn14">14</a><a href="#fn15">15</a><a href="#fn18">18</a><a href="#fn21">21</a></sup></div></li>
+    <li class="us"><div class="d">2026-12-04<small>週五</small></div><div class="e">比特幣跌破 5 萬美元；同期出現美國 11 月非農就業減少 6,000 人的媒體標題，以及 Shkreli 的 OpenAI 傳言（遭 OpenAI 科學家 Dan Roberts 否認）。<span class="lv lvC">C</span> <span class="lv lvD">D 傳聞</span><sup><a href="#fn23">23</a><a href="#fn27">27</a><a href="#fn28">28</a></sup></div></li>
+    <li class="us"><div class="d">2026-12-05<small>06:45～07:05</small></div><div class="e">Binance 兩波急殺至 42,000 美元（UTC 12/4 22:45 與 23:05）；FXStreet 12/5 凌晨報 24 小時全市場平倉 36.5 億美元。<span class="lv lvC">C</span><sup><a href="#fn28">28</a><a href="#fn30">30</a></sup></div></li>
+    <li class="us"><div class="d">2026-12-05<small>21:09（台灣）</small></div><div class="e">Binance 出現本波低點 40,833 美元（UTC 13:09），隨後回升至 43,289 美元。<span class="lv lvC">C</span><sup><a href="#fn30">30</a></sup></div></li>
+    <li class="us"><div class="d">2026-12-06<small>08:00（台灣）</small></div><div class="e">Coin Metrics 每日固定報價 42,835 美元（12/5 標籤日）。<span class="lv lvB">B</span><sup><a href="#fn13">13</a></sup></div></li>
+    <li class="fut"><div class="d">2026-12-07<small>22:30 起（台灣）</small></div><div class="e">崩跌後第一個美國股市交易日開盤（依美股冬令時間推算），觀察 ETF 流量變化。<span class="lv lvC">C</span> <span class="rj">研究者推算</span><sup><a href="#fn30">30</a></sup></div></li>
+    <li class="fut"><div class="d">2026-12-10<small>03:00（台灣）</small></div><div class="e">Fed FOMC（12/8～9 會議）公布利率決定與經濟預測摘要（美東 12/9 14:00）。<span class="lv lvA">A</span> <span class="lv lvC">C</span> <span class="rj">研究者推算</span><sup><a href="#fn11">11</a><a href="#fn27">27</a></sup></div></li>
+    <li class="fut"><div class="d">2027-01 底</div><div class="e">九位比特幣開發者承諾提出後量子簽章提案草案（非啟用日）。<span class="lv lvB">B</span><sup><a href="#fn14">14</a></sup></div></li>
+    <li class="fut"><div class="d">2027-03-15</div><div class="e">Google Chrome 預定停止信任 ECDSA P-256（secp256r1）憑證機構。<span class="lv lvA">A</span><sup><a href="#fn7">7</a></sup></div></li>
+  </ol>
+  <p class="note">時區換算：美東冬令時間（UTC−5）比台灣（UTC+8）晚 13 小時；UTC 比台灣晚 8 小時。本篇沒有單一文件訂出多道期限，故不繪製期限階梯圖，未來觀察日期詳見第 6 節。</p>
+</section>
+
+<section id="s4">
+  <h2 class="sec">各方說法：官方未點名、開發者稱證據很薄，市場對風險與賣壓主因各執一詞</h2>
+  <p class="take">五個主要爭點的核對結果整理在下方的裁決列；隨後並列美國官方、比特幣開發者、加密領域研究者與市場分析師的說法，未經證實的傳聞單獨標記並註明否認回應。</p>
+
+  <div class="rul">
+    <div class="r"><div class="issue">官方有提比特幣嗎<small>媒體與市場連結</small></div><span class="chip ok">沒有</span><div class="why">12/2～12/3 五份核心文件全文 0 筆命中；僅 2024 舊版 FAQ 針對 NSS 提區塊鏈無核准方案。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a><a href="#fn4">4</a><a href="#fn5">5</a><a href="#fn6">6</a></sup></div></div>
+    <div class="r"><div class="issue">AI 已破解現行加密嗎<small>網路說法與 OpenAI 傳言</small></div><span class="chip bad">未獲證實</span><div class="why">官方評估「不構成立即且廣泛威脅」；OpenAI 傳言無證據，且遭該公司人員否認。<sup><a href="#fn1">1</a><a href="#fn28">28</a></sup></div></div>
+    <div class="r"><div class="issue">比特幣有抗量子提案嗎<small>社群升級進度</small></div><span class="chip mid">僅草案未啟用</span><div class="why">BIP-360 只防長暴露、BIP-361 缺配套簽章 BIP；開發者承諾 2027-01 底擬草案，無啟用日。<sup><a href="#fn9">9</a><a href="#fn10">10</a><a href="#fn14">14</a></sup></div></div>
+    <div class="r"><div class="issue">新消息是下跌主因嗎<small>市場歸因</small></div><span class="chip mid">無法拆分</span><div class="why">跌前已跌 52.8% 且連八週收低；事件後同期還有傳言、就業標題與升息預期，無法定量拆分。<sup><a href="#fn13">13</a><a href="#fn18">18</a><a href="#fn19">19</a><a href="#fn28">28</a></sup></div></div>
+    <div class="r"><div class="issue">ETF 流出全是看壞嗎<small>資金流解讀</small></div><span class="chip mid">未必全是</span><div class="why">Glassnode 估計 10 月初以來流出最多約 40% 可能來自避險基金結束基差交易。<sup><a href="#fn23">23</a></sup></div></div>
+  </div>
+
+  <div class="cl">
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A 官方原文</span><b>ONCD／NSA／CISA</b></div>
+      <p>AI 公司負責任地揭露了影響部分現行密碼的發現，評估不構成立即且廣泛的威脅，呼籲儘速升級；NSA 指示 NSS 單位立即加速遷移 PQC 並先盤點非 CNSA 核准演算法。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a></sup></p>
+      <p class="chk">核對：全文未出現比特幣或加密貨幣，沒有訂出新期限。</p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A 官方原文</span><b>NIST 與九家科技公司</b></div>
+      <p>NIST 表示評估 Anthropic 回報的研究結果後，對自家後量子密碼標準有信心，將「很快」發布更積極的棄用時程。九家公司（含 Meta）聯合聲明支持政府指引，儘快加速遷移至 NIST 標準。<sup><a href="#fn4">4</a><a href="#fn5">5</a></sup></p>
+      <p class="chk">核對：兩方均未公布具體日期，也未點名任何現行曲線已被破解。</p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvB">B</span><span class="lv lvU">單方說法</span><b>九位比特幣開發者（含 Wuille、Corallo、Nick）</b></div>
+      <p>12/3 以個人名義將後量子簽章列為最優先，預計 2027 年 1 月底前擬出草案，強調「沒有已知的實際攻擊，也沒有非公開資訊，但現在是行動的時候」。其中 Jonas Nick 在前一天稱 NSA 公告是橢圓曲線已被破解的「很薄」證據。<sup><a href="#fn14">14</a></sup></p>
+      <p class="chk">核對：沒有設定啟用日期；聲明後幣價短暫反彈約 2,000 美元至 53,450，隔日又滑落至約 5.08 萬美元。</p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvC">C</span><span class="lv lvU">單方說法</span><b>Justin Drake（以太坊基金會研究人員）</b></div>
+      <p>認為 ECDSA 有可能在量子電腦成熟「之前」就被 AI 找到的方法破解，「最壞情況是幾個月、不是幾年」；建議冷靜把幣搬到公鑰藏在雜湊後面的地址，並強調這是潛在風險而非已發生。<sup><a href="#fn28">28</a><a href="#fn29">29</a></sup></p>
+      <p class="chk">核對：屬個人風險預測；Forklog 報導未標發文日期，FXStreet 稱其在 12/3 週四提出警告。</p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvC">C</span><span class="lv lvU">單方說法</span><b>Ki Young Ju（CryptoQuant 創辦人）</b></div>
+      <p>反駁恐慌解讀，指出密碼「弱化」不等於「破解」，至今沒有公開示範任何能用一般電腦攻擊比特幣 secp256k1 曲線的實用方法。<sup><a href="#fn28">28</a></sup></p>
+      <p class="chk">核對：與官方「不構成立即且廣泛威脅」之評估方向一致。</p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvD">D 傳聞（無證據）</span><span class="lv lvC">C 轉述否認</span><b>Martin Shkreli vs. Dan Roberts（OpenAI）</b></div>
+      <p>12/4 Shkreli 在 X 引述匿名消息指稱，OpenAI 向美國情報界簡報了「P=BQP」證明（意思是一般電腦也能有效率地解出所有量子電腦能解的問題，屬重大理論宣稱），但未附任何證據。OpenAI 科學家 Dan Roberts 公開回應「沒有這個結果」。<sup><a href="#fn28">28</a></sup></p>
+      <p class="chk">核對：傳聞無任何證據且已被當事公司人員否認；OpenAI 公司本身尚未公開證實或否認，本文亦未找到兩人原始貼文（皆為 FXStreet 轉述）。</p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvC">C</span><span class="lv lvU">單方說法</span><b>James Butterfill（CoinShares）與 Bill Miller</b></div>
+      <p>CoinShares 研究主管 Butterfill 稱 12/3 賣壓「很大一部分」源自 NSA 呼籲加速後量子升級帶來的安全擔憂，但同段也稱市場情緒本來就脆弱。投資人 Bill Miller 亦指價格已從高點腰斬，持有人心理本就脆弱。<sup><a href="#fn18">18</a><a href="#fn19">19</a></sup></p>
+      <p class="chk">核對：兩方均未給出可拆分的百分比；金融時報另引匿名消息稱觸發警報的發現並未破解 RSA-2048（官方未證實）。</p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvC">C</span><span class="lv lvU">單方說法</span><b>James Seyffart（彭博）與 Matthew Prince（Cloudflare）</b></div>
+      <p>彭博 ETF 分析師 Seyffart 表示不知道密碼學突破的可行性與時程，但「市場不相信機率是零」。Cloudflare 執行長 Prince 在 X 建議假設任何 RSA 或橢圓曲線都可能受影響，遭密碼學者批評後軟化說法。<sup><a href="#fn15">15</a></sup></p>
+      <p class="chk">核對：Prince 說法屬個人貼文，並非官方公告範圍。</p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvC">C</span><b>Glassnode 與鏈上追蹤（Whale Alert／Kairos）</b></div>
+      <p>Glassnode 稱 12/3 為「史上最大投降日」（實現虧損約 40 億美元，高於 2022 年 6 月的 32 億峰值），12/4 實現虧損再創紀錄達約 50 億；另估計 ETF 流出最多約 40% 是基差交易。12/3 早期沉睡地址轉出（Whale Alert 報 13 個各 50 BTC，CoinDesk 報 4 個），Kairos 認為是搬離 P2PK 地址做保管升級，非賣出。<sup><a href="#fn18">18</a><a href="#fn19">19</a><a href="#fn21">21</a><a href="#fn23">23</a><a href="#fn30">30</a></sup></p>
+      <p class="chk">核對：沉睡地址數量兩方對不上（13 個 vs 4 個），且「保管升級」屬鏈上分析機構推判。</p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A</span><span class="lv lvC">C</span><b>總經面：Fed 10/28 會議與 12 月升息預期</b></div>
+      <p>Fed 10/28 維持聯邦資金利率於 3.75%～4.00%，但 Lisa D. Cook 與 Beth M. Hammack 兩人反對並主張升息 0.25 個百分點。券商分析 TMGM 稱市場隱含 12 月升息機率逾 90%、10 年期美債殖利率仍在 5% 以上；12/4 媒體標題另報 11 月非農就業減少 6,000 人。<sup><a href="#fn12">12</a><a href="#fn23">23</a><a href="#fn25">25</a></sup></p>
+      <p class="chk">核對：Fed 10/28 聲明為官方原文；升息機率為單一券商分析說法，本次未查到 CME 原始期貨機率與 BLS 官方原稿。</p>
+    </div>
+  </div>
+</section>
+
+<section id="s5">
+  <h2 class="sec">對台灣的影響：未查到台灣官方回應，重點在判讀原文對象與日期</h2>
+  <p class="take">本篇沒有查到台灣金管會、數發部或台灣本地交易所對這次比特幣急跌與美方密碼警告的公開回應；美國官方後量子遷移指引對韌體簽章、硬體信任根與科技供應鏈的關聯，另見本站《官方沒說 AI 已破解加密》一文，本文不重複。</p>
+
+  <div class="miss">
+    <h3>台灣讀者看這類消息的三個核對點</h3>
+    <ul>
+      <li><b>先對照官方原文有沒有提到你關心的資產：</b>本次美方五份文件全文 0 次提到比特幣，NSA 公告的適用對象是美國國家安全系統（NSS）。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a></sup></li>
+      <li><b>區分「草案、呼籲」與「生效、期限」：</b>官方的「儘速升級」沒有新期限，九位開發者承諾的「2027 年 1 月底」只是草案目標，不是比特幣網路啟用日。<sup><a href="#fn1">1</a><a href="#fn14">14</a></sup></li>
+      <li><b>看清幣別與時間視窗：</b>台灣媒體標題若寫「爆倉破 700 億」，須核對內文幣別（該報導為新台幣，美元為 22 億），且各家 24 小時平倉與不同日期的低點不能直接相加或混算。<sup><a href="#fn17">17</a><a href="#fn28">28</a></sup></li>
+    </ul>
+  </div>
+  <p class="note">依本專欄原則，本文不討論任何台灣上市櫃公司、美股加密相關企業股價或投資操作。</p>
+</section>
+
+<section id="s6">
+  <h2 class="sec">接下來看什麼：短看下週 ETF 流量與 FOMC，中長期看官方是否點名曲線</h2>
+  <p class="take">短期市場要看週一美股開盤後的 ETF 資金流與 12/10 聯準會利率決定；密碼風險面則看美國官方後續文件與明年 1 月底的比特幣開發者草案。每一列都標出「看到什麼代表本文判斷要改」。</p>
+
+  <div class="nx">
+    <div class="nr"><div class="d">2026-12-07<br><small>台灣晚間 22:30 起</small></div><div class="t"><b>崩跌後第一個美股交易日與 ETF 流量</b>（依美股冬令時間開盤推算）：看 Farside 公布週五與週一的美國現貨比特幣 ETF 淨流量。<b>看到連續轉為淨流入</b>，代表資金撤出壓力緩和；<b>看到持續大額流出</b>，代表跌前已存在的弱勢延續。<sup><a href="#fn30">30</a></sup> <span class="rj">研究者推算</span></div></div>
+    <div class="nr"><div class="d">2026-12-10<br><small>台灣凌晨 03:00</small></div><div class="t"><b>美國聯準會 FOMC 利率決定</b>（12/8～9 開會，美東 12/9 14:00 公布決定與經濟預測摘要，半小時後記者會）。前次 10/28 已有 2 票主張升息，單一券商稱市場隱含 12 月升息機率逾 90%。<b>若實際決定與預期不同</b>，代表「升息預期」對這波下跌的影響比重需要重估。<sup><a href="#fn11">11</a><a href="#fn12">12</a><a href="#fn25">25</a><a href="#fn27">27</a></sup> <span class="rj">研究者推算</span></div></div>
+    <div class="nr"><div class="d u">日期未定</div><div class="t"><b>NIST 修訂後的棄用時程</b>：NIST 12/3 預告「很快」發布更積極的量子易受攻擊演算法棄用時程。<b>若原本 2030／2035 年的期限被明顯提前</b>，代表官方警告進入「有新期限」階段。<sup><a href="#fn5">5</a><a href="#fn9">9</a></sup></div></div>
+    <div class="nr"><div class="d u">日期未定</div><div class="t"><b>美國官方後續文件與 OpenAI／學界公開說明</b>：觀察 ONCD、NSA、CISA 是否進一步點名特定演算法或曲線，以及 OpenAI 傳言是否有任何公開論文或正式聲明。<b>若官方點名 secp256k1 或證實 256 位元橢圓曲線已有實用攻擊</b>，本文核心判斷必須改寫。<sup><a href="#fn1">1</a><a href="#fn3">3</a><a href="#fn28">28</a></sup></div></div>
+    <div class="nr"><div class="d">2027-01 底</div><div class="t"><b>九位開發者承諾的比特幣後量子提案草案</b>：看是否取得正式 BIP 編號、選定簽章方案（如雜湊式）與啟用條件。<b>若未如期提出或社群路線分歧擴大</b>，代表技術升級進度落後於市場預期。<sup><a href="#fn14">14</a></sup></div></div>
+    <div class="nr"><div class="d">2027-03-15</div><div class="t"><b>Google Chrome 停用 ECDSA P-256 憑證機構</b>：雖與比特幣曲線（secp256k1）不同，但可作為網路基礎設施實際淘汰 256 位元橢圓曲線的進度指標。<sup><a href="#fn7">7</a></sup></div></div>
+  </div>
+
+  <div class="miss">
+    <h3>這篇沒涵蓋的</h3>
+    <ul>
+      <li><b>Farside 12/4 單日官方表與發行機構官網日流量表：</b>Farside 流量頁本次抓取為空表，貝萊德、富達等發行機構官網的每日流量表亦未找到；12/4 單日流出係由累計數倒推並標示 C。</li>
+      <li><b>CoinGlass 原始頁面數據：</b>網頁為動態載入未能直接抓取，本文所有平倉數字皆為媒體轉述。</li>
+      <li><b>CME 利率期貨原始機率與 BLS 就業官方原稿：</b>升息逾 90% 為單一券商分析說法；BLS 就業新聞稿網站拒絕存取，11 月減少 6,000 人僅來自媒體標題。</li>
+      <li><b>台灣主管機關與本地交易所回應：</b>本次未查到金管會、數發部或台灣交易所對本次事件的公開文件。</li>
+      <li><b>OpenAI 傳言與否認之原始貼文：</b>未直接取得 Martin Shkreli 與 Dan Roberts 的 X 原文，均經 FXStreet 報導轉述。</li>
+      <li><b>Justin Drake 的確切發文日期：</b>Forklog 報導未標日期，FXStreet 稱其在 12/3 週四提出警告，未能進一步核對原貼文時間。</li>
+      <li><b>NSA 12/2 公告引用之新版《CNSA 2.0 FAQ》（v2.2，2026-10）：</b>本次未取得新版原文，僅核對 2024-12 的 v2.1 複本。</li>
+      <li><b>個別企業股價與價格預測：</b>依本專欄原則，不寫任何公司的股票表現與企業保證金事件，也不引述分析師的價格預測或買賣建議。</li>
+    </ul>
+  </div>
+
+  <div class="related">
+    <h3>相關議題<small>這篇沒展開、值得再追的問題；之後做成解析會在這裡加連結</small></h3>
+    <ol>
+      <li><span class="rq">CME 比特幣期貨的槓桿基金空單，10 月初以來減了多少？對得上基差平倉的說法嗎？</span><span class="rw">有持倉數字，才能檢驗 ETF 流出最多約 4 成是基差平倉的說法。</span></li>
+      <li><span class="rq">同一天的區塊資料重算，公鑰已暴露的比特幣占幾成：34%、36% 還是別的數字？</span><span class="rw">BIP-361 的 34% 沒附來源、與 36% 口徑不同，卻是風險大小的核心數字。</span></li>
+      <li><span class="rq">台灣《虛擬資產服務法》對保管業者的金鑰管理有哪些規定、有沒有提到抗量子？</span><span class="rw">本篇沒查到台灣官方回應；若法條與子法都沒有密碼更新要求，就能確認台灣沒有規範。</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="sources">
+  <h2 class="sec">來源與核對</h2>
+  <p class="trial"><b>這篇怎麼寫的：</b>本文直接核對白宮 ONCD、NSA、CISA、NIST、Fed、Google Chrome 與比特幣 BIP-340／341／360／361 原文，所有引用的英文原文句均逐字比對；價格主軸採 Coin Metrics 日價資料，並將各媒體互相矛盾的低點、平倉與 ETF 數字並列呈現。本文不討論個股股價，也不提供投資建議。</p>
+
+  <div class="card srcbar" role="img" aria-label="註腳 30 則：等級 A 官方與提案原文 12 則（40%）、等級 B 資料商或多家一致 3 則（10%）、等級 C 單一媒體或轉述 15 則（50%）">
+    <div class="track">
+      <i class="a" style="width:40%">官方與提案原文 12</i><i class="b" style="width:10%">3</i><i class="c" style="width:50%">媒體與轉述 15</i>
+    </div>
+    <div class="keyl">
+      <span><i style="background:var(--ok)"></i>A 官方文件與 BIP 提案原文：12 則（40%）</span>
+      <span><i style="background:var(--acc)"></i>B 資料商 API 或多家獨立來源一致：3 則（10%）</span>
+      <span><i style="background:var(--mid)"></i>C 單一媒體、交易所公開數據或機構轉述：15 則（50%）</span>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>12／12</b><span>文中英文原文句，逐字核對過</span></div>
+    <div class="stat"><b>30 則</b><span>文末註腳總數（A 級 12 則）</span></div>
+    <div class="stat"><b>0 次</b><span>五份核心官方文件提比特幣</span></div>
+    <div class="stat"><b>80.4%</b><span>高點至今總價差在事件前發生</span></div>
+  </div>
+
+  <div class="card fn">
+    <ol>
+      <li id="fn1"><span class="lv lvA">A</span>白宮 ONCD／NSA／CISA 聯合聲明，Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities，2026-12-02（美東），<a href="https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf">whitehouse.gov/…/Encryption-Statement.pdf</a>。</li>
+      <li id="fn2"><span class="lv lvA">A</span>NSA 新聞稿，NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems，2026-12-02（Wayback 複本），<a href="https://web.archive.org/web/2026/https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">web.archive.org（NSA 新聞稿）</a>。</li>
+      <li id="fn3"><span class="lv lvA">A</span>NSA 網路安全公告 PP-26-4956，Immediate Actions to Push Toward Post-Quantum（Ver 1.0），2026-12（Wayback 複本），<a href="https://web.archive.org/web/20261204023737id_/https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF">web.archive.org（NSA 公告 PDF）</a>。</li>
+      <li id="fn4"><span class="lv lvA">A</span>九家科技公司聯合聲明（Anthropic 官網頁面），Joint statement on transition to post-quantum cryptography，2026-12-02，<a href="https://www.anthropic.com/news/joint-statement-post-quantum-cryptography">anthropic.com/…/joint-statement-post-quantum-cryptography</a>。</li>
+      <li id="fn5"><span class="lv lvA">A</span>NIST 聲明，NIST Statement on Implications of Recent Research on Cryptographic Security，2026-12-03，<a href="https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security">nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security</a>。</li>
+      <li id="fn6"><span class="lv lvA">A</span>NSA，The Commercial National Security Algorithm Suite 2.0 and Quantum Computing FAQ（v2.1，2024-12；Wayback 複本），<a href="https://web.archive.org/web/2025id_/https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF">web.archive.org（CNSA 2.0 FAQ v2.1）</a>。</li>
+      <li id="fn7"><span class="lv lvA">A</span>Google Chrome 安全團隊，Keeping HTTPS Connections Safe in Chrome，2026-12-03，<a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/">blog.google/security/keeping-https-connections-safe-in-chrome/</a>。</li>
+      <li id="fn8"><span class="lv lvA">A</span>比特幣改進提案 BIP-340（Schnorr Signatures for secp256k1，Deployed）與 BIP-341（Taproot），GitHub bitcoin/bips，<a href="https://raw.githubusercontent.com/bitcoin/bips/master/bip-0340.mediawiki">bip-0340.mediawiki</a>、<a href="https://raw.githubusercontent.com/bitcoin/bips/master/bip-0341.mediawiki">bip-0341.mediawiki</a>。</li>
+      <li id="fn9"><span class="lv lvA">A</span>比特幣改進提案 BIP-360（Pay-to-Merkle-Root，P2MR；Draft，v0.12.1），GitHub bitcoin/bips，<a href="https://raw.githubusercontent.com/bitcoin/bips/master/bip-0360.mediawiki">bip-0360.mediawiki</a>。</li>
+      <li id="fn10"><span class="lv lvA">A</span>比特幣改進提案 BIP-361（Post Quantum Migration and Legacy Signature Sunset；Draft／Informational），GitHub bitcoin/bips，<a href="https://raw.githubusercontent.com/bitcoin/bips/master/bip-0361.mediawiki">bip-0361.mediawiki</a>。</li>
+      <li id="fn11"><span class="lv lvA">A</span>美國聯準會（Fed），2026 年 FOMC 會議日程，<a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm">federalreserve.gov/monetarypolicy/fomccalendars.htm</a>。</li>
+      <li id="fn12"><span class="lv lvA">A</span>美國聯準會（Fed），2026-10-28 FOMC 貨幣政策聲明，<a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm">federalreserve.gov/…/monetary20261028a.htm</a>。</li>
+      <li id="fn13"><span class="lv lvB">B</span>Coin Metrics 社群 API，BTC 每日每日固定報價 PriceUSD（2025-10-01～2026-12-05）與指標定義（標籤日 T＝次日 UTC 00:00 固定價），<a href="https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc&amp;metrics=PriceUSD&amp;frequency=1d&amp;start_time=2025-10-01&amp;page_size=500">Coin Metrics PriceUSD API</a>、<a href="https://community-api.coinmetrics.io/v4/catalog/metrics?metrics=PriceUSD">指標定義</a>。</li>
+      <li id="fn14"><span class="lv lvB">B</span>Bitbo（2026-12-05）與 Bankless，九位比特幣開發者 12/3 聯合聲明（2027-01 底草案承諾、Jonas Nick／Murch／Corallo 說法與聲明後短暫反彈；另與 The Block 一致），<a href="https://bitbo.io/news/bitcoin-devs-post-quantum-proposals/">bitbo.io</a>、<a href="https://www.bankless.com/read/news/nine-bitcoin-developers-make-post-quantum-signatures-their-top-priority">bankless.com</a>。</li>
+      <li id="fn15"><span class="lv lvB">B</span>The Block（2026-12-04）、Cryptopolitan 與 CryptoSlate，轉述 Farside Investors 美國現貨比特幣 ETF 12/1～12/3 逐日淨流量（同引 Farside 資料；The Block 另載 Prince、Seyffart 說法及 12/3 平倉逾 20 億，個人說法屬 C 級），<a href="https://theblock.co/news/markets/2026-12-04-bitcoin-etfs-shed-716-million-as-volume-spikes-amid-largest-capitulation-day-ever-450147">theblock.co</a>、<a href="https://www.cryptopolitan.com/bitcoin-etfs-start-december-839-8m-red/">cryptopolitan.com</a>、<a href="https://cryptoslate.com/bitcoin-etfs-begin-december-with-314-million-in-outflows-after-record-6-2-billion-investor-exodus/">cryptoslate.com</a>。</li>
+      <li id="fn16"><span class="lv lvC">C</span>IBTimes UK，2026-12-04（標題、12/3 Coin Metrics 低點 50,910 與平倉逾 20 億美元），<a href="https://www.ibtimes.co.uk/bitcoin-falls-ai-quantum-computing-crypto-security-fears-1836582">ibtimes.co.uk</a>。</li>
+      <li id="fn17"><span class="lv lvC">C</span>自由時報（自由財經），2026-12-03（標題「爆倉金額破 700 億」、內文 22 億美元／約台幣 726 億與 51,359 美元），<a href="https://ec.ltn.com.tw/article/breakingnews/5662379">ec.ltn.com.tw</a>。</li>
+      <li id="fn18"><span class="lv lvC">C</span>Bitbo，2026-12-03（轉述 CNBC／CoinDesk：12/3 低點 52,077、平倉逾 14 億、Butterfill 說法與 4 個沉睡地址），<a href="https://bitbo.io/news/bitcoin-sinks-nsa-quantum-warning/">bitbo.io</a>。</li>
+      <li id="fn19"><span class="lv lvC">C</span>Bitbo，2026-12-04（轉述 CoinMetrics／Glassnode／金融時報：12/3 平倉逾 27 億、實現虧損 40 億、12/4 低點 50,018、Bill Miller 說法與 FT 匿名消息），<a href="https://bitbo.io/news/bitcoin-tests-50k-quantum-proposals/">bitbo.io</a>。</li>
+      <li id="fn20"><span class="lv lvC">C</span>Bitbo，2026-12-03（轉述 River 電子報：SHA-256 不受威脅、Project Eleven 估計約 36% 公鑰暴露、12/3 低點 52,900），<a href="https://bitbo.io/news/river-nsa-cryptography-warning/">bitbo.io</a>。</li>
+      <li id="fn21"><span class="lv lvC">C</span>Bitbo（轉述 Whale Alert 與 Kairos：13 個早期沉睡地址各 50 BTC 轉出、保管升級推判），<a href="https://bitbo.io/news/satoshi-era-wallets-wake-up/">bitbo.io</a>。</li>
+      <li id="fn22"><span class="lv lvC">C</span>Bitbo，2026-12-01（轉述 Glassnode：連八週收低、ETF 買入者平均虧約 25%、已實現價格近 5.3 萬美元），<a href="https://bitbo.io/news/glassnode-bitcoin-support-band/">bitbo.io</a>。</li>
+      <li id="fn23"><span class="lv lvC">C</span>Cointelegraph，2026-12-02（11 月 BTC 跌 23.1%、ETF 單月流出 62 億、Glassnode 基差交易約 4 成、11 月就業減少 6,000 標題），<a href="https://cointelegraph.com/markets/btc-etf-outflow-streak-near-record-25-losses">cointelegraph.com</a>。</li>
+      <li id="fn24"><span class="lv lvC">C</span>Decrypt（BIP-360 併入倉庫屬審查非啟用、Heilman 約 95% 支持門檻）與 Cointelegraph（比特幣 ECDSA／Schnorr 說明），<a href="https://decrypt.co/358068/bitcoin-quantum-fix-experts-diverge-urgency-threat">decrypt.co</a>、<a href="https://cointelegraph.com/news/bitcoin-s-quantum-upgrade-path-what-bip-360-changes-and-what-it-does-not">cointelegraph.com</a>。</li>
+      <li id="fn25"><span class="lv lvC">C</span>TMGM 券商分析（12/3 低點 52,198、平倉 8.29 億、12 月升息隱含機率逾 90% 與 10 年期美債殖利率逾 5%），<a href="https://www.tmgm.com/eng/analysis/market-insight/bitcoin-quantum-fears-liquidations">tmgm.com</a>。</li>
+      <li id="fn26"><span class="lv lvC">C</span>Blockonomi（24 小時跌約 15% 至約 51,000、平倉逾 20 億含 BTC 約 13 億）與 Finance Magnates（平倉近 15 億），<a href="https://blockonomi.com/bitcoin-falls-to-51000-as-ai-research-revives-fears-over-crypto-encryption/">blockonomi.com</a>、<a href="https://financemagnates.com/trending/do-not-ignore-this-ai-security-warnings-rattle-bitcoin-as-it-falls-below-51000">financemagnates.com</a>。</li>
+      <li id="fn27"><span class="lv lvC">C</span>crypto.news，2026-12-04（12/3 低點 50,855、12/4 跌破 5 萬至 49,087、全市場平倉 11.2 億、FOMC 美東 12/9 14:00 公布時刻），<a href="https://crypto.news/bitcoin-below-50000-traders-eye-40000/">crypto.news</a>。</li>
+      <li id="fn28"><span class="lv lvC">C</span>FXStreet，2026-12-04 與 2026-12-05（12/4 BTC 平倉 5.31 億、12/5 凌晨 24 小時全市場平倉 36.5 億、Shkreli 傳聞與 Dan Roberts 否認、Ki Young Ju 反駁、Drake 週四警告），<a href="https://www.fxstreet.com/cryptocurrencies/news/bitcoin-drops-to-45k-as-openai-rumor-sparks-36b-liquidations-202612050111">fxstreet.com（12/5）</a>、<a href="https://www.fxstreet.com/cryptocurrencies/news/breaking-bitcoin-breaks-below-50-000-for-the-first-time-since-august-2024-202612041832">fxstreet.com（12/4）</a>。</li>
+      <li id="fn29"><span class="lv lvC">C</span>Forklog（以太坊基金會研究人員 Justin Drake 個人預測 ECDSA 最壞幾個月內被破，原文未標發文日期），<a href="https://forklog.com/en/news/justin-drake-says-ai-could-break-ecdsa-before-quantum-computers">forklog.com</a>。</li>
+      <li id="fn30"><span class="lv lvC">C</span>CryptoNews，2026-12-04 與 2026-12-05（引 Binance 公開資料：12/4 夜 42,000、12/5 40,833、全幣圈市值 −18.7%／XRP −19.1%／SOL −19.8%、未平倉量 +21.6%、12/4 實現虧損 50 億、13 日 ETF 累計流出 52.4 億與 12/7 交易日觀察點），<a href="https://cryptonews.com/exclusives/bitcoin-crashes-42000-leveraged-dip-buyers-liquidated/">cryptonews.com（12/4）</a>、<a href="https://cryptonews.com/exclusives/bitcoin-falls-40833-lowest-since-january-2024/">cryptonews.com（12/5）</a>。</li>
+    </ol>
+  </div>
+
+  <p class="foot">官方文件與比特幣 BIP 提案以原文為準；媒體報導與交易所數據僅作短述並附連結。這頁是資訊整理，不是投資建議。</p>
+</section>
+
+</div>
+</body>
+</html>
