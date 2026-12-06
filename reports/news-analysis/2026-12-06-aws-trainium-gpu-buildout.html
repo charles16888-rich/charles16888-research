@@ -1,0 +1,1072 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>AWS 自研晶片與 GPU 解析</title>
+<style>
+:root{
+  --bg:#f5f6f8; --card:#ffffff; --ink:#1b2230; --muted:#5a6577; --line:#dfe3ea; --soft:#eef1f5;
+  --acc:#1a5fd0; --acc-bg:#e1ecfd;
+  --tw:#c2410c; --tw-bg:#fdecdb;
+  --ok:#14804a; --ok-bg:#dcf3e6;
+  --mid:#a86b00; --mid-bg:#fbefd4;
+  --bad:#c0392b; --bad-bg:#fbe3df;
+  --b-net:#1a5fd0; --b-add:#8fb3ef; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#1a5fd0; --s-new:#c2410c;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+    --acc:#86b4ff; --acc-bg:#172a4b;
+    --tw:#ffa06b; --tw-bg:#3e2815;
+    --ok:#4cc586; --ok-bg:#12341f;
+    --mid:#e8ab3c; --mid-bg:#3a2c0c;
+    --bad:#ff7b6e; --bad-bg:#3d1a16;
+    --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+    --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+  --acc:#86b4ff; --acc-bg:#172a4b;
+  --tw:#ffa06b; --tw-bg:#3e2815;
+  --ok:#4cc586; --ok-bg:#12341f;
+  --mid:#e8ab3c; --mid-bg:#3a2c0c;
+  --bad:#ff7b6e; --bad-bg:#3d1a16;
+  --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;overflow-wrap:anywhere}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 64px}
+h1,h2,h3,h4,p{margin:0}
+sup{font-size:.7em;line-height:0}
+sup a{color:var(--acc);text-decoration:none;padding:0 1px}
+sup a + a::before{content:",";color:var(--muted);padding-right:1px}
+.kicker{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.03em}
+h1{font-size:clamp(23px,3.3vw,33px);line-height:1.32;margin-top:4px}
+.trial{margin-top:12px;font-size:14px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
+.trial b{color:var(--ink)}
+.three{margin-top:16px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.three h2{font-size:17px}
+.three ol{margin:8px 0 0;padding-left:1.4em;display:grid;gap:8px;font-size:16px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:14px;align-items:center;font-size:13px;color:var(--muted)}
+.lv{display:inline-flex;align-items:center;font-size:12px;font-weight:700;border-radius:6px;padding:0 7px;line-height:1.7;white-space:nowrap}
+.lvA{color:var(--ok);background:var(--ok-bg)}
+.lvB{color:var(--acc);background:var(--acc-bg)}
+.lvC{color:var(--mid);background:var(--mid-bg)}
+.lvU{color:var(--tw);background:var(--tw-bg)}
+.rj{background:var(--mid-bg);border-radius:4px;padding:0 4px;font-size:.92em;white-space:nowrap}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.toc a{font-size:13.5px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:3px 11px}
+
+section{margin-top:42px}
+h2.sec{font-size:clamp(20px,2.4vw,24px);line-height:1.35}
+.take{margin-top:8px;font-size:16px;max-width:54em}
+.note{margin-top:10px;font-size:13.5px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+
+/* 進度 */
+.ladder{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.ladder li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 10px 12px;font-size:13px;line-height:1.5}
+.ladder li b{display:block;font-size:14.5px;line-height:1.35;margin-bottom:3px}
+.ladder li span{color:var(--muted)}
+.ladder li.done{border-top:5px solid var(--ok)}
+.ladder li.now{border:2px solid var(--tw);border-top-width:5px;background:var(--tw-bg)}
+.ladder li.now::before{content:"現在在這";position:absolute;top:-13px;left:8px;background:var(--tw);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:0 8px;line-height:1.8}
+.ladder li.next{border-top:5px dashed var(--line)}
+
+/* 稅率比較 */
+.rates{margin-top:16px;padding:14px 16px}
+.rr{display:grid;grid-template-columns:92px minmax(0,1fr) 128px;gap:10px;align-items:center;padding:4px 0}
+.rr .nm{font-size:14.5px;font-weight:700;text-align:right}
+.rr.tw .nm{color:var(--tw)}
+.rr .tr{position:relative;height:24px;background:var(--soft);border-radius:6px;overflow:hidden}
+.rr .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.rr .tr i.net{background:var(--b-net)}
+.rr .tr i.add{background:var(--b-add)}
+.rr .tr i.oth{background:var(--b-oth)}
+.rr.tw .tr{outline:2px solid var(--tw);outline-offset:1px}
+.rr .v{font-size:14px;line-height:1.35}
+.rr .v b{font-size:15.5px}
+.rr .v small{display:block;color:var(--muted);font-size:12px}
+.rkey{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13.5px}
+.rkey span{display:inline-flex;align-items:center;gap:6px}
+.rkey i{width:14px;height:12px;border-radius:3px;display:inline-block}
+
+/* 不疊加的算法 */
+.stk{margin-top:16px;padding:14px 16px;display:grid;gap:10px}
+.sr{display:grid;grid-template-columns:150px minmax(0,1fr) 58px;gap:10px;align-items:center}
+.sr .nm{font-size:14px;line-height:1.4;font-weight:700}
+.sr .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.sr .bar{display:flex;height:30px;border-radius:6px;overflow:hidden;background:var(--soft)}
+.sr .bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;min-width:0}
+.sr .bar .mfn{background:var(--s-mfn)}
+.sr .bar .old{background:var(--s-old)}
+.sr .bar .new{background:var(--s-new)}
+.sr .tot{font-size:18px;font-weight:800;text-align:right}
+
+/* 時間線 */
+.tl{list-style:none;margin:16px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:131px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl li{position:relative;display:grid;grid-template-columns:118px minmax(0,1fr);gap:28px;padding:6px 0}
+.tl li::before{content:"";position:absolute;left:126px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--muted)}
+.tl li.us::before{border-color:var(--acc);background:var(--acc)}
+.tl li.tw::before{border-color:var(--tw);background:var(--tw)}
+.tl li.fut::before{border-style:dashed;background:var(--card)}
+.tl li.big::before{width:16px;height:16px;left:124px;top:12px;border-color:var(--tw);background:var(--tw);box-shadow:0 0 0 4px var(--tw-bg)}
+.tl .d{font-size:14px;font-weight:700;text-align:right;line-height:1.5;padding-top:4px}
+.tl .d small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.tl .e{font-size:15px;line-height:1.6;padding-top:3px}
+.tl .e .lv{margin-left:6px;vertical-align:1px}
+
+/* 豁免三欄 */
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.gc{padding:14px 16px;border-top:5px solid var(--c)}
+.gc h3{font-size:16px;color:var(--c);line-height:1.4}
+.gc p.sub{font-size:13px;color:var(--muted);margin-top:2px}
+.gc ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.gc li{font-size:14px;line-height:1.55;padding-left:12px;border-left:3px solid var(--line)}
+.gc li small{color:var(--muted)}
+.gok{--c:var(--ok)} .g232{--c:var(--acc)} .gno{--c:var(--bad)}
+.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.cnt div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.cnt b{display:block;font-size:22px;line-height:1.2}
+.cnt span{font-size:13px;color:var(--muted)}
+
+/* 標題對原文 */
+.vs{display:grid;gap:10px;margin-top:16px}
+.vr{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+.vr .h{background:var(--soft);padding:12px 14px;font-size:15px;font-weight:700;line-height:1.5}
+.vr .h small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.vr .o{padding:12px 16px;font-size:14.5px;line-height:1.65}
+.vr .o small{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+.vr .o q{font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;color:var(--muted);quotes:"“" "”"}
+
+/* 官方說法 */
+.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.cc{padding:12px 16px}
+.cc .top{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.cc p{font-size:14.5px;line-height:1.65}
+.cc p.chk{font-size:13px;color:var(--muted);margin-top:6px}
+
+/* 接下來 */
+.nx{display:grid;gap:8px;margin-top:16px}
+.nr{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.nr .d{font-weight:700;font-size:14.5px}
+.nr .d.u{color:var(--muted)}
+.nr .t{font-size:14.5px;line-height:1.6}
+.miss{margin-top:16px;background:var(--soft);border:1px dashed var(--muted);border-radius:12px;padding:12px 16px}
+.miss h3{font-size:15.5px}
+.miss ul{margin:6px 0 0;padding-left:1.2em;font-size:14.5px;display:grid;gap:4px}
+
+/* 來源 */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.stat b{display:block;font-size:clamp(19px,5vw,23px);line-height:1.25;white-space:nowrap}
+.stat span{display:block;font-size:13px;color:var(--muted)}
+.fn{margin-top:16px;padding:12px 16px}
+.fn ol{margin:0;padding-left:1.8em;display:grid;gap:7px;font-size:13.5px;line-height:1.6}
+.fn li .lv{margin-right:4px}
+.fn a{color:var(--acc);word-break:break-all}
+.foot{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.7}
+
+/* 新增：先搞懂背景與 17 項產品舉例 */
+.subh{margin-top:22px;font-size:16.5px;line-height:1.4}
+.bg-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.bgc{padding:14px 16px;display:grid;gap:8px;align-content:start}
+.bgc h3{font-size:16px;line-height:1.4}
+.bgc p{font-size:14.5px;line-height:1.65}
+.bgc ul{margin:0;padding-left:1.2em;display:grid;gap:5px;font-size:14px;line-height:1.55}
+.myth{margin-top:14px;background:var(--tw-bg);border:1px solid var(--tw);border-radius:12px;padding:12px 16px;font-size:14.5px;line-height:1.65}
+.myth h3{font-size:15.5px;color:var(--tw);margin-bottom:4px}
+.myth ul{margin:4px 0 0;padding-left:1.25em;display:grid;gap:5px}
+
+.tbl-wrap{margin-top:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.ctbl,.ptbl{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.55}
+.ctbl{min-width:540px}
+.ptbl{min-width:760px}
+.ctbl th,.ctbl td,.ptbl th,.ptbl td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ctbl thead th,.ptbl thead th{background:var(--soft);font-size:13px;font-weight:700;white-space:nowrap}
+.ctbl tbody tr:last-child td,.ptbl tbody tr:last-child td{border-bottom:none}
+.ptbl th.num,.ptbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ptbl td.num b{font-size:14.5px}
+.ptbl tr.grp td{background:var(--soft);font-weight:700;font-size:13.5px;color:var(--ink);padding:7px 11px}
+.ptbl .code{display:block;font-size:12px;color:var(--muted);font-family:Consolas,"Cascadia Mono",monospace}
+.ptbl .subv{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
+.ptbl .hi{color:var(--tw)}
+.ptbl .ok{color:var(--ok)}
+.ptbl .bad{color:var(--bad)}
+
+.chain{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.chain li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;box-shadow:var(--shadow)}
+.chain li .step{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.chain li .num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;flex-shrink:0}
+.chain li.now-step{border:2px solid var(--tw);background:var(--tw-bg)}
+.chain li.now-step .num{background:var(--tw)}
+.chain li b{display:block;font-size:15px;line-height:1.4;margin-bottom:4px}
+.chain li .src{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:12px;color:var(--muted)}
+
+.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.gloss div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.6}
+.gloss b{display:block;font-size:14.5px;margin-bottom:2px}
+
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.fc{padding:12px 14px;border-top:4px solid var(--c)}
+.fc h3{font-size:15px;color:var(--c);line-height:1.35}
+.fc p{font-size:13.5px;line-height:1.6;margin-top:5px}
+.fc .eq{margin-top:6px;background:var(--soft);border-radius:8px;padding:6px 9px;font-size:13px;font-weight:700}
+.f-now{--c:var(--s-old)} .f-prop{--c:var(--tw)} .f-alt{--c:var(--bad)}
+
+.assume{margin-top:14px;background:var(--mid-bg);border:1px dashed var(--mid);border-radius:12px;padding:11px 15px;font-size:14px;line-height:1.65}
+.assume b{color:var(--ink)}
+
+.pchart{margin-top:16px;padding:14px 16px;display:grid;gap:14px}
+.pr{display:grid;grid-template-columns:168px minmax(0,1fr);gap:12px;align-items:center}
+.pr .pn{font-size:14px;font-weight:700;line-height:1.4}
+.pr .pn small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.pr .bars{display:grid;gap:5px}
+.pr .br{display:grid;grid-template-columns:56px minmax(0,1fr) 48px;gap:8px;align-items:center;font-size:12.5px}
+.pr .br .lb{color:var(--muted);text-align:right;white-space:nowrap}
+.pr .br .tr{height:16px;background:var(--soft);border-radius:5px;overflow:hidden;position:relative}
+.pr .br .tr i{display:block;height:100%;border-radius:5px}
+.pr .br .tr i.c-now{background:var(--s-old)}
+.pr .br .tr i.c-prop{background:var(--s-new)}
+.pr .br .tr i.c-alt{background:var(--bad)}
+.pr .br .tr i.c-zero{background:var(--ok);min-width:4px}
+.pr .br .val{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll-hint{font-size:12.5px;color:var(--muted);margin-top:12px}
+
+@media (max-width:900px){
+  .ladder{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}
+  .g3,.cnt,.bg-cards,.chain,.f3{grid-template-columns:minmax(0,1fr)}
+  .cl,.gloss{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .ladder{grid-template-columns:minmax(0,1fr);row-gap:14px}
+  .ladder li.now{margin-top:6px}
+  .rr{grid-template-columns:64px minmax(0,1fr) 96px;gap:8px}
+  .rr .nm{font-size:13.5px}
+  .rr .v{font-size:13px}
+  .sr{grid-template-columns:minmax(0,1fr) 52px;row-gap:4px}
+  .sr .nm{grid-column:1 / -1}
+  .pr{grid-template-columns:minmax(0,1fr);gap:6px}
+  .pr .br{grid-template-columns:50px minmax(0,1fr) 46px;gap:6px}
+  .tl::before{left:7px}
+  .tl li{grid-template-columns:minmax(0,1fr);gap:2px;padding:6px 0 6px 28px}
+  .tl li::before{left:2px}
+  .tl li.big::before{left:0}
+  .tl .d{text-align:left}
+  .vr{grid-template-columns:minmax(0,1fr)}
+  .nr{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+/* ===== 共用追加樣式（301 那篇沒有、之後每篇都用）。init_template.py 會把這個檔併進 template\head.html ===== */
+
+/* 長引文自己一行 */
+.qline{display:block;margin-top:6px;font-family:Consolas,"Cascadia Mono",monospace;font-size:12.5px;line-height:1.6;color:var(--muted);quotes:"\201c" "\201d"}
+
+/* --- v2 結構：首屏四問、跳轉按鈕、收合的來源等級／名詞速查／原文 --- */
+.four{margin-top:14px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.four h2{font-size:17px}
+.four dl{margin:8px 0 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 12px}
+.four dt{font-size:13.5px;font-weight:800;color:var(--acc);padding-top:1px}
+.four dd{margin:0;font-size:15.5px;line-height:1.65}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.jump a{flex:1 1 220px;display:block;text-decoration:none;font-size:14.5px;font-weight:700;color:var(--acc);background:var(--acc-bg);border:1px solid var(--acc);border-radius:10px;padding:9px 12px}
+.legend-pop,.gloss-pop{margin-top:12px;font-size:13.5px}
+.legend-pop summary,.gloss-pop summary{cursor:pointer;color:var(--acc);font-weight:700}
+.legend-pop>div,.legend-pop>ul,.gloss-pop>dl{margin:8px 0 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.legend-pop>div,.legend-pop>ul{display:grid;gap:6px;list-style:none}
+.gloss-pop dl{display:grid;gap:6px}
+.gloss-pop dt{font-weight:700}
+.gloss-pop dd{margin:0 0 4px;color:var(--muted)}
+.oq{margin:6px 0 2px;font-size:13px}
+.oq summary{cursor:pointer;color:var(--muted);font-weight:600}
+.oq q{display:block;margin-top:6px;padding:8px 12px;background:var(--soft);border-left:3px solid var(--acc);border-radius:6px;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.6;color:var(--ink);quotes:"\201c" "\201d"}
+
+/* --- v3 圖像元件（2026-12-01）。顏色語意固定：綠＝准或已確認、黃＝附條件或延後、紅＝駁回或沒准、灰＝不在權限或媒體說法、藍＝中性數字 --- */
+
+/* 1 首屏：三個大數字＋進度條 */
+.hero3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.hero3 div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow)}
+.hero3 b{display:block;font-size:clamp(19px,5.6vw,28px);line-height:1.2}
+.hero3 span{display:block;font-size:12.5px;color:var(--muted);line-height:1.45}
+.hero3 .ok b{color:var(--ok)} .hero3 .mid b{color:var(--mid)} .hero3 .bad b{color:var(--bad)} .hero3 .num b{color:var(--acc)}
+.steps{display:flex;gap:4px;margin:10px 0 0;padding:0;list-style:none}
+.steps li{flex:1 1 0;min-width:0;font-size:11.5px;line-height:1.35;text-align:center;padding:6px 3px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.steps li b{display:block;font-size:12.5px}
+.steps li.done{background:var(--ok-bg);color:var(--ok)}
+.steps li.now{background:var(--tw);color:var(--card)}
+
+/* 2 範圍帶：把一段範圍（高度、金額、稅率區間）照比例切成幾段 */
+.band{margin-top:14px;padding:16px 16px 14px}
+.band .rowlab{font-size:13px;font-weight:700;margin:10px 0 4px}
+.band .rowlab:first-child{margin-top:0}
+.band .track{position:relative;display:flex;height:30px;border-radius:7px;overflow:hidden;background:var(--soft)}
+.band .seg{height:100%}
+.seg.ok{background:var(--ok)} .seg.mid{background:var(--mid)} .seg.bad{background:var(--bad)} .seg.ask{background:var(--b-add)} .seg.num{background:var(--b-net)}
+.seg.no{background:repeating-linear-gradient(45deg,var(--b-oth) 0 6px,transparent 6px 12px)}
+.band .ticks{position:relative;height:34px;font-size:11.5px;color:var(--muted)}
+.band .ticks span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
+.band .ticks span.low{top:17px}
+.band .ticks span:first-child{transform:none}
+.band .ticks span:last-child{transform:translateX(-100%)}
+.keyl{display:grid;gap:5px;margin-top:10px;font-size:13.5px}
+.keyl span{display:flex;gap:8px;align-items:baseline}
+.keyl i{flex:0 0 14px;height:12px;border-radius:3px;display:inline-block;transform:translateY(1px)}
+
+/* 3 單位圖：一格代表固定數量，量級差很多時用（橫條會細到看不見） */
+.units{margin-top:14px;padding:14px 16px;display:grid;gap:12px}
+.urow{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:start}
+.urow .nm{font-size:13.5px;font-weight:700;line-height:1.4}
+.urow .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:2px;max-width:560px}
+.cells i{aspect-ratio:1;border-radius:2px;background:var(--b-net)}
+.cells.plan i{background:var(--b-add)}
+.cells.real i{background:var(--b-oth)}
+.cells i.half{background:linear-gradient(90deg,var(--b-net) 50%,var(--soft) 50%)}
+.cells.plan i.half{background:linear-gradient(90deg,var(--b-add) 50%,var(--soft) 50%)}
+.cells.real i.half{background:linear-gradient(90deg,var(--b-oth) 50%,var(--soft) 50%)}
+
+/* 4 階梯圖＋時間尺：幾個期限各要做到多少、彼此隔多久 */
+.ms{margin-top:14px;padding:16px}
+.ms .bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;align-items:end;height:150px;border-bottom:2px solid var(--line)}
+.ms .bars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.ms .bars b{font-size:14px;margin-bottom:3px}
+.ms .bars i{display:block;background:var(--b-net);border-radius:6px 6px 0 0;min-height:4px}
+.ms .lab{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;text-align:center;font-size:12.5px;margin-top:6px}
+.ms .lab small{display:block;color:var(--muted);font-size:11.5px}
+.ruler{display:flex;margin-top:14px;font-size:11.5px;color:var(--muted);text-align:center}
+.ruler span{border-top:4px solid var(--b-add);padding-top:4px;min-width:0}
+.ruler span.wait{border-top-color:var(--mid)}
+
+/* 5 裁決列：一列一個爭點，中間的色塊是結果 */
+.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)} .chip.mid{background:var(--mid-bg);color:var(--mid)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)} .chip.out{background:var(--soft);color:var(--muted)}
+.rul{display:grid;gap:8px;margin-top:14px}
+.rul .r{display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(0,1.6fr);gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.rul .r .chip{justify-self:start}
+.rul .issue{font-size:14.5px;font-weight:700;line-height:1.4}
+.rul .issue small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.rul .why{font-size:13.5px;line-height:1.5;color:var(--muted)}
+
+/* 6 來源強度條：這篇有多少靠官方原文 */
+.srcbar{margin-top:14px;padding:14px 16px}
+.srcbar .track{display:flex;height:26px;border-radius:7px;overflow:hidden}
+.srcbar .track i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:var(--card);min-width:0;white-space:nowrap;overflow:hidden}
+.srcbar .track i.a{background:var(--ok)} .srcbar .track i.b{background:var(--acc)} .srcbar .track i.u{background:var(--tw)} .srcbar .track i.c{background:var(--mid)}
+
+@media (max-width:640px){
+  .four dl{grid-template-columns:minmax(0,1fr);gap:2px}
+  .four dd{margin-bottom:8px}
+  .hero3{grid-template-columns:minmax(0,1fr)}
+  .hero3 div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center}
+  .hero3 b{font-size:20px;line-height:1.25}
+  .steps li{font-size:10.5px}
+  .steps li b{font-size:11.5px}
+  .urow{grid-template-columns:minmax(0,1fr);gap:4px}
+  .rul .r{grid-template-columns:minmax(0,1fr);gap:4px}
+}
+/* 本篇追加 */
+/* 僅新增語意輔助 class，不修改既有 class，顏色一律使用既有 CSS 變數 */
+.gplan{--c:var(--mid)}
+.c-mid{background:var(--mid)}
+.c-med{background:var(--b-oth)}
+.backlink{margin:0 0 8px;font-size:14px}.backlink a{color:var(--acc);text-decoration:none}.backlink a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="backlink"><a href="../../category.html?cat=news-analysis">← 新聞解析</a></p>
+  <p class="kicker">新聞解析｜資料截至 2026-12-06 17:10（台灣時間）</p>
+  <h1>「200 萬顆 GPU」是 8 月舊聞，AWS 12 月真正新發布的是推論系統與「10 倍」上調預測</h1>
+
+  <div class="hero3" role="img" aria-label="三個重點：10 倍為 Trainium4 對 Trainium3 僅 MXFP4 格式的預測，2027 下半年供應；200 萬顆為 8 月 26 日宣布的 2027 至 2028 年額外 NVIDIA GPU 部署計畫；約 2,200 億美元為 Amazon 2026 年現金資本支出預期，2027 年僅稱明顯更多且無金額">
+    <div class="mid"><b>10 倍</b><span>Trainium4 運算預測<br>僅 MXFP4；2027 下半年</span></div>
+    <div class="mid"><b>200 萬顆</b><span>額外 NVIDIA GPU<br>8/26 宣布；2027～2028 計畫</span></div>
+    <div class="num"><b>約 2,200 億</b><span>2026 現金資本支出（美元）<br>2027 稱「明顯更多」無金額</span></div>
+  </div>
+
+  <ol class="steps" aria-label="進度：Trainium3 上市、200 萬顆 GPU 計畫、P7 上市與 3SR 有限預覽（現在）、Trainium4 供應、Trainium 打算外售、200 萬顆 GPU 部署期">
+    <li class="done"><b>Trn3 上市</b>2025-12-02</li>
+    <li class="done"><b>200 萬計畫</b>2026-08-26</li>
+    <li class="now"><b>P7＋3SR</b>2026-12-01</li>
+    <li><b>Trn4 供應</b>2027 下半年</li>
+    <li><b>Trn 擬外售</b>2027 年底前後</li>
+    <li><b>200 萬部署</b>2027～2028</li>
+  </ol>
+
+  <div class="four">
+    <h2>先看結論</h2>
+    <dl>
+      <dt>之前已經知道的</dt>
+      <dd>「200 萬顆額外 NVIDIA GPU」早在 2026-08-26（美西；台灣 8/27）就由 AWS 與 NVIDIA 聯合宣布，時程為 2027～2028 年<sup><a href="#fn3">3</a><a href="#fn5">5</a></sup>；更早的 GTC 2026 已先宣布 2026 年起新增超過 100 萬顆<sup><a href="#fn3">3</a></sup>。Trainium4 也早在 2025-12-02 提出「FP4 至少 6 倍、頻寬 4 倍」的原始目標<sup><a href="#fn10">10</a></sup>。</dd>
+      <dt>這次新增的</dt>
+      <dd>2026-12-01（美西；台灣 12/2）re:Invent 新發布的是四件事：Trainium3SR 推論系統開放有限預覽<sup><a href="#fn1">1</a></sup>、Trainium4 效能預測上調至 10 倍（僅 MXFP4）並給出 2027 下半年時程<sup><a href="#fn1">1</a><a href="#fn7">7</a></sup>、搭載 NVIDIA Vera Rubin 的 EC2 P7 正式上市<sup><a href="#fn8">8</a></sup>，以及釋出開放權重模型 Amazon Ergo<sup><a href="#fn6">6</a></sup>。</dd>
+      <dt>還沒定的</dt>
+      <dd>Trainium4 尚未量產，實測數據與供應量未知<sup><a href="#fn1">1</a></sup>；200 萬顆 GPU 沒有逐年或逐代配比<sup><a href="#fn3">3</a></sup>；Amazon 對 2027 年資本支出只說「明顯更多」，沒有給具體金額<sup><a href="#fn22">22</a></sup>。</dd>
+      <dt>下一個驗證點</dt>
+      <dd>短期先看 Trainium3SR 何時從有限預覽轉為一般供應<sup><a href="#fn1">1</a></sup>，以及預計 2027 年 2 月上旬前後發布的 Amazon 2026 Q4 財報（參考前一年 2026-02-05 公布日），確認 2026 實際支出與 2027 年資本支出數字<sup><a href="#fn19">19</a></sup>。</dd>
+    </dl>
+  </div>
+
+  <nav class="jump">
+    <a href="#s1">看官方 12/1 到底宣布了什麼 ↓</a>
+    <a href="#s2">看台灣標題與原文差在哪 ↓</a>
+    <a href="#s3">看歷代規格、資本支出與時間線 ↓</a>
+  </nav>
+
+  <nav class="toc">
+    <a href="#s1">原文寫了什麼</a><a href="#s2">標題與原文差在哪</a><a href="#s3">規模與時間線</a><a href="#s4">各方說法</a><a href="#s5">對台灣的影響</a><a href="#s6">接下來看什麼</a><a href="#sources">來源與核對</a>
+  </nav>
+
+  <details class="legend-pop">
+    <summary>ⓘ 來源等級說明</summary>
+    <ul>
+      <li><span class="lv lvA">A</span> 當事公司官方新聞稿、財報稿、產品頁或官方部落格原文</li>
+      <li><span class="lv lvB">B</span> 第三方逐字稿並與官方財報數字交叉印證，或兩個以上獨立來源一致</li>
+      <li><span class="lv lvC">C</span> 單一媒體報導或轉述，未找到對應的官方原文</li>
+      <li><span class="lv lvU">單方說法</span> 當事公司自己的預測、內部實測或未來打算</li>
+      <li><span class="rj">研究者推算</span> 依官方數字自行換算的差額、倍數、比例或平均值</li>
+    </ul>
+  </details>
+</header>
+
+<section id="s1">
+  <h2 class="sec">原文寫了什麼：已上市、預覽中與 2027 年預測要分開看</h2>
+  <p class="take">AWS re:Invent 2026 於 11/30～12/4（美西時間）舉行，12/1 當天 Amazon 與 NVIDIA 各自發文<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn8">8</a></sup>。把兩家官方公告按「現在能不能買到」拆成三欄，會發現「效能 10 倍」與「200 萬顆 GPU」都不是現在已經出貨的產品<sup><a href="#fn1">1</a><a href="#fn3">3</a></sup>。</p>
+
+  <div class="g3">
+    <div class="card gc gok">
+      <h3>已上市（一般供應）</h3>
+      <p class="sub">客戶現在就能直接啟用</p>
+      <ul>
+        <li><b>EC2 P7（NVIDIA Vera Rubin）</b>：12/1 正式上市，含 Vera Rubin NVL72 UltraServer 與執行個體，GPU 運算為前代 P6e-GB300 的 2.3 倍<sup><a href="#fn8">8</a></sup>。</li>
+        <li><b>Trainium3 UltraServer</b>：2025-12-02 已上市，單顆 144 GB HBM3e、4.9 TB/s，為 AWS 首款 3 奈米 AI 晶片<sup><a href="#fn10">10</a><a href="#fn11">11</a></sup>。</li>
+        <li><b>Amazon Ergo 標準版</b>：12/1 釋出開放權重模型（專攻程式與代理任務），同步於 Bedrock 上線，在 Trainium3 上輸出逾每秒 400 個 token（詞元，模型處理文字的基本單位）<sup><a href="#fn6">6</a></sup>。</li>
+        <li><b>Graviton5 新執行個體與 Nitro v7</b>：12/1 推出 6 款新執行個體；Nitro v7 網卡每張頻寬達 1.6 Tbps（前代 4 倍）<sup><a href="#fn1">1</a></sup>。</li>
+      </ul>
+    </div>
+    <div class="card gc g232">
+      <h3>預覽中（有限供應）</h3>
+      <p class="sub">12/1 新發表，容量還在擴充</p>
+      <ul>
+        <li><b>Trainium3SR 推論系統</b>：將 Trainium3 搭配一顆新的 SRAM（靜態隨機存取記憶體，速度極快的晶片內記憶體）晶片，由 Trainium3 負責讀取提示詞（prefill），SRAM 晶片接手逐字生成（decode），目前為有限預覽，未來幾個月陸續增容<sup><a href="#fn1">1</a></sup>。</li>
+        <li><b>Ergo Turbo 模式</b>：在 Trainium3 加 Trainium3SR 上執行，最高每秒輸出 2,200 個 token，約為 Ergo 標準速度的近 5 倍（僅有限預覽，定價未公布）<span class="lv lvU">單方說法</span><sup><a href="#fn1">1</a><a href="#fn6">6</a></sup>。</li>
+      </ul>
+    </div>
+    <div class="card gc gplan">
+      <h3>預測或計畫（未出貨）</h3>
+      <p class="sub">時程落在 2027～2028 年</p>
+      <ul>
+        <li><b>Trainium4</b>：官方寫「預計達到（<q>on track</q>）」對 Trainium3 的 10 倍運算（僅限 MXFP4 格式）、5 倍頻寬與 2 倍容量，預計 2027 年下半年供應<span class="lv lvU">單方說法</span><sup><a href="#fn1">1</a><a href="#fn7">7</a></sup>。</li>
+        <li><b>額外 200 萬顆 NVIDIA GPU</b>：2026-08-26 已宣布，原文為計畫部署（<q>plans to deploy</q>），型號含 Blackwell Ultra、Rubin、Rubin Ultra，時程 2027～2028 年<sup><a href="#fn3">3</a></sup>。</li>
+        <li><b>Trainium 外售</b>：Amazon 執行長 Andy Jassy 在 Q3 法說表示，打算在 2027 年底前後讓 Trainium 也能在 AWS 以外取得<sup><a href="#fn22">22</a></sup>。</li>
+      </ul>
+    </div>
+  </div>
+
+  <details class="oq">
+    <summary>原文：Amazon 12/1 新聞稿，Key takeaways 與 Trainium3SR 段落</summary>
+    <q>Trainium3SR pairs Trainium3 with a new SRAM-based chip that speeds AI inference.</q>
+    <q>Trainium3SR is available today in limited preview, with more capacity to be added over the next few months.</q>
+  </details>
+  <details class="oq">
+    <summary>原文：Amazon 12/1 新聞稿，Trainium4 段落</summary>
+    <q>When Amazon announced Trainium4 in December 2025, it set a goal of at least 6x the compute and 4x the memory bandwidth of Trainium3. Trainium4 is now on track for 10x the compute, 5x the memory bandwidth, and 2x the memory capacity of Trainium3.</q>
+  </details>
+  <details class="oq">
+    <summary>原文：AWS Trainium 產品頁，Trainium4 規格欄（2026-12-06 檢視）</summary>
+    <q>10x MXFP4 compute, 5x MXFP8 compute, 9x BF16 compute, 2x memory capacity, 5x memory bandwidth vs. Trainium3</q>
+  </details>
+  <details class="oq">
+    <summary>原文：NVIDIA 8/26 聯合新聞稿，200 萬顆 GPU 部署計畫段落</summary>
+    <q>AWS plans to deploy an additional 2 million NVIDIA Blackwell Ultra, Rubin and Rubin Ultra GPUs in 2027-2028 across AWS Global Infrastructure, including AI factories.</q>
+  </details>
+  <details class="oq">
+    <summary>原文：NVIDIA 12/1 官方部落格，EC2 P7 上市與 8/26 舊聞回顧段落</summary>
+    <q>Amazon EC2 P7 UltraServers and instances powered by the NVIDIA Vera Rubin platform, including Vera Rubin NVL72 systems, are now generally available, expanding AWS customers’ access to accelerated computing for model training, inference and agentic AI.</q>
+    <q>These announcements from AWS re:Invent build on the companies’ expanded strategic collaboration announced earlier this year, which outlined plans for 2 million additional NVIDIA GPUs to be deployed across AWS infrastructure in 2027-2028, and deepen collaboration across CPUs, networking, open models, data processing and robotics.</q>
+  </details>
+
+  <h3 class="subh">「10 倍」上調了什麼？Trainium4 兩年目標與預測對照</h3>
+  <p class="take">Amazon 12/1 新聞稿重點只寫「10 倍運算」，沒有寫資料格式<sup><a href="#fn1">1</a></sup>；但 AWS Trainium 產品頁把格式拆開：只有 MXFP4（4 位元微縮放浮點格式）是 10 倍，BF16 是 9 倍，MXFP8 是 5 倍<sup><a href="#fn7">7</a></sup>。對比 2025 年 12 月初公布的原目標，這次屬於設計階段的上調預測<sup><a href="#fn1">1</a><a href="#fn10">10</a></sup>。</p>
+
+  <div class="card pchart" role="img" aria-label="Trainium4 對 Trainium3 各指標倍數：MXFP4 運算從 2025 目標至少 6 倍上調至 2026 預測 10 倍；BF16 運算 2026 預測 9 倍；MXFP8 運算從至少 3 倍上調至 5 倍；記憶體頻寬從至少 4 倍上調至 5 倍；記憶體容量 2026 預測 2 倍；能效 2 倍僅見於媒體轉述">
+    <div class="pr">
+      <div class="pn">MXFP4 運算<small>4 位元低精度格式</small></div>
+      <div class="bars">
+        <div class="br"><span class="lb">2025 目標</span><div class="tr"><i class="c-now" style="width:60%"></i></div><span class="val">至少 6x</span></div>
+        <div class="br"><span class="lb">2026 預測</span><div class="tr"><i class="c-mid" style="width:100%"></i></div><span class="val">10x</span></div>
+      </div>
+    </div>
+    <div class="pr">
+      <div class="pn">BF16 運算<small>僅列於 AWS 產品頁</small></div>
+      <div class="bars">
+        <div class="br"><span class="lb">2026 預測</span><div class="tr"><i class="c-mid" style="width:90%"></i></div><span class="val">9x</span></div>
+      </div>
+    </div>
+    <div class="pr">
+      <div class="pn">MXFP8 運算<small>8 位元主流訓練／推論格式</small></div>
+      <div class="bars">
+        <div class="br"><span class="lb">2025 目標</span><div class="tr"><i class="c-now" style="width:30%"></i></div><span class="val">至少 3x</span></div>
+        <div class="br"><span class="lb">2026 預測</span><div class="tr"><i class="c-mid" style="width:50%"></i></div><span class="val">5x</span></div>
+      </div>
+    </div>
+    <div class="pr">
+      <div class="pn">記憶體頻寬<small>每秒可搬移資料量</small></div>
+      <div class="bars">
+        <div class="br"><span class="lb">2025 目標</span><div class="tr"><i class="c-now" style="width:40%"></i></div><span class="val">至少 4x</span></div>
+        <div class="br"><span class="lb">2026 預測</span><div class="tr"><i class="c-mid" style="width:50%"></i></div><span class="val">5x</span></div>
+      </div>
+    </div>
+    <div class="pr">
+      <div class="pn">記憶體容量<small>單顆晶片高頻寬記憶體</small></div>
+      <div class="bars">
+        <div class="br"><span class="lb">2026 預測</span><div class="tr"><i class="c-mid" style="width:20%"></i></div><span class="val">2x</span></div>
+      </div>
+    </div>
+    <div class="pr">
+      <div class="pn">能效（每瓦效能）<small>僅媒體 DCD 轉述（C 級）</small></div>
+      <div class="bars">
+        <div class="br"><span class="lb">媒體轉述</span><div class="tr"><i class="c-med" style="width:20%"></i></div><span class="val">2x</span></div>
+      </div>
+    </div>
+    <div class="rkey">
+      <span><i style="background:var(--s-old)"></i>2025-12 原始目標（A）</span>
+      <span><i style="background:var(--mid)"></i>2026-12 上調預測，尚未量產（A）</span>
+      <span><i style="background:var(--b-oth)"></i>僅單一媒體轉述，官方未列（C）</span>
+    </div>
+  </div>
+  <p class="note">橫條寬度以最大值 10 倍＝100% 等比例換算（如 6 倍為 60%、5 倍為 50%）。<span class="rj">研究者推算</span> 2025-12 公告寫 FP4／FP8，2026-12 產品頁標為 MXFP4／MXFP8；2026-02-05 的 2025 Q4 財報稿亦曾提及 Trainium4 記憶體容量為 2 倍<sup><a href="#fn1">1</a><a href="#fn7">7</a><a href="#fn10">10</a><a href="#fn19">19</a><a href="#fn24">24</a></sup>。</p>
+
+  <div class="tbl-wrap">
+    <table class="ptbl">
+      <thead>
+        <tr>
+          <th>比較指標（對 Trainium3）</th>
+          <th class="num">2025-12 目標</th>
+          <th class="num">2026-12 預測</th>
+          <th>變化與來源等級</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>FP4／MXFP4 運算</b></td>
+          <td class="num">至少 6 倍</td>
+          <td class="num hi"><b>10 倍</b></td>
+          <td>上調 4 倍 <span class="rj">研究者推算</span> <span class="lv lvA">A</span><sup><a href="#fn1">1</a><a href="#fn7">7</a><a href="#fn10">10</a></sup></td>
+        </tr>
+        <tr>
+          <td><b>BF16 運算</b></td>
+          <td class="num">未列</td>
+          <td class="num hi"><b>9 倍</b></td>
+          <td>僅見於 AWS 產品頁 <span class="lv lvA">A</span><sup><a href="#fn7">7</a></sup></td>
+        </tr>
+        <tr>
+          <td><b>FP8／MXFP8 運算</b></td>
+          <td class="num">至少 3 倍</td>
+          <td class="num hi"><b>5 倍</b></td>
+          <td>上調 2 倍 <span class="rj">研究者推算</span> <span class="lv lvA">A</span><sup><a href="#fn7">7</a><a href="#fn10">10</a></sup></td>
+        </tr>
+        <tr>
+          <td><b>記憶體頻寬</b></td>
+          <td class="num">至少 4 倍</td>
+          <td class="num hi"><b>5 倍</b></td>
+          <td>上調 1 倍 <span class="rj">研究者推算</span> <span class="lv lvA">A</span><sup><a href="#fn1">1</a><a href="#fn10">10</a></sup></td>
+        </tr>
+        <tr>
+          <td><b>記憶體容量</b></td>
+          <td class="num">未列</td>
+          <td class="num hi"><b>2 倍</b></td>
+          <td>2025 Q4 財報稿起已提及 <span class="lv lvA">A</span><sup><a href="#fn1">1</a><a href="#fn19">19</a></sup></td>
+        </tr>
+        <tr>
+          <td><b>能效（每瓦效能）</b></td>
+          <td class="num">未列</td>
+          <td class="num">2 倍</td>
+          <td>僅見 DCD 轉述演講，官方未列 <span class="lv lvC">C</span><sup><a href="#fn24">24</a></sup></td>
+        </tr>
+        <tr>
+          <td><b>供應時程</b></td>
+          <td class="num">研發中</td>
+          <td class="num">2027 下半年</td>
+          <td>公司時程，尚未出貨 <span class="lv lvA">A</span><sup><a href="#fn1">1</a><a href="#fn10">10</a></sup></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <details class="gloss-pop">
+    <summary>名詞速查（本文 10 個技術名詞一句看懂）</summary>
+    <dl>
+      <dt>Trainium</dt>
+      <dd>AWS 自研的 AI 訓練與推論晶片家族，由 Amazon 旗下 Annapurna Labs 設計，已發展至 Trainium3，下一代為 Trainium4<sup><a href="#fn1">1</a><a href="#fn7">7</a></sup>。</dd>
+      <dt>Inferentia</dt>
+      <dd>AWS 較早推出的自研 AI 推論專用晶片系列（Inf1 於 2019 年、Inf2 於 2023 年上市），之後 Trainium 同時兼顧訓練與推論<sup><a href="#fn13">13</a><a href="#fn14">14</a></sup>。</dd>
+      <dt>MXFP4／MXFP8／BF16</dt>
+      <dd>AI 運算用的數字精度格式。位元數越低（如 4 位元 MXFP4），單顆晶片每秒可做的運算次數越高，但精準度要求與模型適配不同；BF16 為 16 位元、FP8 為 8 位元<sup><a href="#fn7">7</a><a href="#fn10">10</a></sup>。</dd>
+      <dt>HBM（高頻寬記憶體）</dt>
+      <dd>把多層記憶體堆疊在 AI 晶片旁的高速記憶體，決定晶片一次能裝下多大的模型與讀取權重的速度<sup><a href="#fn1">1</a><a href="#fn11">11</a></sup>。</dd>
+      <dt>SRAM（靜態隨機存取記憶體）</dt>
+      <dd>直接做在晶片內部的超高速記憶體，資料搬移速度遠快於 HBM，用於解除 AI 生成文字時的頻寬瓶頸（如 Trainium3SR）<sup><a href="#fn1">1</a></sup>。</dd>
+      <dt>Prefill／Decode（預填充／解碼）</dt>
+      <dd>AI 回答問題的兩個階段：prefill 是一口氣讀完提示詞並建立工作記憶，吃重算力；decode 是一個字一個字生成答案，每生成一個詞元都要讀取模型權重，吃重記憶體頻寬<sup><a href="#fn1">1</a></sup>。</dd>
+      <dt>NVLink Fusion</dt>
+      <dd>NVIDIA 推出的高速晶片互連與系統整合平台，讓 AWS 的自研晶片（如 Trainium4）也能串接 NVIDIA 的高速互連架構<sup><a href="#fn9">9</a></sup>。</dd>
+      <dt>NVIDIA MGX</dt>
+      <dd>NVIDIA 定義的模組化伺服器與機櫃架構；Trainium4 設計支援 MGX，代表自研晶片與 GPU 可共用同一套機櫃設計<sup><a href="#fn9">9</a><a href="#fn10">10</a></sup>。</dd>
+      <dt>UltraServer</dt>
+      <dd>AWS 把數十到上百顆 AI 晶片透過高速互連整合成單一系統的伺服器形態（例如 Trn3 UltraServer 最多整合 144 顆 Trainium3）<sup><a href="#fn11">11</a></sup>。</dd>
+      <dt>開放權重（open-weights）</dt>
+      <dd>公開下載與執行模型參數檔案，允許微調與自架，但通常附帶廠商自訂授權與使用政策，不等同完全無限制的開源軟體（open-source）<sup><a href="#fn6">6</a></sup>。</dd>
+    </dl>
+  </details>
+</section>
+
+<section id="s2">
+  <h2 class="sec">標題與原文差在哪：把 8 月舊聞和 2027 年預測壓縮進同一天</h2>
+  <p class="take">12/2～12/3 台灣媒體多半把「效能增 10 倍」「2 年內部署 200 萬顆 GPU」「Trainium4 明年登場」寫成同一場 re:Invent 的新發布。逐句回對官方原文，省掉的限定詞剛好決定了時間點與性質。</p>
+
+  <div class="vs">
+    <div class="vr">
+      <div class="h">「AWS 自研新晶片效能增 10 倍」<small>台灣媒體標題常見寫法</small></div>
+      <div class="o"><small>官方原文</small>10 倍是 <b>Trainium4</b> 對 Trainium3 的預測（原文寫 <q>on track</q>），且僅限 MXFP4 格式（MXFP8 為 5 倍、BF16 為 9 倍），要到 2027 年下半年才供應。12/1 當天真正新發表的是 <b>Trainium3SR</b>（有限預覽），它的「近 5 倍」指的是 Ergo 模型輸出速度，不是晶片世代比較。<sup><a href="#fn1">1</a><a href="#fn7">7</a></sup></div>
+    </div>
+    <div class="vr">
+      <div class="h">「2 年內部署 200 萬顆輝達 GPU」<small>台灣媒體標題常見寫法</small></div>
+      <div class="o"><small>官方原文</small>這件事早在 <b>2026-08-26</b>（美西）就由 AWS 與 NVIDIA 聯合新聞稿宣布，不是 re:Invent 新聞。原文寫計畫部署（<q>plans to deploy</q>）額外（<q>additional</q>）200 萬顆，是「額外」而非總數，性質是計畫而非已出貨合約，時程為 2027～2028 年，型號明列 Blackwell Ultra、Rubin、Rubin Ultra。<sup><a href="#fn3">3</a><a href="#fn5">5</a><a href="#fn8">8</a></sup></div>
+    </div>
+    <div class="vr">
+      <div class="h">「Trainium 4 明年登場」<small>台灣媒體標題常見寫法</small></div>
+      <div class="o"><small>官方原文</small>官方稿明寫供應時間是「2027 年下半年」（<q>Trainium4 will be available in the second half of 2027.</q>），並非明年上半年就會上市；12/1 僅止於公開上調後的預測規格，目前沒有實測與出貨量資訊。<sup><a href="#fn1">1</a></sup></div>
+    </div>
+    <div class="vr">
+      <div class="h">「AWS 首推開源權重模型 Ergo」<small>台灣媒體標題常見寫法</small></div>
+      <div class="o"><small>官方原文</small>Amazon 介紹頁寫 Ergo 是「完全開放權重」（<q>open-weights</q>）模型，採自訂的 Amazon Ergo Open-Weights License，免費可商用但須遵守可接受使用政策，不等同 open-source；且官方頁內並沒有「首款」字樣。<sup><a href="#fn6">6</a></sup></div>
+    </div>
+    <div class="vr">
+      <div class="h">「亞馬遜再裁白領不到千人」<small>同一週延伸標題</small></div>
+      <div class="o"><small>查核結果</small>僅見媒體（Fox 轉述路透，12/2）報導 Amazon 在少數部門裁撤不到 1,000 人，Amazon re:Invent 官方稿未提及，與晶片與算力建置沒有直接關聯。<span class="lv lvC">C</span><sup><a href="#fn25">25</a></sup></div>
+    </div>
+    <div class="vr">
+      <div class="h">「未說明 200 萬顆是哪一代 GPU」<small>外媒 DCD 轉述主題演講</small></div>
+      <div class="o"><small>兩說並列</small>外媒 Data Center Dynamics（DCD）12/1 報導稱 AWS 執行長 Matt Garman 重申 2028 年底前再加 200 萬顆 GPU，但「未提供晶片世代」<span class="lv lvC">C</span>；不過 8/26 雙方聯合新聞稿已明確列出 Blackwell Ultra、Rubin 與 Rubin Ultra 三個世代<span class="lv lvA">A</span>，應以官方原文為準。<sup><a href="#fn3">3</a><a href="#fn23">23</a></sup></div>
+    </div>
+  </div>
+</section>
+
+<section id="s3">
+  <h2 class="sec">規模與時間線：記憶體逐代翻倍、資本支出破 2,200 億，關鍵交期全在 2027～2028</h2>
+  <p class="take">把歷代晶片規格、Amazon 過去七季的資本支出，以及已公布的交期放一起看，重點有三個：每顆 Trainium 記憶體從 32 GB 一路拉到 144 GB（下代估翻倍）<sup><a href="#fn11">11</a><a href="#fn15">15</a></sup>；2026 年前三季實際支出已逾 1,756 億美元毛額<sup><a href="#fn16">16</a></sup>；不論自研或 NVIDIA GPU，大規模交付窗口都落在 2027～2028 年<sup><a href="#fn1">1</a><a href="#fn3">3</a></sup>。</p>
+
+  <h3 class="subh">1. 歷代 AWS 自研 AI 晶片規格與上市時程</h3>
+  <div class="tbl-wrap">
+    <table class="ptbl">
+      <thead>
+        <tr>
+          <th>晶片與上市日</th>
+          <th class="num">每顆記憶體</th>
+          <th class="num">每顆頻寬</th>
+          <th>對上一代官方說法與備註</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>Inferentia1（Inf1）</b><span class="code">2019 年上市</span></td>
+          <td class="num">8 GB<span class="subv">DRAM</span></td>
+          <td class="num">50 GB/s</td>
+          <td>單顆 64 FP16/BF16 TFLOPS、128 INT8 TOPS；早期推論專用晶片。<sup><a href="#fn14">14</a></sup></td>
+        </tr>
+        <tr>
+          <td><b>Trainium1（Trn1）</b><span class="code">2022-10-10 上市</span></td>
+          <td class="num">32 GB<span class="subv">HBM</span></td>
+          <td class="num">未公布</td>
+          <td>單機 16 顆共 512 GB、最高 3.4 PFLOPS（BF16 等，平均約每顆 0.21 PFLOPS <span class="rj">研究者推算</span>）。<sup><a href="#fn15">15</a></sup></td>
+        </tr>
+        <tr>
+          <td><b>Inferentia2（Inf2）</b><span class="code">2023-04-13 上市</span></td>
+          <td class="num">32 GB<span class="subv">HBM</span></td>
+          <td class="num">820 GB/s</td>
+          <td>對 Inf1：最高 4 倍吞吐量、10 倍低延遲；單機 12 顆共 384 GB、9.8 TB/s。<sup><a href="#fn13">13</a><a href="#fn14">14</a></sup></td>
+        </tr>
+        <tr>
+          <td><b>Trainium2（Trn2）</b><span class="code">2024-12-03 上市</span></td>
+          <td class="num">96 GiB<span class="subv">HBM</span></td>
+          <td class="num">2.9 TB/s</td>
+          <td>對 Trn1：4 倍速度、4 倍頻寬、3 倍容量；單顆 1.3 PFLOPS 稠密 FP8；UltraServer 64 顆。<sup><a href="#fn12">12</a></sup></td>
+        </tr>
+        <tr>
+          <td><b>Trainium3（Trn3）</b><span class="code">2025-12-02 上市</span></td>
+          <td class="num"><b>144 GB</b><span class="subv">HBM3e</span></td>
+          <td class="num"><b>4.9 TB/s</b></td>
+          <td>AWS 首款 3 奈米 AI 晶片；單顆 2.52 PFLOPs FP8（產品頁誤印為 TFLOPs，見第 4 節）；UltraServer 144 顆對 Trn2 最高 4.4 倍效能。<sup><a href="#fn7">7</a><a href="#fn10">10</a><a href="#fn11">11</a></sup></td>
+        </tr>
+        <tr>
+          <td><b>Trainium3SR（系統）</b><span class="code">2026-12-01 有限預覽</span></td>
+          <td class="num">未公布<span class="subv">Trn3＋SRAM</span></td>
+          <td class="num">未公布</td>
+          <td>Trainium3 加外掛 SRAM 晶片加速 decode；Ergo 最高 2,200 token/秒（標準版近 5 倍）；SRAM 規格未公開。<sup><a href="#fn1">1</a></sup></td>
+        </tr>
+        <tr>
+          <td><b>Trainium4（預測）</b><span class="code">2027 下半年供應</span></td>
+          <td class="num hi"><b>約 288 GB*</b><span class="subv">對 Trn3 2 倍</span></td>
+          <td class="num hi"><b>約 24.5 TB/s*</b><span class="subv">對 Trn3 5 倍</span></td>
+          <td>對 Trn3：MXFP4 10 倍、BF16 9 倍、MXFP8 5 倍；設計整合 NVLink Fusion 與 MGX 機櫃；HBM 世代官方未寫。<sup><a href="#fn1">1</a><a href="#fn7">7</a><a href="#fn9">9</a></sup></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">*Trainium4 的約 288 GB（144×2）與約 24.5 TB/s（4.9×5）為依 Trainium3 官方規格與 Trainium4 官方倍數換算。<span class="rj">研究者推算</span> 官方未公布 Trainium4 的 HBM 世代、製程節點或單顆功耗。<sup><a href="#fn1">1</a><a href="#fn11">11</a></sup></p>
+
+  <div class="card rates" role="img" aria-label="歷代 AWS 自研 AI 晶片單顆高頻寬記憶體容量：Trn1 32 GB、Inf2 32 GB、Trn2 96 GiB、Trn3 144 GB、Trn4 依 2 倍推算約 288 GB">
+    <div class="rr"><div class="nm">Trn1</div><div class="tr"><i class="net" style="width:11.1%"></i></div><div class="v"><b>32 GB</b><small>HBM（2022-10）</small></div></div>
+    <div class="rr"><div class="nm">Inf2</div><div class="tr"><i class="net" style="width:11.1%"></i></div><div class="v"><b>32 GB</b><small>HBM（2023-04）</small></div></div>
+    <div class="rr"><div class="nm">Trn2</div><div class="tr"><i class="net" style="width:33.3%"></i></div><div class="v"><b>96 GiB</b><small>HBM（2024-12）</small></div></div>
+    <div class="rr"><div class="nm">Trn3</div><div class="tr"><i class="net" style="width:50%"></i></div><div class="v"><b>144 GB</b><small>HBM3e（2025-12）</small></div></div>
+    <div class="rr"><div class="nm">Trn4*</div><div class="tr"><i class="add" style="width:100%"></i></div><div class="v"><b>約 288 GB</b><small>推算（2027 下半年）</small></div></div>
+    <div class="rkey">
+      <span><i style="background:var(--b-net)"></i>已上市官方規格（A）</span>
+      <span><i style="background:var(--b-add)"></i>依官方 2 倍預測推算，HBM 世代未公布</span>
+    </div>
+  </div>
+  <p class="note">橫條寬度以 288 GB＝100% 計算（32、96、144、288 各占 11.1%、33.3%、50.0%、100%）。<span class="rj">研究者推算</span> Trn2 原文單位為 GiB（二進位制），官方公告直接將 Trn3 的 144 GB 記為 Trn2 的 1.5 倍；Inf1 採 8 GB DRAM（非 HBM）故僅列上表、不併入本圖。<sup><a href="#fn11">11</a><a href="#fn12">12</a><a href="#fn13">13</a><a href="#fn15">15</a></sup></p>
+
+  <h3 class="subh">2. Amazon 資本支出：單季衝上 772.6 億毛額，但兩種口徑不能混算</h3>
+  <p class="take">Amazon 2026 年前三季「購買不動產與設備」毛額逐季攀升，Q3 單季達 772.59 億美元，較 2025 Q1 暴增超過 2 倍<sup><a href="#fn16">16</a><a href="#fn18">18</a></sup>。不過財報稿全年「約 2,200 億美元」用的是扣除出售與補助後的現金資本支出淨額口徑<sup><a href="#fn16">16</a><a href="#fn22">22</a></sup>。</p>
+
+  <div class="card rates" role="img" aria-label="Amazon 單季購買不動產與設備毛額：2025 Q1 250.2 億美元、2025 Q2 321.8 億、2025 Q3 351.0 億、2025 Q4 395.2 億、2026 Q1 442.0 億、2026 Q2 542.1 億、2026 Q3 772.6 億">
+    <div class="rr"><div class="nm">2025 Q1</div><div class="tr"><i class="net" style="width:32.4%"></i></div><div class="v"><b>250.2 億</b><small>美元（毛額）</small></div></div>
+    <div class="rr"><div class="nm">2025 Q2</div><div class="tr"><i class="net" style="width:41.7%"></i></div><div class="v"><b>321.8 億</b><small>美元（毛額）</small></div></div>
+    <div class="rr"><div class="nm">2025 Q3</div><div class="tr"><i class="net" style="width:45.4%"></i></div><div class="v"><b>351.0 億</b><small>美元（毛額）</small></div></div>
+    <div class="rr"><div class="nm">2025 Q4</div><div class="tr"><i class="net" style="width:51.2%"></i></div><div class="v"><b>395.2 億</b><small>美元（毛額）</small></div></div>
+    <div class="rr"><div class="nm">2026 Q1</div><div class="tr"><i class="net" style="width:57.2%"></i></div><div class="v"><b>442.0 億</b><small>美元（毛額）</small></div></div>
+    <div class="rr"><div class="nm">2026 Q2</div><div class="tr"><i class="net" style="width:70.2%"></i></div><div class="v"><b>542.1 億</b><small>美元（毛額）</small></div></div>
+    <div class="rr"><div class="nm">2026 Q3</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>772.6 億</b><small>美元（毛額）</small></div></div>
+    <div class="rkey">
+      <span><i style="background:var(--b-net)"></i>現金流量表「購買不動產與設備」毛額（A）</span>
+    </div>
+  </div>
+  <p class="note">橫條寬度以 2026 Q3 之 772.59 億美元＝100% 換算（各季精確毛額為 250.19、321.83、350.95、395.22、442.03、542.08、772.59 億美元；2025 全年毛額 1,318.19 億，2026 前三季毛額 1,756.70 億）。<span class="rj">研究者推算</span><br>
+  <b>兩種口徑對照：</b>財報稿全年預期「約 2,200 億美元」現金資本支出，與 Q3 法說財務長所稱單季 759 億美元，均採「毛額扣除出售與補助收入」的淨額口徑（2026 Q3 毛額 772.59 億減出售與補助 13.81 億＝758.78 億，與 759 億一致）。依同一口徑，2026 前三季淨額為 1,756.70 億減 34.82 億＝1,721.88 億；以 2,200 億相減，2026 Q4 隱含淨額約 <b>478 億美元</b>（478.12 億），低於 Q3 的 759 億。<span class="rj">研究者推算</span> 因官方指引寫「約（approximately）」2,200 億美元，此處僅為字面推算區間，不代表 Q4 實際支出必然落在 478 億。<sup><a href="#fn16">16</a><a href="#fn17">17</a><a href="#fn18">18</a><a href="#fn19">19</a><a href="#fn22">22</a></sup></p>
+
+  <details class="oq">
+    <summary>原文：Amazon 2026 Q3 財報新聞稿（2026-10-29），第四季指引段落</summary>
+    <q>We continue to expect 2026 cash capital expenditures to be approximately $220 billion.</q>
+  </details>
+  <details class="oq">
+    <summary>原文：Amazon 2026 Q3 法說第三方逐字稿（Motley Fool，2026-10-30）</summary>
+    <q>We still expect 2026 cash CapEx of approximately $220 billion, the majority for AWS, and expect to spend meaningfully more in 2027 with a clear line of sight to attractive financial returns, as I laid out on our last call.</q>
+  </details>
+
+  <h3 class="subh">3. 未來關鍵交期與已公開承諾總覽</h3>
+  <div class="card ms" role="img" aria-label="已公布硬體與部署時程：2026-12-01 P7 上市與 Trainium3SR 有限預覽（起點 0 個月）；2027 下半年 Trainium4 供應（起算約 7 個月後）；2027 年底前後 Trainium 打算外售（約 12 個月後）；2027 至 2028 年 200 萬顆 NVIDIA GPU 部署期（最晚至 24 個月後）">
+    <div class="bars">
+      <div><b>已啟動</b><i style="height:0%"></i></div>
+      <div><b>+7 月起</b><i style="height:29.2%"></i></div>
+      <div><b>約 +12 月</b><i style="height:50%"></i></div>
+      <div><b>至 +24 月</b><i style="height:100%"></i></div>
+    </div>
+    <div class="lab">
+      <div>2026-12-01<small>P7 上市＋3SR 預覽</small></div>
+      <div>2027 下半年<small>Trainium4 供應（預測）</small></div>
+      <div>2027 年底前後<small>Trainium 打算外售</small></div>
+      <div>2027～2028<small>200 萬顆 GPU 部署期</small></div>
+    </div>
+    <div class="ruler" aria-hidden="true">
+      <span class="wait" style="flex:7">距 2027 下半年約 7 個月</span><span style="flex:5">約 5 個月</span><span style="flex:12">2028 全年（12 個月）</span>
+    </div>
+  </div>
+  <p class="note">柱高與時間尺均以距 2026-12-01 的月數等比例換算：2027 下半年以 2027-07 起算（7 個月，29.2%）、2027 年底前後以 2027-12 計（12 個月，50%）、2027～2028 以 2028-12 止計（24 個月，100%）。<span class="rj">研究者推算</span> 除 2026-12-01 項目外，其餘皆屬公司預測或計畫。<sup><a href="#fn1">1</a><a href="#fn3">3</a><a href="#fn8">8</a><a href="#fn22">22</a></sup></p>
+
+  <div class="tbl-wrap">
+    <table class="ctbl">
+      <thead>
+        <tr>
+          <th>項目與對象</th>
+          <th>公開數量或規模</th>
+          <th>時程</th>
+          <th>性質與來源</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>AWS 新增 NVIDIA GPU（GTC）</b></td>
+          <td>超過 100 萬顆</td>
+          <td>2026 年起</td>
+          <td>計畫（GTC 2026 宣布）<span class="lv lvA">A</span><sup><a href="#fn3">3</a></sup></td>
+        </tr>
+        <tr>
+          <td><b>AWS 額外 NVIDIA GPU（8/26）</b></td>
+          <td>額外 200 萬顆（Blackwell Ultra／Rubin／Rubin Ultra）</td>
+          <td>2027～2028 年</td>
+          <td>計畫（<q>plans to deploy</q>）<span class="lv lvA">A</span><sup><a href="#fn3">3</a></sup></td>
+        </tr>
+        <tr>
+          <td><b>美國政府 AI 工廠</b></td>
+          <td>10 萬顆 NVIDIA GPU</td>
+          <td>未公布年份</td>
+          <td>計畫（8/26 聯合稿，IL6 以上機密等級）<span class="lv lvA">A</span><sup><a href="#fn3">3</a><a href="#fn4">4</a></sup></td>
+        </tr>
+        <tr>
+          <td><b>Trainium2 實際交付</b></td>
+          <td>140 萬顆已交付（全數訂完）</td>
+          <td>截至 2025 Q4</td>
+          <td>已部署（2025 Q4 財報稿）<span class="lv lvA">A</span><sup><a href="#fn19">19</a></sup></td>
+        </tr>
+        <tr>
+          <td><b>Anthropic 用量與承諾</b></td>
+          <td>逾 100 萬顆 Trainium2（已運行）；另承諾最多 5 GW</td>
+          <td>已運行／多世代</td>
+          <td>已部署＋承諾（12/1 稿、Q1 財報稿）<span class="lv lvA">A</span><sup><a href="#fn1">1</a><a href="#fn18">18</a></sup></td>
+        </tr>
+        <tr>
+          <td><b>OpenAI Trainium 承諾</b></td>
+          <td>約 2 GW 容量</td>
+          <td>2027 年起逐步上線</td>
+          <td>承諾（12/1 稿、Q1 財報稿）<span class="lv lvA">A</span><sup><a href="#fn1">1</a><a href="#fn18">18</a></sup></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note"><b>口徑說明（上述數字不能相加，也不能直接比倍數）：</b>①「200 萬顆」是 2027～2028 年額外計畫，與 GTC 2026 的 100 萬顆、Trainium2 已交付 140 萬顆、Anthropic 逾 100 萬顆（與 140 萬顆交付數重疊）口徑各異，不可加總。②Amazon 12/1 稿稱目前每週製造逾 5 萬個伺服器機櫃、約每 14 秒裝一顆 AI 晶片，並未區分 Trainium 或 NVIDIA GPU<sup><a href="#fn1">1</a></sup>；若按全年固定速率粗估約為每年 225 萬顆（86,400÷14×365＝2,252,571），而 200 萬顆 GPU 兩年平均為每年 100 萬顆（約平均每 31.5 秒一顆），但這只是平均速率假設，且一邊是全體 AI 晶片現況、一邊是未來 NVIDIA GPU 計畫，兩者口徑不同，不能相減或換算倍數。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a><a href="#fn3">3</a></sup></p>
+
+  <h3 class="subh">4. 完整時間線（2025-12 至 2028）</h3>
+  <ol class="tl">
+    <li class="us"><div class="d">2025-12-02<small>美西時間</small></div><div class="e">Trainium3 UltraServer 上市；AWS 首度公布 Trainium4 目標（FP4 至少 6 倍、FP8 3 倍、頻寬 4 倍）；NVIDIA 同日宣布 Trainium4 設計整合 NVLink Fusion 與 MGX 機櫃。<span class="lv lvA">A</span><sup><a href="#fn9">9</a><a href="#fn10">10</a><a href="#fn11">11</a></sup></div></li>
+    <li class="us"><div class="d">2026（GTC）<small>確切日期未列</small></div><div class="e">AWS 宣布計畫自 2026 年起新增超過 100 萬顆 NVIDIA GPU。<span class="lv lvA">A</span><sup><a href="#fn3">3</a></sup></div></li>
+    <li class="us"><div class="d">2026-04-29<small>美西時間</small></div><div class="e">Amazon 2026 Q1 財報稿：晶片事業（含 Graviton、Trainium、Nitro）年化營收突破 200 億美元；揭露 OpenAI 約 2 GW、Anthropic 最多 5 GW 的 Trainium 承諾。<span class="lv lvA">A</span><sup><a href="#fn18">18</a></sup></div></li>
+    <li class="us"><div class="d">2026-07-30<small>美西時間</small></div><div class="e">Amazon 2026 Q2 財報稿：晶片事業年化營收突破 250 億美元。<span class="lv lvA">A</span><sup><a href="#fn1">1</a><a href="#fn17">17</a></sup></div></li>
+    <li class="big"><div class="d">2026-08-26<small>美西（台灣 8/27）</small></div><div class="e"><b>AWS 與 NVIDIA 聯合新聞稿</b>：宣布計畫於 2027～2028 年部署額外 200 萬顆 Blackwell Ultra、Rubin、Rubin Ultra GPU，並擴大合作至 Vera CPU、NVHBM 記憶體與美國政府 10 萬顆 GPU。<span class="lv lvA">A</span><sup><a href="#fn3">3</a><a href="#fn4">4</a><a href="#fn5">5</a></sup></div></li>
+    <li class="us"><div class="d">2026-10-29<small>美西時間</small></div><div class="e">Amazon 2026 Q3 財報與法說：維持 2026 現金資本支出約 2,200 億美元預期（Q3 單季 759 億），預期 2027 年花費「明顯更多」，並稱打算在 2027 年底前後外售 Trainium。<span class="lv lvA">A</span> <span class="lv lvB">B</span><sup><a href="#fn16">16</a><a href="#fn22">22</a></sup></div></li>
+    <li class="us"><div class="d">2026-11-30<small>美西時間</small></div><div class="e">AWS re:Invent 2026 開幕（至 12/4）。<span class="lv lvA">A</span><sup><a href="#fn2">2</a></sup></div></li>
+    <li class="big"><div class="d">2026-12-01<small>美西（台灣 12/2）</small></div><div class="e"><b>re:Invent 核心發布</b>：Amazon 發表 Trainium3SR（有限預覽）、上調 Trainium4 預測至 10 倍（2027 下半年）、釋出 Ergo 開放權重模型；NVIDIA 同日宣布 EC2 P7（Vera Rubin）上市，並註明 200 萬顆 GPU 為「今年稍早宣布」；媒體 DCD 轉述 Garman 演講重申 200 萬顆計畫。<span class="lv lvA">A</span> <span class="lv lvC">C</span><sup><a href="#fn1">1</a><a href="#fn6">6</a><a href="#fn8">8</a><a href="#fn23">23</a></sup></div></li>
+    <li class="us"><div class="d">2026-12-02<small>美西時間</small></div><div class="e">路透報導（經 Fox 轉述）Amazon 在數個部門裁員不到 1,000 人；與 re:Invent 晶片發布無直接關聯。<span class="lv lvC">C</span><sup><a href="#fn25">25</a></sup></div></li>
+    <li class="us"><div class="d">2026-12-04<small>美西時間</small></div><div class="e">re:Invent 閉幕；Amazon 發表資料中心散熱專文，說明高密度 AI 機櫃採自研 IRHX 直接貼晶片液冷。<span class="lv lvA">A</span><sup><a href="#fn2">2</a><a href="#fn21">21</a></sup></div></li>
+    <li class="fut"><div class="d">2027 下半年</div><div class="e">Trainium4 預計開始供應（公司時程）。<span class="lv lvA">A</span><sup><a href="#fn1">1</a></sup></div></li>
+    <li class="fut"><div class="d">2027 年底前後</div><div class="e">Amazon 打算開始將 Trainium 提供到 AWS 以外（第三方逐字稿）。<span class="lv lvB">B</span><sup><a href="#fn22">22</a></sup></div></li>
+    <li class="fut"><div class="d">2027～2028</div><div class="e">額外 200 萬顆 NVIDIA GPU 計畫部署期。<span class="lv lvA">A</span><sup><a href="#fn3">3</a></sup></div></li>
+  </ol>
+</section>
+
+<section id="s4">
+  <h2 class="sec">各方說法：自研與買 NVIDIA 並行，兩家官方口徑一致</h2>
+  <p class="take">兩家公司並沒有在公開文件裡互嗆：Amazon 把 NVIDIA GPU 定位為「補充自家客製晶片」<sup><a href="#fn4">4</a></sup>，NVIDIA 也把與 Trainium 合作的 NVLink Fusion 與 NVHBM 寫進自己的新聞稿<sup><a href="#fn3">3</a><a href="#fn9">9</a></sup>。真正出現落差的，是媒體摘要與官方原文、以及官方文件內部少數規格標記。</p>
+
+  <div class="rul">
+    <div class="r"><div class="issue">「10 倍」是 12/1 新發表的晶片<small>台灣媒體標題</small></div><span class="chip mid">部分成立</span><div class="why">10 倍是 2027 下半年 Trainium4 對 Trainium3 的 MXFP4 預測；12/1 新發表的是 Trainium3SR 有限預覽。<sup><a href="#fn1">1</a><a href="#fn7">7</a></sup></div></div>
+    <div class="r"><div class="issue">200 萬顆 GPU 是 re:Invent 新宣布<small>台灣媒體標題</small></div><span class="chip bad">不成立</span><div class="why">早在 2026-08-26 聯合新聞稿就已宣布；NVIDIA 12/1 部落格也明寫 <q>announced earlier this year</q>。<sup><a href="#fn3">3</a><a href="#fn8">8</a></sup></div></div>
+    <div class="r"><div class="issue">Trainium 將取代 NVIDIA GPU<small>市場解讀</small></div><span class="chip out">官方沒這樣寫</span><div class="why">Amazon 寫客戶可選 GPU、Trainium 或兩者並用；Trainium4 亦設計整合 NVLink Fusion 與 MGX 機櫃。<sup><a href="#fn4">4</a><a href="#fn9">9</a></sup></div></div>
+    <div class="r"><div class="issue">Ergo 是 AWS 首款開放權重模型<small>台灣媒體標題</small></div><span class="chip out">官方沒這樣寫</span><div class="why">官方頁僅寫 open-weights 與自訂授權，未見「首款」字樣，且不等同 open-source。<sup><a href="#fn6">6</a></sup></div></div>
+    <div class="r"><div class="issue">Trainium4 明年上半年就會登場<small>標題延伸解讀</small></div><span class="chip bad">不成立</span><div class="why">Amazon 官方稿明確寫「2027 年下半年供應」。<sup><a href="#fn1">1</a></sup></div></div>
+  </div>
+
+  <div class="cl">
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A</span><span class="lv lvU">單方說法</span></div>
+      <p><b>Amazon／AWS 官方與執行長 Matt Garman：</b>Amazon 8/26 稿稱擴大採用 NVIDIA GPU 是為了「補充 Amazon 自家客製晶片」，讓客戶自由選擇 NVIDIA GPU、Trainium 或兩者並用；Garman 強調 AWS 要成為執行 NVIDIA AI 技術的最佳平台。12/1 稿則稱 Trainium4 已超前原目標、預計 2027 下半年供應，且 Trainium 已承載 Amazon Bedrock 多數流量。<sup><a href="#fn1">1</a><a href="#fn3">3</a><a href="#fn4">4</a></sup></p>
+      <details class="oq">
+        <summary>原文：Amazon 8/26 官方稿，開頭第 2 段</summary>
+        <q>The expansion complements Amazon’s own custom silicon, giving customers the freedom to choose the best compute for their specific workloads—whether that’s NVIDIA GPUs, AWS Trainium chips, or both working together.</q>
+      </details>
+      <p class="chk">核對：兩家 12/1 各發各的新聞（Amazon 未提 200 萬顆；NVIDIA 未提 Trainium3SR），但並無互相矛盾。</p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A</span></div>
+      <p><b>NVIDIA（執行長黃仁勳與官方部落格作者 Ian Buck）：</b>黃仁勳在 8/26 聯合稿稱「需求跑在所有預測前面」；雙方除 200 萬顆 GPU 外，NVIDIA 與 Amazon 旗下 Annapurna Labs 亦擴大合作，將把客製高頻寬記憶體（NVHBM）與 NVLink Fusion 導入 Trainium，讓自研晶片與 GPU 共用機櫃架構。12/1 部落格由 Ian Buck 執筆，重點為 EC2 P7 Vera Rubin 上市，並註明 200 萬顆為今年稍早宣布。<sup><a href="#fn3">3</a><a href="#fn8">8</a><a href="#fn9">9</a></sup></p>
+      <details class="oq">
+        <summary>原文：NVIDIA 8/26 聯合新聞稿，NVLink Fusion 與 NVHBM 段落</summary>
+        <q>NVIDIA and Amazon’s Annapurna Labs are expanding that support to work on NVIDIA’s new custom high-bandwidth memory (NVHBM) technology, in partnership with memory suppliers, which would give Trainium access to faster, more power-efficient memory.</q>
+      </details>
+      <p class="chk">核對：NVHBM 原文使用「would」，代表仍在合作研發階段、尚未實現；NVIDIA 並未對 Trainium4「10 倍」表態。</p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A</span><span class="lv lvB">B</span><span class="lv lvU">單方說法</span></div>
+      <p><b>Amazon 執行長 Andy Jassy 與財務長：</b>Q3 財報稿中，Jassy 指 AWS 單季營收年增逾 39%（年化 1,840 億美元），並預測 2027 與 2028 年 AWS 年增率皆超過 40%。資本支出維持 2026 年約 2,200 億美元；第三方逐字稿顯示，管理層預期 2027 年將投入「明顯更多（<q>meaningfully more</q>）」，並打算 2027 年底前後對 AWS 以外市場提供 Trainium。<sup><a href="#fn16">16</a><a href="#fn22">22</a></sup></p>
+      <details class="oq">
+        <summary>原文：Amazon 2026 Q3 法說第三方逐字稿，Trainium 外售說法</summary>
+        <q>With Trainium demand so strong, customers continue encouraging us to make it available outside of AWS. We intend to do so late in 2027.</q>
+      </details>
+      <p class="chk">核對：官方法說逐字稿未能取得（IR 頁為空殼），2027 支出與外售均來自 Motley Fool 逐字稿；該逐字稿之 Q3 現金資本支出 759 億與官方財報表推算淨額 758.78 億一致。</p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A</span></div>
+      <p><b>主要 AI 實驗室用量（Anthropic 與 OpenAI）：</b>依 Amazon 官方稿與 Q1 財報稿，Anthropic 的主力模型跑在超過 100 萬顆 Trainium2 晶片上，並承諾採用最多 5 GW 的現行與未來世代 Trainium；OpenAI 則承諾自 2027 年起逐步啟用約 2 GW 的 Trainium 容量。另外，Amazon 自家 Ergo 模型也是在 AWS 大型 GPU 叢集完成預訓練，後訓練階段才混用含 Trainium 在內的加速器。<sup><a href="#fn1">1</a><a href="#fn6">6</a><a href="#fn18">18</a></sup></p>
+      <p class="chk">核對：以上數字皆來自 Amazon 官方稿與財報稿，未另行核對 Anthropic 與 OpenAI 各自聲明；用量單位涵蓋顆數與電力（GW），不可換算加總。</p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvC">C</span></div>
+      <p><b>媒體 DCD 轉述 Garman 主題演講：</b>DCD 於 12/1 報導稱，Garman 在拉斯維加斯主題演講重申 2028 年底前再部署 200 萬顆 GPU，並指 AWS 擁有「最大 NVIDIA GPU 機隊」；另一篇 DCD 分析亦轉述 Garman 稱 Trainium4 能效為 Trainium3 的 2 倍。<sup><a href="#fn23">23</a><a href="#fn24">24</a></sup></p>
+      <p class="chk">核對：Garman 主題演講官方逐字稿與影片未取得；「能效 2 倍」與「最大機隊」均未出現在 Amazon 官方稿或產品頁，只能列為 C 級單一媒體轉述。</p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A</span></div>
+      <p><b>官方文件內部兩處對不上：</b>第一，AWS Trainium 產品頁將 Trainium3 算力印為 <q>2.52 MXFP8 TFLOPs</q>，但 2025-12-02 上市公告寫的是 2.52 <b>PFLOPs</b>（兩者差 1,000 倍，疑為產品頁單位筆誤）。第二，世代數法不一：產品頁稱 Trainium 已進入第四代、2025 公告稱 Trainium3 為「第四代 AI 晶片」，而 2022 年 Trn1 部落格稱 Trainium1 是「繼 Inferentia 之後的第二代機器學習晶片」。<sup><a href="#fn7">7</a><a href="#fn11">11</a><a href="#fn15">15</a></sup></p>
+      <details class="oq">
+        <summary>原文：AWS Trainium 產品頁，Trainium3 規格欄（2026-12-06 檢視）</summary>
+        <q>2.52 MXFP8 TFLOPs and 144GB of HBM3e with 4.9 TB/s of bandwidth</q>
+      </details>
+      <p class="chk">核對：兩者皆為 AWS 官方頁原文，本文並列呈現、不擅自改寫。</p>
+    </div>
+  </div>
+</section>
+
+<section id="s5">
+  <h2 class="sec">對台灣的影響：看得到機櫃、記憶體、液冷與網卡需求，官方未點名任何台灣供應商</h2>
+  <p class="take">台灣媒體報導這則新聞時常連帶提及個別台股公司與股價表現，但 Amazon 與 NVIDIA 的官方文件完全沒有點名台灣供應商，也沒有寫出 Trainium 的晶圓代工廠或封裝廠名稱；本文不討論個股與股價，只整理文件裡看得到的產品面需求與時程。</p>
+
+  <div class="tbl-wrap">
+    <table class="ctbl">
+      <thead>
+        <tr>
+          <th>產品領域</th>
+          <th>文件看得到的需求與時程（文件有）</th>
+          <th>文件沒寫的（文件沒有）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>AI 伺服器與機櫃</b></td>
+          <td>Amazon 稱每週製造逾 5 萬個伺服器機櫃、約每 14 秒裝一顆 AI 晶片<sup><a href="#fn1">1</a></sup>；EC2 P7（Vera Rubin NVL72）12/1 上市<sup><a href="#fn8">8</a></sup>，額外 200 萬顆 GPU 排在 2027～2028<sup><a href="#fn3">3</a></sup>。Trainium4 設計支援 NVLink Fusion 與 NVIDIA MGX 機櫃<sup><a href="#fn9">9</a><a href="#fn10">10</a></sup>——自研晶片與 GPU 採共同機櫃架構，機櫃相關零組件需求不會因自研而與 GPU 機櫃脫鉤 <span class="rj">研究者推估</span>。</td>
+          <td>沒有點名任何伺服器代工、機殼、背板、連接器或電源供應商。</td>
+        </tr>
+        <tr>
+          <td><b>晶片製造與封裝</b></td>
+          <td>官方僅載明 Trainium3 為「首款 3 奈米 AI 晶片」（<q>first 3nm AI chip</q>）、Trainium3SR 為「Trainium3 加 SRAM 晶片」<sup><a href="#fn1">1</a><a href="#fn10">10</a></sup>；已公開的量能線索包含 Trainium2 已交付 140 萬顆、Anthropic 逾 100 萬顆與最多 5 GW、OpenAI 2027 起約 2 GW<sup><a href="#fn1">1</a><a href="#fn18">18</a><a href="#fn19">19</a></sup>。</td>
+          <td>沒有點名晶圓代工廠、封裝廠、Trainium4 製程節點，也沒有 SRAM 晶片的規格與供應鏈。</td>
+        </tr>
+        <tr>
+          <td><b>記憶體與 HBM</b></td>
+          <td>Trainium4 預測容量 2 倍（推算約 288 GB）、頻寬 5 倍（推算約 24.5 TB/s）<span class="rj">研究者推算</span><sup><a href="#fn1">1</a><a href="#fn11">11</a></sup>；8/26 稿稱與「記憶體供應商」合作開發 NVHBM（尚未實現）<sup><a href="#fn3">3</a></sup>；Q3 財報風險聲明直接點出記憶體晶片供應波動（<q>resource and supply volatility, including for memory chips</q>）<sup><a href="#fn16">16</a></sup>。另一方面，Trainium3SR 以 SRAM 分擔 decode 階段<sup><a href="#fn1">1</a></sup>，推論端記憶體架構可能走向 HBM 與 SRAM 搭配 <span class="rj">研究者推估</span>。</td>
+          <td>沒有點名記憶體供應商、沒有揭露 Trainium4 的 HBM 世代，也沒有給出 SRAM 用量。</td>
+        </tr>
+        <tr>
+          <td><b>散熱與液冷</b></td>
+          <td>Amazon 12/4 與 2025-06 專文指出，高密度 AI 晶片採用自研直接貼晶片液冷系統 IRHX 與客製冷卻液分配單元，原因是評估現成商用方案不合用而自行設計<sup><a href="#fn20">20</a><a href="#fn21">21</a></sup>。DCD 轉述一座資料中心約 60～70 MW、分切為每間約 5 MW 機房 <span class="lv lvC">C</span><sup><a href="#fn24">24</a></sup>。</td>
+          <td>沒有揭露冷板、管線或冷卻液分配單元的外部代工或零組件名單。</td>
+        </tr>
+        <tr>
+          <td><b>電源與電力設備</b></td>
+          <td>DCD 轉述 AWS 高層稱約 50% 的電力與機械工程改在工廠內並行預製，且 Trainium3 產量爬升速度較 Trainium2 快約 30% <span class="lv lvC">C</span><sup><a href="#fn24">24</a></sup>。</td>
+          <td>官方稿未公布機櫃功率規格、電源供應器供應商，也未將 200 萬顆 GPU 換算成電力（GW）。</td>
+        </tr>
+        <tr>
+          <td><b>網路與高速互連</b></td>
+          <td>12/1 推出的 Nitro v7 每卡頻寬最高 1.6 Tbps（前代 4 倍），搭配第 5 代 EFA；C9gn 執行個體網路達 600 Gbps<sup><a href="#fn1">1</a></sup>。</td>
+          <td>沒有提到光模組或交換器的外部供應商。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <details class="oq">
+    <summary>原文：Amazon 12/1 新聞稿（機櫃與裝片速度）與 12/4 散熱專文（IRHX 液冷）</summary>
+    <q>Amazon is delivering that system at a scale few can match, manufacturing more than 50,000 server racks a week and installing an AI chip about every 14 seconds.</q>
+    <q>For those high-density AI chips, Amazon developed the In-Row Heat Exchanger (IRHX), a custom direct-to-chip liquid cooling system.</q>
+  </details>
+  <details class="oq">
+    <summary>原文：NVIDIA 2025-12-02 部落格，Trainium4 整合 NVLink 與 MGX 機櫃段落</summary>
+    <q>AWS is designing Trainium4 to integrate with NVLink and NVIDIA MGX, the first of a multigenerational collaboration between NVIDIA and AWS for NVLink Fusion.</q>
+  </details>
+</section>
+
+<section id="s6">
+  <h2 class="sec">接下來看什麼：從 2027 年 2 月財報到下半年 Trainium4 實測</h2>
+  <p class="take">12/1 的消息多數是預覽與 2027 年以後的計畫；以下六個時點的文件或進度，會直接決定這輪自研與買 GPU 並行的建置是否照表走。</p>
+
+  <div class="nx">
+    <div class="nr"><div class="d u">2026 年底～2027 年初（未定）</div><div class="t"><b>Trainium3SR 從有限預覽轉為一般供應：</b>官方稿稱未來幾個月會陸續增加容量。若到 2027 年上半年仍停在有限預覽，代表自研推論加速的商業化節奏比官方暗示的慢。<sup><a href="#fn1">1</a></sup></div></div>
+    <div class="nr"><div class="d">2027 年 2 月上旬前後<small>（推估）</small></div><div class="t"><b>Amazon 2026 Q4 財報與 2027 年資本支出數字：</b>參考 2025 Q4 財報於 2026-02-05 發布。若 2027 年給出的金額低於或大幅高於 2,200 億美元，「明顯更多」的程度才能定量；同時驗證 2026 Q4 實際淨支出是否高於本文推算的隱含值約 478 億。<sup><a href="#fn16">16</a><a href="#fn19">19</a><a href="#fn22">22</a></sup></div></div>
+    <div class="nr"><div class="d">2027 年起</div><div class="t"><b>OpenAI 的 2 GW Trainium 容量上線進度：</b>官方稿寫 2027 年起逐步啟動，觀察是否出現客戶端實際部署公告。<sup><a href="#fn1">1</a><a href="#fn18">18</a></sup></div></div>
+    <div class="nr"><div class="d">2027 上半年</div><div class="t"><b>NVIDIA Rubin 世代在 AWS 的部署節奏：</b>8/26 聯合稿只給「2027～2028 共 200 萬顆」，沒有分年數字；若 2027 上半年進度明顯低於平均節奏，需下修對兩年部署量的預期。<sup><a href="#fn3">3</a></sup></div></div>
+    <div class="nr"><div class="d">2027 下半年</div><div class="t"><b>Trainium4 是否如期供應與實測倍數：</b>確認是否為正式一般供應（而非僅預覽），以及量產實測是否維持 MXFP4 10 倍、BF16 9 倍與 MXFP8 5 倍的預測。<sup><a href="#fn1">1</a><a href="#fn7">7</a></sup></div></div>
+    <div class="nr"><div class="d">2027 年底前後</div><div class="t"><b>Trainium 對 AWS 以外市場外售是否啟動：</b>若依 Jassy 在法說會所說啟動外售，代表 Trainium 的硬體需求將不再僅限 AWS 內部資料中心。<sup><a href="#fn22">22</a></sup></div></div>
+  </div>
+
+  <div class="miss">
+    <h3>這篇沒涵蓋的</h3>
+    <ul>
+      <li><b>Amazon 官方法說逐字稿：</b>Amazon 投資人關係網站季報頁為空殼、未提供逐字稿，2027 年資本支出與外售說法只能取自第三方逐字稿（Motley Fool），且 7 月法說會的原話本次未查核。</li>
+      <li><b>Matt Garman 主題演講逐字稿與影片：</b>本次未取得官方逐字稿，演講現場提及的「能效 2 倍」與「最大 NVIDIA GPU 機隊」僅有單一媒體轉述。</li>
+      <li><b>Trainium3SR 的 SRAM 晶片規格與供應鏈：</b>官方未揭露 SRAM 容量、製程節點、封裝方式與代工廠。</li>
+      <li><b>Trainium4 的記憶體世代與實際功耗：</b>官方僅給出對 Trainium3 的倍數預測，未說明採用哪一代 HBM 或單顆功耗。</li>
+      <li><b>200 萬顆 GPU 折算成電力（GW）：</b>因型號混合 Blackwell Ultra、Rubin 與 Rubin Ultra 且機櫃功率未公開，官方未提供換算，本文不自行推算。</li>
+      <li><b>NVIDIA 對 Amazon 自研晶片競爭的公開評論：</b>NVIDIA 新聞稿與部落格僅聚焦合作項目，未就 Trainium 與 GPU 的競爭關係表態。</li>
+      <li><b>Amazon 裁員細節與 Ergo 跑分細節：</b>裁員僅見路透經 Fox 轉述且與算力建置無關；Ergo 各項基準測試為 Amazon 自測且與本題關聯度低，均未展開。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="sources">
+  <h2 class="sec">來源與核對</h2>
+  <p class="trial"><b>這篇怎麼寫的：</b>所有核心事實、規格與時間皆回到 Amazon、AWS 與 NVIDIA 官方新聞稿、財報稿、產品頁與官方部落格逐字核對；未取得官方逐字稿或演講原文的細節，明確標示為 B 級第三方逐字稿或 C 級單一媒體轉述，自行換算的倍數與金額一律標示「研究者推算」。</p>
+
+  <div class="card srcbar" role="img" aria-label="註腳共 25 則：A 級官方原文 21 則（84%）、B 級第三方逐字稿交叉印證 1 則（4%）、C 級單一媒體轉述 3 則（12%）">
+    <div class="track">
+      <i class="a" style="width:84%">官方原文 21</i><i class="b" style="width:4%">1</i><i class="c" style="width:12%">3</i>
+    </div>
+    <div class="keyl">
+      <span><i style="background:var(--ok)"></i>A 官方原文：21 則（84%）</span>
+      <span><i style="background:var(--acc)"></i>B 第三方逐字稿與財報交叉印證：1 則（4%）</span>
+      <span><i style="background:var(--mid)"></i>C 單一媒體轉述：3 則（12%）</span>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>25 則</b><span>文末核對來源總數</span></div>
+    <div class="stat"><b>21 則</b><span>A 級官方原文（占 84%）</span></div>
+    <div class="stat"><b>1 則</b><span>B 級第三方逐字稿（占 4%）</span></div>
+    <div class="stat"><b>3 則</b><span>C 級單一媒體轉述（占 12%）</span></div>
+  </div>
+
+  <div class="card fn">
+    <ol>
+      <li id="fn1"><span class="lv lvA">A</span>Amazon 官方新聞稿，〈Amazon unveils Trainium3SR, a faster AI inference chip, plus new Trainium, Graviton, and Nitro advancements〉，2026-12-01（美西），<a href="https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip">aboutamazon.com/…/aws-trainium3sr-ai-inference-chip</a>。</li>
+      <li id="fn2"><span class="lv lvA">A</span>Amazon 官方總覽頁，〈AWS re:Invent News〉（活動日期 2026-11-30～12-04），<a href="https://aboutamazon.com/aws-reinvent-news-updates">aboutamazon.com/aws-reinvent-news-updates</a>。</li>
+      <li id="fn3"><span class="lv lvA">A</span>NVIDIA 官方新聞稿，〈AWS and NVIDIA to Deliver 2 Million Additional GPUs and Next-Generation Infrastructure for Agentic and Physical AI〉，2026-08-26（美西），<a href="https://nvidianews.nvidia.com/news/aws-and-nvidia-to-deliver-2-million-additional-gpus-and-next-generation-infrastructure-for-agentic-and-physical-ai">nvidianews.nvidia.com/…/aws-and-nvidia-to-deliver-2-million-additional-gpus…</a>。</li>
+      <li id="fn4"><span class="lv lvA">A</span>Amazon 官方稿，〈AWS and NVIDIA expand partnership for next-gen AI infrastructure〉，2026-08-26（美西），<a href="https://aboutamazon.com/news/aws/aws-nvidia-2-million-gpus-ai">aboutamazon.com/…/aws-nvidia-2-million-gpus-ai</a>。</li>
+      <li id="fn5"><span class="lv lvA">A</span>Amazon 新聞中心聯合新聞稿，〈AWS and NVIDIA to Deliver 2 Million Additional GPUs and Next-Generation Infrastructure for Agentic and Physical AI〉，2026-08-26（美西），<a href="https://press.aboutamazon.com/aws/2026/8/aws-and-nvidia-to-deliver-2-million-additional-gpus-and-next-generation-infrastructure-for-agentic-and-physical-ai">press.aboutamazon.com/aws/2026/8/…</a>。</li>
+      <li id="fn6"><span class="lv lvA">A</span>Amazon Frontier Model Research，〈Introducing Amazon Ergo〉，2026-12-01（美西），<a href="https://aboutamazon.com/amazon-ergo">aboutamazon.com/amazon-ergo</a>。</li>
+      <li id="fn7"><span class="lv lvA">A</span>AWS 官方產品頁，〈AWS Trainium〉，2026-12-06 檢視，<a href="https://aws.amazon.com/ai/machine-learning/trainium/">aws.amazon.com/ai/machine-learning/trainium/</a>。</li>
+      <li id="fn8"><span class="lv lvA">A</span>NVIDIA 官方部落格（Ian Buck），〈NVIDIA and AWS Bring Vera Rubin to General Availability on Amazon EC2, Advancing Agentic and Physical AI〉，2026-12-01（美西），<a href="https://blogs.nvidia.com/?p=100273">blogs.nvidia.com/?p=100273</a>。</li>
+      <li id="fn9"><span class="lv lvA">A</span>NVIDIA 官方部落格（Ian Buck），〈NVIDIA and AWS Expand Full-Stack Partnership, Providing the Secure, High-Performance Compute Platform Vital for Future Innovation〉，2025-12-02（美西），<a href="https://blogs.nvidia.com/blog/aws-partnership-expansion-reinvent/">blogs.nvidia.com/blog/aws-partnership-expansion-reinvent/</a>。</li>
+      <li id="fn10"><span class="lv lvA">A</span>Amazon 官方稿，〈Trainium3 UltraServers now available: Enabling customers to train and deploy AI models faster at lower cost〉，2025-12-02（美西），<a href="https://www.aboutamazon.com/news/aws/trainium-3-ultraserver-faster-ai-training-lower-cost">aboutamazon.com/…/trainium-3-ultraserver-faster-ai-training-lower-cost</a>。</li>
+      <li id="fn11"><span class="lv lvA">A</span>AWS What's New 官方公告，〈Announcing Amazon EC2 Trn3 UltraServers for faster, lower-cost generative AI training〉，2025-12-02（美西），<a href="https://aws.amazon.com/about-aws/whats-new/2025/12/amazon-ec2-trn3-ultraservers/">aws.amazon.com/…/amazon-ec2-trn3-ultraservers/</a>。</li>
+      <li id="fn12"><span class="lv lvA">A</span>AWS 官方部落格，〈Amazon EC2 Trn2 Instances and Trn2 UltraServers for AI/ML training and inference are now available〉，2024-12-03（美西），<a href="https://aws.amazon.com/blogs/aws/amazon-ec2-trn2-instances-and-trn2-ultraservers-for-aiml-training-and-inference-is-now-available/">aws.amazon.com/blogs/aws/…trn2…</a>。</li>
+      <li id="fn13"><span class="lv lvA">A</span>AWS 官方部落格，〈Amazon EC2 Inf2 Instances for Low-Cost, High-Performance Generative AI Inference are Now Generally Available〉，2023-04-13（美西），<a href="https://aws.amazon.com/blogs/aws/amazon-ec2-inf2-instances-for-low-cost-high-performance-generative-ai-inference-are-now-generally-available/">aws.amazon.com/blogs/aws/…inf2…</a>。</li>
+      <li id="fn14"><span class="lv lvA">A</span>AWS 機器學習部落格，〈AWS Inferentia2 builds on AWS Inferentia1 by delivering 4x higher throughput and 10x lower latency〉，2023-06-13（美西），<a href="https://aws.amazon.com/blogs/machine-learning/aws-inferentia2-builds-on-aws-inferentia1-by-delivering-4x-higher-throughput-and-10x-lower-latency/">aws.amazon.com/blogs/machine-learning/…inferentia2…</a>。</li>
+      <li id="fn15"><span class="lv lvA">A</span>AWS 官方部落格，〈Amazon EC2 Trn1 Instances for High-Performance Model Training are Now Available〉，2022-10-10（美西），<a href="https://aws.amazon.com/blogs/aws/amazon-ec2-trn1-instances-for-high-performance-model-training-are-now-available/">aws.amazon.com/blogs/aws/…trn1…</a>。</li>
+      <li id="fn16"><span class="lv lvA">A</span>Amazon 投資人關係新聞稿，〈Amazon.com Announces Third Quarter Results〉（2026 Q3），2026-10-29（美西），<a href="https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/">ir.aboutamazon.com/…/Third-Quarter-Results/</a>。</li>
+      <li id="fn17"><span class="lv lvA">A</span>Amazon 投資人關係新聞稿，〈Amazon.com Announces Second Quarter Results〉（2026 Q2），2026-07-30（美西），<a href="https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Second-Quarter-Results/">ir.aboutamazon.com/…/Second-Quarter-Results/</a>。</li>
+      <li id="fn18"><span class="lv lvA">A</span>Amazon 投資人關係新聞稿，〈Amazon.com Announces First Quarter Results〉（2026 Q1），2026-04-29（美西），<a href="https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-First-Quarter-Results/">ir.aboutamazon.com/…/First-Quarter-Results/</a>。</li>
+      <li id="fn19"><span class="lv lvA">A</span>Amazon 投資人關係新聞稿，〈Amazon.com Announces Fourth Quarter Results〉（2025 Q4），2026-02-05（美西），<a href="https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Fourth-Quarter-Results/">ir.aboutamazon.com/…/Fourth-Quarter-Results/</a>。</li>
+      <li id="fn20"><span class="lv lvA">A</span>Amazon 官方稿，〈Next-gen AI demands smarter cooling tech. Here's how AWS delivered it in just 11 months.〉，2025-06-11（美西），<a href="https://aboutamazon.com/news/aws/aws-liquid-cooling-data-centers">aboutamazon.com/…/aws-liquid-cooling-data-centers</a>。</li>
+      <li id="fn21"><span class="lv lvA">A</span>Amazon 官方稿，〈How Amazon cools data centers without water 90% of the year〉，2026-12-04（美西），<a href="https://www.aboutamazon.com/news/sustainability/how-amazon-cools-data-centers-less-water">aboutamazon.com/…/how-amazon-cools-data-centers-less-water</a>。</li>
+      <li id="fn22"><span class="lv lvB">B</span>The Motley Fool，〈Amazon (AMZN) Q3 2026 Earnings Call Transcript〉，2026-10-30（第三方逐字稿，Q3 現金資本支出 759 億美元與官方財報表推算淨額 758.78 億美元相符），<a href="https://www.fool.com/earnings/call-transcripts/2026/10/30/amazon-amzn-q3-2026-earnings-call-transcript/">fool.com/…/amazon-amzn-q3-2026-earnings-call-transcript/</a>。</li>
+      <li id="fn23"><span class="lv lvC">C</span>Data Center Dynamics（DCD），〈AWS to deploy two million additional Nvidia GPUs in next two years〉，2026-12-01（轉述 Matt Garman 主題演講），<a href="https://www.datacenterdynamics.com/en/news/aws-to-deploy-two-million-additional-nvidia-gpus-in-next-two-years/">datacenterdynamics.com/…/aws-to-deploy-two-million-additional-nvidia-gpus…</a>。</li>
+      <li id="fn24"><span class="lv lvC">C</span>Data Center Dynamics（DCD），〈AWS re:Invent 2026: Amazon AI cloud data center analysis〉，2026-12（轉述 Trainium4 能效 2 倍、機房規模與預製比例），<a href="https://www.datacenterdynamics.com/en/analysis/aws-reinvent-2026-amazon-ai-cloud-data-center/">datacenterdynamics.com/…/aws-reinvent-2026-amazon-ai-cloud-data-center/</a>。</li>
+      <li id="fn25"><span class="lv lvC">C</span>Fox 35 Orlando（轉述路透），〈Amazon job cuts across divisions〉，2026-12-02，<a href="https://www.fox35orlando.com/news/amazon-job-cuts-across-divisions">fox35orlando.com/news/amazon-job-cuts-across-divisions</a>。</li>
+    </ol>
+  </div>
+  <p class="foot">本文官方資訊以 Amazon、AWS 與 NVIDIA 原始公開文件為準；日期未標「台灣」者均為美西時間（較台灣晚 16 小時）。這頁是資訊整理，不是投資建議。</p>
+</section>
+
+</div>
+</body>
+</html>
