@@ -1,0 +1,852 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>簡訊 OTP 退場</title>
+<style>
+:root{
+  --bg:#f5f6f8; --card:#ffffff; --ink:#1b2230; --muted:#5a6577; --line:#dfe3ea; --soft:#eef1f5;
+  --acc:#1a5fd0; --acc-bg:#e1ecfd;
+  --tw:#c2410c; --tw-bg:#fdecdb;
+  --ok:#14804a; --ok-bg:#dcf3e6;
+  --mid:#a86b00; --mid-bg:#fbefd4;
+  --bad:#c0392b; --bad-bg:#fbe3df;
+  --b-net:#1a5fd0; --b-add:#8fb3ef; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#1a5fd0; --s-new:#c2410c;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+    --acc:#86b4ff; --acc-bg:#172a4b;
+    --tw:#ffa06b; --tw-bg:#3e2815;
+    --ok:#4cc586; --ok-bg:#12341f;
+    --mid:#e8ab3c; --mid-bg:#3a2c0c;
+    --bad:#ff7b6e; --bad-bg:#3d1a16;
+    --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+    --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+  --acc:#86b4ff; --acc-bg:#172a4b;
+  --tw:#ffa06b; --tw-bg:#3e2815;
+  --ok:#4cc586; --ok-bg:#12341f;
+  --mid:#e8ab3c; --mid-bg:#3a2c0c;
+  --bad:#ff7b6e; --bad-bg:#3d1a16;
+  --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;overflow-wrap:anywhere}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 64px}
+h1,h2,h3,h4,p{margin:0}
+sup{font-size:.7em;line-height:0}
+sup a{color:var(--acc);text-decoration:none;padding:0 1px}
+sup a + a::before{content:",";color:var(--muted);padding-right:1px}
+.kicker{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.03em}
+h1{font-size:clamp(23px,3.3vw,33px);line-height:1.32;margin-top:4px}
+.trial{margin-top:12px;font-size:14px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
+.trial b{color:var(--ink)}
+.three{margin-top:16px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.three h2{font-size:17px}
+.three ol{margin:8px 0 0;padding-left:1.4em;display:grid;gap:8px;font-size:16px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:14px;align-items:center;font-size:13px;color:var(--muted)}
+.lv{display:inline-flex;align-items:center;font-size:12px;font-weight:700;border-radius:6px;padding:0 7px;line-height:1.7;white-space:nowrap}
+.lvA{color:var(--ok);background:var(--ok-bg)}
+.lvB{color:var(--acc);background:var(--acc-bg)}
+.lvC{color:var(--mid);background:var(--mid-bg)}
+.lvU{color:var(--tw);background:var(--tw-bg)}
+.rj{background:var(--mid-bg);border-radius:4px;padding:0 4px;font-size:.92em;white-space:nowrap}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.toc a{font-size:13.5px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:3px 11px}
+
+section{margin-top:42px}
+h2.sec{font-size:clamp(20px,2.4vw,24px);line-height:1.35}
+.take{margin-top:8px;font-size:16px;max-width:54em}
+.note{margin-top:10px;font-size:13.5px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+
+/* 進度 */
+.ladder{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.ladder li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 10px 12px;font-size:13px;line-height:1.5}
+.ladder li b{display:block;font-size:14.5px;line-height:1.35;margin-bottom:3px}
+.ladder li span{color:var(--muted)}
+.ladder li.done{border-top:5px solid var(--ok)}
+.ladder li.now{border:2px solid var(--tw);border-top-width:5px;background:var(--tw-bg)}
+.ladder li.now::before{content:"現在在這";position:absolute;top:-13px;left:8px;background:var(--tw);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:0 8px;line-height:1.8}
+.ladder li.next{border-top:5px dashed var(--line)}
+
+/* 稅率比較 */
+.rates{margin-top:16px;padding:14px 16px}
+.rr{display:grid;grid-template-columns:92px minmax(0,1fr) 128px;gap:10px;align-items:center;padding:4px 0}
+.rr .nm{font-size:14.5px;font-weight:700;text-align:right}
+.rr.tw .nm{color:var(--tw)}
+.rr .tr{position:relative;height:24px;background:var(--soft);border-radius:6px;overflow:hidden}
+.rr .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.rr .tr i.net{background:var(--b-net)}
+.rr .tr i.add{background:var(--b-add)}
+.rr .tr i.oth{background:var(--b-oth)}
+.rr.tw .tr{outline:2px solid var(--tw);outline-offset:1px}
+.rr .v{font-size:14px;line-height:1.35}
+.rr .v b{font-size:15.5px}
+.rr .v small{display:block;color:var(--muted);font-size:12px}
+.rkey{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13.5px}
+.rkey span{display:inline-flex;align-items:center;gap:6px}
+.rkey i{width:14px;height:12px;border-radius:3px;display:inline-block}
+
+/* 不疊加的算法 */
+.stk{margin-top:16px;padding:14px 16px;display:grid;gap:10px}
+.sr{display:grid;grid-template-columns:150px minmax(0,1fr) 58px;gap:10px;align-items:center}
+.sr .nm{font-size:14px;line-height:1.4;font-weight:700}
+.sr .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.sr .bar{display:flex;height:30px;border-radius:6px;overflow:hidden;background:var(--soft)}
+.sr .bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;min-width:0}
+.sr .bar .mfn{background:var(--s-mfn)}
+.sr .bar .old{background:var(--s-old)}
+.sr .bar .new{background:var(--s-new)}
+.sr .tot{font-size:18px;font-weight:800;text-align:right}
+
+/* 時間線 */
+.tl{list-style:none;margin:16px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:131px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl li{position:relative;display:grid;grid-template-columns:118px minmax(0,1fr);gap:28px;padding:6px 0}
+.tl li::before{content:"";position:absolute;left:126px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--muted)}
+.tl li.us::before{border-color:var(--acc);background:var(--acc)}
+.tl li.tw::before{border-color:var(--tw);background:var(--tw)}
+.tl li.fut::before{border-style:dashed;background:var(--card)}
+.tl li.big::before{width:16px;height:16px;left:124px;top:12px;border-color:var(--tw);background:var(--tw);box-shadow:0 0 0 4px var(--tw-bg)}
+.tl .d{font-size:14px;font-weight:700;text-align:right;line-height:1.5;padding-top:4px}
+.tl .d small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.tl .e{font-size:15px;line-height:1.6;padding-top:3px}
+.tl .e .lv{margin-left:6px;vertical-align:1px}
+
+/* 豁免三欄 */
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.gc{padding:14px 16px;border-top:5px solid var(--c)}
+.gc h3{font-size:16px;color:var(--c);line-height:1.4}
+.gc p.sub{font-size:13px;color:var(--muted);margin-top:2px}
+.gc ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.gc li{font-size:14px;line-height:1.55;padding-left:12px;border-left:3px solid var(--line)}
+.gc li small{color:var(--muted)}
+.gok{--c:var(--ok)} .g232{--c:var(--acc)} .gno{--c:var(--bad)}
+.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.cnt div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.cnt b{display:block;font-size:22px;line-height:1.2}
+.cnt span{font-size:13px;color:var(--muted)}
+
+/* 標題對原文 */
+.vs{display:grid;gap:10px;margin-top:16px}
+.vr{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+.vr .h{background:var(--soft);padding:12px 14px;font-size:15px;font-weight:700;line-height:1.5}
+.vr .h small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.vr .o{padding:12px 16px;font-size:14.5px;line-height:1.65}
+.vr .o small{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+.vr .o q{font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;color:var(--muted);quotes:"“" "”"}
+
+/* 官方說法 */
+.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.cc{padding:12px 16px}
+.cc .top{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.cc p{font-size:14.5px;line-height:1.65}
+.cc p.chk{font-size:13px;color:var(--muted);margin-top:6px}
+
+/* 接下來 */
+.nx{display:grid;gap:8px;margin-top:16px}
+.nr{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.nr .d{font-weight:700;font-size:14.5px}
+.nr .d.u{color:var(--muted)}
+.nr .t{font-size:14.5px;line-height:1.6}
+.miss{margin-top:16px;background:var(--soft);border:1px dashed var(--muted);border-radius:12px;padding:12px 16px}
+.miss h3{font-size:15.5px}
+.miss ul{margin:6px 0 0;padding-left:1.2em;font-size:14.5px;display:grid;gap:4px}
+
+/* 來源 */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.stat b{display:block;font-size:clamp(19px,5vw,23px);line-height:1.25;white-space:nowrap}
+.stat span{display:block;font-size:13px;color:var(--muted)}
+.fn{margin-top:16px;padding:12px 16px}
+.fn ol{margin:0;padding-left:1.8em;display:grid;gap:7px;font-size:13.5px;line-height:1.6}
+.fn li .lv{margin-right:4px}
+.fn a{color:var(--acc);word-break:break-all}
+.foot{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.7}
+
+/* 新增：先搞懂背景與 17 項產品舉例 */
+.subh{margin-top:22px;font-size:16.5px;line-height:1.4}
+.bg-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.bgc{padding:14px 16px;display:grid;gap:8px;align-content:start}
+.bgc h3{font-size:16px;line-height:1.4}
+.bgc p{font-size:14.5px;line-height:1.65}
+.bgc ul{margin:0;padding-left:1.2em;display:grid;gap:5px;font-size:14px;line-height:1.55}
+.myth{margin-top:14px;background:var(--tw-bg);border:1px solid var(--tw);border-radius:12px;padding:12px 16px;font-size:14.5px;line-height:1.65}
+.myth h3{font-size:15.5px;color:var(--tw);margin-bottom:4px}
+.myth ul{margin:4px 0 0;padding-left:1.25em;display:grid;gap:5px}
+
+.tbl-wrap{margin-top:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.ctbl,.ptbl{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.55}
+.ctbl{min-width:540px}
+.ptbl{min-width:760px}
+.ctbl th,.ctbl td,.ptbl th,.ptbl td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ctbl thead th,.ptbl thead th{background:var(--soft);font-size:13px;font-weight:700;white-space:nowrap}
+.ctbl tbody tr:last-child td,.ptbl tbody tr:last-child td{border-bottom:none}
+.ptbl th.num,.ptbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ptbl td.num b{font-size:14.5px}
+.ptbl tr.grp td{background:var(--soft);font-weight:700;font-size:13.5px;color:var(--ink);padding:7px 11px}
+.ptbl .code{display:block;font-size:12px;color:var(--muted);font-family:Consolas,"Cascadia Mono",monospace}
+.ptbl .subv{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
+.ptbl .hi{color:var(--tw)}
+.ptbl .ok{color:var(--ok)}
+.ptbl .bad{color:var(--bad)}
+
+.chain{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.chain li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;box-shadow:var(--shadow)}
+.chain li .step{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.chain li .num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;flex-shrink:0}
+.chain li.now-step{border:2px solid var(--tw);background:var(--tw-bg)}
+.chain li.now-step .num{background:var(--tw)}
+.chain li b{display:block;font-size:15px;line-height:1.4;margin-bottom:4px}
+.chain li .src{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:12px;color:var(--muted)}
+
+.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.gloss div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.6}
+.gloss b{display:block;font-size:14.5px;margin-bottom:2px}
+
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.fc{padding:12px 14px;border-top:4px solid var(--c)}
+.fc h3{font-size:15px;color:var(--c);line-height:1.35}
+.fc p{font-size:13.5px;line-height:1.6;margin-top:5px}
+.fc .eq{margin-top:6px;background:var(--soft);border-radius:8px;padding:6px 9px;font-size:13px;font-weight:700}
+.f-now{--c:var(--s-old)} .f-prop{--c:var(--tw)} .f-alt{--c:var(--bad)}
+
+.assume{margin-top:14px;background:var(--mid-bg);border:1px dashed var(--mid);border-radius:12px;padding:11px 15px;font-size:14px;line-height:1.65}
+.assume b{color:var(--ink)}
+
+.pchart{margin-top:16px;padding:14px 16px;display:grid;gap:14px}
+.pr{display:grid;grid-template-columns:168px minmax(0,1fr);gap:12px;align-items:center}
+.pr .pn{font-size:14px;font-weight:700;line-height:1.4}
+.pr .pn small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.pr .bars{display:grid;gap:5px}
+.pr .br{display:grid;grid-template-columns:56px minmax(0,1fr) 48px;gap:8px;align-items:center;font-size:12.5px}
+.pr .br .lb{color:var(--muted);text-align:right;white-space:nowrap}
+.pr .br .tr{height:16px;background:var(--soft);border-radius:5px;overflow:hidden;position:relative}
+.pr .br .tr i{display:block;height:100%;border-radius:5px}
+.pr .br .tr i.c-now{background:var(--s-old)}
+.pr .br .tr i.c-prop{background:var(--s-new)}
+.pr .br .tr i.c-alt{background:var(--bad)}
+.pr .br .tr i.c-zero{background:var(--ok);min-width:4px}
+.pr .br .val{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll-hint{font-size:12.5px;color:var(--muted);margin-top:12px}
+
+@media (max-width:900px){
+  .ladder{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}
+  .g3,.cnt,.bg-cards,.chain,.f3{grid-template-columns:minmax(0,1fr)}
+  .cl,.gloss{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .ladder{grid-template-columns:minmax(0,1fr);row-gap:14px}
+  .ladder li.now{margin-top:6px}
+  .rr{grid-template-columns:64px minmax(0,1fr) 96px;gap:8px}
+  .rr .nm{font-size:13.5px}
+  .rr .v{font-size:13px}
+  .sr{grid-template-columns:minmax(0,1fr) 52px;row-gap:4px}
+  .sr .nm{grid-column:1 / -1}
+  .pr{grid-template-columns:minmax(0,1fr);gap:6px}
+  .pr .br{grid-template-columns:50px minmax(0,1fr) 46px;gap:6px}
+  .tl::before{left:7px}
+  .tl li{grid-template-columns:minmax(0,1fr);gap:2px;padding:6px 0 6px 28px}
+  .tl li::before{left:2px}
+  .tl li.big::before{left:0}
+  .tl .d{text-align:left}
+  .vr{grid-template-columns:minmax(0,1fr)}
+  .nr{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+/* ===== 共用追加樣式（301 那篇沒有、之後每篇都用）。init_template.py 會把這個檔併進 template\head.html ===== */
+
+/* 長引文自己一行 */
+.qline{display:block;margin-top:6px;font-family:Consolas,"Cascadia Mono",monospace;font-size:12.5px;line-height:1.6;color:var(--muted);quotes:"\201c" "\201d"}
+
+/* --- v2 結構：首屏四問、跳轉按鈕、收合的來源等級／名詞速查／原文 --- */
+.four{margin-top:14px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.four h2{font-size:17px}
+.four dl{margin:8px 0 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 12px}
+.four dt{font-size:13.5px;font-weight:800;color:var(--acc);padding-top:1px}
+.four dd{margin:0;font-size:15.5px;line-height:1.65}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.jump a{flex:1 1 220px;display:block;text-decoration:none;font-size:14.5px;font-weight:700;color:var(--acc);background:var(--acc-bg);border:1px solid var(--acc);border-radius:10px;padding:9px 12px}
+.legend-pop,.gloss-pop{margin-top:12px;font-size:13.5px}
+.legend-pop summary,.gloss-pop summary{cursor:pointer;color:var(--acc);font-weight:700}
+.legend-pop>div,.legend-pop>ul,.gloss-pop>dl{margin:8px 0 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.legend-pop>div,.legend-pop>ul{display:grid;gap:6px;list-style:none}
+.gloss-pop dl{display:grid;gap:6px}
+.gloss-pop dt{font-weight:700}
+.gloss-pop dd{margin:0 0 4px;color:var(--muted)}
+.oq{margin:6px 0 2px;font-size:13px}
+.oq summary{cursor:pointer;color:var(--muted);font-weight:600}
+.oq q{display:block;margin-top:6px;padding:8px 12px;background:var(--soft);border-left:3px solid var(--acc);border-radius:6px;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.6;color:var(--ink);quotes:"\201c" "\201d"}
+
+/* --- v3 圖像元件（2026-12-01）。顏色語意固定：綠＝准或已確認、黃＝附條件或延後、紅＝駁回或沒准、灰＝不在權限或媒體說法、藍＝中性數字 --- */
+
+/* 1 首屏：三個大數字＋進度條 */
+.hero3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.hero3 div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow)}
+.hero3 b{display:block;font-size:clamp(19px,5.6vw,28px);line-height:1.2}
+.hero3 span{display:block;font-size:12.5px;color:var(--muted);line-height:1.45}
+.hero3 .ok b{color:var(--ok)} .hero3 .mid b{color:var(--mid)} .hero3 .bad b{color:var(--bad)} .hero3 .num b{color:var(--acc)}
+.steps{display:flex;gap:4px;margin:10px 0 0;padding:0;list-style:none}
+.steps li{flex:1 1 0;min-width:0;font-size:11.5px;line-height:1.35;text-align:center;padding:6px 3px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.steps li b{display:block;font-size:12.5px}
+.steps li.done{background:var(--ok-bg);color:var(--ok)}
+.steps li.now{background:var(--tw);color:var(--card)}
+
+/* 2 範圍帶：把一段範圍（高度、金額、稅率區間）照比例切成幾段 */
+.band{margin-top:14px;padding:16px 16px 14px}
+.band .rowlab{font-size:13px;font-weight:700;margin:10px 0 4px}
+.band .rowlab:first-child{margin-top:0}
+.band .track{position:relative;display:flex;height:30px;border-radius:7px;overflow:hidden;background:var(--soft)}
+.band .seg{height:100%}
+.seg.ok{background:var(--ok)} .seg.mid{background:var(--mid)} .seg.bad{background:var(--bad)} .seg.ask{background:var(--b-add)} .seg.num{background:var(--b-net)}
+.seg.no{background:repeating-linear-gradient(45deg,var(--b-oth) 0 6px,transparent 6px 12px)}
+.band .ticks{position:relative;height:34px;font-size:11.5px;color:var(--muted)}
+.band .ticks span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
+.band .ticks span.low{top:17px}
+.band .ticks span:first-child{transform:none}
+.band .ticks span:last-child{transform:translateX(-100%)}
+.keyl{display:grid;gap:5px;margin-top:10px;font-size:13.5px}
+.keyl span{display:flex;gap:8px;align-items:baseline}
+.keyl i{flex:0 0 14px;height:12px;border-radius:3px;display:inline-block;transform:translateY(1px)}
+
+/* 3 單位圖：一格代表固定數量，量級差很多時用（橫條會細到看不見） */
+.units{margin-top:14px;padding:14px 16px;display:grid;gap:12px}
+.urow{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:start}
+.urow .nm{font-size:13.5px;font-weight:700;line-height:1.4}
+.urow .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:2px;max-width:560px}
+.cells i{aspect-ratio:1;border-radius:2px;background:var(--b-net)}
+.cells.plan i{background:var(--b-add)}
+.cells.real i{background:var(--b-oth)}
+.cells i.half{background:linear-gradient(90deg,var(--b-net) 50%,var(--soft) 50%)}
+.cells.plan i.half{background:linear-gradient(90deg,var(--b-add) 50%,var(--soft) 50%)}
+.cells.real i.half{background:linear-gradient(90deg,var(--b-oth) 50%,var(--soft) 50%)}
+
+/* 4 階梯圖＋時間尺：幾個期限各要做到多少、彼此隔多久 */
+.ms{margin-top:14px;padding:16px}
+.ms .bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;align-items:end;height:150px;border-bottom:2px solid var(--line)}
+.ms .bars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.ms .bars b{font-size:14px;margin-bottom:3px}
+.ms .bars i{display:block;background:var(--b-net);border-radius:6px 6px 0 0;min-height:4px}
+.ms .lab{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;text-align:center;font-size:12.5px;margin-top:6px}
+.ms .lab small{display:block;color:var(--muted);font-size:11.5px}
+.ruler{display:flex;margin-top:14px;font-size:11.5px;color:var(--muted);text-align:center}
+.ruler span{border-top:4px solid var(--b-add);padding-top:4px;min-width:0}
+.ruler span.wait{border-top-color:var(--mid)}
+
+/* 5 裁決列：一列一個爭點，中間的色塊是結果 */
+.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)} .chip.mid{background:var(--mid-bg);color:var(--mid)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)} .chip.out{background:var(--soft);color:var(--muted)}
+.rul{display:grid;gap:8px;margin-top:14px}
+.rul .r{display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(0,1.6fr);gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.rul .r .chip{justify-self:start}
+.rul .issue{font-size:14.5px;font-weight:700;line-height:1.4}
+.rul .issue small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.rul .why{font-size:13.5px;line-height:1.5;color:var(--muted)}
+
+/* 6 來源強度條：這篇有多少靠官方原文 */
+.srcbar{margin-top:14px;padding:14px 16px}
+.srcbar .track{display:flex;height:26px;border-radius:7px;overflow:hidden}
+.srcbar .track i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:var(--card);min-width:0;white-space:nowrap;overflow:hidden}
+.srcbar .track i.a{background:var(--ok)} .srcbar .track i.b{background:var(--acc)} .srcbar .track i.u{background:var(--tw)} .srcbar .track i.c{background:var(--mid)}
+
+@media (max-width:640px){
+  .four dl{grid-template-columns:minmax(0,1fr);gap:2px}
+  .four dd{margin-bottom:8px}
+  .hero3{grid-template-columns:minmax(0,1fr)}
+  .hero3 div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center}
+  .hero3 b{font-size:20px;line-height:1.25}
+  .steps li{font-size:10.5px}
+  .steps li b{font-size:11.5px}
+  .urow{grid-template-columns:minmax(0,1fr);gap:4px}
+  .rul .r{grid-template-columns:minmax(0,1fr);gap:4px}
+}
+
+/* 相關議題（2026-12-06）：文末延伸問題，像 Perplexity；related.md 由 assemble_page.py 放進第 6 節最後 */
+.related{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 4px;box-shadow:var(--shadow)}
+.related h3{font-size:15.5px;margin:0}
+.related h3 small{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:2px}
+.related ol{list-style:none;margin:8px 0 0;padding:0}
+.related li{position:relative;border-top:1px solid var(--line);padding:9px 56px 9px 0}
+.related li::after{content:"\5F85\89E3\6790";position:absolute;right:0;top:11px;font-size:11.5px;line-height:1.4;padding:1px 6px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.related li.done::after{content:"\2192";background:none;font-size:16px;top:8px;font-weight:700;color:var(--tw)}
+.related .rq{display:block;font-weight:600;line-height:1.5}
+.related .rw{display:block;font-size:13px;line-height:1.5;color:var(--muted);margin-top:2px}
+.related li.done a{display:block;color:inherit;text-decoration:none}
+.related li.done .rq{color:var(--tw)}
+/* 本篇追加 */
+/* 這篇沒有新增樣式，全部用現有元件 */
+.backlink{margin:0 0 8px;font-size:14px}.backlink a{color:var(--acc);text-decoration:none}.backlink a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="backlink"><a href="../../category.html?cat=news-analysis">← 新聞解析</a></p>
+  <p class="kicker">新聞解析｜資料截至 2026-12-07 22:00（台灣時間）</p>
+  <h1>簡訊 OTP 退場還只是「預計」：新聞稿只點名非約定轉帳，日期、門檻、法源都沒寫</h1>
+
+  <div class="hero3" role="img" aria-label="三個重點：從 12/7 新聞稿到預計的第 1 季底 2027-03-31 共 114 天；新聞稿點名退場的交易只有 1 種，網銀與行動銀行的非約定轉帳；新聞稿全文沒有任何函令或法規文號，是 0 個">
+    <div class="mid"><b>114 天</b><span>12/7 到預計的第 1 季底<br>2027-03-31（研究者推算）</span></div>
+    <div class="num"><b>1 種交易</b><span>點名退場的只有非約定轉帳<br>網銀與行動銀行</span></div>
+    <div class="bad"><b>0 個文號</b><span>核對新聞稿全文：沒有函令<br>沒有基準修正、沒寫金額門檻</span></div>
+  </div>
+  <ol class="steps" aria-label="進度：銀行公會基準 2026-01-07 洽悉；05-18 函請公會檢討（官員口述）；12-07 新聞稿寫預計（現在）；2027 年 2 月公會報告；修基準或發函令，日期未定；2027-03-31 預計第 1 季底">
+    <li class="done"><b>基準洽悉</b>2026-01-07</li>
+    <li class="done"><b>函請檢討</b>05-18 口述</li>
+    <li class="now"><b>新聞稿預計</b>12-07</li>
+    <li><b>公會報告</b>2027-02</li>
+    <li><b>修規或函令</b>未定</li>
+    <li><b>第1季底</b>2027-03-31</li>
+  </ol>
+
+  <div class="four">
+    <h2>先看結論</h2>
+    <dl>
+      <dt>之前已經知道的</dt>
+      <dd>11/26 金管會要求金融機構年底前完成 14 項資安自評；11/30 主委在立法院說，明年第一季全面改採生物辨識取代 OTP「已是確定的目標」（媒體轉述）。<sup><a href="#fn2">2</a><a href="#fn11">11</a></sup></dd>
+      <dt>這次新增的</dt>
+      <dd>12/7 新聞稿第一次把簡訊 OTP 退場寫進官方文件，但範圍縮成「網路銀行及行動銀行非約定轉帳」，用語是「預計明年第1季底」「逐步退場」；同日業務會報把資安列為 116 年度（2027 年）金檢重點。<sup><a href="#fn1">1</a></sup></dd>
+      <dt>還沒定的</dt>
+      <dd>「第 1 季底」是 3/31 前完成還是 3/31 開始、金額門檻、改用哪種驗證、法規怎麼改、舊手機怎麼辦，新聞稿都沒寫。<sup><a href="#fn1">1</a></sup></dd>
+      <dt>下一個驗證點</dt>
+      <dd>2027 年 2 月銀行公會委外研究報告（官員口述）；銀行公會《電子銀行業務安全控管作業基準》第八條有沒有出新版、刪掉簡訊 OTP；以及 2027-03-31 各銀行的實際公告。<sup><a href="#fn3">3</a><a href="#fn14">14</a></sup></dd>
+    </dl>
+  </div>
+
+  <nav class="jump">
+    <a href="#s1">新聞稿寫了什麼、沒寫什麼 ↓</a>
+    <a href="#s2">媒體標題和原文差在哪 ↓</a>
+    <a href="#s5">舊手機要不要換、影響誰 ↓</a>
+  </nav>
+  <nav class="toc">
+    <a href="#s1">1 原文寫了什麼</a><a href="#s2">2 標題與原文差在哪</a><a href="#s3">3 規模與時間線</a><a href="#s4">4 各方說法</a><a href="#s5">5 對台灣的影響</a><a href="#s6">6 接下來看什麼</a><a href="#sources">來源與核對</a>
+  </nav>
+  <details class="legend-pop"><summary>ⓘ 來源等級說明</summary>
+    <ul>
+      <li><span class="lv lvA">A</span> 當事機關原文：金管會新聞稿、銀行公會基準、新加坡、香港、歐盟監理機關文件</li>
+      <li><span class="lv lvB">B</span> 兩個以上獨立來源一致（本文沒有用到）</li>
+      <li><span class="lv lvC">C</span> 單一媒體，或多家媒體轉述同一場答詢、記者會，官方原文沒找到</li>
+      <li><span class="lv lvU">單方說法</span> 當事人自己的主張或預測</li>
+      <li><span class="rj">研究者推算</span> 本文照原文日期與數字自己算的天數、倍數、比例</li>
+    </ul>
+  </details>
+</header>
+
+<section id="s1">
+  <h2 class="sec">新聞稿只點名網銀與行動銀行的「非約定轉帳」，用的是「研議」「預計」「逐步」</h2>
+  <p class="take">簡訊 OTP 退場只出現在 12/7 新聞稿「配套措施」的第一項，一句話寫完：提升轉帳驗證強度還在「研議」，非約定轉帳的簡訊 OTP 是「預計」在明年第 1 季底「逐步退場」。這不是已生效的規定；金額門檻、確切日期、法規依據、指定的驗證方式，全文都沒有。<sup><a href="#fn1">1</a></sup></p>
+
+  <div class="g3">
+    <div class="card gc gok">
+      <h3>新聞稿寫了</h3>
+      <p class="sub">金管會 12/7 新聞稿原文</p>
+      <ul>
+        <li>範圍：網路銀行、行動銀行的「非約定轉帳」<sup><a href="#fn1">1</a></sup></li>
+        <li>時間：「預計明年第1季底」，也就是 2027-03-31<sup><a href="#fn1">1</a></sup></li>
+        <li>做法：「逐步退場」；提升驗證強度仍在「研議」<sup><a href="#fn1">1</a></sup></li>
+        <li>保險業、證券期貨業：「已請」全面盤點 OTP 驗證場景，<small>沒寫退場日期</small><sup><a href="#fn1">1</a></sup></li>
+        <li>資安列為 116 年度金融檢查重點；14 項自評年底前完成<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></li>
+      </ul>
+    </div>
+    <div class="card gc g232">
+      <h3>只舉例，沒有指定</h3>
+      <p class="sub">括號裡的「如」</p>
+      <ul>
+        <li>「如人臉、指紋等生物辨識」：是舉例，不是指定改用生物辨識<sup><a href="#fn1">1</a></sup></li>
+        <li>沒說要改成推播 OTP、裝置綁定或金融 Fast ID 之中哪一種<sup><a href="#fn1">1</a></sup></li>
+        <li>請銀行向存戶宣導不要下載來路不明的 App、不要點可疑連結<sup><a href="#fn1">1</a></sup></li>
+      </ul>
+    </div>
+    <div class="card gc gno">
+      <h3>新聞稿沒寫</h3>
+      <p class="sub">核對新聞稿全文的結果</p>
+      <ul>
+        <li>金額門檻：多少錢以上不能再用簡訊 OTP</li>
+        <li>確切日期，以及是 3/31「前」完成還是 3/31「開始」</li>
+        <li>法規依據：沒有函令、沒有基準修正、沒有文號</li>
+        <li>指定的替代驗證方式</li>
+        <li>沒有智慧型手機、手機太舊的人怎麼辦</li>
+        <li>適用機構：農漁會信用部、郵局沒有提到<sup><a href="#fn1">1</a></sup></li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="note">退場那一句的完整原文：</p>
+  <details class="oq"><summary>原文：金管會 12/7 新聞稿，配套措施第一項「強化客戶身分驗證及交易安全」</summary><q>一、強化客戶身分驗證及交易安全：金管會已請銀行向存戶宣導切勿下載來路不明之App或點擊可疑連結，並研議提升網路銀行及行動銀行轉帳驗證強度（如人臉、指紋等生物辨識），預計明年第1季底將網路銀行及行動銀行非約定轉帳之簡訊OTP逐步退場；另已請保險業及證券期貨業全面盤點OTP驗證之業務場景，研議防範身分冒用措施。</q></details>
+
+  <p class="take">現在簡訊 OTP 能用在非約定轉帳，依據是銀行公會自己訂的《金融機構辦理電子銀行業務安全控管作業基準》（下稱基準）第八條：非約定轉帳每筆要用「中信賴等級以上」、簡訊 OTP 或軟體 OTP 任一種確認身分。基準最新版是公會 2025-06-26 理事會通過、金管會 2026-01-07 以函「修正後洽悉」，不是金管會自己發布的命令。<sup><a href="#fn3">3</a></sup></p>
+  <details class="oq"><summary>原文：基準第八條第二款第（六）目，非約轉交易（PDF 第 12 頁）</summary><q>非約轉交易每筆應採用中信賴等級以上、簡訊OTP 或軟體OTP 等 任一安全設計進行身分確認，惟排除自然人憑證、工商憑證、軟 體憑證及視訊會議等安全設計</q></details>
+  <details class="oq"><summary>原文：基準封面的訂定目的與最新一次洽悉（PDF 第 1 頁）</summary><q>中華民國銀行商業同業公會全國聯合會（以下簡稱本會）為確保金融機構辦 理電子銀行業務具有一致性基本準則之安全控管作業，特訂定本基準。</q><q>金管會115 年1 月7 日金管銀國字第1140223782 號函修正後洽悉</q></details>
+
+  <h3 class="subh">新聞稿和現行基準逐項對照</h3>
+  <div class="tbl-wrap">
+    <table class="ctbl">
+      <thead>
+        <tr><th>項目</th><th>12/7 新聞稿</th><th>現行基準（115/1/7 版）</th><th>狀態</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><b>網路銀行 非約定轉帳</b></td><td>簡訊 OTP 預計 2027 年第 1 季底逐步退場（研議中）</td><td>中信賴等級以上、簡訊 OTP 或軟體 OTP 任一</td><td><span class="chip mid">預測</span></td></tr>
+        <tr><td><b>行動銀行 非約定轉帳</b></td><td>同上</td><td>同上</td><td><span class="chip mid">預測</span></td></tr>
+        <tr><td><b>約定轉帳</b></td><td>沒有提到</td><td>低信賴等級以上、知識詢問或固定密碼；沒有要求 OTP</td><td><span class="chip out">沒提</span></td></tr>
+        <tr><td><b>同一統一編號帳戶間轉帳</b></td><td>沒有提到</td><td>低信賴等級以上、知識詢問或固定密碼</td><td><span class="chip out">沒提</span></td></tr>
+        <tr><td><b>網銀登入</b></td><td>沒有提到</td><td>本文沒有逐條核對</td><td><span class="chip out">沒提</span></td></tr>
+        <tr><td><b>信用卡網購等其他驗證</b></td><td>沒有提到</td><td>本文沒有逐條核對</td><td><span class="chip out">官員說會檢討</span></td></tr>
+        <tr><td><b>保險業</b></td><td>已請全面盤點 OTP 驗證場景、研議防範身分冒用；沒寫退場日期</td><td>不適用（這是銀行公會的基準）</td><td><span class="chip mid">盤點</span></td></tr>
+        <tr><td><b>證券期貨業</b></td><td>同上</td><td>不適用</td><td><span class="chip mid">盤點</span></td></tr>
+        <tr><td><b>金額門檻</b></td><td>沒有寫</td><td>非約轉低風險交易：每筆 5 萬、每天 10 萬、每月 20 萬；提高後每天最高 300 萬</td><td><span class="chip bad">沒寫</span></td></tr>
+        <tr><td><b>正式日期</b></td><td>「預計明年第1季底」；沒寫「前」或「開始」，沒寫日期</td><td>不適用</td><td><span class="chip mid">預測</span></td></tr>
+        <tr><td><b>法規依據</b></td><td>沒有寫函令、基準修正或文號</td><td>簡訊 OTP 寫在銀行公會基準第八條，金管會以函洽悉</td><td><span class="chip bad">沒寫</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">「官員說會檢討」一列來自銀行局長 11/30 的口頭說明（媒體轉述，C）；其餘各列對照金管會新聞稿與基準原文。現行限額 5 萬／10 萬／20 萬／300 萬是現在的非約定轉帳上限，不是退場門檻。<sup><a href="#fn1">1</a><a href="#fn3">3</a><a href="#fn14">14</a></sup></p>
+
+  <details class="gloss-pop"><summary>名詞速查</summary>
+    <dl>
+      <dt>非約定轉帳（非約轉）</dt><dd>轉給事先沒有和銀行設定過的帳號。基準的全稱是「非約定轉入帳戶轉帳交易」。</dd>
+      <dt>約定轉帳（約轉）</dt><dd>轉入帳號事先已和銀行約定好。基準只要求低信賴等級以上、知識詢問或固定密碼，沒有要求 OTP。</dd>
+      <dt>簡訊 OTP</dt><dd>OTP 是一次性密碼；簡訊 OTP 是銀行用手機簡訊傳來、只能用一次的密碼。基準評為低信賴等級（LoA2）。</dd>
+      <dt>軟體 OTP、推播 OTP、語音 OTP</dt><dd>基準裡和簡訊 OTP 並列的其他一次性密碼。軟體 OTP 與簡訊 OTP 同為低信賴等級；推播 OTP、語音 OTP 是中信賴等級（LoA3）。</dd>
+      <dt>信賴等級（LoA）</dt><dd>基準依 ISO 29115 原則替各種驗證方式評的可信度，分最低、低、中、高、最高五級（LoA1～LoA5）。</dd>
+      <dt>裝置綁定</dt><dd>把網銀帳號和一支特定手機綁在一起，之後在這支手機上完成驗證。香港的監理要求就是預設用「已綁定裝置」驗證。</dd>
+      <dt>FIDO、金融 Fast ID</dt><dd>基準的範例寫法：在手機內設定或綁定生物特徵，產生一組金鑰，私鑰存在客戶手機、公鑰存在 FIDO 伺服器。金融 Fast ID 是中信賴等級。</dd>
+      <dt>直接驗證、間接驗證</dt><dd>基準把生物特徵驗證分兩種：間接驗證是由客戶的手機（或第三方）驗證，金融機構只讀取結果；直接驗證是金融機構自己驗。</dd>
+      <dt>洽悉</dt><dd>基準封面寫金管會「函洽悉」或「函修正後洽悉」，意思是金管會以公文表示知悉；基準本身是公會訂的自律規範，不是金管會核准的法令。</dd>
+      <dt>持有因素（歐盟）</dt><dd>歐盟「強客戶認證」要從「只有本人知道的、只有本人持有的、本人的生物特徵」三類中取兩類；持有因素是其中「只有本人持有」那一類。</dd>
+    </dl>
+  </details>
+</section>
+
+<section id="s2">
+  <h2 class="sec">媒體把「預計」「舉例」寫成定案：同一句「第 1 季底」，三家媒體有三種讀法</h2>
+  <p class="take">大方向沒有報錯，但標題多出來的字，剛好是新聞稿沒寫的部分：「前」「開始」「3 月底」「全體銀行」「改採生物辨識」「擴大到保險證券」。11/30 官員在立法院的說法也比 12/7 新聞稿寬。<sup><a href="#fn1">1</a></sup></p>
+  <div class="vs">
+    <div class="vr"><div class="h">「改採生物辨識等更高強度驗證」<small>鉅亨 12/7 18:14</small></div><div class="o"><small>原文</small>括號裡的「如」是舉例，新聞稿沒有指定改用哪一種；提升驗證強度這件事還在「研議」。<br><q>研議提升網路銀行及行動銀行轉帳驗證強度（如人臉、指紋等生物辨識）</q><sup><a href="#fn1">1</a><a href="#fn8">8</a></sup></div></div>
+    <div class="vr"><div class="h">「第 1 季底前」「首季底開始退場」「明年 3 月底前」<small>鉅亨、聯合報圖說、經濟日報，同一天三種讀法</small></div><div class="o"><small>原文</small>只有「預計明年第1季底」，沒寫「前」、沒寫「開始」、沒寫「3 月底」，也沒寫「全體銀行」。「前」的意思是 3/31 已經完成，「開始」的意思是 3/31 才起步，兩者差一整段過渡期；金管會沒說是哪一種。<br><q>預計明年第1季底將網路銀行及行動銀行非約定轉帳之簡訊OTP逐步退場</q><sup><a href="#fn1">1</a><a href="#fn8">8</a><a href="#fn9">9</a><a href="#fn10">10</a></sup></div></div>
+    <div class="vr"><div class="h">「範圍還會擴大到保險業跟證券期貨業」<small>聯合報 12/7 19:24</small></div><div class="o"><small>原文</small>只說「已請」兩業盤點 OTP 驗證的業務場景、研議防範身分冒用措施，沒有寫兩業要退場，也沒有日期。<br><q>已請保險業及證券期貨業全面盤點OTP驗證之業務場景，研議防範身分冒用措施</q><sup><a href="#fn1">1</a><a href="#fn9">9</a></sup></div></div>
+    <div class="vr"><div class="h">「生物辨識取代 OTP，銀行明年首季全面上路」<small>11/30 主委在立法院，媒體轉述</small></div><div class="o"><small>原文</small>11/30 主委說明年第一季全面改採生物辨識取代 OTP「已是確定的目標」；同一天銀行局長說「不會一刀切」、要風險分級。兩者都是媒體轉述，立法院紀錄沒找到。12/7 新聞稿的版本變窄：只有非約定轉帳，寫「逐步」「預計」，沒有「全面」「確定」。<span class="lv lvC">C</span><sup><a href="#fn1">1</a><a href="#fn11">11</a><a href="#fn14">14</a></sup></div></div>
+    <div class="vr"><div class="h">「簡訊 OTP 退場」<small>多數標題的說法</small></div><div class="o"><small>原文</small>新聞稿只點名非約定轉帳。基準第八條還有其他交易把簡訊 OTP 列為可用選項：繳稅費的扣款約定、取消消費扣款通知、取消實體 ATM 轉帳通知、部分數位存款帳戶申請補換發晶片金融卡、涉及帳務通知的個人資料異動等，新聞稿都沒提。<br><q>扣款金融機構應採用中信賴等級以上、簡訊OTP 或軟 體OTP 等任一安全設計進行身分確認</q><sup><a href="#fn1">1</a><a href="#fn3">3</a></sup></div></div>
+    <div class="vr"><div class="h">「迎戰 AI 駭客」<small>鉅亨 12/7 標題</small></div><div class="o"><small>原文</small>新聞稿講的 AI 是攻擊自動化，沒有說這波盜轉和 AI 有關。警方描述的盜轉手法是手機木馬：偽冒短劇 App 的安裝檔夾帶惡意程式，騙使用者開啟「無障礙」權限，再遠端操作並刪除 OTP 簡訊（媒體轉述，C）。<br><q>面對AI技術快速發展，使攻擊者得以更快速、自動化地利用系統弱點</q><sup><a href="#fn1">1</a><a href="#fn8">8</a><a href="#fn15">15</a></sup></div></div>
+    <div class="vr"><div class="h">「網銀轉帳要換手機嗎？」<small>經濟日報 12/7 標題</small></div><div class="o"><small>原文</small>新聞稿沒有談舊手機。只有一位匿名官員對單一媒體說，退場「不代表民眾一定得換手機」，具體方案由各銀行自行提出（C）。詳見<a href="#s5">第 5 節</a>。<sup><a href="#fn1">1</a><a href="#fn10">10</a></sup></div></div>
+  </div>
+</section>
+
+<section id="s3">
+  <h2 class="sec">從新聞稿到第 1 季底只有 114 天，公會報告交出後只剩 31～58 天</h2>
+  <p class="take">新聞稿到 2027-03-31 共 114 天，比新加坡的 92 天長、比香港的 169～261 天短。官員說銀行公會的委外報告 2 月才送金管會，交出後到 3/31 只剩 31～58 天；而基準過去 16 次修正，從公會通過到金管會函洽悉的中位數是 83 天。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a><a href="#fn3">3</a><a href="#fn14">14</a></sup></p>
+
+  <h3 class="subh">期限一覽：12/7 之後的三道日期</h3>
+  <div class="card ms" role="img" aria-label="從 2026-12-07 新聞稿起算：第 24 天 2026-12-31 是 14 項自評期限；第 56 到 83 天 2027 年 2 月是公會報告（官員口述）；第 114 天 2027-03-31 是預計的第 1 季底">
+    <div class="bars">
+      <div><b>第 0 天</b><i style="height:0%"></i></div>
+      <div><b>第 24 天</b><i style="height:21.1%"></i></div>
+      <div><b>第 56～83 天</b><i style="height:72.8%"></i></div>
+      <div><b>第 114 天</b><i style="height:100%"></i></div>
+    </div>
+    <div class="lab">
+      <div>2026-12-07<small>新聞稿「預計」</small></div><div>2026-12-31<small>14 項自評期限</small></div><div>2027-02<small>公會報告（官員口述）</small></div><div>2027-03-31<small>預計第 1 季底</small></div>
+    </div>
+    <div class="ruler" aria-hidden="true">
+      <span class="wait" style="flex:24">24 天</span><span style="flex:32">32 天</span><span style="flex:27">2 月內，日期未定</span><span style="flex:31">31 天</span>
+    </div>
+  </div>
+  <p class="note">柱高＝距 12/7 的天數÷114×100%；2 月報告沒有確切日期，柱高畫到 2/28（第 83 天），2/1 是第 56 天。時間尺四段依序是 12/7→12/31、12/31→2/1、2 月整月、2/28→3/31，合計 114 天。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn14">14</a></sup></p>
+
+  <div class="tbl-wrap">
+    <table class="ctbl">
+      <thead><tr><th>日期</th><th>要發生什麼</th><th>出處與等級</th></tr></thead>
+      <tbody>
+        <tr><td><b>2026-12-08</b></td><td>保險局要求某壽險公司提出完整書面報告，並請保險公會盤點網路投保等業務的身分驗證流程</td><td>媒體報導 <span class="lv lvC">C</span><sup><a href="#fn16">16</a></sup></td></tr>
+        <tr><td><b>2026-12-31</b></td><td>各金融機構完成 14 項資安自評，提報最近一次董事會</td><td>金管會新聞稿 <span class="lv lvA">A</span><sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></td></tr>
+        <tr><td><b>2027 年 2 月</b></td><td>銀行公會委外研究報告送金管會（沒有確切日期）</td><td>銀行局長口述 <span class="lv lvC">C</span><sup><a href="#fn14">14</a></sup></td></tr>
+        <tr><td><b>日期未定</b></td><td>基準修正並經金管會函洽悉，或金管會另發函令；新聞稿沒說走哪一條</td><td>本文推論，沒有任何文件</td></tr>
+        <tr><td><b>2027-03-31</b></td><td>「預計明年第1季底」，非約定轉帳簡訊 OTP 逐步退場</td><td>金管會新聞稿 <span class="lv lvA">A</span><sup><a href="#fn1">1</a></sup></td></tr>
+        <tr><td><b>2027 年</b></td><td>116 年度金融檢查重點含資安；檢查期程沒寫</td><td>金管會新聞稿 <span class="lv lvA">A</span><sup><a href="#fn1">1</a></sup></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="subh">和新加坡、香港比：從公布到期限各有多少天</h3>
+  <div class="card rates" role="img" aria-label="從公布到期限的天數：新加坡 92 天；香港新綁定要人臉辨識 169 天；香港預設綁定裝置 261 天；台灣新聞稿到第 1 季底 114 天；台灣 2 月公會報告到 3/31 為 31 到 58 天">
+    <div class="rr"><div class="nm">新加坡</div><div class="tr"><i class="net" style="width:35.2%"></i></div><div class="v"><b>92 天</b><small>三個月內，只管登入</small></div></div>
+    <div class="rr"><div class="nm">香港綁定</div><div class="tr"><i class="net" style="width:64.8%"></i></div><div class="v"><b>169 天</b><small>到 2025 Q3 末</small></div></div>
+    <div class="rr"><div class="nm">香港預設</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>261 天</b><small>到 2025 Q4 末</small></div></div>
+    <div class="rr tw"><div class="nm">台灣</div><div class="tr"><i class="net" style="width:43.7%"></i></div><div class="v"><b>114 天</b><small>新聞稿到第 1 季底</small></div></div>
+    <div class="rr tw"><div class="nm">2月報告</div><div class="tr"><i class="oth" style="width:22.2%"></i></div><div class="v"><b>31～58 天</b><small>報告到 3/31</small></div></div>
+    <div class="rkey">
+      <span><i style="background:var(--b-net)"></i>官方公布日到官方期限</span>
+      <span><i style="background:var(--b-oth)"></i>從官員口述的 2 月報告起算</span>
+    </div>
+  </div>
+  <p class="note">條長＝天數÷261×100%；「31～58 天」的條長畫到 58 天。新加坡的「三個月內」以 2024-07-09 到 10-09 計；香港是 2025-04-14 通函到各季末。三地的期限性質不同（新加坡管登入、香港管登入與高風險交易、台灣管非約定轉帳），只能看量級。若從官員口述的 5/18 函算起，到 3/31 是 317 天。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a><a href="#fn4">4</a><a href="#fn5">5</a><a href="#fn6">6</a><a href="#fn12">12</a><a href="#fn14">14</a></sup></p>
+
+  <h3 class="subh">過去改基準要多久：公會通過到金管會函洽悉</h3>
+  <div class="card rates" role="img" aria-label="基準過去 16 次修正，公會通過到金管會函洽悉的間隔：最短 19 天；中位數 83 天；前一次 89 天；最近一次 195 天也是最長；對照 2 月報告到 3/31 為 31 到 58 天">
+    <div class="rr"><div class="nm">最短</div><div class="tr"><i class="net" style="width:9.7%"></i></div><div class="v"><b>19 天</b><small>2020-06-18→07-07</small></div></div>
+    <div class="rr"><div class="nm">中位數</div><div class="tr"><i class="net" style="width:42.6%"></i></div><div class="v"><b>83 天</b><small>16 次的中位數</small></div></div>
+    <div class="rr"><div class="nm">前一次</div><div class="tr"><i class="net" style="width:45.6%"></i></div><div class="v"><b>89 天</b><small>2024-12-19→2025-03-18</small></div></div>
+    <div class="rr"><div class="nm">最近一次</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>195 天</b><small>2025-06-26→2026-01-07</small></div></div>
+    <div class="rr tw"><div class="nm">2月報告</div><div class="tr"><i class="oth" style="width:29.7%"></i></div><div class="v"><b>31～58 天</b><small>對照：報告到 3/31</small></div></div>
+    <div class="rkey">
+      <span><i style="background:var(--b-net)"></i>基準封面列的歷次修正（日期為原文，天數為推算）</span>
+      <span><i style="background:var(--b-oth)"></i>從官員口述的 2 月報告起算</span>
+    </div>
+  </div>
+  <p class="note">條長＝天數÷195×100%。16 次間隔從短到長是 19、33、42、47、47、50、67、77、89、104、116、116、118、132、174、195 天，中位數取第 8、9 個（77 與 89）的平均＝83 天。最近一次是「修正後洽悉」，也是最長的一次。這只是過去改基準的節奏：退場不一定要走修基準，金管會也可能另發函令，新聞稿沒說。<span class="rj">研究者推算</span><sup><a href="#fn3">3</a></sup></p>
+
+  <h3 class="subh">現行非約定轉帳限額：每筆 5 萬，加了防護最高到每天 300 萬</h3>
+  <div class="card units" role="img" aria-label="一格 5 萬元：非約定轉帳每筆上限 5 萬是 1 格；每天累積 10 萬是 2 格；每月累積 20 萬是 4 格；採額外技術防護後每轉出帳號當日最高 300 萬是 60 格">
+    <div class="urow"><div class="nm">每筆上限<small>5 萬元｜1 格</small></div><div class="cells" data-n="1"><i></i></div></div>
+    <div class="urow"><div class="nm">每天累積<small>10 萬元｜2 格</small></div><div class="cells" data-n="2"><i></i><i></i></div></div>
+    <div class="urow"><div class="nm">每月累積<small>20 萬元｜4 格</small></div><div class="cells" data-n="4"><i></i><i></i><i></i><i></i></div></div>
+    <div class="urow"><div class="nm">加防護後當日最高<small>300 萬元｜60 格｜銀行斟酌提高</small></div><div class="cells" data-n="60"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  </div>
+  <p class="note">格數＝金額÷5 萬元；300 萬是 5 萬的 60 倍。<span class="rj">研究者推算</span> 這是現行基準對網際網路低風險非約定轉帳的上限，不是退場的金額門檻；新聞稿沒有寫門檻。要提高到當日最高 300 萬，基準列的防護措施包括憑證簽章、晶片金融卡、<q>非簡訊傳送 之一次性密碼</q>、直接人臉辨識軌跡等，並由銀行留存評估紀錄。<sup><a href="#fn1">1</a><a href="#fn3">3</a></sup></p>
+  <details class="oq"><summary>原文：基準第八條第二款第（六）目第 1、3 子目（PDF 第 13 頁）</summary><q>１、透過網際網路之低風險交易，以每一帳戶每筆不超過等值新臺 幣五萬元、每天累積不超過等值新臺幣十萬元、每月累積不超 過等值新臺幣二十萬元為限。</q><q>若採用之技術防護措施(如憑證簽章、晶片金融卡、非簡訊傳送 之一次性密碼、視訊會議、第三人覆核、簡訊簡碼回傳、直接 人臉辨識軌跡等、或依金融機構風險評估至少具相同安全強度 之安全機制，並應留存評估紀錄及核決層級)，提供客戶確認該 筆交易內容並能防止身分確認資料與交易內容被竄改者，該筆 非約定轉入帳戶之轉帳限額，可由個別金融機構視風險承擔之 能力斟酌予以適當提高，最高該轉出帳號不超過當日累計等值 新臺幣三佰萬元為限，並留存該技術評估紀錄。</q></details>
+
+  <h3 class="subh">為什麼現在推：兩種盜轉數字，口徑不同</h3>
+  <div class="card rates" role="img" aria-label="網銀盜轉的兩種口徑：刑事局統計至 11/21 受理 100 件、財損 1,742 萬元、18 家銀行；銀行局 11/26 公布重大偶發通報 10 名客戶、182 萬元、8 家銀行">
+    <div class="rr"><div class="nm">刑事局</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>1,742 萬元</b><small>受理 100 件｜18 家銀行</small></div></div>
+    <div class="rr"><div class="nm">銀行局</div><div class="tr"><i class="add" style="width:10.4%"></i></div><div class="v"><b>182 萬元</b><small>10 名客戶｜8 家銀行</small></div></div>
+    <div class="rkey">
+      <span><i style="background:var(--b-net)"></i>警方受理民眾報案（2026-09 起至 11/21）</span>
+      <span><i style="background:var(--b-add)"></i>銀行依規定通報的重大偶發事件（11/26 公布）</span>
+    </div>
+  </div>
+  <p class="note">條長＝金額÷1,742 萬×100%。兩個數字都是媒體轉述，官方原文沒找到。刑事局的數字另含 1 家證券商、3 家電子支付機構的客戶。兩者相差約 9.6 倍，但一個是報案、一個是銀行通報，不能相減，也不能拿來推算「漏報」多少。<span class="rj">研究者推算</span> <span class="lv lvC">C</span><sup><a href="#fn15">15</a><a href="#fn16">16</a></sup></p>
+
+  <h3 class="subh">全國詐騙財損（另一個口徑，不能和盜轉數字相比）</h3>
+  <div class="card rates" role="img" aria-label="165 打詐儀錶板全國詐騙財損，媒體轉述：2024 年 8 到 12 月累計 629.3 億元；2025 年同期 327.7 億元；2024 年 12 月單月 124.4 億元；2025 年 12 月單月 66.67 億元">
+    <div class="rr"><div class="nm">2024</div><div class="tr"><i class="add" style="width:100%"></i></div><div class="v"><b>629.3 億</b><small>8～12 月累計</small></div></div>
+    <div class="rr"><div class="nm">2025</div><div class="tr"><i class="net" style="width:52.1%"></i></div><div class="v"><b>327.7 億</b><small>8～12 月累計</small></div></div>
+    <div class="rr"><div class="nm">2024-12</div><div class="tr"><i class="add" style="width:19.8%"></i></div><div class="v"><b>124.4 億</b><small>單月</small></div></div>
+    <div class="rr"><div class="nm">2025-12</div><div class="tr"><i class="net" style="width:10.6%"></i></div><div class="v"><b>66.67 億</b><small>單月</small></div></div>
+    <div class="rkey">
+      <span><i style="background:var(--b-add)"></i>2024 年</span>
+      <span><i style="background:var(--b-net)"></i>2025 年</span>
+    </div>
+  </div>
+  <p class="note">條長＝金額÷629.3 億×100%。2025 年 8～12 月比 2024 年同期少 47.9%（媒體寫「約 48%」）。<span class="rj">研究者推算</span> 數字是媒體轉述警政署 165 打詐儀錶板，儀錶板網頁沒有抓到可引用的原文；儀錶板自 2024 年 8 月才開始統計，所以只能比 8～12 月，2021～2023 年的數字本文沒有找到。2025 全年詐騙財損 893.26 億元、受理 16.2 萬件，同樣是媒體轉述。內政部 3/19 另說每日平均財損由約 4.0114 億元降到約 2.1505 億元，但沒寫期間，本文不用它推算全年。這些是全國所有詐騙，和上面的網銀盜轉是不同的事，本文不換算占比。<span class="lv lvC">C</span><sup><a href="#fn17">17</a><a href="#fn18">18</a></sup></p>
+
+  <h3 class="subh">完整時間線</h3>
+  <ol class="tl">
+    <li class="us"><div class="d">2018-10-05<small>歐盟</small></div><div class="e">歐洲銀行管理局（EBA）問答定稿：簡訊 OTP 可以算強客戶認證的「持有因素」，但要有防複製措施。<span class="lv lvA">A</span></div></li>
+    <li class="us"><div class="d">2024-07-09<small>新加坡</small></div><div class="e">新加坡金融管理局與銀行公會宣布：主要零售銀行三個月內，逐步停用「已啟用數位 token 的客戶」登入時的 OTP。<span class="lv lvA">A</span></div></li>
+    <li class="us"><div class="d">2024 年底<small>香港</small></div><div class="e">香港金管局要求網路信用卡交易預設用綁定裝置驗證，不用簡訊 OTP（金管局 2025 年通函回顧）。<span class="lv lvA">A</span></div></li>
+    <li class="us"><div class="d">2025-04-14<small>香港</small></div><div class="e">香港金管局通函「E-Banking Security ABC」：有行動銀行 App 的客戶，登入與高風險交易預設用已綁定裝置驗證。<span class="lv lvA">A</span></div></li>
+    <li class="us"><div class="d">2025 Q3<small>香港</small></div><div class="e">期限：新綁定、重新綁定裝置要用人臉辨識或同等嚴格的方式，不能靠簡訊 OTP。<span class="lv lvA">A</span></div></li>
+    <li class="us"><div class="d">2025 Q4<small>香港</small></div><div class="e">期限：登入與高風險交易預設用綁定裝置；保留簡訊 OTP 的例外要有冷靜期與加強監控。<span class="lv lvA">A</span></div></li>
+    <li class="tw"><div class="d">2026-01-07</div><div class="e">金管會函「修正後洽悉」銀行公會基準最新版；簡訊 OTP 仍是非約定轉帳的可用選項。<span class="lv lvA">A</span></div></li>
+    <li class="tw"><div class="d">2026-05-18</div><div class="e">金管會函請銀行公會徹底檢討簡訊 OTP 安全強度（官員 11/30 口述，函本身沒找到）。<span class="lv lvC">C</span></div></li>
+    <li class="tw"><div class="d">2026-09 起</div><div class="e">165 反詐騙專線陸續接到民眾反映網銀帳戶遭盜轉。<span class="lv lvC">C</span></div></li>
+    <li class="tw"><div class="d">2026-11-12</div><div class="e">金融業資安長會議，達成 14 項自評共識。<span class="lv lvA">A</span></div></li>
+    <li class="tw"><div class="d">2026-11-26</div><div class="e">金管會發布「金融業資安防護強化措施」，年底前完成 14 項自評；刑事局記者會公布盜轉統計與手法；銀行局公布重大偶發通報。<span class="lv lvA">A</span><span class="lv lvC">C</span></div></li>
+    <li class="tw"><div class="d">2026-11-30</div><div class="e">立法院財委會：主委說首季全面改採生物辨識是確定目標；銀行局長說不會一刀切、公會報告 2 月送交。<span class="lv lvC">C</span></div></li>
+    <li class="big"><div class="d">2026-12-07</div><div class="e"><b>金管會新聞稿</b>：預計 2027 年第 1 季底，網銀與行動銀行非約定轉帳的簡訊 OTP 逐步退場；業務會報決議資安列 116 年度金檢重點。<span class="lv lvA">A</span></div></li>
+    <li class="tw fut"><div class="d">2026-12-08</div><div class="e">保險局要求某壽險公司提出書面報告的期限。<span class="lv lvC">C</span></div></li>
+    <li class="tw fut"><div class="d">2026-12-31</div><div class="e">14 項資安自評完成並提報董事會。<span class="lv lvA">A</span></div></li>
+    <li class="tw fut"><div class="d">2027-02<small>日期未定</small></div><div class="e">銀行公會委外研究報告預計送交金管會。<span class="lv lvC">C</span></div></li>
+    <li class="tw fut"><div class="d">2027-03-31</div><div class="e">「預計明年第1季底」；原文沒有寫「前」或「開始」。<span class="lv lvA">A</span></div></li>
+    <li class="tw fut"><div class="d">2027 年</div><div class="e">116 年度金融檢查重點含資安，檢查期程沒寫。<span class="lv lvA">A</span></div></li>
+  </ol>
+  <p class="note">藍點是國外，橘點是台灣，空心是還沒發生。日期來源依序是：EBA 問答、新加坡新聞稿、香港通函本文、香港通函與附件、金管會與銀行公會文件、官員口述與警方記者會的媒體報導。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a><a href="#fn4">4</a><a href="#fn5">5</a><a href="#fn6">6</a><a href="#fn7">7</a><a href="#fn12">12</a><a href="#fn14">14</a><a href="#fn15">15</a><a href="#fn16">16</a></sup></p>
+</section>
+
+<section id="s4">
+  <h2 class="sec">官方說法一次比一次窄；新加坡、香港、歐盟都沒有全面禁用簡訊 OTP</h2>
+  <p class="take">11/30 主委在立法院說「全面」改採生物辨識，同一天銀行局長說「不會一刀切」，12/7 新聞稿只剩非約定轉帳「預計」「逐步」退場。新聞稿是唯一的官方文件，下面把它對七個爭點的處理列在前面，官員口述一律標 C。<sup><a href="#fn1">1</a><a href="#fn11">11</a><a href="#fn14">14</a></sup></p>
+  <div class="rul">
+    <div class="r"><div class="issue">範圍<small>哪些交易、哪些通路</small></div><span class="chip ok">寫了</span><div class="why">網銀與行動銀行的非約定轉帳。<sup><a href="#fn1">1</a></sup></div></div>
+    <div class="r"><div class="issue">日期<small>前、開始，還是 3 月底前</small></div><span class="chip mid">只寫預計</span><div class="why">「預計明年第1季底」，沒寫前或開始。<sup><a href="#fn1">1</a></sup></div></div>
+    <div class="r"><div class="issue">法規依據<small>函令、基準修正或文號</small></div><span class="chip bad">沒寫</span><div class="why">現行規定在公會基準第八條，新聞稿沒說怎麼改。<sup><a href="#fn1">1</a><a href="#fn3">3</a></sup></div></div>
+    <div class="r"><div class="issue">替代驗證<small>改用什麼</small></div><span class="chip mid">只舉例</span><div class="why">「如人臉、指紋等生物辨識」，仍在研議。<sup><a href="#fn1">1</a></sup></div></div>
+    <div class="r"><div class="issue">舊手機<small>沒有智慧型手機的人</small></div><span class="chip mid">官員口述</span><div class="why">新聞稿沒寫；匿名官員對單一媒體說可保留 OTP 加一道實體操作。<sup><a href="#fn1">1</a><a href="#fn10">10</a></sup></div></div>
+    <div class="r"><div class="issue">金額門檻<small>多少錢以上</small></div><span class="chip bad">沒寫</span><div class="why">新聞稿沒有任何金額。<sup><a href="#fn1">1</a></sup></div></div>
+    <div class="r"><div class="issue">保險、證券期貨<small>會不會一起退場</small></div><span class="chip mid">只請盤點</span><div class="why">「已請」盤點 OTP 場景，沒有退場日期。<sup><a href="#fn1">1</a></sup></div></div>
+  </div>
+
+  <h3 class="subh">台灣：主管機關、官員與警方</h3>
+  <div class="cl">
+    <div class="card cc"><div class="top"><span class="lv lvA">A 官方原文</span><b>金管會新聞稿（12/7）</b></div><p>研議提升網銀、行動銀行轉帳驗證強度（如人臉、指紋等生物辨識），預計明年第 1 季底非約定轉帳的簡訊 OTP 逐步退場；請保險、證券期貨業盤點 OTP 場景；業務會報決議資安列為 116 年度金檢重點。<sup><a href="#fn1">1</a></sup></p><p class="chk">核對：金管會官網原文。新聞稿另寫事件起因包括銀行網銀客戶帳戶遭異常轉帳或盜轉、壽險公司電子保單系統遭未經授權存取。</p></div>
+    <div class="card cc"><div class="top"><span class="lv lvC">C 媒體轉述</span><b>金管會主委彭金隆（11/30 立法院）</b></div><p>希望金融機構以後全面不要用 OTP、改用生物特徵辨識，因為 OTP 很容易被攔截；明年第一季全面改採生物辨識取代 OTP「已是確定的目標」，手機能不能配合「會再處理」；公股銀行已率先啟動，中小型銀行需要時間，舊手機的配套會同步研議。<sup><a href="#fn11">11</a><a href="#fn12">12</a><a href="#fn13">13</a></sup></p><p class="chk">三家媒體轉述同一場答詢，立法院紀錄沒找到。12/7 新聞稿沒有「全面」「確定」，只寫非約定轉帳「預計」「逐步」。</p></div>
+    <div class="card cc"><div class="top"><span class="lv lvC">C 媒體轉述</span><b>銀行局長童政彰（11/30）</b></div><p>金管會「參考新加坡作法」，5/18 已函請銀行公會檢討簡訊 OTP 安全強度、是否全面改成生物辨識；公會已委外研究，預計明年 2 月送報告；轉帳、信用卡網購等驗證都會檢討，但「不會一刀切」，採循序漸進、風險分級。<sup><a href="#fn12">12</a><a href="#fn14">14</a></sup></p><p class="chk">5/18 函與公會報告都沒找到。新加坡 2024 年的措施只管已啟用數位 token 客戶的登入，不是全面禁用（見下方）。</p></div>
+    <div class="card cc"><div class="top"><span class="lv lvC">C 媒體轉述</span><b>銀行局長童政彰：人臉辨識能不能擋木馬</b></div><p>簡訊 OTP 在傳送過程中較容易被攔截；轉帳時若要求啟動人臉辨識，即使手機被植入木馬程式，也能強化資金轉出的防護。<sup><a href="#fn14">14</a></sup></p><p class="chk">官員的判斷，沒有附測試或數據。基準把手機端的生物特徵驗證歸為「間接驗證」，並要求出現偽冒風險時加強其他安全設計（見<a href="#s5">第 5 節</a>）。</p></div>
+    <div class="card cc"><div class="top"><span class="lv lvC">C 單一媒體</span><b>匿名金管會官員（12/7 晚）</b></div><p>手機只能收簡訊的人可保留 OTP，但要再加一道驗證，例如在一定時間內按手機音量鍵或搖一搖手機（公會研議中），理由是駭客能遠端操控手機、卻摸不到手機；具體方案由各銀行自行提出，退場不代表一定得換手機。<sup><a href="#fn10">10</a></sup></p><p class="chk">新聞稿沒有這段；只有一家媒體報導，官員沒具名。</p></div>
+    <div class="card cc"><div class="top"><span class="lv lvC">C 媒體轉述</span><b>刑事局（11/26 記者會）</b></div><p>統計至 11/21，18 家銀行、1 家證券商、3 家電子支付機構的客戶被盜轉，受理 100 件、財損 1,742 萬元。手法是偽冒短劇 App 的安裝檔夾帶惡意程式，誘使開啟「無障礙」權限後，1 分鐘內取得簡訊、相機、麥克風等 12 類授權，並在被害人手機刪除 OTP 簡訊。<sup><a href="#fn15">15</a></sup></p><p class="chk">記者會原文沒找到；兩家媒體轉述同一場記者會。</p></div>
+    <div class="card cc"><div class="top"><span class="lv lvC">C 單一媒體</span><b>銀行局（11/26 公布）</b></div><p>8 家銀行通報重大偶發事件，涉及 10 名客戶、金額 182 萬元。<sup><a href="#fn16">16</a></sup></p><p class="chk">口徑是銀行依規定的通報，和警方的民眾報案不同，兩個數字不能相加或相減（見<a href="#s3">第 3 節</a>）。</p></div>
+  </div>
+
+  <h3 class="subh">國外：三地的範圍都比「全面禁用」窄</h3>
+  <div class="tbl-wrap">
+    <table class="ctbl">
+      <thead><tr><th>地區</th><th>管什麼</th><th>期限</th><th>沒有 App 或舊手機的人</th></tr></thead>
+      <tbody>
+        <tr><td><b>台灣</b><br><small>2026-12-07</small></td><td>網銀與行動銀行的非約定轉帳（交易）；保險、證券期貨只盤點</td><td>預計 2027 年第 1 季底</td><td>新聞稿沒寫；匿名官員說可保留 OTP 加實體操作（C）</td></tr>
+        <tr><td><b>新加坡</b><br><small>2024-07-09</small></td><td>已啟用數位 token 客戶的「登入」；新聞稿沒寫轉帳交易</td><td>三個月內</td><td>沒啟用 token 的人被「強烈鼓勵」啟用，新聞稿沒寫停用他們的 OTP</td></tr>
+        <tr><td><b>香港</b><br><small>2025-04-14</small></td><td>有行動銀行 App 的客戶：登入與高風險交易預設用綁定裝置；新綁定、重新綁定要人臉辨識等</td><td>綁定 2025 Q3；預設 2025 Q4</td><td>允許繼續用簡訊 OTP（例如沒有行動銀行 App），但高風險交易要有冷靜期、加強監控</td></tr>
+        <tr><td><b>歐盟</b><br><small>2018-10-05</small></td><td>EBA 問答：簡訊 OTP 可算持有因素，要有防複製措施</td><td>本文抓到的文件沒有退場期限</td><td>答覆本身沒談；提問者的背景說明提到簡訊 OTP 是沒有智慧型手機者的替代方式</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">歐盟支付規則後來的修法現況，官方文件本文沒有抓到，所以只寫 EBA 問答本身。<sup><a href="#fn1">1</a><a href="#fn4">4</a><a href="#fn5">5</a><a href="#fn6">6</a><a href="#fn7">7</a><a href="#fn10">10</a></sup></p>
+
+  <div class="cl">
+    <div class="card cc"><div class="top"><span class="lv lvA">A 官方原文</span><b>新加坡 MAS 與銀行公會 ABS（2024-07-09）</b></div><p>主要零售銀行在 <q>within the next three months</q> 逐步停用「已啟用數位 token 客戶」登入時的 OTP；沒啟用的人只被 <q>strongly encouraged</q> 去啟用。<sup><a href="#fn4">4</a></sup></p>
+      <details class="oq"><summary>原文：MAS 新聞稿第 1 段</summary><q>The Monetary Authority of Singapore (MAS) and The Association of Banks in Singapore (ABS) today announced that major retail banks in Singapore will progressively phase out the use of One-Time Passwords (OTPs) for bank account login by customers who are digital token users within the next three months.</q></details>
+      <p class="chk">核對：新聞稿只寫 login，沒寫轉帳交易。</p></div>
+    <div class="card cc"><div class="top"><span class="lv lvA">A 官方原文</span><b>香港金管局（2025-04-14 通函）</b></div><p>有行動銀行 App 的客戶，登入與高風險交易預設用 <q>a bound device by default</q> 驗證；新綁定、重新綁定要用人臉辨識或 <q>similarly stringent authentication methods rather than relying on SMS OTPs</q>。但 <q>AIs may still allow SMS OTPs to be used for authentication</q>，條件是高風險交易要有冷靜期，讓 <q>customers have time to review and report any unauthorised activity</q>，並加強監控。<sup><a href="#fn5">5</a><a href="#fn6">6</a></sup></p>
+      <details class="oq"><summary>原文：通函附件第 1 頁，第 1a 項</summary><q>AIs should implement arrangements which allow customers with mobile banking Apps to authenticate their logins to Internet banking and high risk transactions through a bound device by default, instead of using SMS OTPs.</q></details>
+      <details class="oq"><summary>原文：通函附件第 1 頁腳註 1，可以保留簡訊 OTP 的情況</summary><q>For instance, (i) where customers have a legitimate need to rely on SMS OTPs (e.g. do not have a mobile banking App); (ii) where customers explicitly opt to use SMS OTPs; and/or (iii) other resilience/contingency considerations.</q></details>
+      <p class="chk">香港另說，2024 年底起卡片網購預設用綁定裝置後，發卡銀行詐騙率 <q>a nearly 80% reduction in fraud rates</q>。這是監理機關自述、針對卡片網購，不是網銀轉帳，也不是針對手機木馬。</p></div>
+    <div class="card cc"><div class="top"><span class="lv lvA">A 官方原文</span><b>歐洲銀行管理局 EBA（問答 2018_4039）</b></div><p>EBA 的答覆是 <q>a one-time password sent via SMS would constitute a possession element</q>，但要符合防複製的要求；被「持有」的是門號對應的 SIM 卡，不是簡訊本身。<sup><a href="#fn7">7</a></sup></p>
+      <details class="oq"><summary>原文：EBA 問答 2018_4039，Final answer 第 2 段</summary><q>The possession element would not be the SMS itself, but rather, typically, the SIM-card associated with the respective mobile number.</q></details>
+      <p class="chk">EBA 頁面另註明，問答是對當時規定的解釋，法規修改後不一定會更新。</p></div>
+  </div>
+</section>
+
+<section id="s5">
+  <h2 class="sec">受影響的是非約定轉帳；要不要換手機、改用哪種驗證，要等基準修正或各銀行公告</h2>
+  <p class="take">新聞稿沒有寫民眾要做什麼，也沒有寫銀行要在哪一天前改好。下面只寫文件看得到的：哪一種轉帳受影響、現行規範在哪、基準怎麼排各種驗證方式、銀行端被要求做什麼。<sup><a href="#fn1">1</a></sup></p>
+
+  <h3 class="subh">民眾：影響的是「轉給沒約定過的帳號」</h3>
+  <p class="take">新聞稿點名的只有網銀與行動銀行的非約定轉帳。約定轉帳和同一統一編號帳戶間轉帳，基準本來就只要求低信賴等級以上、知識詢問或固定密碼，沒有要求 OTP。信用卡網購、扣款約定等，銀行局長口頭說會檢討，新聞稿沒寫。<sup><a href="#fn1">1</a><a href="#fn3">3</a><a href="#fn14">14</a></sup></p>
+  <details class="oq"><summary>原文：基準第八條第二款第（五）目，約轉交易（PDF 第 12 頁）</summary><q>約轉交易應採用低信賴等級以上、知識詢問或固定密碼等任一安 全設計進行身分確認</q></details>
+  <p class="take">舊手機、只能收簡訊的人怎麼辦，新聞稿沒寫。目前唯一的說法是 12/7 晚一位匿名官員對單一媒體說：可保留簡訊 OTP，但轉帳時要在一定時間內按音量鍵或搖手機，方案由各銀行自行提出（C）。換不換手機，要看各銀行之後的公告，不是金管會文件已經決定的事。<sup><a href="#fn1">1</a><a href="#fn10">10</a></sup></p>
+
+  <h3 class="subh">規範：簡訊 OTP 寫在公會基準第八條，退場要改基準或另發函令</h3>
+  <p class="take">簡訊 OTP 現在是基準第八條明文列出的選項，而且不只用在非約定轉帳。要讓它退場，基準條文要修，或由金管會另以函令要求；新聞稿沒說走哪一條。12/7 從銀行公會網站取得的基準仍是 115/1/7 版，非約定轉帳條文照舊列著簡訊 OTP。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a><a href="#fn3">3</a></sup></p>
+  <p class="take">基準其實早就寫到簡訊 OTP 的弱點：用簡訊 OTP 做非約定轉帳時，考量手機可能被植入惡意程式竊取 OTP，銀行要加強防護機制，例如交易密碼驗證、設備指定、推播確認、遞延交易、降低額度、語音 OTP、SIM 卡認證，並留存評估紀錄。<sup><a href="#fn3">3</a></sup></p>
+  <details class="oq"><summary>原文：基準第八條第二款第（六）目第 5 子目（2）（PDF 第 13 頁）</summary><q>考量客戶交易使用之電腦或行動裝置，可能遭植入惡意 程式竊取OTP 等身分核驗資訊或機敏資訊，應加強防護 機制(如交易密碼驗證、設備指定、推播確認、遞延交易 並可偵測阻擋、降低額度、OTP 綁交易、語音OTP、SIM 卡 認證、錄影存證、雙向簡訊並可辨識來源電話、採用非交 易設備確認交易內容或依金融機構風險評估至少具相同 安全強度之安全機制)，並應留存評估紀錄及核決層級)。</q></details>
+
+  <h3 class="subh">驗證方式：基準怎麼排，生物辨識在哪裡</h3>
+  <p class="take">非約定轉帳的條文寫「中信賴等級以上、簡訊 OTP 或軟體 OTP」任一，意思是簡訊 OTP 和軟體 OTP 雖然只有低信賴等級，是被條文點名放行的。推播 OTP、語音 OTP、金融 Fast ID 都已經是中信賴等級。基準附錄四的彙總表列了 12 類安全設計，沒有一類叫「生物辨識」或「人臉辨識」；生物特徵出現在「兩項以上技術」的其中一項，以及金融 Fast ID 的裝置綁定裡。<sup><a href="#fn3">3</a></sup></p>
+  <div class="tbl-wrap">
+    <table class="ctbl">
+      <thead><tr><th>安全設計</th><th>信賴等級</th><th>非約定轉帳能不能用</th></tr></thead>
+      <tbody>
+        <tr><td><b>簡訊 OTP</b></td><td>低（LoA2）</td><td>可，條文明文列出</td></tr>
+        <tr><td><b>軟體 OTP</b></td><td>低（LoA2）</td><td>可，條文明文列出</td></tr>
+        <tr><td><b>推播 OTP</b></td><td>中（LoA3）</td><td>可，屬中信賴等級以上</td></tr>
+        <tr><td><b>語音 OTP</b></td><td>中（LoA3）</td><td>可，屬中信賴等級以上</td></tr>
+        <tr><td><b>金融 Fast ID</b><br><small>FIDO 金鑰＋裝置綁定生物特徵</small></td><td>中（LoA3）</td><td>可，排除名單只有自然人憑證、工商憑證、軟體憑證、視訊會議</td></tr>
+        <tr><td><b>行動自然人憑證</b></td><td>低（LoA2）</td><td>排除（自然人憑證類）</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">信賴等級取自基準附錄四彙總表的一般情形；數位存款帳戶、信用卡等特定情境另有較低的等級。<sup><a href="#fn3">3</a></sup></p>
+  <details class="oq"><summary>原文：基準附錄三評估範例的註記（PDF 第 73 頁）</summary><q>經依據ISO 29115 原則評估後，推播OTP 及語音OTP 為中信賴等級；簡訊OTP 及軟體OTP 為低信賴 等級。</q></details>
+  <details class="oq"><summary>原文：基準附錄三範例三十六「以金融 Fast ID 為例」，信物交付（PDF 第 113 頁）</summary><q>信物交付：客戶於同一設備且同一連線階段下完成身分核驗 後，於在裝置內進行生物特徵設定或綁定，並產生FIDO 金鑰 對，私鑰妥善儲存於客戶裝置內，公鑰儲存於FIDO 伺服器。</q></details>
+
+  <p class="take">手機上的指紋、臉部解鎖屬於基準說的「間接驗證」：由客戶的手機驗證，金融機構只讀結果。基準要求銀行事先評估有效性、告知風險、提供關閉管道，機制出現偽冒風險時要加強其他安全設計。官員說人臉辨識即使手機中木馬也能強化防護，是沒有附數據的判斷（C）；基準的寫法則是間接驗證本身也可能出現偽冒風險。兩者並列，本文不下結論。<sup><a href="#fn3">3</a><a href="#fn14">14</a></sup></p>
+  <details class="oq"><summary>原文：基準附錄五「兩項以上技術」，間接驗證生物特徵（PDF 第 124 頁）</summary><q>採用間接驗證生物特徵技術者 ，應事先評估客戶身分 驗證機制之有效性 ，善盡告知客戶使用上之風險 ，並 提供間接驗證機制關閉管道 ；若該機制出現偽冒風險 時，應加強其他安全設計(如交易密碼驗證、設備指 定 、推播確認 、遞延交易並可偵測阻擋 、降低額度 、 OTP 綁交易 、語音 OTP 、SIM 卡認證 、錄影存證 、雙 向簡訊並可辨識來源電話 、採用非交易設備確認交易 內容或依金融機構風險評估至少具相同安全強度之 安全機制，並應留存評估紀錄及核決層級)。</q></details>
+  <p class="take">對照香港：香港通函說的「人臉辨識」，特別定義為拿客戶臉部影像和銀行留存紀錄或身分證件比對，不是靠客戶手機自己的臉部辨識功能，而且只用在新綁定、重新綁定裝置時。台灣新聞稿的「如人臉、指紋等生物辨識」沒有這樣的定義。<sup><a href="#fn1">1</a><a href="#fn5">5</a></sup></p>
+  <details class="oq"><summary>原文：香港通函附件第 2 頁腳註 3</summary><q>For the purpose of this circular, “facial recognition” refers to verifying a customer’s facial image against the AI’s records or the customer’s identity document, rather than relying on the facial recognition feature of the customer’s own device.</q></details>
+
+  <h3 class="subh">銀行端：年底自評、明年金檢</h3>
+  <p class="take">新聞稿對金融機構的要求是：年底前完成 14 項自評並提報董事會，優先檢視對外且接觸客戶個資或資金的系統；資安列為 116 年度金融檢查重點；金管會督導金融資安資訊分享與分析中心（F-ISAC）研議把聯防範圍擴大到金融業的關鍵供應商。新聞稿沒有說 OTP 會不會列進金檢項目。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></p>
+
+  <h3 class="subh">民眾現在能做的：警方的提醒</h3>
+  <p class="take">警方在 11/26 記者會提醒：不要從官方應用程式商店以外的網站、連結或群組下載 App；不要依對方教學替來源不明的 App 開啟「無障礙」或「協助工具」權限；檢查手機「設定」裡的無障礙項目，有沒有不明 App 已被開啟。這是警方說法經媒體轉述。<span class="lv lvC">C</span><sup><a href="#fn15">15</a></sup></p>
+  <p class="note">本文不點名個別銀行、金控、壽險或證券公司，也不討論股價。</p>
+</section>
+
+<section id="s6">
+  <h2 class="sec">下一個驗證點：2 月的公會報告，和基準第八條有沒有改</h2>
+  <p class="take">「預計第 1 季底」要變成規定，至少要看到一份修正後的基準或金管會函令。到 12/7 為止沒有看到。下面每一列寫：哪一天、看哪份文件、看到什麼代表本文的判斷要改。<sup><a href="#fn1">1</a><a href="#fn3">3</a></sup></p>
+  <div class="nx">
+    <div class="nr"><div class="d">2026-12-08</div><div class="t">保險局要求某壽險公司提出書面報告，並請保險公會盤點網路投保等身分驗證流程（C）。報告或盤點結果若公布，保險業的 OTP 路線才有具體內容。<sup><a href="#fn16">16</a></sup></div></div>
+    <div class="nr"><div class="d">2026-12-31</div><div class="t">14 項自評完成並提報董事會。看金管會會不會公布彙總、自評裡有沒有 OTP 驗證。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></div></div>
+    <div class="nr"><div class="d u">2027 年 2 月</div><div class="t">銀行公會委外報告送金管會（官員口述，日期未定）。若報告建議分階段、風險分級，並在低額度保留簡訊 OTP，「退場」會變成「限縮」。<sup><a href="#fn14">14</a></sup></div></div>
+    <div class="nr"><div class="d u">日期未定</div><div class="t">銀行公會網站「重要規範」的基準有沒有新版本、第八條非約定轉帳條文有沒有刪掉「簡訊 OTP 或軟體 OTP」；或金管會另發函令。看到修正＝退場有了規範依據；3/31 過了仍沒有，「預計」就沒有兌現。過去公會通過到金管會洽悉的中位數是 83 天。<span class="rj">研究者推算</span><sup><a href="#fn3">3</a></sup></div></div>
+    <div class="nr"><div class="d">2027-03-31</div><div class="t">預計的第 1 季底。看各銀行的實際公告與 App 更新說明，以及金管會怎麼說明是「完成」還是「開始」。<sup><a href="#fn1">1</a></sup></div></div>
+    <div class="nr"><div class="d u">2027 年</div><div class="t">116 年度金融檢查。看檢查期程公布時，有沒有把 OTP 驗證列為檢查項目。<sup><a href="#fn1">1</a></sup></div></div>
+  </div>
+  <div class="miss">
+    <h3>這篇沒涵蓋的</h3>
+    <ul>
+      <li>金管會 5/18 函銀行公會的原文，以及公會委外研究報告：都沒找到，只有官員口述。</li>
+      <li>立法院 11/30 財委會的逐字紀錄：沒抓到，官員說法全部來自媒體轉述。</li>
+      <li>警政署 165 打詐儀錶板的官方原文，以及 2021～2023 年的數字：沒找到，儀錶板自 2024 年 8 月才開始統計。</li>
+      <li>非約定轉帳占全部網銀轉帳的筆數與金額、不支援生物辨識的手機與用戶人數：沒有找到官方統計。</li>
+      <li>農漁會信用部、郵局、電子支付機構是否適用：新聞稿沒有列適用機構。</li>
+      <li>歐盟支付服務規則的修法現況：官方文件沒抓到，所以只寫 2018 年的 EBA 問答。</li>
+      <li>基準裡其他用到簡訊 OTP 的條文：本文只點出第八條幾處，沒有逐條對照。</li>
+    </ul>
+  </div>
+
+  <div class="related">
+    <h3>相關議題<small>這篇沒展開、值得再追的問題；之後做成解析會在這裡加連結</small></h3>
+    <ol>
+      <li><span class="rq">新加坡停用登入 OTP 之後，網路釣魚詐騙的損失有沒有下降？</span><span class="rw">檢驗去 OTP 有沒有效；這篇只有香港卡片網購降近 80% 的自述。</span></li>
+      <li><span class="rq">除了非約定轉帳，簡訊 OTP 在銀行公會基準裡還用在哪些交易，退場後缺口有多大？</span><span class="rw">新聞稿只點非約定轉帳；其他交易仍靠簡訊，退場範圍就比標題窄。</span></li>
+      <li><span class="rq">金管會 6 月的後量子遷移指引，和這次要金融業盤點密碼資產的說法，是同一套要求嗎？</span><span class="rw">連到本站 12/6 的 AI 密碼警告；若是同一套，兩條時程要合併看。</span></li>
+      <li><span class="rq">帳戶被盜轉後，客戶最後能不能拿回錢？金融消費評議中心怎麼處理這類爭議？</span><span class="rw">這篇只談預防；實際影響民眾的是損失由誰承擔。</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="sources">
+  <h2 class="sec">來源與核對</h2>
+  <p class="trial"><b>這篇怎麼寫的：</b>金管會新聞稿、銀行公會基準，以及新加坡、香港、歐盟的官方文件都回原文核對，文中的原文句逐字比對過。官員在立法院與對媒體的說法、警方數字，官方原文沒找到，一律標 C。天數、倍數、降幅是本文照原文日期與數字推算。</p>
+  <div class="card srcbar" role="img" aria-label="註腳 18 則：官方原文 7 則、單一媒體或媒體轉述 11 則">
+    <div class="track">
+      <i class="a" style="width:38.9%">官方原文 7</i><i class="c" style="width:61.1%">媒體 11</i>
+    </div>
+    <div class="keyl">
+      <span><i style="background:var(--ok)"></i>A 當事機關原文：7 則</span>
+      <span><i style="background:var(--mid)"></i>C 單一媒體或媒體轉述：11 則</span>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>7 則</b><span>官方原文：台灣 3、國外 4</span></div>
+    <div class="stat"><b>16 次</b><span>基準封面列的歷次洽悉</span></div>
+    <div class="stat"><b>0 個</b><span>新聞稿裡的函令或文號</span></div>
+    <div class="stat"><b>114 天</b><span>新聞稿到預計第 1 季底</span></div>
+  </div>
+  <div class="card fn">
+    <ol>
+      <li id="fn1"><span class="lv lvA">A</span>金管會新聞稿〈因應近期金融資安事件，金管會督促業者加速檢視防護並加快應變步調〉，2026-12-07（編號 202612070004），<a href="https://www.fsc.gov.tw/ch/home.jsp?id=96&amp;parentpath=0,2&amp;mcustomize=news_view.jsp&amp;dataserno=202612070004&amp;dtable=News">fsc.gov.tw 新聞稿</a>。「沒寫」各項是本文核對新聞稿全文的結果。</li>
+      <li id="fn2"><span class="lv lvA">A</span>金管會新聞稿〈金管會提列「金融業資安防護強化措施」，要求金融機構年底前完成自評後提報董事會審議〉，2026-11-26（編號 202611260005），<a href="https://www.fsc.gov.tw/ch/home.jsp?id=96&amp;parentpath=0&amp;mcustomize=news_view.jsp&amp;dataserno=202611260005&amp;dtable=News">fsc.gov.tw 新聞稿</a>。</li>
+      <li id="fn3"><span class="lv lvA">A</span>中華民國銀行商業同業公會全國聯合會《金融機構辦理電子銀行業務安全控管作業基準》含附錄，1150107 版（金管會 2026-01-07 金管銀國字第 1140223782 號函修正後洽悉，PDF 160 頁），<a href="https://www.ba.org.tw/memberStandard/DownloadFile?intId=247835&amp;downName=.pdf">ba.org.tw 下載</a>；入口頁 <a href="https://www.ba.org.tw/memberStandard/details?id=79">ba.org.tw 重要規範</a>。2026-12-07 取得。修正間隔天數依封面歷次日期推算。</li>
+      <li id="fn4"><span class="lv lvA">A</span>新加坡金融管理局（MAS）與新加坡銀行公會（ABS）聯合新聞稿 Banks in Singapore to Strengthen Resilience Against Phishing Scams，2024-07-09，<a href="https://www.mas.gov.sg/news/media-releases/2024/banks-in-singapore-to-strengthen-resilience-against-phishing-scams">mas.gov.sg</a>。</li>
+      <li id="fn5"><span class="lv lvA">A</span>香港金融管理局通函附件 New Anti-Digital Fraud Measures: “E-Banking Security ABC”（各項措施與實施期限），2025-04-14，<a href="https://brdr.hkma.gov.hk/eng/doc-ldg/docId/getPdf/20250411-3-EN/20250411-3-EN.pdf">brdr.hkma.gov.hk 附件 PDF</a>。</li>
+      <li id="fn6"><span class="lv lvA">A</span>香港金融管理局致所有認可機構通函 New Anti-Digital Fraud Measures: “E-Banking Security ABC”，2025-04-14，<a href="https://brdr.hkma.gov.hk/eng/doc-ldg/docId/getPdf/20250411-1-EN/20250411-1-EN.pdf">brdr.hkma.gov.hk 通函 PDF</a>。卡片網購詐騙率降近 80% 為監理機關自述。</li>
+      <li id="fn7"><span class="lv lvA">A</span>歐洲銀行管理局（EBA）Single Rulebook Q&amp;A 2018_4039，Qualification of SMS OTP as an authentication factor，2018-10-05 定稿，<a href="https://www.eba.europa.eu/single-rule-book-qa/qna/view/publicId/2018_4039">eba.europa.eu</a>。</li>
+      <li id="fn8"><span class="lv lvC">C</span>鉅亨網〈迎戰AI駭客 金管會：非約定轉帳簡訊OTP明年Q1退場 資安將列金檢重點〉，2026-12-07 18:14，<a href="https://news.cnyes.com/news/id/6683014">cnyes.com</a>。</li>
+      <li id="fn9"><span class="lv lvC">C</span>聯合報〈金管會：業者14項資安自評先從四大面向補破口 OTP明年首季底開始退場〉，2026-12-07 19:24，<a href="https://udn.com/news/story/7239/9925614">udn.com</a>。</li>
+      <li id="fn10"><span class="lv lvC">C</span>經濟日報〈OTP退場 網銀轉帳要換手機嗎？金管會揭解方〉，2026-12-07 20:16，<a href="https://udn.com/news/story/7239/9925717">udn.com</a>。匿名官員說法，單一媒體。</li>
+      <li id="fn11"><span class="lv lvC">C</span>聯合報，主委彭金隆 11/30 立法院財委會答詢，2026-11-30，<a href="https://udn.com/news/story/7239/9910419">udn.com</a>。與 [12]、[13] 轉述同一場答詢。</li>
+      <li id="fn12"><span class="lv lvC">C</span>風傳媒，主委彭金隆、銀行局長童政彰 11/30 立法院答詢，2026-11-30，<a href="https://www.storm.mg/article/11186288">storm.mg</a>。5/18 函請公會檢討的日期出自這篇的官員說法。</li>
+      <li id="fn13"><span class="lv lvC">C</span>Yahoo 新聞，財委會 11/30 答詢報導，2026-11-30，<a href="https://tw.news.yahoo.com/%E8%B2%A1%E5%A7%94%E6%9C%83%E4%BA%A4%E9%8B%922-%E5%AE%88%E4%BD%8F%E8%8D%B7%E5%8C%85-%E9%98%B2%E6%9C%A8%E9%A6%AC%E6%94%94%E6%88%AA%E7%B0%A1%E8%A8%8A%E7%9B%9C%E8%BD%89%E5%AD%98%E6%AC%BE-%E9%87%91%E7%AE%A1%E6%9C%83%E6%8B%8D%E6%9D%BF-%E6%98%8E%E5%B9%B4%E8%B3%87%E5%AE%89%E7%B5%95%E5%B0%8D%E6%98%AF%E9%87%91%E6%AA%A2%E9%87%8D%E9%BB%9E-113000082.html">tw.news.yahoo.com</a>。</li>
+      <li id="fn14"><span class="lv lvC">C</span>經濟日報〈簡訊 OTP 將退場？金管會研議網銀轉帳改人臉辨識 明年2月報告出爐〉，2026-12-01，<a href="https://money.udn.com/money/story/5613/9911848">money.udn.com</a>。銀行局長童政彰 11/30 說法。</li>
+      <li id="fn15"><span class="lv lvC">C</span>聯合報，刑事局 11/26 記者會（盜轉統計、手法與提醒），2026-11-26，<a href="https://udn.com/news/story/7315/9903173">udn.com</a>。</li>
+      <li id="fn16"><span class="lv lvC">C</span>壹蘋新聞網，網銀盜轉與銀行局通報數字、保險局 12/8 書面報告期限，2026-12-04，<a href="https://news.nextapple.com/finance/20261204/F54DF101927B28176D6E4EC1ADB9002E">nextapple.com</a>。</li>
+      <li id="fn17"><span class="lv lvC">C</span>今周刊，轉述警政署 165 打詐儀錶板 2025 年詐騙數字，2026-01-06，<a href="https://www.businesstoday.com.tw/article/category/183027/post/202601060042/">businesstoday.com.tw</a>。</li>
+      <li id="fn18"><span class="lv lvC">C</span>中央社，內政部說明打詐成效（每日平均受理件數與財損），2026-03-19，<a href="https://www.cna.com.tw/news/aipl/202603190278.aspx">cna.com.tw</a>。</li>
+    </ol>
+  </div>
+  <p class="foot">官方文件以原文為準；媒體報導只做短述並附連結，官員口述在官方原文出現前都標 C。本文不點名個別金融機構，不討論股價。這頁是資訊整理，不是投資建議。</p>
+</section>
+
+</div>
+</body>
+</html>
