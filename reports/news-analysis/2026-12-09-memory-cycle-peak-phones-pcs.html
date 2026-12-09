@@ -1,0 +1,1039 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>記憶體漲價循環到頂了嗎</title>
+<style>
+:root{
+  --bg:#f5f6f8; --card:#ffffff; --ink:#1b2230; --muted:#5a6577; --line:#dfe3ea; --soft:#eef1f5;
+  --acc:#1a5fd0; --acc-bg:#e1ecfd;
+  --tw:#c2410c; --tw-bg:#fdecdb;
+  --ok:#14804a; --ok-bg:#dcf3e6;
+  --mid:#a86b00; --mid-bg:#fbefd4;
+  --bad:#c0392b; --bad-bg:#fbe3df;
+  --b-net:#1a5fd0; --b-add:#8fb3ef; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#1a5fd0; --s-new:#c2410c;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+    --acc:#86b4ff; --acc-bg:#172a4b;
+    --tw:#ffa06b; --tw-bg:#3e2815;
+    --ok:#4cc586; --ok-bg:#12341f;
+    --mid:#e8ab3c; --mid-bg:#3a2c0c;
+    --bad:#ff7b6e; --bad-bg:#3d1a16;
+    --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+    --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+  --acc:#86b4ff; --acc-bg:#172a4b;
+  --tw:#ffa06b; --tw-bg:#3e2815;
+  --ok:#4cc586; --ok-bg:#12341f;
+  --mid:#e8ab3c; --mid-bg:#3a2c0c;
+  --bad:#ff7b6e; --bad-bg:#3d1a16;
+  --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;overflow-wrap:anywhere}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 64px}
+h1,h2,h3,h4,p{margin:0}
+sup{font-size:.7em;line-height:0}
+sup a{color:var(--acc);text-decoration:none;padding:0 1px}
+sup a + a::before{content:",";color:var(--muted);padding-right:1px}
+.kicker{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.03em}
+h1{font-size:clamp(23px,3.3vw,33px);line-height:1.32;margin-top:4px}
+.trial{margin-top:12px;font-size:14px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
+.trial b{color:var(--ink)}
+.three{margin-top:16px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.three h2{font-size:17px}
+.three ol{margin:8px 0 0;padding-left:1.4em;display:grid;gap:8px;font-size:16px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:14px;align-items:center;font-size:13px;color:var(--muted)}
+.lv{display:inline-flex;align-items:center;font-size:12px;font-weight:700;border-radius:6px;padding:0 7px;line-height:1.7;white-space:nowrap}
+.lvA{color:var(--ok);background:var(--ok-bg)}
+.lvB{color:var(--acc);background:var(--acc-bg)}
+.lvC{color:var(--mid);background:var(--mid-bg)}
+.lvU{color:var(--tw);background:var(--tw-bg)}
+.rj{background:var(--mid-bg);border-radius:4px;padding:0 4px;font-size:.92em;white-space:nowrap}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.toc a{font-size:13.5px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:3px 11px}
+
+section{margin-top:42px}
+h2.sec{font-size:clamp(20px,2.4vw,24px);line-height:1.35}
+.take{margin-top:8px;font-size:16px;max-width:54em}
+.note{margin-top:10px;font-size:13.5px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+
+/* 進度 */
+.ladder{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.ladder li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 10px 12px;font-size:13px;line-height:1.5}
+.ladder li b{display:block;font-size:14.5px;line-height:1.35;margin-bottom:3px}
+.ladder li span{color:var(--muted)}
+.ladder li.done{border-top:5px solid var(--ok)}
+.ladder li.now{border:2px solid var(--tw);border-top-width:5px;background:var(--tw-bg)}
+.ladder li.now::before{content:"現在在這";position:absolute;top:-13px;left:8px;background:var(--tw);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:0 8px;line-height:1.8}
+.ladder li.next{border-top:5px dashed var(--line)}
+
+/* 稅率比較 */
+.rates{margin-top:16px;padding:14px 16px}
+.rr{display:grid;grid-template-columns:92px minmax(0,1fr) 128px;gap:10px;align-items:center;padding:4px 0}
+.rr .nm{font-size:14.5px;font-weight:700;text-align:right}
+.rr.tw .nm{color:var(--tw)}
+.rr .tr{position:relative;height:24px;background:var(--soft);border-radius:6px;overflow:hidden}
+.rr .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.rr .tr i.net{background:var(--b-net)}
+.rr .tr i.add{background:var(--b-add)}
+.rr .tr i.oth{background:var(--b-oth)}
+.rr.tw .tr{outline:2px solid var(--tw);outline-offset:1px}
+.rr .v{font-size:14px;line-height:1.35}
+.rr .v b{font-size:15.5px}
+.rr .v small{display:block;color:var(--muted);font-size:12px}
+.rkey{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13.5px}
+.rkey span{display:inline-flex;align-items:center;gap:6px}
+.rkey i{width:14px;height:12px;border-radius:3px;display:inline-block}
+
+/* 不疊加的算法 */
+.stk{margin-top:16px;padding:14px 16px;display:grid;gap:10px}
+.sr{display:grid;grid-template-columns:150px minmax(0,1fr) 58px;gap:10px;align-items:center}
+.sr .nm{font-size:14px;line-height:1.4;font-weight:700}
+.sr .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.sr .bar{display:flex;height:30px;border-radius:6px;overflow:hidden;background:var(--soft)}
+.sr .bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;min-width:0}
+.sr .bar .mfn{background:var(--s-mfn)}
+.sr .bar .old{background:var(--s-old)}
+.sr .bar .new{background:var(--s-new)}
+.sr .tot{font-size:18px;font-weight:800;text-align:right}
+
+/* 時間線 */
+.tl{list-style:none;margin:16px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:131px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl li{position:relative;display:grid;grid-template-columns:118px minmax(0,1fr);gap:28px;padding:6px 0}
+.tl li::before{content:"";position:absolute;left:126px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--muted)}
+.tl li.us::before{border-color:var(--acc);background:var(--acc)}
+.tl li.tw::before{border-color:var(--tw);background:var(--tw)}
+.tl li.fut::before{border-style:dashed;background:var(--card)}
+.tl li.big::before{width:16px;height:16px;left:124px;top:12px;border-color:var(--tw);background:var(--tw);box-shadow:0 0 0 4px var(--tw-bg)}
+.tl .d{font-size:14px;font-weight:700;text-align:right;line-height:1.5;padding-top:4px}
+.tl .d small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.tl .e{font-size:15px;line-height:1.6;padding-top:3px}
+.tl .e .lv{margin-left:6px;vertical-align:1px}
+
+/* 豁免三欄 */
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.gc{padding:14px 16px;border-top:5px solid var(--c)}
+.gc h3{font-size:16px;color:var(--c);line-height:1.4}
+.gc p.sub{font-size:13px;color:var(--muted);margin-top:2px}
+.gc ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.gc li{font-size:14px;line-height:1.55;padding-left:12px;border-left:3px solid var(--line)}
+.gc li small{color:var(--muted)}
+.gok{--c:var(--ok)} .g232{--c:var(--acc)} .gno{--c:var(--bad)}
+.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.cnt div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.cnt b{display:block;font-size:22px;line-height:1.2}
+.cnt span{font-size:13px;color:var(--muted)}
+
+/* 標題對原文 */
+.vs{display:grid;gap:10px;margin-top:16px}
+.vr{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+.vr .h{background:var(--soft);padding:12px 14px;font-size:15px;font-weight:700;line-height:1.5}
+.vr .h small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.vr .o{padding:12px 16px;font-size:14.5px;line-height:1.65}
+.vr .o small{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+.vr .o q{font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;color:var(--muted);quotes:"“" "”"}
+
+/* 官方說法 */
+.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.cc{padding:12px 16px}
+.cc .top{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.cc p{font-size:14.5px;line-height:1.65}
+.cc p.chk{font-size:13px;color:var(--muted);margin-top:6px}
+
+/* 接下來 */
+.nx{display:grid;gap:8px;margin-top:16px}
+.nr{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.nr .d{font-weight:700;font-size:14.5px}
+.nr .d.u{color:var(--muted)}
+.nr .t{font-size:14.5px;line-height:1.6}
+.miss{margin-top:16px;background:var(--soft);border:1px dashed var(--muted);border-radius:12px;padding:12px 16px}
+.miss h3{font-size:15.5px}
+.miss ul{margin:6px 0 0;padding-left:1.2em;font-size:14.5px;display:grid;gap:4px}
+
+/* 來源 */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.stat b{display:block;font-size:clamp(19px,5vw,23px);line-height:1.25;white-space:nowrap}
+.stat span{display:block;font-size:13px;color:var(--muted)}
+.fn{margin-top:16px;padding:12px 16px}
+.fn ol{margin:0;padding-left:1.8em;display:grid;gap:7px;font-size:13.5px;line-height:1.6}
+.fn li .lv{margin-right:4px}
+.fn a{color:var(--acc);word-break:break-all}
+.foot{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.7}
+
+/* 新增：先搞懂背景與 17 項產品舉例 */
+.subh{margin-top:22px;font-size:16.5px;line-height:1.4}
+.bg-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.bgc{padding:14px 16px;display:grid;gap:8px;align-content:start}
+.bgc h3{font-size:16px;line-height:1.4}
+.bgc p{font-size:14.5px;line-height:1.65}
+.bgc ul{margin:0;padding-left:1.2em;display:grid;gap:5px;font-size:14px;line-height:1.55}
+.myth{margin-top:14px;background:var(--tw-bg);border:1px solid var(--tw);border-radius:12px;padding:12px 16px;font-size:14.5px;line-height:1.65}
+.myth h3{font-size:15.5px;color:var(--tw);margin-bottom:4px}
+.myth ul{margin:4px 0 0;padding-left:1.25em;display:grid;gap:5px}
+
+.tbl-wrap{margin-top:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.ctbl,.ptbl{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.55}
+.ctbl{min-width:540px}
+.ptbl{min-width:760px}
+.ctbl th,.ctbl td,.ptbl th,.ptbl td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ctbl thead th,.ptbl thead th{background:var(--soft);font-size:13px;font-weight:700;white-space:nowrap}
+.ctbl tbody tr:last-child td,.ptbl tbody tr:last-child td{border-bottom:none}
+.ptbl th.num,.ptbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ptbl td.num b{font-size:14.5px}
+.ptbl tr.grp td{background:var(--soft);font-weight:700;font-size:13.5px;color:var(--ink);padding:7px 11px}
+.ptbl .code{display:block;font-size:12px;color:var(--muted);font-family:Consolas,"Cascadia Mono",monospace}
+.ptbl .subv{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
+.ptbl .hi{color:var(--tw)}
+.ptbl .ok{color:var(--ok)}
+.ptbl .bad{color:var(--bad)}
+
+.chain{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.chain li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;box-shadow:var(--shadow)}
+.chain li .step{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.chain li .num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;flex-shrink:0}
+.chain li.now-step{border:2px solid var(--tw);background:var(--tw-bg)}
+.chain li.now-step .num{background:var(--tw)}
+.chain li b{display:block;font-size:15px;line-height:1.4;margin-bottom:4px}
+.chain li .src{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:12px;color:var(--muted)}
+
+.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.gloss div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.6}
+.gloss b{display:block;font-size:14.5px;margin-bottom:2px}
+
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.fc{padding:12px 14px;border-top:4px solid var(--c)}
+.fc h3{font-size:15px;color:var(--c);line-height:1.35}
+.fc p{font-size:13.5px;line-height:1.6;margin-top:5px}
+.fc .eq{margin-top:6px;background:var(--soft);border-radius:8px;padding:6px 9px;font-size:13px;font-weight:700}
+.f-now{--c:var(--s-old)} .f-prop{--c:var(--tw)} .f-alt{--c:var(--bad)}
+
+.assume{margin-top:14px;background:var(--mid-bg);border:1px dashed var(--mid);border-radius:12px;padding:11px 15px;font-size:14px;line-height:1.65}
+.assume b{color:var(--ink)}
+
+.pchart{margin-top:16px;padding:14px 16px;display:grid;gap:14px}
+.pr{display:grid;grid-template-columns:168px minmax(0,1fr);gap:12px;align-items:center}
+.pr .pn{font-size:14px;font-weight:700;line-height:1.4}
+.pr .pn small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.pr .bars{display:grid;gap:5px}
+.pr .br{display:grid;grid-template-columns:56px minmax(0,1fr) 48px;gap:8px;align-items:center;font-size:12.5px}
+.pr .br .lb{color:var(--muted);text-align:right;white-space:nowrap}
+.pr .br .tr{height:16px;background:var(--soft);border-radius:5px;overflow:hidden;position:relative}
+.pr .br .tr i{display:block;height:100%;border-radius:5px}
+.pr .br .tr i.c-now{background:var(--s-old)}
+.pr .br .tr i.c-prop{background:var(--s-new)}
+.pr .br .tr i.c-alt{background:var(--bad)}
+.pr .br .tr i.c-zero{background:var(--ok);min-width:4px}
+.pr .br .val{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll-hint{font-size:12.5px;color:var(--muted);margin-top:12px}
+
+@media (max-width:900px){
+  .ladder{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}
+  .g3,.cnt,.bg-cards,.chain,.f3{grid-template-columns:minmax(0,1fr)}
+  .cl,.gloss{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .ladder{grid-template-columns:minmax(0,1fr);row-gap:14px}
+  .ladder li.now{margin-top:6px}
+  .rr{grid-template-columns:64px minmax(0,1fr) 96px;gap:8px}
+  .rr .nm{font-size:13.5px}
+  .rr .v{font-size:13px}
+  .sr{grid-template-columns:minmax(0,1fr) 52px;row-gap:4px}
+  .sr .nm{grid-column:1 / -1}
+  .pr{grid-template-columns:minmax(0,1fr);gap:6px}
+  .pr .br{grid-template-columns:50px minmax(0,1fr) 46px;gap:6px}
+  .tl::before{left:7px}
+  .tl li{grid-template-columns:minmax(0,1fr);gap:2px;padding:6px 0 6px 28px}
+  .tl li::before{left:2px}
+  .tl li.big::before{left:0}
+  .tl .d{text-align:left}
+  .vr{grid-template-columns:minmax(0,1fr)}
+  .nr{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+/* ===== 共用追加樣式（301 那篇沒有、之後每篇都用）。init_template.py 會把這個檔併進 template\head.html ===== */
+
+/* 長引文自己一行 */
+.qline{display:block;margin-top:6px;font-family:Consolas,"Cascadia Mono",monospace;font-size:12.5px;line-height:1.6;color:var(--muted);quotes:"\201c" "\201d"}
+
+/* --- v2 結構：首屏四問、跳轉按鈕、收合的來源等級／名詞速查／原文 --- */
+.four{margin-top:14px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.four h2{font-size:17px}
+.four dl{margin:8px 0 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 12px}
+.four dt{font-size:13.5px;font-weight:800;color:var(--acc);padding-top:1px}
+.four dd{margin:0;font-size:15.5px;line-height:1.65}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.jump a{flex:1 1 220px;display:block;text-decoration:none;font-size:14.5px;font-weight:700;color:var(--acc);background:var(--acc-bg);border:1px solid var(--acc);border-radius:10px;padding:9px 12px}
+.legend-pop,.gloss-pop{margin-top:12px;font-size:13.5px}
+.legend-pop summary,.gloss-pop summary{cursor:pointer;color:var(--acc);font-weight:700}
+.legend-pop>div,.legend-pop>ul,.gloss-pop>dl{margin:8px 0 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.legend-pop>div,.legend-pop>ul{display:grid;gap:6px;list-style:none}
+.gloss-pop dl{display:grid;gap:6px}
+.gloss-pop dt{font-weight:700}
+.gloss-pop dd{margin:0 0 4px;color:var(--muted)}
+.oq{margin:6px 0 2px;font-size:13px}
+.oq summary{cursor:pointer;color:var(--muted);font-weight:600}
+.oq q{display:block;margin-top:6px;padding:8px 12px;background:var(--soft);border-left:3px solid var(--acc);border-radius:6px;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.6;color:var(--ink);quotes:"\201c" "\201d"}
+
+/* --- v3 圖像元件（2026-12-01）。顏色語意固定：綠＝准或已確認、黃＝附條件或延後、紅＝駁回或沒准、灰＝不在權限或媒體說法、藍＝中性數字 --- */
+
+/* 1 首屏：三個大數字＋進度條 */
+.hero3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.hero3 div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow)}
+.hero3 b{display:block;font-size:clamp(19px,5.6vw,28px);line-height:1.2}
+.hero3 span{display:block;font-size:12.5px;color:var(--muted);line-height:1.45}
+.hero3 .ok b{color:var(--ok)} .hero3 .mid b{color:var(--mid)} .hero3 .bad b{color:var(--bad)} .hero3 .num b{color:var(--acc)}
+.steps{display:flex;gap:4px;margin:10px 0 0;padding:0;list-style:none}
+.steps li{flex:1 1 0;min-width:0;font-size:11.5px;line-height:1.35;text-align:center;padding:6px 3px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.steps li b{display:block;font-size:12.5px}
+.steps li.done{background:var(--ok-bg);color:var(--ok)}
+.steps li.now{background:var(--tw);color:var(--card)}
+
+/* 2 範圍帶：把一段範圍（高度、金額、稅率區間）照比例切成幾段 */
+.band{margin-top:14px;padding:16px 16px 14px}
+.band .rowlab{font-size:13px;font-weight:700;margin:10px 0 4px}
+.band .rowlab:first-child{margin-top:0}
+.band .track{position:relative;display:flex;height:30px;border-radius:7px;overflow:hidden;background:var(--soft)}
+.band .seg{height:100%}
+.seg.ok{background:var(--ok)} .seg.mid{background:var(--mid)} .seg.bad{background:var(--bad)} .seg.ask{background:var(--b-add)} .seg.num{background:var(--b-net)}
+.seg.no{background:repeating-linear-gradient(45deg,var(--b-oth) 0 6px,transparent 6px 12px)}
+.band .ticks{position:relative;height:34px;font-size:11.5px;color:var(--muted)}
+.band .ticks span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
+.band .ticks span.low{top:17px}
+.band .ticks span:first-child{transform:none}
+.band .ticks span:last-child{transform:translateX(-100%)}
+.keyl{display:grid;gap:5px;margin-top:10px;font-size:13.5px}
+.keyl span{display:flex;gap:8px;align-items:baseline}
+.keyl i{flex:0 0 14px;height:12px;border-radius:3px;display:inline-block;transform:translateY(1px)}
+
+/* 3 單位圖：一格代表固定數量，量級差很多時用（橫條會細到看不見） */
+.units{margin-top:14px;padding:14px 16px;display:grid;gap:12px}
+.urow{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:start}
+.urow .nm{font-size:13.5px;font-weight:700;line-height:1.4}
+.urow .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:2px;max-width:560px}
+.cells i{aspect-ratio:1;border-radius:2px;background:var(--b-net)}
+.cells.plan i{background:var(--b-add)}
+.cells.real i{background:var(--b-oth)}
+.cells i.half{background:linear-gradient(90deg,var(--b-net) 50%,var(--soft) 50%)}
+.cells.plan i.half{background:linear-gradient(90deg,var(--b-add) 50%,var(--soft) 50%)}
+.cells.real i.half{background:linear-gradient(90deg,var(--b-oth) 50%,var(--soft) 50%)}
+
+/* 4 階梯圖＋時間尺：幾個期限各要做到多少、彼此隔多久 */
+.ms{margin-top:14px;padding:16px}
+.ms .bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;align-items:end;height:150px;border-bottom:2px solid var(--line)}
+.ms .bars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.ms .bars b{font-size:14px;margin-bottom:3px}
+.ms .bars i{display:block;background:var(--b-net);border-radius:6px 6px 0 0;min-height:4px}
+.ms .lab{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;text-align:center;font-size:12.5px;margin-top:6px}
+.ms .lab small{display:block;color:var(--muted);font-size:11.5px}
+.ruler{display:flex;margin-top:14px;font-size:11.5px;color:var(--muted);text-align:center}
+.ruler span{border-top:4px solid var(--b-add);padding-top:4px;min-width:0}
+.ruler span.wait{border-top-color:var(--mid)}
+
+/* 5 裁決列：一列一個爭點，中間的色塊是結果 */
+.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)} .chip.mid{background:var(--mid-bg);color:var(--mid)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)} .chip.out{background:var(--soft);color:var(--muted)}
+.rul{display:grid;gap:8px;margin-top:14px}
+.rul .r{display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(0,1.6fr);gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.rul .r .chip{justify-self:start}
+.rul .issue{font-size:14.5px;font-weight:700;line-height:1.4}
+.rul .issue small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.rul .why{font-size:13.5px;line-height:1.5;color:var(--muted)}
+
+/* 6 來源強度條：這篇有多少靠官方原文 */
+.srcbar{margin-top:14px;padding:14px 16px}
+.srcbar .track{display:flex;height:26px;border-radius:7px;overflow:hidden}
+.srcbar .track i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:var(--card);min-width:0;white-space:nowrap;overflow:hidden}
+.srcbar .track i.a{background:var(--ok)} .srcbar .track i.b{background:var(--acc)} .srcbar .track i.u{background:var(--tw)} .srcbar .track i.c{background:var(--mid)}
+
+@media (max-width:640px){
+  .four dl{grid-template-columns:minmax(0,1fr);gap:2px}
+  .four dd{margin-bottom:8px}
+  .hero3{grid-template-columns:minmax(0,1fr)}
+  .hero3 div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center}
+  .hero3 b{font-size:20px;line-height:1.25}
+  .steps li{font-size:10.5px}
+  .steps li b{font-size:11.5px}
+  .urow{grid-template-columns:minmax(0,1fr);gap:4px}
+  .rul .r{grid-template-columns:minmax(0,1fr);gap:4px}
+}
+
+/* 相關議題（2026-12-06）：文末延伸問題，像 Perplexity；related.md 由 assemble_page.py 放進第 6 節最後 */
+.related{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 4px;box-shadow:var(--shadow)}
+.related h3{font-size:15.5px;margin:0}
+.related h3 small{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:2px}
+.related ol{list-style:none;margin:8px 0 0;padding:0}
+.related li{position:relative;border-top:1px solid var(--line);padding:9px 56px 9px 0}
+.related li::after{content:"\5F85\89E3\6790";position:absolute;right:0;top:11px;font-size:11.5px;line-height:1.4;padding:1px 6px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.related li.done::after{content:"\2192";background:none;font-size:16px;top:8px;font-weight:700;color:var(--tw)}
+.related .rq{display:block;font-weight:600;line-height:1.5}
+.related .rw{display:block;font-size:13px;line-height:1.5;color:var(--muted);margin-top:2px}
+.related li.done a{display:block;color:inherit;text-decoration:none}
+.related li.done .rq{color:var(--tw)}
+/* 本篇追加 */
+/* 僅新增本篇圖表需要的輔助 class，不修改既有樣式，顏色皆使用既有 CSS 變數 */
+.ms .bars i.lv-c{background:var(--mid)}
+.rates-wide .rr{grid-template-columns:138px minmax(0,1fr) 124px}
+@media (max-width:640px){
+  .rates-wide .rr{grid-template-columns:96px minmax(0,1fr) 92px;gap:8px}
+}
+.backlink{margin:0 0 8px;font-size:14px}.backlink a{color:var(--acc);text-decoration:none}.backlink a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="backlink"><a href="../../category.html?cat=news-analysis">← 新聞解析</a></p>
+  <p class="kicker">新聞解析｜資料截至 2026-12-09 23:24（台灣時間）</p>
+  <h1>記憶體「漲幅」已在放慢，但合約價還在漲：各家轉折預測差了一年</h1>
+
+  <div class="hero3" role="img" aria-label="三個重點：TrendForce 預測 2026 年第 4 季一般型 DRAM 合約價季增 10 到 15%，漲幅收斂但仍在漲；IDC 預測 2027 年全球智慧型手機出貨 9.53 億支、年減 12.6%，為 2012 年以來首度低於 10 億；轉折時點預測差一年，TrendForce 基本情境 2027 下半年趨平，IDC 預期最早 2028 下半年才穩定">
+    <div class="num"><b>+10–15%</b><span>4Q26 一般型 DRAM 合約價預測<br>漲幅比前季收斂，但還在漲</span></div>
+    <div class="bad"><b>9.53 億支</b><span>2027 手機出貨預測（−12.6%）<br>2012 年以來首度低於 10 億</span></div>
+    <div class="mid"><b>2H27 對 2H28</b><span>轉折預測相差一年（均為預測）<br>趨平最早 2H27，穩定最快 2H28</span></div>
+  </div>
+
+  <ol class="steps" aria-label="記憶體漲價循環進度：漲幅最大 2026 上半年（已走完）、漲幅收斂 2026Q4 預測（已走完）、消費端現貨轉弱 11 到 12 月（現在）、合約價轉跌 最快 4Q27（未到）、新廠大量出片 2028 年底起（未到）、供需平衡 2H28 起或未定（未到）">
+    <li class="done"><b>漲幅最大</b>2026 上半年</li>
+    <li class="done"><b>漲幅收斂</b>2026Q4</li>
+    <li class="now"><b>現貨轉弱</b>11～12 月</li>
+    <li><b>合約轉跌</b>最快 4Q27</li>
+    <li><b>新廠出片</b>2028 年底起</li>
+    <li><b>供需平衡</b>2H28 或未定</li>
+  </ol>
+
+  <div class="four">
+    <h2>先看結論</h2>
+    <dl>
+      <dt>之前已經知道的</dt>
+      <dd>2026 年記憶體價格大漲（IDC 指前期為三位數漲幅<sup><a href="#fn10">10</a></sup>），AI 多年期長約已鎖住約一半可用產能<sup><a href="#fn10">10</a></sup>；TrendForce 9/30 預測 2026Q4 一般型 DRAM（不含高頻寬記憶體 HBM）合約價仍季增 10–15%<sup><a href="#fn1">1</a></sup>。</dd>
+      <dt>這次新增的</dt>
+      <dd>11/27～12/9 陸續出現四組訊號：WSTS（世界半導體貿易統計協會）12/1 上修 2027 年記憶體成長至約 +50%<sup><a href="#fn20">20</a></sup>；IDC 12/2 再下修 2027 年手機與 PC 出貨至雙位數衰退<sup><a href="#fn10">10</a></sup>；DDR4 與 NAND 晶圓現貨連跌<sup><a href="#fn6">6</a><a href="#fn7">7</a></sup>；某券商預測 NAND 約半年、DRAM 約一年內見頂<sup><a href="#fn21">21</a></sup>，而 TrendForce 11/27 列出基本與悲觀兩種情境<sup><a href="#fn2">2</a></sup>。</dd>
+      <dt>還沒定的</dt>
+      <dd>主流合約價何時轉跌沒有共識：TrendForce 基本情境為 2027 下半年趨平、2028 年起下跌，悲觀情境最早 2027Q4 轉跌<sup><a href="#fn2">2</a></sup>；IDC 認為最早 2028 下半年才穩定<sup><a href="#fn10">10</a></sup>。關鍵變數是 2027 年伺服器出貨會不會提早減速<sup><a href="#fn2">2</a></sup>。</dd>
+      <dt>下一個驗證點</dt>
+      <dd>12/17（美國山區時間下午 2:30，換算台灣時間 12/18 凌晨 05:30）美光 FQ1 財報法說會<sup><a href="#fn13">13</a></sup> <span class="rj">研究者推算</span>；約 12 月底（推估）TrendForce 1Q27 合約價預測；2027-03-02 WSTS 2026 秋季預測第四季更新<sup><a href="#fn18">18</a></sup>。</dd>
+    </dl>
+  </div>
+
+  <nav class="jump">
+    <a href="#s1">先看哪些已發生、哪些只是預測 ↓</a>
+    <a href="#s2">媒體標題與原文差在哪 ↓</a>
+    <a href="#s3">轉折時點、擴產與手機 PC 數據 ↓</a>
+  </nav>
+
+  <nav class="toc">
+    <a href="#s1">1 原文寫了什麼</a>
+    <a href="#s2">2 標題與原文差在哪</a>
+    <a href="#s3">3 規模與時間線</a>
+    <a href="#s4">4 各方說法</a>
+    <a href="#s5">5 對台灣的影響</a>
+    <a href="#s6">6 接下來看什麼</a>
+    <a href="#sources">來源與核對</a>
+  </nav>
+
+  <details class="legend-pop">
+    <summary>ⓘ 來源等級說明</summary>
+    <ul>
+      <li><span class="lv lvA">A</span> 官方、研究機構或公司自行發布的原始文件</li>
+      <li><span class="lv lvB">B</span> 兩個以上獨立來源查證一致</li>
+      <li><span class="lv lvC">C</span> 單一媒體、轉載站或二手整理（未取得原始報告）</li>
+      <li><span class="lv lvU">單方說法</span> 當事人、公司或單一分析師的主張與預測</li>
+      <li><span class="rj">研究者推算</span> 依原始數字換算的差額、區間時點、時區或圖表比例</li>
+    </ul>
+  </details>
+</header>
+
+<section id="s1">
+  <h2 class="sec">1　原文寫了什麼：合約價還在漲，已看到的轉弱是「漲幅收斂」與「現貨下跌」</h2>
+  <p class="take">問「記憶體漲價循環到頂了嗎」，必須拆成三個獨立問題：價格水位（還在漲還是已轉跌）、漲幅（加速還是放慢）、轉折時點（哪一季反轉）。截至 2026-12-09，沒有任何官方或研究機構文件顯示主流 DRAM 合約價已經轉跌；已經發生的轉弱，只有合約價漲幅比前幾季收斂，以及消費端比重較高的現貨價下跌。<sup><a href="#fn1">1</a><a href="#fn6">6</a><a href="#fn10">10</a></sup></p>
+
+  <div class="card band" role="img" aria-label="TrendForce 預測 2026 年第 4 季合約價季增區間（尺從 0% 到 20%）：一般型 DRAM 不含 HBM 為 10 到 15%；PC 用 DRAM 為 13 到 18%；NAND Flash 整體為 15 到 20%；PC 用 SSD 為不到 5%">
+    <div class="rowlab">一般型 DRAM（不含 HBM）：預測季增 +10–15%<sup><a href="#fn1">1</a></sup></div>
+    <div class="track"><div class="seg" style="width:50%"></div><div class="seg num" style="width:25%"></div><div class="seg" style="width:25%"></div></div>
+    <div class="rowlab">PC 用 DRAM：預測季增 +13–18%<sup><a href="#fn3">3</a></sup></div>
+    <div class="track"><div class="seg" style="width:65%"></div><div class="seg num" style="width:25%"></div><div class="seg" style="width:10%"></div></div>
+    <div class="rowlab">NAND Flash（整體）：預測季增 +15–20%<sup><a href="#fn1">1</a></sup></div>
+    <div class="track"><div class="seg" style="width:75%"></div><div class="seg num" style="width:25%"></div></div>
+    <div class="rowlab">PC 用 SSD：預測季增不到 5%（原文 less than 5%）<sup><a href="#fn3">3</a></sup></div>
+    <div class="track"><div class="seg ask" style="width:25%"></div><div class="seg" style="width:75%"></div></div>
+    <div class="ticks"><span style="left:0">0%</span><span style="left:25%">5%</span><span style="left:50%">10%</span><span style="left:75%">15%</span><span style="left:100%">20%（4Q26 季增預測）</span></div>
+    <div class="keyl">
+      <span><i style="background:var(--b-net)"></i>TrendForce 明確預測區間（仍在季增，但漲幅比前一季收斂）</span>
+      <span><i style="background:var(--b-add)"></i>僅給上限「不到 5%」（0% 為畫圖起點，非預測下限）</span>
+    </div>
+  </div>
+  <p class="note">整把尺為 0%～20% 季增率，色段寬度＝區間寬度÷20%×100%（例如 10–15% 占 25%，起點 50%）。<span class="rj">研究者推算</span> 另有兩組口徑不同、不併入同圖的數據：IDC 12/2 預期 2026Q4 記憶體價格上漲 20%～30%（未說明是 DRAM、NAND 或混合口徑，前幾季為三位數漲幅）<sup><a href="#fn10">10</a></sup>；美光 9/30 公布 FQ4 實際價格季增為 DRAM「十幾％後段（high-teens）」、NAND 約 30%<sup><a href="#fn12">12</a></sup>。以上皆屬 A 級原文，但定義不同，不能互相相減或直接驗證。</p>
+
+  <div class="g3">
+    <div class="card gc gok">
+      <h3>已看到的（事實與統計）</h3>
+      <p class="sub">文件裡已經發生的訊號</p>
+      <ul>
+        <li><b>合約價漲幅收斂：</b>TrendForce 預測 4Q26 一般型 DRAM 季增 10–15%、PC DRAM 季增 13–18%，均較前一季放慢<sup><a href="#fn1">1</a><a href="#fn3">3</a></sup>；IDC 指 4Q26 漲幅 20%～30% 已低於先前的三位數<sup><a href="#fn10">10</a></sup>；美光預期後續漲幅「更溫和」<sup><a href="#fn12">12</a></sup>。唯一漲幅擴大的品類是企業級 SSD<sup><a href="#fn1">1</a></sup>。</li>
+        <li><b>部分現貨價連跌：</b>DDR4 1Gx8 主流晶片現貨週均價 12/1 週跌 2.66% 至 42.06 美元；NAND 512Gb TLC 晶圓週跌 8.18% 至 12.659 美元（均反映消費端與庫存調整）<sup><a href="#fn6">6</a></sup>。</li>
+        <li><b>終端已出現庫存與銷售反應：</b>2026Q3 筆電出貨季減 15.8%，PC 廠成品庫存升高並重談 2027 年記憶體採購組合<sup><a href="#fn3">3</a></sup>；IDC 稱中國 11 月購物節手機零售（sell-out）年減 22%<sup><a href="#fn10">10</a></sup>。</li>
+        <li><b>官方整體統計仍上修：</b>SIA 公布 10 月全球半導體銷售額 1,827 億美元（年增 149.9%，連 20 個月成長），並背書 WSTS 秋季預測把 2027 年全球市場由約 1.9 兆上修至超過 2.6 兆美元<sup><a href="#fn16">16</a><a href="#fn17">17</a></sup>。</li>
+      </ul>
+    </div>
+
+    <div class="card gc g232">
+      <h3>預測與情境（尚未發生）</h3>
+      <p class="sub">各機構與公司對 2027～2028 年的判斷</p>
+      <ul>
+        <li><b>TrendForce 兩種情境：</b>基本情境為 2027 年一般型 DRAM 漲幅逐步收窄、下半年可能趨平、2028 年起下跌；悲觀情境為伺服器出貨提早於 2027 年減速，合約價最快 2027Q4 轉跌<sup><a href="#fn2">2</a></sup>。11/30 公開頁摘要另指 2027 年價格展望已下修<sup><a href="#fn8">8</a></sup>。</li>
+        <li><b>IDC 較長緊縮：</b>供給緊到 2027 年底，價格最早 2028 下半年才穩定；下修 2027 年手機至 9.53 億支（−12.6%）、PC 至 2.27 億台（−11.2%）<sup><a href="#fn10">10</a></sup>。</li>
+        <li><b>記憶體三大廠說法：</b>美光稱 2027～2028 年比 2026 年更緊、看不到供需平衡時點<sup><a href="#fn12">12</a></sup>；三星稱 2027 年 AI 需求遠超產業供給<sup><a href="#fn14">14</a></sup>；SK 海力士稱供不應求持續到 2030 年<sup><a href="#fn15">15</a></sup>。<span class="lv lvU">單方說法</span></li>
+        <li><b>券商與銀行（二手轉述）：</b>某券商（Bernstein）估 NAND 約 6 個月、DRAM 約 12 個月內見頂<sup><a href="#fn21">21</a></sup>；法國巴黎銀行將供需平衡提前至 2027 年中<sup><a href="#fn26">26</a></sup>。<span class="lv lvC">C</span></li>
+      </ul>
+    </div>
+
+    <div class="card gc gno">
+      <h3>沒有證據或查不到</h3>
+      <p class="sub">目前文件不支持的說法與資料缺口</p>
+      <ul>
+        <li><b>主流 DRAM 合約價已轉跌：</b>沒有官方或研究機構公開資料支持。公開頁僅見 10 月下半月合約價仍全面上漲<sup><a href="#fn8">8</a></sup>；11/30 月度細項需付費會員。僅有兩則旁證：利基型 MLC NAND 合約價全面下跌<sup><a href="#fn9">9</a></sup>，以及單一簡體快訊稱手機儲存通用晶片合約價近兩年首跌（無原文）<sup><a href="#fn28">28</a></sup>。</li>
+        <li><b>「市場規模恐暴跌 20%」出處：</b>鉅亨 12/8 標題無法讀取本文，本文檢索的官方與研究機構資料均無此數字，反而 WSTS 12/1 是上修 2027 年記憶體至約 +50%<sup><a href="#fn20">20</a><a href="#fn29">29</a></sup>。</li>
+        <li><b>券商與銀行原報告：</b>Bernstein 與法國巴黎銀行原始報告未取得，僅見媒體編譯與快訊<sup><a href="#fn21">21</a><a href="#fn26">26</a></sup>。</li>
+        <li><b>三星手機虧損與記憶體的直接因果：</b>三星 10/29 財報稿僅寫手機與網路事業獲利年減因「成本壓力」，未明指記憶體<sup><a href="#fn14">14</a></sup>。</li>
+      </ul>
+    </div>
+  </div>
+
+  <details class="oq">
+    <summary>原文：TrendForce 新聞稿（2026-09-30），第 1 段（4Q26 合約價漲幅收斂）</summary>
+    <q>However, the pace of contract price increases is expected to moderate, with conventional DRAM prices projected to rise 10–15% QoQ.</q>
+  </details>
+  <details class="oq">
+    <summary>原文：TrendForce 新聞稿（2026-09-30），企業級 SSD 段（唯一漲幅擴大品類）</summary>
+    <q>Enterprise SSD price growth is therefore expected to accelerate in 4Q26, making it the only memory product category to see a larger increase than in the previous quarter.</q>
+  </details>
+  <details class="oq">
+    <summary>原文：IDC 部落格（2026-12-02），「When will the memory crisis be over?」第 2 段</summary>
+    <q>Although memory prices are expected to keep rising throughout this period, the pace of increase is already slowing down, with a 20% to 30% rise in Q4 2026, compared with the triple-digit increases the industry has just lived through.</q>
+  </details>
+  <details class="oq">
+    <summary>原文：TrendForce DRAM 價格公開頁（2026-11-30 更新），DRAM Contract Price Nov. 2026 摘要</summary>
+    <q>However, CSP funding and shortage issues, along with US policy uncertainty, are weakening server demand, and the 2027 price outlook has been revised down.</q>
+  </details>
+
+  <details class="gloss-pop">
+    <summary>名詞速查（點開看 9 個本文核心術語的白話說明）</summary>
+    <dl>
+      <dt>一般型 DRAM（Conventional DRAM）與 HBM（高頻寬記憶體）</dt>
+      <dd>兩者都屬動態隨機存取記憶體、共用先進晶圓產能<sup><a href="#fn5">5</a><a href="#fn25">25</a></sup>。一般型 DRAM 指 PC、手機、傳統伺服器用的 DDR4／DDR5／LPDDR；HBM 是多層堆疊、專供 AI 加速器的高單價記憶體。兩者走勢可以分歧：TrendForce 預測 2027 年 HBM 混合均價年增 121%<sup><a href="#fn5">5</a></sup>，而某券商估 2027 年 HBM 合約價大致翻倍、傳統 DRAM 大致持平<sup><a href="#fn21">21</a></sup> <span class="lv lvC">C</span>。</dd>
+      <dt>NAND Flash 與 SSD（固態硬碟）</dt>
+      <dd>斷電後仍可保存資料的快閃記憶體。依用途分為資料中心用的企業級 SSD（eSSD）、電腦用的用戶端 SSD（client SSD）、手機用的 eMMC／UFS，以及賣給模組廠的 NAND 晶圓（wafer）。</dd>
+      <dt>合約價（Contract Price）與現貨價（Spot Price）</dt>
+      <dd>合約價是記憶體廠與大型系統廠、雲端業者按月或按季議定的大宗批發價，占市場主力；現貨價是公開通路即時成交價，成交量較小、消費端比重高，對庫存變化反應較快，但現貨跌不等於合約價立即轉跌<sup><a href="#fn6">6</a><a href="#fn8">8</a></sup>。</dd>
+      <dt>LTA（長期供貨協議）與 SCA（策略客戶協議）</dt>
+      <dd>雲端業者等大客戶與記憶體廠簽訂的多年期合約。SK 海力士稱長約多為 5 年期、已涵蓋 2027～2028 年總產能 50% 以上<sup><a href="#fn15">15</a></sup>；美光稱已簽 26 份 SCA（採照付不議 take-or-pay，多數設有價格上下限），估占 2030 年前營收 35% 以上<sup><a href="#fn12">12</a></sup>。</dd>
+      <dt>位元供給／位元出貨（Bit Supply / Bit Shipments）</dt>
+      <dd>衡量記憶體總容量（以位元計算）的產出或出貨增減，剔除價格變動；產值（如 WSTS 統計的銷售金額）則是「位元量 × 均價」的結果，兩者口徑不同<sup><a href="#fn12">12</a><a href="#fn20">20</a></sup>。</dd>
+      <dt>KV 快取（KV Cache）</dt>
+      <dd>大型語言模型（LLM）推論時用來暫存歷史對話計算結果的記憶體區域，上下文越長占用的 HBM 越多。部分架構嘗試把 KV 快取卸載（offload）到成本較低的 SSD<sup><a href="#fn12">12</a><a href="#fn19">19</a></sup>。</dd>
+      <dt>BOM（物料清單成本）與 ASP（平均售價）</dt>
+      <dd>BOM 是製造一台手機或筆電所需的全部零組件成本總和；ASP 是市場上所有出貨產品的平均單價（會受漲價與低價機種萎縮兩者共同推高）<sup><a href="#fn4">4</a><a href="#fn10">10</a></sup>。</dd>
+      <dt>WSTS（世界半導體貿易統計協會）</dt>
+      <dd>由全球主要半導體公司組成的非營利組織，按月彙整銷售統計、每年 5 月與 11 月由會員公司共同產出春秋兩季預測，反映已發生的價格與訂單，屬落後或同步指標<sup><a href="#fn16">16</a><a href="#fn18">18</a></sup>。</dd>
+      <dt>CSP（雲端服務供應商）與 Neocloud（新興雲端業者）</dt>
+      <dd>CSP 指大型雲端資料中心業者；Neocloud 指專攻 AI 算力租賃的新興雲端廠商，部分高度仰賴外部融資與輝達（NVIDIA）晶片供應<sup><a href="#fn2">2</a></sup>。</dd>
+    </dl>
+  </details>
+</section>
+
+<section id="s2">
+  <h2 class="sec">2　標題與原文差在哪：把單一券商預測講成定局，也混淆了「誰公布的數字」</h2>
+  <p class="take">12/8～12/9 華文財經媒體密集刊出「超級週期見頂」「暴跌 20%」「替代 HBM 降本 99%」等標題。回頭核對原始文件後，多數落差出在三個地方：省略了這是單一券商的預測、把研究機構預測誤寫成記憶體廠公布、以及把局部單價比較當成整套系統成本。（註：媒體報導將此事連到個別公司與股價的部分，官方文件沒有對應內容，本文不討論個股與股價。）<sup><a href="#fn1">1</a><a href="#fn10">10</a><a href="#fn19">19</a><a href="#fn21">21</a></sup></p>
+
+  <div class="vs">
+    <div class="vr">
+      <div class="h">「一年內見頂！記憶體晶片超級週期現疲態」<small>鉅亨 2026-12-09 09:15（網頁 502，僅見標題）<sup><a href="#fn29">29</a></sup></small></div>
+      <div class="o"><small>核對原文</small>「一年內見頂」對應的是鉅亨前一日編譯的單一券商（Bernstein）預測：NAND 約 6 個月、DRAM 約 12 個月內見頂（原報告未取得）<sup><a href="#fn21">21</a></sup> <span class="lv lvC">C</span>。同時間研究機構並無共識：TrendForce 基本情境是 2027 下半年趨平、2028 年下跌<sup><a href="#fn2">2</a></sup>；IDC 則認為價格最早 2028 下半年才穩定<sup><a href="#fn10">10</a></sup>。</div>
+    </div>
+    <div class="vr">
+      <div class="h">內文稱「三星公布的第四季記憶體合約價格漲幅：傳統 DRAM 約 10%～15%、含 HBM 約 15%～20%」<small>鉅亨 2026-12-08 23:10<sup><a href="#fn21">21</a></sup></small></div>
+      <div class="o"><small>核對原文</small>三星 10/29 官方財報稿並未公布第四季合約價漲幅<sup><a href="#fn14">14</a></sup>。一般型 DRAM +10–15% 是 TrendForce 9/30 發布的產業預測<sup><a href="#fn1">1</a></sup>；至於「含 HBM 約 15%～20%」，在 TrendForce 該份新聞稿中並未出現，僅見於二手報導<sup><a href="#fn1">1</a><a href="#fn21">21</a></sup>。同篇另稱「NAND 晶圓現貨價已跌破合約價」，因 11 月晶圓合約價細項需會員，本次無法核對<sup><a href="#fn9">9</a></sup>。</div>
+    </div>
+    <div class="vr">
+      <div class="h">「智慧型手機與 PC 市場 2027 年恐續崩 手機出貨量 15 年首跌破 10 億支」<small>鉅亨 2026-12-09 06:40（網頁 500，僅見標題）<sup><a href="#fn29">29</a></sup></small></div>
+      <div class="o"><small>核對原文</small>數字與 IDC 12/2 部落格一致：預測 2027 年手機出貨 9.53 億支（−12.6%），為 <q>first time since 2012</q>（2012 年以來首度低於 10 億支）<sup><a href="#fn10">10</a></sup>。但這是 12/2 的舊聞轉載，且不同機構預測差異很大：Counterpoint 11/25 預測 2027 年手機只減 6%，幅度不到 IDC 的一半<sup><a href="#fn11">11</a></sup>。</div>
+    </div>
+    <div class="vr">
+      <div class="h">「專家示警記憶體漲價恐反轉：市場規模恐暴跌 20%」<small>鉅亨 2026-12-08 19:06（網頁 502，僅見標題）<sup><a href="#fn29">29</a></sup></small></div>
+      <div class="o"><small>核對原文</small>無法讀取本文，本文檢索的所有官方與研究機構資料都找不到「暴跌 20%」的出處、年份與口徑，不予採用。目前可核對的官方統計預測方向相反：WSTS 12/1 秋季預測將 2027 年記憶體產值成長率由 32% 上修至約 50%（超過 1.5 兆美元）<sup><a href="#fn17">17</a><a href="#fn20">20</a></sup>。</div>
+    </div>
+    <div class="vr">
+      <div class="h">「MiniMax 開源 MFlashKV 技術：用中國產 SSD 替代 HBM 降低 99% 快取成本」<small>鉅亨 2026-12-09 13:40<sup><a href="#fn22">22</a></sup></small></div>
+      <div class="o"><small>核對原文</small>MiniMax 官方 GitHub 說明檔只寫讓加速器核心直接讀寫 NVMe SSD 的 4 KiB 區塊，並未刊載任何成本數字<sup><a href="#fn19">19</a></sup>。報導中的「99.4%」是 MiniMax 自述的每 GB 儲存單價比較（SSD 對 HBM），並非整套推論系統成本<sup><a href="#fn22">22</a></sup> <span class="lv lvU">單方說法</span>；模型運算本身仍須使用 HBM。美光則在法說指出，KV 快取卸載正擴大企業級 SSD 的可及市場<sup><a href="#fn12">12</a></sup>，對 NAND 反而屬需求擴張，對 HBM 實際減量目前沒有第三方驗證數字。</div>
+    </div>
+    <div class="vr">
+      <div class="h">「SK 海力士否認出售中國重慶封測廠 稱『無出售股權計畫』」<small>鉅亨 2026-12-09 16:10<sup><a href="#fn23">23</a></sup></small></div>
+      <div class="o"><small>核對原文</small>媒體稱來自監管文件與韓國交易所查詢回覆，但本文未取得官方公告原文，僅有單一媒體報導<sup><a href="#fn23">23</a></sup> <span class="lv lvC">C</span>。且重慶廠 2014 年 7 月量產、專責 NAND Flash 後段封裝與測試，與這輪市場爭論核心的 DRAM 合約價與晶圓產能關聯度低。</div>
+    </div>
+  </div>
+</section>
+
+<section id="s3">
+  <h2 class="sec">3　規模與時間線：新廠主力 2028 年底才出片，但轉折預測早已差了一年</h2>
+  <p class="take">把「轉折時點預測」與「新廠出片時程」放在同一把 2026Q4～2028Q4 時間尺上，立刻能看出分歧不在供給端：多數新廠要到 2028 下半年甚至年底才出片，2027 年位元成長主要靠現有產線與製程微縮；認為 2027 年就反轉的一方，押的是伺服器與 AI 需求提早降溫。<sup><a href="#fn2">2</a><a href="#fn12">12</a><a href="#fn24">24</a></sup></p>
+
+  <h3 class="subh">轉折時點預測（2026Q4 起算）：A 級研究機構與 C 級媒體轉述並列</h3>
+  <div class="card ms" role="img" aria-label="各方轉折時點預測（從 2026Q4 起算季數，整把尺 8 季到 2028Q4）：Bernstein NAND 約 2Q27 與 BNP 2027 年中均為 2 季（C 級）；TrendForce 基本情境 2H27 趨平為 3 季（A 級）；TrendForce 悲觀情境 4Q27 轉跌為 4 季（A 級）；Bernstein DRAM 見頂約 4Q27 為 4 季（C 級）；TrendForce 基本情境 1Q28 起跌為 5 季（A 級）；IDC 最早 2H28 穩定為 7 季（A 級）">
+    <div class="bars">
+      <div><b>+2 季</b><i class="lv-c" style="height:25%"></i></div>
+      <div><b>+3 季</b><i style="height:37.5%"></i></div>
+      <div><b>+4 季</b><i style="height:50%"></i></div>
+      <div><b>+4 季</b><i class="lv-c" style="height:50%"></i></div>
+      <div><b>+5 季</b><i style="height:62.5%"></i></div>
+      <div><b>+7 季</b><i style="height:87.5%"></i></div>
+    </div>
+    <div class="lab">
+      <div>約 2Q27<small>Bernstein NAND<br>BNP 平衡（C）</small></div>
+      <div>2H27<small>TrendForce<br>基本趨平（A）</small></div>
+      <div>4Q27<small>TrendForce<br>悲觀轉跌（A）</small></div>
+      <div>約 4Q27<small>Bernstein<br>DRAM（C）</small></div>
+      <div>1Q28<small>TrendForce<br>基本起跌（A）</small></div>
+      <div>2H28<small>IDC 最早<br>穩定（A）</small></div>
+    </div>
+    <div class="ruler" aria-hidden="true">
+      <span class="wait" style="flex:2">2026Q4→2Q27（2 季）</span><span style="flex:2">2027 下半年（2 季）</span><span style="flex:2">2028 上半年（2 季）</span><span style="flex:2">2028 下半年（2 季）</span>
+    </div>
+    <div class="keyl">
+      <span><i style="background:var(--b-net)"></i>A 級研究機構原文（TrendForce 11/27、IDC 12/2）<sup><a href="#fn2">2</a><a href="#fn10">10</a></sup></span>
+      <span><i style="background:var(--mid)"></i>C 級單一媒體轉述（鉅亨編譯 Bernstein、新浪快訊轉述 BNP，原報告未取得）<sup><a href="#fn21">21</a><a href="#fn26">26</a></sup></span>
+    </div>
+  </div>
+  <p class="note">柱高＝距 2026Q4 季數÷8 季×100%（2H27 以 3Q27 起算、2H28 以 3Q28 起算）。Bernstein 原文寫「未來 6 個月」「未來 12 個月」，由 2026-12-08 報導日起算換算為約 2Q27、約 4Q27。<span class="rj">研究者推算</span> 三大記憶體廠不認為 2027 年見頂：美光稱看不到平衡時點、三星稱 2027 年 AI 需求遠超供給、SK 海力士稱緊缺延續至 2030 年，故未畫入上圖<sup><a href="#fn12">12</a><a href="#fn14">14</a><a href="#fn15">15</a></sup>。</p>
+
+  <h3 class="subh">新廠投產與出片時程（同一把 2026Q4～2028Q4 尺）：主力供給落在 2028 下半年起</h3>
+  <div class="card ms" role="img" aria-label="主要新廠出片時程（同一把 8 季尺）：SK 海力士龍仁 Y1 首座無塵室 2027 年 2 月為 1 季（C 級）；美光愛達荷 ID1 與台灣銅鑼廠 2027 年中為 2 季（A 級）；三星平澤 P5 預計 2028 年運轉為 6 季（C 級）；美光新加坡 NAND 廠 2028 下半年為 7 季（A 級）；美光愛達荷 ID2 與日本 DRAM 擴建 2028 年底為 8 季（A 級）">
+    <div class="bars">
+      <div><b>+1 季</b><i class="lv-c" style="height:12.5%"></i></div>
+      <div><b>+2 季</b><i style="height:25%"></i></div>
+      <div><b>+6 季</b><i class="lv-c" style="height:75%"></i></div>
+      <div><b>+7 季</b><i style="height:87.5%"></i></div>
+      <div><b>+8 季</b><i style="height:100%"></i></div>
+    </div>
+    <div class="lab">
+      <div>2027-02<small>SK 海力士龍仁<br>首無塵室（C）</small></div>
+      <div>2027 年中<small>美光 ID1、<br>銅鑼廠（A）</small></div>
+      <div>2028 年<small>三星平澤 P5<br>運轉（C）</small></div>
+      <div>2H28<small>美光新加坡<br>NAND（A）</small></div>
+      <div>2028 年底<small>美光 ID2、<br>日本廠（A）</small></div>
+    </div>
+    <div class="ruler" aria-hidden="true">
+      <span class="wait" style="flex:2">2026Q4→2Q27（2 季）</span><span style="flex:2">2027 下半年（2 季）</span><span style="flex:2">2028 上半年（2 季）</span><span style="flex:2">2028 下半年（2 季）</span>
+    </div>
+    <div class="keyl">
+      <span><i style="background:var(--b-net)"></i>A 級公司官方時程（美光 9/30 書面稿；另新加坡 HBM 封裝 2027 初、紐約廠 2030）<sup><a href="#fn12">12</a></sup></span>
+      <span><i style="background:var(--mid)"></i>C 級媒體報導時程（TrendForce News 引用韓媒；另 SK 清州 M17 為 2028-12、三星龍仁一期 2029）<sup><a href="#fn24">24</a></sup></span>
+    </div>
+  </div>
+  <p class="note">柱高＝距 2026Q4 季數÷8 季×100%（三星平澤 P5 原文僅寫 2028 年，以 2Q28＝+6 季標示）。<span class="rj">研究者推算</span> 美光書面稿明寫，新廠從初期出片到形成顯著產量還需要「幾個季度」<sup><a href="#fn12">12</a></sup>；SK 海力士官方財報稿只寫龍仁一期 2027 年全面運轉、M15X 於 2026 年底拉到 HBM4 最大產能，並未公布其餘新廠日期<sup><a href="#fn15">15</a></sup>。</p>
+
+  <h3 class="subh">資本支出、位元成長與 HBM 產能占比（口徑不同，分列不相加）</h3>
+  <div class="tbl-wrap">
+    <table class="ptbl">
+      <thead>
+        <tr>
+          <th>公司／機構</th>
+          <th>項目與口徑</th>
+          <th class="num">數值</th>
+          <th>來源與限制</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="grp"><td colspan="4">一、資本支出（幣別與會計年度不同，不可相加或直接比較）</td></tr>
+        <tr>
+          <td><b>三星電子</b></td>
+          <td>2026 全年資本支出預計（日曆年；半導體部門 76.8 兆）</td>
+          <td class="num"><b>約 84.4 兆韓元</b></td>
+          <td>Q3 財報稿，規劃新建廠房與基礎設施<sup><a href="#fn14">14</a></sup> <span class="lv lvA">A</span></td>
+        </tr>
+        <tr>
+          <td><b>美光</b></td>
+          <td>FY2027 上半年資本支出預期（FQ1 約 115 億；下半年更高）</td>
+          <td class="num"><b>約 250 億美元</b></td>
+          <td>FQ4 書面稿，增量多為建廠無塵室（供 2028 年底後）<sup><a href="#fn12">12</a></sup> <span class="lv lvA">A</span></td>
+        </tr>
+        <tr>
+          <td><b>SK 海力士</b></td>
+          <td>2027 年投資方向（未公開金額）</td>
+          <td class="num"><b>大幅增加</b></td>
+          <td>Q3 財報稿，但明言「依需求與獲利彈性調整規模與時點」<sup><a href="#fn15">15</a></sup> <span class="lv lvA">A</span></td>
+        </tr>
+        <tr class="grp"><td colspan="4">二、位元供給、投片與 HBM 排擠比例</td></tr>
+        <tr>
+          <td><b>美光（估全行業）</b></td>
+          <td>2027、2028 年全行業 DRAM 位元出貨年增</td>
+          <td class="num"><b>約低二十％</b></td>
+          <td>NAND 為中二十％；兩年仍供給受限<sup><a href="#fn12">12</a></sup> <span class="lv lvA">A</span></td>
+        </tr>
+        <tr>
+          <td><b>TrendForce</b></td>
+          <td>2027 年 HBM 混合均價（Blended ASP）年增預測</td>
+          <td class="num hi"><b>+121%</b></td>
+          <td>反映 HBM4 占比升與供給緊；GPU／ASIC 廠評估改 8 層堆疊<sup><a href="#fn5">5</a></sup> <span class="lv lvA">A</span></td>
+        </tr>
+        <tr>
+          <td><b>三星高階主管（轉述）</b></td>
+          <td>HBM 占全行業 DRAM 晶圓產能比例</td>
+          <td class="num"><b>約 20% → 近 30%</b></td>
+          <td>2026 至 2027 年；TrendForce News 引用路透<sup><a href="#fn25">25</a></sup> <span class="lv lvC">C</span></td>
+        </tr>
+        <tr>
+          <td><b>TrendForce 副總（轉述）</b></td>
+          <td>2027 年 DRAM 晶圓投片成長預估</td>
+          <td class="num"><b>+15%</b></td>
+          <td>顯著位元貢獻至 2028 年顯現；新浪簡體快訊<sup><a href="#fn27">27</a></sup> <span class="lv lvC">C</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="subh">已經看到的轉弱：DDR4 與 NAND 晶圓現貨單週跌幅</h3>
+  <div class="card rates rates-wide" role="img" aria-label="TrendForce 2026 年 12 月 2 日現貨週報單週跌幅：NAND 512Gb TLC 晶圓週跌 8.18% 至 12.659 美元；DDR4 1Gx8 3200MT/s 主流晶片週跌 2.66% 至 42.06 美元">
+    <div class="rr"><div class="nm">NAND 512Gb 晶圓</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>−8.18%</b><small>11/30 週均 12.659 美元</small></div></div>
+    <div class="rr"><div class="nm">DDR4 1Gx8 主流</div><div class="tr"><i class="net" style="width:32.5%"></i></div><div class="v"><b>−2.66%</b><small>12/1 週均 42.06 美元</small></div></div>
+    <div class="rkey">
+      <span><i style="background:var(--b-net)"></i>TrendForce 12/2 現貨週報（週均價單週跌幅）<sup><a href="#fn6">6</a></sup></span>
+    </div>
+  </div>
+  <p class="note">橫條寬度＝跌幅÷8.18%×100%（NAND 100%、DDR4 32.5%）。兩點口徑注意事項：① TrendForce 11/25 週報寫 11/24 DDR4 週均價 43.32 美元，12/2 週報寫 11/25 為 43.21 美元，差 0.11 美元，原文未說明原因<sup><a href="#fn6">6</a><a href="#fn7">7</a></sup>；NAND 晶圓由 11/16 的 13.786 美元跌至 11/30 的 12.659 美元，兩週合計跌 8.2%（12.659÷13.786−1）。② 12/9 公開頁顯示的「場次均價（Session Average）」（DDR4 為 40.696 美元、DDR5 為 56.167 美元）與週均價口徑不同，不能相減<sup><a href="#fn8">8</a></sup>。<span class="rj">研究者推算</span></p>
+
+  <details class="oq">
+    <summary>原文：TrendForce 現貨週報（2026-12-02），DRAM 現貨段</summary>
+    <q>The average spot price of mainstream chips (i.e., 1Gx8 3200MT/s) fell by 2.66% from US$43.21 last week (Nov. 25) to US$42.06 this week (Dec. 1).</q>
+  </details>
+
+  <h3 class="subh">被擠壓的終端：2027 年手機與 PC 出貨預測差一倍，實際庫存與銷售已受壓</h3>
+  <div class="card rates rates-wide" role="img" aria-label="2027 年終端出貨年減率預測：IDC 預測智慧型手機年減 12.6% 至 9.53 億支；IDC 預測 PC 含桌機筆電工作站年減 11.2% 至 2.27 億台；Counterpoint 預測智慧型手機年減 6%">
+    <div class="rr"><div class="nm">手機（IDC）</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>−12.6%</b><small>9.53 億支（2012 來首破 10 億）</small></div></div>
+    <div class="rr"><div class="nm">PC（IDC）</div><div class="tr"><i class="add" style="width:88.9%"></i></div><div class="v"><b>−11.2%</b><small>2.27 億台（2005 來最低）</small></div></div>
+    <div class="rr"><div class="nm">手機（Counterpoint）</div><div class="tr"><i class="net" style="width:47.6%"></i></div><div class="v"><b>−6%</b><small>預測 2028 年回升 6%</small></div></div>
+    <div class="rkey">
+      <span><i style="background:var(--b-net)"></i>智慧型手機（2027 年預測年減）<sup><a href="#fn10">10</a><a href="#fn11">11</a></sup></span>
+      <span><i style="background:var(--b-add)"></i>PC（含桌機、筆電、工作站，2027 年預測年減）<sup><a href="#fn10">10</a></sup></span>
+    </div>
+  </div>
+  <p class="note">橫條寬度＝跌幅÷12.6%×100%（100%、88.9%、47.6%）。IDC 與 Counterpoint 對 2026 年手機跌幅幾乎一致（−14.0% 對 −13.9%），分歧全在 2027 年，相差 6.6 個百分點（−6 − (−12.6)＝6.6）<sup><a href="#fn10">10</a><a href="#fn11">11</a></sup>。TrendForce 10/8 預測 2027 年「筆電」（不含桌機，與 IDC 的 PC 口徑不同）為「低個位數％下滑」，若成本全轉嫁可能擴大至「高個位數％」，因無單一百分比數字，不畫入上圖<sup><a href="#fn4">4</a></sup>。<span class="rj">研究者推算</span></p>
+
+  <p class="take">除了下修預測，研究機構文件裡已經記錄到四項終端實際反應：2026Q3 全球筆電出貨季減 15.8%（Q4 可能續減個位數％），PC 廠成品庫存升高並重談 2027 年記憶體採購<sup><a href="#fn3">3</a></sup>；一台建議售價 900 美元的主流筆電，CPU、DRAM、SSD 在 3Q26 占物料清單（BOM）成本約 68%<sup><a href="#fn4">4</a></sup>；IDC 稱中國 11 月購物節手機零售年減 22%，且預估 200 美元以下手機將由 2025 年的 5.33 億支縮至 2027 年約 1.8 億支（手機全球均價由 2026 年 586 美元升至 2027 年 682 美元）<sup><a href="#fn10">10</a></sup>；美光也承認 2026 年 PC 與手機出貨可能雙位數下滑，其行動與用戶端事業 FQ4 營收季增 14% 是靠漲價抵銷較低的位元出貨<sup><a href="#fn12">12</a></sup>。</p>
+
+  <details class="oq">
+    <summary>原文：TrendForce 新聞稿（2026-11-11），筆電出貨實際反應段</summary>
+    <q>Notebook shipments fell 15.8% QoQ in 3Q26, with a further single-digit percentage decline possible in 4Q26.</q>
+  </details>
+  <details class="oq">
+    <summary>原文：IDC 部落格（2026-12-02），中國市場銷售反應段</summary>
+    <q>Sell-out has already fallen 22% YoY in early Q4, during the largest Singles Day shopping event, as Chinese consumers are not accepting higher prices across vendor portfolios.</q>
+  </details>
+
+  <h3 class="subh">官方整體統計還沒看到「到頂」：WSTS 秋季預測大幅上修，但屬落後指標</h3>
+  <div class="card pchart" role="img" aria-label="WSTS 春季（6月2日）與秋季（12月1日）年增率預測對照：記憶體 2026 年由約 250% 上修至約 345%；記憶體 2027 年由 32% 上修至約 50%；全球半導體 2026 年由 90% 上修至 126.6%；全球半導體 2027 年由 27% 上修至 44.1%">
+    <div class="pr">
+      <div class="pn">記憶體 2026 年增<small>秋季破 1 兆美元（C）</small></div>
+      <div class="bars">
+        <div class="br"><span class="lb">春季 A</span><div class="tr"><i class="c-now" style="width:72.5%"></i></div><span class="val">約 250%</span></div>
+        <div class="br"><span class="lb">秋季 C</span><div class="tr"><i class="c-prop" style="width:100%"></i></div><span class="val hi">約 345%</span></div>
+      </div>
+    </div>
+    <div class="pr">
+      <div class="pn">記憶體 2027 年增<small>秋季破 1.5 兆美元（C）</small></div>
+      <div class="bars">
+        <div class="br"><span class="lb">春季 A</span><div class="tr"><i class="c-now" style="width:9.3%"></i></div><span class="val">32%</span></div>
+        <div class="br"><span class="lb">秋季 C</span><div class="tr"><i class="c-prop" style="width:14.5%"></i></div><span class="val hi">約 50%</span></div>
+      </div>
+    </div>
+    <div class="pr">
+      <div class="pn">全球半導體 2026<small>1.51 兆 → 1.8 兆（A）</small></div>
+      <div class="bars">
+        <div class="br"><span class="lb">春季 A</span><div class="tr"><i class="c-now" style="width:26.1%"></i></div><span class="val">90%</span></div>
+        <div class="br"><span class="lb">秋季 A</span><div class="tr"><i class="c-prop" style="width:36.7%"></i></div><span class="val hi">126.6%</span></div>
+      </div>
+    </div>
+    <div class="pr">
+      <div class="pn">全球半導體 2027<small>約 1.9 兆 → 逾 2.6 兆</small></div>
+      <div class="bars">
+        <div class="br"><span class="lb">春季 A</span><div class="tr"><i class="c-now" style="width:7.8%"></i></div><span class="val">27%</span></div>
+        <div class="br"><span class="lb">秋季 C</span><div class="tr"><i class="c-prop" style="width:12.8%"></i></div><span class="val hi">44.1%</span></div>
+      </div>
+    </div>
+    <div class="rkey">
+      <span><i style="background:var(--s-old)"></i>WSTS 2026 春季預測（6/2 官方 PDF，A 級）<sup><a href="#fn17">17</a></sup></span>
+      <span><i style="background:var(--s-new)"></i>WSTS 2026 秋季預測（12/1；總額經 SIA 12/4 背書為 A，分項取自轉載站全文為 C）<sup><a href="#fn16">16</a><a href="#fn20">20</a></sup></span>
+    </div>
+  </div>
+  <p class="note">橫條寬度＝年增率÷345%×100%；2027 年記憶體年增率由 32% 上修至約 50%，上修 18 個百分點（50−32＝18）。<span class="rj">研究者推算</span> WSTS 預測由會員公司於 5 月與 11 月回報彙整，反映已發生的價格與訂單，屬落後指標<sup><a href="#fn18">18</a></sup>；且秋季稿明寫 2026 年前三季的成長同時來自 HBM／大容量需求與「平均售價大幅上升」，也就是價與量都有<sup><a href="#fn20">20</a></sup>。</p>
+
+  <details class="oq">
+    <summary>原文：WSTS 2026 秋季預測轉載全文（2026-12-01），2026 年記憶體成長段</summary>
+    <q>The exceptional revenue growth recorded during the first three quarters of 2026 reflected both strong demand for high-bandwidth and high-capacity memory solutions, particularly for artificial intelligence (AI) infrastructure, and significant increases in average selling prices.</q>
+  </details>
+
+  <h3 class="subh">完整時間線：從 2026 年 6 月上修預測，到 12 月多空訊號同週浮現</h3>
+  <ol class="tl">
+    <li class="us"><div class="d">2026-06-02</div><div class="e">WSTS 春季預測：估 2027 年全球半導體約 1.9 兆美元（+27%）、記憶體 +32%。<sup><a href="#fn17">17</a></sup><span class="lv lvA">A</span></div></li>
+    <li class="us"><div class="d">2026-09-29</div><div class="e">TrendForce 預測 2027 年 HBM 混合均價年增 121%，並指 GPU／ASIC 廠因供給緊與成本高考慮改用 8 層堆疊。<sup><a href="#fn5">5</a></sup><span class="lv lvA">A</span></div></li>
+    <li class="us"><div class="d">2026-09-30</div><div class="e">TrendForce 預測 4Q26 一般型 DRAM 合約價 +10–15%、NAND +15–20%；同日美光 FQ4 法說稱 2027～2028 年更緊、看不到平衡時點。<sup><a href="#fn1">1</a><a href="#fn12">12</a></sup><span class="lv lvA">A</span></div></li>
+    <li class="us"><div class="d">2026-10-08</div><div class="e">TrendForce 預測 2027 年筆電出貨低個位數％下滑（若成本全轉嫁可達高個位數％）。<sup><a href="#fn4">4</a></sup><span class="lv lvA">A</span></div></li>
+    <li class="us"><div class="d">2026-10-28～29</div><div class="e">SK 海力士、三星公布 Q3 財報：SK 海力士估緊缺到 2030 年；三星估 2027 年 AI 需求遠超供給（同期手機與網路事業營業虧損 0.6 兆韓元）。<sup><a href="#fn14">14</a><a href="#fn15">15</a></sup><span class="lv lvA">A</span></div></li>
+    <li class="us"><div class="d">2026-11-11</div><div class="e">TrendForce 指出 3Q26 筆電出貨季減 15.8%，部分 PC 廠調整 4Q26 與 1Q27 記憶體採購。<sup><a href="#fn3">3</a></sup><span class="lv lvA">A</span></div></li>
+    <li class="us"><div class="d">2026-11-25</div><div class="e">Counterpoint 預測 2027 年手機 −6%；同日 TrendForce 現貨週報顯示 DDR4 現貨跌 1.61%。<sup><a href="#fn7">7</a><a href="#fn11">11</a></sup><span class="lv lvA">A</span></div></li>
+    <li class="us"><div class="d">2026-11-27</div><div class="e">TrendForce 提出 2027～2028 年 DRAM 基本／悲觀兩情境，點出中國雲端業者縮減需求、美國政策、NVIDIA 融資與出口管制風險。<sup><a href="#fn2">2</a></sup><span class="lv lvA">A</span></div></li>
+    <li class="us"><div class="d">2026-11-30</div><div class="e">TrendForce DRAM 價格公開頁摘要稱 2027 年價格展望已下修（月度細項需會員）。<sup><a href="#fn8">8</a></sup><span class="lv lvA">A</span></div></li>
+    <li class="us"><div class="d">2026-12-01／12-04</div><div class="e">WSTS 發布秋季預測，上修 2027 年記憶體成長至約 +50%（C）；SIA 12/4 背書 2027 年全球總額超過 2.6 兆美元（A）。<sup><a href="#fn16">16</a><a href="#fn20">20</a></sup><span class="lv lvA">A</span><span class="lv lvC">C</span></div></li>
+    <li class="us"><div class="d">2026-12-02</div><div class="e">IDC 再下修 2027 年手機 −12.6%（9.53 億支）、PC −11.2%，稱記憶體最早 2028 下半年緩解；同日 TrendForce 現貨週報 DDR4 跌 2.66%、NAND 晶圓跌 8.18%。<sup><a href="#fn6">6</a><a href="#fn10">10</a></sup><span class="lv lvA">A</span></div></li>
+    <li class="big"><div class="d">2026-12-08～09<small>台灣時間</small></div><div class="e"><b>台灣與外電媒體密集報導超級週期見頂</b>：鉅亨編譯 Bernstein 估 NAND 半年、DRAM 一年見頂；新浪快訊轉述法國巴黎銀行將平衡提前至 2027 年中；MiniMax 開源 MFlashKV 引發 SSD 取代 HBM 討論。<sup><a href="#fn21">21</a><a href="#fn22">22</a><a href="#fn26">26</a></sup><span class="lv lvC">C</span></div></li>
+    <li class="fut"><div class="d">2026-12-17<small>美山區 14:30</small></div><div class="e">美光 FQ1 財報法說會（換算台灣時間 12/18 05:30）。<sup><a href="#fn13">13</a></sup><span class="lv lvA">A</span> <span class="rj">研究者推算</span></div></li>
+    <li class="fut"><div class="d">2027-03-02</div><div class="e">WSTS 發布 2026 秋季預測第四季更新。<sup><a href="#fn18">18</a></sup><span class="lv lvA">A</span></div></li>
+  </ol>
+</section>
+
+<section id="s4">
+  <h2 class="sec">4　各方說法：漲幅放慢已無爭議，真正對立的是「2027 伺服器需求會不會降速」</h2>
+  <p class="take">把六個市場爭點逐一核對原始文件：現況（合約價仍漲、漲幅收斂、現貨轉弱、手機 PC 被擠壓）有明確共識；反轉時點則完全沒有共識。研究機構之間也分歧——TrendForce 盯著伺服器需求風險，IDC 盯著長約與 AI 產能排擠。<sup><a href="#fn2">2</a><a href="#fn10">10</a></sup></p>
+
+  <div class="rul">
+    <div class="r"><div class="issue">主流合約價還在漲<small>價格水位</small></div><span class="chip ok">已確認</span><div class="why">TrendForce 預測 4Q26 一般型 DRAM +10–15%、PC DRAM +13–18%、NAND +15–20%<sup><a href="#fn1">1</a><a href="#fn3">3</a></sup>。</div></div>
+    <div class="r"><div class="issue">合約價漲幅在收斂<small>漲價斜率</small></div><span class="chip ok">已確認</span><div class="why">IDC 指 4Q26 +20～30% 低於前期三位數<sup><a href="#fn10">10</a></sup>；美光亦稱後續漲幅「更溫和」<sup><a href="#fn12">12</a></sup>。</div></div>
+    <div class="r"><div class="issue">現貨價已經在跌<small>消費端通路</small></div><span class="chip ok">局部確認</span><div class="why">12/2 週報確認 DDR4 週跌 2.66%、NAND 512Gb TLC 晶圓週跌 8.18%，反映消費端庫存調整<sup><a href="#fn6">6</a></sup>。</div></div>
+    <div class="r"><div class="issue">手機與 PC 被記憶體擠壓、出貨下修<small>終端衝擊</small></div><span class="chip ok">確認但差很大</span><div class="why">IDC、Counterpoint、TrendForce 皆明寫因果；但 2027 年手機預測 IDC −12.6% 對 Counterpoint −6%，差一倍<sup><a href="#fn10">10</a><a href="#fn11">11</a></sup>。</div></div>
+    <div class="r"><div class="issue">主流 DRAM 合約價已轉跌<small>部分媒體快訊</small></div><span class="chip bad">沒有證據</span><div class="why">官方與研究機構公開文件無此資料；僅利基型 MLC NAND 合約價下跌與單一無原文快訊<sup><a href="#fn9">9</a><a href="#fn28">28</a></sup>。</div></div>
+    <div class="r"><div class="issue">循環轉折時點有共識<small>何時見頂反轉</small></div><span class="chip mid">兩說並列</span><div class="why">TrendForce 基本情境 2H27 趨平、2028 下跌（悲觀 4Q27）；IDC 最早 2H28 才穩定；三大廠看 2027～2030 更緊<sup><a href="#fn2">2</a><a href="#fn10">10</a><a href="#fn15">15</a></sup>。</div></div>
+  </div>
+
+  <div class="assume">
+    <span class="rj">研究者推論</span> <b>手機與 PC 的疲弱，是這輪循環的受害者，不是決定轉折的力量。</b>上述句子不是任何一家機構的原話，而是依兩份 A 級原文歸納的推論：① IDC 明寫，即使 AI 發展節奏放緩，雲端業者與記憶體廠的長約已簽到 2030～2031 年，不會把記憶體供給還給手機與 PC<sup><a href="#fn10">10</a></sup>；② TrendForce 11/27 悲觀情境啟動合約價轉跌的條件，是伺服器出貨提早減速（雲端業者、政策、NVIDIA 融資、出口管制），而非手機或 PC 下滑<sup><a href="#fn2">2</a></sup>。
+  </div>
+
+  <div class="cl">
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A 研究機構</span></div>
+      <p><b>TrendForce：</b>基本情境為 2027 年一般型 DRAM 合約價漲幅逐步收窄、下半年可能持平、2028 年起下跌（前提為 2028 年伺服器出貨放緩）；悲觀情境為伺服器出貨最快 2027 年減速，合約價 4Q27 轉跌。已觀察到中國雲端業者自 4Q26 初減少伺服器 DRAM 需求，但大致由北美雲端業者承接。<sup><a href="#fn2">2</a></sup></p>
+      <details class="oq"><summary>原文：TrendForce 新聞稿（2026-11-27），基本情境段</summary><q>Under the base case, conventional DRAM contract price increases are expected to narrow progressively throughout 2027, with prices potentially leveling off in the second half of the year before declining in 2028.</q></details>
+      <details class="oq"><summary>原文：TrendForce 新聞稿（2026-11-27），悲觀情境段</summary><q>Under these conditions, overall server shipment growth could begin decelerating as early as 2027, causing conventional DRAM contract prices to reverse course and begin declining in 4Q27, with price declines widening in 2028.</q></details>
+      <p class="chk">核對：11/30 價格公開頁摘要進一步指出「2027 年價格展望已下修」，與 11/27 示警方向一致；但月度細項需會員<sup><a href="#fn8">8</a></sup>。</p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A 研究機構</span></div>
+      <p><b>IDC：</b>記憶體危機是手機與 PC 大跌的主因（<q>the ongoing memory crisis is the primary driver</q>）。供給 2027 年全年仍緊，緩解推遲至 2028 下半年；價格不會在緊縮期穩定，「最早 2028 下半年」。即使 2028 年新產能開出，也會優先給高毛利的 AI 與伺服器，終端裝置仍排在隊尾。<sup><a href="#fn10">10</a></sup></p>
+      <details class="oq"><summary>原文：IDC 部落格（2026-12-02），「When will the memory crisis be over?」第 2–3 段</summary><q>We do not expect prices to stabilise while supply remains tight, which means not before the second half of 2028 at the earliest.</q></details>
+      <details class="oq"><summary>原文：IDC 部落格（2026-12-02），AI 修正是否釋出產能段</summary><q>Even if the pace of AI development changes, for political reasons, for example, existing long-term agreements (LTAs) of many of the cloud service providers and memory suppliers are in place through 2030-2031. A slowdown in AI sentiment would therefore be unlikely to make a meaningful difference to memory availability for smartphones and PCs.</q></details>
+      <p class="chk">核對：與 TrendForce 基本情境（2027 下半年趨平）相差整整一年，兩說並列。</p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A 研究機構</span></div>
+      <p><b>Counterpoint Research：</b>預測全球手機 2026 年 −13.9%、2027 年 −6%、2028 年回升 6%，但 2028 年仍比 2025 年低約 14%。主因是行動 DRAM 配額遭 AI 與伺服器排擠、LPDDR 預期 2027 年初續漲；若 2027 下半年配額較快改善，換機需求可能提前。<sup><a href="#fn11">11</a></sup></p>
+      <details class="oq"><summary>原文：Counterpoint 新聞稿（2026-11-25），2027 年下修主因段</summary><q>The primary drivers for the weakened 2027 outlook are continued tight mobile DRAM allocation, further expected LPDDR price increases in early 2027 and limited evidence to suggest short term capacity increases to the smartphone sector from higher value AI and server applications.</q></details>
+      <p class="chk">核對：與 IDC 對 2026 年跌幅幾乎相同，但對 2027 年跌幅估計比 IDC 溫和 6.6 個百分點 <span class="rj">研究者推算</span>。</p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A 公司原文</span><span class="lv lvU">單方說法</span></div>
+      <p><b>美光（Micron）：</b>預期 2027、2028 年供需比 2026 年更緊，目前「看不到供需回到平衡的時點」；同時預期 FY2027 後續季度毛利率續升、價格漲幅「更溫和」，並預期 2026、2027 年伺服器出貨均成長十幾％後段。已簽 26 份 SCA 長約（估占 2030 年前營收逾 35%），其中四分之三有明訂價格框架、多數含價格上下限。<sup><a href="#fn12">12</a></sup></p>
+      <details class="oq"><summary>原文：美光 FQ4 2026 書面稿（2026-09-30），第 5 頁 Market outlook</summary><q>Even with additional industry DRAM cleanroom space plans, with robust demand trends including new upside requests from customers, we do not have line of sight to when supply and demand will return to balance.</q></details>
+      <details class="oq"><summary>原文：美光 FQ4 2026 書面稿（2026-09-30），第 9 頁 Guidance</summary><q>We expect higher gross margins beyond fiscal Q1 for the remainder of fiscal 2027, with a more moderate rate of price increases.</q></details>
+      <p class="chk">核對：法說時間為 9/30，早於 11 月底現貨轉弱與 TrendForce 兩情境報告；12/17 FQ1 法說會將是最新口徑驗證點<sup><a href="#fn13">13</a></sup>。</p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A 公司原文</span><span class="lv lvU">單方說法</span></div>
+      <p><b>SK 海力士與三星電子：</b>SK 海力士 10/28 稱因先進製程難度與建廠周期長，供不應求結構將延續至 2030 年，長約已涵蓋 2027～2028 年逾 50% 產能（Q3 營業利益率 80%）。三星 10/29 稱 2027 年 AI 驅動的需求 <q>will far exceed the industry supply</q>（遠超產業供給），半導體部門 Q3 營業利益達 106.5 兆韓元；但同一份財報裡手機與網路事業營業虧損 0.6 兆韓元，稱獲利年減因成本壓力（<q>declined YoY due to cost pressures</q>）。<sup><a href="#fn14">14</a><a href="#fn15">15</a></sup></p>
+      <details class="oq"><summary>原文：SK 海力士 Q3 2026 財報稿（2026-10-28），供需展望段</summary><q>Given technical difficulty of leading-edge processes and the long lead time required to build new production facilities, it expects the structure in which demand exceeds supply to persist through 2030.</q></details>
+      <p class="chk">核對：兩家均為賣方公司立場；三星稿未明寫手機成本壓力是否來自記憶體，本文不代為補充因果。</p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvC">C 媒體轉述</span><span class="lv lvU">單方說法</span></div>
+      <p><b>某券商（Bernstein，鉅亨編譯）：</b>認為這輪記憶體循環可能比市場預期更早反轉，理由包括：2025 年底啟動的資本支出將陸續轉化為實際產能、2028 年價格可能回歸正常；產品走勢將分化，估 2027 年 HBM 合約價大致翻倍、傳統 DRAM 價格大致持平。並預估 NAND 約 6 個月內見頂（2027 年各季約 +5%、+3%、−3%、−15%）、DRAM 約 12 個月內見頂。<sup><a href="#fn21">21</a></sup></p>
+      <p class="chk">核對：僅採其產業與價格面理由，不討論個股與股價。原始報告未取得，NAND 各季漲跌基期推測為季對季；對照新廠時程，多數晶圓廠要到 2028 年底才出片<sup><a href="#fn12">12</a><a href="#fn24">24</a></sup>。</p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvC">C 媒體快訊</span><span class="lv lvU">單方說法</span></div>
+      <p><b>法國巴黎銀行（BNP Paribas，新浪快訊）：</b>將記憶體供需平衡的預測時點由 2028 年中提前整整一年至 2027 年中，理由是 AI 投資出現延遲。<sup><a href="#fn26">26</a></sup></p>
+      <p class="chk">核對：來自簡體財經快訊，原始報告與發布日期均未取得，僅列作市場對立觀點參考。</p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A 技術文件</span><span class="lv lvC">C 成本轉述</span><span class="lv lvU">單方說法</span></div>
+      <p><b>MiniMax（MFlashKV 開源）：</b>GitHub 說明檔介紹其讓加速器直接讀寫 NVMe SSD 的 4 KiB 區塊<sup><a href="#fn19">19</a></sup>；鉅亨轉述 MiniMax 主張將 KV 快取放至 SSD，每 GB 儲存成本較 HBM 低約 99.4%，並公布自家高併發吞吐量測試<sup><a href="#fn22">22</a></sup>。</p>
+      <details class="oq"><summary>原文：MiniMax MFlashKV GitHub 說明檔（2026-12-09 讀取），首段</summary><q>MFlashKV lets accelerator kernels read and write 4 KiB blocks on an NVMe SSD.</q></details>
+      <details class="oq"><summary>原文：美光 FQ4 2026 書面稿（2026-09-30），第 4 頁（KV 快取卸載對 SSD 影響）</summary><q>In NAND, AI context memory storage used for KV cache offload and HDD displacement opportunities are expanding the addressable market for SSDs.</q></details>
+      <p class="chk">核對：吞吐量與 99.4% 均為 MiniMax 單方測試與每 GB 單價計算，無第三方重現；依美光說法，KV 快取卸載擴大企業級 SSD 市場，尚無證據顯示會短期扭轉 HBM 緊缺。</p>
+    </div>
+  </div>
+</section>
+
+<section id="s5">
+  <h2 class="sec">5　對台灣的影響：只看文件明寫的產業類別、產品與產能時程</h2>
+  <p class="take">本節只整理原始文件看得到的產業類別、產品與時程條件，不點名個別台灣上市櫃公司，也不討論個股表現或股價。文件沒有寫到台灣廠商具體影響的地方，直接標明「文件沒有提到」。<sup><a href="#fn1">1</a><a href="#fn3">3</a><a href="#fn12">12</a></sup></p>
+
+  <div class="tbl-wrap">
+    <table class="ctbl">
+      <thead>
+        <tr>
+          <th>產業類別／環節</th>
+          <th>文件看得到的事實與條件</th>
+          <th>文件沒寫到的</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>消費型 DRAM 供應</b></td>
+          <td>TrendForce 9/30 明寫：主要供應商堅持減產，市場高度仰賴台灣供應商（原文未點名公司），4Q26 價格預期續漲但漲幅放慢<sup><a href="#fn1">1</a></sup>。這是本次所有官方文件中唯一直接提到台灣供應商的段落。</td>
+          <td>未提及個別公司產能、市占或 2027 年報價數字。</td>
+        </tr>
+        <tr>
+          <td><b>PC 與筆電供應鏈</b></td>
+          <td>3Q26 筆電出貨季減 15.8%、成品庫存升高，部分 PC 品牌考慮擴大自有品牌機種並降低記憶體規格與 CPU 核心數<sup><a href="#fn3">3</a></sup>；主流筆電為降 BOM 也在縮小 SSD 容量<sup><a href="#fn1">1</a></sup>。TrendForce 10/8 另估「非中國地區」筆電產量占比由 2025 年約 24% 降至 2026 年約 21%、2027 年可能低於 20%<sup><a href="#fn4">4</a></sup>。</td>
+          <td>文件沒有提到這些調整對台灣代工或品牌廠商的個別影響。</td>
+        </tr>
+        <tr>
+          <td><b>記憶體模組與通路</b></td>
+          <td>TrendForce 12/2 週報指模組廠與經銷商正在消化庫存、年底盤點導致現貨成交量低迷<sup><a href="#fn6">6</a></sup>；9/30 稿亦稱 NAND 晶圓價格已到歷史高點、下游零售通路難以吸收，模組廠採購轉趨保守<sup><a href="#fn1">1</a></sup>。</td>
+          <td>文件沒有提到台灣模組廠的庫存週數或毛利影響。</td>
+        </tr>
+        <tr>
+          <td><b>外國記憶體廠在台產能</b></td>
+          <td>美光 9/30 書面稿明列台灣銅鑼廠預計 2027 年中開始有顯著產品出貨（<q>meaningful product shipments</q>）<sup><a href="#fn12">12</a></sup> <span class="lv lvA">A</span>；TrendForce News 10/6 另引用媒體稱美光在台中第二座 HBM 先進封裝廠啟用、桃園新廠估 2028 年上線<sup><a href="#fn24">24</a></sup> <span class="lv lvC">C</span>。</td>
+          <td>屬外商在台設施時程，與台灣本土公司業績無直接對應。</td>
+        </tr>
+        <tr>
+          <td><b>手機與 PC 其他零組件</b></td>
+          <td>IDC 12/2 指除記憶體外，MLCC（積層陶瓷電容）與 SoC（系統單晶片）同樣面臨產能限制與漲價<sup><a href="#fn10">10</a></sup>；TrendForce 10/8 另點名 PCB、MLCC 與 PMIC（電源管理晶片）有交期拉長與漲價壓力<sup><a href="#fn4">4</a></sup>。</td>
+          <td>文件沒有提到台灣零組件供應商的個別影響程度。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <details class="oq">
+    <summary>原文：TrendForce 新聞稿（2026-09-30），消費型 DRAM 段（唯一直接提及台灣供應商）</summary>
+    <q>However, major suppliers remain committed to production cuts, leaving the market heavily reliant on Taiwanese suppliers.</q>
+  </details>
+</section>
+
+<section id="s6">
+  <h2 class="sec">6　接下來看什麼：八個檢核點決定轉折是「提前」還是「延後」</h2>
+  <p class="take">目前的核心懸案是：記憶體價格會走 TrendForce 悲觀情境（2027Q4 轉跌）、基本情境（2027 下半年趨平、2028 年跌），還是 IDC 與三大廠的長緊縮劇本（2028 下半年以後）。下面每個時間點，都能用來檢查哪個劇本正在兌現。</p>
+
+  <div class="nx">
+    <div class="nr"><div class="d">2026-12-17<br><small>台灣 12/18 05:30</small></div><div class="t"><b>美光 FQ1 財報法說會</b>（日期來源：公司 11/19 新聞稿；台灣時間為換算）<sup><a href="#fn13">13</a></sup> <span class="rj">研究者推算</span>。看價格漲幅用語是否仍是「更溫和」、FQ2 指引、是否改口「看不到供需平衡」，以及 2027 年伺服器出貨預期。若改口不再說 2027～2028 更緊，代表轉折提前；若維持更緊，基本情境仍是最早劇本。</div></div>
+    <div class="nr"><div class="d u">日期未定<br><small>推估 12 月底</small></div><div class="t"><b>TrendForce 1Q27 合約價預測</b>（依 9/30 發布 4Q26 預測慣例推估<sup><a href="#fn1">1</a></sup>）。看一般型 DRAM、PC DRAM 與 NAND 的 1Q27 季變動；若 DRAM 預測轉為持平或負值，即從「漲幅收斂」進入「見頂」（簡體快訊曾稱 NAND 1Q27 持平到 −5%，未取得原文<sup><a href="#fn26">26</a></sup> <span class="lv lvC">C</span>）。</div></div>
+    <div class="nr"><div class="d">每週</div><div class="t"><b>TrendForce 現貨價週報</b>（來源：TrendForce 週報慣例）<sup><a href="#fn6">6</a><a href="#fn8">8</a></sup>。看 DDR4／DDR5 現貨均價與 512Gb TLC 晶圓現貨；若現貨續跌且合約價預測同步下修，表示轉弱已傳導至合約端；若止跌回升，代表消費端去庫存告一段落。</div></div>
+    <div class="nr"><div class="d u">日期未定<br><small>推估 1 月上旬</small></div><div class="t"><b>三星 2026Q4 財測</b>（依 Q3 於 10/8 先發財測、10/29 發完整財報之慣例推估）<sup><a href="#fn14">14</a></sup>。看記憶體部門獲利與供需措辭是否改為「需求趨穩」或漲幅放慢。</div></div>
+    <div class="nr"><div class="d u">日期未定<br><small>推估 1 月下旬</small></div><div class="t"><b>三星、SK 海力士 2026Q4 完整財報</b>（尚未公布；前季財報見 10/28～29 公告<sup><a href="#fn14">14</a><a href="#fn15">15</a></sup>）。看 2027 年資本支出數字、長約占比與 DRAM 位元成長；若資本支出大幅超越 2026 年水準，代表 2028 年供給增量擴大、轉折時點可能提前。</div></div>
+    <div class="nr"><div class="d">2027-03-02</div><div class="t"><b>WSTS 2026 秋季預測第四季更新</b>（日期來源：WSTS 時程頁）<sup><a href="#fn18">18</a></sup>。看 2027 年記憶體年增率是否自約 +50% 下修；若下修，代表會員公司回報的實際價格與訂單已開始降溫。</div></div>
+    <div class="nr"><div class="d u">日期未定<br><small>2027 年初</small></div><div class="t"><b>IDC、Counterpoint 2026Q4 手機與 PC 追蹤報告</b>（前次預測見 11/25 與 12/2 報告<sup><a href="#fn10">10</a><a href="#fn11">11</a></sup>）。看 2026 全年實際出貨與 2027 年預測是否再下修；再下修代表高價傳導到終端比預期劇烈，上修則表示終端撐住。</div></div>
+    <div class="nr"><div class="d u">2027 年中<br><small>及無固定日期</small></div><div class="t"><b>新廠出片進度與伺服器政策風險</b>：追蹤美光愛達荷 ID1、台灣銅鑼廠（2027 年中<sup><a href="#fn12">12</a></sup>）與 SK 海力士龍仁一期（傳 2027 年 2 月首座無塵室<sup><a href="#fn24">24</a></sup> <span class="lv lvC">C</span>）是否提前或延後；並追蹤美國期中選舉後資料中心政策、NVIDIA 對新興雲端業者融資與出口管制——任何一項實質收緊，即為 TrendForce 悲觀情境的啟動條件<sup><a href="#fn2">2</a></sup>。</div></div>
+  </div>
+
+  <div class="miss">
+    <h3>這篇沒涵蓋的</h3>
+    <ul>
+      <li>11/30 更新後的 DRAM 與 NAND 月度合約價細項（TrendForce 公開頁僅顯示摘要與 10 月下半月價格，細項需付費會員）<sup><a href="#fn8">8</a><a href="#fn9">9</a></sup>。</li>
+      <li>Bernstein 與法國巴黎銀行的原始研究報告（僅取得媒體編譯與快訊，無法核對完整假設模型）<sup><a href="#fn21">21</a><a href="#fn26">26</a></sup>。</li>
+      <li>鉅亨 12/8～12/9 三篇報導的全文（查詢時網頁回傳 HTTP 500／502，僅能核對標題）<sup><a href="#fn29">29</a></sup>。</li>
+      <li>WSTS 2026 秋季預測官方 PDF（本次未取得官方 PDF，總額由 SIA 新聞稿背書、分項取自轉載站全文）<sup><a href="#fn16">16</a><a href="#fn20">20</a></sup>。</li>
+      <li>Gartner 與 Omdia 的 2027 年手機／PC 出貨預測（兩家官網頁面回傳 403 無法讀取，不採用二手搜尋摘要）。</li>
+      <li>中國記憶體廠（如 CXMT、YMTC）擴產進度的官方原始文件，以及各手機與 PC 品牌各自轉嫁成本的幅度。</li>
+      <li>個別公司的股價波動或券商個股評論（本專欄只解析產業與原始文件，不討論個股與股價）。</li>
+    </ul>
+  </div>
+
+  <div class="related">
+    <h3>相關議題<small>這篇沒展開、值得再追的問題；之後做成解析會在這裡加連結</small></h3>
+    <ol>
+      <li><span class="rq">歷史上 DRAM 現貨價轉跌，比合約價轉跌早多久？</span><span class="rw">文中目前唯一已看到的轉弱是現貨價；若歷史上領先很久，這個訊號的分量就要重估。</span></li>
+      <li><span class="rq">長約已鎖住多少 2027～2028 年的產能，合約價下跌會被擋多少？</span><span class="rw">鎖定比例高、又有價格上下限，現貨轉弱就不一定傳到合約價，轉折時點要重估。</span></li>
+      <li><span class="rq">三大記憶體廠增加的資本支出，有多少是 2028 年底後才見效的蓋廠？</span><span class="rw">若多數是蓋廠，2027 年供給仍靠現有廠，「2027 年仍然很緊」的說法更站得住。</span></li>
+      <li><span class="rq">中國雲端業者縮減伺服器 DRAM 需求，時間上和美國新出口規定對得上嗎？</span><span class="rw">若對得上，出口管制已傳到記憶體需求；也連到 12/5 那篇出口管制時間線的判斷。</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="sources">
+  <h2 class="sec">來源與核對</h2>
+  <p class="trial"><b>這篇怎麼寫的：</b>本文將 12/8～12/9 媒體討論的「記憶體見頂」與「手機 PC 下修」拆開，逐項回到 TrendForce、IDC、Counterpoint、SIA／WSTS 與三星、SK 海力士、美光的原始文件核對；所有引用的原文句均逐字比對原始文本，不同口徑的數字分開呈現、不相加或強行對照。</p>
+
+  <div class="card srcbar" role="img" aria-label="註腳共 29 則：A 級官方與研究機構原文 19 則占 65.5%，C 級單一媒體與二手整理 10 則占 34.5%">
+    <div class="track">
+      <i class="a" style="width:65.5%">官方／機構原文 19</i><i class="c" style="width:34.5%">媒體／二手 10</i>
+    </div>
+    <div class="keyl">
+      <span><i style="background:var(--ok)"></i>A 官方、研究機構或公司原文：19 則（65.5%）</span>
+      <span><i style="background:var(--mid)"></i>C 單一媒體、轉載站或二手整理：10 則（34.5%）</span>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>29</b><span>註腳總數（19 則 A、10 則 C）</span></div>
+    <div class="stat"><b>24／24</b><span>文內引用原文句逐字核對</span></div>
+    <div class="stat"><b>8</b><span>張含實數或日期的圖表</span></div>
+    <div class="stat"><b>0</b><span>點名台灣上市櫃公司</span></div>
+  </div>
+
+  <div class="card fn">
+    <ol>
+      <li id="fn1"><span class="lv lvA">A</span>TrendForce 新聞稿，AI Server Demand Sustains Memory Contract Price Increases in 4Q26, While Consumer-Side Pressure Persists, Says TrendForce，2026-09-30，<a href="https://www.trendforce.com/presscenter/news/20260930-13258.html">trendforce.com/presscenter/news/20260930-13258.html</a>。</li>
+      <li id="fn2"><span class="lv lvA">A</span>TrendForce 新聞稿，Limited Demand Visibility and Growing Supply Chain Caution Heighten Risk of DRAM Contract Price Declines in 2028, Says TrendForce，2026-11-27，<a href="https://trendforce.com/presscenter/news/20261127-13327.html">trendforce.com/presscenter/news/20261127-13327.html</a>。</li>
+      <li id="fn3"><span class="lv lvA">A</span>TrendForce 新聞稿，Mounting Finished-Goods Inventories Prompt Some PC OEMs to Adjust Memory Procurement Plans for 2027, Says TrendForce，2026-11-11，<a href="https://www.trendforce.com/presscenter/news/20261111-13303.html">trendforce.com/presscenter/news/20261111-13303.html</a>。</li>
+      <li id="fn4"><span class="lv lvA">A</span>TrendForce 新聞稿，Rising Costs Threaten Notebook Demand in 2027, Raising Risks of Shipment Declines and Price Increases, Says TrendForce，2026-10-08，<a href="https://trendforce.com/presscenter/news/20261008-13264.html">trendforce.com/presscenter/news/20261008-13264.html</a>。</li>
+      <li id="fn5"><span class="lv lvA">A</span>TrendForce 新聞稿，HBM Supply Constraints Persist, 2027 Price Outlook Revised Upward with Blended ASP Forecast to Rise 121% YoY, Says TrendForce，2026-09-29，<a href="https://www.trendforce.com/presscenter/news/20260929-13255.html">trendforce.com/presscenter/news/20260929-13255.html</a>。</li>
+      <li id="fn6"><span class="lv lvA">A</span>TrendForce 現貨週報，Memory Spot Price Update: 512Gb TLC Wafer Fall 8.18% on Weak NAND Demand Outlook for the Coming Quarter，2026-12-02，<a href="https://www.trendforce.com/news/2026/12/02/insights-memory-spot-price-update-512gb-tlc-wafer-spot-prices-fall-8-18-on-weak-nand-demand-outlook-for-the-coming-quarter/">trendforce.com（2026-12-02 現貨週報）</a>。</li>
+      <li id="fn7"><span class="lv lvA">A</span>TrendForce 現貨週報，Memory Spot Price Update: DDR4, DDR3 Bear the Brunt of Weak Consumer Demand; Mainstream DDR4 Down 1.61%，2026-11-25，<a href="https://www.trendforce.com/news/2026-11-25/insights-memory-spot-price-update-ddr4-ddr3-bear-the-brunt-of-weak-consumer-demand-mainstream-ddr4-down-1-61/">trendforce.com（2026-11-25 現貨週報）</a>。</li>
+      <li id="fn8"><span class="lv lvA">A</span>TrendForce DRAM 價格公開頁（含 11/30 合約價報告摘要、10 月下半月合約價與 12/9 場次均價；月度細項需會員），2026-12-09 讀取，<a href="https://www.trendforce.com/price/dram/dram_contract">trendforce.com/price/dram/dram_contract</a>。</li>
+      <li id="fn9"><span class="lv lvA">A</span>TrendForce NAND Flash 價格公開頁（含 11/30 報告摘要與晶圓現貨價；月度細項需會員），2026-12-09 讀取，<a href="https://www.trendforce.com/price/flash/flash_contract">trendforce.com/price/flash/flash_contract</a>。</li>
+      <li id="fn10"><span class="lv lvA">A</span>IDC 部落格，Smartphones and PCs Forecast to Drop by Double Digits in 2027 as Memory Crisis Deepens，2026-12-02，<a href="https://idc.com/resource-center/blog/smartphones-and-pcs-forecast-to-drop-by-double-digits-in-2027">idc.com（2026-12-02 部落格）</a>。</li>
+      <li id="fn11"><span class="lv lvA">A</span>Counterpoint Research，Global Smartphone Shipments Forecast to Fall 6% in 2027 Before Memory-Led Rebound in 2028，2026-11-25，<a href="https://counterpointresearch.com/en/insights/global-smartphone-shipments-to-fall-6-in-before-memory-led-rebound-in">counterpointresearch.com（2026-11-25）</a>。</li>
+      <li id="fn12"><span class="lv lvA">A</span>美光（Micron），Fiscal Q4 2026 Earnings Call Prepared Remarks，2026-09-30，<a href="https://s25.q4cdn.com/621799436/files/doc_financials/2026/q4/Q4-FY26-Prepared-Remarks.pdf">Q4-FY26-Prepared-Remarks.pdf</a>。</li>
+      <li id="fn13"><span class="lv lvA">A</span>美光新聞稿（經 finviz 轉載），Micron Technology to Report Fiscal First Quarter Results on December 17, 2026，2026-11-19，<a href="https://finviz.com/news/425476/micron-technology-to-report-fiscal-first-quarter-results-on-december-17-2026">finviz.com（美光法說日期公告）</a>。</li>
+      <li id="fn14"><span class="lv lvA">A</span>三星電子新聞稿，Samsung Electronics Announces Third Quarter 2026 Results，2026-10-29，<a href="https://news.samsung.com/my/samsung-electronics-announces-third-quarter-2026-results">news.samsung.com（2026Q3 財報稿）</a>。</li>
+      <li id="fn15"><span class="lv lvA">A</span>SK 海力士新聞稿，SK hynix Announces 3Q26 Financial Results，2026-10-28，<a href="https://news.skhynix.com/en/q3-2026-business-results/">news.skhynix.com（2026Q3 財報稿）</a>。</li>
+      <li id="fn16"><span class="lv lvA">A</span>美國半導體產業協會（SIA）新聞稿，Global Semiconductor Sales Increase 5.9% Month-to-Month in October（背書 WSTS 秋季預測總額），2026-12-04，<a href="https://www.semiconductors.org/global-semiconductor-sales-increase-5-9-month-to-month-in-october/">semiconductors.org（2026-12-04）</a>。</li>
+      <li id="fn17"><span class="lv lvA">A</span>世界半導體貿易統計協會（WSTS），Spring 2026 Semiconductor Market Forecast，2026-06-02，<a href="https://www.wsts.org/esraCMS/extension/media/f/WST/7618/WSTS_FC-Release-2026-May.pdf">WSTS_FC-Release-2026-May.pdf</a>。</li>
+      <li id="fn18"><span class="lv lvA">A</span>WSTS 預測發布時程頁（WSTS Semiconductor Industry Forecast），2026-12-09 讀取，<a href="https://www.wsts.org/esraCMS/extension/esrapdf/generate/242">wsts.org（預測時程頁）</a>。</li>
+      <li id="fn19"><span class="lv lvA">A</span>MiniMax 開源專案說明檔，MFlashKV GitHub README，2026-12-09 讀取，<a href="https://github.com/MiniMax-AI/MFlashKV">github.com/MiniMax-AI/MFlashKV</a>。</li>
+      <li id="fn20"><span class="lv lvC">C</span>AnySilicon 轉載 WSTS 2026 秋季預測新聞稿全文，2026-12-01（WSTS 官方 PDF 未取得，總額已由 SIA [16] 背書），<a href="https://anysilicon.com/news/global-semiconductor-market-more-than-doubles-to-usd-1-8-trillion-in-2026-projected-to-reach-usd-2-6-trillion-in-2027/">anysilicon.com（WSTS 秋季預測全文）</a>。</li>
+      <li id="fn21"><span class="lv lvC">C</span>鉅亨網編譯，Bernstein 記憶體產業報告報導，2026-12-08 23:10（原報告未取得；本文僅取其產業與價格推論），<a href="https://news.cnyes.com/news/id/6683891">news.cnyes.com/news/id/6683891</a>。</li>
+      <li id="fn22"><span class="lv lvC">C</span>鉅亨網，〈MiniMax 開源 MFlashKV 技術：用中國產 SSD 替代 HBM 降低 99% 快取成本〉，2026-12-09 13:40（轉述 MiniMax 單方說法），<a href="https://news.cnyes.com/news/id/6685866">news.cnyes.com/news/id/6685866</a>。</li>
+      <li id="fn23"><span class="lv lvC">C</span>鉅亨網，〈SK 海力士否認出售中國重慶封測廠 稱「無出售股權計畫」〉，2026-12-09 16:10（官方原文未取得），<a href="https://news.cnyes.com/news/id/6685931">news.cnyes.com/news/id/6685931</a>。</li>
+      <li id="fn24"><span class="lv lvC">C</span>TrendForce News（編輯部整理，引用 Schulz Research 與韓媒），Micron Sees Tighter Memory Supply Through FY28: When Will the Big Three’s New Capacity Arrive?，2026-10-06，<a href="https://www.trendforce.com/news/2026-10-06/news-micron-sees-tighter-memory-supply-through-fy28-when-will-the-big-threes-new-capacity-arrive/">trendforce.com（2026-10-06 新產能整理）</a>。</li>
+      <li id="fn25"><span class="lv lvC">C</span>TrendForce News（編輯部整理，引用路透轉述三星高階主管談話），Samsung Sees HBM Taking Nearly 30% of Industry DRAM Capacity in 2027, Up From 20% Currently，2026-09-29，<a href="https://www.trendforce.com/news/2026/09/29/news-samsung-sees-hbm-taking-nearly-30-of-industry-dram-capacity-in-2027-up-from-20-currently/">trendforce.com（2026-09-29 HBM 占比）</a>。</li>
+      <li id="fn26"><span class="lv lvC">C</span>新浪財經快訊（簡體），〈DRAM 和 NAND 產品的合約價格增速放緩〉（轉述法國巴黎銀行預測等，未附原報告），2026-12-09 08:25，<a href="https://finance.sina.cn/7x24/2026-12-09/detail-inkcnsew5750129.d.html">finance.sina.cn（12/09 08:25 快訊）</a>。</li>
+      <li id="fn27"><span class="lv lvC">C</span>新浪財經快訊（簡體），〈機構：DRAM 市場將在 2027 年持續緊缺〉（轉述 TrendForce 資深研究副總談話），2026-12-09 15:42，<a href="https://finance.sina.cn/7x24/2026-12-09/detail-inkcppkq2340537.d.html">finance.sina.cn（12/09 15:42 快訊）</a>。</li>
+      <li id="fn28"><span class="lv lvC">C</span>新浪財經快訊（簡體），〈AI 需求受威脅，存儲超級週期出現裂痕〉（稱手機儲存通用晶片合約價近兩年首跌，未附原文），2026-12-09 07:12，<a href="https://finance.sina.cn/7x24/2026-12-09/detail-inkcnsfr6394918.d.html">finance.sina.cn（12/09 07:12 快訊）</a>。</li>
+      <li id="fn29"><span class="lv lvC">C</span>鉅亨網 12/8～12/9 三篇僅見標題、查詢時回傳 HTTP 500／502 無法讀取本文之報導：<a href="https://news.cnyes.com/news/id/6685468">6685468</a>（12/09 09:15）、<a href="https://news.cnyes.com/news/id/6685350">6685350</a>（12/09 06:40）、<a href="https://news.cnyes.com/news/id/6684207">6684207</a>（12/08 19:06）。</li>
+    </ol>
+  </div>
+  <p class="foot">研究機構與公司說法均以原始發布文件為準，單一媒體編譯與快訊僅作對照並標註等級。這頁是資訊整理，不是投資建議。</p>
+</section>
+
+</div>
+</body>
+</html>
