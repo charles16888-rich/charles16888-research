@@ -1,0 +1,1167 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>美元新高與拉美套利虧損</title>
+<style>
+:root{
+  --bg:#f5f6f8; --card:#ffffff; --ink:#1b2230; --muted:#5a6577; --line:#dfe3ea; --soft:#eef1f5;
+  --acc:#1a5fd0; --acc-bg:#e1ecfd;
+  --tw:#c2410c; --tw-bg:#fdecdb;
+  --ok:#14804a; --ok-bg:#dcf3e6;
+  --mid:#a86b00; --mid-bg:#fbefd4;
+  --bad:#c0392b; --bad-bg:#fbe3df;
+  --b-net:#1a5fd0; --b-add:#8fb3ef; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#1a5fd0; --s-new:#c2410c;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+    --acc:#86b4ff; --acc-bg:#172a4b;
+    --tw:#ffa06b; --tw-bg:#3e2815;
+    --ok:#4cc586; --ok-bg:#12341f;
+    --mid:#e8ab3c; --mid-bg:#3a2c0c;
+    --bad:#ff7b6e; --bad-bg:#3d1a16;
+    --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+    --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+  --acc:#86b4ff; --acc-bg:#172a4b;
+  --tw:#ffa06b; --tw-bg:#3e2815;
+  --ok:#4cc586; --ok-bg:#12341f;
+  --mid:#e8ab3c; --mid-bg:#3a2c0c;
+  --bad:#ff7b6e; --bad-bg:#3d1a16;
+  --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;overflow-wrap:anywhere}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 64px}
+h1,h2,h3,h4,p{margin:0}
+sup{font-size:.7em;line-height:0}
+sup a{color:var(--acc);text-decoration:none;padding:0 1px}
+sup a + a::before{content:",";color:var(--muted);padding-right:1px}
+.kicker{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.03em}
+h1{font-size:clamp(23px,3.3vw,33px);line-height:1.32;margin-top:4px}
+.trial{margin-top:12px;font-size:14px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
+.trial b{color:var(--ink)}
+.three{margin-top:16px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.three h2{font-size:17px}
+.three ol{margin:8px 0 0;padding-left:1.4em;display:grid;gap:8px;font-size:16px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:14px;align-items:center;font-size:13px;color:var(--muted)}
+.lv{display:inline-flex;align-items:center;font-size:12px;font-weight:700;border-radius:6px;padding:0 7px;line-height:1.7;white-space:nowrap}
+.lvA{color:var(--ok);background:var(--ok-bg)}
+.lvB{color:var(--acc);background:var(--acc-bg)}
+.lvC{color:var(--mid);background:var(--mid-bg)}
+.lvU{color:var(--tw);background:var(--tw-bg)}
+.rj{background:var(--mid-bg);border-radius:4px;padding:0 4px;font-size:.92em;white-space:nowrap}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.toc a{font-size:13.5px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:3px 11px}
+
+section{margin-top:42px}
+h2.sec{font-size:clamp(20px,2.4vw,24px);line-height:1.35}
+.take{margin-top:8px;font-size:16px;max-width:54em}
+.note{margin-top:10px;font-size:13.5px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+
+/* 進度 */
+.ladder{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.ladder li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 10px 12px;font-size:13px;line-height:1.5}
+.ladder li b{display:block;font-size:14.5px;line-height:1.35;margin-bottom:3px}
+.ladder li span{color:var(--muted)}
+.ladder li.done{border-top:5px solid var(--ok)}
+.ladder li.now{border:2px solid var(--tw);border-top-width:5px;background:var(--tw-bg)}
+.ladder li.now::before{content:"現在在這";position:absolute;top:-13px;left:8px;background:var(--tw);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:0 8px;line-height:1.8}
+.ladder li.next{border-top:5px dashed var(--line)}
+
+/* 稅率比較 */
+.rates{margin-top:16px;padding:14px 16px}
+.rr{display:grid;grid-template-columns:92px minmax(0,1fr) 128px;gap:10px;align-items:center;padding:4px 0}
+.rr .nm{font-size:14.5px;font-weight:700;text-align:right}
+.rr.tw .nm{color:var(--tw)}
+.rr .tr{position:relative;height:24px;background:var(--soft);border-radius:6px;overflow:hidden}
+.rr .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.rr .tr i.net{background:var(--b-net)}
+.rr .tr i.add{background:var(--b-add)}
+.rr .tr i.oth{background:var(--b-oth)}
+.rr.tw .tr{outline:2px solid var(--tw);outline-offset:1px}
+.rr .v{font-size:14px;line-height:1.35}
+.rr .v b{font-size:15.5px}
+.rr .v small{display:block;color:var(--muted);font-size:12px}
+.rkey{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13.5px}
+.rkey span{display:inline-flex;align-items:center;gap:6px}
+.rkey i{width:14px;height:12px;border-radius:3px;display:inline-block}
+
+/* 不疊加的算法 */
+.stk{margin-top:16px;padding:14px 16px;display:grid;gap:10px}
+.sr{display:grid;grid-template-columns:150px minmax(0,1fr) 58px;gap:10px;align-items:center}
+.sr .nm{font-size:14px;line-height:1.4;font-weight:700}
+.sr .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.sr .bar{display:flex;height:30px;border-radius:6px;overflow:hidden;background:var(--soft)}
+.sr .bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;min-width:0}
+.sr .bar .mfn{background:var(--s-mfn)}
+.sr .bar .old{background:var(--s-old)}
+.sr .bar .new{background:var(--s-new)}
+.sr .tot{font-size:18px;font-weight:800;text-align:right}
+
+/* 時間線 */
+.tl{list-style:none;margin:16px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:131px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl li{position:relative;display:grid;grid-template-columns:118px minmax(0,1fr);gap:28px;padding:6px 0}
+.tl li::before{content:"";position:absolute;left:126px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--muted)}
+.tl li.us::before{border-color:var(--acc);background:var(--acc)}
+.tl li.tw::before{border-color:var(--tw);background:var(--tw)}
+.tl li.fut::before{border-style:dashed;background:var(--card)}
+.tl li.big::before{width:16px;height:16px;left:124px;top:12px;border-color:var(--tw);background:var(--tw);box-shadow:0 0 0 4px var(--tw-bg)}
+.tl .d{font-size:14px;font-weight:700;text-align:right;line-height:1.5;padding-top:4px}
+.tl .d small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.tl .e{font-size:15px;line-height:1.6;padding-top:3px}
+.tl .e .lv{margin-left:6px;vertical-align:1px}
+
+/* 豁免三欄 */
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.gc{padding:14px 16px;border-top:5px solid var(--c)}
+.gc h3{font-size:16px;color:var(--c);line-height:1.4}
+.gc p.sub{font-size:13px;color:var(--muted);margin-top:2px}
+.gc ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.gc li{font-size:14px;line-height:1.55;padding-left:12px;border-left:3px solid var(--line)}
+.gc li small{color:var(--muted)}
+.gok{--c:var(--ok)} .g232{--c:var(--acc)} .gno{--c:var(--bad)}
+.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.cnt div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.cnt b{display:block;font-size:22px;line-height:1.2}
+.cnt span{font-size:13px;color:var(--muted)}
+
+/* 標題對原文 */
+.vs{display:grid;gap:10px;margin-top:16px}
+.vr{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+.vr .h{background:var(--soft);padding:12px 14px;font-size:15px;font-weight:700;line-height:1.5}
+.vr .h small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.vr .o{padding:12px 16px;font-size:14.5px;line-height:1.65}
+.vr .o small{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+.vr .o q{font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;color:var(--muted);quotes:"“" "”"}
+
+/* 官方說法 */
+.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.cc{padding:12px 16px}
+.cc .top{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.cc p{font-size:14.5px;line-height:1.65}
+.cc p.chk{font-size:13px;color:var(--muted);margin-top:6px}
+
+/* 接下來 */
+.nx{display:grid;gap:8px;margin-top:16px}
+.nr{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.nr .d{font-weight:700;font-size:14.5px}
+.nr .d.u{color:var(--muted)}
+.nr .t{font-size:14.5px;line-height:1.6}
+.miss{margin-top:16px;background:var(--soft);border:1px dashed var(--muted);border-radius:12px;padding:12px 16px}
+.miss h3{font-size:15.5px}
+.miss ul{margin:6px 0 0;padding-left:1.2em;font-size:14.5px;display:grid;gap:4px}
+
+/* 來源 */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.stat b{display:block;font-size:clamp(19px,5vw,23px);line-height:1.25;white-space:nowrap}
+.stat span{display:block;font-size:13px;color:var(--muted)}
+.fn{margin-top:16px;padding:12px 16px}
+.fn ol{margin:0;padding-left:1.8em;display:grid;gap:7px;font-size:13.5px;line-height:1.6}
+.fn li .lv{margin-right:4px}
+.fn a{color:var(--acc);word-break:break-all}
+.foot{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.7}
+
+/* 新增：先搞懂背景與 17 項產品舉例 */
+.subh{margin-top:22px;font-size:16.5px;line-height:1.4}
+.bg-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.bgc{padding:14px 16px;display:grid;gap:8px;align-content:start}
+.bgc h3{font-size:16px;line-height:1.4}
+.bgc p{font-size:14.5px;line-height:1.65}
+.bgc ul{margin:0;padding-left:1.2em;display:grid;gap:5px;font-size:14px;line-height:1.55}
+.myth{margin-top:14px;background:var(--tw-bg);border:1px solid var(--tw);border-radius:12px;padding:12px 16px;font-size:14.5px;line-height:1.65}
+.myth h3{font-size:15.5px;color:var(--tw);margin-bottom:4px}
+.myth ul{margin:4px 0 0;padding-left:1.25em;display:grid;gap:5px}
+
+.tbl-wrap{margin-top:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.ctbl,.ptbl{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.55}
+.ctbl{min-width:540px}
+.ptbl{min-width:760px}
+.ctbl th,.ctbl td,.ptbl th,.ptbl td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ctbl thead th,.ptbl thead th{background:var(--soft);font-size:13px;font-weight:700;white-space:nowrap}
+.ctbl tbody tr:last-child td,.ptbl tbody tr:last-child td{border-bottom:none}
+.ptbl th.num,.ptbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ptbl td.num b{font-size:14.5px}
+.ptbl tr.grp td{background:var(--soft);font-weight:700;font-size:13.5px;color:var(--ink);padding:7px 11px}
+.ptbl .code{display:block;font-size:12px;color:var(--muted);font-family:Consolas,"Cascadia Mono",monospace}
+.ptbl .subv{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
+.ptbl .hi{color:var(--tw)}
+.ptbl .ok{color:var(--ok)}
+.ptbl .bad{color:var(--bad)}
+
+.chain{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.chain li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;box-shadow:var(--shadow)}
+.chain li .step{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.chain li .num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;flex-shrink:0}
+.chain li.now-step{border:2px solid var(--tw);background:var(--tw-bg)}
+.chain li.now-step .num{background:var(--tw)}
+.chain li b{display:block;font-size:15px;line-height:1.4;margin-bottom:4px}
+.chain li .src{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:12px;color:var(--muted)}
+
+.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.gloss div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.6}
+.gloss b{display:block;font-size:14.5px;margin-bottom:2px}
+
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.fc{padding:12px 14px;border-top:4px solid var(--c)}
+.fc h3{font-size:15px;color:var(--c);line-height:1.35}
+.fc p{font-size:13.5px;line-height:1.6;margin-top:5px}
+.fc .eq{margin-top:6px;background:var(--soft);border-radius:8px;padding:6px 9px;font-size:13px;font-weight:700}
+.f-now{--c:var(--s-old)} .f-prop{--c:var(--tw)} .f-alt{--c:var(--bad)}
+
+.assume{margin-top:14px;background:var(--mid-bg);border:1px dashed var(--mid);border-radius:12px;padding:11px 15px;font-size:14px;line-height:1.65}
+.assume b{color:var(--ink)}
+
+.pchart{margin-top:16px;padding:14px 16px;display:grid;gap:14px}
+.pr{display:grid;grid-template-columns:168px minmax(0,1fr);gap:12px;align-items:center}
+.pr .pn{font-size:14px;font-weight:700;line-height:1.4}
+.pr .pn small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.pr .bars{display:grid;gap:5px}
+.pr .br{display:grid;grid-template-columns:56px minmax(0,1fr) 48px;gap:8px;align-items:center;font-size:12.5px}
+.pr .br .lb{color:var(--muted);text-align:right;white-space:nowrap}
+.pr .br .tr{height:16px;background:var(--soft);border-radius:5px;overflow:hidden;position:relative}
+.pr .br .tr i{display:block;height:100%;border-radius:5px}
+.pr .br .tr i.c-now{background:var(--s-old)}
+.pr .br .tr i.c-prop{background:var(--s-new)}
+.pr .br .tr i.c-alt{background:var(--bad)}
+.pr .br .tr i.c-zero{background:var(--ok);min-width:4px}
+.pr .br .val{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll-hint{font-size:12.5px;color:var(--muted);margin-top:12px}
+
+@media (max-width:900px){
+  .ladder{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}
+  .g3,.cnt,.bg-cards,.chain,.f3{grid-template-columns:minmax(0,1fr)}
+  .cl,.gloss{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .ladder{grid-template-columns:minmax(0,1fr);row-gap:14px}
+  .ladder li.now{margin-top:6px}
+  .rr{grid-template-columns:64px minmax(0,1fr) 96px;gap:8px}
+  .rr .nm{font-size:13.5px}
+  .rr .v{font-size:13px}
+  .sr{grid-template-columns:minmax(0,1fr) 52px;row-gap:4px}
+  .sr .nm{grid-column:1 / -1}
+  .pr{grid-template-columns:minmax(0,1fr);gap:6px}
+  .pr .br{grid-template-columns:50px minmax(0,1fr) 46px;gap:6px}
+  .tl::before{left:7px}
+  .tl li{grid-template-columns:minmax(0,1fr);gap:2px;padding:6px 0 6px 28px}
+  .tl li::before{left:2px}
+  .tl li.big::before{left:0}
+  .tl .d{text-align:left}
+  .vr{grid-template-columns:minmax(0,1fr)}
+  .nr{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+/* ===== 共用追加樣式（301 那篇沒有、之後每篇都用）。init_template.py 會把這個檔併進 template\head.html ===== */
+
+/* 長引文自己一行 */
+.qline{display:block;margin-top:6px;font-family:Consolas,"Cascadia Mono",monospace;font-size:12.5px;line-height:1.6;color:var(--muted);quotes:"\201c" "\201d"}
+
+/* --- v2 結構：首屏四問、跳轉按鈕、收合的來源等級／名詞速查／原文 --- */
+.four{margin-top:14px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.four h2{font-size:17px}
+.four dl{margin:8px 0 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 12px}
+.four dt{font-size:13.5px;font-weight:800;color:var(--acc);padding-top:1px}
+.four dd{margin:0;font-size:15.5px;line-height:1.65}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.jump a{flex:1 1 220px;display:block;text-decoration:none;font-size:14.5px;font-weight:700;color:var(--acc);background:var(--acc-bg);border:1px solid var(--acc);border-radius:10px;padding:9px 12px}
+.legend-pop,.gloss-pop{margin-top:12px;font-size:13.5px}
+.legend-pop summary,.gloss-pop summary{cursor:pointer;color:var(--acc);font-weight:700}
+.legend-pop>div,.legend-pop>ul,.gloss-pop>dl{margin:8px 0 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.legend-pop>div,.legend-pop>ul{display:grid;gap:6px;list-style:none}
+.gloss-pop dl{display:grid;gap:6px}
+.gloss-pop dt{font-weight:700}
+.gloss-pop dd{margin:0 0 4px;color:var(--muted)}
+.oq{margin:6px 0 2px;font-size:13px}
+.oq summary{cursor:pointer;color:var(--muted);font-weight:600}
+.oq q{display:block;margin-top:6px;padding:8px 12px;background:var(--soft);border-left:3px solid var(--acc);border-radius:6px;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.6;color:var(--ink);quotes:"\201c" "\201d"}
+
+/* --- v3 圖像元件（2026-12-01）。顏色語意固定：綠＝准或已確認、黃＝附條件或延後、紅＝駁回或沒准、灰＝不在權限或媒體說法、藍＝中性數字 --- */
+
+/* 1 首屏：三個大數字＋進度條 */
+.hero3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.hero3 div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow)}
+.hero3 b{display:block;font-size:clamp(19px,5.6vw,28px);line-height:1.2}
+.hero3 span{display:block;font-size:12.5px;color:var(--muted);line-height:1.45}
+.hero3 .ok b{color:var(--ok)} .hero3 .mid b{color:var(--mid)} .hero3 .bad b{color:var(--bad)} .hero3 .num b{color:var(--acc)}
+.steps{display:flex;gap:4px;margin:10px 0 0;padding:0;list-style:none}
+.steps li{flex:1 1 0;min-width:0;font-size:11.5px;line-height:1.35;text-align:center;padding:6px 3px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.steps li b{display:block;font-size:12.5px}
+.steps li.done{background:var(--ok-bg);color:var(--ok)}
+.steps li.now{background:var(--tw);color:var(--card)}
+
+/* 2 範圍帶：把一段範圍（高度、金額、稅率區間）照比例切成幾段 */
+.band{margin-top:14px;padding:16px 16px 14px}
+.band .rowlab{font-size:13px;font-weight:700;margin:10px 0 4px}
+.band .rowlab:first-child{margin-top:0}
+.band .track{position:relative;display:flex;height:30px;border-radius:7px;overflow:hidden;background:var(--soft)}
+.band .seg{height:100%}
+.seg.ok{background:var(--ok)} .seg.mid{background:var(--mid)} .seg.bad{background:var(--bad)} .seg.ask{background:var(--b-add)} .seg.num{background:var(--b-net)}
+.seg.no{background:repeating-linear-gradient(45deg,var(--b-oth) 0 6px,transparent 6px 12px)}
+.band .ticks{position:relative;height:34px;font-size:11.5px;color:var(--muted)}
+.band .ticks span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
+.band .ticks span.low{top:17px}
+.band .ticks span:first-child{transform:none}
+.band .ticks span:last-child{transform:translateX(-100%)}
+.keyl{display:grid;gap:5px;margin-top:10px;font-size:13.5px}
+.keyl span{display:flex;gap:8px;align-items:baseline}
+.keyl i{flex:0 0 14px;height:12px;border-radius:3px;display:inline-block;transform:translateY(1px)}
+
+/* 3 單位圖：一格代表固定數量，量級差很多時用（橫條會細到看不見） */
+.units{margin-top:14px;padding:14px 16px;display:grid;gap:12px}
+.urow{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:start}
+.urow .nm{font-size:13.5px;font-weight:700;line-height:1.4}
+.urow .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:2px;max-width:560px}
+.cells i{aspect-ratio:1;border-radius:2px;background:var(--b-net)}
+.cells.plan i{background:var(--b-add)}
+.cells.real i{background:var(--b-oth)}
+.cells i.half{background:linear-gradient(90deg,var(--b-net) 50%,var(--soft) 50%)}
+.cells.plan i.half{background:linear-gradient(90deg,var(--b-add) 50%,var(--soft) 50%)}
+.cells.real i.half{background:linear-gradient(90deg,var(--b-oth) 50%,var(--soft) 50%)}
+
+/* 4 階梯圖＋時間尺：幾個期限各要做到多少、彼此隔多久 */
+.ms{margin-top:14px;padding:16px}
+.ms .bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;align-items:end;height:150px;border-bottom:2px solid var(--line)}
+.ms .bars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.ms .bars b{font-size:14px;margin-bottom:3px}
+.ms .bars i{display:block;background:var(--b-net);border-radius:6px 6px 0 0;min-height:4px}
+.ms .lab{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;text-align:center;font-size:12.5px;margin-top:6px}
+.ms .lab small{display:block;color:var(--muted);font-size:11.5px}
+.ruler{display:flex;margin-top:14px;font-size:11.5px;color:var(--muted);text-align:center}
+.ruler span{border-top:4px solid var(--b-add);padding-top:4px;min-width:0}
+.ruler span.wait{border-top-color:var(--mid)}
+
+/* 5 裁決列：一列一個爭點，中間的色塊是結果 */
+.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)} .chip.mid{background:var(--mid-bg);color:var(--mid)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)} .chip.out{background:var(--soft);color:var(--muted)}
+.rul{display:grid;gap:8px;margin-top:14px}
+.rul .r{display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(0,1.6fr);gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.rul .r .chip{justify-self:start}
+.rul .issue{font-size:14.5px;font-weight:700;line-height:1.4}
+.rul .issue small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.rul .why{font-size:13.5px;line-height:1.5;color:var(--muted)}
+
+/* 6 來源強度條：這篇有多少靠官方原文 */
+.srcbar{margin-top:14px;padding:14px 16px}
+.srcbar .track{display:flex;height:26px;border-radius:7px;overflow:hidden}
+.srcbar .track i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:var(--card);min-width:0;white-space:nowrap;overflow:hidden}
+.srcbar .track i.a{background:var(--ok)} .srcbar .track i.b{background:var(--acc)} .srcbar .track i.u{background:var(--tw)} .srcbar .track i.c{background:var(--mid)}
+
+@media (max-width:640px){
+  .four dl{grid-template-columns:minmax(0,1fr);gap:2px}
+  .four dd{margin-bottom:8px}
+  .hero3{grid-template-columns:minmax(0,1fr)}
+  .hero3 div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center}
+  .hero3 b{font-size:20px;line-height:1.25}
+  .steps li{font-size:10.5px}
+  .steps li b{font-size:11.5px}
+  .urow{grid-template-columns:minmax(0,1fr);gap:4px}
+  .rul .r{grid-template-columns:minmax(0,1fr);gap:4px}
+}
+
+/* 相關議題（2026-12-06）：文末延伸問題，像 Perplexity；related.md 由 assemble_page.py 放進第 6 節最後 */
+.related{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 4px;box-shadow:var(--shadow)}
+.related h3{font-size:15.5px;margin:0}
+.related h3 small{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:2px}
+.related ol{list-style:none;margin:8px 0 0;padding:0}
+.related li{position:relative;border-top:1px solid var(--line);padding:9px 56px 9px 0}
+.related li::after{content:"\5F85\89E3\6790";position:absolute;right:0;top:11px;font-size:11.5px;line-height:1.4;padding:1px 6px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.related li.done::after{content:"\2192";background:none;font-size:16px;top:8px;font-weight:700;color:var(--tw)}
+.related .rq{display:block;font-weight:600;line-height:1.5}
+.related .rw{display:block;font-size:13px;line-height:1.5;color:var(--muted);margin-top:2px}
+.related li.done a{display:block;color:inherit;text-decoration:none}
+.related li.done .rq{color:var(--tw)}
+/* 本篇追加 */
+/* 本篇新增樣式：只增新 class，不修改現有 class；顏色均使用既有 CSS 變數 */
+.bar-ok{background:var(--ok)}
+.bar-bad{background:var(--bad)}
+.bar-mid{background:var(--mid)}
+.bar-num{background:var(--b-net)}
+.bar-oth{background:var(--b-oth)}
+.v-ok{color:var(--ok)}
+.v-bad{color:var(--bad)}
+.v-mid{color:var(--mid)}
+.v-num{color:var(--acc)}
+.carry-grp{font-size:13px;font-weight:700;color:var(--muted);padding-top:6px;border-top:1px dashed var(--line)}
+.carry-grp:first-child{padding-top:0;border-top:none}
+.carry-grid .br{grid-template-columns:46px minmax(0,1fr) 58px}
+@media (max-width:640px){
+  .carry-grid .br{grid-template-columns:42px minmax(0,1fr) 56px;gap:6px}
+}
+.backlink{margin:0 0 8px;font-size:14px}.backlink a{color:var(--acc);text-decoration:none}.backlink a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="backlink"><a href="../../category.html?cat=news-analysis">← 新聞解析</a></p>
+  <p class="kicker">新聞解析｜資料截至 2026-12-09 23:30（台灣時間）</p>
+  <h1>美元 21 個月新高只對先進貨幣成立：套利交易賠在拉美，亞幣與新台幣走勢分歧</h1>
+
+  <div class="hero3" role="img" aria-label="三個重點：Fed 主要貨幣美元指數創約 21 個月新高，新興市場指數僅約 18 個月；借美元買拉美三幣簡化套利試算虧損 3.4% 至 7.9%，盧比與韓元同期為正；聯準會決議預計台灣時間 12/10 約凌晨 3 點公布，截稿前尚未出爐">
+    <div class="mid"><b>21 個月</b><span>主要貨幣指數創高<br>新興市場僅約 18 個月</span></div>
+    <div class="bad"><b>−3.4%～−7.9%</b><span>拉美三幣套利試算<br>盧比與韓元同期為正</span></div>
+    <div class="num"><b>12/10 約 03:00</b><span>Fed 決議（台灣時間）<br>截稿前結果尚未公布</span></div>
+  </div>
+
+  <ol class="steps" aria-label="事件進度：10/28 Fed 維持利率、11/18 紀要偏鷹、12/03 主要貨幣美元指數創高、12/09 媒體稱套利轉虧（現在）、12/10 Fed 決議、12/17 台灣央行理監事會">
+    <li class="done"><b>Fed 維持</b>10-28</li>
+    <li class="done"><b>紀要偏鷹</b>11-18</li>
+    <li class="done"><b>主要指數高</b>12-03</li>
+    <li class="now"><b>媒體稱轉虧</b>12-09</li>
+    <li><b>Fed 決議</b>12-10</li>
+    <li><b>台灣央行</b>12-17</li>
+  </ol>
+
+  <div class="four">
+    <h2>先看結論</h2>
+    <dl>
+      <dt>之前已經知道的</dt>
+      <dd>美國聯準會（Fed）9/16 升息 1 碼至 3.75%～4%、10/28 維持不變但有 2 票主張升息，11/18 紀要指幾乎全體與會者認為再升息很可能適當；拉美方面，巴西 10/26 選後單日貶 8.42%、墨西哥 11/5 降息 1 碼，亞洲則有南韓 11/26 升息 1 碼、印度 12/4 升息 2 碼。<sup><a href="#fn5">5</a><a href="#fn6">6</a><a href="#fn7">7</a><a href="#fn9">9</a><a href="#fn10">10</a><a href="#fn12">12</a><a href="#fn13">13</a></sup> 本站先前已寫過日圓、外資匯出、印度升息與美國非農。</dd>
+      <dt>這次新增的</dt>
+      <dd>12/9 媒體編譯英國《金融時報》統計，稱美元攀上 21 個月高位、新興市場套利交易轉虧並點名改用歐元融資。<sup><a href="#fn21">21</a></sup> 核對官方數據後，「21 個月新高」只對 Fed 主要貨幣美元指數成立，新興市場指數 11/25 見頂後已回落；10/30 起算的簡化套利試算，拉美三幣虧 3.4%～7.9%，但印度盧比與韓元為正，新台幣至 12/9 收盤貶 1.63%。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a><a href="#fn3">3</a><a href="#fn4">4</a><a href="#fn17">17</a></sup></dd>
+      <dt>還沒定的</dt>
+      <dd>Fed 12/8–9 會議決議預計台灣時間 12/10 約凌晨 3:00 公布（時刻推算），截稿前結果尚未出爐；巴西央行 12 月決議與財政方案細節、以及金融時報原始統計口徑均未取得官方確認。<sup><a href="#fn8">8</a><a href="#fn21">21</a><a href="#fn24">24</a></sup></dd>
+      <dt>下一個驗證點</dt>
+      <dd>台灣時間 12/10 約凌晨 3:00 看 Fed 決議與經濟預測摘要；12/14 看 Fed H.10 週一更新，確認新興市場美元指數是否突破 11/25 高點 133.7473；12/17 看台灣央行理監事會對利率與新台幣的說明。<sup><a href="#fn3">3</a><a href="#fn8">8</a><a href="#fn19">19</a></sup></dd>
+    </dl>
+  </div>
+
+  <nav class="jump">
+    <a href="#s2">媒體標題和官方資料差在哪 ↓</a>
+    <a href="#s3">看各國匯率與套利試算 ↓</a>
+    <a href="#s5">新台幣與外資現在在哪 ↓</a>
+  </nav>
+
+  <nav class="toc">
+    <a href="#s1">原文寫了什麼</a>
+    <a href="#s2">標題與原文差在哪</a>
+    <a href="#s3">規模與時間線</a>
+    <a href="#s4">各方說法</a>
+    <a href="#s5">對台灣的影響</a>
+    <a href="#s6">接下來看什麼</a>
+    <a href="#sources">來源與核對</a>
+  </nav>
+
+  <details class="legend-pop">
+    <summary>ⓘ 來源等級說明</summary>
+    <ul>
+      <li><span class="lv lvA">A</span> 當事機關原文或官方統計（Fed、各國央行、BIS、臺灣證券交易所）</li>
+      <li><span class="lv lvB">B</span> 兩個以上獨立來源一致（本篇未單獨列 B 級來源）</li>
+      <li><span class="lv lvC">C</span> 單一媒體報導、快訊或外電轉述（如鉅亨網編譯、FXStreet 轉述 ING、半島電視台、新浪快訊）</li>
+      <li><span class="lv lvU">單方說法</span> 資產管理機構或特定人士的主張與建議</li>
+      <li><span class="rj">研究者推算</span> 本文依官方數字換算之相隔月數、升貶幅度、簡化套利報酬與合計值</li>
+    </ul>
+  </details>
+</header>
+
+<section id="s1">
+  <h2 class="sec">1　原文寫了什麼：美元走強源於 Fed 升息路徑，但「21 個月新高」因指數而異</h2>
+  <p class="take">核對美國聯準會（Fed）與多國央行官方文件，這波美元升值的核心背景是 Fed 重啟升息並釋出再升訊號；但把 Fed 三組官方美元指數拆開看，「21 個月新高」只適用先進經濟體主要貨幣，對新興市場並不成立。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a><a href="#fn7">7</a></sup></p>
+
+  <h3 class="subh">三個官方美元指數比一比：哪一個才符合「21 個月新高」？</h3>
+  <div class="card rates" role="img" aria-label="Fed 三組官方美元指數距上一次更高數值的相隔月數：主要貨幣指數 20.9 個月（約 21 個月，12/3 達 117.7387）；廣義美元指數 19.8 個月（約 20 個月，12/3 達 124.6154）；新興市場美元指數 18.3 個月（約 18 個月，11/25 見頂 133.7473，12/4 回落至 133.6213）">
+    <div class="rr">
+      <div class="nm">主要貨幣</div>
+      <div class="tr"><i class="bar-ok" style="width:100%"></i></div>
+      <div class="v"><b class="v-ok">約 21 個月</b><small>20.9 個月｜12/3 創高</small></div>
+    </div>
+    <div class="rr">
+      <div class="nm">廣義指數</div>
+      <div class="tr"><i class="bar-mid" style="width:94.7%"></i></div>
+      <div class="v"><b class="v-mid">約 20 個月</b><small>19.8 個月｜12/3 創高</small></div>
+    </div>
+    <div class="rr">
+      <div class="nm">新興市場</div>
+      <div class="tr"><i class="bar-bad" style="width:87.6%"></i></div>
+      <div class="v"><b class="v-bad">約 18 個月</b><small>18.3 個月｜11/25 見頂</small></div>
+    </div>
+    <div class="rkey">
+      <span><i style="background:var(--ok)"></i>符合「21 個月」說法</span>
+      <span><i style="background:var(--mid)"></i>略短（約 20 個月）</span>
+      <span><i style="background:var(--bad)"></i>不到 21 個月且已離開高點</span>
+    </div>
+  </div>
+  <p class="note">條寬＝各指數相隔月數÷最大值（20.9）×100%；月數以「2026 年高點日」減「上一次更高日」之天數除以 30.4375 換算：主要貨幣（AFE）12/3 為 117.7387，前次更高為 2025-03-05 的 117.8326（638 天）；廣義（Broad）12/3 為 124.6154，前次更高為 2025-04-10 的 125.0890（602 天）；新興市場（EME）11/25 見頂 133.7473（12/4 已降至 133.6213），前次更高為 2025-05-16 的 134.0453（558 天）。<span class="rj">研究者推算</span> 三組指數成分不同：主要貨幣涵蓋歐元、日圓等先進經濟體貨幣；新興市場以人民幣、墨西哥披索、韓元等主要貿易夥伴貨幣為主（本文未取得各幣確切權重比例）。媒體常引的 ICE 美元指數（DXY，衡量美元對六種主要貨幣）12/8 收 104.744，出處為新浪快訊，本文無官方免費歷史可獨立驗證，但與 Fed 主要貨幣指數走勢吻合。<span class="lv lvC">C</span><sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a><a href="#fn24">24</a></sup></p>
+
+  <h3 class="subh">官方文件說了什麼、沒說什麼</h3>
+  <div class="g3">
+    <div class="card gc gok">
+      <h3>官方已確認的利率與紀要</h3>
+      <p class="sub">美國與主要新興市場央行</p>
+      <ul>
+        <li><b>Fed 9/16 升息 1 碼</b>：以 12 比 0 將聯邦資金利率目標區間調升 1/4 個百分點至 3.75%～4%。<sup><a href="#fn5">5</a></sup></li>
+        <li><b>Fed 10/28 維持利率但分歧浮現</b>：以 10 比 2 維持在 3.75%～4%，兩位反對者 Lisa D. Cook 與 Beth M. Hammack 主張當次就升 1 碼。<sup><a href="#fn6">6</a></sup></li>
+        <li><b>10 月紀要偏鷹（11/18 公布）</b>：幾乎全體與會者判斷，在基本情境下再升息很可能適當；另有兩位與會者提及，若後續通膨不利，下次會議可考慮升超過 25 個基點（1 碼）。<sup><a href="#fn7">7</a></sup></li>
+        <li><b>各國利率分道揚鑣</b>：巴西 9/17 起 Selic 目標利率為 13.75%；墨西哥 11/5 降 1 碼至 6.25%；南韓 11/26 升 1 碼至 3.25%；印度 12/4 升 2 碼至 6.00%；歐元區存款利率 9/16 起 2.50%；台灣重貼現率維持 2%。<sup><a href="#fn9">9</a><a href="#fn10">10</a><a href="#fn12">12</a><a href="#fn13">13</a><a href="#fn14">14</a><a href="#fn19">19</a></sup></li>
+      </ul>
+    </div>
+    <div class="card gc g232">
+      <h3>各國央行如何描述這波美元</h3>
+      <p class="sub">11 月初到 12 月初的官方語氣變化</p>
+      <ul>
+        <li><b>墨西哥央行（11/5）</b>：在 11 月初聲明指出，美元當時仍「在窄幅內波動」（<q>fluctuated within a narrow range</q>），並提到墨西哥披索貶值。這印證 11 月初之前美元波動偏低的背景。<sup><a href="#fn10">10</a></sup></li>
+        <li><b>南韓央行（11/26）</b>：聲明指美元因市場對 Fed 升息預期升溫而走強；儘管面對美元走強與外資股市資金外流，韓元在大規模經常帳順差支撐下大致維持穩定。<sup><a href="#fn13">13</a></sup></li>
+        <li><b>印度央行（12/4）</b>：聲明直指美元「大幅升值」，原因是美債殖利率偏高與 Fed 鷹派言論，且多數先進經濟體央行仍處緊縮模式。<sup><a href="#fn12">12</a></sup></li>
+      </ul>
+    </div>
+    <div class="card gc gno">
+      <h3>還沒決定或沒有官方佐證的</h3>
+      <p class="sub">截稿前仍缺口徑或結果</p>
+      <ul>
+        <li><b>Fed 12/8–9 決議尚未出爐</b>：Fed 日程載明會議為美東 12/8–9（附經濟預測摘要），未明寫發布時刻；依 9/16 與 10/28 聲明均為美東下午 2 點推算，約台灣時間 12/10 凌晨 3:00。本文不預測結果。<span class="rj">研究者推算</span><sup><a href="#fn6">6</a><a href="#fn8">8</a></sup></li>
+        <li><b>市場 95% 升息機率無出處</b>：鉅亨網稿稱市場幾乎篤定升 1 碼、機率高達 95%，但未說明工具來源。官方文件僅有 10 月底紐約聯銀市場組報告稱期貨對年底升 1 碼給予高機率。<sup><a href="#fn7">7</a><a href="#fn21">21</a></sup></li>
+        <li><b>套利虧損統計原文未公開</b>：金融時報 8.1%／6.6% 的統計區間與算法因付費牆未取得，無法直接核對。<sup><a href="#fn21">21</a></sup></li>
+      </ul>
+    </div>
+  </div>
+
+  <details class="oq">
+    <summary>原文：FOMC 2026-10-28 貨幣政策聲明（第 1 段與投票段）</summary>
+    <q>The Committee decided to maintain the target range for the federal funds rate at 3-3/4 to 4 percent, in support of the Federal Reserve's dual mandate.</q>
+    <q>Voting against the monetary policy action were Lisa D. Cook and Beth M. Hammack, who preferred to raise the target range for the federal funds rate by 1/4 percentage point at this meeting.</q>
+  </details>
+  <details class="oq">
+    <summary>原文：FOMC 10 月會議紀要（Policymakers' Discussion 末段，11/18 公布）</summary>
+    <q>With regard to the outlook for monetary policy in the months ahead, almost all participants judged that, under their baseline outlooks for inflation and the labor market, further action to raise the target range for the federal funds rate—broadly consistent with the September Summary of Economic Projections—would likely be appropriate, in order to ensure a timely return of inflation to the 2 percent objective.</q>
+    <q>A couple of participants noted that an increase of more than 25 basis points could warrant consideration at the next meeting if incoming inflation data were unfavorable.</q>
+  </details>
+  <details class="oq">
+    <summary>原文：FOMC 10 月會議紀要（Developments in Financial Markets，10 月底市場定價）</summary>
+    <q>With regard to policy rate expectations, the manager observed that the federal funds rate path implied by futures prices was little changed, on net, over the period, with little chance of a rate increase associated with this meeting but high probabilities assigned to a 25 basis point hike by year-end and two more by the summer of 2027.</q>
+  </details>
+  <details class="oq">
+    <summary>原文：印度央行 2026-12-04 聲明（第 3 段）與墨西哥央行 2026-11-05 聲明（第 1 頁）</summary>
+    <q>The US dollar has appreciated sharply, supported by elevated yields and hawkish commentary by the Federal Reserve.</q>
+    <q>Banco de México’s Governing Board decided to lower the target for the overnight interbank interest rate by 25 basis points to 6.25%, effective November 6, 2026.</q>
+    <q>The US dollar fluctuated within a narrow range.</q>
+  </details>
+
+  <h3 class="subh">各經濟體政策利率一覽：誰是高息端、誰是低息端？</h3>
+  <div class="tbl-wrap">
+    <table class="ptbl">
+      <thead>
+        <tr>
+          <th>經濟體／利率</th>
+          <th class="num">現行利率</th>
+          <th class="num">對美國利差</th>
+          <th>生效日與口徑說明</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><b>巴西</b>（Selic 目標利率）</td><td class="num ok"><b>13.75%</b></td><td class="num ok">+9.875%</td><td>2026-09-17 起（原 14.00%），至 12/9 不變<sup><a href="#fn9">9</a></sup></td></tr>
+        <tr><td><b>哥倫比亞</b>（政策利率）</td><td class="num ok"><b>12.25%</b></td><td class="num ok">+8.375%</td><td>BIS 2026-10 月底值（12 月未收錄）<sup><a href="#fn15">15</a></sup></td></tr>
+        <tr><td><b>墨西哥</b>（隔夜拆款目標）</td><td class="num ok"><b>6.25%</b></td><td class="num ok">+2.375%</td><td>2026-11-06 生效（11/5 降 25 個基點，原 6.50%）<sup><a href="#fn10">10</a></sup></td></tr>
+        <tr><td><b>印度</b>（附買回 repo 利率）</td><td class="num ok"><b>6.00%</b></td><td class="num ok">+2.125%</td><td>2026-12-04 起（升 50 個基點，原 5.25%）<sup><a href="#fn12">12</a></sup></td></tr>
+        <tr class="grp"><td colspan="4">美國基準線（聯邦資金利率目標區間 3.75%～4.00%，中點 3.875%，9/16 起）<sup><a href="#fn5">5</a><a href="#fn6">6</a><a href="#fn15">15</a></sup></td></tr>
+        <tr><td><b>南韓</b>（基準利率）</td><td class="num"><b>3.25%</b></td><td class="num bad">−0.625%</td><td>2026-11-26 起（升 25 個基點，原 3.00%）<sup><a href="#fn13">13</a></sup></td></tr>
+        <tr><td><b>歐元區</b>（存款機制利率）</td><td class="num"><b>2.50%</b></td><td class="num bad">−1.375%</td><td>2026-09-16 起（專家建議改用之融資利率參考）<sup><a href="#fn14">14</a></sup></td></tr>
+        <tr><td><b>台灣</b>（重貼現率）</td><td class="num hi"><b>2.00%</b></td><td class="num bad">−1.875%</td><td>9/17 維持不變；下次理監事會 12/17<sup><a href="#fn19">19</a></sup></td></tr>
+        <tr><td><b>日本</b>（無擔保隔夜拆款）</td><td class="num"><b>1.25%</b></td><td class="num bad">−2.625%</td><td>2026-09-24 起（BIS 11 月底值）<sup><a href="#fn15">15</a></sup></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">對美國利差＝各國現行政策利率減去美國中點 3.875%（單位為百分點）。<span class="rj">研究者推算</span> 高於美國者為套利交易常見的「投資端」高息貨幣，低於美國者屬低息端。<sup><a href="#fn5">5</a><a href="#fn15">15</a></sup></p>
+
+  <details class="gloss-pop">
+    <summary>名詞速查（套利交易、美元指數、PTAX、TRM、一碼）</summary>
+    <dl>
+      <dt>外匯套利交易（Carry Trade）</dt>
+      <dd>借入低利率貨幣（融資貨幣），換成高利率貨幣（投資貨幣）並買進其資產，藉此賺取兩地利差；若投資貨幣大幅貶值，匯兌損失會吃掉利息收入。</dd>
+      <dt>Fed 三組美元指數與 ICE 美元指數（DXY）</dt>
+      <dd>Fed H.10 依貿易加權發布「廣義（Broad）」「主要貨幣（AFE，先進經濟體）」「新興市場（EME，其他重要貿易夥伴）」三組美元指數；媒體常見的 DXY 則是由 ICE 編製、僅追蹤美元對六種主要先進貨幣的指數。</dd>
+      <dt>Fed H.10 紐約中午價</dt>
+      <dd>聯準會每週一更新的各國匯率日資料（紐約市場中午買入價）；截至 12/9 僅公布至 2026-12-04（週五）。</dd>
+      <dt>PTAX 與 TRM</dt>
+      <dd>PTAX 是巴西央行每日公告的美元官方參考匯率（本文取美元賣出價）；TRM 是哥倫比亞金融監理署依前一日成交計算的官方市場匯率，於次日生效。</dd>
+      <dt>一碼（25 個基點，25 bps）</dt>
+      <dd>利率調整常見單位，1 個基點＝0.01 個百分點，1 碼＝0.25 個百分點，2 碼＝0.50 個百分點。</dd>
+      <dt>外資買賣超（證交所口徑）</dt>
+      <dd>臺灣證券交易所每日統計外資及陸資（不含外資自營商）在集中市場買進與賣出金額之差額，僅反映股票交易金額差，不等於實際資金匯入或匯出台灣。</dd>
+    </dl>
+  </details>
+</section>
+
+<section id="s2">
+  <h2 class="sec">2　標題與原文差在哪：七處落差決定這波究竟誰在賠錢</h2>
+  <p class="take">12/9 鉅亨網編譯稿的大方向反映市場對強勢美元與拉美匯損的擔憂，但標題省掉的指數口徑、地區範圍與時間先後，正是容易讓讀者誤判的地方。<sup><a href="#fn21">21</a></sup></p>
+
+  <div class="vs">
+    <div class="vr">
+      <div class="h">「美元飆 21 月新高」<small>鉅亨網 12/9 標題與首段</small></div>
+      <div class="o"><small>官方資料</small>未說明是哪個美元指數、未附點數。核對 Fed H.10：僅「主要貨幣指數」12/3 創約 21 個月新高（20.9 個月）；「廣義指數」約 20 個月（19.8 個月）；「新興市場指數」僅約 18 個月（18.3 個月）且 12/4 已低於 11/25 高點。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a><a href="#fn21">21</a></sup></div>
+    </div>
+    <div class="vr">
+      <div class="h">「新興市場套利交易開始盈轉虧」<small>鉅亨網標題，稱引金融時報</small></div>
+      <div class="o"><small>官方資料與內文對照</small>內文僅列出哥倫比亞（−8.1%）與墨西哥（−6.6%）兩個數字，皆屬拉美；其餘點名南非蘭特、智利披索、挪威克朗皆無數字。同一窗口（10/30→12/4），亞洲的印度盧比升 2.12%、韓元升 1.25%，套利簡化試算均為正值。此外，雷亞爾 10/23 至 11/23 貶幅超過一半發生在 10/26 選後單日，早於報導說的「11 月初」。<span class="rj">研究者推算</span><sup><a href="#fn4">4</a><a href="#fn9">9</a><a href="#fn21">21</a></sup></div>
+    </div>
+    <div class="vr">
+      <div class="h">「印度央行意外大幅升息 2 碼，推動盧比月內升值約 3%」<small>鉅亨網 12/9 內文</small></div>
+      <div class="o"><small>H.10 實際時序</small>時間點對不上。H.10 顯示盧比 10/30（94.94）至 11/25（92.23）已升值 2.9% 見頂，早於 12/4 升息日；之後至 12/4（92.97）反而回吐 0.8%，且 12/4 宣布升息 50 個基點當天比前一日（92.87）略貶 0.1%。升值原因官方聲明並未說明。<span class="rj">研究者推算</span><sup><a href="#fn4">4</a><a href="#fn12">12</a><a href="#fn21">21</a></sup></div>
+    </div>
+    <div class="vr">
+      <div class="h">「專家建議可改用『這貨幣』融資」<small>鉅亨網 12/9 標題</small></div>
+      <div class="o"><small>原始出處核對</small>「這貨幣」指歐元，僅為瑞士資產管理機構 Vontobel 經理 Thierry Larose 一人的建議，並非市場共識；同稿另一位受訪者、貝萊德的 Pablo Goldberg 只談美元走強與大宗商品下跌削弱高息貨幣吸引力，並未主張改借歐元。<sup><a href="#fn21">21</a></sup></div>
+    </div>
+    <div class="vr">
+      <div class="h">「雷亞爾下跌 1%，因財政刺激方案擔憂」<small>新浪財經 12/8 快訊</small></div>
+      <div class="o"><small>媒體說法不一致（未解）</small>新浪快訊稱巴西市場擔憂「財政刺激方案」，但同期間其他外電報導（如 ING 11/25 評論即提及巴西提出之支出削減規模偏小）指向政府「財政整頓／支出抑制」方案推進受阻。「刺激」與「整頓」方向相反，本文無巴西官方文件可裁定，並列呈現。<span class="lv lvC">C</span><sup><a href="#fn22">22</a><a href="#fn24">24</a></sup></div>
+    </div>
+    <div class="vr">
+      <div class="h">巴西 10/26 選後雷亞爾「重挫 12%」<small>半島電視台／Reuters 10/26</small></div>
+      <div class="o"><small>口徑不同</small>半島電視台寫的是即期盤中跌幅（<q>dropped against the dollar by 12 percent in spot trading</q>）；巴西央行官方 PTAX 為日內平均參考價，10/23（5.0377）至 10/26（5.5007）換算貶幅為 8.42%。兩者口徑不同，不能直接比較或相減。<span class="lv lvC">C</span> <span class="rj">研究者推算</span><sup><a href="#fn9">9</a><a href="#fn23">23</a></sup></div>
+    </div>
+    <div class="vr">
+      <div class="h">「市場幾乎篤定 Fed 升息 1 碼，機率高達 95%」<small>鉅亨網 12/9 首段</small></div>
+      <div class="o"><small>缺乏出處</small>報導未說明 95% 出自哪個期貨定價工具或何時擷取，僅標 C 級媒體說法。官方文件僅有 10 月會議紀要記錄 10 月底期貨隱含路徑對年底升 1 碼給予「高機率」（未給精確百分比）。<sup><a href="#fn7">7</a><a href="#fn21">21</a></sup></div>
+    </div>
+  </div>
+</section>
+
+<section id="s3">
+  <h2 class="sec">3　規模與時間線：拉美匯損吃掉利差、亞幣走勢分歧，未來 9 天迎來四大央行</h2>
+  <p class="take">把同窗口（10/30→12/4）與延伸窗口（至 12/7–12/9）分開核算，可以清楚看到兩件事：第一，賠錢集中在拉美，亞洲的盧比與韓元反而升值；第二，改借歐元在事後回算少虧近 3 個百分點，幾乎全靠歐元自己對美元大貶，而非利率便宜多少。<sup><a href="#fn4">4</a><a href="#fn9">9</a><a href="#fn11">11</a><a href="#fn14">14</a></sup></p>
+
+  <h3 class="subh">同窗口（10/30→12/4）：各貨幣對美元升貶幅度（Fed H.10）</h3>
+  <div class="card rates" role="img" aria-label="2026-10-30 至 12-04 各貨幣對美元價值變動（Fed H.10）：印度盧比 +2.12%、南韓韓元 +1.25%、新台幣 -1.30%、日圓 -1.92%、歐元 -2.88%、巴西雷亞爾 -4.40%、墨西哥披索 -4.81%；同期廣義美元指數漲幅 +2.40% 作為參照">
+    <div class="rr">
+      <div class="nm">印度盧比</div>
+      <div class="tr"><i class="bar-ok" style="width:44.1%"></i></div>
+      <div class="v"><b class="v-ok">+2.12%</b><small>94.94→92.97</small></div>
+    </div>
+    <div class="rr">
+      <div class="nm">南韓韓元</div>
+      <div class="tr"><i class="bar-ok" style="width:26.0%"></i></div>
+      <div class="v"><b class="v-ok">+1.25%</b><small>1333.99→1317.46</small></div>
+    </div>
+    <div class="rr tw">
+      <div class="nm">新台幣</div>
+      <div class="tr"><i class="bar-bad" style="width:27.0%"></i></div>
+      <div class="v"><b class="v-bad">−1.30%</b><small>32.59→33.02</small></div>
+    </div>
+    <div class="rr">
+      <div class="nm">日圓</div>
+      <div class="tr"><i class="bar-bad" style="width:39.9%"></i></div>
+      <div class="v"><b class="v-bad">−1.92%</b><small>157.47→160.55</small></div>
+    </div>
+    <div class="rr">
+      <div class="nm">歐元</div>
+      <div class="tr"><i class="bar-bad" style="width:59.9%"></i></div>
+      <div class="v"><b class="v-bad">−2.88%</b><small>1.1163→1.0841（美元/歐元）</small></div>
+    </div>
+    <div class="rr">
+      <div class="nm">雷亞爾</div>
+      <div class="tr"><i class="bar-bad" style="width:91.5%"></i></div>
+      <div class="v"><b class="v-bad">−4.40%</b><small>5.4252→5.6746</small></div>
+    </div>
+    <div class="rr">
+      <div class="nm">墨西哥披索</div>
+      <div class="tr"><i class="bar-bad" style="width:100%"></i></div>
+      <div class="v"><b class="v-bad">−4.81%</b><small>18.7942→19.7440</small></div>
+    </div>
+    <div class="rr">
+      <div class="nm">廣義美指</div>
+      <div class="tr"><i class="bar-num" style="width:49.9%"></i></div>
+      <div class="v"><b class="v-num">+2.40%</b><small>指數漲幅，非本幣（參照）</small></div>
+    </div>
+    <div class="rkey">
+      <span><i style="background:var(--ok)"></i>本幣對美元升值（正）</span>
+      <span><i style="background:var(--bad)"></i>本幣對美元貶值（負）</span>
+      <span><i style="background:var(--b-net)"></i>廣義美元指數漲幅（參照用，121.6656→124.5892）</span>
+    </div>
+  </div>
+  <p class="note">口徑均為 Fed H.10 紐約中午價（2026-10-30 至 12-04）；條寬＝變動絕對值÷最大變動（4.81%）×100%。除歐元為「終日÷起日−1」外，其餘本幣兌美元均以「起日匯率÷終日匯率−1」計算本幣價值變動（負值＝貶值）。<span class="rj">研究者推算</span> 同期主要貨幣美元指數漲 2.71%、新興市場美元指數漲 2.11%。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a><a href="#fn4">4</a></sup></p>
+
+  <h3 class="subh">延伸窗口（至 12/7–12/9）：各國官方口徑（與上圖不同窗口，分開對照）</h3>
+  <div class="card rates" role="img" aria-label="延伸窗口各國官方匯率本幣對美元變動：新台幣台灣央行收盤 10/30 至 12/9 貶 1.63%；巴西雷亞爾 PTAX 10/30 至 12/8 貶 6.09%；哥倫比亞披索 TRM 反映 10/30 至 12/7 成交貶 8.81%">
+    <div class="rr tw">
+      <div class="nm">新台幣</div>
+      <div class="tr"><i class="bar-bad" style="width:18.5%"></i></div>
+      <div class="v"><b class="v-bad">−1.63%</b><small>央行收盤｜10/30→12/9</small></div>
+    </div>
+    <div class="rr">
+      <div class="nm">雷亞爾</div>
+      <div class="tr"><i class="bar-bad" style="width:69.1%"></i></div>
+      <div class="v"><b class="v-bad">−6.09%</b><small>巴西 PTAX｜10/30→12/8</small></div>
+    </div>
+    <div class="rr">
+      <div class="nm">哥國披索</div>
+      <div class="tr"><i class="bar-bad" style="width:100%"></i></div>
+      <div class="v"><b class="v-bad">−8.81%</b><small>哥國 TRM｜成交 10/30→12/7</small></div>
+    </div>
+    <div class="rkey">
+      <span><i style="background:var(--bad)"></i>本幣對美元貶值（各國官方口徑與終日不同，不與 H.10 混比）</span>
+    </div>
+  </div>
+  <p class="note">條寬＝變動絕對值÷最大變動（8.81%）×100%。新台幣：台灣央行銀行間收盤 32.478→33.016；巴西雷亞爾：巴西央行 PTAX 賣出價 5.4212→5.7726；哥倫比亞披索：官方 TRM 生效日 10/31（反映 10/30 成交）3182.99→12/8 生效（反映 12/7 成交）3490.52。<span class="rj">研究者推算</span><sup><a href="#fn9">9</a><a href="#fn11">11</a><a href="#fn17">17</a></sup></p>
+
+  <h3 class="subh">為什麼拉美傷得重？不能全算在「美元強」</h3>
+  <p class="take">把各國事件拆開，拉美重貶是「美元升息路徑」疊加「本國事件」的結果：墨西哥央行 11/5 逆勢降息 1 碼縮窄利差<sup><a href="#fn10">10</a></sup>；巴西雷亞爾則早在 10/26 總統大選第二輪結果出爐後第一個交易日就重貶 8.42%（PTAX 由 5.0377 跳升至 5.5007）<sup><a href="#fn9">9</a></sup>。從 10/23 到 11/23 最弱點（5.9708）的整段貶值裡，超過一半發生在 10/26 這一天——以對數變化計算，<code>ln(5.5007÷5.0377)＝0.088</code>，除以全程 <code>ln(5.9708÷5.0377)＝0.170</code>，占比約 52%。<span class="rj">研究者推算</span> 之後雷亞爾 11/23 至 11/27 一度反彈 7.7%（回到 5.5430），但 12/8 又單日貶 1.77%（5.6706→5.7726）；新浪快訊同日稱貶 1.7% 至 5.78，並稱巴西央行接受第 384 號外匯信貸額度拍賣 15 億美元，但官方公告本次未取得。<span class="lv lvC">C</span><sup><a href="#fn9">9</a><a href="#fn24">24</a></sup></p>
+
+  <div class="tbl-wrap">
+    <table class="ptbl">
+      <thead>
+        <tr>
+          <th>日期</th>
+          <th class="num">巴西 PTAX</th>
+          <th class="num">區間變動</th>
+          <th>關鍵事件（雷亞爾／美元，數字大＝雷亞爾弱）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>2026-10-23</td><td class="num">5.0377</td><td class="num">—</td><td>總統大選第二輪投票前最後一個交易日<sup><a href="#fn9">9</a></sup></td></tr>
+        <tr><td>2026-10-26</td><td class="num bad"><b>5.5007</b></td><td class="num bad">−8.42%</td><td>選後首交易日（盧拉連任，媒體稱即期貶 12%）<span class="rj">研究者推算</span><sup><a href="#fn9">9</a><a href="#fn23">23</a></sup></td></tr>
+        <tr><td>2026-11-23</td><td class="num bad"><b>5.9708</b></td><td class="num bad">−15.63%（自 10/23）</td><td>11 月最弱點；10/26 單日占此段對數貶幅約 52% <span class="rj">研究者推算</span><sup><a href="#fn9">9</a></sup></td></tr>
+        <tr><td>2026-11-27</td><td class="num ok">5.5430</td><td class="num ok">+7.72%（自 11/23）</td><td>四日內大幅回升（當日 H.10 為 5.5338）<span class="rj">研究者推算</span><sup><a href="#fn9">9</a></sup></td></tr>
+        <tr><td>2026-12-08</td><td class="num bad"><b>5.7726</b></td><td class="num bad">−1.77%（自 12/7）</td><td>單日再貶（12/7 為 5.6706）；媒體稱受財政方案擔憂影響<sup><a href="#fn9">9</a><a href="#fn24">24</a></sup></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="subh">簡單示範：套利交易怎麼從「賺利息」變成「賠匯差」？（借美元 vs. 改借歐元）</h3>
+  <div class="card pchart carry-grid" role="img" aria-label="10/30 至 12/4（35 天，H.10）簡化套利試算拆解：借美元買盧比合計 +2.25%（匯率 +2.12%、利差 +0.13%）；借美元買韓元合計 +1.17%（匯率 +1.25%、利差 -0.09%）；借美元買雷亞爾合計 -3.43%（匯率 -4.40%、利差 +0.96%）；借美元買墨西哥披索合計 -4.58%（匯率 -4.81%、利差 +0.23%）；改借歐元買雷亞爾合計 -0.46%（匯率 -1.56%、利差 +1.09%）；改借歐元買墨西哥披索合計 -1.62%（匯率 -1.98%、利差 +0.36%）">
+    <div class="carry-grp">A 組：同窗口借美元（10/30→12/4，35 天，Fed H.10；融資利率 3.875%）</div>
+    <div class="pr">
+      <div class="pn">印度盧比<small>借美元｜投資利率 5.25%*</small></div>
+      <div class="bars">
+        <div class="br"><span class="lb">匯率項</span><div class="tr"><i class="bar-ok" style="width:44.1%"></i></div><span class="val v-ok">+2.12%</span></div>
+        <div class="br"><span class="lb">利差項</span><div class="tr"><i class="bar-num" style="width:2.7%"></i></div><span class="val v-num">+0.13%</span></div>
+        <div class="br"><span class="lb">合計</span><div class="tr"><i class="bar-ok" style="width:46.8%"></i></div><span class="val v-ok">+2.25%</span></div>
+      </div>
+    </div>
+    <div class="pr">
+      <div class="pn">南韓韓元<small>借美元｜投資利率 3.00%*</small></div>
+      <div class="bars">
+        <div class="br"><span class="lb">匯率項</span><div class="tr"><i class="bar-ok" style="width:26.0%"></i></div><span class="val v-ok">+1.25%</span></div>
+        <div class="br"><span class="lb">利差項</span><div class="tr"><i class="bar-bad" style="width:1.9%"></i></div><span class="val v-bad">−0.09%</span></div>
+        <div class="br"><span class="lb">合計</span><div class="tr"><i class="bar-ok" style="width:24.3%"></i></div><span class="val v-ok">+1.17%</span></div>
+      </div>
+    </div>
+    <div class="pr">
+      <div class="pn">巴西雷亞爾<small>借美元｜投資利率 13.75%</small></div>
+      <div class="bars">
+        <div class="br"><span class="lb">匯率項</span><div class="tr"><i class="bar-bad" style="width:91.5%"></i></div><span class="val v-bad">−4.40%</span></div>
+        <div class="br"><span class="lb">利差項</span><div class="tr"><i class="bar-num" style="width:20.0%"></i></div><span class="val v-num">+0.96%</span></div>
+        <div class="br"><span class="lb">合計</span><div class="tr"><i class="bar-bad" style="width:71.3%"></i></div><span class="val v-bad">−3.43%</span></div>
+      </div>
+    </div>
+    <div class="pr">
+      <div class="pn">墨西哥披索<small>借美元｜投資利率 6.25%*</small></div>
+      <div class="bars">
+        <div class="br"><span class="lb">匯率項</span><div class="tr"><i class="bar-bad" style="width:100%"></i></div><span class="val v-bad">−4.81%</span></div>
+        <div class="br"><span class="lb">利差項</span><div class="tr"><i class="bar-num" style="width:4.8%"></i></div><span class="val v-num">+0.23%</span></div>
+        <div class="br"><span class="lb">合計</span><div class="tr"><i class="bar-bad" style="width:95.2%"></i></div><span class="val v-bad">−4.58%</span></div>
+      </div>
+    </div>
+
+    <div class="carry-grp">B 組：同窗口改借歐元（10/30→12/4，35 天，Fed H.10；融資利率 2.50%）</div>
+    <div class="pr">
+      <div class="pn">巴西雷亞爾（借歐元）<small>投資 13.75%｜歐元對美元 −2.88%</small></div>
+      <div class="bars">
+        <div class="br"><span class="lb">匯率項</span><div class="tr"><i class="bar-bad" style="width:32.4%"></i></div><span class="val v-bad">−1.56%</span></div>
+        <div class="br"><span class="lb">利差項</span><div class="tr"><i class="bar-num" style="width:22.7%"></i></div><span class="val v-num">+1.09%</span></div>
+        <div class="br"><span class="lb">合計</span><div class="tr"><i class="bar-bad" style="width:9.6%"></i></div><span class="val v-bad">−0.46%</span></div>
+      </div>
+    </div>
+    <div class="pr">
+      <div class="pn">墨西哥披索（借歐元）<small>投資 6.25%*｜歐元對美元 −2.88%</small></div>
+      <div class="bars">
+        <div class="br"><span class="lb">匯率項</span><div class="tr"><i class="bar-bad" style="width:41.2%"></i></div><span class="val v-bad">−1.98%</span></div>
+        <div class="br"><span class="lb">利差項</span><div class="tr"><i class="bar-num" style="width:7.5%"></i></div><span class="val v-num">+0.36%</span></div>
+        <div class="br"><span class="lb">合計</span><div class="tr"><i class="bar-bad" style="width:33.7%"></i></div><span class="val v-bad">−1.62%</span></div>
+      </div>
+    </div>
+    <div class="rkey">
+      <span><i style="background:var(--ok)"></i>正值（匯率升值或合計為正）</span>
+      <span><i style="background:var(--bad)"></i>負值（匯率貶值、負利差或合計為負）</span>
+      <span><i style="background:var(--b-net)"></i>正利差收益</span>
+    </div>
+  </div>
+  <p class="note">條寬＝絕對值÷本圖最大值（4.81%）×100%。算式：匯率項＝(10/30 匯率÷終日匯率−1)（改借歐元時先乘美元/歐元換算對歐元匯率）；利差項＝(投資貨幣政策利率−融資貨幣政策利率)×35÷360；合計＝兩項相加（依未進位值加總，尾數與個別四捨五入可能差 0.01 個百分點）。*為簡化起見，墨西哥全期用 6.25%（11/6 前為 6.50%）、印度用 5.25%（12/4 才升至 6.00%）、南韓用 3.00%（11/26 才升至 3.25%）。<span class="rj">研究者推算</span><sup><a href="#fn4">4</a><a href="#fn9">9</a><a href="#fn10">10</a><a href="#fn12">12</a><a href="#fn13">13</a><a href="#fn14">14</a></sup></p>
+
+  <h3 class="subh">延伸窗口簡化試算（借美元）：對照英國《金融時報》統計</h3>
+  <div class="card pchart carry-grid" role="img" aria-label="延伸窗口借美元簡化套利試算：巴西雷亞爾（PTAX，10/30 至 12/8，39 天）合計 -5.02%（匯率 -6.09%、利差 +1.07%）；哥倫比亞披索（TRM，成交日 10/30 至 12/7，38 天）合計 -7.93%（匯率 -8.81%、利差 +0.88%）">
+    <div class="pr">
+      <div class="pn">巴西雷亞爾（延伸）<small>PTAX｜10/30→12/8（39 天）</small></div>
+      <div class="bars">
+        <div class="br"><span class="lb">匯率項</span><div class="tr"><i class="bar-bad" style="width:69.1%"></i></div><span class="val v-bad">−6.09%</span></div>
+        <div class="br"><span class="lb">利差項</span><div class="tr"><i class="bar-num" style="width:12.1%"></i></div><span class="val v-num">+1.07%</span></div>
+        <div class="br"><span class="lb">合計</span><div class="tr"><i class="bar-bad" style="width:57.0%"></i></div><span class="val v-bad">−5.02%</span></div>
+      </div>
+    </div>
+    <div class="pr">
+      <div class="pn">哥倫比亞披索<small>TRM｜成交 10/30→12/7（38 天）</small></div>
+      <div class="bars">
+        <div class="br"><span class="lb">匯率項</span><div class="tr"><i class="bar-bad" style="width:100%"></i></div><span class="val v-bad">−8.81%</span></div>
+        <div class="br"><span class="lb">利差項</span><div class="tr"><i class="bar-num" style="width:10.0%"></i></div><span class="val v-num">+0.88%</span></div>
+        <div class="br"><span class="lb">合計</span><div class="tr"><i class="bar-bad" style="width:90.0%"></i></div><span class="val v-bad">−7.93%</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="note">條寬＝絕對值÷本圖最大值（8.81%）×100%；與上圖窗口、口徑不同，分開閱讀。哥倫比亞政策利率採 BIS 2026-10 月底值 12.25%，合計 −7.93%，接近英國《金融時報》（經鉅亨網編譯）稱的 −8.1%；但上圖墨西哥披索自算 −4.58%（至 12/4），與金融時報稱的 −6.6% 落差較大，主因起訖日與計算口徑不明，且 H.10 缺乏 12/7、12/8 數據。<span class="rj">研究者推算</span><sup><a href="#fn9">9</a><a href="#fn11">11</a><a href="#fn15">15</a><a href="#fn21">21</a></sup></p>
+
+  <div class="assume">
+    <span class="rj">研究者推算</span> <b>簡化示範的限制與「改借歐元」拆解：</b>以上兩圖均採「匯率項＝(10/30 匯率÷終日匯率−1)；利差項＝(投資貨幣政策利率−融資貨幣政策利率)×天數÷360；合計＝兩項相加」之簡化算式，<b>不含</b>銀行間融資點差、遠期避險成本、交易手續費與巴西外資課稅（且 Selic 實務為複利，此處採單利），亦非金融時報的原始算法，<b>不是投資或融資建議</b>。另對照雷亞爾借歐元（−0.46%）與借美元（−3.43%），兩者差距近 3 個百分點，幾乎全來自「歐元自己同期對美元貶了 2.88%」，而非融資利率（歐元 2.50% 比美元 3.875% 低 1.375 個百分點，35 天利差僅多 +0.13%）。這是事後回算，無法推論未來走勢。
+  </div>
+
+  <h3 class="subh">接下來兩個月的政策節奏：未來 9 天迎來四場關鍵央行事件</h3>
+  <div class="card ms" role="img" aria-label="從 2026-12-09 到 2027-02-05 共 58 天的政策日期分布：第 1 天 12/10 Fed 決議與巴西 Copom（待確認）；第 8 天 12/17 台灣央行理監事會；第 9 天 12/17–18 日銀決議與 12/18 印度央行紀要；第 21 天約 12/30 Fed 12 月紀要；第 58 天 2027-02-03–05 印度央行下次會議">
+    <div class="bars">
+      <div><b>第 1 天</b><i style="height:1.7%"></i></div>
+      <div><b>第 8 天</b><i style="height:13.8%"></i></div>
+      <div><b>第 9 天</b><i style="height:15.5%"></i></div>
+      <div><b>第 21 天</b><i style="height:36.2%"></i></div>
+      <div><b>第 58 天</b><i style="height:100%"></i></div>
+    </div>
+    <div class="lab">
+      <div>12/10<small>Fed 決議／巴西 Copom*</small></div>
+      <div>12/17<small>台灣央行理監事會</small></div>
+      <div>12/17–18<small>日銀／印度紀要</small></div>
+      <div>約 12/30<small>Fed 12 月紀要*</small></div>
+      <div>2027-02-05<small>印度下次 MPC</small></div>
+    </div>
+    <div class="ruler" aria-hidden="true">
+      <span class="wait" style="flex:9">密集 9 天</span>
+      <span style="flex:12">12 天至紀要</span>
+      <span style="flex:37">37 天至印度 2/5 決議</span>
+    </div>
+  </div>
+  <p class="note">柱高＝各事件距 2026-12-09 之天數÷總跨度 58 天（至 2027-02-05）×100%；時間尺按 9 天、12 天、37 天等比例切分。*巴西 Copom 決議日期待官方確認；Fed 決議時刻與 12/30 紀要日期均依官方慣例推算。<span class="rj">研究者推算</span><sup><a href="#fn8">8</a><a href="#fn12">12</a><a href="#fn16">16</a><a href="#fn19">19</a></sup></p>
+
+  <div class="tbl-wrap">
+    <table class="ctbl">
+      <thead>
+        <tr>
+          <th>日期（台灣時間）</th>
+          <th>會議／文件</th>
+          <th>觀察重點</th>
+          <th>日期性質</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><b>2026-12-10 約 03:00</b></td><td>Fed 12/8–9 決議與經濟預測摘要</td><td>升息幅度、利率中位數與是否提「超過 1 碼」</td><td>日期官方、時刻推算<sup><a href="#fn6">6</a><a href="#fn8">8</a></sup></td></tr>
+        <tr><td><b>2026-12-10 凌晨起</b></td><td>巴西央行 Copom 12 月決議</td><td>Selic（13.75%）是否調整及雷亞爾反應</td><td>日期待確認（僅媒體線索）<sup><a href="#fn9">9</a></sup></td></tr>
+        <tr><td><b>2026-12-17</b></td><td>台灣央行理監事會（會後記者會）</td><td>重貼現率（2%）與對新台幣走勢說明</td><td>官方公告<sup><a href="#fn19">19</a></sup></td></tr>
+        <tr><td><b>2026-12-17～18</b></td><td>日本銀行貨幣政策會議</td><td>日圓（12/4 H.10 為 160.55）與美日利差</td><td>官方公告<sup><a href="#fn4">4</a><a href="#fn16">16</a></sup></td></tr>
+        <tr><td><b>2026-12-18</b></td><td>印度央行 12/4 會議紀錄</td><td>兩位少數意見委員理由與終點利率線索</td><td>官方公告<sup><a href="#fn12">12</a></sup></td></tr>
+        <tr><td><b>約 2026-12-30（美東）</b></td><td>Fed 12/9 會議紀要</td><td>「超過 25 個基點」討論人數是否擴大</td><td>依會後三週慣例推算<sup><a href="#fn8">8</a></sup></td></tr>
+        <tr><td><b>2027-02-03～05</b></td><td>印度央行下次 MPC 會議</td><td>盧比表現與緊縮周期步調</td><td>官方公告<sup><a href="#fn12">12</a></sup></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="subh">完整時間線：從 9 月升息到 12 月決議</h3>
+  <ol class="tl">
+    <li class="us"><div class="d">2026-09-16<small>美東時間</small></div><div class="e">FOMC 以 12 比 0 升息 1/4 個百分點至 3.75%～4%；同日歐洲央行存款機制利率調至 2.50%。<span class="lv lvA">A</span><sup><a href="#fn5">5</a><a href="#fn14">14</a></sup></div></li>
+    <li class="tw"><div class="d">2026-09-17</div><div class="e">台灣央行維持重貼現率 2%，並指 6 月以來 Fed 轉向升息；同日巴西 Selic 目標利率由 14.00% 調至 13.75%。<span class="lv lvA">A</span><sup><a href="#fn9">9</a><a href="#fn19">19</a></sup></div></li>
+    <li class="us"><div class="d">2026-10-26<small>巴西時間</small></div><div class="e">巴西總統大選第二輪後首個交易日，PTAX 由 5.0377 升至 5.5007，雷亞爾單日貶 8.42%（研究者推算）；半島電視台稱即期盤中貶 12%。<span class="lv lvA">A</span> <span class="lv lvC">C</span><sup><a href="#fn9">9</a><a href="#fn23">23</a></sup></div></li>
+    <li class="us"><div class="d">2026-10-28<small>美東時間</small></div><div class="e">FOMC 以 10 比 2 維持利率不變；Cook、Hammack 主張當次即升 1/4 個百分點。<span class="lv lvA">A</span><sup><a href="#fn6">6</a></sup></div></li>
+    <li class="us"><div class="d">2026-11-05<small>墨西哥時間</small></div><div class="e">墨西哥央行以多數決降息 25 個基點至 6.25%（11/6 生效），聲明寫披索貶值、美元仍在窄幅波動。<span class="lv lvA">A</span><sup><a href="#fn10">10</a></sup></div></li>
+    <li class="us"><div class="d">2026-11-10</div><div class="e">ING 稱 Fed 的 Waller 提出升息 50 個基點的想法，觸發風險資產廣泛修正（ING 單方歸因）。<span class="lv lvC">C</span><sup><a href="#fn22">22</a></sup></div></li>
+    <li class="us"><div class="d">2026-11-18<small>美東時間</small></div><div class="e">Fed 公布 10 月會議紀要：幾乎全體與會者認為再升息很可能適當，兩位提及可考慮升超過 25 個基點。<span class="lv lvA">A</span><sup><a href="#fn7">7</a></sup></div></li>
+    <li class="us"><div class="d">2026-11-23<small>巴西時間</small></div><div class="e">雷亞爾 PTAX 觸及 5.9708（11 月最弱），隨後於 11/27 反彈至 5.5430。<span class="lv lvA">A</span><sup><a href="#fn9">9</a></sup></div></li>
+    <li class="tw"><div class="d">2026-11-25</div><div class="e">Fed 新興市場美元指數見頂 133.7473；印度盧比升至 11 月最強 92.23（H.10）；新台幣收 33.126（央行收盤，10/13 以來最弱）、H.10 報 33.14（今年最弱）。<span class="lv lvA">A</span><sup><a href="#fn3">3</a><a href="#fn4">4</a><a href="#fn17">17</a></sup></div></li>
+    <li class="us"><div class="d">2026-11-26<small>首爾時間</small></div><div class="e">南韓央行升息 25 個基點至 3.25%，指韓元在經常帳順差支撐下大致穩定。<span class="lv lvA">A</span><sup><a href="#fn13">13</a></sup></div></li>
+    <li class="tw"><div class="d">2026-11-30</div><div class="e">台灣央行發布新聞稿，澄清近期新台幣貶值並非台美利差所致，且無預設匯率目標或特定防守價位。<span class="lv lvA">A</span><sup><a href="#fn18">18</a></sup></div></li>
+    <li class="us"><div class="d">2026-12-03<small>美東時間</small></div><div class="e">Fed 主要貨幣美元指數（117.7387）與廣義美元指數（124.6154）雙創 2026 年最高。<span class="lv lvA">A</span><sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></div></li>
+    <li class="us"><div class="d">2026-12-04<small>印度／美東</small></div><div class="e">印度央行升息 50 個基點至 6.00%，稱美元因殖利率與 Fed 鷹派言論大幅升值；當日為 H.10 最新資料日，盧比報 92.97。<span class="lv lvA">A</span><sup><a href="#fn4">4</a><a href="#fn12">12</a></sup></div></li>
+    <li class="us"><div class="d">2026-12-08<small>巴西／美東</small></div><div class="e">雷亞爾 PTAX 單日貶 1.77% 至 5.7726；新浪快訊報 ICE 美元指數收 104.744（漲 0.1%）。<span class="lv lvA">A</span> <span class="lv lvC">C</span><sup><a href="#fn9">9</a><a href="#fn24">24</a></sup></div></li>
+    <li class="big"><div class="d">2026-12-09<small>台灣時間</small></div><div class="e"><b>17:00 鉅亨網編譯稿稱美元 21 月新高、套利盈轉虧</b>；同日新台幣央行收盤 33.016，證交所統計外資單日賣超 357.3 億元。<span class="lv lvA">A</span> <span class="lv lvC">C</span><sup><a href="#fn17">17</a><a href="#fn20">20</a><a href="#fn21">21</a></sup></div></li>
+    <li class="fut"><div class="d">2026-12-10<small>約 03:00（推算）</small></div><div class="e">Fed 公布 12/8–9 會議決議與經濟預測摘要；巴西 Copom 決議預計同日前後揭曉（日期待確認）。<span class="lv lvA">A</span><sup><a href="#fn8">8</a></sup></div></li>
+    <li class="fut"><div class="d">2026-12-17</div><div class="e">台灣央行召開第四季理監事會議並舉行記者會；日銀 12/17–18 召開貨幣政策會議。<span class="lv lvA">A</span><sup><a href="#fn16">16</a><a href="#fn19">19</a></sup></div></li>
+  </ol>
+</section>
+
+<section id="s4">
+  <h2 class="sec">4　各方說法：五項主張的核對結果，以及資管機構與央行的不同視角</h2>
+  <p class="take">把媒體標題、資產管理機構評論與各國央行原文擺在一起看，各方關心的重點完全不同：市場機構聚焦套利回吐與換幣融資，各國央行則各自交代 Fed 鷹派訊號與本地經濟條件。<sup><a href="#fn12">12</a><a href="#fn18">18</a><a href="#fn21">21</a></sup></p>
+
+  <h3 class="subh">五項焦點主張 vs. 官方資料核對</h3>
+  <div class="rul">
+    <div class="r">
+      <div class="issue">美元創 21 個月新高<small>媒體標題</small></div>
+      <span class="chip mid">部分成立</span>
+      <div class="why">僅對 Fed 主要貨幣指數成立（約 21 個月）；廣義約 20 個月，新興市場約 18 個月且已離開高點。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a></sup></div>
+    </div>
+    <div class="r">
+      <div class="issue">新興市場套利盈轉虧<small>金融時報／鉅亨網</small></div>
+      <span class="chip mid">拉美成立</span>
+      <div class="why">簡化試算拉美三幣虧 3.4%～7.9%，但同期印度盧比、韓元升值且試算報酬為正。<sup><a href="#fn4">4</a><a href="#fn9">9</a><a href="#fn11">11</a></sup></div>
+    </div>
+    <div class="r">
+      <div class="issue">印度升息推升盧比 3%<small>鉅亨網內文</small></div>
+      <span class="chip bad">時間不符</span>
+      <div class="why">H.10 顯示盧比 11/25 已先升 2.9% 到頂，12/4 升息當天反而比前一日微貶 0.1%。<sup><a href="#fn4">4</a><a href="#fn12">12</a></sup></div>
+    </div>
+    <div class="r">
+      <div class="issue">改用歐元融資應對<small>Vontobel 經理人</small></div>
+      <span class="chip mid">單方建議</span>
+      <div class="why">事後回算雷亞爾少虧近 3 個百分點，但主因是歐元自己對美元貶 2.88%，非利差優勢。<sup><a href="#fn4">4</a><a href="#fn14">14</a><a href="#fn21">21</a></sup></div>
+    </div>
+    <div class="r">
+      <div class="issue">新台幣貶值源於台美利差<small>市場部分討論</small></div>
+      <span class="chip out">央行否認</span>
+      <div class="why">台灣央行 11/30 澄清非台美利差所致，主因國際美元與外資配置；本文未獨立計量驗證。<sup><a href="#fn18">18</a></sup></div>
+    </div>
+  </div>
+
+  <h3 class="subh">各方原始主張與核對</h3>
+  <div class="cl">
+    <div class="card cc">
+      <div class="top"><span class="lv lvC">C 單一媒體轉述</span><b>英國《金融時報》（經鉅亨網編譯）</b></div>
+      <p>統計 11 月初以來，借美元買入哥倫比亞披索與墨西哥披索資產的套利交易分別虧損 8.1% 與 6.6%，匯兌損失已吞噬原有息收。<sup><a href="#fn21">21</a></sup></p>
+      <p class="chk">核對：原文在付費牆內未取得。本文簡化算式得哥倫比亞約 −7.9%（接近），墨西哥 −4.6%（止於 12/4，較 6.6% 差距大，可能因起訖日與口徑不同）。</p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvU">單方說法</span><b>貝萊德（Pablo Goldberg，經鉅亨網轉述）</b></div>
+      <p>新興市場債務研究主管指出，全球利率路徑不確定性上升，加上美元走強與大宗商品價格下跌，正嚴重削弱高息貨幣的吸引力。<sup><a href="#fn21">21</a></sup></p>
+      <p class="chk">核對：屬市場機構觀點；其所述利率不確定性與 Fed 10 月紀要、印度央行聲明相容，大宗商品歸因則無本次官方文件核對。</p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvU">單方說法</span><b>Vontobel（Thierry Larose，經鉅亨網轉述）</b></div>
+      <p>認為部分新興市場扣除通膨後的實質利率仍具配置價值，建議投資人可改用歐元等貨幣進行融資，並關注當地通膨與央行反應。<sup><a href="#fn21">21</a></sup></p>
+      <p class="chk">核對：單一經理人建議，非共識。本文事後回算改借歐元確實少虧，但關鍵在歐元同期貶 2.88%，而非利差多 0.13%。</p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvC">C 外電轉述</span><b>ING（Chris Turner，FXStreet 11/25）</b></div>
+      <p>稱 11/10 以來表現最差的 5 個貨幣有 4 個在拉美，並將起點歸因於 11/10 Fed 的 Chris Waller 提出升 50 個基點的想法；另指雷亞爾受盧拉政府財政疑慮拖累、墨西哥披索因降息暴露，預估美元要到明年第二季才可能轉弱。<sup><a href="#fn22">22</a></sup></p>
+      <p class="chk">核對：拉美領跌與 H.10 一致；但 Fed 10 月紀要僅寫「兩位與會者」提及可考慮升超過 25 個基點、並未點名 Waller，兩者只能說相容，不能等同。</p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A 官方原文</span><b>美國聯準會（Fed）</b></div>
+      <p>10/28 聲明維持 3.75%～4%（2 票反對主張升 1 碼），重申通膨仍高；10 月紀要載明幾乎全體與會者認為再升息很可能適當，兩位提及通膨不利時下次可考慮升超過 25 個基點。<sup><a href="#fn6">6</a><a href="#fn7">7</a></sup></p>
+      <p class="chk">核對：紀要中的市場組報告反映的是 10 月底期貨定價（年底升 1 碼、2027 夏天前再升 2 碼），非 12 月最新預期；12/8–9 決議尚未公布。</p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A 官方原文</span><b>印度儲備銀行（RBI）</b></div>
+      <p>12/4 以 5 比 1 升息 50 個基點至 6.00%，並在聲明指美元因殖利率偏高與 Fed 鷹派言論大幅升值，多數先進經濟體央行仍在緊縮，但同時提及油價與大宗商品價格較前次會議緩和。<sup><a href="#fn12">12</a></sup></p>
+      <p class="chk">核對：聲明內容與 Fed 鷹派訊號一致；未對盧比 11 月升值原因做歸因。</p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A 官方原文</span><b>墨西哥中央銀行（Banxico）</b></div>
+      <p>11/5 以 3 比 2 降息 25 個基點至 6.25%（兩名委員主張維持 6.50%），說明景氣仍有閒置產能且匯率傳導至物價有限，同時記載當時披索貶值、美元窄幅波動。<sup><a href="#fn10">10</a></sup></p>
+      <p class="chk">核對：降息日之後，墨西哥披索在 H.10 自 10/30 至 12/4 累計貶 4.81%，為 7 幣同窗口中貶幅最大。</p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A 官方原文</span><b>台灣中央銀行（CBC）</b></div>
+      <p>11/30 新聞稿稱新台幣貶值主要反映國際美元走強與外資配置調整，「並非台美利差所致」，並重申無預設匯率目標或特定防守價位。<sup><a href="#fn18">18</a></sup></p>
+      <p class="chk">核對：央行所列年初至 11/27 新台幣貶 4.55%、同期美元指數升 5.52%，屬央行官方統計口徑；「非利差所致」為官方立場，本文未做獨立計量檢定。</p>
+    </div>
+  </div>
+</section>
+
+<section id="s5">
+  <h2 class="sec">5　對台灣的影響：新台幣屬低息貨幣、貶幅居中，聚焦 12/17 央行理監事會</h2>
+  <p class="take">台灣政策利率低於美國，新台幣本來就不是套利資金買進的高息貨幣；從 10/30 以來的官方匯率看，新台幣貶幅小於日圓、歐元與拉美貨幣，但弱於升值的韓元與盧比。<sup><a href="#fn4">4</a><a href="#fn17">17</a><a href="#fn19">19</a></sup></p>
+
+  <div class="cnt">
+    <div><b>−1.63%</b><span>新台幣央行收盤（10/30→12/9：32.478→33.016）</span></div>
+    <div><b>2.00%</b><span>台灣重貼現率（低於美國中點 1.875 個百分點）</span></div>
+    <div><b>−767.3 億元</b><span>12/1～12/9 外資買賣超（買賣差額，非資金匯出）</span></div>
+  </div>
+
+  <h3 class="subh">四個面向看新台幣現在的位置</h3>
+  <div class="cl">
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A 官方資料</span><b>1. 匯率位置：兩個口徑分開看</b></div>
+      <p>依台灣央行銀行間收盤匯率，新台幣由 10/30 的 32.478 貶至 12/9 的 33.016，貶幅 1.63%（11/25 收 33.126 為 10/13 以來 40 個營業日最弱）。改看 Fed H.10 紐約中午價，10/30 至 12/4 由 32.59 至 33.02，貶幅 1.30%（11/25 的 33.14 為今年最弱），同窗口貶幅小於日圓（−1.92%）、歐元（−2.88%）、雷亞爾（−4.40%）與墨西哥披索（−4.81%），但弱於升值的盧比（+2.12%）與韓元（+1.25%）。<span class="rj">研究者推算</span><sup><a href="#fn4">4</a><a href="#fn17">17</a></sup></p>
+      <p class="chk">央行年初至今口徑（至 11/27）：新台幣對美元貶 4.55%、同期美元指數升 5.52%；1/1～11/27 日平均匯率較去年同期貶 2.43%，貶幅小於日圓（−6.14%）、略大於韓元（−1.67%）。<sup><a href="#fn18">18</a></sup></p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A 官方原文</span><b>2. 利率方向與台灣央行立場</b></div>
+      <p>台灣央行 9/17 維持重貼現率 2%（擔保放款融通利率 2.375%、短期融通利率 4.25%），低於美國聯邦資金利率中點 3.875%。這代表新台幣屬於低息端，不是這波「借美元買高息貨幣」的投資端。9/17 決議亦指出，6 月以來 Fed 轉向升息，受國內資金需求上升與外資淨匯出影響，近月長短期市場利率走升。<sup><a href="#fn19">19</a></sup></p>
+      <p class="chk">11/30 央行再發新聞稿強調，近期貶值「並非台美利差所致」，重申「並無預設匯率目標或特定防守價位」，僅在短期資金大量進出致失序時維持秩序。<sup><a href="#fn18">18</a></sup></p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A 官方統計</span><b>3. 外資買賣超：不等於資金匯出</b></div>
+      <p>依臺灣證券交易所三大法人統計，外資及陸資（不含外資自營商）2026 年 11 月買進 7.9630 兆元、賣出 9.0504 兆元，賣超 1 兆 873.8 億元；12/1～12/9 七個交易日合計賣超 767.3 億元（僅 12/1 與 12/3 買超，12/9 單日賣超 357.3 億元）。<span class="rj">研究者推算</span><sup><a href="#fn20">20</a></sup></p>
+      <p class="chk">口徑提醒：這組數字是集中市場股票買賣金額差，不是實際資金匯出金額，兩者不可混用。</p>
+    </div>
+
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A 官方日程</span><b>4. 下一個政策關卡與討論邊界</b></div>
+      <p>台灣央行今年第四次理監事聯席會議排定 <b>12/17</b> 召開並於會後舉行記者會，將在美東 12/9 Fed 決議出爐一週後登場，與 12/17–18 日銀會議同週。<sup><a href="#fn8">8</a><a href="#fn16">16</a><a href="#fn19">19</a></sup></p>
+      <p class="chk">邊界說明：官方文件未提及個別產業出口報價、企業獲利或股價反應；本文不討論個股股價與大盤指數，亦不做文件之外的出口商利弊推論。</p>
+    </div>
+  </div>
+
+  <details class="oq">
+    <summary>原文：台灣中央銀行 2026-11-30 新聞稿（第三、四點節錄）</summary>
+    <q>本年迄今（11/27），新台幣對美元貶值4.55%，同期美元指數升值5.52%；若以日平均匯率比較，本年迄今（1/1-11/27）新台幣較上（2025）年同期貶值2.43%，貶幅小於日圓（-6.14%），略大於韓元（-1.67%），新台幣對美元貶幅尚屬溫和。</q>
+    <q>本行致力於維持新台幣匯率之動態穩定，並無預設匯率目標或特定防守價位。</q>
+  </details>
+  <details class="oq">
+    <summary>原文：台灣中央銀行 2026-09-17 理監事會議決議（第三點）</summary>
+    <q>本行重貼現率、擔保放款融通利率及短期融通利率，分別維持年息2%、2.375%及4.25%。</q>
+  </details>
+
+  <h3 class="subh">12 月以來（12/1～12/9）：新台幣央行收盤與外資每日買賣超對照</h3>
+  <div class="tbl-wrap">
+    <table class="ptbl">
+      <thead>
+        <tr>
+          <th>日期</th>
+          <th class="num">新台幣收盤</th>
+          <th class="num">外資買賣差額</th>
+          <th>當日方向（外資不含自營商）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>2026-12-01</td><td class="num">32.943</td><td class="num ok">+17.6 億元</td><td>買超（精確值 +1,760,685,646 元）</td></tr>
+        <tr><td>2026-12-02</td><td class="num">32.991</td><td class="num bad">−2.7 億元</td><td>賣超（−267,118,057 元）</td></tr>
+        <tr><td>2026-12-03</td><td class="num">32.946</td><td class="num ok">+343.8 億元</td><td>買超（+34,376,843,475 元）</td></tr>
+        <tr><td>2026-12-04</td><td class="num">32.981</td><td class="num bad">−412.2 億元</td><td>賣超（−41,218,359,239 元）</td></tr>
+        <tr><td>2026-12-07</td><td class="num">32.955</td><td class="num bad">−107.1 億元</td><td>賣超（−10,707,134,361 元）</td></tr>
+        <tr><td>2026-12-08</td><td class="num">32.979</td><td class="num bad">−249.5 億元</td><td>賣超（−24,945,966,032 元）</td></tr>
+        <tr><td>2026-12-09</td><td class="num hi"><b>33.016</b></td><td class="num bad"><b>−357.3 億元</b></td><td>賣超（−35,730,599,876 元）</td></tr>
+        <tr class="grp"><td>12/1～12/9 合計</td><td class="num">32.943→33.016</td><td class="num bad"><b>−767.3 億元</b></td><td>七個交易日加總（−76,731,648,444 元）<span class="rj">研究者推算</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">收盤匯率取自台灣央行銀行間成交收盤匯率（元／美元）；外資買賣差額取自臺灣證券交易所三大法人日統計（外資及陸資不含外資自營商，單位億元四捨五入至小數第一位）。2026 年 11 月整月外資賣超為 1 兆 873.8 億元（−1,087,379,991,574 元）。<sup><a href="#fn17">17</a><a href="#fn20">20</a></sup></p>
+</section>
+
+<section id="s6">
+  <h2 class="sec">6　接下來看什麼：七個驗證點與這篇沒涵蓋的範圍</h2>
+  <p class="take">目前判斷的核心是「美元對先進貨幣創高、套利虧損集中在拉美、亞幣分歧」。接下來七個時間點若出現反向數據，這個判斷就必須修正。</p>
+
+  <div class="nx">
+    <div class="nr">
+      <div class="d">2026-12-10<br><small>約 03:00（推算）</small></div>
+      <div class="t"><b>Fed 12/8–9 決議與經濟預測摘要</b>：若升息超過 1 碼，或官員利率預測中位數明顯上移，代表美元端緊縮因素進一步加強；若意外維持不升息，則支撐強勢美元的核心邏輯要重算。<sup><a href="#fn6">6</a><a href="#fn8">8</a></sup></div>
+    </div>
+    <div class="nr">
+      <div class="d u">2026-12-10<br><small>凌晨起（待確認）</small></div>
+      <div class="t"><b>巴西央行 Copom 12 月決議</b>（現為 13.75%）：看巴西是否調整利率以及雷亞爾反應，驗證巴西匯率重挫究竟是受本地財政疑慮還是美元主導。<sup><a href="#fn9">9</a></sup></div>
+    </div>
+    <div class="nr">
+      <div class="d">2026-12-14<br><small>美東更新</small></div>
+      <div class="t"><b>Fed H.10 週一例行更新</b>（補齊 12/7～12/11 數據）：若新興市場美元指數（EME）突破 11/25 高點 133.7473，代表「對新興市場尚未創高」的判斷需要改寫。<sup><a href="#fn3">3</a></sup></div>
+    </div>
+    <div class="nr">
+      <div class="d">2026-12-17</div>
+      <div class="t"><b>台灣央行理監事會議與記者會</b>：確認重貼現率（2%）是否調整，以及央行在 Fed 決議後對新台幣匯率與外資動向的最新說法。<sup><a href="#fn19">19</a></sup></div>
+    </div>
+    <div class="nr">
+      <div class="d">2026-12-17～18</div>
+      <div class="t"><b>日本銀行貨幣政策會議</b>：觀察日銀政策利率與日圓（H.10 至 12/4 為 160.55，新浪報 12/8 為 160.80）走勢，確認亞幣匯率外溢壓力是否加劇。<sup><a href="#fn4">4</a><a href="#fn16">16</a><a href="#fn24">24</a></sup></div>
+    </div>
+    <div class="nr">
+      <div class="d">2026-12-18</div>
+      <div class="t"><b>印度央行 12/4 會議紀錄</b>：看兩位少數意見委員（主張升 25 個基點或維持中性立場者）的論述與終點利率線索，檢驗盧比高息支撐的延續性。<sup><a href="#fn12">12</a></sup></div>
+    </div>
+    <div class="nr">
+      <div class="d">約 2026-12-30<br><small>美東（推算）</small></div>
+      <div class="t"><b>Fed 12/9 會議紀要</b>（會後三週公布）與 <b>2027-02-03～05 印度央行下次會議</b>：檢查 Fed 內部討論「超過 25 個基點」的人數是否由 10 月的兩位擴大。<sup><a href="#fn7">7</a><a href="#fn8">8</a><a href="#fn12">12</a></sup></div>
+    </div>
+  </div>
+
+  <div class="miss">
+    <h3>這篇沒涵蓋的</h3>
+    <ul>
+      <li>英國《金融時報》原始報導全文與套利統計方法（受限付費牆未取得，8.1% 與 6.6% 的起訖日、是否含利息與避險成本均無法確認）。</li>
+      <li>ICE 美元指數（DXY）的免費官方歷史序列（本文以 Fed 主要貨幣美元指數交叉比對）。</li>
+      <li>哥倫比亞央行官方政策利率公告原文（官網阻擋自動化擷取，本文採用國際清算銀行 2026-10 月底值 12.25%）。</li>
+      <li>墨西哥披索 12/5～12/8 官方匯率（墨西哥央行 FIX 資料介面需金鑰，故墨西哥套利試算止於 12/4）。</li>
+      <li>巴西央行 12/8「第 384 號外匯信貸額度拍賣 15 億美元」之官方公告，以及 Copom 12 月會議官方日程頁（僅有媒體快訊與搜尋線索）。</li>
+      <li>媒體稱「Fed 升息 1 碼機率高達 95%」的定價工具與時間出處。</li>
+      <li>實務承作套利交易的融資利差、遠期避險點數、交易成本與巴西外資稅負（本文僅以政策利率與即期匯率做簡化示範）。</li>
+      <li>個股股價、大盤指數表現、個別出口廠商匯兌損益與壽險業避險操作。</li>
+    </ul>
+  </div>
+
+  <div class="related">
+    <h3>相關議題<small>這篇沒展開、值得再追的問題；之後做成解析會在這裡加連結</small></h3>
+    <ol>
+      <li><span class="rq">借美元買雷亞爾和披索的簡單報酬，2022、2024～25 年的美元升勢賠得比這次多嗎？</span><span class="rw">判斷這次 −3%～−8% 是異常，還是美元升勢裡常見的幅度。</span></li>
+      <li><span class="rq">韓元、盧比因升息而升，新台幣貶，這和央行說「非利差所致」衝突嗎？</span><span class="rw">央行 11/30 說貶值與台美利差無關；若升息國家同期都升，這個說法要補上什麼條件。</span></li>
+      <li><span class="rq">墨西哥 11/5 降息之後，披索比同期其他拉美與亞洲貨幣多貶多少？</span><span class="rw">ING 說降息讓披索「暴露」；用降息日前後的日資料，可把降息的邊際影響和美元走強分開。</span></li>
+      <li><span class="rq">12 月以來外資每天賣超的金額，和新台幣當天的變動同方向有幾天？</span><span class="rw">若兩者多半不同向，「外資賣超壓低新台幣」要打折，對照 11 月外資匯出那篇。</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="sources">
+  <h2 class="sec">來源與核對</h2>
+  <p class="trial"><b>這篇怎麼寫的：</b>本文將媒體提到的「美元 21 個月新高」「新興市場套利轉虧」與「改借歐元」拆開，逐一回到美國聯準會、各國央行、國際清算銀行與臺灣證券交易所的官方數據核對；引用的英文與中文官方原文均逐字比對，簡化套利試算與升貶幅度皆標明算式與「研究者推算」。本文不預測聯準會 12/10 決議結果，也不討論個股股價與大盤指數。</p>
+
+  <div class="card srcbar" role="img" aria-label="註腳共 24 則：A 級當事機關原文與官方統計 20 則（83.3%）；C 級單一媒體 4 則（16.7%）">
+    <div class="track">
+      <i class="a" style="width:83.3%">官方原文 20</i><i class="c" style="width:16.7%">4</i>
+    </div>
+    <div class="keyl">
+      <span><i style="background:var(--ok)"></i>A 當事機關原文與官方統計：20 則（83.3%）</span>
+      <span><i style="background:var(--mid)"></i>C 單一媒體或外電轉述：4 則（16.7%；其中資管人士主張在正文標為單方說法）</span>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>24 則</b><span>本文引用來源總數</span></div>
+    <div class="stat"><b>20 則</b><span>A 級官方原文與統計</span></div>
+    <div class="stat"><b>4 則</b><span>C 級單一媒體與轉述</span></div>
+    <div class="stat"><b>8 張</b><span>附數據與算式之圖表</span></div>
+  </div>
+
+  <div class="card fn">
+    <ol>
+      <li id="fn1"><span class="lv lvA">A</span>美國聯準會（Fed），H.10 名目主要貨幣美元指數（AFE，日資料，截至 2026-12-04），<a href="https://www.federalreserve.gov/releases/h10/summary/jrxwtfn_nb.htm">federalreserve.gov/…/jrxwtfn_nb.htm</a>。</li>
+      <li id="fn2"><span class="lv lvA">A</span>美國聯準會（Fed），H.10 名目廣義美元指數（Broad，日資料，截至 2026-12-04），<a href="https://www.federalreserve.gov/releases/h10/summary/jrxwtfb_nb.htm">federalreserve.gov/…/jrxwtfb_nb.htm</a>。</li>
+      <li id="fn3"><span class="lv lvA">A</span>美國聯準會（Fed），H.10 名目新興市場（其他重要貿易夥伴）美元指數（EME，日資料，截至 2026-12-04），<a href="https://www.federalreserve.gov/releases/h10/summary/jrxwtfo_nb.htm">federalreserve.gov/…/jrxwtfo_nb.htm</a>。</li>
+      <li id="fn4"><span class="lv lvA">A</span>美國聯準會（Fed），H.10 外匯日資料歷史頁（紐約中午價，截至 2026-12-04），索引頁 <a href="https://www.federalreserve.gov/releases/h10/hist/">federalreserve.gov/releases/h10/hist/</a>；本文取用七幣序列：<a href="https://www.federalreserve.gov/releases/h10/hist/dat00_bz.htm">巴西雷亞爾</a>、<a href="https://www.federalreserve.gov/releases/h10/hist/dat00_mx.htm">墨西哥披索</a>、<a href="https://www.federalreserve.gov/releases/h10/hist/dat00_ta.htm">新台幣</a>、<a href="https://www.federalreserve.gov/releases/h10/hist/dat00_ja.htm">日圓</a>、<a href="https://www.federalreserve.gov/releases/h10/hist/dat00_in.htm">印度盧比</a>、<a href="https://www.federalreserve.gov/releases/h10/hist/dat00_ko.htm">南韓韓元</a>、<a href="https://www.federalreserve.gov/releases/h10/hist/dat00_eu.htm">歐元</a>。</li>
+      <li id="fn5"><span class="lv lvA">A</span>美國聯準會（Fed），FOMC 貨幣政策聲明，2026-09-16，<a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm">federalreserve.gov/…/monetary20260916a.htm</a>。</li>
+      <li id="fn6"><span class="lv lvA">A</span>美國聯準會（Fed），FOMC 貨幣政策聲明，2026-10-28，<a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm">federalreserve.gov/…/monetary20261028a.htm</a>。</li>
+      <li id="fn7"><span class="lv lvA">A</span>美國聯準會（Fed），FOMC 2026 年 10 月 27–28 日會議紀要（2026-11-18 公布），<a href="https://www.federalreserve.gov/monetarypolicy/fomcminutes20261028.htm">federalreserve.gov/…/fomcminutes20261028.htm</a>。</li>
+      <li id="fn8"><span class="lv lvA">A</span>美國聯準會（Fed），FOMC 會議日程（2021–2027），<a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm">federalreserve.gov/monetarypolicy/fomccalendars.htm</a>。</li>
+      <li id="fn9"><span class="lv lvA">A</span>巴西中央銀行（BCB），SGS 序列 1 美元賣出價 PTAX（2026-10-01 至 12-08）<a href="https://api.bcb.gov.br/dados/serie/bcdata.sgs.1/dados?formato=json&amp;dataInicial=01/10/2026&amp;dataFinal=09/12/2026">api.bcb.gov.br/…/sgs.1</a> 與序列 432 Selic 目標利率（截至 2026-12-09）<a href="https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados?formato=json&amp;dataInicial=01/01/2025&amp;dataFinal=09/12/2026">api.bcb.gov.br/…/sgs.432</a>。</li>
+      <li id="fn10"><span class="lv lvA">A</span>墨西哥中央銀行（Banco de México），貨幣政策決定聲明（英文譯本；西文原件為唯一正式文件），2026-11-05，<a href="https://www.banxico.org.mx/publications-and-press/announcements-of-monetary-policy-decisions/%7B2E04D4F1-397A-2B77-F666-252D80D8EC69%7D.pdf">banxico.org.mx PDF</a>。</li>
+      <li id="fn11"><span class="lv lvA">A</span>哥倫比亞金融監理署，官方市場匯率 TRM（披索／美元，datos.gov.co 開放資料，2026-10-01 起），<a href="https://www.datos.gov.co/resource/32sa-8pi3.json?$where=vigenciadesde%20%3E=%20%272026-10-01T00:00:00.000%27&amp;$order=vigenciadesde%20ASC&amp;$limit=200">datos.gov.co/resource/32sa-8pi3.json</a>。</li>
+      <li id="fn12"><span class="lv lvA">A</span>印度儲備銀行（RBI），貨幣政策委員會決議聲明，2026-12-04，<a href="https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116">rbi.org.in/…/prid=64116</a>。</li>
+      <li id="fn13"><span class="lv lvA">A</span>南韓銀行（Bank of Korea），貨幣政策決定與記者會開場說明，2026-11-26，<a href="https://www.bok.or.kr/eng/bbs/E0000634/view.do?nttId=11067086&amp;menuNo=400423&amp;relate=Y&amp;depth=400423&amp;programType=newsDataEng">bok.or.kr/…/nttId=11067086</a>。</li>
+      <li id="fn14"><span class="lv lvA">A</span>歐洲中央銀行（ECB），主要政策利率表（2026-09-16 起存款機制利率 2.50%），<a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html">ecb.europa.eu/…/key_ecb_interest_rates</a>。</li>
+      <li id="fn15"><span class="lv lvA">A</span>國際清算銀行（BIS），各國央行政策利率月資料（取哥倫比亞 2026-10 月底 12.25%、美國與日本 11 月底 3.875% 與 1.25% 等），<a href="https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/M.CO+BR+MX+IN+KR+JP+XM+US+ZA+CL?startPeriod=2026-06&amp;format=csv">stats.bis.org/…/WS_CBPOL</a>。</li>
+      <li id="fn16"><span class="lv lvA">A</span>日本銀行（Bank of Japan），2026 年貨幣政策會議日程，2025-07-31 公告，<a href="https://www.boj.or.jp/en/mopo/mpmsche_minu/m_ref/mref250731a.pdf">boj.or.jp/…/mref250731a.pdf</a>。</li>
+      <li id="fn17"><span class="lv lvA">A</span>台灣中央銀行，新台幣銀行間成交之收盤匯率（2026-10-13 至 12-09），<a href="https://www.cbc.gov.tw/tw/lp-645-1.html">cbc.gov.tw/tw/lp-645-1.html</a> 與第 2 頁 <a href="https://www.cbc.gov.tw/tw/lp-645-1-2-20.html">lp-645-1-2-20.html</a>。</li>
+      <li id="fn18"><span class="lv lvA">A</span>台灣中央銀行新聞稿，〈新台幣匯率由市場供需決定；近期新台幣貶值並非台美利差所致〉，2026-11-30，<a href="https://www.cbc.gov.tw/tw/cp-302-195262-83102-1.html">cbc.gov.tw/…/cp-302-195262</a>。</li>
+      <li id="fn19"><span class="lv lvA">A</span>台灣中央銀行，〈中央銀行理監事聯席會議決議〉（2026-09-17）<a href="https://www.cbc.gov.tw/tw/cp-302-192864-4319f-1.html">cbc.gov.tw/…/cp-302-192864</a> 與〈115 年中央銀行理監事聯席會議預定日期〉（2025-12-18）<a href="https://www.cbc.gov.tw/tw/cp-357-189514-82841-1.html">cbc.gov.tw/…/cp-357-189514</a>。</li>
+      <li id="fn20"><span class="lv lvA">A</span>臺灣證券交易所，三大法人買賣金額統計表（外資及陸資不含外資自營商），2026-11 月表 <a href="https://www.twse.com.tw/fund/BFI82U?response=json&amp;type=month&amp;monthDate=20261101">twse.com.tw 11 月</a>、12/1～12/9 日表（以 12/9 為代表連結）<a href="https://www.twse.com.tw/fund/BFI82U?response=json&amp;type=day&amp;dayDate=20261209">twse.com.tw 12/09</a>。</li>
+      <li id="fn21"><span class="lv lvC">C</span>鉅亨網編譯，〈美元飆21月新高！新興市場套利交易開始盈轉虧　專家建議可改用「這貨幣」融資〉，2026-12-09 17:00，<a href="https://news.cnyes.com/news/id/6685966">news.cnyes.com/news/id/6685966</a>（稱引英國《金融時報》統計及貝萊德 Pablo Goldberg、Vontobel Thierry Larose 發言；金融時報原文未取得，兩位經理人主張於正文標為單方說法）。</li>
+      <li id="fn22"><span class="lv lvC">C</span>FXStreet 轉述 ING（Chris Turner），〈LatAm FX: Carry unwind hits regional currencies – ING〉，2026-11-25，<a href="https://www.fxstreet.com/news/latam-fx-carry-unwind-hits-regional-currencies-ing-202611251812">fxstreet.com/…/ing-202611251812</a>。</li>
+      <li id="fn23"><span class="lv lvC">C</span>半島電視台（Al Jazeera 與 Reuters 合稿），〈Brazil’s real sinks after Lula’s re-election victory〉，2026-10-26，<a href="https://aljazeera.com/economy/2026/10/26/brazils-real-sinks-after-lulas-re-election-victory">aljazeera.com/…/brazils-real-sinks</a>。</li>
+      <li id="fn24"><span class="lv lvC">C</span>新浪財經 7x24 快訊（2026-12-08～12-09）：<a href="https://finance.sina.cn/7x24/2026-12-09/detail-inkcnmwv2816975.d.html">美元指數 12/8 收 104.744</a>、<a href="https://finance.sina.cn/7x24/2026-12-08/detail-inkcmuzz6634265.d.html">雷亞爾 12/8 貶 1.7% 至 5.78</a>、<a href="https://finance.sina.cn/7x24/2026-12-08/detail-inkcmqtf3084444.d.html">財政刺激方案擔憂</a>、<a href="https://finance.sina.cn/7x24/2026-12-08/detail-inkcmuzh5982237.d.html">第 384 號外匯信貸額度拍賣 15 億美元</a>。</li>
+    </ol>
+  </div>
+
+  <p class="foot">各國匯率與貨幣政策以當事央行及官方統計原文為準；媒體報導與資產管理機構評論僅作短述並附原始連結，不代表事實定論。本文簡化套利試算僅為機制示範，不含融資點差、避險成本與稅負。這頁是資訊整理，不是投資建議。</p>
+</section>
+
+</div>
+</body>
+</html>
