@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>預測市場受壓</title>
+<style>
+:root{
+  --bg:#f5f6f8; --card:#ffffff; --ink:#1b2230; --muted:#5a6577; --line:#dfe3ea; --soft:#eef1f5;
+  --acc:#1a5fd0; --acc-bg:#e1ecfd;
+  --tw:#c2410c; --tw-bg:#fdecdb;
+  --ok:#14804a; --ok-bg:#dcf3e6;
+  --mid:#a86b00; --mid-bg:#fbefd4;
+  --bad:#c0392b; --bad-bg:#fbe3df;
+  --b-net:#1a5fd0; --b-add:#8fb3ef; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#1a5fd0; --s-new:#c2410c;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+    --acc:#86b4ff; --acc-bg:#172a4b;
+    --tw:#ffa06b; --tw-bg:#3e2815;
+    --ok:#4cc586; --ok-bg:#12341f;
+    --mid:#e8ab3c; --mid-bg:#3a2c0c;
+    --bad:#ff7b6e; --bad-bg:#3d1a16;
+    --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+    --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+  --acc:#86b4ff; --acc-bg:#172a4b;
+  --tw:#ffa06b; --tw-bg:#3e2815;
+  --ok:#4cc586; --ok-bg:#12341f;
+  --mid:#e8ab3c; --mid-bg:#3a2c0c;
+  --bad:#ff7b6e; --bad-bg:#3d1a16;
+  --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;overflow-wrap:anywhere}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 64px}
+h1,h2,h3,h4,p{margin:0}
+sup{font-size:.7em;line-height:0}
+sup a{color:var(--acc);text-decoration:none;padding:0 1px}
+sup a + a::before{content:",";color:var(--muted);padding-right:1px}
+.kicker{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.03em}
+h1{font-size:clamp(23px,3.3vw,33px);line-height:1.32;margin-top:4px}
+.trial{margin-top:12px;font-size:14px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
+.trial b{color:var(--ink)}
+.three{margin-top:16px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.three h2{font-size:17px}
+.three ol{margin:8px 0 0;padding-left:1.4em;display:grid;gap:8px;font-size:16px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:14px;align-items:center;font-size:13px;color:var(--muted)}
+.lv{display:inline-flex;align-items:center;font-size:12px;font-weight:700;border-radius:6px;padding:0 7px;line-height:1.7;white-space:nowrap}
+.lvA{color:var(--ok);background:var(--ok-bg)}
+.lvB{color:var(--acc);background:var(--acc-bg)}
+.lvC{color:var(--mid);background:var(--mid-bg)}
+.lvU{color:var(--tw);background:var(--tw-bg)}
+.rj{background:var(--mid-bg);border-radius:4px;padding:0 4px;font-size:.92em;white-space:nowrap}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.toc a{font-size:13.5px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:3px 11px}
+
+section{margin-top:42px}
+h2.sec{font-size:clamp(20px,2.4vw,24px);line-height:1.35}
+.take{margin-top:8px;font-size:16px;max-width:54em}
+.note{margin-top:10px;font-size:13.5px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+
+/* 進度 */
+.ladder{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.ladder li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 10px 12px;font-size:13px;line-height:1.5}
+.ladder li b{display:block;font-size:14.5px;line-height:1.35;margin-bottom:3px}
+.ladder li span{color:var(--muted)}
+.ladder li.done{border-top:5px solid var(--ok)}
+.ladder li.now{border:2px solid var(--tw);border-top-width:5px;background:var(--tw-bg)}
+.ladder li.now::before{content:"現在在這";position:absolute;top:-13px;left:8px;background:var(--tw);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:0 8px;line-height:1.8}
+.ladder li.next{border-top:5px dashed var(--line)}
+
+/* 稅率比較 */
+.rates{margin-top:16px;padding:14px 16px}
+.rr{display:grid;grid-template-columns:92px minmax(0,1fr) 128px;gap:10px;align-items:center;padding:4px 0}
+.rr .nm{font-size:14.5px;font-weight:700;text-align:right}
+.rr.tw .nm{color:var(--tw)}
+.rr .tr{position:relative;height:24px;background:var(--soft);border-radius:6px;overflow:hidden}
+.rr .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.rr .tr i.net{background:var(--b-net)}
+.rr .tr i.add{background:var(--b-add)}
+.rr .tr i.oth{background:var(--b-oth)}
+.rr.tw .tr{outline:2px solid var(--tw);outline-offset:1px}
+.rr .v{font-size:14px;line-height:1.35}
+.rr .v b{font-size:15.5px}
+.rr .v small{display:block;color:var(--muted);font-size:12px}
+.rkey{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13.5px}
+.rkey span{display:inline-flex;align-items:center;gap:6px}
+.rkey i{width:14px;height:12px;border-radius:3px;display:inline-block}
+
+/* 不疊加的算法 */
+.stk{margin-top:16px;padding:14px 16px;display:grid;gap:10px}
+.sr{display:grid;grid-template-columns:150px minmax(0,1fr) 58px;gap:10px;align-items:center}
+.sr .nm{font-size:14px;line-height:1.4;font-weight:700}
+.sr .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.sr .bar{display:flex;height:30px;border-radius:6px;overflow:hidden;background:var(--soft)}
+.sr .bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;min-width:0}
+.sr .bar .mfn{background:var(--s-mfn)}
+.sr .bar .old{background:var(--s-old)}
+.sr .bar .new{background:var(--s-new)}
+.sr .tot{font-size:18px;font-weight:800;text-align:right}
+
+/* 時間線 */
+.tl{list-style:none;margin:16px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:131px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl li{position:relative;display:grid;grid-template-columns:118px minmax(0,1fr);gap:28px;padding:6px 0}
+.tl li::before{content:"";position:absolute;left:126px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--muted)}
+.tl li.us::before{border-color:var(--acc);background:var(--acc)}
+.tl li.tw::before{border-color:var(--tw);background:var(--tw)}
+.tl li.fut::before{border-style:dashed;background:var(--card)}
+.tl li.big::before{width:16px;height:16px;left:124px;top:12px;border-color:var(--tw);background:var(--tw);box-shadow:0 0 0 4px var(--tw-bg)}
+.tl .d{font-size:14px;font-weight:700;text-align:right;line-height:1.5;padding-top:4px}
+.tl .d small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.tl .e{font-size:15px;line-height:1.6;padding-top:3px}
+.tl .e .lv{margin-left:6px;vertical-align:1px}
+
+/* 豁免三欄 */
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.gc{padding:14px 16px;border-top:5px solid var(--c)}
+.gc h3{font-size:16px;color:var(--c);line-height:1.4}
+.gc p.sub{font-size:13px;color:var(--muted);margin-top:2px}
+.gc ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.gc li{font-size:14px;line-height:1.55;padding-left:12px;border-left:3px solid var(--line)}
+.gc li small{color:var(--muted)}
+.gok{--c:var(--ok)} .g232{--c:var(--acc)} .gno{--c:var(--bad)}
+.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.cnt div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.cnt b{display:block;font-size:22px;line-height:1.2}
+.cnt span{font-size:13px;color:var(--muted)}
+
+/* 標題對原文 */
+.vs{display:grid;gap:10px;margin-top:16px}
+.vr{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+.vr .h{background:var(--soft);padding:12px 14px;font-size:15px;font-weight:700;line-height:1.5}
+.vr .h small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.vr .o{padding:12px 16px;font-size:14.5px;line-height:1.65}
+.vr .o small{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+.vr .o q{font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;color:var(--muted);quotes:"“" "”"}
+
+/* 官方說法 */
+.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.cc{padding:12px 16px}
+.cc .top{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.cc p{font-size:14.5px;line-height:1.65}
+.cc p.chk{font-size:13px;color:var(--muted);margin-top:6px}
+
+/* 接下來 */
+.nx{display:grid;gap:8px;margin-top:16px}
+.nr{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.nr .d{font-weight:700;font-size:14.5px}
+.nr .d.u{color:var(--muted)}
+.nr .t{font-size:14.5px;line-height:1.6}
+.miss{margin-top:16px;background:var(--soft);border:1px dashed var(--muted);border-radius:12px;padding:12px 16px}
+.miss h3{font-size:15.5px}
+.miss ul{margin:6px 0 0;padding-left:1.2em;font-size:14.5px;display:grid;gap:4px}
+
+/* 來源 */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.stat b{display:block;font-size:clamp(19px,5vw,23px);line-height:1.25;white-space:nowrap}
+.stat span{display:block;font-size:13px;color:var(--muted)}
+.fn{margin-top:16px;padding:12px 16px}
+.fn ol{margin:0;padding-left:1.8em;display:grid;gap:7px;font-size:13.5px;line-height:1.6}
+.fn li .lv{margin-right:4px}
+.fn a{color:var(--acc);word-break:break-all}
+.foot{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.7}
+
+/* 新增：先搞懂背景與 17 項產品舉例 */
+.subh{margin-top:22px;font-size:16.5px;line-height:1.4}
+.bg-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.bgc{padding:14px 16px;display:grid;gap:8px;align-content:start}
+.bgc h3{font-size:16px;line-height:1.4}
+.bgc p{font-size:14.5px;line-height:1.65}
+.bgc ul{margin:0;padding-left:1.2em;display:grid;gap:5px;font-size:14px;line-height:1.55}
+.myth{margin-top:14px;background:var(--tw-bg);border:1px solid var(--tw);border-radius:12px;padding:12px 16px;font-size:14.5px;line-height:1.65}
+.myth h3{font-size:15.5px;color:var(--tw);margin-bottom:4px}
+.myth ul{margin:4px 0 0;padding-left:1.25em;display:grid;gap:5px}
+
+.tbl-wrap{margin-top:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.ctbl,.ptbl{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.55}
+.ctbl{min-width:540px}
+.ptbl{min-width:760px}
+.ctbl th,.ctbl td,.ptbl th,.ptbl td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ctbl thead th,.ptbl thead th{background:var(--soft);font-size:13px;font-weight:700;white-space:nowrap}
+.ctbl tbody tr:last-child td,.ptbl tbody tr:last-child td{border-bottom:none}
+.ptbl th.num,.ptbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ptbl td.num b{font-size:14.5px}
+.ptbl tr.grp td{background:var(--soft);font-weight:700;font-size:13.5px;color:var(--ink);padding:7px 11px}
+.ptbl .code{display:block;font-size:12px;color:var(--muted);font-family:Consolas,"Cascadia Mono",monospace}
+.ptbl .subv{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
+.ptbl .hi{color:var(--tw)}
+.ptbl .ok{color:var(--ok)}
+.ptbl .bad{color:var(--bad)}
+
+.chain{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.chain li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;box-shadow:var(--shadow)}
+.chain li .step{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.chain li .num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;flex-shrink:0}
+.chain li.now-step{border:2px solid var(--tw);background:var(--tw-bg)}
+.chain li.now-step .num{background:var(--tw)}
+.chain li b{display:block;font-size:15px;line-height:1.4;margin-bottom:4px}
+.chain li .src{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:12px;color:var(--muted)}
+
+.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.gloss div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.6}
+.gloss b{display:block;font-size:14.5px;margin-bottom:2px}
+
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.fc{padding:12px 14px;border-top:4px solid var(--c)}
+.fc h3{font-size:15px;color:var(--c);line-height:1.35}
+.fc p{font-size:13.5px;line-height:1.6;margin-top:5px}
+.fc .eq{margin-top:6px;background:var(--soft);border-radius:8px;padding:6px 9px;font-size:13px;font-weight:700}
+.f-now{--c:var(--s-old)} .f-prop{--c:var(--tw)} .f-alt{--c:var(--bad)}
+
+.assume{margin-top:14px;background:var(--mid-bg);border:1px dashed var(--mid);border-radius:12px;padding:11px 15px;font-size:14px;line-height:1.65}
+.assume b{color:var(--ink)}
+
+.pchart{margin-top:16px;padding:14px 16px;display:grid;gap:14px}
+.pr{display:grid;grid-template-columns:168px minmax(0,1fr);gap:12px;align-items:center}
+.pr .pn{font-size:14px;font-weight:700;line-height:1.4}
+.pr .pn small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.pr .bars{display:grid;gap:5px}
+.pr .br{display:grid;grid-template-columns:56px minmax(0,1fr) 48px;gap:8px;align-items:center;font-size:12.5px}
+.pr .br .lb{color:var(--muted);text-align:right;white-space:nowrap}
+.pr .br .tr{height:16px;background:var(--soft);border-radius:5px;overflow:hidden;position:relative}
+.pr .br .tr i{display:block;height:100%;border-radius:5px}
+.pr .br .tr i.c-now{background:var(--s-old)}
+.pr .br .tr i.c-prop{background:var(--s-new)}
+.pr .br .tr i.c-alt{background:var(--bad)}
+.pr .br .tr i.c-zero{background:var(--ok);min-width:4px}
+.pr .br .val{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll-hint{font-size:12.5px;color:var(--muted);margin-top:12px}
+
+@media (max-width:900px){
+  .ladder{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}
+  .g3,.cnt,.bg-cards,.chain,.f3{grid-template-columns:minmax(0,1fr)}
+  .cl,.gloss{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .ladder{grid-template-columns:minmax(0,1fr);row-gap:14px}
+  .ladder li.now{margin-top:6px}
+  .rr{grid-template-columns:64px minmax(0,1fr) 96px;gap:8px}
+  .rr .nm{font-size:13.5px}
+  .rr .v{font-size:13px}
+  .sr{grid-template-columns:minmax(0,1fr) 52px;row-gap:4px}
+  .sr .nm{grid-column:1 / -1}
+  .pr{grid-template-columns:minmax(0,1fr);gap:6px}
+  .pr .br{grid-template-columns:50px minmax(0,1fr) 46px;gap:6px}
+  .tl::before{left:7px}
+  .tl li{grid-template-columns:minmax(0,1fr);gap:2px;padding:6px 0 6px 28px}
+  .tl li::before{left:2px}
+  .tl li.big::before{left:0}
+  .tl .d{text-align:left}
+  .vr{grid-template-columns:minmax(0,1fr)}
+  .nr{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+/* ===== 共用追加樣式（301 那篇沒有、之後每篇都用）。init_template.py 會把這個檔併進 template\head.html ===== */
+
+/* 長引文自己一行 */
+.qline{display:block;margin-top:6px;font-family:Consolas,"Cascadia Mono",monospace;font-size:12.5px;line-height:1.6;color:var(--muted);quotes:"\201c" "\201d"}
+
+/* --- v2 結構：首屏四問、跳轉按鈕、收合的來源等級／名詞速查／原文 --- */
+.four{margin-top:14px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.four h2{font-size:17px}
+.four dl{margin:8px 0 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 12px}
+.four dt{font-size:13.5px;font-weight:800;color:var(--acc);padding-top:1px}
+.four dd{margin:0;font-size:15.5px;line-height:1.65}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.jump a{flex:1 1 220px;display:block;text-decoration:none;font-size:14.5px;font-weight:700;color:var(--acc);background:var(--acc-bg);border:1px solid var(--acc);border-radius:10px;padding:9px 12px}
+.legend-pop,.gloss-pop{margin-top:12px;font-size:13.5px}
+.legend-pop summary,.gloss-pop summary{cursor:pointer;color:var(--acc);font-weight:700}
+.legend-pop>div,.legend-pop>ul,.gloss-pop>dl{margin:8px 0 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.legend-pop>div,.legend-pop>ul{display:grid;gap:6px;list-style:none}
+.gloss-pop dl{display:grid;gap:6px}
+.gloss-pop dt{font-weight:700}
+.gloss-pop dd{margin:0 0 4px;color:var(--muted)}
+.oq{margin:6px 0 2px;font-size:13px}
+.oq summary{cursor:pointer;color:var(--muted);font-weight:600}
+.oq q{display:block;margin-top:6px;padding:8px 12px;background:var(--soft);border-left:3px solid var(--acc);border-radius:6px;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.6;color:var(--ink);quotes:"\201c" "\201d"}
+
+/* --- v3 圖像元件（2026-12-01）。顏色語意固定：綠＝准或已確認、黃＝附條件或延後、紅＝駁回或沒准、灰＝不在權限或媒體說法、藍＝中性數字 --- */
+
+/* 1 首屏：三個大數字＋進度條 */
+.hero3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.hero3 div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow)}
+.hero3 b{display:block;font-size:clamp(19px,5.6vw,28px);line-height:1.2}
+.hero3 span{display:block;font-size:12.5px;color:var(--muted);line-height:1.45}
+.hero3 .ok b{color:var(--ok)} .hero3 .mid b{color:var(--mid)} .hero3 .bad b{color:var(--bad)} .hero3 .num b{color:var(--acc)}
+.steps{display:flex;gap:4px;margin:10px 0 0;padding:0;list-style:none}
+.steps li{flex:1 1 0;min-width:0;font-size:11.5px;line-height:1.35;text-align:center;padding:6px 3px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.steps li b{display:block;font-size:12.5px}
+.steps li.done{background:var(--ok-bg);color:var(--ok)}
+.steps li.now{background:var(--tw);color:var(--card)}
+
+/* 2 範圍帶：把一段範圍（高度、金額、稅率區間）照比例切成幾段 */
+.band{margin-top:14px;padding:16px 16px 14px}
+.band .rowlab{font-size:13px;font-weight:700;margin:10px 0 4px}
+.band .rowlab:first-child{margin-top:0}
+.band .track{position:relative;display:flex;height:30px;border-radius:7px;overflow:hidden;background:var(--soft)}
+.band .seg{height:100%}
+.seg.ok{background:var(--ok)} .seg.mid{background:var(--mid)} .seg.bad{background:var(--bad)} .seg.ask{background:var(--b-add)} .seg.num{background:var(--b-net)}
+.seg.no{background:repeating-linear-gradient(45deg,var(--b-oth) 0 6px,transparent 6px 12px)}
+.band .ticks{position:relative;height:34px;font-size:11.5px;color:var(--muted)}
+.band .ticks span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
+.band .ticks span.low{top:17px}
+.band .ticks span:first-child{transform:none}
+.band .ticks span:last-child{transform:translateX(-100%)}
+.keyl{display:grid;gap:5px;margin-top:10px;font-size:13.5px}
+.keyl span{display:flex;gap:8px;align-items:baseline}
+.keyl i{flex:0 0 14px;height:12px;border-radius:3px;display:inline-block;transform:translateY(1px)}
+
+/* 3 單位圖：一格代表固定數量，量級差很多時用（橫條會細到看不見） */
+.units{margin-top:14px;padding:14px 16px;display:grid;gap:12px}
+.urow{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:start}
+.urow .nm{font-size:13.5px;font-weight:700;line-height:1.4}
+.urow .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:2px;max-width:560px}
+.cells i{aspect-ratio:1;border-radius:2px;background:var(--b-net)}
+.cells.plan i{background:var(--b-add)}
+.cells.real i{background:var(--b-oth)}
+.cells i.half{background:linear-gradient(90deg,var(--b-net) 50%,var(--soft) 50%)}
+.cells.plan i.half{background:linear-gradient(90deg,var(--b-add) 50%,var(--soft) 50%)}
+.cells.real i.half{background:linear-gradient(90deg,var(--b-oth) 50%,var(--soft) 50%)}
+
+/* 4 階梯圖＋時間尺：幾個期限各要做到多少、彼此隔多久 */
+.ms{margin-top:14px;padding:16px}
+.ms .bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;align-items:end;height:150px;border-bottom:2px solid var(--line)}
+.ms .bars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.ms .bars b{font-size:14px;margin-bottom:3px}
+.ms .bars i{display:block;background:var(--b-net);border-radius:6px 6px 0 0;min-height:4px}
+.ms .lab{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;text-align:center;font-size:12.5px;margin-top:6px}
+.ms .lab small{display:block;color:var(--muted);font-size:11.5px}
+.ruler{display:flex;margin-top:14px;font-size:11.5px;color:var(--muted);text-align:center}
+.ruler span{border-top:4px solid var(--b-add);padding-top:4px;min-width:0}
+.ruler span.wait{border-top-color:var(--mid)}
+
+/* 5 裁決列：一列一個爭點，中間的色塊是結果 */
+.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)} .chip.mid{background:var(--mid-bg);color:var(--mid)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)} .chip.out{background:var(--soft);color:var(--muted)}
+.rul{display:grid;gap:8px;margin-top:14px}
+.rul .r{display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(0,1.6fr);gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.rul .r .chip{justify-self:start}
+.rul .issue{font-size:14.5px;font-weight:700;line-height:1.4}
+.rul .issue small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.rul .why{font-size:13.5px;line-height:1.5;color:var(--muted)}
+
+/* 6 來源強度條：這篇有多少靠官方原文 */
+.srcbar{margin-top:14px;padding:14px 16px}
+.srcbar .track{display:flex;height:26px;border-radius:7px;overflow:hidden}
+.srcbar .track i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:var(--card);min-width:0;white-space:nowrap;overflow:hidden}
+.srcbar .track i.a{background:var(--ok)} .srcbar .track i.b{background:var(--acc)} .srcbar .track i.u{background:var(--tw)} .srcbar .track i.c{background:var(--mid)}
+
+@media (max-width:640px){
+  .four dl{grid-template-columns:minmax(0,1fr);gap:2px}
+  .four dd{margin-bottom:8px}
+  .hero3{grid-template-columns:minmax(0,1fr)}
+  .hero3 div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center}
+  .hero3 b{font-size:20px;line-height:1.25}
+  .steps li{font-size:10.5px}
+  .steps li b{font-size:11.5px}
+  .urow{grid-template-columns:minmax(0,1fr);gap:4px}
+  .rul .r{grid-template-columns:minmax(0,1fr);gap:4px}
+}
+
+/* 相關議題（2026-12-06）：文末延伸問題，像 Perplexity；related.md 由 assemble_page.py 放進第 6 節最後 */
+.related{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 4px;box-shadow:var(--shadow)}
+.related h3{font-size:15.5px;margin:0}
+.related h3 small{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:2px}
+.related ol{list-style:none;margin:8px 0 0;padding:0}
+.related li{position:relative;border-top:1px solid var(--line);padding:9px 56px 9px 0}
+.related li::after{content:"\5F85\89E3\6790";position:absolute;right:0;top:11px;font-size:11.5px;line-height:1.4;padding:1px 6px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.related li.done::after{content:"\2192";background:none;font-size:16px;top:8px;font-weight:700;color:var(--tw)}
+.related .rq{display:block;font-weight:600;line-height:1.5}
+.related .rw{display:block;font-size:13px;line-height:1.5;color:var(--muted);margin-top:2px}
+.related li.done a{display:block;color:inherit;text-decoration:none}
+.related li.done .rq{color:var(--tw)}
+/* 本篇追加 */
+/* 本文使用既有元件，無新增樣式。 */
+.backlink{margin:0 0 8px;font-size:14px}.backlink a{color:var(--acc);text-decoration:none}.backlink a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="backlink"><a href="../../category.html?cat=news-analysis">← 新聞解析</a></p>
+  <p class="kicker">新聞解析｜資料截至 2026-12-10 14:12（台灣時間）</p>
+  <h1>預測市場受壓：限制已落地，仍要分清地點、商品與年齡</h1>
+  <div class="hero3" role="img" aria-label="2026 年 12 月 9 日猶他州 Google 廣告禁令生效；12 月 14 日紐約市聽證排定；Polymarket US 猶他州 3 類合約限減倉">
+    <div class="bad"><b>12/9</b><span>猶他州廣告禁令生效<br>Google 政策<sup><a href="#fn1">1</a></sup></span></div>
+    <div class="mid"><b>12/14</b><span>紐約市聽證排定<br>尚未舉行<sup><a href="#fn3">3</a></sup></span></div>
+    <div class="num"><b>3 類</b><span>Polymarket US 猶他州合約限減倉<sup><a href="#fn2">2</a></sup></span></div>
+  </div>
+  <ol class="steps" aria-label="紐約市議會程序：11 月 24 日公布調查，12 月 7 日公布提案，現在為 12 月 9 日業者同意作證，12 月 14 日排定聽證，表決及生效日期未定">
+    <li class="done"><b>調查公布</b>11/24<sup><a href="#fn4">4</a></sup></li>
+    <li class="done"><b>提案公布</b>12/7<sup><a href="#fn5">5</a></sup></li>
+    <li class="now"><b>同意作證</b>12/9<sup><a href="#fn3">3</a></sup></li>
+    <li><b>聽證排定</b>12/14<sup><a href="#fn3">3</a></sup></li>
+    <li><b>表決／生效</b>日期未定<sup><a href="#fn5">5</a></sup></li>
+  </ol>
+  <div class="four">
+    <h2>先看結論</h2>
+    <dl>
+      <dt>之前已經知道的</dt><dd>平台已公布猶他州 3 類合約限制；市議會調查涵蓋 Kalshi 約 48.4 萬個紐約市帳戶，不能外推全美。<sup><a href="#fn2">2</a><a href="#fn4">4</a></sup></dd>
+      <dt>這次新增的</dt><dd>12/9 Google 猶他州廣告禁令生效；紐約市議會確認 5 家業者同意作證，仍未完成聽證。<sup><a href="#fn1">1</a><a href="#fn3">3</a></sup></dd>
+      <dt>還沒定的</dt><dd>州外及其他類合約依平台文件仍可交易；要說限制擴大，須有新增地域、商品的規則或法院命令，市議會提案也還待表決。<sup><a href="#fn2">2</a><a href="#fn7">7</a><a href="#fn5">5</a></sup></dd>
+      <dt>下一個驗證點</dt><dd>12/14 看市議會證詞與完整提案；再追 2027-01-02 平台規則通知、1/8 州法院後續命令，核對限制是否真的改變。<sup><a href="#fn3">3</a><a href="#fn2">2</a><a href="#fn7">7</a></sup></dd>
+    </dl>
+  </div>
+  <nav class="jump"><a href="#s1">看現在限制了什麼 ↓</a><a href="#s2">看融資報導與公司回應 ↓</a><a href="#s6">看哪些文件會改變判斷 ↓</a></nav>
+  <nav class="toc"><a href="#s1">原文範圍</a><a href="#s2">快訊對照</a><a href="#s3">量級與日期</a><a href="#s4">各方說法</a><a href="#s5">台灣範圍</a><a href="#s6">後續檢核</a></nav>
+  <details class="legend-pop"><summary>ⓘ 來源等級說明</summary><ul>
+    <li><span class="lv lvA">A</span>當事機關、法院或公司原文；代表可核對出處，不代表所有主張已獲裁判支持。</li>
+    <li><span class="lv lvB">B</span>一般指兩個以上獨立來源一致；本文公司發言人經路透轉述的回應依本篇分級列 B，另標單方說法。</li>
+    <li><span class="lv lvC">C</span>單一媒體報導或轉述；多家重述同一篇報導不算獨立確認。</li>
+    <li><span class="lv lvU">單方說法</span>標示誰提出主張，與來源身分分開判讀。</li>
+    <li><span class="rj">研究者推算</span>本文依數字換算圖寬或時區，算式另列說明。</li>
+  </ul></details>
+</header>
+
+<section id="s1">
+  <h2 class="sec">1　限制已有文件可查，適用範圍卻不相同</h2>
+  <p class="take">這則新聞需要持續核對，因為廣告政策、平台交易規則與法院命令已經寫出具體限制；目前能確認的仍集中在特定地點、商品及年齡。把它們合併成「全美預測市場關閉」，會抹掉文件最重要的條件。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn7">7</a></sup></p>
+  <div class="g3">
+    <div class="card gc gno"><h3>Google：禁止在猶他州投放廣告</h3><p class="sub">平台廣告政策｜已公告生效</p><ul>
+      <li>12/9 起，猶他州的預測市場及相關產品廣告遭禁；這份更新管的是廣告投放，沒有下令關閉交易帳戶。<sup><a href="#fn1">1</a></sup></li>
+      <li>現行核准地點是美國、排除康乃狄克、密西根、內華達、紐約、俄亥俄與猶他共 6 州；不能把現有名單全部寫成 12/9 新增。<sup><a href="#fn6">6</a><a href="#fn1">1</a></sup></li>
+      <li>廣告帳戶須另獲 Google 認證與核准，並符合投放地法規；聯邦登記身分不能代替廣告許可。<sup><a href="#fn6">6</a></sup></li>
+    </ul></div>
+    <div class="card gc g232"><h3>Polymarket US：州內 3 類合約限減倉</h3><p class="sub">公司臨時規則｜已提交文件</p><ul>
+      <li>依登入 IP 位址辨識位於猶他州的參與者；受限商品是體育、娛樂與文化、政治合約。<sup><a href="#fn2">2</a></sup></li>
+      <li>只能減少或結束既有部位，不能新增或擴大部位；細項見下表。這是美國平台的州內規則。<sup><a href="#fn2">2</a></sup></li>
+      <li>文件列最晚於 12/2 美東 19:00 生效，期限至 2027-01-02，但可延長、修改或提前終止。<sup><a href="#fn2">2</a></sup></li>
+    </ul></div>
+    <div class="card gc g232"><h3>紐約市議會：3 項提案待審</h3><p class="sub">地方立法程序｜尚未通過</p><ul>
+      <li>廣告揭露提案針對體育、流行文化及選舉相關交易廣告，擬由消費者與勞工保護局執法，並設私人訴權。<sup><a href="#fn5">5</a></sup></li>
+      <li>另擬要求衛生與心理衛生局連續 3 年各辦一次教育宣導，以及研究不同社群與人口群體所受影響。<sup><a href="#fn5">5</a></sup></li>
+      <li>12/14 是消費者與勞工保護、監督與調查、心理健康與物質使用 3 個委員會的聯合監督聽證；聽證並非表決或生效。<sup><a href="#fn4">4</a><a href="#fn5">5</a></sup></li>
+    </ul></div>
+  </div>
+  <details class="oq"><summary>原文：Google 12 月政策更新，公告第二段</summary><q>Consequently, advertising of prediction markets and related products in Utah is prohibited effective December 9, 2026.</q><sup><a href="#fn1">1</a></sup></details>
+  <details class="oq"><summary>原文：Polymarket US PMX-2026-77，第 3 頁第 1 項</summary><q>Such participants may submit only orders that reduce or close an existing position in a Restricted Contract and may not open new positions or increase existing positions in Restricted Contracts.</q><sup><a href="#fn2">2</a></sup></details>
+  <h3 class="subh">開戶、出入金與新增部位，要分開看</h3>
+  <div class="tbl-wrap"><table class="ctbl"><thead><tr><th>操作項目</th><th>該臨時規則怎麼處理</th><th>原文位置</th></tr></thead><tbody>
+    <tr><td>新增或擴大受限合約部位</td><td>猶他州參與者不得新增或加碼；會新增或加碼的未成交委託須取消。<sup><a href="#fn2">2</a></sup></td><td>第 3 頁，第 1、3 項</td></tr>
+    <tr><td>既有部位與減倉</td><td>可減倉或平倉；不要求取消、強制平倉，未平部位按合約條款結算。<sup><a href="#fn2">2</a></sup></td><td>第 3 頁，第 1、4 項</td></tr>
+    <tr><td>開戶、入金、出金</td><td>該規則不限制這些操作；能開戶或入金，不等於能新增受限部位。<sup><a href="#fn2">2</a></sup></td><td>第 3 頁，第 5 項</td></tr>
+    <tr><td>其他商品、州外參與者</td><td>猶他州參與者可交易其他合約；不在猶他州的參與者依該文件不受這項限制。<sup><a href="#fn2">2</a></sup></td><td>第 3 頁，第 5 項</td></tr>
+    <tr><td>向 CFTC 提交規則</td><td>公司自行認證規則合規並通知主管機關；提交不等於 CFTC 已審查核准。<sup><a href="#fn2">2</a></sup></td><td>第 1、4 頁</td></tr>
+  </tbody></table></div>
+  <p class="note">本文核對的是已公布規則，沒有實測帳戶介面或清算結果。文件同時寫「30 個日曆日」與「至 2027-01-02」，本文保留原日期，不自行重算成必然解除日。<sup><a href="#fn2">2</a></sup></p>
+  <h3 class="subh">法院已有部分命令；聯邦規則則還沒生效</h3>
+  <p class="take">另一路是紐約州法院：12/1 已限制 Kalshi 向位於紐約、未滿 21 歲者提供或執行體育事件合約交易，且只向後適用。這是州法院已下的部分臨時限制令，與紐約市議會待審的廣告提案不同。<sup><a href="#fn7">7</a></sup></p>
+  <p class="take">美國商品期貨交易委員會（CFTC）的公共利益審查終局規則，12/9 正式刊登、2027-02-08 生效，建立判斷特定事件合約是否違反公共利益的架構。這既不是所有合約獲准，也不是所有合約遭禁；被認定違反公共利益的合約，才不得在其登記機構掛牌或接受清算。<sup><a href="#fn8">8</a><a href="#fn9">9</a></sup></p>
+  <details class="oq"><summary>原文：91 FR 80646，DATES 生效日期段</summary><q>DATES: The final rule is effective February 8, 2027.</q><sup><a href="#fn8">8</a></sup></details>
+  <details class="gloss-pop"><summary>名詞速查</summary><dl>
+    <dt>預測市場／事件合約</dt><dd>交易標的與某件事是否發生或結果有關；本文討論的是文件列出的合約與監管程序。<sup><a href="#fn8">8</a></sup></dd>
+    <dt>部位、減倉、平倉</dt><dd>部位是尚持有的合約；減倉是減少持有，平倉是結束持有。只能減倉不等於不能退出。<sup><a href="#fn2">2</a></sup></dd>
+    <dt>自我認證提交</dt><dd>平台向 CFTC 聲明規則符合規範，不等於主管機關已逐項核准。<sup><a href="#fn2">2</a></sup></dd>
+    <dt>臨時限制令（TRO）</dt><dd>法院在案件進行中處理暫時救濟；聲請獲准或遭駁回，都要看命令範圍，不能直接當成全案終局結果。<sup><a href="#fn7">7</a><a href="#fn18">18</a></sup></dd>
+    <dt>私人訴權</dt><dd>讓私人也能提起訴訟的權利；紐約市廣告揭露提案把它列為執行途徑之一。<sup><a href="#fn5">5</a></sup></dd>
+  </dl></details>
+</section>
+
+<section id="s2">
+  <h2 class="sec">2　融資受阻仍是媒體報導，承諾也不等於到帳</h2>
+  <p class="take">融資消息、聽證排程與廣告禁令可以並列觀察；目前材料沒有文件證明其中一件造成另一件。以下快訊來自新浪，須逐項對照原始文件與更新回應。<sup><a href="#fn10">10</a><a href="#fn13">13</a><a href="#fn3">3</a><a href="#fn1">1</a></sup></p>
+  <div class="vs">
+    <div class="vr"><div class="h">Polymarket「10 億美元融資遇阻」<small>新浪 12/10 快訊，標題意譯<sup><a href="#fn10">10</a></sup></small></div><div class="o"><small>須補消息源與公司回應</small>約 10 億美元是報導中的募資目標；受阻消息源自《金融時報》（FT）引述知情人士，經 CoinDesk、較長的新浪稿轉述。路透更新稿則引述公司發言人稱「已募資本加承諾超過目標」；兩者不能改寫成融資已失敗，或現金已全數到帳。<sup><a href="#fn11">11</a><a href="#fn12">12</a><a href="#fn13">13</a></sup></div></div>
+    <div class="vr"><div class="h">Kalshi、Polymarket、Coinbase 將於 12/14 作證<small>新浪 12/9 快訊，意譯<sup><a href="#fn14">14</a></sup></small></div><div class="o"><small>官方名單更長，程序仍未完成</small>市議會 12/9 公告是 5 家業者同意由高階主管宣誓作證，包括這 3 家。聽證仍排定於 12/14，不能寫成已作證或已有處罰。<sup><a href="#fn3">3</a></sup></div></div>
+    <div class="vr"><div class="h">Google 猶他州廣告禁令「12 月起生效」<small>新浪 12/10 快訊，意譯<sup><a href="#fn15">15</a></sup></small></div><div class="o"><small>官方給了精確日期</small>更新明訂 2026-12-09 生效，限猶他州的預測市場及相關產品廣告；公告沒有列時刻，不換算成台灣某一鐘點。<sup><a href="#fn1">1</a></sup></div></div>
+    <div class="vr"><div class="h">Cboe 執行長稱事件合約業務至關重要<small>新浪 12/9 快訊，意譯<sup><a href="#fn16">16</a></sup></small></div><div class="o"><small>沒有取得官方逐字稿</small>這句僅能保留為快訊所述立場，不能推導營收或全部商品獲准；可直接核對的公司文件是 11/24 企業指標商品上市公告，見<a href="#s4">各方說法</a>。<sup><a href="#fn16">16</a><a href="#fn21">21</a></sup></div></div>
+  </div>
+  <p class="note">FT 原始全文因存取／訂閱限制未取得，匿名消息的身分及細節無法直接核實；多篇轉述仍是同一消息源。另有媒體轉述 FT 稱部分承諾不具約束力，因此目標、已募資本、承諾與正式交割金額須分列，不能互換。<sup><a href="#fn11">11</a><a href="#fn24">24</a></sup></p>
+</section>
+
+<section id="s3">
+  <h2 class="sec">3　年輕帳戶的損失較集中，數據範圍只到紐約市單一平台</h2>
+  <p class="take">市議會公布的 Kalshi 資料顯示，18～20 歲族群的損失占比高於帳戶占比。這讓年齡與行銷揭露成為具體審查題目，但數字本身不能證明廣告造成損失。<sup><a href="#fn4">4</a><a href="#fn5">5</a></sup></p>
+  <h3 class="subh">18～20 歲：帳戶占 10.5%，淨交易損失占 17%</h3>
+  <div class="card rates" role="img" aria-label="Kalshi 紐約市 18 至 20 歲族群：2026 年 11 月 1 日帳戶占比 10.5%；2026 年 1 月 1 日至 11 月 1 日淨交易損失占比 17%；兩者分母不同">
+    <div class="rr"><div class="nm">帳戶占比</div><div class="tr"><i class="add" style="width:61.76%"></i></div><div class="v"><b>10.5%</b><small>11/1 時點</small></div></div>
+    <div class="rr"><div class="nm">損失占比</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>17%</b><small>1/1～11/1 累計</small></div></div>
+  </div>
+  <p class="note">來源為市議會初步調查所引平台提供資料。圖寬以 17 為最大值：10.5÷17×100＝61.76%；17÷17×100＝100%。長條呈現不同分母的占比，並非整體帳戶或損失的百分之百。<span class="rj">研究者推算</span><sup><a href="#fn4">4</a></sup></p>
+  <p class="take">截至 2026-11-01，與紐約市地址相關的個人帳戶約 48.4 萬個，其中約 5.1 萬個屬 18～20 歲，占約 10.5%。這是帳戶數，不是不重複自然人數，也不是全美或所有平台的使用者總數。<sup><a href="#fn4">4</a></sup></p>
+  <h3 class="subh">損失合計 52.5 百萬美元，已包含年輕族群的 8.9 百萬</h3>
+  <div class="card rates" role="img" aria-label="2026 年 1 月 1 日至 11 月 1 日，Kalshi 紐約市個人使用者淨交易損失合計約 52.5 百萬美元，其中 18 至 20 歲約 8.9 百萬美元；不能相加">
+    <div class="rr"><div class="nm">合計</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>52.5</b><small>百萬美元</small></div></div>
+    <div class="rr"><div class="nm">其中<br>18～20 歲</div><div class="tr"><i class="add" style="width:16.95%"></i></div><div class="v"><b>8.9</b><small>百萬美元</small></div></div>
+  </div>
+  <p class="note">兩列期間均為 2026-01-01 至 11/01；下列是上列的一部分。圖寬為 52.5÷52.5×100＝100%、8.9÷52.5×100＝16.95%，僅供繪圖；官方損失占比仍採約 17%。<span class="rj">研究者推算</span><sup><a href="#fn4">4</a></sup></p>
+  <p class="take">同一調查稱，這段期間紐約市個人使用者淨交易損失合計約 5,250 萬美元，其中 18～20 歲約 890 萬美元，占約 17%。這是使用者的合計淨交易損失，不能當成平台自有損失、產業總損失或每筆交易輸錢機率。<sup><a href="#fn4">4</a></sup></p>
+  <p class="note">10.5% 的分母是某一時點的帳戶；17% 的分母是一段期間的淨交易損失，日期型態也不同。本文只呈現損失集中度，不用兩者差額估算額外虧損機率，也不據此認定廣告與虧損的因果。<sup><a href="#fn4">4</a></sup></p>
+  <h3 class="subh">完整時間線：規則、訴訟與聽證各走各的程序</h3>
+  <ol class="tl" role="img" aria-label="程序時間線：2025 年 5 月 7 日州法生效；2026 年 10 月 19 日聯邦提案、10 月 26 日提告、11 月 12 日合併案件、11 月 24 日市議會調查等、11 月 26 日平台提交；12 月 1 日紐約州部分限制令、12 月 2 日平台最晚生效、12 月 4 日聯邦法院駁回、12 月 7 日市議會提案、12 月 9 日廣告禁令等；未來 12 月 14 日聽證、2027 年 1 月 2 日平台期限、1 月 8 日州法院聽審、2 月 8 日聯邦規則生效">
+    <li class="us"><div class="d">2025-05-07</div><div class="e">猶他州網路賭博推廣條文生效；不能僅據這個條文就替全部事件合約作終局定性。<sup><a href="#fn19">19</a></sup></div></li>
+    <li class="us"><div class="d">2026-10-19</div><div class="e">CFTC 刊登擴充 swap 定義的提案，意見截止日為 11/18；本文未取得後續定稿。<sup><a href="#fn22">22</a></sup></div></li>
+    <li class="us"><div class="d">10/26～10/27</div><div class="e">CFTC 與美國政府 10/26 提告猶他州，CFTC 10/27 公告聯邦專屬管轄主張。<sup><a href="#fn20">20</a><a href="#fn17">17</a></sup></div></li>
+    <li class="us"><div class="d">11/12</div><div class="e">猶他州聯邦法院合併相關案件，由 2:26-cv-01055 繼續；這是程序合併。<sup><a href="#fn20">20</a></sup></div></li>
+    <li class="us"><div class="d">11/24</div><div class="e">市議會公布初步調查；Cboe 公告企業指標商品上市。猶他州同日撤銷 Kalshi 刑事指控，由後來法院命令確認。<sup><a href="#fn4">4</a><a href="#fn21">21</a><a href="#fn18">18</a></sup></div></li>
+    <li class="us"><div class="d">11/26</div><div class="e">Polymarket US 提交 PMX-2026-77 臨時規則。<sup><a href="#fn2">2</a></sup></div></li>
+    <li class="us"><div class="d">12/1</div><div class="e">紐約州法院作成未滿 21 歲、位於紐約者體育合約的部分限制令。<sup><a href="#fn7">7</a></sup></div></li>
+    <li class="us"><div class="d">12/2<small>最晚美東 19:00</small></div><div class="e">平台規則所列猶他州 3 類合約限減倉最晚生效時刻；換算台灣為 12/3 08:00。<span class="rj">研究者推算</span><sup><a href="#fn2">2</a></sup></div></li>
+    <li class="us"><div class="d">12/4</div><div class="e">猶他州聯邦法院駁回 CFTC 的 TRO 聲請；同日 CFTC 另公告公共利益審查終局規則，屬不同程序。<sup><a href="#fn18">18</a><a href="#fn9">9</a></sup></div></li>
+    <li class="us"><div class="d">12/7</div><div class="e">紐約市議會公布廣告揭露、教育宣導與影響研究 3 項提案。<sup><a href="#fn5">5</a></sup></div></li>
+    <li class="us big"><div class="d">12/9</div><div class="e">Google 猶他州廣告禁令生效；市議會公布業者同意作證；聯邦公共利益規則正式刊登。三者並非同一決定。<sup><a href="#fn1">1</a><a href="#fn3">3</a><a href="#fn8">8</a></sup></div></li>
+    <li class="us fut"><div class="d">12/14<small>排定，尚未舉行</small></div><div class="e">紐約市議會聯合監督聽證與提案審查。<sup><a href="#fn3">3</a><a href="#fn5">5</a></sup></div></li>
+    <li class="us fut"><div class="d">2027-01-02<small>文件期限，可變</small></div><div class="e">平台臨時規則所列期限；是否延長、修改或終止，須看通知。<sup><a href="#fn2">2</a></sup></div></li>
+    <li class="us fut"><div class="d">2027-01-08<small>法院排定</small></div><div class="e">紐約州法院聽審，適用地域等問題待兩造書狀及後續命令。<sup><a href="#fn7">7</a></sup></div></li>
+    <li class="us fut"><div class="d">2027-02-08<small>正式規則明訂</small></div><div class="e">CFTC 公共利益審查終局規則生效。<sup><a href="#fn8">8</a></sup></div></li>
+  </ol>
+  <p class="note">日期依各機關文件，等距排列只表先後，不代表相隔天數。除平台明列美東時刻可加 13 小時換算外，其餘保留機關或法院當地日期；未確認紐約市聽證的官方時刻。<sup><a href="#fn2">2</a><a href="#fn3">3</a></sup></p>
+  <h3 class="subh">期限表：未來日期的法律性質不同</h3>
+  <div class="tbl-wrap"><table class="ctbl"><thead><tr><th>程序</th><th>下一日期與狀態</th><th>決定者／驗證文件</th></tr></thead><tbody>
+    <tr><td>紐約市廣告監督與提案</td><td>2026-12-14 排定聽證；表決、生效日未定。</td><td>市議會；正式議程、證詞、提案與通過紀錄。<sup><a href="#fn3">3</a><a href="#fn5">5</a></sup></td></tr>
+    <tr><td>猶他州平台臨時規則</td><td>2027-01-02 為文件列示期限，可變動。</td><td>Polymarket US；終止、修改、延長通知。<sup><a href="#fn2">2</a></sup></td></tr>
+    <tr><td>紐約州訴訟</td><td>2027-01-08 排定聽審，非預定判決結果。</td><td>州法院；453272/2026 後續命令。<sup><a href="#fn7">7</a></sup></td></tr>
+    <tr><td>聯邦公共利益審查</td><td>2027-02-08 終局規則生效。</td><td>CFTC；91 FR 80646 與個別合約處理文件。<sup><a href="#fn8">8</a></sup></td></tr>
+  </tbody></table></div>
+  <p class="note">另須區分：10/19 的 swap 定義文件仍是提案；11/23 的資料申報終局規則又是另一套要求，其中部分條款遵循日為正式刊登後 60 日與 2027-07-26 兩者較晚者，不能套用公共利益規則的 2/8 日期。<sup><a href="#fn22">22</a><a href="#fn23">23</a></sup></p>
+</section>
+
+<section id="s4">
+  <h2 class="sec">4　CFTC 主張聯邦專屬管轄，法院仍未給它所求的暫時救濟</h2>
+  <p class="take">聯邦主管機關表態，並不會自動消除州內限制。猶他州聯邦法院 12/4 駁回的是 CFTC 請求暫時阻止州執法的聲請，並非全美所有合約的終局裁判。<sup><a href="#fn17">17</a><a href="#fn18">18</a></sup></p>
+  <div class="cl">
+    <div class="card cc"><div class="top"><span class="lv lvB">B</span><span class="lv lvU">單方說法</span></div><h3 class="subh">公司：資本加承諾超過目標</h3><p>Polymarket 發言人經路透轉述，使用的口徑包含 <q>capital already raised, together with commitments</q>。<sup><a href="#fn13">13</a></sup></p><p class="chk">核對：這項回應限制了僅憑「受阻」就宣告募資失敗的解讀；仍未提供本文可核對的正式交割金額。完整對照見<a href="#s2">第 2 節</a>。<sup><a href="#fn13">13</a></sup></p></div>
+    <div class="card cc"><div class="top"><span class="lv lvA">A</span><span class="lv lvU">議會主張</span></div><h3 class="subh">市議會：用調查推動揭露與消保</h3><p>議會以初步調查質疑對年輕族群的行銷手法，並提出 3 項措施；「誤導」「掠奪性」是議會的評價。<sup><a href="#fn4">4</a><a href="#fn5">5</a></sup></p><p class="chk">核對：有調查及提案公告，但不能把議會指控改成法院已認定，也不能把聽證排程改成法律已通過。<sup><a href="#fn3">3</a><a href="#fn5">5</a></sup></p></div>
+    <div class="card cc"><div class="top"><span class="lv lvA">A</span><span class="lv lvU">訴訟立場</span></div><h3 class="subh">CFTC：要捍衛專屬管轄</h3><p>CFTC 10/27 公告提告猶他州，主張州法不應阻礙其登記市場，並強調 <q>exclusive jurisdiction</q>。<sup><a href="#fn17">17</a></sup></p><p class="chk">核對：這是提告機關的法律立場；是否取得救濟，要對照法院命令，不能把宣示當成勝訴。<sup><a href="#fn17">17</a><a href="#fn18">18</a></sup></p></div>
+    <div class="card cc"><div class="top"><span class="lv lvA">A</span></div><h3 class="subh">猶他州聯邦法院：TRO 聲請遭駁回</h3><p>12/4 命令認為 CFTC 未證明勝訴可能性，因而未滿足暫時救濟要求，結論為 <q>the court denies the Motion.</q><sup><a href="#fn18">18</a></sup></p><p class="chk">核對：法院在這個程序未接受 CFTC 所求；命令不是全案終局判決。文件第 1 頁註 2 另記載，州方已於 11/24 撤銷 Kalshi 刑事指控。<sup><a href="#fn18">18</a></sup></p></div>
+    <div class="card cc"><div class="top"><span class="lv lvA">A</span><span class="lv lvU">公司規則與立場</span></div><h3 class="subh">Polymarket US：保留主張，同時限制州內交易</h3><p>公司文件維持聯邦專屬管轄立場，稱提交不構成承認猶他州法適用；營運上仍採<a href="#s1">第 1 節所列的局部限制</a>。<sup><a href="#fn2">2</a></sup></p><p class="chk">核對：文件對官司的敘述截至 11/26；其中「尚未裁定」已由 12/4 駁回命令更新，不沿用為現在狀態。<sup><a href="#fn2">2</a><a href="#fn18">18</a></sup></p></div>
+    <div class="card cc"><div class="top"><span class="lv lvA">A</span></div><h3 class="subh">紐約州法院：命令範圍刻意收窄</h3><p>12/1 命令限紐約境內、未滿 21 歲者的體育合約，法院未在兩造充分辯論前給更廣的地域救濟。<sup><a href="#fn7">7</a></sup></p><p class="chk">核對：法院仍保留檢方聲請更廣救濟與 Kalshi 否認從事無照賭博的權利；局部命令是目前範圍，不保證日後不變。<sup><a href="#fn7">7</a></sup></p></div>
+    <div class="card cc"><div class="top"><span class="lv lvA">A</span></div><h3 class="subh">Cboe：另一類商品仍然上市</h3><p>11/24 公司公告，涵蓋 23 家企業的關鍵績效指標二元選擇權已可交易，掛牌於其證券交易所。<sup><a href="#fn21">21</a></sup></p><p class="chk">核對：這走證券選擇權路徑，可反駁所有事件型商品都已停止的說法；不能拿它當 CFTC 核准體育或選舉合約的證據。<sup><a href="#fn21">21</a></sup></p></div>
+  </div>
+  <details class="oq"><summary>原文：猶他州聯邦法院 ECF 32，第 1 頁，駁回理由</summary><q>Because the Commission does not meet its burden establishing the elements required to obtain a Temporary Restraining Order (TRO), the court denies the Motion.</q><sup><a href="#fn18">18</a></sup></details>
+  <details class="oq"><summary>原文：紐約州法院 NYSCEF 104，第 1 頁，適用範圍段</summary><q>This means the order applies only: (1) to users who are located in New York and (2) on a prospective basis only.</q><sup><a href="#fn7">7</a></sup></details>
+  <p class="note">州法本身將故意向州內個人提供或提議提供網路賭博列為網路賭博推廣；特定合約是否受該法拘束，仍須看相關訴訟。以上各卡分屬公司回應、地方立法、州法院與聯邦法院程序，不能拼成同一機關的一次裁決。<sup><a href="#fn19">19</a><a href="#fn18">18</a><a href="#fn7">7</a><a href="#fn5">5</a></sup></p>
+</section>
+
+<section id="s5">
+  <h2 class="sec">5　台灣可比較廣告與消保制度，尚無直接損失數字</h2>
+  <p class="take">對台灣讀者，材料能提供的是以美國為目標市場的廣告投放條件、跨境平台法遵與消保政策比較；本文未取得台灣交易、營收或貿易直接影響數字，不能據此列出受影響企業。<sup><a href="#fn1">1</a><a href="#fn6">6</a><a href="#fn2">2</a><a href="#fn5">5</a></sup></p>
+  <div class="f3">
+    <div class="card fc f-now"><h3>以美國為市場的數位廣告</h3><p>Google 要求核准投放地點、帳戶認證及當地法規皆符合。台灣不在這份核准地點清單內，不能改寫成這次新增的猶他州禁令適用台灣，也不能當作台灣交易合法與否的結論。<sup><a href="#fn6">6</a><a href="#fn1">1</a></sup></p></div>
+    <div class="card fc f-now"><h3>跨境平台的操作界線</h3><p>從 Polymarket US 文件可歸納，帳戶開設、出入金、商品新增部位與既有部位結算，應分別檢查。文件提供這種流程比較，沒有證明台灣使用者受到同樣限制。<sup><a href="#fn2">2</a></sup></p></div>
+    <div class="card fc f-prop"><h3>消保與行銷揭露的比較</h3><p>紐約市將年齡資料、廣告揭露、教育宣導與影響研究放在同一立法討論中，可作台灣政策討論的對照。這些文件沒有要求台灣改法，也沒有證明台灣主管機關已跟進。<sup><a href="#fn4">4</a><a href="#fn5">5</a></sup></p></div>
+  </div>
+</section>
+
+<section id="s6">
+  <h2 class="sec">6　要改判為更大事件，須看到新增義務、限制或交割文件</h2>
+  <p class="take">下一步不以新聞篇數判斷擴大，而是核對誰作決定、適用範圍是否改變，以及何時開始有拘束力。最近的公開驗證點是 12/14 紐約市議會聽證；平台與法院的後續程序另行追蹤。<sup><a href="#fn3">3</a><a href="#fn2">2</a><a href="#fn7">7</a></sup></p>
+  <div class="nx">
+    <div class="nr"><div class="d">2026-12-14</div><div class="t"><b>看市議會證詞、完整提案及後續表決紀錄。</b>正式條文若明訂強制揭露、執法與私人訴權，並有通過紀錄及生效條款，才從審查進入具體義務；若證詞修正帳戶或損失分母，圖表也須更新。排定不保證完成。<sup><a href="#fn3">3</a><a href="#fn5">5</a><a href="#fn4">4</a></sup></div></div>
+    <div class="nr"><div class="d">2027-01-02</div><div class="t"><b>看 Polymarket US 延長、修改或終止通知。</b>新增州別或合約類別才支持覆蓋範圍擴大；終止限制並恢復新增部位才支持解除。不能只憑文件期限推定恢復。<sup><a href="#fn2">2</a></sup></div></div>
+    <div class="nr"><div class="d">2027-01-08</div><div class="t"><b>看紐約州法院 453272/2026 書狀、聽審及後續命令。</b>地域、年齡或商品範圍擴大，才改判限制擴大；維持或縮小就保留局部判斷。這不是市議會場次。<sup><a href="#fn7">7</a></sup></div></div>
+    <div class="nr"><div class="d">2027-02-08</div><div class="t"><b>看聯邦公共利益規則生效及個別合約處理文件。</b>要有具名合約的正式審查、暫停或禁止文件，才說明哪項商品受影響；架構生效不能代替逐項判斷。<sup><a href="#fn8">8</a><a href="#fn9">9</a></sup></div></div>
+    <div class="nr"><div class="d u">日期未定</div><div class="t"><b>看 Google 政策更新與排除名單。</b>新增地點或擴大產品定義，才支持廣告限制擴大；名單縮小則支持範圍收斂。沒有支出與廣告主數，仍無法換算營收損失。<sup><a href="#fn1">1</a><a href="#fn6">6</a></sup></div></div>
+    <div class="nr"><div class="d u">日期未定</div><div class="t"><b>看公司或出資方正式融資交割公告。</b>須分列已交割資金、有約束力與非約束力承諾；有明示撤回投資的文件才談撤資。公司現有回應是資本加承諾超過目標，仍不能代替交割證明。<sup><a href="#fn13">13</a><a href="#fn24">24</a></sup></div></div>
+    <div class="nr"><div class="d u">後續期日未確認</div><div class="t"><b>看猶他州主案 2:26-cv-01055 的禁制令、上訴或判決。</b>後續命令實際阻止州執法，或擴大州可執法範圍，才更新現況；目前核實到的是 12/4 TRO 駁回。<sup><a href="#fn18">18</a></sup></div></div>
+  </div>
+  <div class="miss"><h3>這篇沒涵蓋的</h3><ul>
+    <li>FT 原始全文、匿名消息的直接核實，以及平台或出資方正式交割與撤資金額；本文只能並列轉述報導與公司回應。<sup><a href="#fn11">11</a><a href="#fn13">13</a></sup></li>
+    <li>Google 受限廣告支出、廣告主數、受阻營收，以及 Polymarket US 猶他州受限戶數；已取得政策與平台文件沒有提供這些量級。<sup><a href="#fn1">1</a><a href="#fn6">6</a><a href="#fn2">2</a></sup></li>
+    <li>可一致比較的全產業交易量、平台市占與精確訴訟總數；媒體涵蓋平台及週、月口徑不同，本文不拼接。<sup><a href="#fn11">11</a><a href="#fn24">24</a></sup></li>
+    <li>紐約市完整正式議程、提案條文與聽證時刻，以及台灣直接交易、營收或貿易影響數字；現有公告不足以補出這些答案。<sup><a href="#fn3">3</a><a href="#fn5">5</a><a href="#fn6">6</a></sup></li>
+  </ul></div>
+
+  <div class="related">
+    <h3>相關議題<small>這篇沒展開、值得再追的問題；之後做成解析會在這裡加連結</small></h3>
+    <ol>
+      <li><span class="rq">Google 廣告禁投與法院交易限制，適用對象差在哪？</span><span class="rw">可分辨獲客管道受限，與特定使用者不能交易的差別。</span></li>
+      <li><span class="rq">Cboe 企業指標選擇權與體育事件合約，監管路徑差在哪？</span><span class="rw">能界定州級爭議能否外推到其他事件型金融產品。</span></li>
+      <li><span class="rq">聯邦事件合約申報規則，能補上哪些交易與使用者資料缺口？</span><span class="rw">決定能否用一致數據核對地方調查與平台規模。</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="sources">
+  <h2 class="sec">來源與核對</h2>
+  <p class="trial"><b>這篇怎麼寫的：</b>以提供的政策、平台提交文件、法院命令及議會公告核對地域、商品、年齡與進度，英文引句逐字比對。媒體僅用標題及必要短述；融資受阻與公司回應並列，缺少的交割與影響數字明列於上。</p>
+  <div class="card srcbar" role="img" aria-label="本文實際註腳共 24 則：A 當事機關、法院及公司原文 16 則，B 媒體轉述公司回應 1 則，C 媒體報導及轉述 7 則；單方主張另行標示，不重複計數">
+    <div class="track"><i class="a" style="width:66.666667%">A 原文 16</i><i class="b" style="width:4.166666%">1</i><i class="c" style="width:29.166667%">C 媒體 7</i></div>
+    <div class="keyl"><span><i style="background:var(--ok)"></i>A：16 則，含法院命令與公司規則</span><span><i style="background:var(--acc)"></i>B：1 則，公司回應另標單方說法</span><span><i style="background:var(--mid)"></i>C：7 則，不代表 7 個獨立消息源</span></div>
+  </div>
+  <p class="note">按下列 24 則註腳計數，每段寬度＝該等級則數÷24×100%；同一註腳重複引用不另加。A 表示文件作者身分，與主張是否獲法院接受分開；單方標籤不再加成另一則來源。<span class="rj">研究者推算</span></p>
+  <div class="stats"><div class="stat"><b>24 則</b><span>實際採用註腳</span></div><div class="stat"><b>16 則</b><span>A 級原文</span></div><div class="stat"><b>8／8</b><span>英文引文逐字核對（含短引）</span></div></div>
+  <div class="card fn"><ol>
+    <li id="fn1"><span class="lv lvA">A</span>Google，〈Update to Prediction Markets (December 2026)〉，2026-12-09，第二段生效日期，<a href="https://support.google.com/adspolicy/answer/19017372?hl=en">政策更新原文</a>。</li>
+    <li id="fn2"><span class="lv lvA">A</span>Polymarket US，PMX-2026-77，2026-11-26，第 2～4 頁；自我認證提交，第 3 頁第 1～6 項為臨時規則，<a href="https://www.cftc.gov/filings/orgrules/rules11262659912.pdf">CFTC 保管的公司提交文件</a>。</li>
+    <li id="fn3"><span class="lv lvA">A</span>紐約市議會，〈業者同意於即將舉行的議會聽證作證〉，2026-12-09，首段名單與宣誓作證排程，<a href="https://council.nyc.gov/press/2026/12/09/3416/">證人公告</a>。</li>
+    <li id="fn4"><span class="lv lvA">A</span>紐約市議會，〈預測市場平台行銷調查初步結果〉，2026-11-24；第四點為平台提供的帳戶與損失數據，<a href="https://council.nyc.gov/press/2026/11/24/3369/">初步調查公告</a>。議會評價屬其主張。</li>
+    <li id="fn5"><span class="lv lvA">A</span>紐約市議會，〈預測市場行銷立法提案〉，2026-12-07，3 項提案逐項說明，<a href="https://council.nyc.gov/press/2026/12/07/3412/">提案公告</a>；不是已通過條文。</li>
+    <li id="fn6"><span class="lv lvA">A</span>Google，〈Prediction Markets〉，2026-12-10 取得的現行政策；About the policy、Approved target locations、Apply to advertise，<a href="https://support.google.com/adspolicy/answer/16757872?hl=en">認證與地點限制</a>。</li>
+    <li id="fn7"><span class="lv lvA">A</span>紐約州最高法院，453272/2026，NYSCEF 104，〈Order Granting Partial TRO Re: Users Under 21〉，2026-12-01，第 1～2 頁；由州檢察長網站保管，<a href="https://ar.ag.ny.gov/sites/default/files/court-filings/new-york-v-kalshiex-llc-temporary-restraining-order-2026.pdf">部分臨時限制令</a>。</li>
+    <li id="fn8"><span class="lv lvA">A</span>CFTC，〈Prediction Markets; Public Interest Determinations〉，91 FR 80646，2026-12-09，SUMMARY、DATES 及正式條文，<a href="https://www.govinfo.gov/content/pkg/FR-2026-12-09/html/2026-25000.htm">正式公報</a>；生效日為 2027-02-08。</li>
+    <li id="fn9"><span class="lv lvA">A</span>CFTC，〈CFTC Approves Final Rule Concerning Event Contracts Involving Enumerated Activities〉，2026-12-04，<a href="https://www.cftc.gov/PressRoom/PressReleases/9334-26">終局規則公告</a>；日期以註腳 8 正式版為準。</li>
+    <li id="fn10"><span class="lv lvC">C</span>新浪，〈预测平台PolyMarket的10亿美元融资遇阻。〉，頁面標 2026-12-10 01:15、未標時區，<a href="https://finance.sina.cn/7x24/2026-12-10/detail-inkcqkra6712087.d.html">融資短訊</a>；不是正式交割證明。</li>
+    <li id="fn11"><span class="lv lvC">C</span>CoinDesk，〈Polymarket's $1 billion raise stalls as Kalshi widens lead and regulatory risks mount〉，2026-12-09，<a href="https://www.coindesk.com/business/2026/12/09/polymarket-s-usd1-billion-raise-stalls-as-kalshi-widens-lead-and-regulatory-risks-mount">FT 消息的轉述報導</a>；本文未取得 FT 全文，不採該文交易量對比。</li>
+    <li id="fn12"><span class="lv lvC">C</span>新浪，Polymarket 融資較長稿，2026-12-09 13:13、頁面未標時區，<a href="https://finance.sina.cn/7x24/2026-12-09/detail-inkcpiaq5587513.d.html">明列 FT 歸因的轉述</a>；與註腳 11 不算獨立消息源。</li>
+    <li id="fn13"><span class="lv lvB">B</span><span class="lv lvU">單方說法</span>路透，〈Polymarket's $1 billion fundraising held up as new CFO settles in〉，2026-12-09，<a href="https://www.devdiscourse.com/article/international/4019019-polymarkets-1-billion-fundraising-held-up-as-new-cfo-settles-in">Devdiscourse 轉載更新稿</a>；第二段為公司發言人回應，未取得獨立公司原文或交割金額。</li>
+    <li id="fn14"><span class="lv lvC">C</span>新浪，Kalshi、Polymarket、Coinbase 於 12/14 作證短訊，2026-12-09 20:19、頁面未標時區，<a href="https://finance.sina.cn/7x24/2026-12-09/detail-inkcpxzf0040996.d.html">聽證短訊</a>。</li>
+    <li id="fn15"><span class="lv lvC">C</span>新浪，Google 猶他州預測市場廣告政策短訊，2026-12-10 00:56、頁面未標時區，<a href="https://finance.sina.cn/7x24/2026-12-10/detail-inkcqkqx3891830.d.html">廣告短訊</a>。</li>
+    <li id="fn16"><span class="lv lvC">C</span>新浪，Cboe 執行長事件合約業務短訊，2026-12-09 23:13、頁面未標時區，<a href="https://finance.sina.cn/7x24/2026-12-09/detail-inkcqeic0015080.d.html">業務說法短訊</a>；未取得官方活動逐字稿。</li>
+    <li id="fn17"><span class="lv lvA">A</span>CFTC，〈CFTC Sues to Block State Enforcement in Utah Amid Ongoing Efforts to Preserve Jurisdiction〉，2026-10-27，<a href="https://www.cftc.gov/PressRoom/PressReleases/9315-26">提告公告</a>；專屬管轄是機關訴訟主張。</li>
+    <li id="fn18"><span class="lv lvA">A</span>猶他州聯邦地方法院，2:26-cv-01055-RJS，ECF 32，〈Order Denying Plaintiffs’ Motion for Temporary Restraining Order〉，2026-12-04，第 1、31～32 頁，<a href="https://storage.courtlistener.com/recap/gov.uscourts.utd.168095/gov.uscourts.utd.168095.32.0.pdf">CourtListener／RECAP 保管的法院文件公開副本</a>；非取自法院網站，依文件作者列 A。</li>
+    <li id="fn19"><span class="lv lvA">A</span>猶他州法，76-9-1404〈Online gambling promotion〉，生效日 2025-05-07，第 1 頁第 (2) 款，<a href="https://le.utah.gov/xcode/Title76/Chapter9/C76-9-S1404_2025050720250507.pdf">州法條文</a>。</li>
+    <li id="fn20"><span class="lv lvA">A</span>猶他州聯邦地方法院，案件合併命令，2026-11-12，第 1 頁起訴日期、第 4 頁合併主文，<a href="https://www.govinfo.gov/content/pkg/USCOURTS-utd-2_26-cv-01056/pdf/USCOURTS-utd-2_26-cv-01056-0.pdf">政府出版局保管副本</a>；僅程序合併。</li>
+    <li id="fn21"><span class="lv lvA">A</span>Cboe，〈Cboe Launches KPI Binary Options, a New Way to Trade the Numbers Behind Earnings〉，2026-11-24，第二段及證券交易所掛牌說明，<a href="https://ir.cboe.com/news/news-details/2026/Cboe-Launches-KPI-Binary-Options-a-New-Way-to-Trade-the-Numbers-Behind-Earnings/default.aspx">公司上市公告</a>。</li>
+    <li id="fn22"><span class="lv lvA">A</span>CFTC，〈Further Definition of “Swap”—Inclusions〉，91 FR 66022，2026-10-19，SUMMARY、DATES，<a href="https://www.govinfo.gov/content/pkg/FR-2026-10-19/html/2026-21377.htm">定義提案公報</a>；不是 12 月公共利益終局規則。</li>
+    <li id="fn23"><span class="lv lvA">A</span>CFTC，〈CFTC Publishes Final Rule Concerning Data Reporting Requirements for Certain Event Contracts〉，2026-11-23，遵循日期第 2 項，<a href="https://www.cftc.gov/PressRoom/PressReleases/9330-26">資料申報規則公告</a>。</li>
+    <li id="fn24"><span class="lv lvC">C</span>Cointelegraph，〈Polymarket says secured funds and pledges top fundraising target〉，2026-12-09，<a href="https://cointelegraph.com/news/polymarket-raise-delay-concerns-mount-report">融資回應及 FT 轉述</a>；非約束力承諾仍是 FT 消息的媒體轉述，不採其交易量或市占。</li>
+  </ol></div>
+  <p class="foot">資料截至頁首所列時間；未來聽證與法院程序以後續正式文件為準。這頁是資訊整理，不是投資建議。</p>
+</section>
+
+</div>
+</body>
+</html>
