@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>Fed 升息一碼與點陣圖改革</title>
+<style>
+:root{
+  --bg:#f5f6f8; --card:#ffffff; --ink:#1b2230; --muted:#5a6577; --line:#dfe3ea; --soft:#eef1f5;
+  --acc:#1a5fd0; --acc-bg:#e1ecfd;
+  --tw:#c2410c; --tw-bg:#fdecdb;
+  --ok:#14804a; --ok-bg:#dcf3e6;
+  --mid:#a86b00; --mid-bg:#fbefd4;
+  --bad:#c0392b; --bad-bg:#fbe3df;
+  --b-net:#1a5fd0; --b-add:#8fb3ef; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#1a5fd0; --s-new:#c2410c;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+    --acc:#86b4ff; --acc-bg:#172a4b;
+    --tw:#ffa06b; --tw-bg:#3e2815;
+    --ok:#4cc586; --ok-bg:#12341f;
+    --mid:#e8ab3c; --mid-bg:#3a2c0c;
+    --bad:#ff7b6e; --bad-bg:#3d1a16;
+    --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+    --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+  --acc:#86b4ff; --acc-bg:#172a4b;
+  --tw:#ffa06b; --tw-bg:#3e2815;
+  --ok:#4cc586; --ok-bg:#12341f;
+  --mid:#e8ab3c; --mid-bg:#3a2c0c;
+  --bad:#ff7b6e; --bad-bg:#3d1a16;
+  --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;overflow-wrap:anywhere}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 64px}
+h1,h2,h3,h4,p{margin:0}
+sup{font-size:.7em;line-height:0}
+sup a{color:var(--acc);text-decoration:none;padding:0 1px}
+sup a + a::before{content:",";color:var(--muted);padding-right:1px}
+.kicker{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.03em}
+h1{font-size:clamp(23px,3.3vw,33px);line-height:1.32;margin-top:4px}
+.trial{margin-top:12px;font-size:14px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
+.trial b{color:var(--ink)}
+.three{margin-top:16px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.three h2{font-size:17px}
+.three ol{margin:8px 0 0;padding-left:1.4em;display:grid;gap:8px;font-size:16px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:14px;align-items:center;font-size:13px;color:var(--muted)}
+.lv{display:inline-flex;align-items:center;font-size:12px;font-weight:700;border-radius:6px;padding:0 7px;line-height:1.7;white-space:nowrap}
+.lvA{color:var(--ok);background:var(--ok-bg)}
+.lvB{color:var(--acc);background:var(--acc-bg)}
+.lvC{color:var(--mid);background:var(--mid-bg)}
+.lvU{color:var(--tw);background:var(--tw-bg)}
+.rj{background:var(--mid-bg);border-radius:4px;padding:0 4px;font-size:.92em;white-space:nowrap}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.toc a{font-size:13.5px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:3px 11px}
+
+section{margin-top:42px}
+h2.sec{font-size:clamp(20px,2.4vw,24px);line-height:1.35}
+.take{margin-top:8px;font-size:16px;max-width:54em}
+.note{margin-top:10px;font-size:13.5px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+
+/* 進度 */
+.ladder{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.ladder li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 10px 12px;font-size:13px;line-height:1.5}
+.ladder li b{display:block;font-size:14.5px;line-height:1.35;margin-bottom:3px}
+.ladder li span{color:var(--muted)}
+.ladder li.done{border-top:5px solid var(--ok)}
+.ladder li.now{border:2px solid var(--tw);border-top-width:5px;background:var(--tw-bg)}
+.ladder li.now::before{content:"現在在這";position:absolute;top:-13px;left:8px;background:var(--tw);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:0 8px;line-height:1.8}
+.ladder li.next{border-top:5px dashed var(--line)}
+
+/* 稅率比較 */
+.rates{margin-top:16px;padding:14px 16px}
+.rr{display:grid;grid-template-columns:92px minmax(0,1fr) 128px;gap:10px;align-items:center;padding:4px 0}
+.rr .nm{font-size:14.5px;font-weight:700;text-align:right}
+.rr.tw .nm{color:var(--tw)}
+.rr .tr{position:relative;height:24px;background:var(--soft);border-radius:6px;overflow:hidden}
+.rr .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.rr .tr i.net{background:var(--b-net)}
+.rr .tr i.add{background:var(--b-add)}
+.rr .tr i.oth{background:var(--b-oth)}
+.rr.tw .tr{outline:2px solid var(--tw);outline-offset:1px}
+.rr .v{font-size:14px;line-height:1.35}
+.rr .v b{font-size:15.5px}
+.rr .v small{display:block;color:var(--muted);font-size:12px}
+.rkey{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13.5px}
+.rkey span{display:inline-flex;align-items:center;gap:6px}
+.rkey i{width:14px;height:12px;border-radius:3px;display:inline-block}
+
+/* 不疊加的算法 */
+.stk{margin-top:16px;padding:14px 16px;display:grid;gap:10px}
+.sr{display:grid;grid-template-columns:150px minmax(0,1fr) 58px;gap:10px;align-items:center}
+.sr .nm{font-size:14px;line-height:1.4;font-weight:700}
+.sr .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.sr .bar{display:flex;height:30px;border-radius:6px;overflow:hidden;background:var(--soft)}
+.sr .bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;min-width:0}
+.sr .bar .mfn{background:var(--s-mfn)}
+.sr .bar .old{background:var(--s-old)}
+.sr .bar .new{background:var(--s-new)}
+.sr .tot{font-size:18px;font-weight:800;text-align:right}
+
+/* 時間線 */
+.tl{list-style:none;margin:16px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:131px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl li{position:relative;display:grid;grid-template-columns:118px minmax(0,1fr);gap:28px;padding:6px 0}
+.tl li::before{content:"";position:absolute;left:126px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--muted)}
+.tl li.us::before{border-color:var(--acc);background:var(--acc)}
+.tl li.tw::before{border-color:var(--tw);background:var(--tw)}
+.tl li.fut::before{border-style:dashed;background:var(--card)}
+.tl li.big::before{width:16px;height:16px;left:124px;top:12px;border-color:var(--tw);background:var(--tw);box-shadow:0 0 0 4px var(--tw-bg)}
+.tl .d{font-size:14px;font-weight:700;text-align:right;line-height:1.5;padding-top:4px}
+.tl .d small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.tl .e{font-size:15px;line-height:1.6;padding-top:3px}
+.tl .e .lv{margin-left:6px;vertical-align:1px}
+
+/* 豁免三欄 */
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.gc{padding:14px 16px;border-top:5px solid var(--c)}
+.gc h3{font-size:16px;color:var(--c);line-height:1.4}
+.gc p.sub{font-size:13px;color:var(--muted);margin-top:2px}
+.gc ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.gc li{font-size:14px;line-height:1.55;padding-left:12px;border-left:3px solid var(--line)}
+.gc li small{color:var(--muted)}
+.gok{--c:var(--ok)} .g232{--c:var(--acc)} .gno{--c:var(--bad)}
+.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.cnt div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.cnt b{display:block;font-size:22px;line-height:1.2}
+.cnt span{font-size:13px;color:var(--muted)}
+
+/* 標題對原文 */
+.vs{display:grid;gap:10px;margin-top:16px}
+.vr{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+.vr .h{background:var(--soft);padding:12px 14px;font-size:15px;font-weight:700;line-height:1.5}
+.vr .h small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.vr .o{padding:12px 16px;font-size:14.5px;line-height:1.65}
+.vr .o small{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+.vr .o q{font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;color:var(--muted);quotes:"“" "”"}
+
+/* 官方說法 */
+.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.cc{padding:12px 16px}
+.cc .top{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.cc p{font-size:14.5px;line-height:1.65}
+.cc p.chk{font-size:13px;color:var(--muted);margin-top:6px}
+
+/* 接下來 */
+.nx{display:grid;gap:8px;margin-top:16px}
+.nr{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.nr .d{font-weight:700;font-size:14.5px}
+.nr .d.u{color:var(--muted)}
+.nr .t{font-size:14.5px;line-height:1.6}
+.miss{margin-top:16px;background:var(--soft);border:1px dashed var(--muted);border-radius:12px;padding:12px 16px}
+.miss h3{font-size:15.5px}
+.miss ul{margin:6px 0 0;padding-left:1.2em;font-size:14.5px;display:grid;gap:4px}
+
+/* 來源 */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.stat b{display:block;font-size:clamp(19px,5vw,23px);line-height:1.25;white-space:nowrap}
+.stat span{display:block;font-size:13px;color:var(--muted)}
+.fn{margin-top:16px;padding:12px 16px}
+.fn ol{margin:0;padding-left:1.8em;display:grid;gap:7px;font-size:13.5px;line-height:1.6}
+.fn li .lv{margin-right:4px}
+.fn a{color:var(--acc);word-break:break-all}
+.foot{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.7}
+
+/* 新增：先搞懂背景與 17 項產品舉例 */
+.subh{margin-top:22px;font-size:16.5px;line-height:1.4}
+.bg-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.bgc{padding:14px 16px;display:grid;gap:8px;align-content:start}
+.bgc h3{font-size:16px;line-height:1.4}
+.bgc p{font-size:14.5px;line-height:1.65}
+.bgc ul{margin:0;padding-left:1.2em;display:grid;gap:5px;font-size:14px;line-height:1.55}
+.myth{margin-top:14px;background:var(--tw-bg);border:1px solid var(--tw);border-radius:12px;padding:12px 16px;font-size:14.5px;line-height:1.65}
+.myth h3{font-size:15.5px;color:var(--tw);margin-bottom:4px}
+.myth ul{margin:4px 0 0;padding-left:1.25em;display:grid;gap:5px}
+
+.tbl-wrap{margin-top:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.ctbl,.ptbl{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.55}
+.ctbl{min-width:540px}
+.ptbl{min-width:760px}
+.ctbl th,.ctbl td,.ptbl th,.ptbl td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ctbl thead th,.ptbl thead th{background:var(--soft);font-size:13px;font-weight:700;white-space:nowrap}
+.ctbl tbody tr:last-child td,.ptbl tbody tr:last-child td{border-bottom:none}
+.ptbl th.num,.ptbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ptbl td.num b{font-size:14.5px}
+.ptbl tr.grp td{background:var(--soft);font-weight:700;font-size:13.5px;color:var(--ink);padding:7px 11px}
+.ptbl .code{display:block;font-size:12px;color:var(--muted);font-family:Consolas,"Cascadia Mono",monospace}
+.ptbl .subv{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
+.ptbl .hi{color:var(--tw)}
+.ptbl .ok{color:var(--ok)}
+.ptbl .bad{color:var(--bad)}
+
+.chain{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.chain li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;box-shadow:var(--shadow)}
+.chain li .step{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.chain li .num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;flex-shrink:0}
+.chain li.now-step{border:2px solid var(--tw);background:var(--tw-bg)}
+.chain li.now-step .num{background:var(--tw)}
+.chain li b{display:block;font-size:15px;line-height:1.4;margin-bottom:4px}
+.chain li .src{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:12px;color:var(--muted)}
+
+.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.gloss div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.6}
+.gloss b{display:block;font-size:14.5px;margin-bottom:2px}
+
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.fc{padding:12px 14px;border-top:4px solid var(--c)}
+.fc h3{font-size:15px;color:var(--c);line-height:1.35}
+.fc p{font-size:13.5px;line-height:1.6;margin-top:5px}
+.fc .eq{margin-top:6px;background:var(--soft);border-radius:8px;padding:6px 9px;font-size:13px;font-weight:700}
+.f-now{--c:var(--s-old)} .f-prop{--c:var(--tw)} .f-alt{--c:var(--bad)}
+
+.assume{margin-top:14px;background:var(--mid-bg);border:1px dashed var(--mid);border-radius:12px;padding:11px 15px;font-size:14px;line-height:1.65}
+.assume b{color:var(--ink)}
+
+.pchart{margin-top:16px;padding:14px 16px;display:grid;gap:14px}
+.pr{display:grid;grid-template-columns:168px minmax(0,1fr);gap:12px;align-items:center}
+.pr .pn{font-size:14px;font-weight:700;line-height:1.4}
+.pr .pn small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.pr .bars{display:grid;gap:5px}
+.pr .br{display:grid;grid-template-columns:56px minmax(0,1fr) 48px;gap:8px;align-items:center;font-size:12.5px}
+.pr .br .lb{color:var(--muted);text-align:right;white-space:nowrap}
+.pr .br .tr{height:16px;background:var(--soft);border-radius:5px;overflow:hidden;position:relative}
+.pr .br .tr i{display:block;height:100%;border-radius:5px}
+.pr .br .tr i.c-now{background:var(--s-old)}
+.pr .br .tr i.c-prop{background:var(--s-new)}
+.pr .br .tr i.c-alt{background:var(--bad)}
+.pr .br .tr i.c-zero{background:var(--ok);min-width:4px}
+.pr .br .val{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll-hint{font-size:12.5px;color:var(--muted);margin-top:12px}
+
+@media (max-width:900px){
+  .ladder{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}
+  .g3,.cnt,.bg-cards,.chain,.f3{grid-template-columns:minmax(0,1fr)}
+  .cl,.gloss{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .ladder{grid-template-columns:minmax(0,1fr);row-gap:14px}
+  .ladder li.now{margin-top:6px}
+  .rr{grid-template-columns:64px minmax(0,1fr) 96px;gap:8px}
+  .rr .nm{font-size:13.5px}
+  .rr .v{font-size:13px}
+  .sr{grid-template-columns:minmax(0,1fr) 52px;row-gap:4px}
+  .sr .nm{grid-column:1 / -1}
+  .pr{grid-template-columns:minmax(0,1fr);gap:6px}
+  .pr .br{grid-template-columns:50px minmax(0,1fr) 46px;gap:6px}
+  .tl::before{left:7px}
+  .tl li{grid-template-columns:minmax(0,1fr);gap:2px;padding:6px 0 6px 28px}
+  .tl li::before{left:2px}
+  .tl li.big::before{left:0}
+  .tl .d{text-align:left}
+  .vr{grid-template-columns:minmax(0,1fr)}
+  .nr{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+/* ===== 共用追加樣式（301 那篇沒有、之後每篇都用）。init_template.py 會把這個檔併進 template\head.html ===== */
+
+/* 長引文自己一行 */
+.qline{display:block;margin-top:6px;font-family:Consolas,"Cascadia Mono",monospace;font-size:12.5px;line-height:1.6;color:var(--muted);quotes:"\201c" "\201d"}
+
+/* --- v2 結構：首屏四問、跳轉按鈕、收合的來源等級／名詞速查／原文 --- */
+.four{margin-top:14px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.four h2{font-size:17px}
+.four dl{margin:8px 0 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 12px}
+.four dt{font-size:13.5px;font-weight:800;color:var(--acc);padding-top:1px}
+.four dd{margin:0;font-size:15.5px;line-height:1.65}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.jump a{flex:1 1 220px;display:block;text-decoration:none;font-size:14.5px;font-weight:700;color:var(--acc);background:var(--acc-bg);border:1px solid var(--acc);border-radius:10px;padding:9px 12px}
+.legend-pop,.gloss-pop{margin-top:12px;font-size:13.5px}
+.legend-pop summary,.gloss-pop summary{cursor:pointer;color:var(--acc);font-weight:700}
+.legend-pop>div,.legend-pop>ul,.gloss-pop>dl{margin:8px 0 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.legend-pop>div,.legend-pop>ul{display:grid;gap:6px;list-style:none}
+.gloss-pop dl{display:grid;gap:6px}
+.gloss-pop dt{font-weight:700}
+.gloss-pop dd{margin:0 0 4px;color:var(--muted)}
+.oq{margin:6px 0 2px;font-size:13px}
+.oq summary{cursor:pointer;color:var(--muted);font-weight:600}
+.oq q{display:block;margin-top:6px;padding:8px 12px;background:var(--soft);border-left:3px solid var(--acc);border-radius:6px;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.6;color:var(--ink);quotes:"\201c" "\201d"}
+
+/* --- v3 圖像元件（2026-12-01）。顏色語意固定：綠＝准或已確認、黃＝附條件或延後、紅＝駁回或沒准、灰＝不在權限或媒體說法、藍＝中性數字 --- */
+
+/* 1 首屏：三個大數字＋進度條 */
+.hero3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.hero3 div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow)}
+.hero3 b{display:block;font-size:clamp(19px,5.6vw,28px);line-height:1.2}
+.hero3 span{display:block;font-size:12.5px;color:var(--muted);line-height:1.45}
+.hero3 .ok b{color:var(--ok)} .hero3 .mid b{color:var(--mid)} .hero3 .bad b{color:var(--bad)} .hero3 .num b{color:var(--acc)}
+.steps{display:flex;gap:4px;margin:10px 0 0;padding:0;list-style:none}
+.steps li{flex:1 1 0;min-width:0;font-size:11.5px;line-height:1.35;text-align:center;padding:6px 3px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.steps li b{display:block;font-size:12.5px}
+.steps li.done{background:var(--ok-bg);color:var(--ok)}
+.steps li.now{background:var(--tw);color:var(--card)}
+
+/* 2 範圍帶：把一段範圍（高度、金額、稅率區間）照比例切成幾段 */
+.band{margin-top:14px;padding:16px 16px 14px}
+.band .rowlab{font-size:13px;font-weight:700;margin:10px 0 4px}
+.band .rowlab:first-child{margin-top:0}
+.band .track{position:relative;display:flex;height:30px;border-radius:7px;overflow:hidden;background:var(--soft)}
+.band .seg{height:100%}
+.seg.ok{background:var(--ok)} .seg.mid{background:var(--mid)} .seg.bad{background:var(--bad)} .seg.ask{background:var(--b-add)} .seg.num{background:var(--b-net)}
+.seg.no{background:repeating-linear-gradient(45deg,var(--b-oth) 0 6px,transparent 6px 12px)}
+.band .ticks{position:relative;height:34px;font-size:11.5px;color:var(--muted)}
+.band .ticks span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
+.band .ticks span.low{top:17px}
+.band .ticks span:first-child{transform:none}
+.band .ticks span:last-child{transform:translateX(-100%)}
+.keyl{display:grid;gap:5px;margin-top:10px;font-size:13.5px}
+.keyl span{display:flex;gap:8px;align-items:baseline}
+.keyl i{flex:0 0 14px;height:12px;border-radius:3px;display:inline-block;transform:translateY(1px)}
+
+/* 3 單位圖：一格代表固定數量，量級差很多時用（橫條會細到看不見） */
+.units{margin-top:14px;padding:14px 16px;display:grid;gap:12px}
+.urow{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:start}
+.urow .nm{font-size:13.5px;font-weight:700;line-height:1.4}
+.urow .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:2px;max-width:560px}
+.cells i{aspect-ratio:1;border-radius:2px;background:var(--b-net)}
+.cells.plan i{background:var(--b-add)}
+.cells.real i{background:var(--b-oth)}
+.cells i.half{background:linear-gradient(90deg,var(--b-net) 50%,var(--soft) 50%)}
+.cells.plan i.half{background:linear-gradient(90deg,var(--b-add) 50%,var(--soft) 50%)}
+.cells.real i.half{background:linear-gradient(90deg,var(--b-oth) 50%,var(--soft) 50%)}
+
+/* 4 階梯圖＋時間尺：幾個期限各要做到多少、彼此隔多久 */
+.ms{margin-top:14px;padding:16px}
+.ms .bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;align-items:end;height:150px;border-bottom:2px solid var(--line)}
+.ms .bars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.ms .bars b{font-size:14px;margin-bottom:3px}
+.ms .bars i{display:block;background:var(--b-net);border-radius:6px 6px 0 0;min-height:4px}
+.ms .lab{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;text-align:center;font-size:12.5px;margin-top:6px}
+.ms .lab small{display:block;color:var(--muted);font-size:11.5px}
+.ruler{display:flex;margin-top:14px;font-size:11.5px;color:var(--muted);text-align:center}
+.ruler span{border-top:4px solid var(--b-add);padding-top:4px;min-width:0}
+.ruler span.wait{border-top-color:var(--mid)}
+
+/* 5 裁決列：一列一個爭點，中間的色塊是結果 */
+.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)} .chip.mid{background:var(--mid-bg);color:var(--mid)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)} .chip.out{background:var(--soft);color:var(--muted)}
+.rul{display:grid;gap:8px;margin-top:14px}
+.rul .r{display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(0,1.6fr);gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.rul .r .chip{justify-self:start}
+.rul .issue{font-size:14.5px;font-weight:700;line-height:1.4}
+.rul .issue small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.rul .why{font-size:13.5px;line-height:1.5;color:var(--muted)}
+
+/* 6 來源強度條：這篇有多少靠官方原文 */
+.srcbar{margin-top:14px;padding:14px 16px}
+.srcbar .track{display:flex;height:26px;border-radius:7px;overflow:hidden}
+.srcbar .track i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:var(--card);min-width:0;white-space:nowrap;overflow:hidden}
+.srcbar .track i.a{background:var(--ok)} .srcbar .track i.b{background:var(--acc)} .srcbar .track i.u{background:var(--tw)} .srcbar .track i.c{background:var(--mid)}
+
+@media (max-width:640px){
+  .four dl{grid-template-columns:minmax(0,1fr);gap:2px}
+  .four dd{margin-bottom:8px}
+  .hero3{grid-template-columns:minmax(0,1fr)}
+  .hero3 div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center}
+  .hero3 b{font-size:20px;line-height:1.25}
+  .steps li{font-size:10.5px}
+  .steps li b{font-size:11.5px}
+  .urow{grid-template-columns:minmax(0,1fr);gap:4px}
+  .rul .r{grid-template-columns:minmax(0,1fr);gap:4px}
+}
+
+/* 相關議題（2026-12-06）：文末延伸問題，像 Perplexity；related.md 由 assemble_page.py 放進第 6 節最後 */
+.related{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 4px;box-shadow:var(--shadow)}
+.related h3{font-size:15.5px;margin:0}
+.related h3 small{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:2px}
+.related ol{list-style:none;margin:8px 0 0;padding:0}
+.related li{position:relative;border-top:1px solid var(--line);padding:9px 56px 9px 0}
+.related li::after{content:"\5F85\89E3\6790";position:absolute;right:0;top:11px;font-size:11.5px;line-height:1.4;padding:1px 6px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.related li.done::after{content:"\2192";background:none;font-size:16px;top:8px;font-weight:700;color:var(--tw)}
+.related .rq{display:block;font-weight:600;line-height:1.5}
+.related .rw{display:block;font-size:13px;line-height:1.5;color:var(--muted);margin-top:2px}
+.related li.done a{display:block;color:inherit;text-decoration:none}
+.related li.done .rq{color:var(--tw)}
+/* 本篇追加 */
+/* 改革仍待定案，使用既有的待定色。 */
+.fed-pending { --c: var(--mid); }
+.backlink{margin:0 0 8px;font-size:14px}.backlink a{color:var(--acc);text-decoration:none}.backlink a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="backlink"><a href="../../category.html?cat=news-analysis">← 新聞解析</a></p>
+  <p class="kicker">新聞解析｜資料截至 2026-12-10 13:01（台灣時間）</p>
+  <h1>Fed 升息已決定，明年兩碼是預測，點陣圖改革還沒定案</h1>
+  <div class="hero3" role="img" aria-label="本次正式利率區間4%至4.25%；本次表決12比0；2027年底個別預測中位數4.6%，不是政策承諾">
+    <div class="ok"><b>4%～4.25%</b><span>本次正式目標區間<sup><a href="#fn1">1</a></sup></span></div>
+    <div class="ok"><b>12 比 0</b><span>本次決策表決結果<sup><a href="#fn1">1</a></sup></span></div>
+    <div class="mid"><b>4.6%</b><span>2027 年底預測中位數<br>個別判斷，非承諾<sup><a href="#fn4">4</a></sup></span></div>
+  </div>
+  <ol class="steps" aria-label="追蹤進度：10月28日維持、12月9日升息、12月9日SEP公布為目前進度；12月10日晚間CPI未公布、12月17日台灣央行會議預定">
+    <li class="done"><b>10 月維持</b>10/28 美東</li>
+    <li class="done"><b>12 月升息</b>12/9 美東</li>
+    <li class="now"><b>SEP 公布</b>12/9 美東</li>
+    <li><b>今晚 CPI</b>12/10 21:30<br>台灣・未公布</li>
+    <li><b>台灣央行</b>12/17 台灣<br>預定</li>
+  </ol>
+  <p class="note">這是不同事件的追蹤進度。CPI 精確時刻的來源限制見<a href="#cpi-limit">下方說明</a>。<sup><a href="#fn3">3</a><a href="#fn1">1</a><a href="#fn4">4</a><a href="#fn21">21</a><a href="#fn11">11</a></sup></p>
+  <div class="four">
+    <h2>先看結論</h2>
+    <dl>
+      <dt>之前已經知道的</dt><dd>10/28 Fed 以 10 比 2 維持利率，華許當天已主持記者會；7 月官方文件已把 SEP 納入溝通小組檢視。<sup><a href="#fn3">3</a><a href="#fn7">7</a><a href="#fn9">9</a></sup></dd>
+      <dt>這次新增的</dt><dd>12/9 美東決議升息 1 碼至 4%～4.25%；2027 年底利率中位數 4.6%，等值淨升兩碼，屬條件式預測。<sup><a href="#fn1">1</a><a href="#fn4">4</a></sup></dd>
+      <dt>還沒定的</dt><dd>華許未交的是自己的個人點，SEP 與點陣圖都有公布；新格式與實施日尚未公布，不能把他「預期新年」當定案。<sup><a href="#fn4">4</a><a href="#fn6">6</a></sup></dd>
+      <dt>下一個驗證點</dt><dd>12/10 台灣晚間的美國 11 月 CPI 尚未公布；12/17 台灣央行預定開會，實際決議才決定政策數字要不要重算。<sup><a href="#fn21">21</a><a href="#fn11">11</a></sup></dd>
+    </dl>
+  </div>
+  <nav class="jump" aria-label="重點跳轉"><a href="#s1">看這次決定了什麼 ↓</a><a href="#s3">看明年兩碼怎麼算 ↓</a><a href="#s5">看台灣利率與日期 ↓</a></nav>
+  <nav class="toc" aria-label="文章目錄"><a href="#s1">1 原文決定</a><a href="#s2">2 標題核對</a><a href="#s3">3 數字與時間線</a><a href="#s4">4 各方說法</a><a href="#s5">5 台灣影響</a><a href="#s6">6 後續檢核</a></nav>
+  <details class="legend-pop"><summary>ⓘ 來源等級說明</summary><ul>
+    <li><span class="lv lvA">A</span> 當事機關原文，證明文件怎麼寫；官員的預測仍可能不實現。</li>
+    <li><span class="lv lvB">B</span> 兩個以上獨立來源一致；轉述同一份公告不算獨立證據。</li>
+    <li><span class="lv lvC">C</span> 單一媒體、事務所或第三方典藏；未取得官方問答的內容維持此級。</li>
+    <li><span class="lv lvU">單方說法</span> 當事人的主張或預測，與出處等級分開看。</li>
+    <li><span class="rj">研究者推算</span> 本文依原始數字換算、計數或逐句比對。</li>
+  </ul></details>
+</header>
+
+<section id="s1">
+  <h2 class="sec">1　升息一碼已決定，明年兩碼還是個別預測</h2>
+  <p class="take">美東 12/9 14:00 公布的決議，是把本次目標區間提高 0.25 個百分點。同步公布的經濟預測摘要（SEP），則彙整參與者對未來經濟與適當利率的判斷，兩份文件的性質不同。<sup><a href="#fn1">1</a><a href="#fn4">4</a></sup></p>
+  <div class="card band" role="img" aria-label="截取3.5%至4.5%的相同比例尺：10月目標區間3.75%至4%，12月目標區間4%至4.25%；各寬0.25個百分點">
+    <div class="rowlab">10/28 決議：3.75%～4%<sup><a href="#fn3">3</a></sup></div>
+    <div class="track"><div class="seg" style="width:25%"></div><div class="seg ask" style="width:25%"></div><div class="seg" style="width:50%"></div></div>
+    <div class="rowlab">12/9 決議：4%～4.25%<sup><a href="#fn1">1</a></sup></div>
+    <div class="track"><div class="seg" style="width:50%"></div><div class="seg num" style="width:25%"></div><div class="seg" style="width:25%"></div></div>
+    <div class="ticks"><span style="left:0%">3.5%</span><span style="left:25%">3.75%</span><span style="left:50%">4%</span><span style="left:75%">4.25%</span><span style="left:100%">4.5%</span></div>
+    <div class="keyl"><span><i style="background:var(--b-add)"></i>淺藍：10 月區間</span><span><i style="background:var(--b-net)"></i>深藍：12 月區間</span></div>
+  </div>
+  <p class="note">座標尺截取 3.5%～4.5%，未從零開始；空白只是座標背景。區間寬度均為 0.25÷1×100%＝25%，起點分別為 25%、50%。1 碼＝0.25 個百分點＝25 個基點。<span class="rj">研究者推算</span><sup><a href="#fn3">3</a><a href="#fn1">1</a></sup></p>
+  <div class="g3">
+    <div class="card gc gok"><h3>正式決定：本次升息</h3><ul>
+      <li>12 比 0 通過，聯邦基金利率目標區間為 4%～4.25%。<sup><a href="#fn1">1</a></sup></li>
+      <li>執行指令指定美國日期 12/10 起維持新區間；準備金餘額利率調至 4.15%，主要融通利率調至 4.25%，同日生效，文件未指定生效鐘點。<sup><a href="#fn2">2</a></sup></li>
+      <li>維持銀行體系充裕準備金的政策沒有改變。<sup><a href="#fn1">1</a><a href="#fn3">3</a></sup></li>
+    </ul></div>
+    <div class="card gc g232"><h3>個別預測：年底利率判斷</h3><ul>
+      <li>2027 年底中位數表列 4.6%，實際點位中位數為 4.625%；相對本次中點 4.125%，淨差等值兩碼。<span class="rj">研究者推算</span><sup><a href="#fn4">4</a><a href="#fn5">5</a><a href="#fn1">1</a></sup></li>
+      <li>每人依當時資訊、自己認為適當的政策與其他假設提出預測，不能當成委員會承諾兩次升息。<sup><a href="#fn4">4</a></sup></li>
+    </ul></div>
+    <div class="card gc fed-pending"><h3>尚未定案：溝通改成什麼</h3><ul>
+      <li>華許說自己沒有提交個人點，仍會報告同僚的點陣圖，直到決定不同做法。<sup><a href="#fn6">6</a></sup></li>
+      <li>SEP 的 Figure 2 仍有點陣圖。開場稿未列替代格式或實施日；改革檢視已啟動，結果尚待正式文件。<sup><a href="#fn4">4</a><a href="#fn6">6</a><a href="#fn8">8</a><a href="#fn9">9</a></sup></li>
+    </ul></div>
+  </div>
+  <h3 class="subh">核對三段核心原文</h3>
+  <details class="oq"><summary>原文：12 月政策聲明第 1 段，決議幅度與區間</summary><q>The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent, in support of the Federal Reserve's dual mandate.</q><sup><a href="#fn1">1</a></sup></details>
+  <details class="oq"><summary>原文：SEP 導言第 1 段，預測的假設條件</summary><q>Each participant's projections were based on information available at the time of the meeting, together with her or his assessment of appropriate monetary policy—including a path for the federal funds rate and its longer-run value—and assumptions about other factors likely to affect economic outcomes.</q><sup><a href="#fn4">4</a></sup></details>
+  <details class="oq"><summary>原文：華許 12 月開場稿第 1 頁，未交個人點</summary><q>As is my practice—you’ve heard this before—I did not submit a dot of my own, but I pledged to my colleagues six months ago that I will dutifully report on their dot plot until we’ve determined a different practice, something I anticipate in the new year.</q><sup><a href="#fn6">6</a></sup></details>
+  <details class="gloss-pop"><summary>名詞速查</summary><dl>
+    <dt>FOMC 與雙重使命</dt><dd>聯邦公開市場委員會作出本次利率決策；政策目標包含充分就業與物價穩定。<sup><a href="#fn1">1</a><a href="#fn4">4</a></sup></dd>
+    <dt>目標區間、中點、基點</dt><dd>區間有上下限；本次中點為（4＋4.25）÷2＝4.125%。1 個基點＝0.01 個百分點，25 個基點就是 1 碼。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a></sup></dd>
+    <dt>SEP 與點陣圖</dt><dd>SEP 彙整個別經濟預測；點陣圖每個匿名點代表一人對指定年底適當利率中點或水準的判斷。<sup><a href="#fn4">4</a></sup></dd>
+    <dt>中位數、集中趨勢、全距</dt><dd>中位數是排序後的中間值，偶數份取中間兩值平均；集中趨勢剔除最高與最低各 3 份；全距涵蓋所有人的最低至最高值。後兩者都是個人預測的分布，不能當信賴區間。<sup><a href="#fn4">4</a></sup></dd>
+    <dt>PCE、核心 PCE 與 CPI</dt><dd>PCE 是個人消費支出物價指數；核心 PCE 排除食品及能源。CPI 是消費者物價指數，不能直接替代 SEP 使用的 PCE 指標。<sup><a href="#fn4">4</a><a href="#fn21">21</a></sup></dd>
+  </dl></details>
+</section>
+
+<section id="s2">
+  <h2 class="sec">2　「再升兩次」省略了預測條件，「未提交」省略了個人點</h2>
+  <p class="take">讀標題時先補回主詞與時間：誰對哪一年底作判斷、哪些內容已正式決定。逐句比較兩版政策正文，含表決導言共 11 個對照單位，結果是 3 改、1 刪、7 不變。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a><a href="#fn3">3</a></sup></p>
+  <div class="vs">
+    <div class="vr"><div class="h">「暗示 2027 年再升 2 次」<small>鉅亨決議報導標題</small></div><div class="o">應讀成「2027 年底利率中位數，相對本次中點等值淨升兩碼」。這是預測的淨幅度，未指定開哪兩次會、每次升多少，計算見<a href="#s3">第 3 節</a>。<sup><a href="#fn15">15</a><a href="#fn4">4</a></sup></div></div>
+    <div class="vr"><div class="h">兩次與三次人數「10 比 8」<small>同篇內文的人數說法</small></div><div class="o">官方分布是 9 個點等值淨升兩碼、8 個點等值淨升三碼，另 1 個點等值淨降兩碼，合計 18；不是一次升息決議的贊反票。<span class="rj">研究者推算</span><sup><a href="#fn15">15</a><a href="#fn4">4</a><a href="#fn5">5</a></sup></div></div>
+    <div class="vr"><div class="h">較 9 月「增加一次」<small>同篇內文的年度比較</small></div><div class="o">9 月對 2026、2027 年底的中位數都為 4.1%；12 月分別為 4.1%、4.6%。2027 年底預測上修 0.5 個百分點，不能據此說 9 月原估明年升一次。<span class="rj">研究者推算</span><sup><a href="#fn15">15</a><a href="#fn4">4</a></sup></div></div>
+    <div class="vr"><div class="h">「未提交點陣圖」<small>新浪短訊標題，繁體轉寫</small></div><div class="o">華許官方原話的限定是 <q>I did not submit a dot of my own</q>，指自己的個人點。SEP 與其中的 Figure 2 都已公布。<sup><a href="#fn17">17</a><a href="#fn6">6</a><a href="#fn4">4</a></sup></div></div>
+    <div class="vr"><div class="h">點陣圖與溝通方式「釀改革」<small>鉅亨記者會報導標題</small></div><div class="o">官方確有溝通小組與 SEP 檢視任務；現有開場稿沒有替代格式。該報導也說尚未宣布取消點陣圖、SEP 或記者會，不能把「預期新年」寫成新制已通過。<sup><a href="#fn18">18</a><a href="#fn6">6</a><a href="#fn8">8</a><a href="#fn9">9</a></sup></div></div>
+    <div class="vr"><div class="h">「刪除觀望措辭」<small>鉅亨聲明比較報導標題</small></div><div class="o">累積資訊句確實被本次政策行動句取代，但地緣政治不確定性仍偏高的措辭原封保留。「通膨仍偏高」與「將實現物價穩定」也不是新增判斷。<sup><a href="#fn16">16</a><a href="#fn1">1</a><a href="#fn3">3</a></sup></div></div>
+    <div class="vr"><div class="h">「下修通膨」<small>鉅亨決議報導摘要</small></div><div class="o">下修的是 2026 年核心 PCE，3.4%→3.3%；2027 年核心卻由 2.5%→2.7%，整體由 2.3%→2.4%，都上修。必須保留年份與指標。<sup><a href="#fn15">15</a><a href="#fn4">4</a></sup></div></div>
+    <div class="vr"><div class="h">「首次主持記者會」<small>原題目待修正文字，並非媒體錯誤</small></div><div class="o">10/28 已有華許官方記者會全文，標示 FINAL、共 18 頁，足以否定 12 月為首次。12 月現有稿則標示 PRELIMINARY，只有 6 頁開場，不能用來核對問答。<sup><a href="#fn7">7</a><a href="#fn6">6</a></sup></div></div>
+  </div>
+  <h3 class="subh">從等待資訊改為採取行動，其餘經濟描述維持</h3>
+  <p class="take">10 月聲明的「維持」（maintain）改成 12 月的「調升」（raise）；表決由 10 比 2 改為 12 比 0。10 月 Lisa D. Cook 與 Beth M. Hammack 原本就主張升息一碼，本次刪去她們反對維持利率的段落，不能說兩人從支持降息轉向升息。<sup><a href="#fn3">3</a><a href="#fn1">1</a></sup></p>
+  <p class="note">七個不變單位包括：充裕準備金、強勁經濟、不確定性與支出韌性、生產力與投資、就業與失業率，以及兩句通膨與物價穩定判斷。下表保留完整英文，改動列另列字詞。<span class="rj">研究者推算</span><sup><a href="#fn3">3</a><a href="#fn1">1</a></sup></p>
+  <details class="oq"><summary>完整原文對照：10/28、12/9 政策正文及表決導言，11 個單位</summary>
+    <div class="tbl-wrap"><table class="ctbl"><caption>10/28、12/9 聲明：政策正文與表決導言；列序依原文</caption><thead><tr><th scope="col">對照單位</th><th scope="col">12/9 原文</th><th scope="col">10/28 原文</th><th scope="col">字詞變化</th></tr></thead><tbody><tr><th scope="row">1・修改</th><td><q>The Federal Open Market Committee approved the following statement for release by a 12-0 vote:</q><sup><a href="#fn1">1</a></sup></td><td><q>The Federal Open Market Committee approved the following statement for release by a 10 – 2 vote:</q><sup><a href="#fn3">3</a></sup></td><td>replace: [10 – 2] → [12-0]</td></tr><tr><th scope="row">2・修改</th><td><q>The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent, in support of the Federal Reserve's dual mandate.</q><sup><a href="#fn1">1</a></sup></td><td><q>The Committee decided to maintain the target range for the federal funds rate at 3-3/4 to 4 percent, in support of the Federal Reserve's dual mandate.</q><sup><a href="#fn3">3</a></sup></td><td>replace: [maintain] → [raise]; replace: [at 3-3/4] → [by 1/4 percentage point]; insert: [] → [to 4-1/4]</td></tr><tr><th scope="row">3・不變</th><td><q>The Committee is continuing its policy of maintaining ample reserves in the banking system.</q><sup><a href="#fn1">1</a></sup></td><td><q>The Committee is continuing its policy of maintaining ample reserves in the banking system.</q><sup><a href="#fn3">3</a></sup></td><td>無</td></tr><tr><th scope="row">4・不變</th><td><q>Economic activity is expanding at a strong pace.</q><sup><a href="#fn1">1</a></sup></td><td><q>Economic activity is expanding at a strong pace.</q><sup><a href="#fn3">3</a></sup></td><td>無</td></tr><tr><th scope="row">5・不變</th><td><q>While uncertainty remains elevated owing, in part, to geopolitical developments, domestic spending has been resilient.</q><sup><a href="#fn1">1</a></sup></td><td><q>While uncertainty remains elevated owing, in part, to geopolitical developments, domestic spending has been resilient.</q><sup><a href="#fn3">3</a></sup></td><td>無</td></tr><tr><th scope="row">6・不變</th><td><q>Productivity growth is strong, and capital investment is robust.</q><sup><a href="#fn1">1</a></sup></td><td><q>Productivity growth is strong, and capital investment is robust.</q><sup><a href="#fn3">3</a></sup></td><td>無</td></tr><tr><th scope="row">7・不變</th><td><q>Job gains have kept pace with the workforce, and the unemployment rate has changed little.</q><sup><a href="#fn1">1</a></sup></td><td><q>Job gains have kept pace with the workforce, and the unemployment rate has changed little.</q><sup><a href="#fn3">3</a></sup></td><td>無</td></tr><tr><th scope="row">8・不變</th><td><q>Inflation remains elevated.</q><sup><a href="#fn1">1</a></sup></td><td><q>Inflation remains elevated.</q><sup><a href="#fn3">3</a></sup></td><td>無</td></tr><tr><th scope="row">9・修改</th><td><q>Today's policy action will help support a timely return of inflation to the Committee's 2 percent goal.</q><sup><a href="#fn1">1</a></sup></td><td><q>The accumulation of more information will help the Committee determine the policy stance appropriate to ensure a timely return of inflation to the Committee's 2 percent goal.</q><sup><a href="#fn3">3</a></sup></td><td>replace: [The accumulation of more information] → [Today's policy action]; replace: [the Committee determine the policy stance appropriate to ensure] → [support]</td></tr><tr><th scope="row">10・不變</th><td><q>The Committee will deliver price stability.</q><sup><a href="#fn1">1</a></sup></td><td><q>The Committee will deliver price stability.</q><sup><a href="#fn3">3</a></sup></td><td>無</td></tr><tr><th scope="row">11・刪除</th><td>本句刪除<sup><a href="#fn1">1</a></sup></td><td><q>Voting against the monetary policy action were Lisa D. Cook and Beth M. Hammack, who preferred to raise the target range for the federal funds rate by 1/4 percentage point at this meeting.</q><sup><a href="#fn3">3</a></sup></td><td>delete: [Voting against the monetary policy action were Lisa D. Cook and Beth M. Hammack, who preferred to raise the target range for the federal funds rate by 1/4 percentage point at this meeting.] → []</td></tr></tbody></table></div>
+  </details>
+</section>
+
+<section id="s3">
+  <h2 class="sec">3　18 個年底判斷有分歧，中位數不等於升息行事曆</h2>
+  <p class="take">2027 年的點集中在 4.625% 與 4.875%，仍有 1 個較低的 3.625%。這是匿名的年底判斷，與本次 12 張決策票回答不同問題。<sup><a href="#fn4">4</a><a href="#fn5">5</a><a href="#fn1">1</a></sup></p>
+  <h3 class="subh">2027 年底：9 人在中間、8 人更高、1 人更低</h3>
+  <div class="card rates" role="img" aria-label="2027年底匿名預測，非決策票：3.625%有1人，4.625%有9人，4.875%有8人；橫條以最多9人為100%">
+    <div class="rr"><div class="nm">3.625%</div><div class="tr"><i class="net" style="width:11.11%"></i></div><div class="v"><b>1 人</b><small>等值淨降 2 碼</small></div></div>
+    <div class="rr"><div class="nm">4.625%</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>9 人</b><small>等值淨升 2 碼</small></div></div>
+    <div class="rr"><div class="nm">4.875%</div><div class="tr"><i class="net" style="width:88.89%"></i></div><div class="v"><b>8 人</b><small>等值淨升 3 碼</small></div></div>
+  </div>
+  <p class="note">年底判斷，匿名、非決策票。人數取自 Figure 2；寬度＝人數÷9×100%，不是占全體的百分比。淨幅度以本次區間中點 4.125% 為基準；17 個點高於、1 個低於該中點。<span class="rj">研究者推算</span><sup><a href="#fn4">4</a><a href="#fn5">5</a><a href="#fn1">1</a></sup></p>
+  <div class="assume"><b>「明年兩碼」的精確算式：</b>（4.625－4.125）×100＝50 個基點；50÷25＝2 碼。SEP 表格把中位數四捨五入成 4.6%，不能用 4.6－4.125 算出 47.5 個基點，再當成政策幅度。年底淨差也無法告訴讀者全年如何來回調整。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a><a href="#fn4">4</a><a href="#fn5">5</a></sup></div>
+  <p class="take">18 份預測取排序第 9、10 值的平均，目前兩者都是 4.625%。即使有 1 個原在 4.625% 的點移到 4.875%，中位數也只是 4.75%，不會直接變成 4.875%。匿名點不能追蹤誰轉向；2028、2029 年各僅 17 份預測，也不能把不同年度的點串成同一個人的路徑。<span class="rj">研究者推算</span><sup><a href="#fn4">4</a><a href="#fn5">5</a></sup></p>
+  <h3 class="subh">9 月與 12 月預測：2027 年底修得最多</h3>
+  <div class="card pchart" role="img" aria-label="9月與12月政策利率中位數，單位百分比：2026年4.1與4.1，2027年4.1與4.6，2028年3.9與4.1，2029年3.6與3.6，長期3.2與3.4"><div class="pr"><div class="pn">2026 年底<small>適當利率預測中位數</small></div><div class="bars"><div class="br"><span class="lb">12 月</span><div class="tr"><i class="c-now" style="width:89.13%;background:var(--b-net)"></i></div><span class="val">4.1%</span></div><div class="br"><span class="lb">9 月</span><div class="tr"><i class="c-now" style="width:89.13%;background:var(--b-add)"></i></div><span class="val">4.1%</span></div></div></div><div class="pr"><div class="pn">2027 年底<small>適當利率預測中位數</small></div><div class="bars"><div class="br"><span class="lb">12 月</span><div class="tr"><i class="c-now" style="width:100%;background:var(--b-net)"></i></div><span class="val">4.6%</span></div><div class="br"><span class="lb">9 月</span><div class="tr"><i class="c-now" style="width:89.13%;background:var(--b-add)"></i></div><span class="val">4.1%</span></div></div></div><div class="pr"><div class="pn">2028 年底<small>適當利率預測中位數</small></div><div class="bars"><div class="br"><span class="lb">12 月</span><div class="tr"><i class="c-now" style="width:89.13%;background:var(--b-net)"></i></div><span class="val">4.1%</span></div><div class="br"><span class="lb">9 月</span><div class="tr"><i class="c-now" style="width:84.78%;background:var(--b-add)"></i></div><span class="val">3.9%</span></div></div></div><div class="pr"><div class="pn">2029 年底<small>適當利率預測中位數</small></div><div class="bars"><div class="br"><span class="lb">12 月</span><div class="tr"><i class="c-now" style="width:78.26%;background:var(--b-net)"></i></div><span class="val">3.6%</span></div><div class="br"><span class="lb">9 月</span><div class="tr"><i class="c-now" style="width:78.26%;background:var(--b-add)"></i></div><span class="val">3.6%</span></div></div></div><div class="pr"><div class="pn">長期<small>適當利率預測中位數</small></div><div class="bars"><div class="br"><span class="lb">12 月</span><div class="tr"><i class="c-now" style="width:73.91%;background:var(--b-net)"></i></div><span class="val">3.4%</span></div><div class="br"><span class="lb">9 月</span><div class="tr"><i class="c-now" style="width:69.57%;background:var(--b-add)"></i></div><span class="val">3.2%</span></div></div></div><div class="rkey"><span><i style="background:var(--b-net)"></i>12 月預測</span><span><i style="background:var(--b-add)"></i>9 月預測</span></div></div>
+  <p class="note">單位為百分比，都是適當政策下的年底中點或長期水準中位數。深藍為 12 月，淺藍為 9 月；各條寬度＝表列數值÷4.6×100%，從零起算，並非利率目標區間帶。<span class="rj">研究者推算</span><sup><a href="#fn4">4</a><a href="#fn5">5</a></sup></p>
+  <p class="take">2027 年底中位數由 4.1% 上修至 4.6%，是兩版預測差 0.5 個百分點；不是已決定的全年升息次數。9 月對 2026、2027 年底都估 4.1%，這兩個年度的中位數原先並沒有一碼的上升。<span class="rj">研究者推算</span><sup><a href="#fn4">4</a></sup></p>
+  <h3 class="subh">成長略上修，明年通膨與失業率也上修</h3>
+  <div class="tbl-wrap"><table class="ptbl"><caption>2027 年中位數；單位：%</caption><thead><tr><th scope="col">項目</th><th scope="col">12 月預測</th><th scope="col">9 月預測</th><th scope="col">修訂（百分點）</th></tr></thead><tbody>
+    <tr><th scope="row">實質 GDP 成長</th><td class="num">2.5</td><td class="num">2.4</td><td class="num">＋0.1<sup><a href="#fn4">4</a></sup></td></tr>
+    <tr><th scope="row">核心 PCE 通膨</th><td class="num">2.7</td><td class="num">2.5</td><td class="num">＋0.2<sup><a href="#fn4">4</a></sup></td></tr>
+    <tr><th scope="row">整體 PCE 通膨</th><td class="num">2.4</td><td class="num">2.3</td><td class="num">＋0.1<sup><a href="#fn4">4</a></sup></td></tr>
+    <tr><th scope="row">失業率</th><td class="num">4.2</td><td class="num">4.1</td><td class="num">＋0.1<sup><a href="#fn4">4</a></sup></td></tr>
+  </tbody></table></div>
+  <p class="note">修訂＝12 月減 9 月。GDP 與 PCE 是第 4 季對上年第 4 季，失業率為第 4 季平均。以上只取中位數，沒有把集中趨勢、全距或信賴區間混入。<span class="rj">研究者推算</span><sup><a href="#fn4">4</a></sup></p>
+  <p class="take">2026 年 GDP 由 2.3% 上修為 2.9%，核心 PCE 由 3.4% 下修為 3.3%；但 2028 年核心 PCE 仍由 2.2% 上修為 2.3%，2029 年維持 2%。因此，不能把今年核心通膨下修概括成每一年都下修。<sup><a href="#fn4">4</a></sup></p>
+  <details class="gloss-pop"><summary>展開其餘年度：成長、失業與兩種通膨中位數</summary><div class="tbl-wrap"><table class="ptbl"><caption>實質GDP成長率中位數（%）</caption><thead><tr><th scope="col">預測年度</th><th scope="col">12 月預測</th><th scope="col">9 月預測</th></tr></thead><tbody><tr><th scope="row">2026</th><td class="num">2.9<sup><a href="#fn4">4</a></sup></td><td class="num">2.3<sup><a href="#fn4">4</a></sup></td></tr><tr><th scope="row">2027</th><td class="num">2.5<sup><a href="#fn4">4</a></sup></td><td class="num">2.4<sup><a href="#fn4">4</a></sup></td></tr><tr><th scope="row">2028</th><td class="num">2.2<sup><a href="#fn4">4</a></sup></td><td class="num">2.2<sup><a href="#fn4">4</a></sup></td></tr><tr><th scope="row">2029</th><td class="num">2.3<sup><a href="#fn4">4</a></sup></td><td class="num">2.1<sup><a href="#fn4">4</a></sup></td></tr><tr><th scope="row">長期</th><td class="num">2.2<sup><a href="#fn4">4</a></sup></td><td class="num">2.0<sup><a href="#fn4">4</a></sup></td></tr></tbody></table></div><div class="tbl-wrap"><table class="ptbl"><caption>失業率中位數（%）</caption><thead><tr><th scope="col">預測年度</th><th scope="col">12 月預測</th><th scope="col">9 月預測</th></tr></thead><tbody><tr><th scope="row">2026</th><td class="num">4.1<sup><a href="#fn4">4</a></sup></td><td class="num">4.1<sup><a href="#fn4">4</a></sup></td></tr><tr><th scope="row">2027</th><td class="num">4.2<sup><a href="#fn4">4</a></sup></td><td class="num">4.1<sup><a href="#fn4">4</a></sup></td></tr><tr><th scope="row">2028</th><td class="num">4.2<sup><a href="#fn4">4</a></sup></td><td class="num">4.1<sup><a href="#fn4">4</a></sup></td></tr><tr><th scope="row">2029</th><td class="num">4.2<sup><a href="#fn4">4</a></sup></td><td class="num">4.1<sup><a href="#fn4">4</a></sup></td></tr><tr><th scope="row">長期</th><td class="num">4.2<sup><a href="#fn4">4</a></sup></td><td class="num">4.2<sup><a href="#fn4">4</a></sup></td></tr></tbody></table></div><div class="tbl-wrap"><table class="ptbl"><caption>整體PCE通膨率中位數（%）</caption><thead><tr><th scope="col">預測年度</th><th scope="col">12 月預測</th><th scope="col">9 月預測</th></tr></thead><tbody><tr><th scope="row">2026</th><td class="num">3.7<sup><a href="#fn4">4</a></sup></td><td class="num">3.7<sup><a href="#fn4">4</a></sup></td></tr><tr><th scope="row">2027</th><td class="num">2.4<sup><a href="#fn4">4</a></sup></td><td class="num">2.3<sup><a href="#fn4">4</a></sup></td></tr><tr><th scope="row">2028</th><td class="num">2.2<sup><a href="#fn4">4</a></sup></td><td class="num">2.1<sup><a href="#fn4">4</a></sup></td></tr><tr><th scope="row">2029</th><td class="num">2.0<sup><a href="#fn4">4</a></sup></td><td class="num">2.0<sup><a href="#fn4">4</a></sup></td></tr><tr><th scope="row">長期</th><td class="num">2.0<sup><a href="#fn4">4</a></sup></td><td class="num">2.0<sup><a href="#fn4">4</a></sup></td></tr></tbody></table></div><div class="tbl-wrap"><table class="ptbl"><caption>核心PCE通膨率中位數（%）</caption><thead><tr><th scope="col">預測年度</th><th scope="col">12 月預測</th><th scope="col">9 月預測</th></tr></thead><tbody><tr><th scope="row">2026</th><td class="num">3.3<sup><a href="#fn4">4</a></sup></td><td class="num">3.4<sup><a href="#fn4">4</a></sup></td></tr><tr><th scope="row">2027</th><td class="num">2.7<sup><a href="#fn4">4</a></sup></td><td class="num">2.5<sup><a href="#fn4">4</a></sup></td></tr><tr><th scope="row">2028</th><td class="num">2.3<sup><a href="#fn4">4</a></sup></td><td class="num">2.2<sup><a href="#fn4">4</a></sup></td></tr><tr><th scope="row">2029</th><td class="num">2.0<sup><a href="#fn4">4</a></sup></td><td class="num">2.0<sup><a href="#fn4">4</a></sup></td></tr></tbody></table></div></details>
+  <h3 class="subh">從改革任務到本次決議，再看下一份文件</h3>
+  <ol class="tl">
+    <li class="us"><div class="d">2026-07-09<small>美東日期</small></div><div class="e">Fed 公布工作小組；7 月貨幣政策報告將 SEP 列為溝通檢視對象。<sup><a href="#fn8">8</a><a href="#fn9">9</a></sup></div></li>
+    <li class="us"><div class="d">2026-09-15～16<small>美東會議日期</small></div><div class="e">9 月預測是本次修訂的比較基準；台灣央行另於 9/17 維持重貼現率 2%。<sup><a href="#fn4">4</a><a href="#fn10">10</a></sup></div></li>
+    <li class="us"><div class="d">2026-10-28<small>14:00 EDT<br>台灣 10/29 02:00</small></div><div class="e">10 比 2 維持利率；當天已有華許記者會全文。台灣時間為加 12 小時。<span class="rj">研究者推算</span><sup><a href="#fn3">3</a><a href="#fn7">7</a></sup></div></li>
+    <li class="us"><div class="d">2026-11-12<small>美東日期</small></div><div class="e">Fed 公布 2027 年修訂暫定日程，10/26～27 將討論廣義貨幣政策策略。<sup><a href="#fn14">14</a></sup></div></li>
+    <li class="tw"><div class="d">2026-11-30<small>台灣日期</small></div><div class="e">台灣央行發布匯率說明，立場為無預設匯率目標或特定防守價位。<sup><a href="#fn12">12</a></sup></div></li>
+    <li class="us big"><div class="d">2026-12-09<small>14:00 EST<br>台灣 12/10 03:00</small></div><div class="e"><b>12 比 0 升息，SEP 同步公布。</b>14:30 EST 記者會對應台灣 03:30；12 月換算加 13 小時。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a><a href="#fn4">4</a><a href="#fn13">13</a></sup></div></li>
+    <li class="us"><div class="d">2026-12-09<small>16:21 EST<br>台灣 12/10 05:21</small></div><div class="e">第三方典藏記錄川普批評貼文，內容與取得限制見<a href="#s4">各方說法</a>。<span class="rj">研究者推算</span><sup><a href="#fn20">20</a></sup></div></li>
+    <li class="us"><div class="d">2026-12-10<small>美國生效日期</small></div><div class="e">新區間的操作指令與兩項管理利率調整生效；不自行換成某個台灣鐘點。<sup><a href="#fn2">2</a></sup></div></li>
+    <li class="us fut"><div class="d">2026-12-10<small>21:30 台灣<br>未公布</small></div><div class="e">美國 11 月 CPI；精確時刻未有可引用的官方日程正文，見<a href="#cpi-limit">來源限制</a>。<sup><a href="#fn21">21</a></sup></div></li>
+    <li class="tw fut"><div class="d">2026-12-17<small>台灣・預定</small></div><div class="e">台灣央行理監事聯席會議及會後記者會。<sup><a href="#fn11">11</a></sup></div></li>
+    <li class="us fut"><div class="d">2026-12-31<small>03:00 台灣<br>美東 12/30 14:00</small></div><div class="e">12 月 FOMC 會議紀要預定公布。<span class="rj">研究者推算</span><sup><a href="#fn13">13</a></sup></div></li>
+    <li class="us fut"><div class="d">2027-01<small>媒體轉述</small></div><div class="e">小組向 FOMC 簡報的安排只見媒體轉述；同月 1/26～27 為官方暫定政策會議日期。<sup><a href="#fn18">18</a><a href="#fn14">14</a></sup></div></li>
+    <li class="fut"><div class="d">未定</div><div class="e">改革格式及實施日期，等待正式公開文件；「預期新年」不等於生效期限。<sup><a href="#fn6">6</a><a href="#fn9">9</a></sup></div></li>
+  </ol>
+  <p class="note">後續各日要看什麼、何時改判斷，集中列在<a href="#s6">第 6 節檢核表</a>。政策會議與資料公布是觀察日期，並非必須升息或完成改革的期限。</p>
+</section>
+
+<section id="s4">
+  <h2 class="sec">4　通膨判斷、降息要求與改革檢視，要分開核對出處</h2>
+  <p class="take">FOMC 的正式判斷是通膨仍偏高；川普則要求降息。華許的官方開場可直接核對，回應白宮郵件的問答目前只有媒體轉述，兩者不能混為同一種證據。<sup><a href="#fn1">1</a><a href="#fn6">6</a><a href="#fn19">19</a><a href="#fn20">20</a></sup></p>
+  <div class="cl">
+    <div class="card cc"><div class="top"><span class="lv lvA">A 官方聲明</span><b>FOMC：升息支持通膨回到目標</b></div><p><q>Inflation remains elevated.</q> 委員會認為本次行動有助通膨及時回到 2% 目標。<sup><a href="#fn1">1</a></sup></p><p class="chk">核對：12 比 0 確認的是本次決議；這句通膨判斷 10 月就已存在。<sup><a href="#fn1">1</a><a href="#fn3">3</a></sup></p></div>
+    <div class="card cc"><div class="top"><span class="lv lvA">A 官方開場</span><span class="lv lvU">單方說法</span><b>華許：通膨須明確、夠快回落</b></div><p>華許表示，須確信基礎通膨正明確且以足夠快的速度朝目標回落，會前趨勢顯示需要更多行動；金融條件雖已收緊，整體仍難稱為緊。<sup><a href="#fn6">6</a></sup></p><details class="oq"><summary>原文：12 月開場稿第 5 頁，政策行動判準</summary><q>My standard for policy action is the one I defined in the Jackson Hole framework: We have to be confident that underlying inflation is moving to our objective, clearly and at sufficient speed.</q><sup><a href="#fn6">6</a></sup></details><p class="chk">核對：這是主席對政策條件的評估，不是保證下一次會議升息。<sup><a href="#fn6">6</a></sup></p></div>
+    <div class="card cc"><div class="top"><span class="lv lvC">C 媒體轉述</span><span class="lv lvU">單方說法</span><b>華許問答：未收到降息郵件</b></div><p>鉅亨轉述華許稱，他從其他理事得知郵件內容，並主張政策獨立、仍願聽取政府意見。<sup><a href="#fn19">19</a></sup></p><p class="chk">核對：現有官方 PDF 只有開場，沒有這段問答；本文不補英文引文，也不升為 A 級。<sup><a href="#fn6">6</a><a href="#fn19">19</a></sup></p></div>
+    <div class="card cc"><div class="top"><span class="lv lvC">C 第三方典藏</span><span class="lv lvU">單方說法</span><b>川普：批評升息，要求降息</b></div><p>第三方保存的貼文批評 Fed 妨礙經濟成長，要求降息並主張用節省的利息減債；直接要求是 <q>LOWER INTEREST RATES!</q><sup><a href="#fn20">20</a></sup></p><details class="oq"><summary>原文：第三方典藏 Original Post 首句，12/9 貼文</summary><q>The Federal Reserve is doing everything possible to kill the potentially Greatest Economy in the History of America.</q><sup><a href="#fn20">20</a></sup></details><p class="chk">核對：本人平台未取得可讀正文，引用的是第三方保存的英文，非白宮公告；內容屬政策訴求，不當成已證實的經濟因果。<sup><a href="#fn20">20</a></sup></p></div>
+  </div>
+  <h3 class="subh">改革已有檢視任務，還沒有替代制度</h3>
+  <p class="take">7/9 官方公告的溝通小組由 Peter R. Fisher、Arminio Fraga、Mervyn King 共同領導，任務是檢視 Fed 如何在不確定性下傳達政策討論與決策。7 月貨幣政策報告明列 SEP，措辭是可能建議調整現行安排。<sup><a href="#fn8">8</a><a href="#fn9">9</a></sup></p>
+  <details class="oq"><summary>原文：7 月貨幣政策報告第 2 部，溝通工作小組小節</summary><q>One of the new independent task forces will explore Federal Reserve communications, including the Summary of Economic Projections, with the possibility of suggesting changes to current arrangements.</q><sup><a href="#fn9">9</a></sup></details>
+  <p class="take">12 月開場稿第 6 頁只說未來幾週開始收到部分結果，將考慮改善政策執行。至於 2027 年 1 月起向 FOMC 簡報、之後發布公開報告，目前僅有鉅亨轉述，未取得官方問答，因此維持 C 級；不能據此填入新制格式或生效日。<sup><a href="#fn6">6</a><a href="#fn18">18</a></sup></p>
+  <p class="note">華許另在官方開場提到，199 個 PCE 細項中，52% 過去 12 個月漲價逾 3%，高於疫情及其後影響之前 20 年的 32%。這是主席提供的分析，未取得底層計算表；52% 是細項占比，不是 CPI 通膨率，也不是今晚 CPI 的任何預告。<span class="lv lvU">單方說法</span><sup><a href="#fn6">6</a></sup></p>
+</section>
+
+<section id="s5">
+  <h2 class="sec">5　台美政策數字差擴大，台灣仍要等 12/17 決議</h2>
+  <p class="take">以台灣央行 9/17 維持的重貼現率 2% 作參照，Fed 區間中點減去它的差額，由 1.875 擴大至 2.125 個百分點。這只是兩種政策工具的算術比較。<span class="rj">研究者推算</span><sup><a href="#fn10">10</a><a href="#fn3">3</a><a href="#fn1">1</a></sup></p>
+  <div class="card rates" role="img" aria-label="Fed區間中點減台灣重貼現率2%：10月差1.875個百分點，12月差2.125個百分點，擴大0.25個百分點；兩種政策工具不同">
+    <div class="rr"><div class="nm">10 月</div><div class="tr"><i class="add" style="width:88.24%"></i></div><div class="v"><b>1.875</b><small>個百分點</small></div></div>
+    <div class="rr"><div class="nm">12 月</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>2.125</b><small>個百分點</small></div></div>
+  </div>
+  <p class="note">寬度＝差額÷2.125×100%，由零起算。10 月：（3.75＋4）÷2－2＝1.875；12 月：（4＋4.25）÷2－2＝2.125；增加 0.25 個百分點。工具不同，不能代表存款報酬、避險後利差或套利報酬。<span class="rj">研究者推算</span><sup><a href="#fn3">3</a><a href="#fn1">1</a><a href="#fn10">10</a></sup></p>
+  <p class="take">台灣央行官方預定 12/17 召開理監事聯席會議，會後舉行記者會；目前不能替尚未發生的決議填入跟進升息幅度。<sup><a href="#fn11">11</a></sup></p>
+  <p class="take">匯率方面，央行 11/30 已表明新台幣匯率原則上由市場供需決定，沒有預設匯率目標或特定防守價位；若過度波動、失序而有損經濟金融穩定之虞，將維持市場秩序。這是決議之前的歷史立場，不能當成對 12 月 Fed 升息的新回應。<sup><a href="#fn12">12</a></sup></p>
+  <p class="take">華許所稱美元自 9 月政策決定後升值近 5%，口徑是貿易加權美元，並非新台幣對美元匯率變化。要更新台灣判斷，須看央行實際政策、新匯率說明與同期間可核對的匯率、資金資料，不能由本次差額直接推出台幣將貶值。<span class="lv lvU">主席評估</span><sup><a href="#fn6">6</a><a href="#fn12">12</a></sup></p>
+  <p class="note">本站前兩篇已交代 11 月就業與美元走強的背景，本篇接續核對新決議、預測與改革進度。</p>
+</section>
+
+<section id="s6">
+  <h2 class="sec">6　下一步看實際數據與正式文件，再更新判斷</h2>
+  <p class="take">接下來先看 CPI 實際公布值，再看台灣央行決議與 Fed 紀要。改革則要等正式格式與實施安排；一份年底預測不能替代這些後續證據。<sup><a href="#fn21">21</a><a href="#fn11">11</a><a href="#fn13">13</a><a href="#fn6">6</a></sup></p>
+  <div class="nx">
+    <div class="nr"><div class="d">12/10 21:30<br>台灣・未公布</div><div class="t"><b>美國 11 月 CPI：</b>核對整體與核心的月增、年增及細項；取得實際值後才更新通膨訊號的判讀，不能直接替代 SEP 的 PCE 預測。精確時刻的限制見下段。<sup><a href="#fn21">21</a><a href="#fn4">4</a></sup></div></div>
+    <div class="nr"><div class="d">12/17 台灣<br>預定・時刻未確認</div><div class="t"><b>央行決議與記者會：</b>若實際調整利率，就以新重貼現率重算政策數字差；若有新匯率說明，再更新目前引用的歷史立場。<sup><a href="#fn11">11</a><a href="#fn10">10</a><a href="#fn12">12</a></sup></div></div>
+    <div class="nr"><div class="d">12/31 03:00 台灣<br>美東 12/30 14:00</div><div class="t"><b>12 月 FOMC 紀要：</b>看政策條件與討論分歧。若有新增內容，補上 12 比 0 表決未呈現的討論；仍不能把中位數當承諾。台灣時刻為 EST 加 13 小時。<span class="rj">研究者推算</span><sup><a href="#fn13">13</a><a href="#fn1">1</a><a href="#fn4">4</a></sup></div></div>
+    <div class="nr"><div class="d">2027-01-26～27<br>美東・暫定</div><div class="t"><b>下一場 FOMC 政策會議：</b>以實際決議更新利率，不推定 1 月必升息。官方公告說，除 10 月策略會議外，原則上在每次會議第 2 天公布決策；本文未指定 1 月發布鐘點。<sup><a href="#fn14">14</a></sup></div></div>
+    <div class="nr"><div class="d">2027-01<br>僅媒體轉述</div><div class="t"><b>工作小組簡報：</b>鉅亨轉述將從 1 月向 FOMC 簡報、後續發布報告。若出現公開原文，才據以確認具體方案與日期，未公開前維持 C 級。<sup><a href="#fn18">18</a></sup></div></div>
+    <div class="nr"><div class="d u">日期未定</div><div class="t"><b>政策溝通改革文件：</b>只有替代格式、適用對象、發布頻率與實施日期正式公布，才把「檢視中」改為「已定案」。華許預期新年有不同做法，尚不是硬性期限。<sup><a href="#fn6">6</a><a href="#fn9">9</a></sup></div></div>
+  </div>
+  <p class="note" id="cpi-limit"><b>CPI 時刻的來源限制：</b>鉅亨支持 12/10 美國上午、台灣晚間公布；21:30 是本次提供的追蹤時刻，對應 08:30 EST 加 13 小時。未取得可引用的美國勞工統計局（BLS）日程正文，精確時刻不列為 A 級確認；截至本文時間，數據尚未公布。<span class="rj">研究者推算</span><sup><a href="#fn21">21</a></sup></p>
+  <div class="miss"><h3>這篇沒涵蓋的</h3><ul>
+    <li>12 月記者會官方完整問答；現有 PDF 只有開場，問答維持媒體轉述。<sup><a href="#fn6">6</a><a href="#fn18">18</a><a href="#fn19">19</a></sup></li>
+    <li>點陣圖與 SEP 的替代格式、正式實施日，以及尚未公開的小組結果。<sup><a href="#fn6">6</a><a href="#fn9">9</a></sup></li>
+    <li>主席 PCE 細項分析的底層計算表；本文只能確認他提出過這組數字。<sup><a href="#fn6">6</a></sup></li>
+    <li>川普本人平台的可讀原始貼文，目前引用的是第三方典藏。<sup><a href="#fn20">20</a></sup></li>
+    <li>尚未公布的 CPI 結果與可引用的 BLS 精確日程正文。<sup><a href="#fn21">21</a></sup></li>
+  </ul></div>
+
+  <div class="related">
+    <h3>相關議題<small>這篇沒展開、值得再追的問題；之後做成解析會在這裡加連結</small></h3>
+    <ol>
+      <li><span class="rq">九月到十二月，哪些經濟預測改動最大？</span><span class="rw">分清利率上修伴隨的是成長、通膨還是失業預測變化。</span></li>
+      <li><span class="rq">台美利差擴大時，新台幣與廣義美元如何對照？</span><span class="rw">連接美元前篇，檢驗匯率變動能否只由利差說明。</span></li>
+      <li><span class="rq">十八個利率點如何影響中位數與分歧幅度？</span><span class="rw">補足只報兩碼所省略的少數意見與中位數敏感度。</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="sources">
+  <h2 class="sec">來源與核對</h2>
+  <p class="trial"><b>這篇怎麼寫的：</b>決議、聲明差異與預測表以機關原文核對；自行換算與計數另標示。官方開場、媒體問答與第三方貼文分列出處。A 級表示原文可核對，不代表官員評估或預測一定成真。</p>
+  <div class="card srcbar" role="img" aria-label="文末21則註腳：A級機關原文14則，占66.67%；C級單一媒體或第三方典藏7則，占33.33%；無B級或獨立單方級註腳">
+    <div class="track"><i class="a" style="width:66.67%">A 原文 14</i><i class="c" style="width:33.33%">C 轉述 7</i></div>
+    <div class="keyl"><span><i style="background:var(--ok)"></i>A 機關原文：14 則</span><span><i style="background:var(--mid)"></i>C 單一媒體或第三方典藏：7 則</span></div>
+  </div>
+  <p class="note">依下列註腳逐則計數，14÷21×100%＝66.67%、7÷21×100%＝33.33%；同一出處重複引用不重算。官員評估與政治訴求的「單方說法」另在正文標示，不重複計入來源總數。<span class="rj">研究者推算</span></p>
+  <div class="stats"><div class="stat"><b>21 則</b><span>實際引用來源註腳</span></div><div class="stat"><b>14 則</b><span>A 級機關原文</span></div><div class="stat"><b>7 則</b><span>C 級媒體或典藏</span></div></div>
+  <div class="card fn"><ol>
+    <li id="fn1"><span class="lv lvA">A</span>聯準會，Federal Reserve issues FOMC statement，2026-12-09，表決導言、政策正文及發布時間。<a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm">12 月政策聲明</a>。</li>
+    <li id="fn2"><span class="lv lvA">A</span>聯準會，Implementation Note issued December 9, 2026，2026-12-09，準備金利率、操作指令與主要融通利率，指定 12/10 美國日期生效。<a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a1.htm">政策執行說明</a>。</li>
+    <li id="fn3"><span class="lv lvA">A</span>聯準會，Federal Reserve issues FOMC statement，2026-10-28，10 比 2 表決、政策正文及反對理由。<a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm">10 月政策聲明</a>。</li>
+    <li id="fn4"><span class="lv lvA">A</span>聯準會，FOMC Projections materials, accessible version，2026-12-09，導言、Table 1 及註解、Figure 2；9 月比較值亦載於表內。<a href="https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm">SEP 可讀表</a>。</li>
+    <li id="fn5"><span class="lv lvA">A</span>聯準會，Summary of Economic Projections，2026-12-09，PDF 第 1 頁說明、第 2 頁 Table 1、第 4 頁 Figure 2；點位人數依整理表計數。<a href="https://www.federalreserve.gov/monetarypolicy/files/fomcprojtabl20261209.pdf">SEP 原始 PDF</a>。</li>
+    <li id="fn6"><span class="lv lvA">A</span>聯準會，Chairman Warsh’s Press Conference Opening Statement，2026-12-09，PDF 共 6 頁、PRELIMINARY；第 1 頁個人點、第 3 頁 PCE 細項、第 4 頁美元、第 5 頁金融條件與政策門檻、第 6 頁小組進度。現有內容未含問答。<a href="https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261209.pdf">12 月官方開場稿</a>。</li>
+    <li id="fn7"><span class="lv lvA">A</span>聯準會，Chairman Warsh’s Press Conference，2026-10-28，PDF 第 1 頁標題、日期與發言者；全文共 18 頁、FINAL。<a href="https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261028.pdf">10 月官方記者會全文</a>。</li>
+    <li id="fn8"><span class="lv lvA">A</span>聯準會，Federal Reserve announces the leadership and objectives of its task forces to advance the conduct of monetary policy，2026-07-09，Communications 任務及共同負責人。<a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20260709a.htm">工作小組公告</a>。</li>
+    <li id="fn9"><span class="lv lvA">A</span>聯準會，Monetary Policy Report, Part 2，2026-07，A task force will explore Federal Reserve communications 小節。<a href="https://www.federalreserve.gov/monetarypolicy/2026-07-mpr-part2.htm">貨幣政策報告：溝通檢視</a>。</li>
+    <li id="fn10"><span class="lv lvA">A</span>台灣中央銀行，〈中央銀行理監事聯席會議決議新聞稿〉，2026-09-17，第 3 節政策利率。<a href="https://www.cbc.gov.tw/tw/cp-302-192864-4319f-1.html">9 月央行決議</a>。</li>
+    <li id="fn11"><span class="lv lvA">A</span>台灣中央銀行，〈115 年中央銀行理監事聯席會議預定日期〉，2025-12-18 公布，含 2026-12-17 及會後記者會安排；未確認時刻。<a href="https://www.cbc.gov.tw/tw/cp-357-189514-82841-1.html">央行預定日程</a>。</li>
+    <li id="fn12"><span class="lv lvA">A</span>台灣中央銀行，〈新台幣匯率由市場供需決定；近期新台幣貶值並非台美利差所致〉，2026-11-30，尤其第 4 節；屬本次 Fed 決議前的官方立場。<a href="https://www.cbc.gov.tw/tw/cp-302-195262-83102-1.html">央行匯率說明</a>。</li>
+    <li id="fn13"><span class="lv lvA">A</span>聯準會，December 2026 Calendar，2026 年 12 月日程，FOMC Meetings 欄列記者會 12/9 14:30、紀要 12/30 14:00；轉為台灣時間另行計算。<a href="https://www.federalreserve.gov/newsevents/2026-December.htm">12 月官方行事曆</a>。</li>
+    <li id="fn14"><span class="lv lvA">A</span>聯準會，Federal Reserve announces revised tentative schedule of Federal Open Market Committee meetings in 2027，2026-11-12，1/26～27 與 10 月策略會議安排；日期為暫定。<a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm">2027 年修訂日程</a>。</li>
+    <li id="fn15"><span class="lv lvC">C</span>鉅亨，〈Fed無懼川普施壓升息1碼 暗示2027年再升2次〉，2026-12-10 03:04（台灣），僅用來核對標題、10 比 8 及較 9 月增加一次等說法；實際分布改引官方。<a href="https://news.cnyes.com/news/id/6686594">決議報導</a>。</li>
+    <li id="fn16"><span class="lv lvC">C</span>鉅亨，〈Fed 10月、12月聲明比一比：刪除觀望措辭！12票一致升息1碼〉，2026-12-10 03:30（台灣）；逐句判斷另以兩版官方聲明核對。<a href="https://news.cnyes.com/news/id/6687451">聲明比較報導</a>。</li>
+    <li id="fn17"><span class="lv lvC">C</span>新浪，〈沃什：未提交点阵图〉短訊，2026-12-10 03:32（台灣），標題省略的主詞範圍另以官方開場核對。<a href="https://finance.sina.cn/7x24/2026-12-10/detail-inkcqqwv3825106.d.html">未交點短訊</a>。</li>
+    <li id="fn18"><span class="lv lvC">C</span>鉅亨，〈一文掌握華許記者會六大重點：通膨仍高、暗示明年升2碼、點狀圖與溝通方式釀改革〉，2026-12-10 04:25（台灣），政策溝通段；1 月簡報與後續公開報告尚缺官方問答原文。<a href="https://news.cnyes.com/news/id/6686572">記者會重點報導</a>。</li>
+    <li id="fn19"><span class="lv lvC">C</span>鉅亨，〈華許稱未收到川普降息郵件 強調聯準會獨立但不「孤立」〉，2026-12-10 08:10（台灣），郵件與政策獨立性的問答轉述；未取得對應官方逐字稿。<a href="https://news.cnyes.com/news/id/6687551">郵件問答報導</a>。</li>
+    <li id="fn20"><span class="lv lvC">C</span>Trump’s Truth（Defending Democracy Together 第三方典藏），川普批評 Fed 貼文，發布 2026-12-09 16:21 EST、典藏擷取同日 22:11 EST；本文未取得本人平台可讀正文，政策訴求屬單方說法。<a href="https://www.trumpstruth.org/statuses/43919">第三方保存的貼文與時間紀錄</a>。</li>
+    <li id="fn21"><span class="lv lvC">C</span>鉅亨，〈Fed決策不是重頭戲？今晚CPI恐改寫明年升息路徑〉，2026-12-10 06:10（台灣），首段僅支持 12/10 美國上午、台灣晚間。21:30 依本次提供時刻及 08:30 EST 換算；BLS 日程正文未取得，搜尋摘要未作引文，不列 A 級。<a href="https://news.cnyes.com/news/id/6687485">CPI 待公布報導</a>。</li>
+  </ol></div>
+  <p class="foot">本文以 2026-12-10 13:01（台灣時間）可核對的內容為界；未公布數據不填值，未定制度不補日期。這頁是資訊整理，不是投資建議。</p>
+</section>
+
+</div>
+</body>
+</html>
