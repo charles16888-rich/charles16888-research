@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>美國債務上限剩餘空間</title>
+<style>
+:root{
+  --bg:#f5f6f8; --card:#ffffff; --ink:#1b2230; --muted:#5a6577; --line:#dfe3ea; --soft:#eef1f5;
+  --acc:#1a5fd0; --acc-bg:#e1ecfd;
+  --tw:#c2410c; --tw-bg:#fdecdb;
+  --ok:#14804a; --ok-bg:#dcf3e6;
+  --mid:#a86b00; --mid-bg:#fbefd4;
+  --bad:#c0392b; --bad-bg:#fbe3df;
+  --b-net:#1a5fd0; --b-add:#8fb3ef; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#1a5fd0; --s-new:#c2410c;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+    --acc:#86b4ff; --acc-bg:#172a4b;
+    --tw:#ffa06b; --tw-bg:#3e2815;
+    --ok:#4cc586; --ok-bg:#12341f;
+    --mid:#e8ab3c; --mid-bg:#3a2c0c;
+    --bad:#ff7b6e; --bad-bg:#3d1a16;
+    --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+    --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+  --acc:#86b4ff; --acc-bg:#172a4b;
+  --tw:#ffa06b; --tw-bg:#3e2815;
+  --ok:#4cc586; --ok-bg:#12341f;
+  --mid:#e8ab3c; --mid-bg:#3a2c0c;
+  --bad:#ff7b6e; --bad-bg:#3d1a16;
+  --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;overflow-wrap:anywhere}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 64px}
+h1,h2,h3,h4,p{margin:0}
+sup{font-size:.7em;line-height:0}
+sup a{color:var(--acc);text-decoration:none;padding:0 1px}
+sup a + a::before{content:",";color:var(--muted);padding-right:1px}
+.kicker{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.03em}
+h1{font-size:clamp(23px,3.3vw,33px);line-height:1.32;margin-top:4px}
+.trial{margin-top:12px;font-size:14px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
+.trial b{color:var(--ink)}
+.three{margin-top:16px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.three h2{font-size:17px}
+.three ol{margin:8px 0 0;padding-left:1.4em;display:grid;gap:8px;font-size:16px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:14px;align-items:center;font-size:13px;color:var(--muted)}
+.lv{display:inline-flex;align-items:center;font-size:12px;font-weight:700;border-radius:6px;padding:0 7px;line-height:1.7;white-space:nowrap}
+.lvA{color:var(--ok);background:var(--ok-bg)}
+.lvB{color:var(--acc);background:var(--acc-bg)}
+.lvC{color:var(--mid);background:var(--mid-bg)}
+.lvU{color:var(--tw);background:var(--tw-bg)}
+.rj{background:var(--mid-bg);border-radius:4px;padding:0 4px;font-size:.92em;white-space:nowrap}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.toc a{font-size:13.5px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:3px 11px}
+
+section{margin-top:42px}
+h2.sec{font-size:clamp(20px,2.4vw,24px);line-height:1.35}
+.take{margin-top:8px;font-size:16px;max-width:54em}
+.note{margin-top:10px;font-size:13.5px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+
+/* 進度 */
+.ladder{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.ladder li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 10px 12px;font-size:13px;line-height:1.5}
+.ladder li b{display:block;font-size:14.5px;line-height:1.35;margin-bottom:3px}
+.ladder li span{color:var(--muted)}
+.ladder li.done{border-top:5px solid var(--ok)}
+.ladder li.now{border:2px solid var(--tw);border-top-width:5px;background:var(--tw-bg)}
+.ladder li.now::before{content:"現在在這";position:absolute;top:-13px;left:8px;background:var(--tw);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:0 8px;line-height:1.8}
+.ladder li.next{border-top:5px dashed var(--line)}
+
+/* 稅率比較 */
+.rates{margin-top:16px;padding:14px 16px}
+.rr{display:grid;grid-template-columns:92px minmax(0,1fr) 128px;gap:10px;align-items:center;padding:4px 0}
+.rr .nm{font-size:14.5px;font-weight:700;text-align:right}
+.rr.tw .nm{color:var(--tw)}
+.rr .tr{position:relative;height:24px;background:var(--soft);border-radius:6px;overflow:hidden}
+.rr .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.rr .tr i.net{background:var(--b-net)}
+.rr .tr i.add{background:var(--b-add)}
+.rr .tr i.oth{background:var(--b-oth)}
+.rr.tw .tr{outline:2px solid var(--tw);outline-offset:1px}
+.rr .v{font-size:14px;line-height:1.35}
+.rr .v b{font-size:15.5px}
+.rr .v small{display:block;color:var(--muted);font-size:12px}
+.rkey{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13.5px}
+.rkey span{display:inline-flex;align-items:center;gap:6px}
+.rkey i{width:14px;height:12px;border-radius:3px;display:inline-block}
+
+/* 不疊加的算法 */
+.stk{margin-top:16px;padding:14px 16px;display:grid;gap:10px}
+.sr{display:grid;grid-template-columns:150px minmax(0,1fr) 58px;gap:10px;align-items:center}
+.sr .nm{font-size:14px;line-height:1.4;font-weight:700}
+.sr .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.sr .bar{display:flex;height:30px;border-radius:6px;overflow:hidden;background:var(--soft)}
+.sr .bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;min-width:0}
+.sr .bar .mfn{background:var(--s-mfn)}
+.sr .bar .old{background:var(--s-old)}
+.sr .bar .new{background:var(--s-new)}
+.sr .tot{font-size:18px;font-weight:800;text-align:right}
+
+/* 時間線 */
+.tl{list-style:none;margin:16px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:131px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl li{position:relative;display:grid;grid-template-columns:118px minmax(0,1fr);gap:28px;padding:6px 0}
+.tl li::before{content:"";position:absolute;left:126px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--muted)}
+.tl li.us::before{border-color:var(--acc);background:var(--acc)}
+.tl li.tw::before{border-color:var(--tw);background:var(--tw)}
+.tl li.fut::before{border-style:dashed;background:var(--card)}
+.tl li.big::before{width:16px;height:16px;left:124px;top:12px;border-color:var(--tw);background:var(--tw);box-shadow:0 0 0 4px var(--tw-bg)}
+.tl .d{font-size:14px;font-weight:700;text-align:right;line-height:1.5;padding-top:4px}
+.tl .d small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.tl .e{font-size:15px;line-height:1.6;padding-top:3px}
+.tl .e .lv{margin-left:6px;vertical-align:1px}
+
+/* 豁免三欄 */
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.gc{padding:14px 16px;border-top:5px solid var(--c)}
+.gc h3{font-size:16px;color:var(--c);line-height:1.4}
+.gc p.sub{font-size:13px;color:var(--muted);margin-top:2px}
+.gc ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.gc li{font-size:14px;line-height:1.55;padding-left:12px;border-left:3px solid var(--line)}
+.gc li small{color:var(--muted)}
+.gok{--c:var(--ok)} .g232{--c:var(--acc)} .gno{--c:var(--bad)}
+.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.cnt div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.cnt b{display:block;font-size:22px;line-height:1.2}
+.cnt span{font-size:13px;color:var(--muted)}
+
+/* 標題對原文 */
+.vs{display:grid;gap:10px;margin-top:16px}
+.vr{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+.vr .h{background:var(--soft);padding:12px 14px;font-size:15px;font-weight:700;line-height:1.5}
+.vr .h small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.vr .o{padding:12px 16px;font-size:14.5px;line-height:1.65}
+.vr .o small{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+.vr .o q{font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;color:var(--muted);quotes:"“" "”"}
+
+/* 官方說法 */
+.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.cc{padding:12px 16px}
+.cc .top{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.cc p{font-size:14.5px;line-height:1.65}
+.cc p.chk{font-size:13px;color:var(--muted);margin-top:6px}
+
+/* 接下來 */
+.nx{display:grid;gap:8px;margin-top:16px}
+.nr{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.nr .d{font-weight:700;font-size:14.5px}
+.nr .d.u{color:var(--muted)}
+.nr .t{font-size:14.5px;line-height:1.6}
+.miss{margin-top:16px;background:var(--soft);border:1px dashed var(--muted);border-radius:12px;padding:12px 16px}
+.miss h3{font-size:15.5px}
+.miss ul{margin:6px 0 0;padding-left:1.2em;font-size:14.5px;display:grid;gap:4px}
+
+/* 來源 */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.stat b{display:block;font-size:clamp(19px,5vw,23px);line-height:1.25;white-space:nowrap}
+.stat span{display:block;font-size:13px;color:var(--muted)}
+.fn{margin-top:16px;padding:12px 16px}
+.fn ol{margin:0;padding-left:1.8em;display:grid;gap:7px;font-size:13.5px;line-height:1.6}
+.fn li .lv{margin-right:4px}
+.fn a{color:var(--acc);word-break:break-all}
+.foot{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.7}
+
+/* 新增：先搞懂背景與 17 項產品舉例 */
+.subh{margin-top:22px;font-size:16.5px;line-height:1.4}
+.bg-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.bgc{padding:14px 16px;display:grid;gap:8px;align-content:start}
+.bgc h3{font-size:16px;line-height:1.4}
+.bgc p{font-size:14.5px;line-height:1.65}
+.bgc ul{margin:0;padding-left:1.2em;display:grid;gap:5px;font-size:14px;line-height:1.55}
+.myth{margin-top:14px;background:var(--tw-bg);border:1px solid var(--tw);border-radius:12px;padding:12px 16px;font-size:14.5px;line-height:1.65}
+.myth h3{font-size:15.5px;color:var(--tw);margin-bottom:4px}
+.myth ul{margin:4px 0 0;padding-left:1.25em;display:grid;gap:5px}
+
+.tbl-wrap{margin-top:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.ctbl,.ptbl{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.55}
+.ctbl{min-width:540px}
+.ptbl{min-width:760px}
+.ctbl th,.ctbl td,.ptbl th,.ptbl td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ctbl thead th,.ptbl thead th{background:var(--soft);font-size:13px;font-weight:700;white-space:nowrap}
+.ctbl tbody tr:last-child td,.ptbl tbody tr:last-child td{border-bottom:none}
+.ptbl th.num,.ptbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ptbl td.num b{font-size:14.5px}
+.ptbl tr.grp td{background:var(--soft);font-weight:700;font-size:13.5px;color:var(--ink);padding:7px 11px}
+.ptbl .code{display:block;font-size:12px;color:var(--muted);font-family:Consolas,"Cascadia Mono",monospace}
+.ptbl .subv{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
+.ptbl .hi{color:var(--tw)}
+.ptbl .ok{color:var(--ok)}
+.ptbl .bad{color:var(--bad)}
+
+.chain{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.chain li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;box-shadow:var(--shadow)}
+.chain li .step{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.chain li .num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;flex-shrink:0}
+.chain li.now-step{border:2px solid var(--tw);background:var(--tw-bg)}
+.chain li.now-step .num{background:var(--tw)}
+.chain li b{display:block;font-size:15px;line-height:1.4;margin-bottom:4px}
+.chain li .src{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:12px;color:var(--muted)}
+
+.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.gloss div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.6}
+.gloss b{display:block;font-size:14.5px;margin-bottom:2px}
+
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.fc{padding:12px 14px;border-top:4px solid var(--c)}
+.fc h3{font-size:15px;color:var(--c);line-height:1.35}
+.fc p{font-size:13.5px;line-height:1.6;margin-top:5px}
+.fc .eq{margin-top:6px;background:var(--soft);border-radius:8px;padding:6px 9px;font-size:13px;font-weight:700}
+.f-now{--c:var(--s-old)} .f-prop{--c:var(--tw)} .f-alt{--c:var(--bad)}
+
+.assume{margin-top:14px;background:var(--mid-bg);border:1px dashed var(--mid);border-radius:12px;padding:11px 15px;font-size:14px;line-height:1.65}
+.assume b{color:var(--ink)}
+
+.pchart{margin-top:16px;padding:14px 16px;display:grid;gap:14px}
+.pr{display:grid;grid-template-columns:168px minmax(0,1fr);gap:12px;align-items:center}
+.pr .pn{font-size:14px;font-weight:700;line-height:1.4}
+.pr .pn small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.pr .bars{display:grid;gap:5px}
+.pr .br{display:grid;grid-template-columns:56px minmax(0,1fr) 48px;gap:8px;align-items:center;font-size:12.5px}
+.pr .br .lb{color:var(--muted);text-align:right;white-space:nowrap}
+.pr .br .tr{height:16px;background:var(--soft);border-radius:5px;overflow:hidden;position:relative}
+.pr .br .tr i{display:block;height:100%;border-radius:5px}
+.pr .br .tr i.c-now{background:var(--s-old)}
+.pr .br .tr i.c-prop{background:var(--s-new)}
+.pr .br .tr i.c-alt{background:var(--bad)}
+.pr .br .tr i.c-zero{background:var(--ok);min-width:4px}
+.pr .br .val{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll-hint{font-size:12.5px;color:var(--muted);margin-top:12px}
+
+@media (max-width:900px){
+  .ladder{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}
+  .g3,.cnt,.bg-cards,.chain,.f3{grid-template-columns:minmax(0,1fr)}
+  .cl,.gloss{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .ladder{grid-template-columns:minmax(0,1fr);row-gap:14px}
+  .ladder li.now{margin-top:6px}
+  .rr{grid-template-columns:64px minmax(0,1fr) 96px;gap:8px}
+  .rr .nm{font-size:13.5px}
+  .rr .v{font-size:13px}
+  .sr{grid-template-columns:minmax(0,1fr) 52px;row-gap:4px}
+  .sr .nm{grid-column:1 / -1}
+  .pr{grid-template-columns:minmax(0,1fr);gap:6px}
+  .pr .br{grid-template-columns:50px minmax(0,1fr) 46px;gap:6px}
+  .tl::before{left:7px}
+  .tl li{grid-template-columns:minmax(0,1fr);gap:2px;padding:6px 0 6px 28px}
+  .tl li::before{left:2px}
+  .tl li.big::before{left:0}
+  .tl .d{text-align:left}
+  .vr{grid-template-columns:minmax(0,1fr)}
+  .nr{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+/* ===== 共用追加樣式（301 那篇沒有、之後每篇都用）。init_template.py 會把這個檔併進 template\head.html ===== */
+
+/* 長引文自己一行 */
+.qline{display:block;margin-top:6px;font-family:Consolas,"Cascadia Mono",monospace;font-size:12.5px;line-height:1.6;color:var(--muted);quotes:"\201c" "\201d"}
+
+/* --- v2 結構：首屏四問、跳轉按鈕、收合的來源等級／名詞速查／原文 --- */
+.four{margin-top:14px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.four h2{font-size:17px}
+.four dl{margin:8px 0 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 12px}
+.four dt{font-size:13.5px;font-weight:800;color:var(--acc);padding-top:1px}
+.four dd{margin:0;font-size:15.5px;line-height:1.65}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.jump a{flex:1 1 220px;display:block;text-decoration:none;font-size:14.5px;font-weight:700;color:var(--acc);background:var(--acc-bg);border:1px solid var(--acc);border-radius:10px;padding:9px 12px}
+.legend-pop,.gloss-pop{margin-top:12px;font-size:13.5px}
+.legend-pop summary,.gloss-pop summary{cursor:pointer;color:var(--acc);font-weight:700}
+.legend-pop>div,.legend-pop>ul,.gloss-pop>dl{margin:8px 0 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.legend-pop>div,.legend-pop>ul{display:grid;gap:6px;list-style:none}
+.gloss-pop dl{display:grid;gap:6px}
+.gloss-pop dt{font-weight:700}
+.gloss-pop dd{margin:0 0 4px;color:var(--muted)}
+.oq{margin:6px 0 2px;font-size:13px}
+.oq summary{cursor:pointer;color:var(--muted);font-weight:600}
+.oq q{display:block;margin-top:6px;padding:8px 12px;background:var(--soft);border-left:3px solid var(--acc);border-radius:6px;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.6;color:var(--ink);quotes:"\201c" "\201d"}
+
+/* --- v3 圖像元件（2026-12-01）。顏色語意固定：綠＝准或已確認、黃＝附條件或延後、紅＝駁回或沒准、灰＝不在權限或媒體說法、藍＝中性數字 --- */
+
+/* 1 首屏：三個大數字＋進度條 */
+.hero3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.hero3 div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow)}
+.hero3 b{display:block;font-size:clamp(19px,5.6vw,28px);line-height:1.2}
+.hero3 span{display:block;font-size:12.5px;color:var(--muted);line-height:1.45}
+.hero3 .ok b{color:var(--ok)} .hero3 .mid b{color:var(--mid)} .hero3 .bad b{color:var(--bad)} .hero3 .num b{color:var(--acc)}
+.steps{display:flex;gap:4px;margin:10px 0 0;padding:0;list-style:none}
+.steps li{flex:1 1 0;min-width:0;font-size:11.5px;line-height:1.35;text-align:center;padding:6px 3px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.steps li b{display:block;font-size:12.5px}
+.steps li.done{background:var(--ok-bg);color:var(--ok)}
+.steps li.now{background:var(--tw);color:var(--card)}
+
+/* 2 範圍帶：把一段範圍（高度、金額、稅率區間）照比例切成幾段 */
+.band{margin-top:14px;padding:16px 16px 14px}
+.band .rowlab{font-size:13px;font-weight:700;margin:10px 0 4px}
+.band .rowlab:first-child{margin-top:0}
+.band .track{position:relative;display:flex;height:30px;border-radius:7px;overflow:hidden;background:var(--soft)}
+.band .seg{height:100%}
+.seg.ok{background:var(--ok)} .seg.mid{background:var(--mid)} .seg.bad{background:var(--bad)} .seg.ask{background:var(--b-add)} .seg.num{background:var(--b-net)}
+.seg.no{background:repeating-linear-gradient(45deg,var(--b-oth) 0 6px,transparent 6px 12px)}
+.band .ticks{position:relative;height:34px;font-size:11.5px;color:var(--muted)}
+.band .ticks span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
+.band .ticks span.low{top:17px}
+.band .ticks span:first-child{transform:none}
+.band .ticks span:last-child{transform:translateX(-100%)}
+.keyl{display:grid;gap:5px;margin-top:10px;font-size:13.5px}
+.keyl span{display:flex;gap:8px;align-items:baseline}
+.keyl i{flex:0 0 14px;height:12px;border-radius:3px;display:inline-block;transform:translateY(1px)}
+
+/* 3 單位圖：一格代表固定數量，量級差很多時用（橫條會細到看不見） */
+.units{margin-top:14px;padding:14px 16px;display:grid;gap:12px}
+.urow{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:start}
+.urow .nm{font-size:13.5px;font-weight:700;line-height:1.4}
+.urow .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:2px;max-width:560px}
+.cells i{aspect-ratio:1;border-radius:2px;background:var(--b-net)}
+.cells.plan i{background:var(--b-add)}
+.cells.real i{background:var(--b-oth)}
+.cells i.half{background:linear-gradient(90deg,var(--b-net) 50%,var(--soft) 50%)}
+.cells.plan i.half{background:linear-gradient(90deg,var(--b-add) 50%,var(--soft) 50%)}
+.cells.real i.half{background:linear-gradient(90deg,var(--b-oth) 50%,var(--soft) 50%)}
+
+/* 4 階梯圖＋時間尺：幾個期限各要做到多少、彼此隔多久 */
+.ms{margin-top:14px;padding:16px}
+.ms .bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;align-items:end;height:150px;border-bottom:2px solid var(--line)}
+.ms .bars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.ms .bars b{font-size:14px;margin-bottom:3px}
+.ms .bars i{display:block;background:var(--b-net);border-radius:6px 6px 0 0;min-height:4px}
+.ms .lab{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;text-align:center;font-size:12.5px;margin-top:6px}
+.ms .lab small{display:block;color:var(--muted);font-size:11.5px}
+.ruler{display:flex;margin-top:14px;font-size:11.5px;color:var(--muted);text-align:center}
+.ruler span{border-top:4px solid var(--b-add);padding-top:4px;min-width:0}
+.ruler span.wait{border-top-color:var(--mid)}
+
+/* 5 裁決列：一列一個爭點，中間的色塊是結果 */
+.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)} .chip.mid{background:var(--mid-bg);color:var(--mid)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)} .chip.out{background:var(--soft);color:var(--muted)}
+.rul{display:grid;gap:8px;margin-top:14px}
+.rul .r{display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(0,1.6fr);gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.rul .r .chip{justify-self:start}
+.rul .issue{font-size:14.5px;font-weight:700;line-height:1.4}
+.rul .issue small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.rul .why{font-size:13.5px;line-height:1.5;color:var(--muted)}
+
+/* 6 來源強度條：這篇有多少靠官方原文 */
+.srcbar{margin-top:14px;padding:14px 16px}
+.srcbar .track{display:flex;height:26px;border-radius:7px;overflow:hidden}
+.srcbar .track i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:var(--card);min-width:0;white-space:nowrap;overflow:hidden}
+.srcbar .track i.a{background:var(--ok)} .srcbar .track i.b{background:var(--acc)} .srcbar .track i.u{background:var(--tw)} .srcbar .track i.c{background:var(--mid)}
+
+@media (max-width:640px){
+  .four dl{grid-template-columns:minmax(0,1fr);gap:2px}
+  .four dd{margin-bottom:8px}
+  .hero3{grid-template-columns:minmax(0,1fr)}
+  .hero3 div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center}
+  .hero3 b{font-size:20px;line-height:1.25}
+  .steps li{font-size:10.5px}
+  .steps li b{font-size:11.5px}
+  .urow{grid-template-columns:minmax(0,1fr);gap:4px}
+  .rul .r{grid-template-columns:minmax(0,1fr);gap:4px}
+}
+
+/* 相關議題（2026-12-06）：文末延伸問題，像 Perplexity；related.md 由 assemble_page.py 放進第 6 節最後 */
+.related{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 4px;box-shadow:var(--shadow)}
+.related h3{font-size:15.5px;margin:0}
+.related h3 small{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:2px}
+.related ol{list-style:none;margin:8px 0 0;padding:0}
+.related li{position:relative;border-top:1px solid var(--line);padding:9px 56px 9px 0}
+.related li::after{content:"\5F85\89E3\6790";position:absolute;right:0;top:11px;font-size:11.5px;line-height:1.4;padding:1px 6px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.related li.done::after{content:"\2192";background:none;font-size:16px;top:8px;font-weight:700;color:var(--tw)}
+.related .rq{display:block;font-weight:600;line-height:1.5}
+.related .rw{display:block;font-size:13px;line-height:1.5;color:var(--muted);margin-top:2px}
+.related li.done a{display:block;color:inherit;text-decoration:none}
+.related li.done .rq{color:var(--tw)}
+/* 本篇追加 */
+/* 沿用共用元件，無新增樣式。 */
+.backlink{margin:0 0 8px;font-size:14px}.backlink a{color:var(--acc);text-decoration:none}.backlink a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="backlink"><a href="../../category.html?cat=news-analysis">← 新聞解析</a></p>
+  <p class="kicker">新聞解析｜資料截至 2026-12-10 13:55（台灣時間）</p>
+  <h1>美國借款空間剩約4,800億美元：額度縮小，下一關要看付款資源</h1>
+  <div class="hero3" role="img" aria-label="2026年12月8日：法定上限約41.1兆美元，剩餘借款空間約4,800億美元，TGA現金約8,606億美元">
+    <div class="num"><b>41.1兆美元</b><span>約數｜法定上限</span></div>
+    <div class="num"><b>4,800億美元</b><span>約數｜剩餘借款空間</span></div>
+    <div class="num"><b>8,606億美元</b><span>約數｜TGA現金</span></div>
+  </div>
+  <p class="note">均為12/8美國報表日資料；精確換算依序為41.103996兆、4,800.24億、8,606.01億美元。借款空間＝上限減受限債務，現金另列，兩者不可疊加。<span class="lv lvA">A</span> <span class="rj">研究者推算</span><sup><a href="#fn1">1</a></sup></p>
+  <ol class="steps" aria-label="進度：2025年7月4日提高上限；2026年12月8日仍有借款空間；若接近或碰上限則看非常措施，若資源不足則面臨付款壓力，後兩者日期未定">
+    <li class="done"><b>提高上限</b>2025/7/4</li>
+    <li class="now"><b>尚有空間</b>2026/12/8</li>
+    <li><b>若需措施</b>日期未定</li>
+    <li><b>若難付款</b>日期未定</li>
+  </ol>
+  <p class="note">後兩格是條件，並非排定日程；非常措施可在接近上限時採用，新法律也可能在任一階段改變條件，不必然走到最後一格。<sup><a href="#fn2">2</a><a href="#fn4">4</a><a href="#fn5">5</a></sup></p>
+  <div class="four">
+    <h2>先看結論</h2>
+    <dl>
+      <dt>之前已經知道的</dt><dd>2025/7/4法律增加5兆美元上限；財政部於7/7停止非常措施、恢復正常債務管理。<sup><a href="#fn2">2</a><a href="#fn4">4</a></sup></dd>
+      <dt>這次新增的</dt><dd>12/8普通借款空間約4,800億美元，占上限1.17%；這是12/8餘額，並非12/10即時值。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a><a href="#fn9">9</a></sup></dd>
+      <dt>還沒定的</dt><dd>本次觸頂日與X日仍未確定；現有材料未取得2026年新啟動信或財政部確定X日，BPC的11/18初步估計也不是官方日期。<sup><a href="#fn3">3</a><a href="#fn14">14</a></sup></dd>
+      <dt>下一個驗證點</dt><dd>下一次實際發布的DTS第IIIC表與第I表、部長新信或新法律；未排定的公告不能先填固定日期。<sup><a href="#fn9">9</a><a href="#fn8">8</a><a href="#fn3">3</a><a href="#fn2">2</a></sup></dd>
+    </dl>
+  </div>
+  <nav class="jump"><a href="#s2">4,800億怎麼算 ↓</a><a href="#s4">離付款壓力還差哪些條件 ↓</a><a href="#s6">用哪些文件追蹤 ↓</a></nav>
+  <nav class="toc"><a href="#s1">原文數字</a><a href="#s2">快訊與口徑</a><a href="#s3">規模與時間線</a><a href="#s4">各方說法</a><a href="#s5">台灣影響</a><a href="#s6">後續驗證</a></nav>
+  <details class="legend-pop"><summary>ⓘ 來源等級說明</summary><ul>
+    <li><span class="lv lvA">A</span> 當事機關或公司原文。</li>
+    <li><span class="lv lvB">B</span> 兩個以上獨立來源一致。</li>
+    <li><span class="lv lvC">C</span> 單一媒體或民間分析來源。</li>
+    <li><span class="lv lvU">單方說法</span> 當事人自己的主張或預測；本文BPC預測另列此類，不算政府公告。</li>
+    <li><span class="rj">研究者推算</span> 依原始數據計算差額、比例或單位換算。</li>
+  </ul></details>
+</header>
+
+<section id="s1">
+  <h2 class="sec">4,800億是剩餘借款額度，國庫現金另有餘額</h2>
+  <p class="take">財政部12/8《每日財政報表》（DTS）顯示，上限已占用98.83%，剩餘1.17%；這個比例描述借款額度，不能當成違約機率。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a></sup></p>
+  <div class="card band" role="img" aria-label="12月8日法定上限41,103,996百萬美元為100%；受限債務40,623,972百萬美元占98.83%，剩餘480,024百萬美元占1.17%">
+    <div class="rowlab">法定上限全長＝100%</div>
+    <div class="track"><div class="seg num" style="width:98.832172%"></div><div class="seg ask" style="width:1.167828%"></div></div>
+    <div class="keyl"><span><i style="background:var(--b-net)"></i>已占用98.83%</span><span><i style="background:var(--b-add)"></i>剩餘1.17%</span></div>
+  </div>
+  <p class="note">同以美元比較，分母為41,103,996百萬美元；（41,103,996－40,623,972）÷41,103,996×100＝1.167828%，已占98.832172%。圖面顯示至小數第2位，寬度保留6位。<span class="lv lvA">A</span> <span class="rj">研究者推算</span><sup><a href="#fn1">1</a></sup></p>
+  <ul>
+    <li><b>法定上限：</b>41,103,996百萬美元，換算41.103996兆美元，是法律允許的借款上限。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a><a href="#fn3">3</a></sup></li>
+    <li><b>受限債務（按上限規則調整後的債務）：</b>40,623,972百萬美元，換算40.623972兆美元。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a></sup></li>
+    <li><b>借款空間：</b>上面兩數相減，為480,024百萬美元，換算4,800.24億美元。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a></sup></li>
+    <li><b>TGA（財政部一般帳戶）現金：</b>860,601百萬美元，換算8,606.01億美元，是帳戶餘額，不是還能再借的額度。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a></sup></li>
+  </ul>
+  <details class="oq"><summary>原文：12/8 DTS第3頁Table IIIC；欄序為當日收盤、當日期初、月初、財年初</summary>
+    <q>Statutory Debt Limit $ 41,103,996 $ 41,103,996 $ 41,103,996 $ 41,103,996</q>
+    <q>Total Public Debt Subject to Limit $ 40,623,972 $ 40,625,659 $ 40,704,498 $ 39,979,128</q><sup><a href="#fn1">1</a></sup>
+  </details>
+  <details class="oq"><summary>原文：12/8 DTS第1頁Table I；欄序為當日、當月、財年</summary>
+    <q>Treasury General Account (TGA) Closing Balance $ 860,601 $ 860,601 $ 860,601</q><sup><a href="#fn1">1</a></sup>
+  </details>
+  <h3 class="subh">法律增加的是額度，沒有新增支出承諾</h3>
+  <p class="take">2025/7/4批准的P.L.119-21第72001條，將上限增加5兆美元；條文寫的是增額，精確上限仍須讀DTS。財政部並說明，提高債務上限是為既有法律義務融資，不授權新的支出承諾。<sup><a href="#fn2">2</a><a href="#fn1">1</a><a href="#fn3">3</a></sup></p>
+  <details class="oq"><summary>原文：P.L.119-21，PDF第262頁§72001；批准日期見第331頁</summary>
+    <q>The limitation under section 3101(b) of title 31, United States Code, as most recently increased by section 401(b) of Public Law 118–5 (31 U.S.C. 3101 note), is increased by $5,000,000,000,000.</q>
+    <q>Approved July 4, 2025.</q><sup><a href="#fn2">2</a></sup>
+  </details>
+  <p class="note">財政部Debt Limit說明：<q>The debt limit does not authorize new spending commitments.</q><sup><a href="#fn3">3</a></sup></p>
+  <details class="gloss-pop"><summary>名詞速查</summary><dl>
+    <dt>受限債務</dt><dd>依債限規則調整後、用來和法定上限比較的數字。<sup><a href="#fn1">1</a></sup></dd>
+    <dt>總債務</dt><dd>包含公眾持有與政府內部持有；還要做表列調整，才是受限債務。<sup><a href="#fn8">8</a><a href="#fn1">1</a></sup></dd>
+    <dt>TGA</dt><dd>財政部一般帳戶；此處使用第I表的當日收盤現金餘額。<sup><a href="#fn1">1</a></sup></dd>
+    <dt>非常措施</dt><dd>依法暫時調整部分基金投資、證券發行或贖回，避免超過上限的工具，不能永久提高上限。<sup><a href="#fn4">4</a></sup></dd>
+    <dt>X日</dt><dd>現金與非常措施等資源不足以如期履行所有義務的時點，與普通借款碰頂分開。<sup><a href="#fn5">5</a><a href="#fn14">14</a></sup></dd>
+  </dl></details>
+</section>
+
+<section id="s2">
+  <h2 class="sec">快訊量級相符，最容易錯的是拿總債務直接扣上限</h2>
+  <p class="take">新浪12/10 05:02快訊所稱「截至12/8尚有約4,800億美元」，可用DTS核對；該頁未另標時區，也沒有宣告即將違約。需要補足的是精確數字與債務定義。<sup><a href="#fn6">6</a><a href="#fn1">1</a></sup></p>
+  <div class="vs">
+    <div class="vr"><div class="h">快訊：41.1兆美元<small>上限約數</small></div><div class="o">DTS列41.103996兆美元。相減須用41,103,996百萬美元，不能拿四捨五入的兆元約數扣精確債務。<span class="rj">研究者推算</span><sup><a href="#fn6">6</a><a href="#fn1">1</a></sup></div></div>
+    <div class="vr"><div class="h">快訊：尚有4,800億美元<small>借款空間</small></div><div class="o">精確差額為4,800.24億美元，量級一致；這不是國庫現金，也不是可用天數。<span class="rj">研究者推算</span><sup><a href="#fn6">6</a><a href="#fn1">1</a><a href="#fn5">5</a></sup></div></div>
+    <div class="vr"><div class="h">容易誤讀：用總債務直接扣<small>以下兩項並非新浪說法</small></div><div class="o">總債務須扣除其他債務、未攤銷折價與聯邦融資銀行項目，再加政府機關擔保債務，才是受限債務。<sup><a href="#fn1">1</a></sup></div></div>
+    <div class="vr"><div class="h">容易誤讀：空間小，已到X日</div><div class="o">12/8尚有借款空間及TGA現金；非常措施與現金不足是另須確認的條件，不能由1.17%直接跳到付款違約。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a><a href="#fn4">4</a><a href="#fn5">5</a></sup></div></div>
+  </div>
+  <h3 class="subh">從總債務轉成受限債務：單位均為百萬美元</h3>
+  <div class="tbl-wrap"><table class="ptbl">
+    <thead><tr><th>項目</th><th class="num">12/8數值</th><th>計算角色</th></tr></thead><tbody>
+      <tr><td>公眾持有債務</td><td class="num">33,040,067</td><td>總債務分項<sup><a href="#fn1">1</a></sup></td></tr>
+      <tr><td>政府內部持有</td><td class="num">7,786,433</td><td>總債務分項<sup><a href="#fn1">1</a></sup></td></tr>
+      <tr class="grp"><td>總債務</td><td class="num">40,826,500</td><td>上兩項小計，以下從此數調整<sup><a href="#fn1">1</a></sup></td></tr>
+      <tr><td>其他債務</td><td class="num">－474</td><td>扣項<sup><a href="#fn1">1</a></sup></td></tr>
+      <tr><td>未攤銷折價</td><td class="num">－198,463</td><td>扣項；是計價調整，不是新增支出<sup><a href="#fn1">1</a></sup></td></tr>
+      <tr><td>聯邦融資銀行</td><td class="num">－3,591</td><td>扣項<sup><a href="#fn1">1</a></sup></td></tr>
+      <tr><td>政府機關擔保債務</td><td class="num">＋0</td><td>加項<sup><a href="#fn1">1</a></sup></td></tr>
+      <tr class="grp"><td>受限債務</td><td class="num">40,623,972</td><td>調整後總計<sup><a href="#fn1">1</a></sup></td></tr>
+      <tr><td>法定上限</td><td class="num">41,103,996</td><td>相減的基準<sup><a href="#fn1">1</a></sup></td></tr>
+      <tr><td>借款空間</td><td class="num">480,024</td><td>上限減受限債務；<span class="rj">研究者推算</span><sup><a href="#fn1">1</a></sup></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">完整算式：40,826,500－474－198,463－3,591＋0＝40,623,972。小計、總計不能再和分項重複相加；總債務與受限債務差202,528百萬美元，即2,025.28億美元。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a></sup></p>
+  <p class="take">若誤用總債務，會算成41,103,996－40,826,500＝277,496百萬美元，只得2,774.96億美元；差異來自定義，並非兩份官方資料矛盾。同日Debt to the Penny精確至美分的總債務，換算並四捨五入至百萬美元後，也與DTS總債務一致。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a><a href="#fn7">7</a><a href="#fn8">8</a></sup></p>
+  <details class="oq"><summary>原文：12/8 DTS第3頁Table IIIC完整分項；欄序為當日收盤、當日期初、月初、財年初</summary>
+    <q>Debt Held by the Public $ 33,040,067 $ 33,054,157 $ 33,083,223 $ 32,425,013</q>
+    <q>Intragovernmental Holdings 7,786,433 7,772,682 7,822,821 7,746,813</q>
+    <q>Total Public Debt Outstanding 40,826,500 40,826,839 40,906,044 40,171,825</q>
+    <q>Other Debt (-) 474 474 474 474</q>
+    <q>Unamortized Discount (-) 198,463 197,115 197,481 188,632</q>
+    <q>Federal Financing Bank (-) 3,591 3,591 3,591 3,591</q>
+    <q>Guaranteed Debt of Government Agencies 0 0 0 0</q><sup><a href="#fn1">1</a></sup>
+  </details>
+</section>
+
+<section id="s3">
+  <h2 class="sec">9月底以來空間縮小，短期卻不是每天倒數</h2>
+  <p class="take">9/30至12/8，借款空間由1,124.868降至480.024十億美元，減少644.844十億美元；但11/30的399.498十億美元比12/8更低。這組資料足以支持持續追蹤，不能當作每天等速耗用的倒數。<span class="rj">研究者推算</span><sup><a href="#fn10">10</a><a href="#fn12">12</a><a href="#fn1">1</a></sup></p>
+  <div class="card rates" role="img" aria-label="5個報表日剩餘借款空間，單位十億美元：9月30日1,124.868；10月30日776.921；11月30日399.498；12月7日478.337；12月8日480.024">
+    <div class="rr"><div class="nm">9/30</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>1,124.868</b><small>十億美元</small></div></div>
+    <div class="rr"><div class="nm">10/30</div><div class="tr"><i class="net" style="width:69.067748%"></i></div><div class="v"><b>776.921</b><small>十億美元</small></div></div>
+    <div class="rr"><div class="nm">11/30</div><div class="tr"><i class="net" style="width:35.515100%"></i></div><div class="v"><b>399.498</b><small>十億美元</small></div></div>
+    <div class="rr"><div class="nm">12/7</div><div class="tr"><i class="net" style="width:42.523834%"></i></div><div class="v"><b>478.337</b><small>十億美元</small></div></div>
+    <div class="rr"><div class="nm">12/8</div><div class="tr"><i class="net" style="width:42.673807%"></i></div><div class="v"><b>480.024</b><small>十億美元</small></div></div>
+  </div>
+  <p class="note">5期均為2026年美國報表日快照，採各期DTS第3頁Table IIIC總計，上限均為41,103,996百萬美元。空間＝上限－受限債務，再除1,000換為十億美元；寬度＝各期空間÷1,124.868×100%。只有5個快照，不連成每日線圖。<span class="rj">研究者推算</span><sup><a href="#fn10">10</a><a href="#fn11">11</a><a href="#fn12">12</a><a href="#fn13">13</a><a href="#fn1">1</a></sup></p>
+  <h3 class="subh">同一天的兩種緩衝，放在一起只比較量級</h3>
+  <div class="card rates" role="img" aria-label="12月8日：法定借款空間480.024十億美元，TGA現金860.601十億美元；不同性質，不能疊加">
+    <div class="rr"><div class="nm">借款空間</div><div class="tr"><i class="net" style="width:55.777765%"></i></div><div class="v"><b>480.024</b><small>十億美元｜額度</small></div></div>
+    <div class="rr"><div class="nm">TGA現金</div><div class="tr"><i class="oth" style="width:100%"></i></div><div class="v"><b>860.601</b><small>十億美元｜現金</small></div></div>
+    <div class="rkey"><span><i style="background:var(--b-net)"></i>上限差額</span><span><i style="background:var(--b-oth)"></i>帳戶現金</span></div>
+  </div>
+  <p class="note">寬度分母為860.601十億美元；480.024÷860.601×100＝55.777765%。現金是帳戶存量，借款空間是法律額度，性質不同、不可疊加，也不是可用天數；付款能否持續還要看收支與非常措施。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a><a href="#fn4">4</a><a href="#fn5">5</a></sup></p>
+  <p class="take">12/8的借款空間反而比12/7增加1,687百萬美元，即16.87億美元。因此，不能拿剩額除以某個日均舉債量，就替本次觸頂或X日排日期。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a><a href="#fn13">13</a><a href="#fn14">14</a></sup></p>
+  <h3 class="subh">已發生的日期，與尚未確定的關卡分開看</h3>
+  <ol class="tl">
+    <li class="us"><div class="d">2025-01-21<small>美國日期</small></div><div class="e">財政部年報記載開始使用非常措施，屬歷史事件。<sup><a href="#fn4">4</a></sup></div></li>
+    <li class="us"><div class="d">2025-07-04</div><div class="e">P.L.119-21批准，第72001條增加5兆美元上限。<sup><a href="#fn2">2</a></sup></div></li>
+    <li class="us"><div class="d">2025-07-07</div><div class="e">財政部停止非常措施、恢復正常債務管理；與法律批准日不同。<sup><a href="#fn4">4</a></sup></div></li>
+    <li class="us"><div class="d">2026-09-30</div><div class="e">借款空間1,124.868十億美元。<span class="rj">研究者推算</span><sup><a href="#fn10">10</a></sup></div></li>
+    <li class="us"><div class="d">2026-10-30</div><div class="e">借款空間776.921十億美元。<span class="rj">研究者推算</span><sup><a href="#fn11">11</a></sup></div></li>
+    <li class="us"><div class="d">2026-11-09</div><div class="e">GAO發布債務審計，說明資源不足與延遲付款的條件。<sup><a href="#fn5">5</a></sup></div></li>
+    <li class="us"><div class="d">2026-11-18</div><div class="e">BPC提出初步估計，屬民間預測，詳見<a href="#s4">各方說法</a>。<sup><a href="#fn14">14</a></sup></div></li>
+    <li class="us"><div class="d">2026-11-30</div><div class="e">借款空間399.498十億美元。<span class="rj">研究者推算</span><sup><a href="#fn12">12</a></sup></div></li>
+    <li class="us"><div class="d">2026-12-07</div><div class="e">借款空間478.337十億美元。<span class="rj">研究者推算</span><sup><a href="#fn13">13</a></sup></div></li>
+    <li class="big"><div class="d">2026-12-08<small>美國報表日</small></div><div class="e">借款空間480.024十億美元，TGA現金860.601十億美元。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a></sup></div></li>
+    <li class="us"><div class="d">2026-12-09</div><div class="e">資料平台標示更新，涵蓋至12/8，不能讀成12/9餘額。<sup><a href="#fn9">9</a><a href="#fn8">8</a></sup></div></li>
+    <li class="us"><div class="d">2026-12-10<small>05:02；頁面未標時區</small></div><div class="e">新浪刊出上述快訊，引用的數據日期仍是12/8。<sup><a href="#fn6">6</a></sup></div></li>
+    <li class="fut"><div class="d">日期未定</div><div class="e">新上限法律、本次非常措施與X日通知，均需等實際文件；現有材料未取得確定日程。<sup><a href="#fn3">3</a><a href="#fn4">4</a><a href="#fn14">14</a></sup></div></li>
+  </ol>
+  <div class="tbl-wrap"><table class="ctbl"><thead><tr><th>未來關卡</th><th>日期性質</th><th>認定依據</th></tr></thead><tbody>
+    <tr><td>觸及上限</td><td>官方日期未定</td><td>DTS上限與受限債務差額；BPC估計不能取代實際數據。<sup><a href="#fn1">1</a><a href="#fn14">14</a></sup></td></tr>
+    <tr><td>新措施或新法律</td><td>日期未定</td><td>看部長公告與正式成法，不能把歷史措施當成本次啟動。<sup><a href="#fn3">3</a><a href="#fn4">4</a><a href="#fn2">2</a></sup></td></tr>
+    <tr><td>X日</td><td>尚無本次財政部確定日期</td><td>須確認措施、現金及到期付款條件。<sup><a href="#fn3">3</a><a href="#fn5">5</a></sup></td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="s4">
+  <h2 class="sec">官方說明付款條件，智庫估計仍有假設</h2>
+  <p class="take">碰到上限是普通借款受約束；若非常措施耗盡、現金又不足以履行義務，才進入可能延遲付款的條件。財政部、GAO與BPC在這裡分別提供制度、風險條件與預測，並非互相反駁。<sup><a href="#fn4">4</a><a href="#fn5">5</a><a href="#fn14">14</a></sup></p>
+  <div class="cl">
+    <div class="card cc"><div class="top"><span class="lv lvA">A</span><b>財政部｜法定工具與歷史案例</b></div>
+      <p>2026年報說明，接近上限且未及調高時，可依法採非常措施，包括暫停部分政府基金新投資、提前贖回部分證券、暫停州與地方政府系列證券（SLGS）發行及特定證券交換。這些是調度工具，不是永久提高上限。<sup><a href="#fn4">4</a></sup></p>
+      <details class="oq"><summary>原文：2026年報印刷第124頁／PDF第126頁，Statutory Debt Limit</summary><q>Congress has provided us with statutory authority to take certain extraordinary measures in the event that the public debt nears the debt limit and a delay in raising the debt limit occurs.</q><sup><a href="#fn4">4</a></sup></details>
+      <p class="chk">核對：2025/7/7曾停止非常措施並恢復正常作業，證明法律處理可改變階段；這是歷史先例，不能當成2026年已啟動或已停止措施的通知。<sup><a href="#fn4">4</a></sup></p>
+    </div>
+    <div class="card cc"><div class="top"><span class="lv lvA">A</span><b>GAO｜資源不足才涉及延付</b></div>
+      <p>美國政府課責署（GAO）11/9審計說明，若非常措施耗盡、手上現金不足以履行聯邦債務及其他義務，財政部可能被迫延遲付款。<sup><a href="#fn5">5</a></sup></p>
+      <details class="oq"><summary>原文：GAO-27-108795，Letter的債務上限段落</summary><q>If Treasury exhausts all extraordinary measures and does not have enough cash on hand to meet federal debt and other obligations, it could be forced to delay payments.</q><sup><a href="#fn5">5</a></sup></details>
+      <p class="chk">核對：這是條件說明，沒有替本次排X日；延遲某類政府付款與美債本息未如期支付，也須依具體到期義務區分，不能全部直接寫成美債已違約。<sup><a href="#fn5">5</a></sup></p>
+    </div>
+    <div class="card cc"><div class="top"><span class="lv lvU">單方預測</span><b>BPC｜2026/11/18初步估計</b></div>
+      <p>民間智庫兩黨政策中心（BPC）的Caleb Quakenbush、Aaron Till、Shai Akabas估計，若國會不採取行動，可能在2027年2或3月碰上限，其後現金及非常措施可提供約6至9個月資源；同文也說尚未能提出具體X日範圍。估計基於截至2026年10月的政府現金流，並假設觸頂前大致維持相同現金準備，不是官方程序日期，也未納入12/8新數據。<span class="lv lvU">單方預測</span><sup><a href="#fn14">14</a></sup></p>
+      <details class="oq"><summary>原文：BPC，2026/11/18，開頭摘要第1句</summary><q>Absent congressional action, the U.S. will most likely reach the debt limit in February or March 2027.</q><sup><a href="#fn14">14</a></sup></details>
+      <p class="chk">核對：碰頂估計與其後緩衝是不同概念，不能把月份和月數自行加總成X日區間；BPC另說現金調度可能改變碰頂時點。<sup><a href="#fn14">14</a></sup></p>
+    </div>
+  </div>
+  <p class="take">限制「已無錢可付」說法的證據很具體：12/8仍有借款空間與現金，空間還比前日增加，2025年也有恢復正常作業的先例。<sup><a href="#fn1">1</a><a href="#fn13">13</a><a href="#fn4">4</a></sup>但不能因此推論毫無代價：GAO記載，過往上限僵局即使沒有違約，也曾增加融資成本；這不是本次市場影響的量測。<sup><a href="#fn5">5</a></sup></p>
+  <details class="oq"><summary>原文：GAO-27-108795，Letter的市場成本段落</summary><q>However, the current approach to the debt limit has created uncertainty and disruptions in the Treasury securities market and has increased borrowing costs.</q><sup><a href="#fn5">5</a></sup></details>
+</section>
+
+<section id="s5">
+  <h2 class="sec">所引文件沒有針對台灣的新增政策，衝擊不能直接換算</h2>
+  <p class="take">本次DTS債務數據、上限增額條文，以及年報所引債限段落，沒有針對台灣新增政策、產品規則或貿易條件；不能由美國借款空間，直接換算出台灣產業訂單或損失。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn4">4</a></sup></p>
+  <p class="take">GAO提醒，若發生違約，可能傷害美國及全球經濟；這是一般條件說明，不能改寫成台灣已承受某項衝擊。本文未取得本次殖利率走勢或台灣曝險統計，因此不填市場反應與量化損失。<sup><a href="#fn5">5</a></sup></p>
+  <p class="note">與<a href="../2026-12-10_us-shutdown-senate-cr/">本週臨時撥款專題</a>的關係是：臨時撥款處理支出授權期限，本題處理既有義務的借款上限，兩道程序各自需要法律處理。<sup><a href="#fn15">15</a><a href="#fn3">3</a></sup></p>
+</section>
+
+<section id="s6">
+  <h2 class="sec">是否升級，要看報表、部長新信與新法律</h2>
+  <p class="take">下一步先問：普通借款空間是否逼近0、現金是否同時耗用、措施是否正式啟動，以及官方是否提出有條件的付款風險期間；若新上限成法，就依新法重算。這些條件比自行設定金額警戒線更能核對目前階段。<sup><a href="#fn1">1</a><a href="#fn4">4</a><a href="#fn5">5</a><a href="#fn2">2</a></sup></p>
+  <div class="nx">
+    <div class="nr"><div class="d">每次實際發布</div><div class="t"><b>DTS第IIIC表：</b>逐日看受限債務與法定上限；差額逼近0，代表普通借款更受約束。下個發布時刻以平台實際公告為準，不能拿總債務整數關卡代替。<sup><a href="#fn1">1</a><a href="#fn9">9</a></sup></div></div>
+    <div class="nr"><div class="d">同一報表日</div><div class="t"><b>DTS第I表：</b>看TGA現金及存提款；若現金與借款空間同時縮小，需加密追蹤資金調度與部長通知，單日現金下降仍不足以定X日。<sup><a href="#fn1">1</a><a href="#fn5">5</a></sup></div></div>
+    <div class="nr"><div class="d u">日期未定</div><div class="t"><b>部長致國會新信：</b>有本次公告，才改寫為已啟動非常措施；核對工具、適用期間與規模。若官方首次給出具條件的付款風險期間，應連同假設更新，不能只摘一個日期。<sup><a href="#fn3">3</a><a href="#fn4">4</a><a href="#fn5">5</a></sup></div></div>
+    <div class="nr"><div class="d u">日期未定</div><div class="t"><b>國會新法律：</b>正式成法、改變上限或暫停條件後，才能改算借款空間；提案或單院通過仍不能當成生效。2025年的增額法是可核對先例。<sup><a href="#fn2">2</a><a href="#fn4">4</a></sup></div></div>
+    <div class="nr"><div class="d u">更新日期未定</div><div class="t"><b>BPC與國會預算處（CBO）更新：</b>確認是否區分碰頂與X日、有無具體範圍、使用哪一天現金及收支假設；BPC已有11/18初步估計，CBO本次未取得可引用原文版本。<sup><a href="#fn14">14</a></sup></div></div>
+  </div>
+  <p class="note">目前「未取得新信」只描述本文可核對材料：財政部債限入口所列最近年份為2025，另有2026年報與GAO制度說明；不能據此證明2026年新信不存在。<sup><a href="#fn3">3</a><a href="#fn4">4</a><a href="#fn5">5</a></sup></p>
+  <div class="miss"><h3>這篇沒涵蓋的</h3><ul>
+    <li>2026年新啟動非常措施信及財政部確定X日：現有材料未取得，不能自行填日期。<sup><a href="#fn3">3</a></sup></li>
+    <li>CBO可引用原文版本：本次下載受阻，不用搜尋摘要代替；這不等於所有機構都沒有估計，BPC已有初步預測。<sup><a href="#fn14">14</a></sup></li>
+    <li>本次殖利率、利差與其他市場影響，以及台灣曝險及量化損失：未蒐集足夠證據，不由一般風險說明補成已發生結果。</li>
+  </ul></div>
+
+  <div class="related">
+    <h3>相關議題<small>這篇沒展開、值得再追的問題；之後做成解析會在這裡加連結</small></h3>
+    <ol>
+      <li><span class="rq">近兩個月的借款空間變化，有多少來自未攤銷折價？</span><span class="rw">可區分實際舉債增加與計價調整，避免把兩者都解讀成新增支出。</span></li>
+      <li><span class="rq">2025年提高上限後，現金重建與基金補回各有多大？</span><span class="rw">用已發生的案例區分可動用現金與非常措施，補上緩衝的限制。</span></li>
+      <li><span class="rq">過去債務上限僵局，增加了多少美國短債融資成本？</span><span class="rw">補上尚未延遲付款時，財政成本已出現的可核對證據。</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="sources">
+  <h2 class="sec">來源與核對</h2>
+  <p class="trial"><b>這篇怎麼寫的：</b>本文以12/8 DTS第IIIC表總計計算借款空間，以第I表核對現金，再用同日Debt to the Penny交叉確認總債務；歷史比較採5個報表日。政府引文與表列逐字核對，差額、比例及換算另標推算；民間預測保留作者、日期與假設。</p>
+  <div class="card srcbar" role="img" aria-label="註腳共15則：A級官方原文13則，單方預測1則，C級單一媒體1則；比例依序86.67%、6.67%、6.67%">
+    <div class="track"><i class="a" style="width:86.666666%">官方原文13</i><i class="u" style="width:6.666667%">1</i><i class="c" style="width:6.666667%">1</i></div>
+    <div class="keyl"><span><i style="background:var(--ok)"></i>A 當事機關原文：13則</span><span><i style="background:var(--tw)"></i>單方預測：1則，BPC民間智庫原文</span><span><i style="background:var(--mid)"></i>C 單一媒體：1則</span></div>
+  </div>
+  <p class="note">按文末15則註腳各計1次，A級13÷15＝86.67%，單方預測與C級各1÷15＝6.67%；顯示值四捨五入，圖寬合計100%。BPC來源屬民間分析，因本文引用其本人預測，獨立列入單方預測，不重複算C級。<span class="rj">研究者推算</span></p>
+  <div class="stats"><div class="stat"><b>15則</b><span>註腳來源項目</span></div><div class="stat"><b>5個</b><span>借款空間報表日</span></div><div class="stat"><b>5張</b><span>有數字的圖；另保留進度條</span></div></div>
+  <p class="note">DTS金額四捨五入至百萬美元，分項可能與總計不同；9/30比較採報表總計，未用介面分項加總覆蓋。現金採Table I當日欄，不把資料介面的空值當成0。<sup><a href="#fn9">9</a><a href="#fn10">10</a><a href="#fn1">1</a></sup></p>
+  <div class="card fn"><ol>
+    <li id="fn1"><span class="lv lvA">A</span>美國財政部，Daily Treasury Statement，2026-12-08；第1頁Table I現金、第3頁Table IIIC債限、第4頁折價說明。<a href="https://fiscaldata.treasury.gov/static-data/published-reports/dts/DailyTreasuryStatement_20261208.pdf">12/8官方報表</a>。債限表欄序為當日收盤、當日期初、月初、財年初；金額均為百萬美元，差額與比例為本文推算。</li>
+    <li id="fn2"><span class="lv lvA">A</span>美國公法P.L.119-21，2025-07-04批准；PDF第262頁§72001增額、第331頁批准日。<a href="https://www.govinfo.gov/content/pkg/PLAW-119publ21/pdf/PLAW-119publ21.pdf">法律全文</a>。</li>
+    <li id="fn3"><span class="lv lvA">A</span>美國財政部，Debt Limit，2026-12-10取用，說明段未標更新日期。<a href="https://home.treasury.gov/policy-issues/financial-markets-financial-institutions-and-fiscal-service/debt-limit">債務上限說明與部長信入口</a>。本次取得頁面最近年份為2025；未取得2026年新啟動信與確定X日，不代表證明不存在。</li>
+    <li id="fn4"><span class="lv lvA">A</span>美國財政部，FY 2026 Agency Financial Report，2026年度；印刷第124頁／PDF第126頁Statutory Debt Limit段。<a href="https://home.treasury.gov/system/files/266/Treasury-FY-2026-AFR.pdf">年報原文</a>。引用範圍含非常措施法源、工具與2025年恢復正常作業。</li>
+    <li id="fn5"><span class="lv lvA">A</span>美國GAO，GAO-27-108795，2026-11-09，Letter債限及成本段。<a href="https://files.gao.gov/reports/GAO-27-108795/index.html">債務審計原文</a>。付款風險為條件說明，過往成本不作本次市場數據。</li>
+    <li id="fn6"><span class="lv lvC">C</span>新浪財經，〈美国财政部：截至12月8日，美国政府距离41.1万亿美元的债务上限尚有4800亿美元。〉，2026-12-10 05:02，頁面未標時區。<a href="https://finance.sina.cn/7x24/2026-12-10/detail-inkcqveu9750827.d.html">快訊原頁</a>。僅採標題及短述，數字另以財政部核對。</li>
+    <li id="fn7"><span class="lv lvA">A</span>美國財政部，Debt to the Penny，2026-12-08紀錄，2026-12-10取得。<a href="https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny?filter=record_date:eq:2026-12-08">同日總債務紀錄</a>。僅交叉確認總債務，不代替受限債務。</li>
+    <li id="fn8"><span class="lv lvA">A</span>美國財政部，Debt to the Penny資料說明，平台標示2026-12-09更新、涵蓋至12/8；Introduction及總債務定義。<a href="https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/">資料定義與更新頻率</a>。</li>
+    <li id="fn9"><span class="lv lvA">A</span>美國財政部，Daily Treasury Statement資料說明，平台標示2026-12-09更新、涵蓋至12/8；Introduction及欄位說明。<a href="https://fiscaldata.treasury.gov/datasets/daily-treasury-statement/debt-subject-to-limit">報表定義與百萬美元口徑</a>。</li>
+    <li id="fn10"><span class="lv lvA">A</span>美國財政部，Daily Treasury Statement，2026-09-30，第3頁Table IIIC。<a href="https://fiscaldata.treasury.gov/static-data/published-reports/dts/DailyTreasuryStatement_20260930.pdf">9/30官方報表</a>。採受限債務總計39,979,128百萬美元，借款空間由本文推算。</li>
+    <li id="fn11"><span class="lv lvA">A</span>美國財政部，Daily Treasury Statement，2026-10-30，第3頁Table IIIC。<a href="https://fiscaldata.treasury.gov/static-data/published-reports/dts/DailyTreasuryStatement_20261030.pdf">10/30官方報表</a>。受限債務40,327,075百萬美元，借款空間由本文推算。</li>
+    <li id="fn12"><span class="lv lvA">A</span>美國財政部，Daily Treasury Statement，2026-11-30，第3頁Table IIIC。<a href="https://fiscaldata.treasury.gov/static-data/published-reports/dts/DailyTreasuryStatement_20261130.pdf">11/30官方報表</a>。受限債務40,704,498百萬美元，借款空間由本文推算。</li>
+    <li id="fn13"><span class="lv lvA">A</span>美國財政部，Daily Treasury Statement，2026-12-07，第3頁Table IIIC。<a href="https://fiscaldata.treasury.gov/static-data/published-reports/dts/DailyTreasuryStatement_20261207.pdf">12/7官方報表</a>。受限債務40,625,659百萬美元，借款空間由本文推算。</li>
+    <li id="fn14"><span class="lv lvU">單方預測</span>BPC民間智庫，Caleb Quakenbush、Aaron Till、Shai Akabas，The Debt Limit Returns in 2027: What to Expect，2026-11-18；開頭摘要、Several Significant Variables及現金假設段。<a href="https://bipartisanpolicy.org/issue-br&#105;ef/the-debt-limit-returns-in-2027-what-to-expect/">預測原文</a>、<a href="https://bipartisanpolicy.org/hub/debt-limit-analysis/">分析更新入口</a>。基於截至10月資料，尚未給具體X日範圍，並非政府公告；本次CBO原文下載受阻，未援用其數字或搜尋摘要。</li>
+    <li id="fn15"><span class="lv lvA">A</span>美國公法P.L.119-103，2026-09-02，第3頁§106。<a href="https://www.govinfo.gov/content/pkg/PLAW-119publ103/pdf/PLAW-119publ103.pdf">臨時撥款法律</a>。僅供區分支出授權與借款上限程序。</li>
+  </ol></div>
+  <p class="foot">本文資料餘額截至美國報表日2026-12-08；未取得的後續公告不當作已發生事件。這頁是資訊整理，不是投資建議。</p>
+</section>
+
+</div>
+</body>
+</html>

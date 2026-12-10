@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>全球單月均溫高出 2°C</title>
+<style>
+:root{
+  --bg:#f5f6f8; --card:#ffffff; --ink:#1b2230; --muted:#5a6577; --line:#dfe3ea; --soft:#eef1f5;
+  --acc:#1a5fd0; --acc-bg:#e1ecfd;
+  --tw:#c2410c; --tw-bg:#fdecdb;
+  --ok:#14804a; --ok-bg:#dcf3e6;
+  --mid:#a86b00; --mid-bg:#fbefd4;
+  --bad:#c0392b; --bad-bg:#fbe3df;
+  --b-net:#1a5fd0; --b-add:#8fb3ef; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#1a5fd0; --s-new:#c2410c;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+    --acc:#86b4ff; --acc-bg:#172a4b;
+    --tw:#ffa06b; --tw-bg:#3e2815;
+    --ok:#4cc586; --ok-bg:#12341f;
+    --mid:#e8ab3c; --mid-bg:#3a2c0c;
+    --bad:#ff7b6e; --bad-bg:#3d1a16;
+    --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+    --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+  --acc:#86b4ff; --acc-bg:#172a4b;
+  --tw:#ffa06b; --tw-bg:#3e2815;
+  --ok:#4cc586; --ok-bg:#12341f;
+  --mid:#e8ab3c; --mid-bg:#3a2c0c;
+  --bad:#ff7b6e; --bad-bg:#3d1a16;
+  --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;overflow-wrap:anywhere}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 64px}
+h1,h2,h3,h4,p{margin:0}
+sup{font-size:.7em;line-height:0}
+sup a{color:var(--acc);text-decoration:none;padding:0 1px}
+sup a + a::before{content:",";color:var(--muted);padding-right:1px}
+.kicker{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.03em}
+h1{font-size:clamp(23px,3.3vw,33px);line-height:1.32;margin-top:4px}
+.trial{margin-top:12px;font-size:14px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
+.trial b{color:var(--ink)}
+.three{margin-top:16px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.three h2{font-size:17px}
+.three ol{margin:8px 0 0;padding-left:1.4em;display:grid;gap:8px;font-size:16px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:14px;align-items:center;font-size:13px;color:var(--muted)}
+.lv{display:inline-flex;align-items:center;font-size:12px;font-weight:700;border-radius:6px;padding:0 7px;line-height:1.7;white-space:nowrap}
+.lvA{color:var(--ok);background:var(--ok-bg)}
+.lvB{color:var(--acc);background:var(--acc-bg)}
+.lvC{color:var(--mid);background:var(--mid-bg)}
+.lvU{color:var(--tw);background:var(--tw-bg)}
+.rj{background:var(--mid-bg);border-radius:4px;padding:0 4px;font-size:.92em;white-space:nowrap}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.toc a{font-size:13.5px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:3px 11px}
+
+section{margin-top:42px}
+h2.sec{font-size:clamp(20px,2.4vw,24px);line-height:1.35}
+.take{margin-top:8px;font-size:16px;max-width:54em}
+.note{margin-top:10px;font-size:13.5px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+
+/* 進度 */
+.ladder{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.ladder li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 10px 12px;font-size:13px;line-height:1.5}
+.ladder li b{display:block;font-size:14.5px;line-height:1.35;margin-bottom:3px}
+.ladder li span{color:var(--muted)}
+.ladder li.done{border-top:5px solid var(--ok)}
+.ladder li.now{border:2px solid var(--tw);border-top-width:5px;background:var(--tw-bg)}
+.ladder li.now::before{content:"現在在這";position:absolute;top:-13px;left:8px;background:var(--tw);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:0 8px;line-height:1.8}
+.ladder li.next{border-top:5px dashed var(--line)}
+
+/* 稅率比較 */
+.rates{margin-top:16px;padding:14px 16px}
+.rr{display:grid;grid-template-columns:92px minmax(0,1fr) 128px;gap:10px;align-items:center;padding:4px 0}
+.rr .nm{font-size:14.5px;font-weight:700;text-align:right}
+.rr.tw .nm{color:var(--tw)}
+.rr .tr{position:relative;height:24px;background:var(--soft);border-radius:6px;overflow:hidden}
+.rr .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.rr .tr i.net{background:var(--b-net)}
+.rr .tr i.add{background:var(--b-add)}
+.rr .tr i.oth{background:var(--b-oth)}
+.rr.tw .tr{outline:2px solid var(--tw);outline-offset:1px}
+.rr .v{font-size:14px;line-height:1.35}
+.rr .v b{font-size:15.5px}
+.rr .v small{display:block;color:var(--muted);font-size:12px}
+.rkey{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13.5px}
+.rkey span{display:inline-flex;align-items:center;gap:6px}
+.rkey i{width:14px;height:12px;border-radius:3px;display:inline-block}
+
+/* 不疊加的算法 */
+.stk{margin-top:16px;padding:14px 16px;display:grid;gap:10px}
+.sr{display:grid;grid-template-columns:150px minmax(0,1fr) 58px;gap:10px;align-items:center}
+.sr .nm{font-size:14px;line-height:1.4;font-weight:700}
+.sr .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.sr .bar{display:flex;height:30px;border-radius:6px;overflow:hidden;background:var(--soft)}
+.sr .bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;min-width:0}
+.sr .bar .mfn{background:var(--s-mfn)}
+.sr .bar .old{background:var(--s-old)}
+.sr .bar .new{background:var(--s-new)}
+.sr .tot{font-size:18px;font-weight:800;text-align:right}
+
+/* 時間線 */
+.tl{list-style:none;margin:16px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:131px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl li{position:relative;display:grid;grid-template-columns:118px minmax(0,1fr);gap:28px;padding:6px 0}
+.tl li::before{content:"";position:absolute;left:126px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--muted)}
+.tl li.us::before{border-color:var(--acc);background:var(--acc)}
+.tl li.tw::before{border-color:var(--tw);background:var(--tw)}
+.tl li.fut::before{border-style:dashed;background:var(--card)}
+.tl li.big::before{width:16px;height:16px;left:124px;top:12px;border-color:var(--tw);background:var(--tw);box-shadow:0 0 0 4px var(--tw-bg)}
+.tl .d{font-size:14px;font-weight:700;text-align:right;line-height:1.5;padding-top:4px}
+.tl .d small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.tl .e{font-size:15px;line-height:1.6;padding-top:3px}
+.tl .e .lv{margin-left:6px;vertical-align:1px}
+
+/* 豁免三欄 */
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.gc{padding:14px 16px;border-top:5px solid var(--c)}
+.gc h3{font-size:16px;color:var(--c);line-height:1.4}
+.gc p.sub{font-size:13px;color:var(--muted);margin-top:2px}
+.gc ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.gc li{font-size:14px;line-height:1.55;padding-left:12px;border-left:3px solid var(--line)}
+.gc li small{color:var(--muted)}
+.gok{--c:var(--ok)} .g232{--c:var(--acc)} .gno{--c:var(--bad)}
+.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.cnt div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.cnt b{display:block;font-size:22px;line-height:1.2}
+.cnt span{font-size:13px;color:var(--muted)}
+
+/* 標題對原文 */
+.vs{display:grid;gap:10px;margin-top:16px}
+.vr{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+.vr .h{background:var(--soft);padding:12px 14px;font-size:15px;font-weight:700;line-height:1.5}
+.vr .h small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.vr .o{padding:12px 16px;font-size:14.5px;line-height:1.65}
+.vr .o small{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+.vr .o q{font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;color:var(--muted);quotes:"“" "”"}
+
+/* 官方說法 */
+.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.cc{padding:12px 16px}
+.cc .top{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.cc p{font-size:14.5px;line-height:1.65}
+.cc p.chk{font-size:13px;color:var(--muted);margin-top:6px}
+
+/* 接下來 */
+.nx{display:grid;gap:8px;margin-top:16px}
+.nr{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.nr .d{font-weight:700;font-size:14.5px}
+.nr .d.u{color:var(--muted)}
+.nr .t{font-size:14.5px;line-height:1.6}
+.miss{margin-top:16px;background:var(--soft);border:1px dashed var(--muted);border-radius:12px;padding:12px 16px}
+.miss h3{font-size:15.5px}
+.miss ul{margin:6px 0 0;padding-left:1.2em;font-size:14.5px;display:grid;gap:4px}
+
+/* 來源 */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.stat b{display:block;font-size:clamp(19px,5vw,23px);line-height:1.25;white-space:nowrap}
+.stat span{display:block;font-size:13px;color:var(--muted)}
+.fn{margin-top:16px;padding:12px 16px}
+.fn ol{margin:0;padding-left:1.8em;display:grid;gap:7px;font-size:13.5px;line-height:1.6}
+.fn li .lv{margin-right:4px}
+.fn a{color:var(--acc);word-break:break-all}
+.foot{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.7}
+
+/* 新增：先搞懂背景與 17 項產品舉例 */
+.subh{margin-top:22px;font-size:16.5px;line-height:1.4}
+.bg-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.bgc{padding:14px 16px;display:grid;gap:8px;align-content:start}
+.bgc h3{font-size:16px;line-height:1.4}
+.bgc p{font-size:14.5px;line-height:1.65}
+.bgc ul{margin:0;padding-left:1.2em;display:grid;gap:5px;font-size:14px;line-height:1.55}
+.myth{margin-top:14px;background:var(--tw-bg);border:1px solid var(--tw);border-radius:12px;padding:12px 16px;font-size:14.5px;line-height:1.65}
+.myth h3{font-size:15.5px;color:var(--tw);margin-bottom:4px}
+.myth ul{margin:4px 0 0;padding-left:1.25em;display:grid;gap:5px}
+
+.tbl-wrap{margin-top:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.ctbl,.ptbl{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.55}
+.ctbl{min-width:540px}
+.ptbl{min-width:760px}
+.ctbl th,.ctbl td,.ptbl th,.ptbl td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ctbl thead th,.ptbl thead th{background:var(--soft);font-size:13px;font-weight:700;white-space:nowrap}
+.ctbl tbody tr:last-child td,.ptbl tbody tr:last-child td{border-bottom:none}
+.ptbl th.num,.ptbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ptbl td.num b{font-size:14.5px}
+.ptbl tr.grp td{background:var(--soft);font-weight:700;font-size:13.5px;color:var(--ink);padding:7px 11px}
+.ptbl .code{display:block;font-size:12px;color:var(--muted);font-family:Consolas,"Cascadia Mono",monospace}
+.ptbl .subv{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
+.ptbl .hi{color:var(--tw)}
+.ptbl .ok{color:var(--ok)}
+.ptbl .bad{color:var(--bad)}
+
+.chain{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.chain li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;box-shadow:var(--shadow)}
+.chain li .step{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.chain li .num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;flex-shrink:0}
+.chain li.now-step{border:2px solid var(--tw);background:var(--tw-bg)}
+.chain li.now-step .num{background:var(--tw)}
+.chain li b{display:block;font-size:15px;line-height:1.4;margin-bottom:4px}
+.chain li .src{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:12px;color:var(--muted)}
+
+.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.gloss div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.6}
+.gloss b{display:block;font-size:14.5px;margin-bottom:2px}
+
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.fc{padding:12px 14px;border-top:4px solid var(--c)}
+.fc h3{font-size:15px;color:var(--c);line-height:1.35}
+.fc p{font-size:13.5px;line-height:1.6;margin-top:5px}
+.fc .eq{margin-top:6px;background:var(--soft);border-radius:8px;padding:6px 9px;font-size:13px;font-weight:700}
+.f-now{--c:var(--s-old)} .f-prop{--c:var(--tw)} .f-alt{--c:var(--bad)}
+
+.assume{margin-top:14px;background:var(--mid-bg);border:1px dashed var(--mid);border-radius:12px;padding:11px 15px;font-size:14px;line-height:1.65}
+.assume b{color:var(--ink)}
+
+.pchart{margin-top:16px;padding:14px 16px;display:grid;gap:14px}
+.pr{display:grid;grid-template-columns:168px minmax(0,1fr);gap:12px;align-items:center}
+.pr .pn{font-size:14px;font-weight:700;line-height:1.4}
+.pr .pn small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.pr .bars{display:grid;gap:5px}
+.pr .br{display:grid;grid-template-columns:56px minmax(0,1fr) 48px;gap:8px;align-items:center;font-size:12.5px}
+.pr .br .lb{color:var(--muted);text-align:right;white-space:nowrap}
+.pr .br .tr{height:16px;background:var(--soft);border-radius:5px;overflow:hidden;position:relative}
+.pr .br .tr i{display:block;height:100%;border-radius:5px}
+.pr .br .tr i.c-now{background:var(--s-old)}
+.pr .br .tr i.c-prop{background:var(--s-new)}
+.pr .br .tr i.c-alt{background:var(--bad)}
+.pr .br .tr i.c-zero{background:var(--ok);min-width:4px}
+.pr .br .val{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll-hint{font-size:12.5px;color:var(--muted);margin-top:12px}
+
+@media (max-width:900px){
+  .ladder{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}
+  .g3,.cnt,.bg-cards,.chain,.f3{grid-template-columns:minmax(0,1fr)}
+  .cl,.gloss{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .ladder{grid-template-columns:minmax(0,1fr);row-gap:14px}
+  .ladder li.now{margin-top:6px}
+  .rr{grid-template-columns:64px minmax(0,1fr) 96px;gap:8px}
+  .rr .nm{font-size:13.5px}
+  .rr .v{font-size:13px}
+  .sr{grid-template-columns:minmax(0,1fr) 52px;row-gap:4px}
+  .sr .nm{grid-column:1 / -1}
+  .pr{grid-template-columns:minmax(0,1fr);gap:6px}
+  .pr .br{grid-template-columns:50px minmax(0,1fr) 46px;gap:6px}
+  .tl::before{left:7px}
+  .tl li{grid-template-columns:minmax(0,1fr);gap:2px;padding:6px 0 6px 28px}
+  .tl li::before{left:2px}
+  .tl li.big::before{left:0}
+  .tl .d{text-align:left}
+  .vr{grid-template-columns:minmax(0,1fr)}
+  .nr{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+/* ===== 共用追加樣式（301 那篇沒有、之後每篇都用）。init_template.py 會把這個檔併進 template\head.html ===== */
+
+/* 長引文自己一行 */
+.qline{display:block;margin-top:6px;font-family:Consolas,"Cascadia Mono",monospace;font-size:12.5px;line-height:1.6;color:var(--muted);quotes:"\201c" "\201d"}
+
+/* --- v2 結構：首屏四問、跳轉按鈕、收合的來源等級／名詞速查／原文 --- */
+.four{margin-top:14px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.four h2{font-size:17px}
+.four dl{margin:8px 0 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 12px}
+.four dt{font-size:13.5px;font-weight:800;color:var(--acc);padding-top:1px}
+.four dd{margin:0;font-size:15.5px;line-height:1.65}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.jump a{flex:1 1 220px;display:block;text-decoration:none;font-size:14.5px;font-weight:700;color:var(--acc);background:var(--acc-bg);border:1px solid var(--acc);border-radius:10px;padding:9px 12px}
+.legend-pop,.gloss-pop{margin-top:12px;font-size:13.5px}
+.legend-pop summary,.gloss-pop summary{cursor:pointer;color:var(--acc);font-weight:700}
+.legend-pop>div,.legend-pop>ul,.gloss-pop>dl{margin:8px 0 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.legend-pop>div,.legend-pop>ul{display:grid;gap:6px;list-style:none}
+.gloss-pop dl{display:grid;gap:6px}
+.gloss-pop dt{font-weight:700}
+.gloss-pop dd{margin:0 0 4px;color:var(--muted)}
+.oq{margin:6px 0 2px;font-size:13px}
+.oq summary{cursor:pointer;color:var(--muted);font-weight:600}
+.oq q{display:block;margin-top:6px;padding:8px 12px;background:var(--soft);border-left:3px solid var(--acc);border-radius:6px;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.6;color:var(--ink);quotes:"\201c" "\201d"}
+
+/* --- v3 圖像元件（2026-12-01）。顏色語意固定：綠＝准或已確認、黃＝附條件或延後、紅＝駁回或沒准、灰＝不在權限或媒體說法、藍＝中性數字 --- */
+
+/* 1 首屏：三個大數字＋進度條 */
+.hero3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.hero3 div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow)}
+.hero3 b{display:block;font-size:clamp(19px,5.6vw,28px);line-height:1.2}
+.hero3 span{display:block;font-size:12.5px;color:var(--muted);line-height:1.45}
+.hero3 .ok b{color:var(--ok)} .hero3 .mid b{color:var(--mid)} .hero3 .bad b{color:var(--bad)} .hero3 .num b{color:var(--acc)}
+.steps{display:flex;gap:4px;margin:10px 0 0;padding:0;list-style:none}
+.steps li{flex:1 1 0;min-width:0;font-size:11.5px;line-height:1.35;text-align:center;padding:6px 3px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.steps li b{display:block;font-size:12.5px}
+.steps li.done{background:var(--ok-bg);color:var(--ok)}
+.steps li.now{background:var(--tw);color:var(--card)}
+
+/* 2 範圍帶：把一段範圍（高度、金額、稅率區間）照比例切成幾段 */
+.band{margin-top:14px;padding:16px 16px 14px}
+.band .rowlab{font-size:13px;font-weight:700;margin:10px 0 4px}
+.band .rowlab:first-child{margin-top:0}
+.band .track{position:relative;display:flex;height:30px;border-radius:7px;overflow:hidden;background:var(--soft)}
+.band .seg{height:100%}
+.seg.ok{background:var(--ok)} .seg.mid{background:var(--mid)} .seg.bad{background:var(--bad)} .seg.ask{background:var(--b-add)} .seg.num{background:var(--b-net)}
+.seg.no{background:repeating-linear-gradient(45deg,var(--b-oth) 0 6px,transparent 6px 12px)}
+.band .ticks{position:relative;height:34px;font-size:11.5px;color:var(--muted)}
+.band .ticks span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
+.band .ticks span.low{top:17px}
+.band .ticks span:first-child{transform:none}
+.band .ticks span:last-child{transform:translateX(-100%)}
+.keyl{display:grid;gap:5px;margin-top:10px;font-size:13.5px}
+.keyl span{display:flex;gap:8px;align-items:baseline}
+.keyl i{flex:0 0 14px;height:12px;border-radius:3px;display:inline-block;transform:translateY(1px)}
+
+/* 3 單位圖：一格代表固定數量，量級差很多時用（橫條會細到看不見） */
+.units{margin-top:14px;padding:14px 16px;display:grid;gap:12px}
+.urow{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:start}
+.urow .nm{font-size:13.5px;font-weight:700;line-height:1.4}
+.urow .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:2px;max-width:560px}
+.cells i{aspect-ratio:1;border-radius:2px;background:var(--b-net)}
+.cells.plan i{background:var(--b-add)}
+.cells.real i{background:var(--b-oth)}
+.cells i.half{background:linear-gradient(90deg,var(--b-net) 50%,var(--soft) 50%)}
+.cells.plan i.half{background:linear-gradient(90deg,var(--b-add) 50%,var(--soft) 50%)}
+.cells.real i.half{background:linear-gradient(90deg,var(--b-oth) 50%,var(--soft) 50%)}
+
+/* 4 階梯圖＋時間尺：幾個期限各要做到多少、彼此隔多久 */
+.ms{margin-top:14px;padding:16px}
+.ms .bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;align-items:end;height:150px;border-bottom:2px solid var(--line)}
+.ms .bars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.ms .bars b{font-size:14px;margin-bottom:3px}
+.ms .bars i{display:block;background:var(--b-net);border-radius:6px 6px 0 0;min-height:4px}
+.ms .lab{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;text-align:center;font-size:12.5px;margin-top:6px}
+.ms .lab small{display:block;color:var(--muted);font-size:11.5px}
+.ruler{display:flex;margin-top:14px;font-size:11.5px;color:var(--muted);text-align:center}
+.ruler span{border-top:4px solid var(--b-add);padding-top:4px;min-width:0}
+.ruler span.wait{border-top-color:var(--mid)}
+
+/* 5 裁決列：一列一個爭點，中間的色塊是結果 */
+.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)} .chip.mid{background:var(--mid-bg);color:var(--mid)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)} .chip.out{background:var(--soft);color:var(--muted)}
+.rul{display:grid;gap:8px;margin-top:14px}
+.rul .r{display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(0,1.6fr);gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.rul .r .chip{justify-self:start}
+.rul .issue{font-size:14.5px;font-weight:700;line-height:1.4}
+.rul .issue small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.rul .why{font-size:13.5px;line-height:1.5;color:var(--muted)}
+
+/* 6 來源強度條：這篇有多少靠官方原文 */
+.srcbar{margin-top:14px;padding:14px 16px}
+.srcbar .track{display:flex;height:26px;border-radius:7px;overflow:hidden}
+.srcbar .track i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:var(--card);min-width:0;white-space:nowrap;overflow:hidden}
+.srcbar .track i.a{background:var(--ok)} .srcbar .track i.b{background:var(--acc)} .srcbar .track i.u{background:var(--tw)} .srcbar .track i.c{background:var(--mid)}
+
+@media (max-width:640px){
+  .four dl{grid-template-columns:minmax(0,1fr);gap:2px}
+  .four dd{margin-bottom:8px}
+  .hero3{grid-template-columns:minmax(0,1fr)}
+  .hero3 div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center}
+  .hero3 b{font-size:20px;line-height:1.25}
+  .steps li{font-size:10.5px}
+  .steps li b{font-size:11.5px}
+  .urow{grid-template-columns:minmax(0,1fr);gap:4px}
+  .rul .r{grid-template-columns:minmax(0,1fr);gap:4px}
+}
+
+/* 相關議題（2026-12-06）：文末延伸問題，像 Perplexity；related.md 由 assemble_page.py 放進第 6 節最後 */
+.related{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 4px;box-shadow:var(--shadow)}
+.related h3{font-size:15.5px;margin:0}
+.related h3 small{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:2px}
+.related ol{list-style:none;margin:8px 0 0;padding:0}
+.related li{position:relative;border-top:1px solid var(--line);padding:9px 56px 9px 0}
+.related li::after{content:"\5F85\89E3\6790";position:absolute;right:0;top:11px;font-size:11.5px;line-height:1.4;padding:1px 6px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.related li.done::after{content:"\2192";background:none;font-size:16px;top:8px;font-weight:700;color:var(--tw)}
+.related .rq{display:block;font-weight:600;line-height:1.5}
+.related .rw{display:block;font-size:13px;line-height:1.5;color:var(--muted);margin-top:2px}
+.related li.done a{display:block;color:inherit;text-decoration:none}
+.related li.done .rq{color:var(--tw)}
+/* 本篇追加 */
+/* 僅補正文間距與溫度圖參考線，沿用既有元件及色彩。 */
+.prose{margin-top:12px;max-width:54em}
+.temp-reference::after{content:"";position:absolute;left:97.56%;top:0;bottom:0;border-left:2px dashed var(--muted);pointer-events:none}
+.backlink{margin:0 0 8px;font-size:14px}.backlink a{color:var(--acc);text-decoration:none}.backlink a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="backlink"><a href="../../category.html?cat=news-analysis">← 新聞解析</a></p>
+  <p class="kicker">新聞解析｜資料截至 2026-12-10 14:13（台灣時間）</p>
+  <h1>單月暖化2.05°C已確認，電網預警是否落地要看12月14日</h1>
+  <div class="hero3" role="img" aria-label="11月全球月距平2.05°C，相對1850至1900年同期估計平均；最近12個月距平1.55°C；12月14日為NSW預估LOR1所指日期，非排定停電。">
+    <div class="num"><b>2.05°C</b><span>11月全球月距平<br>相對1850–1900年同期</span></div>
+    <div class="num"><b>1.55°C</b><span>最近12個月平均距平<br>2025/12至2026/11</span></div>
+    <div class="num"><b>12/14</b><span>NSW預估LOR1<br>非排定停電</span></div>
+  </div>
+  <ol class="steps" role="img" aria-label="查證時間線：11月30日月份結束，12月7日發布預估警示，12月10日月報確認，12月14日檢驗電網預估。">
+    <li class="done"><b>月份結束</b>11/30</li>
+    <li class="done"><b>發布預警</b>12/7</li>
+    <li class="now"><b>月報確認</b>12/10</li>
+    <li><b>檢驗預估</b>12/14</li>
+  </ol>
+  <p class="note">數字分屬全球氣溫與澳洲新南威爾斯州（NSW）電力預估。這是查證時間線，並非月報導致預警，也不是災害必然升級的程序；各格等寬，不代表日期間隔。<sup><a href="#fn1">1</a><a href="#fn5">5</a><a href="#fn17">17</a></sup></p>
+  <div class="four">
+    <h2>先看結論</h2>
+    <dl>
+      <dt>之前已經知道的</dt><dd>澳洲能源市場營運機構AEMO已在12/7對NSW的12/14時段發布預估LOR1，也就是第一級備轉不足警示；通知尚未證實實際供電中斷。<sup><a href="#fn5">5</a></sup></dd>
+      <dt>這次新增的</dt><dd>12/10正式月報確認：2026年11月全球月均地表氣溫比工業化前同期估計平均高2.05°C，是ERA5紀錄中首個超過2°C的月份。<sup><a href="#fn1">1</a><a href="#fn17">17</a></sup></dd>
+      <dt>還沒定的</dt><dd>12/14供需如何仍待驗證；單月2.05°C也不足以判定巴黎協定的長期門檻狀態。經濟衝擊必須逐地查證。<sup><a href="#fn2">2</a><a href="#fn5">5</a><a href="#fn10">10</a></sup></dd>
+      <dt>下一個驗證點</dt><dd>NOAA排定12/10更新ENSO診斷，但本文取得的仍是11/12版；電力則看AEMO後續通知與12/14實際狀態。<sup><a href="#fn11">11</a><a href="#fn5">5</a></sup></dd>
+    </dl>
+  </div>
+  <nav class="jump"><a href="#s1">2.05°C到底怎麼比？ ↓</a><a href="#s3">206MW代表什麼？ ↓</a><a href="#s6">直接看驗證日期 ↓</a></nav>
+  <nav class="toc"><a href="#s1">1 原文與基準</a><a href="#s2">2 標題與原文</a><a href="#s3">3 規模與時間線</a><a href="#s4">4 各方說法</a><a href="#s5">5 台灣影響</a><a href="#s6">6 接下來看什麼</a></nav>
+  <details class="legend-pop"><summary>ⓘ 來源等級說明</summary><ul><li><span class="lv lvA">A</span> 當事機關或公司原文；官方預估仍須保留預估性質。</li><li><span class="lv lvB">B</span> 兩個以上獨立來源一致；本篇沒有此類註腳。</li><li><span class="lv lvC">C</span> 單一媒體或事務所；本篇媒體註腳只用來核對標題及說法。</li><li><span class="lv lvU">單方說法</span> 當事人自己的主張或預測。</li><li><span class="rj">研究者推算</span> 依原始數字計算的差額、比例或時間換算，與官方直接公布的數值分開標示。</li></ul></details>
+</header>
+
+<section id="s1">
+  <h2 class="sec">1　月距平已越2°C，長期目標仍要另一種平均</h2>
+  <p class="take">這份月報回答的是「11月比過去同期暖多少」。單月、最近12個月與曆年平均，是不同的觀察窗；巴黎協定的長期判讀還需要更長期間。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></p>
+  <h3 class="subh">同是全球距平，平均的期間不同</h3>
+  <div class="card rates" role="img" aria-label="相對1850至1900年基準：2026年11月單月2.05°C；2025年12月至2026年11月最近12個月1.55°C；2024曆年1.60°C。三個觀察窗不可相加。">
+    <div class="rr"><div class="nm">2026/11</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>2.05°C</b><small>單月</small></div></div>
+    <div class="rr"><div class="nm">最近12月</div><div class="tr"><i class="net" style="width:75.61%"></i></div><div class="v"><b>1.55°C</b><small>2025/12–2026/11</small></div></div>
+    <div class="rr"><div class="nm">2024年</div><div class="tr"><i class="net" style="width:78.05%"></i></div><div class="v"><b>1.60°C</b><small>完整曆年</small></div></div>
+  </div>
+  <p class="note">均相對1850–1900年基準，月值使用同期比較；2024年為ERA5歷史值。橫條寬度＝各值÷2.05×100%，依序為100%、75.61%、78.05%。觀察窗有重疊，不能相加，也不能將條長差異解讀成暖化倒退。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></p>
+  <p class="prose"><b>14.53°C、1.16°C、2.05°C可以同時成立。</b>第一個是2026年11月全球平均地表氣溫；第二個是比1991–2020年11月平均高出的溫度；第三個是比1850–1900年11月估計平均高出的溫度。後兩個叫「距平」，白話就是相對指定基準的差值，並不是兩種額外加上去的熱。<sup><a href="#fn1">1</a><a href="#fn3">3</a></sup></p>
+  <details class="oq"><summary>原文：C3S〈2026年11月地表氣溫〉，Global-average temperature段</summary><q>November 2026 was 2.05°C above the estimated 1850-1900 pre-industrial average for the month, making it the first month on record to exceed 2°C and the fourth consecutive month to exceed 1.5°C.</q><sup><a href="#fn1">1</a></sup></details>
+  <p class="prose">C3S（哥白尼氣候變遷服務）採用ERA5再分析，也就是以觀測與模式整理出的全球大氣資料。ERA5從1940年開始，並未涵蓋1850–1900年；工業化前基準須透過多套資料估計銜接，不能想成自1850年起同一套儀器一路直接量測。<sup><a href="#fn3">3</a></sup></p>
+  <p class="prose">11月的換算採原始距平1.1585°C加上當月偏移量0.89°C，得到2.0485°C，展示為2.05°C。年平均用的0.88°C不能直接套到每個月。<span class="rj">研究者推算</span><sup><a href="#fn3">3</a><a href="#fn4">4</a></sup></p>
+  <p class="prose"><b>巴黎協定要求將升溫控制在遠低於2°C，並努力限制在1.5°C。</b>C3S解釋，確認是否跨過門檻通常需要20或30年平均，但協定本身沒有指定單一認定方式；這不是條文明定「20年」。最近12個月的1.55°C，同樣還不是這種長期平均。<sup><a href="#fn2">2</a><a href="#fn1">1</a></sup></p>
+  <details class="oq"><summary>原文：C3S〈Global Climate Highlights 2024〉，巴黎協定門檻說明段</summary><q>Although the Agreement does not specify what constitutes the achievement of this goal, or indeed what precisely “well below” 2°C means, it is generally agreed that temperatures averaged over two or three decades are needed to confirm that one or other of these thresholds has been passed.</q><sup><a href="#fn2">2</a></sup></details>
+  <p class="prose">因此，這次已確認的是一項單月紀錄；它沒有同時完成巴黎協定長期目標的判定，更不是單憑月報就能作成的法律裁決。C3S也明說，1或2年高於1.5°C仍不代表協定已被突破。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></p>
+  <details class="gloss-pop"><summary>名詞速查</summary><dl>
+    <dt>距平</dt><dd>相對指定基準平均的差值，必須連同地區、月份及基準一起讀。<sup><a href="#fn3">3</a></sup></dd>
+    <dt>ERA5再分析</dt><dd>全球大氣資料整合方法；全球氣溫排名可回溯1940年，工業化前比較另須估計銜接。<sup><a href="#fn3">3</a></sup></dd>
+    <dt>聖嬰／ENSO</dt><dd>熱帶太平洋海洋與大氣共同變化的現象；監測海域的海溫不能替代全球地表氣溫。<sup><a href="#fn11">11</a><a href="#fn12">12</a></sup></dd>
+    <dt>LOR、Forecast與Actual</dt><dd>LOR是備轉不足等級；Forecast是預估狀態，Actual是實際狀態。實際LOR1、LOR2也不能直接讀成已停電。<sup><a href="#fn7">7</a></sup></dd>
+    <dt>MW與備轉</dt><dd>MW（百萬瓦）是電力單位；備轉描述供需之間預留的安全餘裕，與已切除多少負載不同。<sup><a href="#fn5">5</a><a href="#fn7">7</a><a href="#fn15">15</a></sup></dd>
+    <dt>百分點與百分比</dt><dd>損失指標增加4.8個百分點，與相對增加42%是兩種表示法，不能互換。<sup><a href="#fn13">13</a></sup></dd>
+  </dl></details>
+</section>
+
+<section id="s2">
+  <h2 class="sec">2　標題正確，時間與因果仍不能省略</h2>
+  <p class="take">單月紀錄有官方依據；但從紀錄跳到長期門檻、已停電或已發生信用損失，中間都還缺證據。以下以已取得的新浪短訊對照，標題採繁體中文譯述。<sup><a href="#fn18">18</a><a href="#fn19">19</a><a href="#fn20">20</a><a href="#fn1">1</a></sup></p>
+  <div class="vs">
+    <div class="vr"><div class="h">全球單月平均氣溫首次較工業化前高出2°C<small>新浪12/10短訊；易誤讀成絕對均溫最高<sup><a href="#fn18">18</a></sup></small></div><div class="o"><b>首次指距平，不是所有月份的絕對均溫最高。</b>11月的14.53°C是歷年11月最高；同一序列的2026年8月絕對均溫約16.96°C，本來就高於11月。比較異常暖，要對準各月基準。<sup><a href="#fn1">1</a><a href="#fn4">4</a></sup></div></div>
+    <div class="vr"><div class="h">同一則「首次超過2°C」標題<small>另一個容易漏掉的條件：只是一個月<sup><a href="#fn18">18</a></sup></small></div><div class="o"><b>單月不是巴黎協定的長期門檻。</b>這次是2026年11月、1850–1900年同期估計基準、ERA5資料；長期評估口徑見<a href="#s1">第1節</a>。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></div></div>
+    <div class="vr"><div class="h">雪梨面臨嚴峻熱浪，電網或將承受重壓<small>新浪12/10短訊<sup><a href="#fn19">19</a></sup></small></div><div class="o"><b>下週初預報，不是12/10已停電。</b>短訊說的是未來天氣；取得的官方證據則是NSW預估LOR1。兩者不能拼成「雪梨已因熱浪斷電」，也不能把備轉門檻差額當失供電量。<sup><a href="#fn19">19</a><a href="#fn5">5</a></sup></div></div>
+    <div class="vr"><div class="h">嚴重聖嬰乾旱情境可能推高中小企業預期信貸損失<small>新浪12/10短訊<sup><a href="#fn20">20</a></sup></small></div><div class="o"><b>情境與預期兩個條件要保留。</b>墨西哥央行重現歷史乾旱條件，比較固定貸款組合的模型損失；這不是已實現損失，也沒有顯示整體商業貸款的系統性風險。<sup><a href="#fn13">13</a></sup></div></div>
+  </div>
+  <p class="note">另一則短訊稱厄瓜多爾相關災害造成55人死亡；官方原文本次未找到，維持C級未核實，不能拿來量化全球月距平造成的死亡。本文也未取得可逐字對照的台灣媒體標題。<span class="lv lvC">C</span><sup><a href="#fn21">21</a></sup></p>
+</section>
+
+<section id="s3">
+  <h2 class="sec">3　把氣候紀錄與電網門檻分開量測</h2>
+  <p class="take">全球月距平描述氣候異常，NSW備轉預估描述特定州、特定時段的電力安全餘裕。兩組數字各自有意義，但不能互換成災損。<sup><a href="#fn1">1</a><a href="#fn5">5</a></sup></p>
+  <h3 class="subh">2026年1–11月：相對1850–1900年同期的全球月距平</h3>
+  <div class="card rates" role="img" aria-label="2026年全球月距平，單位°C：1月1.47、2月1.49、3月1.48、4月1.43、5月1.42、6月1.39、7月1.47、8月1.65、9月1.63、10月1.75、11月2.05；虛線為2°C參考線，基準為1850至1900年同期。">
+    <div class="rr"><div class="nm">1月</div><div class="tr temp-reference"><i class="net" style="width:71.71%"></i></div><div class="v"><b>1.47°C</b></div></div>
+    <div class="rr"><div class="nm">2月</div><div class="tr temp-reference"><i class="net" style="width:72.68%"></i></div><div class="v"><b>1.49°C</b></div></div>
+    <div class="rr"><div class="nm">3月</div><div class="tr temp-reference"><i class="net" style="width:72.20%"></i></div><div class="v"><b>1.48°C</b></div></div>
+    <div class="rr"><div class="nm">4月</div><div class="tr temp-reference"><i class="net" style="width:69.76%"></i></div><div class="v"><b>1.43°C</b></div></div>
+    <div class="rr"><div class="nm">5月</div><div class="tr temp-reference"><i class="net" style="width:69.27%"></i></div><div class="v"><b>1.42°C</b></div></div>
+    <div class="rr"><div class="nm">6月</div><div class="tr temp-reference"><i class="net" style="width:67.80%"></i></div><div class="v"><b>1.39°C</b></div></div>
+    <div class="rr"><div class="nm">7月</div><div class="tr temp-reference"><i class="net" style="width:71.71%"></i></div><div class="v"><b>1.47°C</b></div></div>
+    <div class="rr"><div class="nm">8月</div><div class="tr temp-reference"><i class="net" style="width:80.49%"></i></div><div class="v"><b>1.65°C</b></div></div>
+    <div class="rr"><div class="nm">9月</div><div class="tr temp-reference"><i class="net" style="width:79.51%"></i></div><div class="v"><b>1.63°C</b></div></div>
+    <div class="rr"><div class="nm">10月</div><div class="tr temp-reference"><i class="net" style="width:85.37%"></i></div><div class="v"><b>1.75°C</b></div></div>
+    <div class="rr"><div class="nm">11月</div><div class="tr temp-reference"><i class="net" style="width:100%"></i></div><div class="v"><b>2.05°C</b></div></div>
+    <div class="rkey"><span><i style="background:var(--b-net)"></i>全球月距平</span><span>虛線：2°C參考線</span></div>
+  </div>
+  <p class="note">數值取官方月序列的兩位小數展示值；條寬＝展示值÷2.05×100%，參考線位於2÷2.05＝97.56%。這些是完整月份的數值，沒有畫尚未完成的12月。<span class="rj">研究者推算</span><sup><a href="#fn4">4</a></sup></p>
+  <div class="card band" role="img" aria-label="2026年11月共30天，其中15天高於工業化前同期2°C，占50%；另15天未高於2°C，占50%。不是災害機率。">
+    <div class="rowlab">11月30天：有15天高於2°C</div>
+    <div class="track"><div class="seg num" style="width:50%"></div><div class="seg ask" style="width:50%"></div></div>
+    <div class="ticks"><span style="left:0%">0天</span><span style="left:50%">15天</span><span style="left:100%">30天</span></div>
+    <div class="keyl"><span><i style="background:var(--b-net)"></i>高於2°C：15天</span><span><i style="background:var(--b-add)"></i>未高於2°C：15天</span></div>
+  </div>
+  <p class="note">15÷30×100%＝50%；其餘30−15＝15天，也占50%。兩段都是同一個月的日數，並非未來災害機率。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a></sup></p>
+  <p class="prose">11月不只是單日尖峰：正式月報列15天高於工業化前同期2°C，其中11/19–11/30連續12天；11/28的單日距平最高達2.30°C。單日2.30°C與全月2.05°C要分開讀。<sup><a href="#fn1">1</a></sup></p>
+  <p class="prose">這次升溫的背景是增強中的聖嬰，疊加人為溫室氣體排放造成的長期暖化；但C3S指出，10月到11月全球距平的增幅主要來自北半球中緯度陸地與北極。不能將全數增幅歸給熱帶海洋，也無法從這份月報算出每種原因各占幾成。<sup><a href="#fn1">1</a></sup></p>
+  <h3 class="subh">12月7日預估版本，指12月14日：NSW備轉需求與最低可用量</h3>
+  <div class="card rates" role="img" aria-label="AEMO12月7日版本，指12月14日NSW預估LOR1：備轉需求1460MW，最低可用備轉1254MW，為門檻的85.89%；差額206MW，為門檻的14.11%。這不是已失供電量。">
+    <div class="rr"><div class="nm">備轉需求</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>1460MW</b><small>預估門檻</small></div></div>
+    <div class="rr"><div class="nm">最低可用</div><div class="tr"><i class="net" style="width:85.89%"></i></div><div class="v"><b>1254MW</b><small>預估備轉</small></div></div>
+  </div>
+  <p class="note">1460MW設為100%；1254÷1460×100%＝85.89%。門檻差額1460−1254＝206MW，占門檻14.11%；不是已有206MW需求未獲供電。<span class="rj">研究者推算</span><sup><a href="#fn5">5</a></sup></p>
+  <p class="prose">通知147007的有效時段是12/14的13:30–22:00 NEM時間，換成台灣為11:30–20:00。這組數字只代表12/7版本；本文未取得完整後續通知序列，無法宣稱1254MW仍是截至本文時間的最新預估。<span class="rj">研究者推算</span><sup><a href="#fn5">5</a><a href="#fn8">8</a></sup></p>
+  <details class="oq"><summary>原文：AEMO第147007號通知，備轉需求與最低可用量兩句</summary><q>The forecast capacity reserve requirement is 1460 MW.</q><q>The minimum capacity reserve available is 1254 MW.</q><sup><a href="#fn5">5</a></sup></details>
+  <p class="prose"><b>升級要看在地供需條件。</b>AEMO列出的壓力組合是極端熱與高用電需求，碰上低再生能源出力、輸電或發電停機，或燃料供應中斷。這些是待查條件，月距平本身沒有證明它們已同時發生；LOR等級與實際狀態如何區分，見<a href="#s4">第4節</a>。<sup><a href="#fn9">9</a><a href="#fn7">7</a></sup></p>
+  <h3 class="subh">從已發布的文件，排到下一份驗證資料</h3>
+  <ol class="tl">
+    <li class="us"><div class="d">2026-10-29</div><div class="e">AEMO發布第3季LOR結果，提供預估未成為實際事件的前季先例。<sup><a href="#fn8">8</a></sup></div></li>
+    <li class="us"><div class="d">11/12<small>美國日期</small></div><div class="e">NOAA發布本文取得的ENSO診斷版本。<sup><a href="#fn11">11</a></sup></div></li>
+    <li class="tw"><div class="d">11/26</div><div class="e">氣象署發布冬季展望及當時的秋季回顧。<sup><a href="#fn14">14</a></sup></div></li>
+    <li class="us"><div class="d">11/30</div><div class="e">11月觀察窗結束；完整月報確認日期在後。<sup><a href="#fn1">1</a><a href="#fn17">17</a></sup></div></li>
+    <li class="us"><div class="d">12/1</div><div class="e">AEMO取消另一筆原指12/3的NSW預估LOR1，並非取消本次12/14警示。<sup><a href="#fn6">6</a></sup></div></li>
+    <li class="us"><div class="d">12/7</div><div class="e">AEMO發布147007號通知，預估12/14發生LOR1條件。<sup><a href="#fn5">5</a></sup></div></li>
+    <li class="us"><div class="d">12/9</div><div class="e">墨西哥央行公布聖嬰信用風險情境分析。<sup><a href="#fn13">13</a></sup></div></li>
+    <li class="big"><div class="d">12/10</div><div class="e">C3S正式月報確認11月2.05°C；日本氣象廳日文新稿也公布監測海域11月數值。<sup><a href="#fn1">1</a><a href="#fn17">17</a><a href="#fn12">12</a></sup></div></li>
+    <li class="fut"><div class="d">12/10<small>美國日期、未列時刻</small></div><div class="e">NOAA排定下一份診斷；取得內容尚未更新，不能預寫結論。<sup><a href="#fn11">11</a></sup></div></li>
+    <li class="fut"><div class="d">12/14</div><div class="e">147007號通知所指時段，待核對修訂、取消或實際事件。<sup><a href="#fn5">5</a></sup></div></li>
+    <li class="fut"><div class="d">2027/1/12</div><div class="e">日本氣象廳排定下一份監視速報。<sup><a href="#fn12">12</a></sup></div></li>
+    <li class="fut"><div class="d">2027/1/31前</div><div class="e">AEMO第4季LOR框架報告發布期限。<sup><a href="#fn8">8</a></sup></div></li>
+  </ol>
+  <div class="tbl-wrap"><table class="ctbl"><thead><tr><th>觀察日期</th><th>日期的性質</th><th>文件與範圍</th></tr></thead><tbody>
+    <tr><td>12/10，美國日期</td><td>官方排定，未列時刻</td><td>NOAA下一份ENSO診斷；本文仍讀到11/12版。<sup><a href="#fn11">11</a></sup></td></tr>
+    <tr><td>12/14，台灣11:30–20:00</td><td>預估警示所指時段</td><td>AEMO第147007號；不是停電排程。<sup><a href="#fn5">5</a><a href="#fn8">8</a></sup></td></tr>
+    <tr><td>2027/1/12，台灣13:00</td><td>下一次預定發布</td><td>JMA監視速報，日本14:00減1小時；年份依12月公告跨年判讀。<span class="rj">研究者推算</span><sup><a href="#fn12">12</a></sup></td></tr>
+    <tr><td>2027/1/31前</td><td>官方公布期限</td><td>AEMO第4季框架報告，統計2026年10–12月。<sup><a href="#fn8">8</a></sup></td></tr>
+    <tr><td>未定</td><td>更新系列，非數量完工期限</td><td>氣象署週監測／月季展望，以及C3S下期與年度報告；驗證項目見<a href="#s6">第6節</a>。<sup><a href="#fn14">14</a><a href="#fn17">17</a></sup></td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="s4">
+  <h2 class="sec">4　已發預警，有取消先例，也有分布不均的風險</h2>
+  <p class="take">這件事值得注意，是因為全球單月極值、地方電力餘裕與信用模型，都有具體數字可追蹤。它們卻分屬不同層次，尚不足以合併宣布電力或金融危機。<sup><a href="#fn1">1</a><a href="#fn5">5</a><a href="#fn13">13</a></sup></p>
+  <div class="cl">
+    <div class="card cc"><div class="top"><b>C3S：紀錄確認，部分原因待定量</b><span class="lv lvA">A</span></div><p>月報將聖嬰增溫與人為長期暖化並列；11月平流層突然增溫事件可能改變環流，但其對當月異常暖的貢獻程度尚未確定。<sup><a href="#fn1">1</a></sup></p><details class="oq"><summary>原文：11月月報，Why was November 2026 so exceptionally warm?段</summary><q>However, the extent to which this event contributed to November's exceptional warmth remains to be established.</q><sup><a href="#fn1">1</a></sup></details><p class="chk">核對：不能將2.05°C拆成已確定的聖嬰、人為暖化及極渦份額。<sup><a href="#fn1">1</a></sup></p></div>
+    <div class="card cc"><div class="top"><b>WMO／NOAA：海氣強度不等於各地災情</b><span class="lv lvA">A</span></div><p>世界氣象組織WMO指出地區結果取決於季節、在地脆弱性及其他氣候驅動因素；NOAA的11/12診斷則以海洋與大氣共同變化確認聖嬰持續發展。<sup><a href="#fn10">10</a><a href="#fn11">11</a></sup></p><details class="oq"><summary>原文：WMO 12/3新聞稿，Global Seasonal Climate Update段</summary><q>Regional outcomes depend on the season, local vulnerability, and other climate drivers.</q><sup><a href="#fn10">10</a></sup></details><details class="oq"><summary>原文：NOAA 11/12 ENSO診斷，海洋與大氣觀測段</summary><q>Collectively, the coupled ocean-atmosphere system reflected the ongoing evolution of El Niño.</q><sup><a href="#fn11">11</a></sup></details><p class="chk">核對：本文取得的NOAA內容截至14:11複查仍為舊版；12/10是排定日期，新稿結論尚未取得。<sup><a href="#fn11">11</a></sup></p></div>
+    <div class="card cc"><div class="top"><b>AEMO：季節供應評估與短期預警並存</b><span class="lv lvA">A</span></div><p>2026–27夏季展望在其預報條件下仍評估電力與天然氣供應充足；短期則已對NSW發出預估LOR1。季節評估與單一時段警示用途不同，前者並非零停電保證。<sup><a href="#fn9">9</a><a href="#fn5">5</a></sup></p><p class="chk">版本限制：展望第2頁一般資訊基準為10/7，後文另含11月進展，不能當成12/10即時系統評估。<sup><a href="#fn9">9</a></sup></p></div>
+    <div class="card cc"><div class="top"><b>墨西哥央行：中小企業較弱，整體未呈系統性風險</b><span class="lv lvA">A</span></div><p>歷史條件重現模型顯示，中小企業承受衝擊的能力較低；但大型企業在商業貸款組合占比較高，模型未顯示整體系統性風險。兩個結論必須一起讀。<sup><a href="#fn13">13</a></sup></p><details class="oq"><summary>原文：央行聖嬰獨立摘錄版第7頁，表2下方結論</summary><q>El modelo indica que, aunque una sequía asociada a El Niño 2026-2027 no representaría un riesgo sistémico para el agregado de la cartera comercial, dado que las empresas de mayor tamaño tienen una mayor participación en este segmento, sí ocurriría un deterioro significativo en las pymes, las cuales enfrentarían un aumento sustancial en sus pérdidas esperadas debido a su menor capacidad de absorción de choques.</q><sup><a href="#fn13">13</a></sup></details><p class="chk">核對：這是特定貸款組合、特定情境的模型結論，既不是已違約比例，也不是所有金融風險都消失。<sup><a href="#fn13">13</a></sup></p></div>
+  </div>
+  <h3 class="subh">電網要看公告狀態，不能只數警示張數</h3>
+  <p class="prose">AEMO的反向證據很具體：12/1曾取消原指12/3的另一筆NSW預估LOR1；2026年第3季僅塔斯馬尼亞出現1件實際LOR1，其他預估LOR均未成為實際事件，主要因新增可用發電。這些是先例，不能當成本次12/14的結果或安全保證。<sup><a href="#fn6">6</a><a href="#fn8">8</a></sup></p>
+  <p class="prose">等級由AEMO依指引認定並公告。LOR1門檻為MAX（LCR2, FUM），也就是「兩大可信事故風險合計」與「預測不確定性餘裕」取較高者；LOR2則是MAX（LCR, FUM），以最大單一可信事故風險與不確定性餘裕取較高者。門檻會隨條件改變，不能將1460MW當固定通則。<sup><a href="#fn7">7</a><a href="#fn8">8</a></sup></p>
+  <p class="prose"><b>實際LOR3才涉及因備轉不足、正在切除負載。</b>預估LOR3是預測未來備轉為零或以下，仍不是已切除。後續若轉Actual、升到LOR2或出現實際切除負載，判讀才增加不同程度的供電壓力證據；也要分清楚停電原因，不能自動全部歸給聖嬰。<sup><a href="#fn7">7</a></sup></p>
+  <h3 class="subh">歷史條件重現模型：嚴重以上乾旱地區的商業貸款曝險占比</h3>
+  <div class="card rates" role="img" aria-label="墨西哥央行歷史條件重現模型：重現2023年聖嬰乾旱條件時，嚴重、極端或異常乾旱市鎮的商業貸款曝險占比69%；重現2025年無聖嬰條件時5%。都是情境值，不是已受災貸款。">
+    <div class="rr"><div class="nm">聖嬰情境</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>69%</b><small>重現2023條件</small></div></div>
+    <div class="rr"><div class="nm">正常情境</div><div class="tr"><i class="net" style="width:7.25%"></i></div><div class="v"><b>5%</b><small>重現2025條件</small></div></div>
+  </div>
+  <p class="note">兩條皆為模型曝險占比，非已受災貸款或損失率；寬度以69%為最大值，69÷69＝100%，5÷69＝7.25%。<span class="rj">研究者推算</span><sup><a href="#fn13">13</a></sup></p>
+  <p class="prose">央行固定2026年7月商業貸款組合，模擬兩種歷史乾旱條件；曝險圖所示是2027年5月至2028年12月的情境平均。69%描述貸款分布於哪些乾旱地區，並不是69%的企業已倒閉，或有69%的貸款會損失。<sup><a href="#fn13">13</a></sup></p>
+  <div class="tbl-wrap"><table class="ptbl"><thead><tr><th>企業規模</th><th class="num">預期損失指標差額<br>百分點</th><th class="num">相對變化<br>百分比</th></tr></thead><tbody>
+    <tr><td>大型</td><td class="num">−2.8</td><td class="num">−17%</td></tr>
+    <tr><td>中型</td><td class="num">+4.8</td><td class="num">+42%</td></tr>
+    <tr><td>小型</td><td class="num">+7.7</td><td class="num">+39%</td></tr>
+    <tr><td>微型</td><td class="num">−1.7</td><td class="num">−7%</td></tr>
+    <tr><td>整體</td><td class="num">−0.3</td><td class="num">−2%</td></tr>
+  </tbody></table></div>
+  <p class="note">取央行獨立摘錄版第7頁表2，全表均為情境差；第二欄是相對預期損失指標的百分點差，第三欄為「聖嬰情境平均÷無聖嬰情境平均−1」的相對變化。不可把+42%或+39%寫成已發生違約率。<sup><a href="#fn13">13</a></sup></p>
+  <p class="prose">中型增加4.8個百分點、小型增加7.7個百分點，說明模型內的衝擊分布不均。要判斷信用風險是否落地，還需實際乾旱、借款人曝險及還款表現資料；本文未取得能將本次模型轉成已實現損失的後續文件，也沒有下一份此類結果的確定日期。<sup><a href="#fn13">13</a></sup></p>
+  <p class="prose">日本氣象廳12/10日文版另確認，11月Niño3監測海域海溫距平為+4.6°C，高於10月的+4.4°C，更新1949年以來監測紀錄。這是特定海域、依其基準計算的海溫；JMA用5個月移動平均連續6個月達+0.5°C以上判定聖嬰，不能和全球2.05°C相加。<sup><a href="#fn12">12</a></sup></p>
+</section>
+
+<section id="s5">
+  <h2 class="sec">5　台灣要看地方觀測及供需，全球月均值算不出損失</h2>
+  <p class="take">台灣已有氣象署監測與台電供需指標可追蹤。國外的熱浪預報或信用情境，尚不能換算成台灣缺電量、農損或保險理賠。<sup><a href="#fn14">14</a><a href="#fn15">15</a><a href="#fn13">13</a></sup></p>
+  <p class="prose">氣象署11/26的秋季回顧指出，<b>當時</b>累積降雨不到氣候值六成，降雨日數為1951年以來同期最少。日期必須保留：這不是本文取得的11月底完整終值，更不是拿全球月距平推算的台灣降雨。<sup><a href="#fn14">14</a></sup></p>
+  <p class="prose">氣象署也提醒，3個月氣候展望不代表每天的天氣，偏暖的整季仍可能出現寒流或短時間強降雨；不同聖嬰事件對台灣的影響程度並不相同。它將每週發布氣候監測，並每週、每月更新月季展望，個別天氣仍應對照短期警特報。<sup><a href="#fn14">14</a></sup></p>
+  <p class="prose"><b>台電備轉容量率看的是當日供需。</b>官方定義為「（系統運轉淨尖峰供電能力−系統瞬時尖峰負載）÷系統瞬時尖峰負載×100%」。要知道安全餘裕有沒有縮小，必須取得這些在地供需數字，不能由全球2.05°C直接算出需要多幾MW。<sup><a href="#fn15">15</a></sup></p>
+  <div class="tbl-wrap"><table class="ctbl"><thead><tr><th>查證對象</th><th>優先看什麼</th><th>本文能說到哪裡</th></tr></thead><tbody>
+    <tr><td>電力供需</td><td>尖峰負載、可用供電能力、備轉容量及備轉率</td><td>依台電公式選定觀察指標；已取得的近三年CSV只有2023–2025年，不能冒充2026年實績。<sup><a href="#fn15">15</a><a href="#fn16">16</a></sup></td></tr>
+    <tr><td>冷鏈、高耗能製程</td><td>對照地方溫度、實際供電與營運中斷紀錄</td><td>這是本文依供需定義提出的查證方向；此次實際產業損失數字未取得。<sup><a href="#fn14">14</a><a href="#fn15">15</a></sup></td></tr>
+    <tr><td>農產、保險、進口價格</td><td>台灣對應的受災、理賠及供應資料</td><td>此次量化官方資料未取得，無法用墨西哥模型或澳洲預估補上。<sup><a href="#fn13">13</a><a href="#fn14">14</a></sup></td></tr>
+  </tbody></table></div>
+  <p class="note">上述是查證指標，不是已確認受損的產業清單。本文沒有建立台灣歷年溫度與備轉、機組事故之間的因果關係；日尖峰備轉率也不能直接替代全日可靠度。<sup><a href="#fn15">15</a><a href="#fn16">16</a></sup></p>
+</section>
+
+<section id="s6">
+  <h2 class="sec">6　用公告狀態及實際數據驗證，不猜災情</h2>
+  <p class="take">下一關是「預估有沒有改、實際有沒有發生」。每個日期對應的機關、文件與判讀條件如下；日期到了，也不代表災害就會發生。<sup><a href="#fn5">5</a><a href="#fn11">11</a><a href="#fn12">12</a><a href="#fn8">8</a></sup></p>
+  <div class="nx">
+    <div class="nr"><div class="d">2026/12/10<br>美國日期</div><div class="t"><b>NOAA：下一份ENSO Diagnostic Discussion。</b>未列時刻，本文取得的仍為11/12版。新稿公布後核對海溫、對流、風與海氣耦合，再更新聖嬰判讀；指標轉弱也不能直接推導每個地區災情減弱。<sup><a href="#fn11">11</a></sup></div></div>
+    <div class="nr"><div class="d">12/14<br>台灣11:30–20:00</div><div class="t"><b>AEMO：147007號所指時段及後續通知。</b>看地區、有效時段、需求與可用備轉MW，以及取消、修訂或Forecast轉Actual。若補足備轉或取消，這筆警示未升級；若升LOR2或轉實際狀態，則要依等級重估，實際LOR3才涉及因備轉不足正在切除負載。時間以NEM／AEST（UTC+10）減2小時換算，未套用雪梨夏令時間。<span class="rj">研究者推算</span><sup><a href="#fn5">5</a><a href="#fn7">7</a><a href="#fn8">8</a></sup></div></div>
+    <div class="nr"><div class="d">2027/1/12<br>台灣13:00</div><div class="t"><b>日本氣象廳：下一份監視速報。</b>公告列日本14:00，換算台灣13:00；年份依12/10公告跨年判讀為2027。比較同海域月距平與5個月移動平均，再評估聖嬰強度變化，不以全球月距平替代。<span class="rj">研究者推算</span><sup><a href="#fn12">12</a></sup></div></div>
+    <div class="nr"><div class="d">2027/1/31前</div><div class="t"><b>AEMO：第4季LOR框架報告。</b>回查2026年10–12月預估與實際件數、取消及升級原因，特別看有無實際LOR2、LOR3。這份回顧能驗證警示是否成為事件，不能只數發過幾張公告。<sup><a href="#fn8">8</a></sup></div></div>
+    <div class="nr"><div class="d u">未定<br>每週／每月</div><div class="t"><b>氣象署：週氣候監測、月季展望與短期警特報。</b>下次日期未指定；用台灣氣溫、雨量及地方警示，檢查國外經驗是否適用。供電判讀另需台電對應日期的實際供需數字。<sup><a href="#fn14">14</a><a href="#fn15">15</a></sup></div></div>
+    <div class="nr"><div class="d u">未定</div><div class="t"><b>C3S：下期月報與年度報告。</b>未取得確定發布日；看高於2°C的月份是否延續、最近12個月及完成曆年的實際平均。較長期資料才能修正持續性判讀，單月仍不能直接認定巴黎協定長期門檻已突破。<sup><a href="#fn17">17</a><a href="#fn1">1</a><a href="#fn2">2</a></sup></div></div>
+  </div>
+  <div class="miss"><h3>這篇沒涵蓋的</h3><ul><li>厄瓜多爾死亡數的官方表、計算期間及範圍未取得，媒體短訊仍待核實。<sup><a href="#fn21">21</a></sup></li><li>雪梨實際停電的戶數與原因未取得官方原文；預估LOR1不能代替停電調查。<sup><a href="#fn19">19</a><a href="#fn5">5</a></sup></li><li>台灣此次農損、保險理賠及產業損失的官方數字未取得，無法量化傳導規模。<sup><a href="#fn14">14</a><a href="#fn15">15</a></sup></li></ul></div>
+
+  <div class="related">
+    <h3>相關議題<small>這篇沒展開、值得再追的問題；之後做成解析會在這裡加連結</small></h3>
+    <ol>
+      <li><span class="rq">台灣哪些日期的備轉容量與備轉率，給出不同壓力訊號？</span><span class="rw">補上百分比與可用電力餘裕並非同一量級的限制。</span></li>
+      <li><span class="rq">聖嬰期間墨西哥中小企業風險，為何與整體貸款不同？</span><span class="rw">補上平均數掩蓋企業規模差異的信用風險機制。</span></li>
+      <li><span class="rq">同一月份換成不同全球氣溫資料集，超標幅度差多少？</span><span class="rw">檢驗單一資料集與工業化前基準估計對紀錄的影響。</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="sources">
+  <h2 class="sec">來源與核對</h2>
+  <p class="trial"><b>這篇怎麼寫的：</b>氣溫、電網通知及信用情境分別對照官方原文與數字表，保留觀察窗、版本及預估條件。媒體僅供標題對照與未核實線索；算式另行標示，沒有將模型值或預警當成實際災損。</p>
+  <div class="card srcbar" role="img" aria-label="文章實際註腳21則：A官方原文17則，占80.95%；C單一媒體4則，占19.05%；B及單方說法註腳均為0則。來源等級不代表預測已實現。">
+    <div class="track"><i class="a" style="width:80.95%">官方原文17</i><i class="c" style="width:19.05%">媒體4</i></div>
+    <div class="keyl"><span><i style="background:var(--ok)"></i>A：17則官方註腳</span><span><i style="background:var(--mid)"></i>C：4則媒體註腳</span></div>
+  </div>
+  <p class="note">按下方實際註腳逐則計算：17÷21＝80.95%、4÷21＝19.05%；同一來源在正文重複引用不重計。A級表示原文來源，並不表示其預測已實現。<span class="rj">研究者推算</span></p>
+  <div class="stats"><div class="stat"><b>8／8</b><span>原文引句已逐字核對</span></div><div class="stat"><b>21則</b><span>實際使用的來源註腳</span></div><div class="stat"><b>8張</b><span>附數字或日期的圖</span></div><div class="stat"><b>0次</b><span>外部搜尋；僅用既有材料</span></div></div>
+  <div class="card fn"><ol>
+    <li id="fn1"><span class="lv lvA">A</span>C3S，〈Surface air temperature for November 2026〉，2026-12-10，<a href="https://climate.copernicus.eu/surface-air-temperature-november-2026">11月地表氣溫月報</a>。全球均溫、距平、日數、12個月平均及成因限制。</li>
+    <li id="fn2"><span class="lv lvA">A</span>C3S，〈Global Climate Highlights 2024〉，2025-01，<a href="https://climate.copernicus.eu/global-climate-highlights-2024">2024氣候回顧與巴黎協定說明</a>。2024年ERA5的1.60°C，及20或30年平均的解釋口徑。</li>
+    <li id="fn3"><span class="lv lvA">A</span>C3S，〈Climate Bulletin about the data and analysis〉，頁面未見發布日，2026-12-10讀取，<a href="https://climate.copernicus.eu/climate-bulletin-about-data-and-analysis">資料與方法</a>。再分析、排名起點、基準估計與逐月偏移。</li>
+    <li id="fn4"><span class="lv lvA">A</span>C3S，〈ERA5 monthly 2m temperature, Global domain〉，資料建立時間2026-12-03 09:40 UTC，<a href="https://climate.copernicus.eu/sites/default/files/2026-12/C3S_Bulletin_temp_202611_Fig2_timeseries_era5_2t_anomalies_preindustrial_global_allmonths_DATA.csv">官方月序列CSV</a>。圖採2026年1–11月展示值，建立時間不等於月報公開時間。</li>
+    <li id="fn5"><span class="lv lvA">A</span>AEMO／NEMWeb，第147007號Market Notice，2026-12-07 15:16:50 NEM時間，<a href="https://nemweb.com.au/Reports/Current/Market_Notice/NEMITWEB1_MKTNOTICE_20261207.R147007">NSW 12/14預估LOR1原通知</a>。1460MW與1254MW僅為該版本；後續是否修訂未確認。</li>
+    <li id="fn6"><span class="lv lvA">A</span>AEMO／NEMWeb，第146784號Market Notice，2026-12-01 16:23:24 NEM時間，<a href="https://nemweb.com.au/Reports/Current/Market_Notice/NEMITWEB1_MKTNOTICE_20261201.R146784">取消原指12/3的NSW預估LOR1</a>。與12/14通知是不同時段。</li>
+    <li id="fn7"><span class="lv lvA">A</span>AEMO，〈Reserve Level Declaration Guidelines〉v3.0，2024-06-26，第6、11頁，<a href="https://www.aemo.com.au/-/media/files/electricity/nem/security_and_reliability/power_system_ops/reserve-level-declaration-guidelines.pdf?hash=C6BAAC5CFAED22495C92C7C418885F43&amp;la=en">備轉宣告指引</a>。LOR1／2門檻與實際、預估LOR3定義。</li>
+    <li id="fn8"><span class="lv lvA">A</span>AEMO，〈NEM Lack of Reserve Framework Report Q3 2026〉，2026-10-29，第3、5、8頁，<a href="https://www.aemo.com.au/-/media/files/electricity/nem/security_and_reliability/power_system_ops/lack-of-reserve-framework-quarterly-reports/2026/q3.pdf?rev=7dd6d41e343145df94423f9790dc2e26&amp;sc_lang=en">第3季結果與第4季報告期限</a>。NEM時間採AEST；前季結果不是本次預估的結果。</li>
+    <li id="fn9"><span class="lv lvA">A</span>AEMO，〈2026–27 Summer Outlook〉，2026年，第2、4頁，<a href="https://www.aemo.com.au/-/media/files/electricity/nem/system-operations/summer-operations/2026-27-aemo-summer-outlook.pdf?rev=262c7242fa804e1aa4d327416d2e8f02&amp;sc_lang=en">夏季供應評估</a>。一般資訊基準10/7、另含後續進展；供應充足以預報條件為限。</li>
+    <li id="fn10"><span class="lv lvA">A</span>WMO，〈Record-breaking El Niño set to continue until at least March 2027〉，2026-12-03，<a href="https://wmo.int/news/media-centre/record-breaking-el-nino-set-continue-until-least-march-2027">聖嬰更新新聞稿</a>。本文採地區影響的條件限制。</li>
+    <li id="fn11"><span class="lv lvA">A</span>NOAA CPC，〈ENSO Diagnostic Discussion〉，2026-11-12，<a href="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml">ENSO診斷頁</a>。2026-12-10台灣時間14:11:33複查仍顯示此版；原文排定12/10更新但未列時刻。</li>
+    <li id="fn12"><span class="lv lvA">A</span>日本氣象廳，〈エルニーニョ監視速報 No.411〉日文版，2026-12-10，<a href="https://www.data.jma.go.jp/gmd/cpd/elnino/kanshi_joho/kanshi_joho1.html">監視速報與下次發布時間</a>。11月+4.6°C及下一次1/12日本14時。</li>
+    <li id="fn13"><span class="lv lvA">A</span>Banco de México，〈El Niño 2026-2027: canales de transmisión al sistema financiero y la importancia de la adaptación〉，2026-12-09，<a href="https://www.banxico.org.mx/publicaciones-y-prensa/reportes-sobre-el-sistema-financiero/recuadros/%7BA1F443A5-0047-158F-29D0-C931D84B85A4%7D.pdf">央行聖嬰專題獨立摘錄版</a>。第5頁方法、第6頁曝險與貸款組合、第7頁表2與整體結論；全為情境模型。</li>
+    <li id="fn14"><span class="lv lvA">A</span>中央氣象署，交通部刊載〈超強聖嬰持續發展 冬季氣溫正常至偏暖 雨量正常至偏多〉，2026-11-26，<a href="https://www.motc.gov.tw/ch/app/data/view?id=14&amp;module=news&amp;serno=dc90a378-7e32-4f7a-b43f-0198f3745231">當時秋季回顧及冬季展望</a>。本文未當成完整11月底終值。</li>
+    <li id="fn15"><span class="lv lvA">A</span>台電／政府資料開放平臺，〈台灣電力公司近三年每日尖峰備轉容量率〉，資料集24945，詮釋資料更新2026-06-16，2026-12-10讀取，<a href="https://data.gov.tw/dataset/24945">備轉容量與備轉容量率定義</a>。</li>
+    <li id="fn16"><span class="lv lvA">A</span>台電，資料集24945連結CSV，2023–2025年實績，2026-12-10讀取，<a href="https://service.taipower.com.tw/data/opendata/apply/file/d006004/001.csv">每日尖峰備轉資料</a>。本文取得內容不含2026年，未用來描述當年供需。</li>
+    <li id="fn17"><span class="lv lvA">A</span>C3S，〈Climate Bulletins：November 2026 highlights〉，2026-12-10，<a href="https://climate.copernicus.eu/climate-bulletin">月報總覽</a>。用於確認正式月報公開日期及後續追蹤系列。</li>
+    <li id="fn18"><span class="lv lvC">C</span>新浪財經，〈全球單月平均氣溫首次較工業化前高出2°C〉（標題譯述），2026-12-10 11:41，<a href="https://finance.sina.cn/7x24/2026-12-10/detail-inkcrfup3818124.d.html">原短訊</a>。僅作標題對照，氣溫採官方月報。</li>
+    <li id="fn19"><span class="lv lvC">C</span>新浪財經，〈雪梨面臨嚴峻熱浪，電網或將承受重壓〉（標題譯述），2026-12-10 12:30，<a href="https://finance.sina.cn/7x24/2026-12-10/detail-inkcrnaq6456704.d.html">原短訊</a>。下週熱浪為預報；實際斷電戶數與原因未取得官方原文。</li>
+    <li id="fn20"><span class="lv lvC">C</span>新浪財經，〈墨西哥央行：嚴重聖嬰乾旱情境可能推高中小企業預期信貸損失〉（標題譯述），2026-12-10 02:37，<a href="https://finance.sina.cn/7x24/2026-12-10/detail-inkcqkqy9966548.d.html">原短訊</a>。僅作標題對照，模型內容採央行原文。</li>
+    <li id="fn21"><span class="lv lvC">C</span>新浪財經，〈聖嬰相關災害已致厄瓜多爾55人死亡〉（標題譯述），2026-12-10 10:18，<a href="https://finance.sina.cn/7x24/2026-12-10/detail-inkcrfus6474318.d.html">原短訊</a>。官方原文本次未找到，不能當官方核實死亡表。</li>
+  </ol></div>
+  <p class="foot">官方原文、預估與情境值的適用範圍，以各註腳所列版本為限；未取得的後續結果不補估。媒體時間照原頁標示，不另補其時區。這頁是資訊整理，不是投資建議。</p>
+</section>
+
+</div>
+</body>
+</html>
