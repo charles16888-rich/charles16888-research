@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>AI 資料中心受阻在哪一關</title>
+<style>
+:root{
+  --bg:#f5f6f8; --card:#ffffff; --ink:#1b2230; --muted:#5a6577; --line:#dfe3ea; --soft:#eef1f5;
+  --acc:#1a5fd0; --acc-bg:#e1ecfd;
+  --tw:#c2410c; --tw-bg:#fdecdb;
+  --ok:#14804a; --ok-bg:#dcf3e6;
+  --mid:#a86b00; --mid-bg:#fbefd4;
+  --bad:#c0392b; --bad-bg:#fbe3df;
+  --b-net:#1a5fd0; --b-add:#8fb3ef; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#1a5fd0; --s-new:#c2410c;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+    --acc:#86b4ff; --acc-bg:#172a4b;
+    --tw:#ffa06b; --tw-bg:#3e2815;
+    --ok:#4cc586; --ok-bg:#12341f;
+    --mid:#e8ab3c; --mid-bg:#3a2c0c;
+    --bad:#ff7b6e; --bad-bg:#3d1a16;
+    --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+    --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+  --acc:#86b4ff; --acc-bg:#172a4b;
+  --tw:#ffa06b; --tw-bg:#3e2815;
+  --ok:#4cc586; --ok-bg:#12341f;
+  --mid:#e8ab3c; --mid-bg:#3a2c0c;
+  --bad:#ff7b6e; --bad-bg:#3d1a16;
+  --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;overflow-wrap:anywhere}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 64px}
+h1,h2,h3,h4,p{margin:0}
+sup{font-size:.7em;line-height:0}
+sup a{color:var(--acc);text-decoration:none;padding:0 1px}
+sup a + a::before{content:",";color:var(--muted);padding-right:1px}
+.kicker{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.03em}
+h1{font-size:clamp(23px,3.3vw,33px);line-height:1.32;margin-top:4px}
+.trial{margin-top:12px;font-size:14px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
+.trial b{color:var(--ink)}
+.three{margin-top:16px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.three h2{font-size:17px}
+.three ol{margin:8px 0 0;padding-left:1.4em;display:grid;gap:8px;font-size:16px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:14px;align-items:center;font-size:13px;color:var(--muted)}
+.lv{display:inline-flex;align-items:center;font-size:12px;font-weight:700;border-radius:6px;padding:0 7px;line-height:1.7;white-space:nowrap}
+.lvA{color:var(--ok);background:var(--ok-bg)}
+.lvB{color:var(--acc);background:var(--acc-bg)}
+.lvC{color:var(--mid);background:var(--mid-bg)}
+.lvU{color:var(--tw);background:var(--tw-bg)}
+.rj{background:var(--mid-bg);border-radius:4px;padding:0 4px;font-size:.92em;white-space:nowrap}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.toc a{font-size:13.5px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:3px 11px}
+
+section{margin-top:42px}
+h2.sec{font-size:clamp(20px,2.4vw,24px);line-height:1.35}
+.take{margin-top:8px;font-size:16px;max-width:54em}
+.note{margin-top:10px;font-size:13.5px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+
+/* 進度 */
+.ladder{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.ladder li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 10px 12px;font-size:13px;line-height:1.5}
+.ladder li b{display:block;font-size:14.5px;line-height:1.35;margin-bottom:3px}
+.ladder li span{color:var(--muted)}
+.ladder li.done{border-top:5px solid var(--ok)}
+.ladder li.now{border:2px solid var(--tw);border-top-width:5px;background:var(--tw-bg)}
+.ladder li.now::before{content:"現在在這";position:absolute;top:-13px;left:8px;background:var(--tw);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:0 8px;line-height:1.8}
+.ladder li.next{border-top:5px dashed var(--line)}
+
+/* 稅率比較 */
+.rates{margin-top:16px;padding:14px 16px}
+.rr{display:grid;grid-template-columns:92px minmax(0,1fr) 128px;gap:10px;align-items:center;padding:4px 0}
+.rr .nm{font-size:14.5px;font-weight:700;text-align:right}
+.rr.tw .nm{color:var(--tw)}
+.rr .tr{position:relative;height:24px;background:var(--soft);border-radius:6px;overflow:hidden}
+.rr .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.rr .tr i.net{background:var(--b-net)}
+.rr .tr i.add{background:var(--b-add)}
+.rr .tr i.oth{background:var(--b-oth)}
+.rr.tw .tr{outline:2px solid var(--tw);outline-offset:1px}
+.rr .v{font-size:14px;line-height:1.35}
+.rr .v b{font-size:15.5px}
+.rr .v small{display:block;color:var(--muted);font-size:12px}
+.rkey{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13.5px}
+.rkey span{display:inline-flex;align-items:center;gap:6px}
+.rkey i{width:14px;height:12px;border-radius:3px;display:inline-block}
+
+/* 不疊加的算法 */
+.stk{margin-top:16px;padding:14px 16px;display:grid;gap:10px}
+.sr{display:grid;grid-template-columns:150px minmax(0,1fr) 58px;gap:10px;align-items:center}
+.sr .nm{font-size:14px;line-height:1.4;font-weight:700}
+.sr .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.sr .bar{display:flex;height:30px;border-radius:6px;overflow:hidden;background:var(--soft)}
+.sr .bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;min-width:0}
+.sr .bar .mfn{background:var(--s-mfn)}
+.sr .bar .old{background:var(--s-old)}
+.sr .bar .new{background:var(--s-new)}
+.sr .tot{font-size:18px;font-weight:800;text-align:right}
+
+/* 時間線 */
+.tl{list-style:none;margin:16px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:131px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl li{position:relative;display:grid;grid-template-columns:118px minmax(0,1fr);gap:28px;padding:6px 0}
+.tl li::before{content:"";position:absolute;left:126px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--muted)}
+.tl li.us::before{border-color:var(--acc);background:var(--acc)}
+.tl li.tw::before{border-color:var(--tw);background:var(--tw)}
+.tl li.fut::before{border-style:dashed;background:var(--card)}
+.tl li.big::before{width:16px;height:16px;left:124px;top:12px;border-color:var(--tw);background:var(--tw);box-shadow:0 0 0 4px var(--tw-bg)}
+.tl .d{font-size:14px;font-weight:700;text-align:right;line-height:1.5;padding-top:4px}
+.tl .d small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.tl .e{font-size:15px;line-height:1.6;padding-top:3px}
+.tl .e .lv{margin-left:6px;vertical-align:1px}
+
+/* 豁免三欄 */
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.gc{padding:14px 16px;border-top:5px solid var(--c)}
+.gc h3{font-size:16px;color:var(--c);line-height:1.4}
+.gc p.sub{font-size:13px;color:var(--muted);margin-top:2px}
+.gc ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.gc li{font-size:14px;line-height:1.55;padding-left:12px;border-left:3px solid var(--line)}
+.gc li small{color:var(--muted)}
+.gok{--c:var(--ok)} .g232{--c:var(--acc)} .gno{--c:var(--bad)}
+.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.cnt div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.cnt b{display:block;font-size:22px;line-height:1.2}
+.cnt span{font-size:13px;color:var(--muted)}
+
+/* 標題對原文 */
+.vs{display:grid;gap:10px;margin-top:16px}
+.vr{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+.vr .h{background:var(--soft);padding:12px 14px;font-size:15px;font-weight:700;line-height:1.5}
+.vr .h small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.vr .o{padding:12px 16px;font-size:14.5px;line-height:1.65}
+.vr .o small{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+.vr .o q{font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;color:var(--muted);quotes:"“" "”"}
+
+/* 官方說法 */
+.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.cc{padding:12px 16px}
+.cc .top{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.cc p{font-size:14.5px;line-height:1.65}
+.cc p.chk{font-size:13px;color:var(--muted);margin-top:6px}
+
+/* 接下來 */
+.nx{display:grid;gap:8px;margin-top:16px}
+.nr{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.nr .d{font-weight:700;font-size:14.5px}
+.nr .d.u{color:var(--muted)}
+.nr .t{font-size:14.5px;line-height:1.6}
+.miss{margin-top:16px;background:var(--soft);border:1px dashed var(--muted);border-radius:12px;padding:12px 16px}
+.miss h3{font-size:15.5px}
+.miss ul{margin:6px 0 0;padding-left:1.2em;font-size:14.5px;display:grid;gap:4px}
+
+/* 來源 */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.stat b{display:block;font-size:clamp(19px,5vw,23px);line-height:1.25;white-space:nowrap}
+.stat span{display:block;font-size:13px;color:var(--muted)}
+.fn{margin-top:16px;padding:12px 16px}
+.fn ol{margin:0;padding-left:1.8em;display:grid;gap:7px;font-size:13.5px;line-height:1.6}
+.fn li .lv{margin-right:4px}
+.fn a{color:var(--acc);word-break:break-all}
+.foot{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.7}
+
+/* 新增：先搞懂背景與 17 項產品舉例 */
+.subh{margin-top:22px;font-size:16.5px;line-height:1.4}
+.bg-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.bgc{padding:14px 16px;display:grid;gap:8px;align-content:start}
+.bgc h3{font-size:16px;line-height:1.4}
+.bgc p{font-size:14.5px;line-height:1.65}
+.bgc ul{margin:0;padding-left:1.2em;display:grid;gap:5px;font-size:14px;line-height:1.55}
+.myth{margin-top:14px;background:var(--tw-bg);border:1px solid var(--tw);border-radius:12px;padding:12px 16px;font-size:14.5px;line-height:1.65}
+.myth h3{font-size:15.5px;color:var(--tw);margin-bottom:4px}
+.myth ul{margin:4px 0 0;padding-left:1.25em;display:grid;gap:5px}
+
+.tbl-wrap{margin-top:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.ctbl,.ptbl{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.55}
+.ctbl{min-width:540px}
+.ptbl{min-width:760px}
+.ctbl th,.ctbl td,.ptbl th,.ptbl td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ctbl thead th,.ptbl thead th{background:var(--soft);font-size:13px;font-weight:700;white-space:nowrap}
+.ctbl tbody tr:last-child td,.ptbl tbody tr:last-child td{border-bottom:none}
+.ptbl th.num,.ptbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ptbl td.num b{font-size:14.5px}
+.ptbl tr.grp td{background:var(--soft);font-weight:700;font-size:13.5px;color:var(--ink);padding:7px 11px}
+.ptbl .code{display:block;font-size:12px;color:var(--muted);font-family:Consolas,"Cascadia Mono",monospace}
+.ptbl .subv{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
+.ptbl .hi{color:var(--tw)}
+.ptbl .ok{color:var(--ok)}
+.ptbl .bad{color:var(--bad)}
+
+.chain{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.chain li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;box-shadow:var(--shadow)}
+.chain li .step{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.chain li .num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;flex-shrink:0}
+.chain li.now-step{border:2px solid var(--tw);background:var(--tw-bg)}
+.chain li.now-step .num{background:var(--tw)}
+.chain li b{display:block;font-size:15px;line-height:1.4;margin-bottom:4px}
+.chain li .src{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:12px;color:var(--muted)}
+
+.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.gloss div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.6}
+.gloss b{display:block;font-size:14.5px;margin-bottom:2px}
+
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.fc{padding:12px 14px;border-top:4px solid var(--c)}
+.fc h3{font-size:15px;color:var(--c);line-height:1.35}
+.fc p{font-size:13.5px;line-height:1.6;margin-top:5px}
+.fc .eq{margin-top:6px;background:var(--soft);border-radius:8px;padding:6px 9px;font-size:13px;font-weight:700}
+.f-now{--c:var(--s-old)} .f-prop{--c:var(--tw)} .f-alt{--c:var(--bad)}
+
+.assume{margin-top:14px;background:var(--mid-bg);border:1px dashed var(--mid);border-radius:12px;padding:11px 15px;font-size:14px;line-height:1.65}
+.assume b{color:var(--ink)}
+
+.pchart{margin-top:16px;padding:14px 16px;display:grid;gap:14px}
+.pr{display:grid;grid-template-columns:168px minmax(0,1fr);gap:12px;align-items:center}
+.pr .pn{font-size:14px;font-weight:700;line-height:1.4}
+.pr .pn small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.pr .bars{display:grid;gap:5px}
+.pr .br{display:grid;grid-template-columns:56px minmax(0,1fr) 48px;gap:8px;align-items:center;font-size:12.5px}
+.pr .br .lb{color:var(--muted);text-align:right;white-space:nowrap}
+.pr .br .tr{height:16px;background:var(--soft);border-radius:5px;overflow:hidden;position:relative}
+.pr .br .tr i{display:block;height:100%;border-radius:5px}
+.pr .br .tr i.c-now{background:var(--s-old)}
+.pr .br .tr i.c-prop{background:var(--s-new)}
+.pr .br .tr i.c-alt{background:var(--bad)}
+.pr .br .tr i.c-zero{background:var(--ok);min-width:4px}
+.pr .br .val{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll-hint{font-size:12.5px;color:var(--muted);margin-top:12px}
+
+@media (max-width:900px){
+  .ladder{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}
+  .g3,.cnt,.bg-cards,.chain,.f3{grid-template-columns:minmax(0,1fr)}
+  .cl,.gloss{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .ladder{grid-template-columns:minmax(0,1fr);row-gap:14px}
+  .ladder li.now{margin-top:6px}
+  .rr{grid-template-columns:64px minmax(0,1fr) 96px;gap:8px}
+  .rr .nm{font-size:13.5px}
+  .rr .v{font-size:13px}
+  .sr{grid-template-columns:minmax(0,1fr) 52px;row-gap:4px}
+  .sr .nm{grid-column:1 / -1}
+  .pr{grid-template-columns:minmax(0,1fr);gap:6px}
+  .pr .br{grid-template-columns:50px minmax(0,1fr) 46px;gap:6px}
+  .tl::before{left:7px}
+  .tl li{grid-template-columns:minmax(0,1fr);gap:2px;padding:6px 0 6px 28px}
+  .tl li::before{left:2px}
+  .tl li.big::before{left:0}
+  .tl .d{text-align:left}
+  .vr{grid-template-columns:minmax(0,1fr)}
+  .nr{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+/* ===== 共用追加樣式（301 那篇沒有、之後每篇都用）。init_template.py 會把這個檔併進 template\head.html ===== */
+
+/* 長引文自己一行 */
+.qline{display:block;margin-top:6px;font-family:Consolas,"Cascadia Mono",monospace;font-size:12.5px;line-height:1.6;color:var(--muted);quotes:"\201c" "\201d"}
+
+/* --- v2 結構：首屏四問、跳轉按鈕、收合的來源等級／名詞速查／原文 --- */
+.four{margin-top:14px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.four h2{font-size:17px}
+.four dl{margin:8px 0 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 12px}
+.four dt{font-size:13.5px;font-weight:800;color:var(--acc);padding-top:1px}
+.four dd{margin:0;font-size:15.5px;line-height:1.65}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.jump a{flex:1 1 220px;display:block;text-decoration:none;font-size:14.5px;font-weight:700;color:var(--acc);background:var(--acc-bg);border:1px solid var(--acc);border-radius:10px;padding:9px 12px}
+.legend-pop,.gloss-pop{margin-top:12px;font-size:13.5px}
+.legend-pop summary,.gloss-pop summary{cursor:pointer;color:var(--acc);font-weight:700}
+.legend-pop>div,.legend-pop>ul,.gloss-pop>dl{margin:8px 0 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.legend-pop>div,.legend-pop>ul{display:grid;gap:6px;list-style:none}
+.gloss-pop dl{display:grid;gap:6px}
+.gloss-pop dt{font-weight:700}
+.gloss-pop dd{margin:0 0 4px;color:var(--muted)}
+.oq{margin:6px 0 2px;font-size:13px}
+.oq summary{cursor:pointer;color:var(--muted);font-weight:600}
+.oq q{display:block;margin-top:6px;padding:8px 12px;background:var(--soft);border-left:3px solid var(--acc);border-radius:6px;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.6;color:var(--ink);quotes:"\201c" "\201d"}
+
+/* --- v3 圖像元件（2026-12-01）。顏色語意固定：綠＝准或已確認、黃＝附條件或延後、紅＝駁回或沒准、灰＝不在權限或媒體說法、藍＝中性數字 --- */
+
+/* 1 首屏：三個大數字＋進度條 */
+.hero3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.hero3 div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow)}
+.hero3 b{display:block;font-size:clamp(19px,5.6vw,28px);line-height:1.2}
+.hero3 span{display:block;font-size:12.5px;color:var(--muted);line-height:1.45}
+.hero3 .ok b{color:var(--ok)} .hero3 .mid b{color:var(--mid)} .hero3 .bad b{color:var(--bad)} .hero3 .num b{color:var(--acc)}
+.steps{display:flex;gap:4px;margin:10px 0 0;padding:0;list-style:none}
+.steps li{flex:1 1 0;min-width:0;font-size:11.5px;line-height:1.35;text-align:center;padding:6px 3px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.steps li b{display:block;font-size:12.5px}
+.steps li.done{background:var(--ok-bg);color:var(--ok)}
+.steps li.now{background:var(--tw);color:var(--card)}
+
+/* 2 範圍帶：把一段範圍（高度、金額、稅率區間）照比例切成幾段 */
+.band{margin-top:14px;padding:16px 16px 14px}
+.band .rowlab{font-size:13px;font-weight:700;margin:10px 0 4px}
+.band .rowlab:first-child{margin-top:0}
+.band .track{position:relative;display:flex;height:30px;border-radius:7px;overflow:hidden;background:var(--soft)}
+.band .seg{height:100%}
+.seg.ok{background:var(--ok)} .seg.mid{background:var(--mid)} .seg.bad{background:var(--bad)} .seg.ask{background:var(--b-add)} .seg.num{background:var(--b-net)}
+.seg.no{background:repeating-linear-gradient(45deg,var(--b-oth) 0 6px,transparent 6px 12px)}
+.band .ticks{position:relative;height:34px;font-size:11.5px;color:var(--muted)}
+.band .ticks span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
+.band .ticks span.low{top:17px}
+.band .ticks span:first-child{transform:none}
+.band .ticks span:last-child{transform:translateX(-100%)}
+.keyl{display:grid;gap:5px;margin-top:10px;font-size:13.5px}
+.keyl span{display:flex;gap:8px;align-items:baseline}
+.keyl i{flex:0 0 14px;height:12px;border-radius:3px;display:inline-block;transform:translateY(1px)}
+
+/* 3 單位圖：一格代表固定數量，量級差很多時用（橫條會細到看不見） */
+.units{margin-top:14px;padding:14px 16px;display:grid;gap:12px}
+.urow{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:start}
+.urow .nm{font-size:13.5px;font-weight:700;line-height:1.4}
+.urow .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:2px;max-width:560px}
+.cells i{aspect-ratio:1;border-radius:2px;background:var(--b-net)}
+.cells.plan i{background:var(--b-add)}
+.cells.real i{background:var(--b-oth)}
+.cells i.half{background:linear-gradient(90deg,var(--b-net) 50%,var(--soft) 50%)}
+.cells.plan i.half{background:linear-gradient(90deg,var(--b-add) 50%,var(--soft) 50%)}
+.cells.real i.half{background:linear-gradient(90deg,var(--b-oth) 50%,var(--soft) 50%)}
+
+/* 4 階梯圖＋時間尺：幾個期限各要做到多少、彼此隔多久 */
+.ms{margin-top:14px;padding:16px}
+.ms .bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;align-items:end;height:150px;border-bottom:2px solid var(--line)}
+.ms .bars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.ms .bars b{font-size:14px;margin-bottom:3px}
+.ms .bars i{display:block;background:var(--b-net);border-radius:6px 6px 0 0;min-height:4px}
+.ms .lab{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;text-align:center;font-size:12.5px;margin-top:6px}
+.ms .lab small{display:block;color:var(--muted);font-size:11.5px}
+.ruler{display:flex;margin-top:14px;font-size:11.5px;color:var(--muted);text-align:center}
+.ruler span{border-top:4px solid var(--b-add);padding-top:4px;min-width:0}
+.ruler span.wait{border-top-color:var(--mid)}
+
+/* 5 裁決列：一列一個爭點，中間的色塊是結果 */
+.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)} .chip.mid{background:var(--mid-bg);color:var(--mid)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)} .chip.out{background:var(--soft);color:var(--muted)}
+.rul{display:grid;gap:8px;margin-top:14px}
+.rul .r{display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(0,1.6fr);gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.rul .r .chip{justify-self:start}
+.rul .issue{font-size:14.5px;font-weight:700;line-height:1.4}
+.rul .issue small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.rul .why{font-size:13.5px;line-height:1.5;color:var(--muted)}
+
+/* 6 來源強度條：這篇有多少靠官方原文 */
+.srcbar{margin-top:14px;padding:14px 16px}
+.srcbar .track{display:flex;height:26px;border-radius:7px;overflow:hidden}
+.srcbar .track i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:var(--card);min-width:0;white-space:nowrap;overflow:hidden}
+.srcbar .track i.a{background:var(--ok)} .srcbar .track i.b{background:var(--acc)} .srcbar .track i.u{background:var(--tw)} .srcbar .track i.c{background:var(--mid)}
+
+@media (max-width:640px){
+  .four dl{grid-template-columns:minmax(0,1fr);gap:2px}
+  .four dd{margin-bottom:8px}
+  .hero3{grid-template-columns:minmax(0,1fr)}
+  .hero3 div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center}
+  .hero3 b{font-size:20px;line-height:1.25}
+  .steps li{font-size:10.5px}
+  .steps li b{font-size:11.5px}
+  .urow{grid-template-columns:minmax(0,1fr);gap:4px}
+  .rul .r{grid-template-columns:minmax(0,1fr);gap:4px}
+}
+
+/* 相關議題（2026-12-06）：文末延伸問題，像 Perplexity；related.md 由 assemble_page.py 放進第 6 節最後 */
+.related{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 4px;box-shadow:var(--shadow)}
+.related h3{font-size:15.5px;margin:0}
+.related h3 small{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:2px}
+.related ol{list-style:none;margin:8px 0 0;padding:0}
+.related li{position:relative;border-top:1px solid var(--line);padding:9px 56px 9px 0}
+.related li::after{content:"\5F85\89E3\6790";position:absolute;right:0;top:11px;font-size:11.5px;line-height:1.4;padding:1px 6px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.related li.done::after{content:"\2192";background:none;font-size:16px;top:8px;font-weight:700;color:var(--tw)}
+.related .rq{display:block;font-weight:600;line-height:1.5}
+.related .rw{display:block;font-size:13px;line-height:1.5;color:var(--muted);margin-top:2px}
+.related li.done a{display:block;color:inherit;text-decoration:none}
+.related li.done .rq{color:var(--tw)}
+/* 本篇追加 */
+.status-media{border-top:4px solid var(--b-oth)}
+.status-denied{border-top:4px solid var(--bad)}
+.status-proposed{border-top:4px solid var(--mid)}
+.proposal-list{margin:14px 0 0;padding-left:1.5em;display:grid;gap:10px;line-height:1.7}
+.future-label{color:var(--mid)}
+.backlink{margin:0 0 8px;font-size:14px}.backlink a{color:var(--acc);text-decoration:none}.backlink a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="backlink"><a href="../../category.html?cat=news-analysis">← 新聞解析</a></p>
+  <p class="kicker">新聞解析｜資料截至 2026-12-10 13:01（台灣時間）</p>
+  <h1>Nscale 暫停仍待原文、地方否決已有文件，全美限建仍是提案</h1>
+  <div class="hero3" role="img" aria-label="446 億美元：股東簡報揭露的 Anthropic 算力合約；2026 年第 1 季至少 75 案、第 2 季至少 45 案遭阻擋或延後，均為私人統計，不能直接合計">
+    <div class="num"><b>446 億美元</b><span>Anthropic 合約，非建造費<br>Aker 股東簡報 <span class="lv lvA">A</span><sup><a href="#fn1">1</a></sup></span></div>
+    <div class="num"><b>至少 75 案</b><span>第 1 季遭阻擋或延後<br>原始私人統計 <span class="lv lvA">A</span><sup><a href="#fn2">2</a></sup></span></div>
+    <div class="num"><b>至少 45 案</b><span>第 2 季遭阻擋或延後<br>原始私人統計 <span class="lv lvA">A</span><sup><a href="#fn3">3</a></sup></span></div>
+  </div>
+  <ol class="steps" aria-label="霍利提案程序：12 月 9 日官網宣布提出是已確認的公開動作；正式案號與委員會紀錄待確認，兩院審議、總統簽署及依法執行均未確認完成">
+    <li class="now"><b>宣布提出</b>12/9 官網</li>
+    <li><b>案號待查</b>含委員會紀錄</li>
+    <li><b>兩院審議</b>日期未定</li>
+    <li><b>總統簽署</b>日期未定</li>
+    <li><b>依法執行</b>尚未到此步</li>
+  </ol>
+  <p class="note">上列只呈現霍利提案程序，第一格是本次確認的公開動作；尚未取得正式案號與委員會紀錄，不能把後續步驟視為已完成。<sup><a href="#fn9">9</a></sup></p>
+  <div class="four">
+    <h2>先看結論</h2>
+    <dl>
+      <dt>之前已經知道的</dt><dd>3/27 已有地方程序否決；11/4 簡報已列 446 億美元合約。兩者都不能證明全美停建。<sup><a href="#fn12">12</a><a href="#fn1">1</a></sup></dd>
+      <dt>這次新增的</dt><dd>12/10 媒體轉述 Nscale 施工縮減、預期暫停；12/9 霍利宣布提出附條件的一年暫停法案。<sup><a href="#fn4">4</a><a href="#fn9">9</a></sup></dd>
+      <dt>還沒定的</dt><dd>Nscale 暫停範圍待原始聲明確認；半年至少 106 案的去重方法也未取得。<sup><a href="#fn4">4</a><a href="#fn11">11</a></sup></dd>
+      <dt>下一個驗證點</dt><dd>看公司施工與融資公告、正式法案紀錄。2027 年第 1 季完成融資只是公司預期，並非復工保證。<sup><a href="#fn5">5</a><a href="#fn9">9</a></sup></dd>
+    </dl>
+  </div>
+  <nav class="jump" aria-label="重點跳轉"><a href="#s1">看三種受阻進度與提案條件 ↓</a><a href="#s3">看合約金額、案數與時間線 ↓</a><a href="#s5">看台灣設備交付要查什麼 ↓</a></nav>
+  <nav class="toc" aria-label="文章目錄"><a href="#s1">原文與條件</a><a href="#s2">標題對照</a><a href="#s3">規模與時間</a><a href="#s4">各方說法</a><a href="#s5">台灣影響</a><a href="#s6">接下來看什麼</a></nav>
+  <details class="legend-pop"><summary>ⓘ 來源等級說明</summary><ul>
+    <li><span class="lv lvA">A</span>當事機構原始文件；包含公司主張、股東簡報與私人統計，並不等於政府核定或獨立驗證。</li>
+    <li><span class="lv lvB">B</span>至少兩個獨立來源一致；轉述同一份聲明不升級。</li>
+    <li><span class="lv lvC">C</span>單一媒體或同源轉述；本文的暫停說法、提案細節與半年 106 案均保留此等級。</li>
+    <li><span class="lv lvU">單方說法</span>標示當事人的主張或預測，與文件來源等級分開看。</li>
+    <li><span class="rj">研究者推算／判讀</span>本文換算或條件分析，並非文件新增的事實。</li>
+  </ul></details>
+</header>
+
+<section id="s1">
+  <h2 class="sec">融資縮減、地方否決與限建提案，是三種不同進度</h2>
+  <p class="take">融資卡關而縮減施工、地方機關否決申請、國會提出限制，不能合寫成一道全美停建命令。現有材料支持具體建案受阻，還不足以證明整個 AI 需求已反轉。<span class="rj">研究者判讀</span><sup><a href="#fn4">4</a><a href="#fn12">12</a><a href="#fn9">9</a></sup></p>
+  <div class="bg-cards">
+    <div class="card bgc status-media"><h3>Nscale：媒體轉述公司</h3><p>對象是西維吉尼亞州供 Anthropic 使用的 Monarch 園區。12/10 報導稱施工正縮減、預期暫停；本文未取得公司原始暫停貼文，不能寫成已查證所有工地完全停工。<span class="lv lvC">C</span><sup><a href="#fn4">4</a><a href="#fn5">5</a></sup></p></div>
+    <div class="card bgc status-denied"><h3>Project Scott：書面程序否決</h3><p>Archbald 議會 3/27 否決 Archbald 1, LLC 的附條件使用申請，理由是紀錄不完整。這是已發生的許可障礙；後續司法結果未取得，不能當成永久取消。<span class="lv lvA">A</span><sup><a href="#fn12">12</a></sup></p></div>
+    <div class="card bgc status-proposed"><h3>霍利：附例外的一年提案</h3><p>共和黨參議員喬許・霍利（Josh Hawley）12/9 提出限制新建與擴建 AI 資料中心的方案；符合五組條件可續建。目前仍是提案。<span class="lv lvC">C</span><sup><a href="#fn9">9</a></sup></p></div>
+  </div>
+  <p class="note">前幾篇談資金、雲端擴建與許可制度，這次看具體建案在哪一道關卡受阻。</p>
+  <h3 class="subh">一年與 20 MW 都有前提，五組條件也不是任選一項</h3>
+  <p class="take">依鉅亨的提案報導，適用設施須同時符合「主要用於 AI 訓練或推論」與「額定電力容量或尖峰負載至少 20 MW」。部分聯邦機關或其承包商營運的設施，以及主要用於研究的公共研究機構設施，排除於定義之外；不能擴張成所有政府機房都豁免。<sup><a href="#fn9">9</a></sup></p>
+  <ol class="proposal-list">
+    <li><b>公用事業成本不轉嫁：</b>以具法律約束力的協議或現行法規，保障住宅用戶不承擔用電、用水等成本；須揭露目前與預期需求，取消計畫或停止營運後也要保障。<sup><a href="#fn9">9</a></sup></li>
+    <li><b>徵收補償為公平市價的 150%：</b>政府為資料中心或相關輸電設施徵收私人土地時適用，意思是市價乘 1.5、加成 50%，不是再加 150%。<span class="rj">研究者推算</span><sup><a href="#fn9">9</a></sup></li>
+    <li><b>社區參與：</b>由有管轄權的地方政府舉行公開聽證，讓居民表達意見並參與決策；這不等於每位居民各有否決權。<sup><a href="#fn9">9</a></sup></li>
+    <li><b>公共財務誘因揭露：</b>公開由公共資金提供的減稅、補貼與其他政府誘因。<sup><a href="#fn9">9</a></sup></li>
+    <li><b>限制妨礙事前審視的保密協議：</b>不能讓地方利害關係人或居民因保密約定，在批准前無法檢視建設內容；不能解讀為禁止一切商業保密。<sup><a href="#fn9">9</a></sup></li>
+  </ol>
+  <p class="note">上述條件全部仍屬提案。官方原文下載受阻，因此細節依已取得的媒體摘句、保守標 C；官方核對連結與限制列於註腳。尚無已知成法日，本文不計算一年到期日。<sup><a href="#fn9">9</a></sup></p>
+  <details class="gloss-pop"><summary>名詞速查</summary><dl>
+    <dt>IT 負載</dt><dd>運算設備對應的用電負載；本文約 460 MW 是合約對應負載，與園區總電源容量分開看。<sup><a href="#fn1">1</a></sup></dd>
+    <dt>場內電源</dt><dd>在園區內自行發電。Nscale 宣稱 Monarch 不依賴公共電網，這是公司的設計與營運主張。<sup><a href="#fn7">7</a></sup></dd>
+    <dt>新雲端</dt><dd>本文用來指以 AI 算力基礎設施為主的雲端業者；Nscale 自述把軟體、運算與電力整合提供服務。<sup><a href="#fn6">6</a></sup></dd>
+    <dt>附條件使用</dt><dd>地方土地使用審查的一類申請；Scott 案的這項申請遭否決，不能把申請當成已拿到施工許可。<sup><a href="#fn12">12</a></sup></dd>
+    <dt>暫停令</dt><dd>暫時限制開發的措施。私人季度摘要提到部分地方會在業者申請前採行；霍利這次提出的聯邦方案則尚未成法。<sup><a href="#fn3">3</a><a href="#fn9">9</a></sup></dd>
+  </dl></details>
+</section>
+
+<section id="s2">
+  <h2 class="sec">金額、狀態與時間少一個限定詞，意思就會變</h2>
+  <p class="take">以下對照補回四個容易漏讀的條件：算力合約、延後、提案，以及暫停的證據範圍。<sup><a href="#fn5">5</a><a href="#fn11">11</a><a href="#fn9">9</a><a href="#fn4">4</a></sup></p>
+  <div class="vs">
+    <div class="vr"><div class="h">「價值 450 億美元的資料中心」<small>新浪 12/10 09:45 短訊的金額寫法<sup><a href="#fn14">14</a></sup></small></div><div class="o"><b>不能改寫成建造費。</b>財聯社把約 450 億美元描述為 Anthropic 六年採購部分算力；Aker 簡報列的是 446 億美元多年合約。合約不等於融資到位或已收現金；<a href="#amounts">三種金額的範圍見下表</a>。<sup><a href="#fn5">5</a><a href="#fn1">1</a></sup></div></div>
+    <div class="vr"><div class="h">「106 座設施已遭阻擋」<small>鉅亨標題的案數短述<sup><a href="#fn9">9</a></sup></small></div><div class="o"><b>必須補回「2026 年上半年、至少、阻擋或延後」。</b>彭博署名報導將數據歸於 Data Center Watch；本文未取得半年逐案表與去重方法，不能改稱 106 座全數取消或已建成機房。<sup><a href="#fn11">11</a></sup></div></div>
+    <div class="vr"><div class="h">「提案暫停一年」<small>鉅亨標題本來就有「提案」<sup><a href="#fn9">9</a></sup></small></div><div class="o"><b>尚未生效，而且有定義門檻與例外。</b>不能將此報導說成把法律誤報為已生效；讀者要保留的是<a href="#s1">20 MW、主要用途與五組條件</a>。沒有成法日，就沒有可確定的一年到期日。<sup><a href="#fn9">9</a></sup></div></div>
+    <div class="vr"><div class="h">「Nscale 暫停建設」<small>新浪 12/10 07:49 的說法<sup><a href="#fn4">4</a></sup></small></div><div class="o"><b>目前只能寫媒體轉述施工縮減、預期暫停。</b>原始聲明、確切停工範圍與現場施工紀錄尚未取得，不能擴張成所有工程已完全停止；也不能把官網未標更新日期的施工介紹，當作否認當日報導的證據。<sup><a href="#fn4">4</a><a href="#fn7">7</a></sup></div></div>
+  </div>
+</section>
+
+<section id="s3">
+  <h2 class="sec">季度案數不能拼成半年總數，合約也不能拼成工程資金</h2>
+  <p class="take">先看能追到原始發布者的季度統計，再看 Monarch 金額與事件日期。它們分別回答地方受阻規模、客戶承諾與程序進度，不能共同充當 AI 總需求的指標。<span class="rj">研究者判讀</span><sup><a href="#fn2">2</a><a href="#fn3">3</a><a href="#fn1">1</a></sup></p>
+  <h3 class="subh">圖一｜兩季都包含遭阻擋或延後，沒有全體建案分母</h3>
+  <div class="card rates" role="img" aria-label="Data Center Watch 私人統計：2026 年第 1 季至少 75 案，第 2 季至少 45 案遭阻擋或延後；長條以 75 為最大值，寬度分別為 100% 與 60%，並非取消率">
+    <div class="rr"><div class="nm">2026 Q1</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>至少 75 案</b><small>1～3 月</small></div></div>
+    <div class="rr"><div class="nm">2026 Q2</div><div class="tr"><i class="net" style="width:60%"></i></div><div class="v"><b>至少 45 案</b><small>4～6 月</small></div></div>
+    <div class="rkey"><span><i style="background:var(--b-net)"></i>遭阻擋或延後的計畫案數</span></div>
+  </div>
+  <p class="note">長條寬度＝案數÷75×100%，依序為 100%、60%，只是比較數量，並非取消率。資料未提供全體建案分母，也不能從兩根長條推論受阻風險已下降。<span class="rj">研究者推算／判讀</span><sup><a href="#fn2">2</a><a href="#fn3">3</a></sup></p>
+  <p class="note"><b>媒體另報半年至少 106，原始去重未取得。</b>該報導同列約 1,980 億美元計畫投資；這是受阻或延後計畫的估計規模，並非已損失現金。<sup><a href="#fn11">11</a></sup></p>
+  <p class="take">Data Center Watch 自述為 10a Labs 追蹤美國草根反對資料中心開發的研究計畫，屬私人統計，並非政府許可資料庫。其第 1 季摘要列約 1,300 億美元，第 2 季列近 680 億美元；金額也屬計畫口徑。<sup><a href="#fn10">10</a><a href="#fn2">2</a><a href="#fn3">3</a></sup></p>
+  <p class="note">第 2 季摘要還提到前季或更早延後案件持續受到反對，完整逐案資料則列於另售詳細報告。公開摘要不足以重建半年去重數，不能把兩季直接相加，也不能自行斷定差異已證實來自重複案件；預先採行的一道地方暫停令，更不等於擋下一座已申請設施。<sup><a href="#fn3">3</a></sup></p>
+  <h3 class="subh" id="amounts">圖二｜三個金額是不同範圍，不是可相加的資金</h3>
+  <div class="tbl-wrap" role="img" aria-label="Monarch 金額對照：446 億美元是第 1 棟的 Anthropic 多年合約；約 450 億美元是媒體所述六年部分算力採購約數；超過 690 億美元是園區計畫資本投資，三者不可相加或相減">
+    <table class="ptbl"><thead><tr><th>項目</th><th class="num">金額（美元）</th><th>範圍</th><th>進度與證據</th></tr></thead><tbody>
+      <tr><td>Anthropic 合約</td><td class="num"><b>446 億</b></td><td>Monarch 第 1 棟、多年算力合約</td><td>Aker 11/4 股東簡報揭露，非合約全文<sup><a href="#fn1">1</a></sup></td></tr>
+      <tr><td>媒體約數</td><td class="num"><b>約 450 億</b></td><td>六年採購園區部分算力</td><td>財聯社轉述；與前列為近似口徑，非另一筆可加總款項<sup><a href="#fn5">5</a></sup></td></tr>
+      <tr><td>園區資本投資</td><td class="num"><b>超過 690 億</b></td><td>Monarch 園區計畫投資</td><td>公司規劃，非已支出或融資完成<sup><a href="#fn7">7</a></sup></td></tr>
+    </tbody></table>
+  </div>
+  <p class="note">446 億美元＝44.6×10 億美元。表格只對照口徑，不畫比例、差額或資金缺口；合約揭露不能證明工程款已支付。<span class="rj">研究者換算／判讀</span><sup><a href="#fn1">1</a><a href="#fn5">5</a><a href="#fn7">7</a></sup></p>
+  <details class="oq"><summary>原文：Monarch 園區專頁，計畫資本投資段</summary><q>With more than $69 billion in planned capital investment, Monarch is one of the most consequential AI infrastructure commitments in U.S. history.</q><sup><a href="#fn7">7</a></sup></details>
+  <p class="take">容量也要分開看：Aker 列約 460 MW 合約對應 IT 負載；公司基礎設施總頁列一期 1.35 GW，園區專頁則列 1.38 GW，換算各為 1,350、1,380 MW。兩個網頁版本都保留，本文不選一個當正確值；它們是合約範圍與設計規劃，不能加總或稱為已取消容量。<span class="rj">研究者換算</span><sup><a href="#fn1">1</a><a href="#fn8">8</a><a href="#fn7">7</a></sup></p>
+  <p class="note">簡報另列一期 2 GW 總電源，與 IT 負載分屬不同口徑，也不能相加。公司網頁未標更新日期，不能把規劃容量當成暫停報導之後的最新交付承諾。<sup><a href="#fn1">1</a><a href="#fn7">7</a><a href="#fn8">8</a></sup></p>
+  <h3 class="subh">圖三｜地方決定早於聯邦提案，未來融資與交付都只是目標</h3>
+  <ol class="tl" role="img" aria-label="時間線：2026 年 3 月 27 日地方程序否決；11 月 4 日 Aker 合約簡報；12 月 9 日 Nscale 終止收購公告與霍利提案；12 月 10 日媒體暫停報導；2027 年第 1 季公司預期融資，2028 年初公司舊交付目標，後兩項均為預測">
+    <li class="us"><div class="d">2026-03-27<small>美東夏令日期</small></div><div class="e">Archbald 以紀錄不完整否決申請，屬地方程序結果。<sup><a href="#fn12">12</a></sup></div></li>
+    <li class="us"><div class="d">2026-11-04<small>簡報日期</small></div><div class="e">Aker 揭露 446 億美元 Anthropic 合約與約 460 MW IT 負載；此日期不是合約簽署日。<sup><a href="#fn1">1</a></sup></div></li>
+    <li class="us"><div class="d">2026-12-09<small>公司稿日期</small></div><div class="e">Nscale 公告與 Anyscale 終止收購協議、改策略合作；稿件未將原因歸為融資困難。<sup><a href="#fn6">6</a></sup></div></li>
+    <li class="us"><div class="d">2026-12-09<small>美東日期</small></div><div class="e">霍利官網宣布提出一年暫停法案；正式案號及委員會紀錄仍待確認。<sup><a href="#fn9">9</a></sup></div></li>
+    <li class="big"><div class="d">2026-12-10<small>台灣時間</small></div><div class="e">07:49 新浪報導暫停說法；07:53 財聯社轉述融資預期與六年算力採購口徑。<sup><a href="#fn4">4</a><a href="#fn5">5</a></sup></div></li>
+    <li class="fut"><div class="d">2027 年第 1 季<small class="future-label">預測｜公司預期</small></div><div class="e">預期完成融資，尚不是資金到位或復工日期。<sup><a href="#fn5">5</a></sup></div></li>
+    <li class="fut"><div class="d">2028 年初<small class="future-label">預測｜公司舊目標</small></div><div class="e">基礎設施總頁原列一期交付目標；未確認暫停後是否維持。<sup><a href="#fn8">8</a></sup></div></li>
+  </ol>
+  <p class="note">日期依文件標示，沒有時刻的公司稿與官網公告不強行換成台灣某一天。未來兩項只標示目標，不按時間距離縮放；沒有日期的審議與復工不排入時間軸。<sup><a href="#fn6">6</a><a href="#fn9">9</a><a href="#fn5">5</a><a href="#fn8">8</a></sup></p>
+  <h3 class="subh">唯一已取得的法定期限，也不是今天仍在倒數</h3>
+  <div class="tbl-wrap"><table class="ctbl"><thead><tr><th>事項</th><th>文件期限</th><th>本文能確認到哪裡</th></tr></thead><tbody>
+    <tr><td>Scott 案不服地方決定</td><td>自 3/27 決定日起 30 天內，可向 Lackawanna County 普通訴訟法院上訴<sup><a href="#fn12">12</a></sup></td><td>這是當時的救濟期限；本文未取得後續裁判，不能當成今天仍開放的期限。</td></tr>
+    <tr><td>霍利的一年限制</td><td>仍為提案，無已知成法日<sup><a href="#fn9">9</a></sup></td><td>不列確定生效日或到期日。</td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="s4">
+  <h2 class="sec">公司預期不是履約證明，程序否決也不是永久取消</h2>
+  <p class="take">各方文件能證明的事情不同：正式收購公告能確認交易變動，媒體能提供暫停線索，地方決定能確認當日許可受阻。這些材料還不能互相代替。<span class="rj">研究者判讀</span><sup><a href="#fn6">6</a><a href="#fn4">4</a><a href="#fn12">12</a></sup></p>
+  <div class="cl">
+    <div class="card cc"><div class="top"><b>Nscale｜正式收購公告</b><span class="lv lvA">A</span></div><p>12/9 公告確認雙方同意終止 7/30 宣布的 Anyscale 收購，轉為策略合作。<sup><a href="#fn6">6</a></sup></p><p class="chk">核對：公告沒有說融資困難是原因；既有客戶合約與支援不變的表述，也不能擴張成 Monarch 工程不受影響。<sup><a href="#fn6">6</a></sup></p><details class="oq"><summary>原文：收購終止公告，第 3 段首句</summary><q>Both companies remain independent, with no change to existing customer contracts or support.</q><sup><a href="#fn6">6</a></sup></details></div>
+    <div class="card cc"><div class="top"><b>Nscale｜媒體轉述的暫停說法</b><span class="lv lvC">C</span><span class="lv lvU">公司預期</span></div><p>新浪報導暫停，財聯社轉述預期 2027 年第 1 季完成融資。<sup><a href="#fn4">4</a><a href="#fn5">5</a></sup></p><p class="chk">核對：兩家轉述可能同源，本文保守按同源處理、不升 B。原始貼文未取得，融資完成與施工恢復都還需要文件。</p></div>
+    <div class="card cc"><div class="top"><b>Aker｜股東合約揭露</b><span class="lv lvA">A</span></div><p>11/4 簡報第 3、7 頁列 Monarch 第 1 棟多年合約及約 460 MW IT 負載。<sup><a href="#fn1">1</a></sup></p><p class="chk">核對：這是股東揭露，非合約全文。財聯社另述未按時交付可終止協議，仍只是媒體描述的條件，不能寫成 Anthropic 已解約。<sup><a href="#fn5">5</a></sup></p></div>
+    <div class="card cc"><div class="top"><b>Anthropic｜回應尚待取得</b></div><p>本文本次未找到對暫停案的回應，不能由此推出公司拒絕回應、同意停工或已終止合約。</p><p class="chk">核對限制：現有客戶合約資訊來自股東簡報與媒體，還缺 Anthropic 對本案的原始說明。<sup><a href="#fn1">1</a><a href="#fn5">5</a></sup></p></div>
+    <div class="card cc"><div class="top"><b>霍利｜用戶與地方保障提案</b><span class="lv lvC">C</span></div><p>提出附條件的一年暫停措施，主張以公用事業成本、土地補償、地方參與與資訊揭露作為續建條件。<sup><a href="#fn9">9</a></sup></p><p class="chk">核對：官網與附件可在線核對，但下載受阻；本文不將未取得的原文列為 A 級法律引文，細節限於<a href="#s1">前述五組條件</a>。<sup><a href="#fn9">9</a></sup></p></div>
+    <div class="card cc"><div class="top"><b>Data Center Watch｜原始私人統計</b><span class="lv lvA">A</span><span class="lv lvU">單方說法</span></div><p>自身公開摘要統計的是遭阻擋或延後計畫，不是全數取消；第 2 季並記載前期案件持續面臨反對。<sup><a href="#fn2">2</a><a href="#fn3">3</a></sup></p><p class="chk">核對：原始發布來源可確認，但沒有逐案名單可重建半年 106 案，私人統計不能當成政府認證。<sup><a href="#fn10">10</a><a href="#fn11">11</a></sup></p></div>
+    <div class="card cc"><div class="top"><b>Archbald 議會｜許可程序否決</b><span class="lv lvA">A</span></div><p>3/27 書面決定以紀錄不完整否決申請，並明說尚未就申請實體優劣判斷。這不能改寫成已認定環境不合格或需求消失。<sup><a href="#fn12">12</a></sup></p><p class="chk">WVIA 將 Project Scott 描述為 18 棟園區，是一個園區個案，不能把 18 棟加入半年 106 案。<span class="lv lvC">C</span><sup><a href="#fn13">13</a></sup></p></div>
+  </div>
+  <details class="oq"><summary>原文：Archbald 3/27 決定，PDF 第 12 頁、頁內第 11 頁，否決理由兩句</summary><q>As such, Council hereby denies the conditional use application of Applicant because the record is incomplete.</q><q>This decision is not based upon the merits of the application as the parties have not completed the presentation of evidence and testimony on the record as is necessary to satisfy the requirements of due process.</q><sup><a href="#fn12">12</a></sup></details>
+  <p class="note">同頁還表示，若有人上訴，議會支持發回補齊紀錄或由法院舉行證據聽證等救濟方式。否決確實發生，但是否維持、撤銷或重新核准，必須看其後命令，本文未取得。<sup><a href="#fn12">12</a></sup></p>
+</section>
+
+<section id="s5">
+  <h2 class="sec">台灣要看交貨與付款條件，現有文件沒有實際縮單證據</h2>
+  <p class="take">本次文件沒有台灣供應商、實際訂單或出貨下修資料。融資若未落實，可能改變設備交付與驗收節奏；這是專案條件分析，不能直接推成台灣整個產業需求下修。<span class="rj">研究者判讀</span><sup><a href="#fn5">5</a><a href="#fn7">7</a><a href="#fn8">8</a></sup></p>
+  <div class="bg-cards">
+    <div class="card bgc"><h3>伺服器與 GPU 系統</h3><p>公司介紹高密度 GPU 運算與一期設計容量；合約總額仍不等於已交付硬體。<sup><a href="#fn8">8</a><a href="#fn1">1</a></sup></p><p>要判斷出貨是否改期，還要有採購單、交貨排程、驗收里程碑與付款紀錄；目前不足以判斷取消多少訂單。<span class="rj">研究者判讀</span></p></div>
+    <div class="card bgc"><h3>冷卻設備</h3><p>公司稱採封閉迴路冷卻、營運不使用市政飲用水，屬設計與營運主張。<sup><a href="#fn7">7</a></sup></p><p>這只能提供產品條件，不能證明台灣供貨比例或已採購數量；還缺設備採購、交付、驗收與款項安排。<span class="rj">研究者判讀</span></p></div>
+    <div class="card bgc"><h3>電力設備</h3><p>公司稱由場內電源供電、獨立於公共電網。<sup><a href="#fn7">7</a></sup></p><p>仍需融資到位、施工許可與設備交期資料。自行供電不能替代土地程序、補助揭露與社區參與，也不代表已符合未生效提案的全部條件。<span class="rj">研究者判讀</span><sup><a href="#fn9">9</a></sup></p></div>
+  </div>
+  <details class="oq"><summary>原文：Monarch 園區專頁，場內電源與冷卻說明</summary><q>The Monarch Compute Campus generates all of its own power on-site, fully independent of the public electric grid.</q><q>The Campus’ cooling systems run on a closed loop, meaning no municipal drinking water is used for operations.</q><sup><a href="#fn7">7</a></sup></details>
+  <p class="note">公司設計說明不能替代獨立水電查核，也不能當成未來法案豁免已獲認定。本文不據此判斷哪類供應商受益。<span class="rj">研究者判讀</span><sup><a href="#fn7">7</a><a href="#fn9">9</a></sup></p>
+</section>
+
+<section id="s6">
+  <h2 class="sec">改變判斷要靠新文件，融資與法案結果都不預測</h2>
+  <p class="take">先確認施工範圍、資金是否可用、提案是否成法，再更新結論。公司提供的未來季度與交付年份，仍須用完成公告和驗收資料驗證。<span class="rj">研究者判讀</span><sup><a href="#fn4">4</a><a href="#fn5">5</a><a href="#fn9">9</a><a href="#fn8">8</a></sup></p>
+  <div class="nx">
+    <div class="nr"><div class="d u">日期未定</div><div class="t"><b>Nscale 原始暫停聲明與施工通知：</b>明列縮減、完整暫停的範圍、生效日期與現場執行情形，才足以把「媒體轉述」改為可直接確認的施工狀態。融資完成與復工還要分別有公告或工程紀錄。<sup><a href="#fn4">4</a><a href="#fn5">5</a></sup></div></div>
+    <div class="nr"><div class="d">2027 年第 1 季<br><span class="lv lvU">公司預期</span></div><div class="t"><b>已簽署且可動用的項目融資文件：</b>金額、先決條件與完成公告能證明資金到位，施工恢復紀錄才能支持復工；仍在協商或只有附條件承諾，就不能寫已完成。<sup><a href="#fn5">5</a></sup></div></div>
+    <div class="nr"><div class="d u">日期未定</div><div class="t"><b>正式法案號、委員會紀錄、兩院表決與簽署文本：</b>完成立法與簽署，才把提案改稱法律；定義、例外與生效安排也須按最終文本重看。尚無固定審議日，不預測通過率。<sup><a href="#fn9">9</a></sup></div></div>
+    <div class="nr"><div class="d u">日期未定</div><div class="t"><b>Data Center Watch 半年逐案表與方法：</b>能重建去重 106 案，並區分取消、否決與延後，才足以提高半年統計的可驗證程度；僅有季度摘要仍保留限制。<sup><a href="#fn2">2</a><a href="#fn3">3</a><a href="#fn11">11</a></sup></div></div>
+    <div class="nr"><div class="d u">日期未定</div><div class="t"><b>Scott 案後續法院命令或地方新決定：</b>維持否決、撤銷、發回或重新核准，任何一種正式結果都會改變當前狀態描述；不能只靠 3/27 決定推論至今仍停工。<sup><a href="#fn12">12</a></sup></div></div>
+    <div class="nr"><div class="d">2028 年初<br><span class="lv lvU">公司舊目標</span></div><div class="t"><b>更新的官方時程與實際可驗收 IT 容量：</b>新時程若延後，就替換舊目標；驗收文件才能證明交付，網頁規劃文字本身不能。<sup><a href="#fn8">8</a></sup></div></div>
+  </div>
+  <div class="miss"><h3>這篇沒涵蓋的</h3><ul>
+    <li>Nscale 原始暫停貼文、確切施工範圍與復工通知；Anthropic 對本案的原始回應。</li>
+    <li>官方法案可引用下載檔、正式案號與委員會處理紀錄；目前未取得，不補寫額外執法條款。</li>
+    <li>半年 106 案逐案表、去重方法、狀態變化與投資金額估計方法。</li>
+    <li>Scott 案後續裁判，以及足以確認今日許可狀態的新決定。</li>
+    <li>台灣實際訂單、供貨比例、交貨與驗收排程、付款條件。</li>
+    <li>新雲端資本支出預測下修的研究原報告與相關企業決策原文；未取得，不用來解釋本案暫停或推論總需求。</li>
+  </ul></div>
+
+  <div class="related">
+    <h3>相關議題<small>這篇沒展開、值得再追的問題；之後做成解析會在這裡加連結</small></h3>
+    <ol>
+      <li><span class="rq">資料中心受阻統計，如何區分延後、否決與永久取消？</span><span class="rw">補上半年106案無法逐案去重與辨認狀態的缺口。</span></li>
+      <li><span class="rq">自備電源的資料中心，是否仍受地方程序限制？</span><span class="rw">檢驗自行供電能否同時解決土地與社區參與爭議。</span></li>
+      <li><span class="rq">算力合約、園區投資與交付容量，為何會出現不同金額？</span><span class="rw">釐清大額合約是否能直接代表工程資金已到位。</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="sources">
+  <h2 class="sec">來源與核對</h2>
+  <p class="trial"><b>這篇怎麼寫的：</b>本文比對公司公告、股東簡報、私人季度摘要與地方決定，金額依範圍分列，原文引句逐字核對。暫停說法與提案細節仍採媒體證據；未取得的聲明、合約與後續程序不以推測補足。</p>
+  <div class="card srcbar" role="img" aria-label="實際引用文件 14 則：A 級原始文件 8 則，C 級媒體 6 則；B 級 0 則，獨立列為單方說法的註腳 0 則。公司主張與私人統計仍需留意內容限制">
+    <div class="track"><i class="a" style="width:57.142857%">A 原始文件 8</i><i class="c" style="width:42.857143%">C 媒體 6</i></div>
+    <div class="keyl"><span><i style="background:var(--ok)"></i>A：8 則，包含股東簡報、公司主張及原始私人統計</span><span><i style="background:var(--mid)"></i>C：6 則，包含同源轉述，沒有升為 B</span></div>
+  </div>
+  <p class="note">比例＝各級引用文件數÷14×100%，依序約 57.14%、42.86%。只數下列 14 則引用文件，不以引文句數為分母；註腳 9 附的官方核對連結不另計為已取得的 A 級法律文件。單方主張在正文另標，沒有另列單方註腳。<span class="rj">研究者推算</span></p>
+  <div class="stats"><div class="stat"><b>14 則</b><span>引用文件；每則只計一級</span></div><div class="stat"><b>6 句</b><span>可展開的原文句，逐字核對</span></div></div>
+  <div class="card fn"><ol>
+    <li id="fn1"><span class="lv lvA">A</span>Aker，Third Quarter Results 2026，2026-11-04，第 3、7 頁，<a href="https://live.euronext.com/sites/default/files/company_press_releases/attachments_oslo/2026/11/04/685541_Aker%20ASA%203Q%202026%20Presentation.pdf?VersionId=6aET3v1nzktW7GlQ0DgNfr.v1y7DA4jX">股東簡報</a>。446 億美元、約 460 MW 與第 1 棟範圍；股東揭露，非合約全文，未引用其他財務頁。</li>
+    <li id="fn2"><span class="lv lvA">A</span>Data Center Watch，Q1 2026 Report，統計期 2026 年 1～3 月，發布日未標，<a href="https://www.datacenterwatch.org/q1-2026">第 1 季公開摘要</a>。原始私人統計／單方說法；至少 75 案、約 1,300 億美元遭阻擋或延後。</li>
+    <li id="fn3"><span class="lv lvA">A</span>Data Center Watch，Q2 2026 Report，統計期 2026 年 4～6 月，發布日未標，<a href="https://www.datacenterwatch.org/q2-2026">第 2 季公開摘要</a>。原始私人統計／單方說法；至少 45 案、近 680 億美元；詳細逐案資料未取得。</li>
+    <li id="fn4"><span class="lv lvC">C</span>新浪，Nscale 暫停建設短訊，2026-12-10 07:49（台灣時間），<a href="https://finance.sina.cn/7x24/2026-12-10/detail-inkcqznu6478137.d.html">報導連結</a>。媒體轉述公司；暫停原始貼文未取得，施工縮減與預期暫停不作全面停工認證。</li>
+    <li id="fn5"><span class="lv lvC">C</span>財聯社，Nscale 融資與暫停報導，2026-12-10 07:53:24（台灣時間），<a href="https://api3.cls.cn/share/article/2558037?app=&amp;os=web&amp;sv=845">報導連結</a>。融資季度為公司預期；六年約 450 億美元為算力採購，交付與終止條件未取得合約全文；與註腳 4 保守按同源轉述處理。</li>
+    <li id="fn6"><span class="lv lvA">A</span>Nscale，Nscale and Anyscale End Acquisition Agreement and Announce New Strategic Partnership，2026-12-09，<a href="https://www.nscale.com/press-releases/nscale-and-anyscale-end-acquisition-agreement">公司公告</a>。收購終止與策略合作原文，不證明 Monarch 施工或融資狀態。</li>
+    <li id="fn7"><span class="lv lvA">A</span>Nscale，Monarch Compute Campus，未標發布及更新日期，2026-12-10 取得，<a href="https://www.nscale.com/ai-infrastructure/monarch">園區專頁</a>。超過 690 億美元計畫投資、一期 1.38 GW、場內電源與冷卻均屬公司規劃或單方主張。</li>
+    <li id="fn8"><span class="lv lvA">A</span>Nscale，AI Data Centers &amp; Infrastructure，未標發布及更新日期，2026-12-10 取得，<a href="https://www.nscale.com/ai-infrastructure">基礎設施總頁</a>。一期 1.35 GW、2028 年初交付為公司舊目標，未確認暫停後是否維持。</li>
+    <li id="fn9"><span class="lv lvC">C</span>鉅亨新聞中心，〈美國AI資料中心建設恐踩煞車！共和黨參議員提案暫停一年 106座設施已遭阻擋〉，2026-12-10 09:50（台灣時間），<a href="https://news.cnyes.com/news/id/6687564">提案報導</a>。本篇法律細節的可引用證據限此媒體摘句。另附霍利 2026-12-09 <a href="https://www.hawley.senate.gov/hawley-introduces-ai-data-center-moratorium-bill-to-protect-american-families/">官網公告</a>與 <a href="https://www.hawley.senate.gov/wp-content/uploads/2026/12/OFFICIAL-Moratorium-on-AI-Data-Centers-Act.pdf">法案附件</a>供讀者核對：可在線核對、下載受阻，未取得官方可引用檔及正式案號，不列為已取得的 A 級法律引文。</li>
+    <li id="fn10"><span class="lv lvA">A</span>Data Center Watch，About us，未標日期，2026-12-10 取得，<a href="https://www.datacenterwatch.org/">機構自述</a>。10a Labs 私人研究計畫；機構自述不等於政府核定。</li>
+    <li id="fn11"><span class="lv lvC">C</span>Coco Liu、Miquéla V. Thornton、Kyle Stock／彭博署名稿，洛杉磯時報刊載，New permitting law won’t stop communities from blocking data centers，2026-12-09 08:01（美西時間），<a href="https://www.latimes.com/business/story/2026-12-09/new-permitting-law-wont-stop-communities-from-blocking-data-centers">半年統計報導</a>。轉述 Data Center Watch 上半年至少 106 案、約 1,980 億美元遭阻擋或延後；原始去重表未取得，同源刊載不升 B。</li>
+    <li id="fn12"><span class="lv lvA">A</span>Archbald Borough Council，Conditional Use Application of Archbald 1, LLC，2026-03-27，<a href="https://cms2.revize.com/revize/boroughofarchbaldpa/Documents/Departments/Zoning%20and%20Code%20Enforcement/Conditional%20Use%20Applications/Archbald%201%2C%20LLC/3.27.26%20DECISION%20OF%20COUNCIL%20ARCHBALD%201%28125256812%29.pdf?t=202604021616510">地方書面決定</a>。引文位置為 PDF 第 12 頁、頁內第 11 頁，掃描正文文字已校正；僅引用決定理由與救濟說明，不引用通訊附件。</li>
+    <li id="fn13"><span class="lv lvC">C</span>Kat Bolus／WVIA，Archbald denies 18-building data center campus during special Friday afternoon meeting，2026-03-27 17:13（美東夏令時間），<a href="https://www.wvia.org/news/local/2026-03-27/archbald-denies-18-building-data-center-campus-during-special-friday-afternoon-meeting">Scott 案報導</a>。18 棟來自媒體，不代表獨立 18 案，也不代替後續法院文件。</li>
+    <li id="fn14"><span class="lv lvC">C</span>新浪，〈Nscale暂停建设价值450亿美元的Anthropic数据中心。〉，2026-12-10 09:45（台灣時間），<a href="https://finance.sina.cn/7x24/2026-12-10/detail-inkcrfuq9663746.d.html">金額短訊</a>。僅用於標題口徑對照，不作建造費證據。</li>
+  </ol></div>
+  <p class="foot">原始文件以原文為準，公司預期、私人統計與媒體轉述各有其限制；本文只作必要短述並附查核連結。這頁是資訊整理，不是投資建議。</p>
+</section>
+
+</div>
+</body>
+</html>
