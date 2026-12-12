@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>AI 資料中心融資壓力</title>
+<style>
+:root{
+  --bg:#f5f6f8; --card:#ffffff; --ink:#1b2230; --muted:#5a6577; --line:#dfe3ea; --soft:#eef1f5;
+  --acc:#1a5fd0; --acc-bg:#e1ecfd;
+  --tw:#c2410c; --tw-bg:#fdecdb;
+  --ok:#14804a; --ok-bg:#dcf3e6;
+  --mid:#a86b00; --mid-bg:#fbefd4;
+  --bad:#c0392b; --bad-bg:#fbe3df;
+  --b-net:#1a5fd0; --b-add:#8fb3ef; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#1a5fd0; --s-new:#c2410c;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+    --acc:#86b4ff; --acc-bg:#172a4b;
+    --tw:#ffa06b; --tw-bg:#3e2815;
+    --ok:#4cc586; --ok-bg:#12341f;
+    --mid:#e8ab3c; --mid-bg:#3a2c0c;
+    --bad:#ff7b6e; --bad-bg:#3d1a16;
+    --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+    --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+  --acc:#86b4ff; --acc-bg:#172a4b;
+  --tw:#ffa06b; --tw-bg:#3e2815;
+  --ok:#4cc586; --ok-bg:#12341f;
+  --mid:#e8ab3c; --mid-bg:#3a2c0c;
+  --bad:#ff7b6e; --bad-bg:#3d1a16;
+  --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;overflow-wrap:anywhere}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 64px}
+h1,h2,h3,h4,p{margin:0}
+sup{font-size:.7em;line-height:0}
+sup a{color:var(--acc);text-decoration:none;padding:0 1px}
+sup a + a::before{content:",";color:var(--muted);padding-right:1px}
+.kicker{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.03em}
+h1{font-size:clamp(23px,3.3vw,33px);line-height:1.32;margin-top:4px}
+.trial{margin-top:12px;font-size:14px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
+.trial b{color:var(--ink)}
+.three{margin-top:16px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.three h2{font-size:17px}
+.three ol{margin:8px 0 0;padding-left:1.4em;display:grid;gap:8px;font-size:16px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:14px;align-items:center;font-size:13px;color:var(--muted)}
+.lv{display:inline-flex;align-items:center;font-size:12px;font-weight:700;border-radius:6px;padding:0 7px;line-height:1.7;white-space:nowrap}
+.lvA{color:var(--ok);background:var(--ok-bg)}
+.lvB{color:var(--acc);background:var(--acc-bg)}
+.lvC{color:var(--mid);background:var(--mid-bg)}
+.lvU{color:var(--tw);background:var(--tw-bg)}
+.rj{background:var(--mid-bg);border-radius:4px;padding:0 4px;font-size:.92em;white-space:nowrap}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.toc a{font-size:13.5px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:3px 11px}
+
+section{margin-top:42px}
+h2.sec{font-size:clamp(20px,2.4vw,24px);line-height:1.35}
+.take{margin-top:8px;font-size:16px;max-width:54em}
+.note{margin-top:10px;font-size:13.5px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+
+/* 進度 */
+.ladder{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.ladder li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 10px 12px;font-size:13px;line-height:1.5}
+.ladder li b{display:block;font-size:14.5px;line-height:1.35;margin-bottom:3px}
+.ladder li span{color:var(--muted)}
+.ladder li.done{border-top:5px solid var(--ok)}
+.ladder li.now{border:2px solid var(--tw);border-top-width:5px;background:var(--tw-bg)}
+.ladder li.now::before{content:"現在在這";position:absolute;top:-13px;left:8px;background:var(--tw);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:0 8px;line-height:1.8}
+.ladder li.next{border-top:5px dashed var(--line)}
+
+/* 稅率比較 */
+.rates{margin-top:16px;padding:14px 16px}
+.rr{display:grid;grid-template-columns:92px minmax(0,1fr) 128px;gap:10px;align-items:center;padding:4px 0}
+.rr .nm{font-size:14.5px;font-weight:700;text-align:right}
+.rr.tw .nm{color:var(--tw)}
+.rr .tr{position:relative;height:24px;background:var(--soft);border-radius:6px;overflow:hidden}
+.rr .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.rr .tr i.net{background:var(--b-net)}
+.rr .tr i.add{background:var(--b-add)}
+.rr .tr i.oth{background:var(--b-oth)}
+.rr.tw .tr{outline:2px solid var(--tw);outline-offset:1px}
+.rr .v{font-size:14px;line-height:1.35}
+.rr .v b{font-size:15.5px}
+.rr .v small{display:block;color:var(--muted);font-size:12px}
+.rkey{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13.5px}
+.rkey span{display:inline-flex;align-items:center;gap:6px}
+.rkey i{width:14px;height:12px;border-radius:3px;display:inline-block}
+
+/* 不疊加的算法 */
+.stk{margin-top:16px;padding:14px 16px;display:grid;gap:10px}
+.sr{display:grid;grid-template-columns:150px minmax(0,1fr) 58px;gap:10px;align-items:center}
+.sr .nm{font-size:14px;line-height:1.4;font-weight:700}
+.sr .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.sr .bar{display:flex;height:30px;border-radius:6px;overflow:hidden;background:var(--soft)}
+.sr .bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;min-width:0}
+.sr .bar .mfn{background:var(--s-mfn)}
+.sr .bar .old{background:var(--s-old)}
+.sr .bar .new{background:var(--s-new)}
+.sr .tot{font-size:18px;font-weight:800;text-align:right}
+
+/* 時間線 */
+.tl{list-style:none;margin:16px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:131px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl li{position:relative;display:grid;grid-template-columns:118px minmax(0,1fr);gap:28px;padding:6px 0}
+.tl li::before{content:"";position:absolute;left:126px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--muted)}
+.tl li.us::before{border-color:var(--acc);background:var(--acc)}
+.tl li.tw::before{border-color:var(--tw);background:var(--tw)}
+.tl li.fut::before{border-style:dashed;background:var(--card)}
+.tl li.big::before{width:16px;height:16px;left:124px;top:12px;border-color:var(--tw);background:var(--tw);box-shadow:0 0 0 4px var(--tw-bg)}
+.tl .d{font-size:14px;font-weight:700;text-align:right;line-height:1.5;padding-top:4px}
+.tl .d small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.tl .e{font-size:15px;line-height:1.6;padding-top:3px}
+.tl .e .lv{margin-left:6px;vertical-align:1px}
+
+/* 豁免三欄 */
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.gc{padding:14px 16px;border-top:5px solid var(--c)}
+.gc h3{font-size:16px;color:var(--c);line-height:1.4}
+.gc p.sub{font-size:13px;color:var(--muted);margin-top:2px}
+.gc ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.gc li{font-size:14px;line-height:1.55;padding-left:12px;border-left:3px solid var(--line)}
+.gc li small{color:var(--muted)}
+.gok{--c:var(--ok)} .g232{--c:var(--acc)} .gno{--c:var(--bad)}
+.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.cnt div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.cnt b{display:block;font-size:22px;line-height:1.2}
+.cnt span{font-size:13px;color:var(--muted)}
+
+/* 標題對原文 */
+.vs{display:grid;gap:10px;margin-top:16px}
+.vr{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+.vr .h{background:var(--soft);padding:12px 14px;font-size:15px;font-weight:700;line-height:1.5}
+.vr .h small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.vr .o{padding:12px 16px;font-size:14.5px;line-height:1.65}
+.vr .o small{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+.vr .o q{font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;color:var(--muted);quotes:"“" "”"}
+
+/* 官方說法 */
+.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.cc{padding:12px 16px}
+.cc .top{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.cc p{font-size:14.5px;line-height:1.65}
+.cc p.chk{font-size:13px;color:var(--muted);margin-top:6px}
+
+/* 接下來 */
+.nx{display:grid;gap:8px;margin-top:16px}
+.nr{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.nr .d{font-weight:700;font-size:14.5px}
+.nr .d.u{color:var(--muted)}
+.nr .t{font-size:14.5px;line-height:1.6}
+.miss{margin-top:16px;background:var(--soft);border:1px dashed var(--muted);border-radius:12px;padding:12px 16px}
+.miss h3{font-size:15.5px}
+.miss ul{margin:6px 0 0;padding-left:1.2em;font-size:14.5px;display:grid;gap:4px}
+
+/* 來源 */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.stat b{display:block;font-size:clamp(19px,5vw,23px);line-height:1.25;white-space:nowrap}
+.stat span{display:block;font-size:13px;color:var(--muted)}
+.fn{margin-top:16px;padding:12px 16px}
+.fn ol{margin:0;padding-left:1.8em;display:grid;gap:7px;font-size:13.5px;line-height:1.6}
+.fn li .lv{margin-right:4px}
+.fn a{color:var(--acc);word-break:break-all}
+.foot{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.7}
+
+/* 新增：先搞懂背景與 17 項產品舉例 */
+.subh{margin-top:22px;font-size:16.5px;line-height:1.4}
+.bg-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.bgc{padding:14px 16px;display:grid;gap:8px;align-content:start}
+.bgc h3{font-size:16px;line-height:1.4}
+.bgc p{font-size:14.5px;line-height:1.65}
+.bgc ul{margin:0;padding-left:1.2em;display:grid;gap:5px;font-size:14px;line-height:1.55}
+.myth{margin-top:14px;background:var(--tw-bg);border:1px solid var(--tw);border-radius:12px;padding:12px 16px;font-size:14.5px;line-height:1.65}
+.myth h3{font-size:15.5px;color:var(--tw);margin-bottom:4px}
+.myth ul{margin:4px 0 0;padding-left:1.25em;display:grid;gap:5px}
+
+.tbl-wrap{margin-top:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.ctbl,.ptbl{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.55}
+.ctbl{min-width:540px}
+.ptbl{min-width:760px}
+.ctbl th,.ctbl td,.ptbl th,.ptbl td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ctbl thead th,.ptbl thead th{background:var(--soft);font-size:13px;font-weight:700;white-space:nowrap}
+.ctbl tbody tr:last-child td,.ptbl tbody tr:last-child td{border-bottom:none}
+.ptbl th.num,.ptbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ptbl td.num b{font-size:14.5px}
+.ptbl tr.grp td{background:var(--soft);font-weight:700;font-size:13.5px;color:var(--ink);padding:7px 11px}
+.ptbl .code{display:block;font-size:12px;color:var(--muted);font-family:Consolas,"Cascadia Mono",monospace}
+.ptbl .subv{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
+.ptbl .hi{color:var(--tw)}
+.ptbl .ok{color:var(--ok)}
+.ptbl .bad{color:var(--bad)}
+
+.chain{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.chain li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;box-shadow:var(--shadow)}
+.chain li .step{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.chain li .num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;flex-shrink:0}
+.chain li.now-step{border:2px solid var(--tw);background:var(--tw-bg)}
+.chain li.now-step .num{background:var(--tw)}
+.chain li b{display:block;font-size:15px;line-height:1.4;margin-bottom:4px}
+.chain li .src{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:12px;color:var(--muted)}
+
+.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.gloss div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.6}
+.gloss b{display:block;font-size:14.5px;margin-bottom:2px}
+
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.fc{padding:12px 14px;border-top:4px solid var(--c)}
+.fc h3{font-size:15px;color:var(--c);line-height:1.35}
+.fc p{font-size:13.5px;line-height:1.6;margin-top:5px}
+.fc .eq{margin-top:6px;background:var(--soft);border-radius:8px;padding:6px 9px;font-size:13px;font-weight:700}
+.f-now{--c:var(--s-old)} .f-prop{--c:var(--tw)} .f-alt{--c:var(--bad)}
+
+.assume{margin-top:14px;background:var(--mid-bg);border:1px dashed var(--mid);border-radius:12px;padding:11px 15px;font-size:14px;line-height:1.65}
+.assume b{color:var(--ink)}
+
+.pchart{margin-top:16px;padding:14px 16px;display:grid;gap:14px}
+.pr{display:grid;grid-template-columns:168px minmax(0,1fr);gap:12px;align-items:center}
+.pr .pn{font-size:14px;font-weight:700;line-height:1.4}
+.pr .pn small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.pr .bars{display:grid;gap:5px}
+.pr .br{display:grid;grid-template-columns:56px minmax(0,1fr) 48px;gap:8px;align-items:center;font-size:12.5px}
+.pr .br .lb{color:var(--muted);text-align:right;white-space:nowrap}
+.pr .br .tr{height:16px;background:var(--soft);border-radius:5px;overflow:hidden;position:relative}
+.pr .br .tr i{display:block;height:100%;border-radius:5px}
+.pr .br .tr i.c-now{background:var(--s-old)}
+.pr .br .tr i.c-prop{background:var(--s-new)}
+.pr .br .tr i.c-alt{background:var(--bad)}
+.pr .br .tr i.c-zero{background:var(--ok);min-width:4px}
+.pr .br .val{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll-hint{font-size:12.5px;color:var(--muted);margin-top:12px}
+
+@media (max-width:900px){
+  .ladder{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}
+  .g3,.cnt,.bg-cards,.chain,.f3{grid-template-columns:minmax(0,1fr)}
+  .cl,.gloss{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .ladder{grid-template-columns:minmax(0,1fr);row-gap:14px}
+  .ladder li.now{margin-top:6px}
+  .rr{grid-template-columns:64px minmax(0,1fr) 96px;gap:8px}
+  .rr .nm{font-size:13.5px}
+  .rr .v{font-size:13px}
+  .sr{grid-template-columns:minmax(0,1fr) 52px;row-gap:4px}
+  .sr .nm{grid-column:1 / -1}
+  .pr{grid-template-columns:minmax(0,1fr);gap:6px}
+  .pr .br{grid-template-columns:50px minmax(0,1fr) 46px;gap:6px}
+  .tl::before{left:7px}
+  .tl li{grid-template-columns:minmax(0,1fr);gap:2px;padding:6px 0 6px 28px}
+  .tl li::before{left:2px}
+  .tl li.big::before{left:0}
+  .tl .d{text-align:left}
+  .vr{grid-template-columns:minmax(0,1fr)}
+  .nr{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+/* ===== 共用追加樣式（301 那篇沒有、之後每篇都用）。init_template.py 會把這個檔併進 template\head.html ===== */
+
+/* 長引文自己一行 */
+.qline{display:block;margin-top:6px;font-family:Consolas,"Cascadia Mono",monospace;font-size:12.5px;line-height:1.6;color:var(--muted);quotes:"\201c" "\201d"}
+
+/* --- v2 結構：首屏四問、跳轉按鈕、收合的來源等級／名詞速查／原文 --- */
+.four{margin-top:14px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.four h2{font-size:17px}
+.four dl{margin:8px 0 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 12px}
+.four dt{font-size:13.5px;font-weight:800;color:var(--acc);padding-top:1px}
+.four dd{margin:0;font-size:15.5px;line-height:1.65}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.jump a{flex:1 1 220px;display:block;text-decoration:none;font-size:14.5px;font-weight:700;color:var(--acc);background:var(--acc-bg);border:1px solid var(--acc);border-radius:10px;padding:9px 12px}
+.legend-pop,.gloss-pop{margin-top:12px;font-size:13.5px}
+.legend-pop summary,.gloss-pop summary{cursor:pointer;color:var(--acc);font-weight:700}
+.legend-pop>div,.legend-pop>ul,.gloss-pop>dl{margin:8px 0 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.legend-pop>div,.legend-pop>ul{display:grid;gap:6px;list-style:none}
+.gloss-pop dl{display:grid;gap:6px}
+.gloss-pop dt{font-weight:700}
+.gloss-pop dd{margin:0 0 4px;color:var(--muted)}
+.oq{margin:6px 0 2px;font-size:13px}
+.oq summary{cursor:pointer;color:var(--muted);font-weight:600}
+.oq q{display:block;margin-top:6px;padding:8px 12px;background:var(--soft);border-left:3px solid var(--acc);border-radius:6px;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.6;color:var(--ink);quotes:"\201c" "\201d"}
+
+/* --- v3 圖像元件（2026-12-01）。顏色語意固定：綠＝准或已確認、黃＝附條件或延後、紅＝駁回或沒准、灰＝不在權限或媒體說法、藍＝中性數字 --- */
+
+/* 1 首屏：三個大數字＋進度條 */
+.hero3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.hero3 div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow)}
+.hero3 b{display:block;font-size:clamp(19px,5.6vw,28px);line-height:1.2}
+.hero3 span{display:block;font-size:12.5px;color:var(--muted);line-height:1.45}
+.hero3 .ok b{color:var(--ok)} .hero3 .mid b{color:var(--mid)} .hero3 .bad b{color:var(--bad)} .hero3 .num b{color:var(--acc)}
+.steps{display:flex;gap:4px;margin:10px 0 0;padding:0;list-style:none}
+.steps li{flex:1 1 0;min-width:0;font-size:11.5px;line-height:1.35;text-align:center;padding:6px 3px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.steps li b{display:block;font-size:12.5px}
+.steps li.done{background:var(--ok-bg);color:var(--ok)}
+.steps li.now{background:var(--tw);color:var(--card)}
+
+/* 2 範圍帶：把一段範圍（高度、金額、稅率區間）照比例切成幾段 */
+.band{margin-top:14px;padding:16px 16px 14px}
+.band .rowlab{font-size:13px;font-weight:700;margin:10px 0 4px}
+.band .rowlab:first-child{margin-top:0}
+.band .track{position:relative;display:flex;height:30px;border-radius:7px;overflow:hidden;background:var(--soft)}
+.band .seg{height:100%}
+.seg.ok{background:var(--ok)} .seg.mid{background:var(--mid)} .seg.bad{background:var(--bad)} .seg.ask{background:var(--b-add)} .seg.num{background:var(--b-net)}
+.seg.no{background:repeating-linear-gradient(45deg,var(--b-oth) 0 6px,transparent 6px 12px)}
+.band .ticks{position:relative;height:34px;font-size:11.5px;color:var(--muted)}
+.band .ticks span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
+.band .ticks span.low{top:17px}
+.band .ticks span:first-child{transform:none}
+.band .ticks span:last-child{transform:translateX(-100%)}
+.keyl{display:grid;gap:5px;margin-top:10px;font-size:13.5px}
+.keyl span{display:flex;gap:8px;align-items:baseline}
+.keyl i{flex:0 0 14px;height:12px;border-radius:3px;display:inline-block;transform:translateY(1px)}
+
+/* 3 單位圖：一格代表固定數量，量級差很多時用（橫條會細到看不見） */
+.units{margin-top:14px;padding:14px 16px;display:grid;gap:12px}
+.urow{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:start}
+.urow .nm{font-size:13.5px;font-weight:700;line-height:1.4}
+.urow .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:2px;max-width:560px}
+.cells i{aspect-ratio:1;border-radius:2px;background:var(--b-net)}
+.cells.plan i{background:var(--b-add)}
+.cells.real i{background:var(--b-oth)}
+.cells i.half{background:linear-gradient(90deg,var(--b-net) 50%,var(--soft) 50%)}
+.cells.plan i.half{background:linear-gradient(90deg,var(--b-add) 50%,var(--soft) 50%)}
+.cells.real i.half{background:linear-gradient(90deg,var(--b-oth) 50%,var(--soft) 50%)}
+
+/* 4 階梯圖＋時間尺：幾個期限各要做到多少、彼此隔多久 */
+.ms{margin-top:14px;padding:16px}
+.ms .bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;align-items:end;height:150px;border-bottom:2px solid var(--line)}
+.ms .bars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.ms .bars b{font-size:14px;margin-bottom:3px}
+.ms .bars i{display:block;background:var(--b-net);border-radius:6px 6px 0 0;min-height:4px}
+.ms .lab{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;text-align:center;font-size:12.5px;margin-top:6px}
+.ms .lab small{display:block;color:var(--muted);font-size:11.5px}
+.ruler{display:flex;margin-top:14px;font-size:11.5px;color:var(--muted);text-align:center}
+.ruler span{border-top:4px solid var(--b-add);padding-top:4px;min-width:0}
+.ruler span.wait{border-top-color:var(--mid)}
+
+/* 5 裁決列：一列一個爭點，中間的色塊是結果 */
+.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)} .chip.mid{background:var(--mid-bg);color:var(--mid)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)} .chip.out{background:var(--soft);color:var(--muted)}
+.rul{display:grid;gap:8px;margin-top:14px}
+.rul .r{display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(0,1.6fr);gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.rul .r .chip{justify-self:start}
+.rul .issue{font-size:14.5px;font-weight:700;line-height:1.4}
+.rul .issue small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.rul .why{font-size:13.5px;line-height:1.5;color:var(--muted)}
+
+/* 6 來源強度條：這篇有多少靠官方原文 */
+.srcbar{margin-top:14px;padding:14px 16px}
+.srcbar .track{display:flex;height:26px;border-radius:7px;overflow:hidden}
+.srcbar .track i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:var(--card);min-width:0;white-space:nowrap;overflow:hidden}
+.srcbar .track i.a{background:var(--ok)} .srcbar .track i.b{background:var(--acc)} .srcbar .track i.u{background:var(--tw)} .srcbar .track i.c{background:var(--mid)}
+
+@media (max-width:640px){
+  .four dl{grid-template-columns:minmax(0,1fr);gap:2px}
+  .four dd{margin-bottom:8px}
+  .hero3{grid-template-columns:minmax(0,1fr)}
+  .hero3 div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center}
+  .hero3 b{font-size:20px;line-height:1.25}
+  .steps li{font-size:10.5px}
+  .steps li b{font-size:11.5px}
+  .urow{grid-template-columns:minmax(0,1fr);gap:4px}
+  .rul .r{grid-template-columns:minmax(0,1fr);gap:4px}
+}
+
+/* 相關議題（2026-12-06）：文末延伸問題，像 Perplexity；related.md 由 assemble_page.py 放進第 6 節最後 */
+.related{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 4px;box-shadow:var(--shadow)}
+.related h3{font-size:15.5px;margin:0}
+.related h3 small{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:2px}
+.related ol{list-style:none;margin:8px 0 0;padding:0}
+.related li{position:relative;border-top:1px solid var(--line);padding:9px 56px 9px 0}
+.related li::after{content:"\5F85\89E3\6790";position:absolute;right:0;top:11px;font-size:11.5px;line-height:1.4;padding:1px 6px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.related li.done::after{content:"\2192";background:none;font-size:16px;top:8px;font-weight:700;color:var(--tw)}
+.related .rq{display:block;font-weight:600;line-height:1.5}
+.related .rw{display:block;font-size:13px;line-height:1.5;color:var(--muted);margin-top:2px}
+.related li.done a{display:block;color:inherit;text-decoration:none}
+.related li.done .rq{color:var(--tw)}
+/* 本篇追加 */
+/* 沿用既有元件，無新增樣式。 */
+.backlink{margin:0 0 8px;font-size:14px}.backlink a{color:var(--acc);text-decoration:none}.backlink a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="backlink"><a href="../../category.html?cat=news-analysis">← 新聞解析</a></p>
+  <p class="kicker">新聞解析｜資料截至 2026-12-12 10:19（台灣時間）</p>
+  <h1>AI資料中心融資承壓，但「資金全面斷流」還缺證據</h1>
+  <div class="hero3" role="img" aria-label="三個文件數字：CoreWeave於12月7日公告43億美元貸款定價；輝達截至10月25日有320億美元附條件服務承諾；12月9日簽署的10-Q揭露擔保付款0筆">
+    <div class="num"><b>43億美元</b><span>貸款已定價<br>CoreWeave 12/7公告，非全數到帳。<sup><a href="#fn2">2</a></sup></span></div>
+    <div class="mid"><b>320億美元</b><span>附條件服務承諾<br>輝達截至10/25，多數尚未生效。<sup><a href="#fn1">1</a></sup></span></div>
+    <div class="num"><b>0筆付款</b><span>擔保尚未付款<br>限輝達12/9簽署的10-Q揭露。<sup><a href="#fn1">1</a></sup></span></div>
+  </div>
+  <ol class="steps" aria-label="SMBC取證進度共4格：11月13日洽談報導、12月11日資產池調整報導、目前待官方確認而日期未定、交割文件日期未定">
+    <li><b>洽談報導</b>2026-11-13</li>
+    <li><b>調整報導</b>2026-12-11</li>
+    <li class="now"><b>待官方確認</b>未定｜現在</li>
+    <li><b>交割文件</b>未定</li>
+  </ol>
+  <p class="note">進度條是本文依報導排列的查證順序，前兩格只代表消息已刊出；不是銀行公布的交易時程。<sup><a href="#fn4">4</a><a href="#fn5">5</a></sup></p>
+  <div class="four">
+    <h2>先看結論</h2>
+    <dl>
+      <dt>之前已經知道的</dt><dd>五年68%至少11/25已見報；輝達風險文件簽署於12/9，不能全算12/11新事件。<sup><a href="#fn7">7</a><a href="#fn1">1</a></sup></dd>
+      <dt>這次新增的</dt><dd>12/11新增SMBC擬議資產池調整報導、Nscale否認售地的媒體轉述，以及BXDCT初步評等。<sup><a href="#fn4">4</a><a href="#fn10">10</a><a href="#fn3">3</a></sup></dd>
+      <dt>還沒定的</dt><dd>至少10億美元SRT的完整口徑、是否交割，以及出售案的正式處理結果，仍缺文件。<sup><a href="#fn4">4</a><a href="#fn9">9</a></sup></dd>
+      <dt>下一個驗證點</dt><dd>2027/1/8 16:00有排定的台灣貿易統計；各筆交易的確認與完成日期未定。<sup><a href="#fn17">17</a><a href="#fn4">4</a><a href="#fn9">9</a><a href="#fn3">3</a></sup></dd>
+    </dl>
+  </div>
+  <nav class="jump"><a href="#s1">看輝達承諾的生效條件 ↓</a><a href="#s2">拆解68%與銀行避險 ↓</a><a href="#s5">看台灣能驗證的數據 ↓</a></nav>
+  <nav class="toc"><a href="#s1">1 原文與條件</a><a href="#s2">2 標題落差</a><a href="#s3">3 規模與日期</a><a href="#s4">4 各方說法</a><a href="#s5">5 台灣影響</a><a href="#s6">6 後續驗證</a></nav>
+  <details class="legend-pop"><summary>ⓘ 來源等級說明</summary><ul>
+    <li><span class="lv lvA">A</span>當事公司或機關原文；能確認它揭露了什麼，不保證預期已實現。</li>
+    <li><span class="lv lvB">B</span>兩個以上獨立來源一致；本文沒有把同源轉述算成B級。</li>
+    <li><span class="lv lvC">C</span>單一媒體；D另指匿名交易消息，圖中一併歸入媒體來源。</li>
+    <li><span class="lv lvU">單方說法</span>當事人的主張、判斷或目標；原文未取得時，仍保留媒體來源等級。</li>
+    <li><span class="rj">研究者推算</span>本文所算的單位、合計、比例與時差，並非新增官方數據。</li>
+  </ul></details>
+</header>
+
+<section id="s1">
+  <h2 class="sec">壓力已被揭露，完成交易還沒核到</h2>
+  <p class="take">12/11的增量有兩種證據強度：SMBC與Nscale是媒體消息，KBRA則有正式初評文件；它們分別代表早期討論、公司回應與評等程序，不能合寫成融資市場全面停擺。<sup><a href="#fn4">4</a><a href="#fn10">10</a><a href="#fn3">3</a></sup></p>
+  <p class="note">前文已談建案受阻、供應商信用觀察與私人信貸連結；這次看新增的融資與避險消息。</p>
+  <div class="tbl-wrap"><table class="ctbl">
+    <thead><tr><th>12/11新增項目</th><th>這次能確認到哪裡</th><th>證據與限制</th></tr></thead>
+    <tbody>
+      <tr><td>SMBC資產池</td><td>有考慮調低資料中心貸款占比的報導</td><td>D匿名消息；沒有銀行正式確認或交割文件。<sup><a href="#fn4">4</a></sup></td></tr>
+      <tr><td>Nscale售地回應</td><td>媒體轉述公司否認出售Monarch</td><td>C；本次未取得公司社群原文，否認售地也不是融資完成證明。<sup><a href="#fn10">10</a><a href="#fn11">11</a></sup></td></tr>
+      <tr><td>BXDCT評等</td><td>KBRA給兩個級別初步評等</td><td>A；初評不等於最終評等、完成發行或款項交割。<sup><a href="#fn3">3</a></sup></td></tr>
+    </tbody>
+  </table></div>
+  <h3 class="subh">輝達文件要分三層讀：承接容量、生效條件、擔保付款</h3>
+  <p class="take">輝達10-Q印刷第48頁說，新雲業者（提供AI算力租用服務的雲端業者）已遇到募資延遲或變動，也有土地、電力與如期完工的困難；這段談整類夥伴，沒有點名CoreWeave。<sup><a href="#fn1">1</a></sup></p>
+  <details class="oq"><summary>原文：輝達10-Q，印刷第48頁「Risk Factors」（PDF第49頁）</summary><q>Our neocloud partners have experienced, and may continue to experience, delays or changes in planned capital raising and challenges securing land and power or completing data center infrastructure on schedule.</q></details>
+  <div class="g3">
+    <div class="card gc g232"><h3>未售容量：同意承接</h3><p class="sub">服務購買承諾</p><ul><li>若新雲業者未能把已承諾容量售給第三方，輝達同意買下該容量；文件也警告，輝達未必有足夠需求或能力使用、轉售全部容量。這不是替全部建案債務無條件付款。<sup><a href="#fn1">1</a></sup></li></ul>
+      <details class="oq"><summary>原文：同份10-Q，印刷第48頁，未售容量段</summary><q>If neoclouds do not successfully sell committed capacity to third-party customers, we have agreed to purchase that capacity.</q></details>
+    </div>
+    <div class="card gc g232"><h3>服務承諾：生效有前提</h3><p class="sub">先融資、部署運作、驗收</p><ul><li>Note 10要求夥伴先取得融資，算力完成部署、開始運作並經輝達驗收，承諾才生效；當時大多數尚未生效，條件未如期完成也可能使金額縮減或取消。<sup><a href="#fn1">1</a></sup></li></ul>
+      <details class="oq"><summary>原文：同份10-Q，Note 10，印刷第19頁（PDF第20頁）</summary><q>Our commitments take effect only if the neoclouds secure financing to purchase the data center infrastructure products and the related compute capacity is deployed, made operational, and accepted by us. The substantial majority of these commitments have not yet taken effect.</q></details>
+    </div>
+    <div class="card gc g232"><h3>擔保：需符合觸發條件</h3><p class="sub">曝險上限與付款分開</p><ul><li>擔保涉及夥伴違約後可能對第三方付款；這份12/9簽署文件揭露尚未就擔保付款，並非本文查到12/12即時付款為零。<sup><a href="#fn1">1</a></sup></li></ul>
+      <details class="oq"><summary>原文：同份10-Q，Note 10，印刷第19頁「Guarantees」</summary><q>We have entered into guarantees to support land, power, shell, and data center infrastructure financing arrangements, under which we may be required to make payments to third parties if certain partners default on their obligations.</q><q>To date, we have not made any payments related to our guarantees.</q></details>
+    </div>
+  </div>
+  <p class="note">不同擔保另有各自條件：SB Energy項下通常待租約開始、建物與電力完成並符合可供服務條件才生效，付款由特定租戶違約觸發；電力與系統項下則由對手方付款違約觸發，均有約定限制。<sup><a href="#fn1">1</a></sup></p>
+  <details class="gloss-pop"><summary>名詞速查</summary><dl>
+    <dt>CDS：信用違約交換</dt><dd>針對債務信用事件的保護契約；市場價格反映風險定價，本文的68%是媒體所述五年隱含機率。<sup><a href="#fn7">7</a></sup></dd>
+    <dt>SRT：重大風險移轉</dt><dd>銀行可保留貸款，另把部分信用風險移給外部投資人；本題仍是據報討論，並非已完成。<sup><a href="#fn5">5</a><a href="#fn4">4</a></sup></dd>
+    <dt>SOFR與延遲動用貸款</dt><dd>本題貸款利率以SOFR為基準再加約定利差；延遲動用代表額度不等於公告時全數成為現金。<sup><a href="#fn2">2</a></sup></dd>
+    <dt>Backlog與RPO</dt><dd>前者是公司定義的待履行收入金額，包含尚未履行的履約義務RPO及其他預期金額，仍受交付與服務可用條件限制。<sup><a href="#fn15">15</a><a href="#fn14">14</a></sup></dd>
+    <dt>CMBS與初評</dt><dd>CMBS是商用不動產抵押貸款證券化；初步評等是評估程序的一步，不能當成交公告。<sup><a href="#fn3">3</a></sup></dd>
+  </dl></details>
+</section>
+
+<section id="s2">
+  <h2 class="sec">五年68%、借不到錢、買妥保護，是三種不同誤讀</h2>
+  <p class="take">判斷新聞要先問：數字涵蓋多久、金額是哪種口徑、交易走到哪一步。五年CDS隱含機率不是短期倒閉率，早期磋商不是已買妥保護，估值分歧也不是全市場無人接手。<sup><a href="#fn7">7</a><a href="#fn4">4</a><a href="#fn9">9</a></sup></p>
+  <div class="vs">
+    <div class="vr"><div class="h">「CoreWeave五年違約機率68%！」<small>鉅亨12/12標題；數字並非當天新增</small></div><div class="o"><b>期間是五年，來源是媒體鏈。</b>11/25的StockAnalysis已將68%連到路透與標普全球市場財智資料；本次未取得原始模型、回收率、曲線輸入或可重算資料，保留C級，不能寫成S&amp;P Global Ratings宣布降評、現實世界確定機率或12/11新上修。<sup><a href="#fn8">8</a><a href="#fn7">7</a></sup></div></div>
+    <div class="vr"><div class="h">馬斯克警告債務危機已到來<small>12/10發言經媒體轉述</small></div><div class="o">TheStreet報導轉述其回答危機「已到來」，但談Meta募資的句子以「如果連Meta都……」作比較；本次未取得X原貼文，也沒有Meta於12/10～12/11發債失敗、撤回或減量的正式文件，不能據此確認當日發債失敗。<span class="lv lvC">C</span><span class="lv lvU">單方說法</span><sup><a href="#fn6">6</a></sup></div></div>
+    <div class="vr"><div class="h">「三井住友銀行考慮開展10億美元SRT交易」<small>新浪12/11；匿名消息D</small></div><div class="o"><b>仍在早期討論。</b>報導的「至少10億美元」未完整釐清是參考資產池總額或移轉風險額，不能稱保費或損失；「低於10%」指擬議資產池中資料中心貸款占比，分母不是SMBC全部貸款，也不能拿它乘10億美元算確定曝險。<sup><a href="#fn4">4</a></sup></div></div>
+    <div class="vr"><div class="h">「上看250億美元亞太出售案喊卡」<small>鉅亨轉述彭博；匿名消息D</small></div><div class="o">200億～250億美元是Stack特定亞太組合的含債估值範圍，既不是已成交款項，也不是損失、建案造價或新增借款；買賣方與標的見<a href="#stack-position">各方說法</a>，不能把一筆估值談不攏推成全部資料中心賣不動。<sup><a href="#fn9">9</a></sup></div></div>
+    <div class="vr"><div class="h">「輝達報告為CoreWeave潑冷水」<small>鉅亨12/12報導的解讀</small></div><div class="o">文件的這段一般風險警語沒有點名CoreWeave；另須更正分項，95億美元屬電力與系統信用支持，新雲土地、電力與廠房擔保是35億美元，不能互換。<sup><a href="#fn19">19</a><a href="#fn1">1</a></sup></div></div>
+    <div class="vr"><div class="h">Nscale考慮售地、尋求過橋融資<small>售地與融資安排均為匿名或市場消息</small></div><div class="o">售地傳聞旁須並列12/11媒體轉述的公司否認；過橋融資與輝達信用擔保也只有消息，沒有輝達同意文件或融資交割證明，否認售地不等於融資已完成。<sup><a href="#fn12">12</a><a href="#fn13">13</a><a href="#fn10">10</a></sup></div></div>
+    <div class="vr"><div class="h">黑石短訊寫「2026年1月到期」、6.84億美元<small>新浪12/12 05:52的年份與發布日矛盾</small></div><div class="o"><b>BXDCT 2026-JAN是交易名稱。</b>KBRA 12/11文件僅為初評，7.2億美元指底層抵押貸款；未取得完整發售文件前，不能與短訊的6.84億美元證券額自行對帳，或把名稱拆成到期日，亦不能稱黑石已完成發行。<sup><a href="#fn18">18</a><a href="#fn3">3</a></sup></div></div>
+  </div>
+  <div class="assume"><b>為什麼不能把68%直接當眼前倒閉率？</b>五年累計數字沒有提供每一季風險如何分布；模型與回收率也尚未取得。若純為解釋期間差異，假設違約強度固定，用1−0.32<sup>0.25/5</sup>可得三個月約5.54%，接近媒體轉述Khouw的5.5%；這是條件示範，不是獨立短期風險估計，更不能用68%除以20。<span class="rj">研究者推算</span><sup><a href="#fn7">7</a><a href="#fn8">8</a></sup></div>
+</section>
+
+<section id="s3">
+  <h2 class="sec">曝險上限、服務承諾與報導日期，必須分開看</h2>
+  <p class="take">輝達截至10/25的擔保最大總曝險是1,180億美元，附條件服務承諾是320億美元，兩者性質不同，不能相加叫潛在虧損；12月報導也不能改寫這些數字的統計日期。<sup><a href="#fn1">1</a></sup></p>
+  <h3 class="subh">擔保三分項：一格10億美元</h3>
+  <div class="card units" role="img" aria-label="輝達截至2026年10月25日擔保最大總曝險，一格10億美元：新雲土地電力廠房35億、3.5格；SB Energy信用支持1050億、105格；電力與系統95億、9.5格；合計1180億美元">
+    <div class="urow"><div class="nm">新雲土地、電力與廠房<small>35億美元｜3.5格｜曝險上限</small></div><div class="cells" data-n="3.5"><i></i><i></i><i></i><i class="half"></i></div></div>
+    <div class="urow"><div class="nm">SB Energy信用支持<small>1,050億美元｜105格｜曝險上限</small></div><div class="cells" data-n="105"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="urow"><div class="nm">電力與系統信用支持<small>95億美元｜9.5格｜曝險上限</small></div><div class="cells" data-n="9.5"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="half"></i></div></div>
+  </div>
+  <p class="note">原表單位為十億美元，轉成億美元乘10；一格＝1十億美元，格數為3.5、105、9.5，合計118十億＝1,180億美元。這是最大總曝險，不代表現金已支付，也不代表全部擔保都已生效。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a></sup></p>
+  <h3 class="subh">服務承諾按會計年度分布：不是還債日程</h3>
+  <div class="card rates" role="img" aria-label="輝達截至2026年10月25日附條件服務承諾，單位十億美元：FY2027剩餘0，FY2028為6，FY2029為7，FY2030為6，FY2031為5，FY2032及以後8；合計32，即320億美元；橫條最大值8">
+    <div class="rr"><div class="nm">FY2027<br>剩餘</div><div class="tr"><i class="net" style="width:0%"></i></div><div class="v"><b>0</b><small>十億美元</small></div></div>
+    <div class="rr"><div class="nm">FY2028</div><div class="tr"><i class="net" style="width:75%"></i></div><div class="v"><b>6</b><small>十億美元</small></div></div>
+    <div class="rr"><div class="nm">FY2029</div><div class="tr"><i class="net" style="width:87.5%"></i></div><div class="v"><b>7</b><small>十億美元</small></div></div>
+    <div class="rr"><div class="nm">FY2030</div><div class="tr"><i class="net" style="width:75%"></i></div><div class="v"><b>6</b><small>十億美元</small></div></div>
+    <div class="rr"><div class="nm">FY2031</div><div class="tr"><i class="net" style="width:62.5%"></i></div><div class="v"><b>5</b><small>十億美元</small></div></div>
+    <div class="rr"><div class="nm">FY2032<br>及以後</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>8</b><small>十億美元</small></div></div>
+  </div>
+  <p class="note">條寬＝各期數值÷最大值8×100%，依序為0%、75%、87.5%、75%、62.5%、100%；合計0＋6＋7＋6＋5＋8＝32十億美元。這是已揭露的附條件服務承諾分布，通常期間為6年，不是自然年支出預測或公司債到期表；FY2027剩餘為0，不能推成擔保曝險為0。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a></sup></p>
+  <h3 class="subh">完整日期線：11/25的數字，沒有變成12/11的新估計</h3>
+  <ol class="tl" role="img" aria-label="事件日期線：2026年9月30日CoreWeave統計；10月25日輝達統計；11月13日SMBC舊報導；11月25日68%已見報；12月7日43億貸款定價公告；12月9日輝達文件簽署；12月10日馬斯克發言、Stack出售報導及192.5MW提案；12月11日SMBC調整報導、Nscale否認與BXDCT初評；12月12日台灣媒體解讀68%；2027年1月8日16時貿易統計排定發布">
+    <li class="us"><div class="d">2026-09-30<small>公司統計日</small></div><div class="e">CoreWeave季度財務截點，並非12月餘額。<sup><a href="#fn14">14</a></sup></div></li>
+    <li class="us"><div class="d">2026-10-25<small>公司統計日</small></div><div class="e">輝達服務承諾與擔保數字截點。<sup><a href="#fn1">1</a></sup></div></li>
+    <li><div class="d">2026-11-13<small>9fin頁面日期</small></div><div class="e">SMBC洽談資料中心SRT已見報；匿名消息D。<sup><a href="#fn5">5</a></sup></div></li>
+    <li><div class="d">2026-11-25<small>03:53 EST／台灣16:53</small></div><div class="e">68%五年隱含機率已有媒體轉述；此為頁面發布時刻，非精確報價時間。<sup><a href="#fn7">7</a></sup></div></li>
+    <li class="us"><div class="d">2026-12-07<small>公司公告日</small></div><div class="e">CoreWeave公告43億美元貸款已定價。<sup><a href="#fn2">2</a></sup></div></li>
+    <li class="us"><div class="d">2026-12-09<small>文件簽署日</small></div><div class="e">輝達10-Q簽署，未取得精確申報時刻。<sup><a href="#fn1">1</a></sup></div></li>
+    <li><div class="d">2026-12-10<small>媒體所述發言日</small></div><div class="e">馬斯克X回覆債務警語；原貼文未取得，時分未知。<sup><a href="#fn6">6</a></sup></div></li>
+    <li><div class="d">2026-12-10<small>17:09 台灣時間</small></div><div class="e">彭博署名稿轉載報Stack售案擱置；匿名消息D，非內部決策時刻。<sup><a href="#fn9">9</a></sup></div></li>
+    <li class="us"><div class="d">2026-12-10<small>公司公告日</small></div><div class="e">CoreWeave提出佛州192.5MW園區計畫，仍待必要程序。<sup><a href="#fn16">16</a></sup></div></li>
+    <li class="big"><div class="d">2026-12-11<small>12:41 台灣時間</small></div><div class="e">SMBC擬議資產池調整報導；匿名消息D。<sup><a href="#fn4">4</a></sup></div></li>
+    <li class="big"><div class="d">2026-12-11<small>20:15 台灣時間</small></div><div class="e">新浪轉述Nscale否認出售Monarch。<sup><a href="#fn10">10</a></sup></div></li>
+    <li class="us big"><div class="d">2026-12-11<small>KBRA文件日，未列時分</small></div><div class="e">BXDCT 2026-JAN兩個級別獲初評。<sup><a href="#fn3">3</a></sup></div></li>
+    <li><div class="d">2026-12-12<small>09:50 台灣時間</small></div><div class="e">鉅亨討論68%與短期換算，非新模型發布。<sup><a href="#fn8">8</a></sup></div></li>
+    <li class="tw fut"><div class="d">2027-01-08<small>16:00 台灣時間</small></div><div class="e">財政部排定發布下一期海關進出口初步統計。<sup><a href="#fn17">17</a></sup></div></li>
+  </ol>
+  <p class="note">這是依日期排列的時間線，各列間距不代表天數。11/25的03:53 EST加13小時＝台灣16:53；未列時分的公司或機關文件保留原文件日，不硬換成台灣日期。<span class="rj">研究者推算</span><sup><a href="#fn7">7</a></sup></p>
+  <div class="tbl-wrap"><table class="ctbl">
+    <thead><tr><th>期限項目</th><th>性質與已知期間</th><th>不能替代的日期</th></tr></thead>
+    <tbody>
+      <tr><td>輝達服務承諾</td><td>通常6年；表列FY2027剩餘至FY2032及以後</td><td>附條件會計年度分布，不是自然年付款或債務到期日。<sup><a href="#fn1">1</a></sup></td></tr>
+      <tr><td>BXDCT底層貸款</td><td>初始2年，另有3次、各1年延長選項</td><td>未確認起算與交割，不能自行推到某個日曆到期日。<sup><a href="#fn3">3</a></sup></td></tr>
+      <tr><td>BXDCT承租戶租約</td><td>12年；2038年12月到期</td><td>租約期限不是貸款或證券到期日。<sup><a href="#fn3">3</a></sup></td></tr>
+      <tr><td>SMBC、Stack、Nscale</td><td>官方確認、完成交易或融資日期未定</td><td>討論、擱置報導與公司目標都不是排定交割日。<sup><a href="#fn4">4</a><a href="#fn9">9</a><a href="#fn11">11</a></sup></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="s4">
+  <h2 class="sec">還有融資管道，也仍有建造與收現風險</h2>
+  <p class="take">CoreWeave公告貸款定價、KBRA出具初評，提供「融資管道並未全面關閉」的反證；但貸款定價、客戶承諾與開發提案，都不能代替資金交割、工程完成或現金收取。<sup><a href="#fn2">2</a><a href="#fn3">3</a><a href="#fn14">14</a><a href="#fn16">16</a></sup></p>
+  <div class="cl">
+    <div class="card cc"><div class="top"><b>馬斯克</b><span class="lv lvC">C</span><span class="lv lvU">個人判斷</span></div><p>其警語與Meta條件式比較見<a href="#s2">前節對照</a>。<sup><a href="#fn6">6</a></sup></p><p class="chk">核對：本次只能確認媒體如何轉述，未取得原貼文及Meta當日發債失敗文件，不能當官方危機認定。<sup><a href="#fn6">6</a></sup></p></div>
+    <div class="card cc"><div class="top"><b>輝達</b><span class="lv lvA">A 公司揭露</span></div><p>公司揭露的是夥伴募資、土地、電力與交付困難，以及<a href="#s1">不同承諾的條件</a>。<sup><a href="#fn1">1</a></sup></p><p class="chk">核對：文件承認已遇到壓力，也保留承諾未生效、可能縮減及擔保未付款等界線；不能只取曝險上限當損失。<sup><a href="#fn1">1</a></sup></p></div>
+    <div class="card cc"><div class="top"><b>CoreWeave</b><span class="lv lvA">A 公司公告</span></div><p>12/7公告43億美元延遲動用貸款定價，利率SOFR加300基點，以已簽客戶工作負載與運算基建支持；這足以反駁「完全借不到錢」，仍不是全數現金到帳。<sup><a href="#fn2">2</a></sup></p><p class="chk">核對：公告另列第四季已籌約6.5億美元，以及預期增額客戶預付款逾15億美元；後者屬預期，且包含在預期收取逾105億美元預付款與存款合計內，不能再加一次。<sup><a href="#fn2">2</a></sup></p></div>
+    <div class="card cc"><div class="top"><b>Michael Khouw</b><span class="lv lvC">C 媒體轉述</span><span class="lv lvU">個人判斷</span></div><p>鉅亨轉述他認為短期恐慌過度，三個月數字則建立在固定違約強度假設上，換算限制見<a href="#s2">前節</a>。<sup><a href="#fn8">8</a></sup></p><p class="chk">核對：本次未取得CNBC原刊；條件換算沒有提供獨立新資料，不能因此保證短期安全。<sup><a href="#fn8">8</a></sup></p></div>
+    <div class="card cc"><div class="top"><b>Nscale</b><span class="lv lvC">C 公司說法經媒體</span></div><p>新浪與Stocktwits轉述同一份公司回應：否認出售Monarch，並暫時縮減部分工作以完成融資。<sup><a href="#fn10">10</a><a href="#fn11">11</a></sup></p><p class="chk">核對：兩家媒體轉述同一份聲明，不升B級；原公司社群內容本次未取得，否認出售與融資、施工進度仍須分開。<sup><a href="#fn10">10</a><a href="#fn11">11</a></sup></p></div>
+    <div class="card cc"><div class="top"><b>SMBC相關匿名消息</b><span class="lv lvC">D 匿名消息</span></div><p>11/13已有洽談報導，12/11新增擬議資產池占比調整，完整金額界線見<a href="#s2">前節</a>。<sup><a href="#fn5">5</a><a href="#fn4">4</a></sup></p><p class="chk">核對：9fin舊稿載發言人不予評論，不能移作對12/11所有條件的確認；本文未取得該筆銀行正式交易公告。<sup><a href="#fn5">5</a><a href="#fn4">4</a></sup></p></div>
+    <div class="card cc" id="stack-position"><div class="top"><b>Blue Owl／Stack售案</b><span class="lv lvC">D 匿名消息</span></div><p>彭博12/10署名稿報導，賣方Blue Owl因估值談不攏擱置Stack亞太組合出售，競購團隊含IFM及貝萊德支持的AIP，含債估值200億～250億美元。<sup><a href="#fn9">9</a></sup></p><p class="chk">核對：Stack官網可核城市為東京、大阪、墨爾本、雪梨及新山，不能證實售案；報導稱相關公司未立即回應，本次沒有正式終止或成交文件，不能寫永久取消。<sup><a href="#fn20">20</a><a href="#fn9">9</a></sup></p></div>
+    <div class="card cc"><div class="top"><b>KBRA</b><span class="lv lvA">A 初評原文</span></div><p>BXDCT抵押品為密西西比州Canton四棟資料中心，容量199.2MW，底層為7.2億美元無追索權、第一順位抵押貸款；不是Stack亞太資產。<sup><a href="#fn3">3</a></sup></p><p class="chk">核對：此案仍在初評階段；它能證明評等程序存在，不能證明放款、證券發行完成或所有融資均正常。<sup><a href="#fn3">3</a></sup></p></div>
+  </div>
+  <h3 class="subh">CoreWeave的訂單、流動性與建案，各有一道條件</h3>
+  <div class="tbl-wrap"><table class="ctbl">
+    <thead><tr><th>項目與截點</th><th>文件數字與意義</th><th>仍需驗證什麼</th></tr></thead>
+    <tbody>
+      <tr><td>9/30待履行收入</td><td>Backlog約1,325億美元；RPO為1,323億美元，前者定義包含後者及其他預期金額</td><td>兩者不能相加，也不是已收現金；仍受交付與服務可用條件限制。<sup><a href="#fn15">15</a><a href="#fn14">14</a></sup></td></tr>
+      <tr><td>客戶承諾相關營收</td><td>2026與2025第三季及前9個月均占總營收98%，包含承諾起始日前交付容量的收入</td><td>營收占比不等於98%現金已收取，也不能保證永遠不取消。<sup><a href="#fn14">14</a></sup></td></tr>
+      <tr><td>9/30流動性</td><td>現金及約當現金4,122、有價證券62、既有融資可借額5,653，合計9,837；單位均為百萬美元</td><td>5,653是可借額，不是現金；合計不能再加上12月融資當即時餘額。合計核算為<span class="rj">研究者推算</span>。<sup><a href="#fn14">14</a></sup></td></tr>
+      <tr><td>12/10佛州園區提案</td><td>Indiantown設計算力容量192.5MW</td><td>仍待必要核准、公用事業審查與最終協議；公司尚未確認施工及營運時間，提案不是融資完成或已運轉證明。<sup><a href="#fn16">16</a></sup></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="s5">
+  <h2 class="sec">台灣可看出口貨類，還沒有已縮單的證據</h2>
+  <p class="take">財政部12/9發布的11月數據，能描出運算設備、零組件、生產設備與電力器具相關貨類的規模；本題海外文件未提供台灣供應商取消訂單、延後付款或減少出貨的金額，不能直接推論已縮單。<sup><a href="#fn17">17</a><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn16">16</a></sup></p>
+  <div class="card units" role="img" aria-label="2026年11月台灣主要出口貨類，一格5億美元：資通與視聽產品418.0億，83.6格；電子零組件334.9億，66.98格；機械31.5億，6.3格；電機產品18.9億，3.78格；不代表AI專屬出口">
+    <div class="urow"><div class="nm">資通與視聽產品<small>418.0億美元｜83.6格｜實際出口</small></div><div class="cells real" data-n="83.6"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="half"></i></div></div>
+    <div class="urow"><div class="nm">電子零組件<small>334.9億美元｜66.98格｜實際出口</small></div><div class="cells real" data-n="66.98"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="half"></i></div></div>
+    <div class="urow"><div class="nm">機械<small>31.5億美元｜6.3格｜實際出口</small></div><div class="cells real" data-n="6.3"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="urow"><div class="nm">電機產品<small>18.9億美元｜3.78格｜實際出口</small></div><div class="cells real" data-n="3.78"><i></i><i></i><i></i><i class="half"></i></div></div>
+  </div>
+  <p class="note">每格5億美元；格數＝金額÷5，依序83.6、66.98、6.3、3.78。顯示規則為整數畫滿格，餘數滿0.5畫半格、不足0.5不畫，因此實際顯示83.5、66.5、6、3.5格；標示金額仍保留原值。年增率另列，不與金額共用尺度，四類金額也不與海外融資或擔保相加。<span class="rj">研究者推算</span><sup><a href="#fn17">17</a></sup></p>
+  <div class="tbl-wrap"><table class="ctbl">
+    <thead><tr><th>11月貨類</th><th>較上年同月</th><th>可觀察的產品範圍</th></tr></thead>
+    <tbody>
+      <tr><td>資通與視聽產品</td><td>＋47.4%</td><td>含電腦及附屬單元、電腦零附件、儲存媒體。<sup><a href="#fn17">17</a></sup></td></tr>
+      <tr><td>電子零組件</td><td>＋54.8%</td><td>含積體電路、印刷電路、電容器及電阻器。<sup><a href="#fn17">17</a></sup></td></tr>
+      <tr><td>機械</td><td>＋31.9%</td><td>含生產半導體等機械及其他設備。<sup><a href="#fn17">17</a></sup></td></tr>
+      <tr><td>電機產品</td><td>＋40.3%</td><td>含變壓器、靜電式變流器、控電或配電用器具。<sup><a href="#fn17">17</a></sup></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">這些是全用途、對全球的出口貨類，不能全算AI伺服器，亦非本題特定買方的訂單。11月統計早於12月的主要消息，不能拿成長數字證明12月專案沒有風險；同樣也不能以五年68%乘台灣出口估算損失。<sup><a href="#fn17">17</a><a href="#fn7">7</a></sup></p>
+</section>
+
+<section id="s6">
+  <h2 class="sec">有排定日期的看統計，交易進度等正式文件</h2>
+  <p class="take">目前有確定未來發布時刻的是2027/1/8 16:00的財政部統計；SMBC、Stack、Nscale與BXDCT下一步都沒有取得排定完成日，不能自行補成下週交割或復工。<sup><a href="#fn17">17</a><a href="#fn4">4</a><a href="#fn9">9</a><a href="#fn11">11</a><a href="#fn3">3</a></sup></p>
+  <div class="nx">
+    <div class="nr"><div class="d">2027-01-08<br>16:00 台灣時間</div><div class="t"><b>財政部下一期海關進出口初步統計。</b>比較同貨類、同期間的變動；出口變化可更新產業判斷，總額仍不能識別某一新雲客戶的訂單。<sup><a href="#fn17">17</a></sup></div></div>
+    <div class="nr"><div class="d u">日期未定</div><div class="t"><b>SMBC正式確認與交割文件。</b>需有參考資產池、移轉風險額、分層與保護成本等條件，以及完成證明，才可把「據報考慮」改成「已完成風險移轉」。<sup><a href="#fn4">4</a></sup></div></div>
+    <div class="nr"><div class="d u">日期未定</div><div class="t"><b>Stack售案的公司說明與交易合約。</b>取得正式確認後，分辨擱置、重啟、終止或成交；匿名消息尚不能代替最終交易結果。<sup><a href="#fn9">9</a></sup></div></div>
+    <div class="nr"><div class="d u">日期未定</div><div class="t"><b>Nscale融資交割與施工進度。</b>資金完成交割、具體施工進展，才足以更新融資未明與部分工作縮減的描述；公司否認售地不能代替這些證明。<sup><a href="#fn11">11</a><a href="#fn10">10</a></sup></div></div>
+    <div class="nr"><div class="d u">日期未定</div><div class="t"><b>BXDCT最終評等、完整發售與交割文件。</b>核到證券額、底層貸款、到期日及成交，才可進一步確認發行結果；初評仍不足以對帳6.84億與7.2億美元。<sup><a href="#fn3">3</a><a href="#fn18">18</a></sup></div></div>
+    <div class="nr"><div class="d u">日期未定</div><div class="t"><b>後續財報與工程文件。</b>看輝達服務承諾生效、擔保是否觸發與付款，CoreWeave實際收現、可借額與交付，以及佛州提案核准、施工進度；實際付款、收款或違約通知才是更新實際影響的依據。<sup><a href="#fn1">1</a><a href="#fn14">14</a><a href="#fn16">16</a></sup></div></div>
+  </div>
+  <div class="miss"><h3>這篇沒涵蓋的</h3><ul>
+    <li>馬斯克X原貼文與精確發言時刻；Nscale公司社群原文，本次均未取得。</li>
+    <li>68%供應商原始模型、回收率與輸入資料，無法重算或建立獨立的即時短期估計。</li>
+    <li>SMBC完整參考資產池、交易對手、保護成本與交割條件。</li>
+    <li>Stack售案正式處理文件；Nscale融資合約與確定施工時程。</li>
+    <li>BXDCT完整發售文件、最終分層金額與完成發行證明。</li>
+    <li>台灣客戶別訂單、出貨與應收款資料，無法確認本題融資壓力是否已造成縮單。</li>
+  </ul></div>
+
+  <div class="related">
+    <h3>相關議題<small>這篇沒展開、值得再追的問題；之後做成解析會在這裡加連結</small></h3>
+    <ol>
+      <li><span class="rq">CoreWeave的待履行訂單，哪些仍受交付條件限制？</span><span class="rw">能區分已簽需求與可收現金，補上融資能力判斷的缺口。</span></li>
+      <li><span class="rq">CoreWeave不同貸款的追索權與擔保品有何差異？</span><span class="rw">同一家公司的不同借款，風險不一定落在同一批債權人。</span></li>
+      <li><span class="rq">輝達提供擔保後，有哪些追償與接管權利？</span><span class="rw">擔保上限不能直接當損失，還須核對觸發條件與回收權利。</span></li>
+      <li><span class="rq">台灣資通產品出口增額集中在哪些子類別？</span><span class="rw">能拆開電腦、零附件與儲存媒體，避免全數歸為AI伺服器。</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="sources">
+  <h2 class="sec">來源與核對</h2>
+  <p class="trial"><b>這篇怎麼寫的：</b>本文以公司財報、公告、評等原文與財政部統計核對數字，將媒體轉述、匿名交易消息和當事人判斷分開標示。僅使用已提供材料；原文未取得、條款未確認或日期未定之處保留空白，未新增網路搜尋。</p>
+  <div class="card srcbar" role="img" aria-label="最終註腳20則：A公司或機關原文8則，占40%；媒體來源12則，占60%，其中C級7則、D級匿名消息5則；B級及獨立單方來源均0則">
+    <div class="track"><i class="a" style="width:40%">原文8</i><i class="c" style="width:60%;background:var(--b-oth)">媒體12</i></div>
+    <div class="keyl"><span><i style="background:var(--ok)"></i>A公司或機關原文：8則</span><span><i style="background:var(--b-oth)"></i>媒體：12則，其中C級7則、D級匿名消息5則</span></div>
+  </div>
+  <p class="note">依文末註腳逐則計數，8÷20＝40%、12÷20＝60%；同一來源多次引用不重複計數。D級只在視覺上歸入媒體，沒有升為A或B；公司與個人的主張另在正文標示，沒有額外算成獨立來源。<span class="rj">研究者推算</span></p>
+  <div class="stats"><div class="stat"><b>20則</b><span>註腳來源，依文件計數</span></div><div class="stat"><b>8則A級</b><span>公司或機關原文</span></div><div class="stat"><b>5／5</b><span>英文原文引句逐字核對</span></div><div class="stat"><b>6張圖</b><span>均含真實數字或日期</span></div></div>
+  <div class="card fn"><ol>
+    <li id="fn1"><span class="lv lvA">A</span>輝達，Form 10-Q，截至2026-10-25季度、2026-12-09簽署；Note 10印刷第19～20頁、管理層討論第29頁、風險因素第48頁。<a href="https://s201.q4cdn.com/141608511/files/content_files/5ee35d28-005e-4c9f-81b8-f84d23cec374.pdf">公司財報全文</a>。擔保付款敘述限該文件揭露。</li>
+    <li id="fn2"><span class="lv lvA">A</span>CoreWeave，CoreWeave Advances Financing Strategy to Fund Existing Backlog Through 2027，2026-12-07。<a href="https://investors.coreweave.com/news/news-details/2026/CoreWeave-Advances-Financing-Strategy-to-Fund-Existing-Backlog-Through-2027/">融資公告</a>。貸款已定價與預期預付款分開認定。</li>
+    <li id="fn3"><span class="lv lvA">A</span>KBRA，KBRA Assigns Preliminary Ratings to BXDCT 2026-JAN，2026-12-11。<a href="https://www.kbra.com/publications/RVHbzLpp/kbra-assigns-preliminary-ratings-to-bxdct-2026-jan?format=web">初步評等新聞稿</a>。不是完整發售文件或成交證明。</li>
+    <li id="fn4"><span class="lv lvC">D 匿名消息</span>新浪財經，〈三井住友銀行考慮開展10億美元SRT交易，以對沖亞洲基建及AI風險〉，2026-12-11 12:41（台灣時間）。<a href="https://finance.sina.cn/7x24/2026-12-11/detail-inkctqzv6411297.d.html">報導</a>。未取得銀行確認與完整交易條件。</li>
+    <li id="fn5"><span class="lv lvC">D 匿名消息</span>9fin，Top AI infra lender SMBC explores offloading data center risk，2026-11-13。<a href="https://www.9fin.com/insights/smbc-data-center-srt">公開報導段落</a>。用於辨認既有洽談報導與當時不予評論的回應。</li>
+    <li id="fn6"><span class="lv lvC">C</span>TheStreet／Yahoo轉載，Elon Musk sends a stark signal to Meta stock investors，原刊2026-12-10；轉載頁標2026-12-11 02:33（台灣時間）。<a href="https://finance.yahoo.com/markets/stocks/articles/elon-musk-sends-stark-signal-183300235.html">報導</a>。馬斯克原貼文未取得，Meta比較僅作其個人判斷。</li>
+    <li id="fn7"><span class="lv lvC">C</span>StockAnalysis，Cost to insure Oracle, Alphabet, SpaceX and CoreWeave debt hits records as AI credit fears grow，2026-11-25 03:53 EST。<a href="https://stockanalysis.com/news/ai-debt-insurance-costs-hit-records/">報導</a>。指向路透與標普全球市場財智資料，原始模型未取得。</li>
+    <li id="fn8"><span class="lv lvC">C</span>鉅亨，〈CoreWeave五年違約機率68%！專家為何認為市場恐慌過頭？〉，2026-12-12 09:50（台灣時間）。<a href="https://news.cnyes.com/news/id/6691382">報導</a>。Khouw說法為媒體轉述；三個月數字是固定強度假設換算。</li>
+    <li id="fn9"><span class="lv lvC">D 匿名消息</span>彭博Elffie Chew、Pei Li、Manuel Baigorri，Blue Owl Said to Shelve $25 Billion Sale of Stack Data Centers，Yahoo署名轉載，2026-12-10 17:09（台灣時間）。<a href="https://uk.finance.yahoo.com/news/blue-owl-said-shelve-25-090941699.html/">報導</a>。取得署名稿仍不等於公司證實匿名交易消息。</li>
+    <li id="fn10"><span class="lv lvC">C</span>新浪財經，〈Nscale表示不會出售其位於美國的Monarch資料中心地塊〉，2026-12-11 20:15（台灣時間）。<a href="https://finance.sina.cn/7x24/2026-12-11/detail-inkcunfm6270545.d.html">公司回應轉述</a>。本次未取得公司社群原文。</li>
+    <li id="fn11"><span class="lv lvC">C</span>Stocktwits／Yahoo轉載，Nvidia-Backed Nscale Says It’s ‘Not Selling Monarch,’ Dan Ives Says ‘Others Will Buy’ If It Shuts Down，2026-12-12 01:29（台灣時間）。<a href="https://finance.yahoo.com/technology/articles/nvidia-backed-nscale-says-not-172932233.html">報導</a>。只採公司否認與部分工作縮減的短述，與前則同一聲明，不算獨立雙重證據。</li>
+    <li id="fn12"><span class="lv lvC">D 匿名消息</span>新浪財經，〈據悉Nscale董事會考慮出售其位於西維吉尼亞州旗艦資料中心項目〉，2026-12-11 03:44（台灣時間）。<a href="https://finance.sina.cn/7x24/2026-12-11/detail-inkcsyct3451839.d.html">售地傳聞</a>。沒有董事會或出售正式文件。</li>
+    <li id="fn13"><span class="lv lvC">D 市場消息</span>新浪財經，〈市場消息：Nscale還在考慮與輝達進行過橋融資和信用擔保〉，2026-12-11 03:37（台灣時間）。<a href="https://finance.sina.cn/7x24/2026-12-11/detail-inkcstvv3580833.d.html">短訊</a>。沒有輝達同意或融資交割證明。</li>
+    <li id="fn14"><span class="lv lvA">A</span>CoreWeave，Form 10-Q，截至2026-09-30季度；印刷第19～20頁客戶承諾與RPO、第55頁流動性。<a href="https://s205.q4cdn.com/133937190/files/doc_financials/2026/q3/CoreWeave-Inc-10-Q-Q3-2026.pdf">公司季度財報</a>。統計日不代表12月即時餘額。</li>
+    <li id="fn15"><span class="lv lvA">A</span>CoreWeave，CoreWeave Reports Strong Third Quarter 2026 Results，2026-11-10；Additional Third Quarter Financial Highlights及註1。<a href="https://investors.coreweave.com/news/news-details/2026/CoreWeave-Reports-Strong-Third-Quarter-2026-Results/default.aspx">第三季財報公告</a>。Backlog為公司定義，仍有交付條件。</li>
+    <li id="fn16"><span class="lv lvA">A</span>CoreWeave，CoreWeave Joins Fontainebleau Digital and Warfield 18 on Planned Development in Indiantown, Florida，2026-12-10。<a href="https://investors.coreweave.com/news/news-details/2026/CoreWeave-Joins-Fontainebleau-Digital-and-Warfield-18-on-Planned-Development-in-Indiantown-Florida/default.aspx">開發提案公告</a>。必要核准、審查與最終協議未完成。</li>
+    <li id="fn17"><span class="lv lvA">A</span>財政部，〈115年11月海關進出口貿易初步統計〉，2026-12-09；第1頁下次發布時程、第2頁主要出口貨類。<a href="https://service.mof.gov.tw/public/Data/statistic/trade/news/11511/11511_%E4%B8%AD%E6%96%87%E6%96%B0%E8%81%9E%E7%A8%BF%28%E4%B8%8A%E7%B6%B2%29.pdf">統計新聞稿</a>。全文金額圖採第2頁億美元口徑。</li>
+    <li id="fn18"><span class="lv lvC">C 待核線索</span>新浪財經，黑石BXDCT發行短訊，2026-12-12 05:52（台灣時間）。<a href="https://finance.sina.cn/7x24/2026-12-12/detail-inkcvikz6053016.d.html">短訊</a>。到期年份矛盾、6.84億美元與完成發行未確認，只用於呈現落差。</li>
+    <li id="fn19"><span class="lv lvC">C</span>鉅亨，〈才獲美銀力挺 輝達報告為CoreWeave潑冷水〉，2026-12-12 08:40（台灣時間）。<a href="https://m.cnyes.com/news/id/6690959">報導</a>。風險段與擔保分項以註1原文核對。</li>
+    <li id="fn20"><span class="lv lvA">A</span>Stack，Asia Pacific區域頁，未標發布日，2026-12-12取得。<a href="https://www.stackinfra.com/regions/asia-pacific/">公司地區頁</a>。僅核對城市，不能證實出售、估值或交易進度。</li>
+  </ol></div>
+  <p class="foot">金額、程序與日期依各來源的原始口徑區分；沒有取得文件的事項，本文不補成確定結果。這頁是資訊整理，不是投資建議。</p>
+</section>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>FSOC 年報與融資市場</title>
+<style>
+:root{
+  --bg:#f5f6f8; --card:#ffffff; --ink:#1b2230; --muted:#5a6577; --line:#dfe3ea; --soft:#eef1f5;
+  --acc:#1a5fd0; --acc-bg:#e1ecfd;
+  --tw:#c2410c; --tw-bg:#fdecdb;
+  --ok:#14804a; --ok-bg:#dcf3e6;
+  --mid:#a86b00; --mid-bg:#fbefd4;
+  --bad:#c0392b; --bad-bg:#fbe3df;
+  --b-net:#1a5fd0; --b-add:#8fb3ef; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#1a5fd0; --s-new:#c2410c;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+    --acc:#86b4ff; --acc-bg:#172a4b;
+    --tw:#ffa06b; --tw-bg:#3e2815;
+    --ok:#4cc586; --ok-bg:#12341f;
+    --mid:#e8ab3c; --mid-bg:#3a2c0c;
+    --bad:#ff7b6e; --bad-bg:#3d1a16;
+    --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+    --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+  --acc:#86b4ff; --acc-bg:#172a4b;
+  --tw:#ffa06b; --tw-bg:#3e2815;
+  --ok:#4cc586; --ok-bg:#12341f;
+  --mid:#e8ab3c; --mid-bg:#3a2c0c;
+  --bad:#ff7b6e; --bad-bg:#3d1a16;
+  --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;overflow-wrap:anywhere}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 64px}
+h1,h2,h3,h4,p{margin:0}
+sup{font-size:.7em;line-height:0}
+sup a{color:var(--acc);text-decoration:none;padding:0 1px}
+sup a + a::before{content:",";color:var(--muted);padding-right:1px}
+.kicker{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.03em}
+h1{font-size:clamp(23px,3.3vw,33px);line-height:1.32;margin-top:4px}
+.trial{margin-top:12px;font-size:14px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
+.trial b{color:var(--ink)}
+.three{margin-top:16px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.three h2{font-size:17px}
+.three ol{margin:8px 0 0;padding-left:1.4em;display:grid;gap:8px;font-size:16px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:14px;align-items:center;font-size:13px;color:var(--muted)}
+.lv{display:inline-flex;align-items:center;font-size:12px;font-weight:700;border-radius:6px;padding:0 7px;line-height:1.7;white-space:nowrap}
+.lvA{color:var(--ok);background:var(--ok-bg)}
+.lvB{color:var(--acc);background:var(--acc-bg)}
+.lvC{color:var(--mid);background:var(--mid-bg)}
+.lvU{color:var(--tw);background:var(--tw-bg)}
+.rj{background:var(--mid-bg);border-radius:4px;padding:0 4px;font-size:.92em;white-space:nowrap}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.toc a{font-size:13.5px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:3px 11px}
+
+section{margin-top:42px}
+h2.sec{font-size:clamp(20px,2.4vw,24px);line-height:1.35}
+.take{margin-top:8px;font-size:16px;max-width:54em}
+.note{margin-top:10px;font-size:13.5px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+
+/* 進度 */
+.ladder{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.ladder li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 10px 12px;font-size:13px;line-height:1.5}
+.ladder li b{display:block;font-size:14.5px;line-height:1.35;margin-bottom:3px}
+.ladder li span{color:var(--muted)}
+.ladder li.done{border-top:5px solid var(--ok)}
+.ladder li.now{border:2px solid var(--tw);border-top-width:5px;background:var(--tw-bg)}
+.ladder li.now::before{content:"現在在這";position:absolute;top:-13px;left:8px;background:var(--tw);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:0 8px;line-height:1.8}
+.ladder li.next{border-top:5px dashed var(--line)}
+
+/* 稅率比較 */
+.rates{margin-top:16px;padding:14px 16px}
+.rr{display:grid;grid-template-columns:92px minmax(0,1fr) 128px;gap:10px;align-items:center;padding:4px 0}
+.rr .nm{font-size:14.5px;font-weight:700;text-align:right}
+.rr.tw .nm{color:var(--tw)}
+.rr .tr{position:relative;height:24px;background:var(--soft);border-radius:6px;overflow:hidden}
+.rr .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.rr .tr i.net{background:var(--b-net)}
+.rr .tr i.add{background:var(--b-add)}
+.rr .tr i.oth{background:var(--b-oth)}
+.rr.tw .tr{outline:2px solid var(--tw);outline-offset:1px}
+.rr .v{font-size:14px;line-height:1.35}
+.rr .v b{font-size:15.5px}
+.rr .v small{display:block;color:var(--muted);font-size:12px}
+.rkey{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13.5px}
+.rkey span{display:inline-flex;align-items:center;gap:6px}
+.rkey i{width:14px;height:12px;border-radius:3px;display:inline-block}
+
+/* 不疊加的算法 */
+.stk{margin-top:16px;padding:14px 16px;display:grid;gap:10px}
+.sr{display:grid;grid-template-columns:150px minmax(0,1fr) 58px;gap:10px;align-items:center}
+.sr .nm{font-size:14px;line-height:1.4;font-weight:700}
+.sr .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.sr .bar{display:flex;height:30px;border-radius:6px;overflow:hidden;background:var(--soft)}
+.sr .bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;min-width:0}
+.sr .bar .mfn{background:var(--s-mfn)}
+.sr .bar .old{background:var(--s-old)}
+.sr .bar .new{background:var(--s-new)}
+.sr .tot{font-size:18px;font-weight:800;text-align:right}
+
+/* 時間線 */
+.tl{list-style:none;margin:16px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:131px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl li{position:relative;display:grid;grid-template-columns:118px minmax(0,1fr);gap:28px;padding:6px 0}
+.tl li::before{content:"";position:absolute;left:126px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--muted)}
+.tl li.us::before{border-color:var(--acc);background:var(--acc)}
+.tl li.tw::before{border-color:var(--tw);background:var(--tw)}
+.tl li.fut::before{border-style:dashed;background:var(--card)}
+.tl li.big::before{width:16px;height:16px;left:124px;top:12px;border-color:var(--tw);background:var(--tw);box-shadow:0 0 0 4px var(--tw-bg)}
+.tl .d{font-size:14px;font-weight:700;text-align:right;line-height:1.5;padding-top:4px}
+.tl .d small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.tl .e{font-size:15px;line-height:1.6;padding-top:3px}
+.tl .e .lv{margin-left:6px;vertical-align:1px}
+
+/* 豁免三欄 */
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.gc{padding:14px 16px;border-top:5px solid var(--c)}
+.gc h3{font-size:16px;color:var(--c);line-height:1.4}
+.gc p.sub{font-size:13px;color:var(--muted);margin-top:2px}
+.gc ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.gc li{font-size:14px;line-height:1.55;padding-left:12px;border-left:3px solid var(--line)}
+.gc li small{color:var(--muted)}
+.gok{--c:var(--ok)} .g232{--c:var(--acc)} .gno{--c:var(--bad)}
+.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.cnt div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.cnt b{display:block;font-size:22px;line-height:1.2}
+.cnt span{font-size:13px;color:var(--muted)}
+
+/* 標題對原文 */
+.vs{display:grid;gap:10px;margin-top:16px}
+.vr{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+.vr .h{background:var(--soft);padding:12px 14px;font-size:15px;font-weight:700;line-height:1.5}
+.vr .h small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.vr .o{padding:12px 16px;font-size:14.5px;line-height:1.65}
+.vr .o small{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+.vr .o q{font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;color:var(--muted);quotes:"“" "”"}
+
+/* 官方說法 */
+.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.cc{padding:12px 16px}
+.cc .top{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.cc p{font-size:14.5px;line-height:1.65}
+.cc p.chk{font-size:13px;color:var(--muted);margin-top:6px}
+
+/* 接下來 */
+.nx{display:grid;gap:8px;margin-top:16px}
+.nr{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.nr .d{font-weight:700;font-size:14.5px}
+.nr .d.u{color:var(--muted)}
+.nr .t{font-size:14.5px;line-height:1.6}
+.miss{margin-top:16px;background:var(--soft);border:1px dashed var(--muted);border-radius:12px;padding:12px 16px}
+.miss h3{font-size:15.5px}
+.miss ul{margin:6px 0 0;padding-left:1.2em;font-size:14.5px;display:grid;gap:4px}
+
+/* 來源 */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.stat b{display:block;font-size:clamp(19px,5vw,23px);line-height:1.25;white-space:nowrap}
+.stat span{display:block;font-size:13px;color:var(--muted)}
+.fn{margin-top:16px;padding:12px 16px}
+.fn ol{margin:0;padding-left:1.8em;display:grid;gap:7px;font-size:13.5px;line-height:1.6}
+.fn li .lv{margin-right:4px}
+.fn a{color:var(--acc);word-break:break-all}
+.foot{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.7}
+
+/* 新增：先搞懂背景與 17 項產品舉例 */
+.subh{margin-top:22px;font-size:16.5px;line-height:1.4}
+.bg-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.bgc{padding:14px 16px;display:grid;gap:8px;align-content:start}
+.bgc h3{font-size:16px;line-height:1.4}
+.bgc p{font-size:14.5px;line-height:1.65}
+.bgc ul{margin:0;padding-left:1.2em;display:grid;gap:5px;font-size:14px;line-height:1.55}
+.myth{margin-top:14px;background:var(--tw-bg);border:1px solid var(--tw);border-radius:12px;padding:12px 16px;font-size:14.5px;line-height:1.65}
+.myth h3{font-size:15.5px;color:var(--tw);margin-bottom:4px}
+.myth ul{margin:4px 0 0;padding-left:1.25em;display:grid;gap:5px}
+
+.tbl-wrap{margin-top:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.ctbl,.ptbl{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.55}
+.ctbl{min-width:540px}
+.ptbl{min-width:760px}
+.ctbl th,.ctbl td,.ptbl th,.ptbl td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ctbl thead th,.ptbl thead th{background:var(--soft);font-size:13px;font-weight:700;white-space:nowrap}
+.ctbl tbody tr:last-child td,.ptbl tbody tr:last-child td{border-bottom:none}
+.ptbl th.num,.ptbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ptbl td.num b{font-size:14.5px}
+.ptbl tr.grp td{background:var(--soft);font-weight:700;font-size:13.5px;color:var(--ink);padding:7px 11px}
+.ptbl .code{display:block;font-size:12px;color:var(--muted);font-family:Consolas,"Cascadia Mono",monospace}
+.ptbl .subv{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
+.ptbl .hi{color:var(--tw)}
+.ptbl .ok{color:var(--ok)}
+.ptbl .bad{color:var(--bad)}
+
+.chain{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.chain li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;box-shadow:var(--shadow)}
+.chain li .step{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.chain li .num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;flex-shrink:0}
+.chain li.now-step{border:2px solid var(--tw);background:var(--tw-bg)}
+.chain li.now-step .num{background:var(--tw)}
+.chain li b{display:block;font-size:15px;line-height:1.4;margin-bottom:4px}
+.chain li .src{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:12px;color:var(--muted)}
+
+.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.gloss div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.6}
+.gloss b{display:block;font-size:14.5px;margin-bottom:2px}
+
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.fc{padding:12px 14px;border-top:4px solid var(--c)}
+.fc h3{font-size:15px;color:var(--c);line-height:1.35}
+.fc p{font-size:13.5px;line-height:1.6;margin-top:5px}
+.fc .eq{margin-top:6px;background:var(--soft);border-radius:8px;padding:6px 9px;font-size:13px;font-weight:700}
+.f-now{--c:var(--s-old)} .f-prop{--c:var(--tw)} .f-alt{--c:var(--bad)}
+
+.assume{margin-top:14px;background:var(--mid-bg);border:1px dashed var(--mid);border-radius:12px;padding:11px 15px;font-size:14px;line-height:1.65}
+.assume b{color:var(--ink)}
+
+.pchart{margin-top:16px;padding:14px 16px;display:grid;gap:14px}
+.pr{display:grid;grid-template-columns:168px minmax(0,1fr);gap:12px;align-items:center}
+.pr .pn{font-size:14px;font-weight:700;line-height:1.4}
+.pr .pn small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.pr .bars{display:grid;gap:5px}
+.pr .br{display:grid;grid-template-columns:56px minmax(0,1fr) 48px;gap:8px;align-items:center;font-size:12.5px}
+.pr .br .lb{color:var(--muted);text-align:right;white-space:nowrap}
+.pr .br .tr{height:16px;background:var(--soft);border-radius:5px;overflow:hidden;position:relative}
+.pr .br .tr i{display:block;height:100%;border-radius:5px}
+.pr .br .tr i.c-now{background:var(--s-old)}
+.pr .br .tr i.c-prop{background:var(--s-new)}
+.pr .br .tr i.c-alt{background:var(--bad)}
+.pr .br .tr i.c-zero{background:var(--ok);min-width:4px}
+.pr .br .val{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll-hint{font-size:12.5px;color:var(--muted);margin-top:12px}
+
+@media (max-width:900px){
+  .ladder{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}
+  .g3,.cnt,.bg-cards,.chain,.f3{grid-template-columns:minmax(0,1fr)}
+  .cl,.gloss{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .ladder{grid-template-columns:minmax(0,1fr);row-gap:14px}
+  .ladder li.now{margin-top:6px}
+  .rr{grid-template-columns:64px minmax(0,1fr) 96px;gap:8px}
+  .rr .nm{font-size:13.5px}
+  .rr .v{font-size:13px}
+  .sr{grid-template-columns:minmax(0,1fr) 52px;row-gap:4px}
+  .sr .nm{grid-column:1 / -1}
+  .pr{grid-template-columns:minmax(0,1fr);gap:6px}
+  .pr .br{grid-template-columns:50px minmax(0,1fr) 46px;gap:6px}
+  .tl::before{left:7px}
+  .tl li{grid-template-columns:minmax(0,1fr);gap:2px;padding:6px 0 6px 28px}
+  .tl li::before{left:2px}
+  .tl li.big::before{left:0}
+  .tl .d{text-align:left}
+  .vr{grid-template-columns:minmax(0,1fr)}
+  .nr{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+/* ===== 共用追加樣式（301 那篇沒有、之後每篇都用）。init_template.py 會把這個檔併進 template\head.html ===== */
+
+/* 長引文自己一行 */
+.qline{display:block;margin-top:6px;font-family:Consolas,"Cascadia Mono",monospace;font-size:12.5px;line-height:1.6;color:var(--muted);quotes:"\201c" "\201d"}
+
+/* --- v2 結構：首屏四問、跳轉按鈕、收合的來源等級／名詞速查／原文 --- */
+.four{margin-top:14px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.four h2{font-size:17px}
+.four dl{margin:8px 0 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 12px}
+.four dt{font-size:13.5px;font-weight:800;color:var(--acc);padding-top:1px}
+.four dd{margin:0;font-size:15.5px;line-height:1.65}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.jump a{flex:1 1 220px;display:block;text-decoration:none;font-size:14.5px;font-weight:700;color:var(--acc);background:var(--acc-bg);border:1px solid var(--acc);border-radius:10px;padding:9px 12px}
+.legend-pop,.gloss-pop{margin-top:12px;font-size:13.5px}
+.legend-pop summary,.gloss-pop summary{cursor:pointer;color:var(--acc);font-weight:700}
+.legend-pop>div,.legend-pop>ul,.gloss-pop>dl{margin:8px 0 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.legend-pop>div,.legend-pop>ul{display:grid;gap:6px;list-style:none}
+.gloss-pop dl{display:grid;gap:6px}
+.gloss-pop dt{font-weight:700}
+.gloss-pop dd{margin:0 0 4px;color:var(--muted)}
+.oq{margin:6px 0 2px;font-size:13px}
+.oq summary{cursor:pointer;color:var(--muted);font-weight:600}
+.oq q{display:block;margin-top:6px;padding:8px 12px;background:var(--soft);border-left:3px solid var(--acc);border-radius:6px;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.6;color:var(--ink);quotes:"\201c" "\201d"}
+
+/* --- v3 圖像元件（2026-12-01）。顏色語意固定：綠＝准或已確認、黃＝附條件或延後、紅＝駁回或沒准、灰＝不在權限或媒體說法、藍＝中性數字 --- */
+
+/* 1 首屏：三個大數字＋進度條 */
+.hero3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.hero3 div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow)}
+.hero3 b{display:block;font-size:clamp(19px,5.6vw,28px);line-height:1.2}
+.hero3 span{display:block;font-size:12.5px;color:var(--muted);line-height:1.45}
+.hero3 .ok b{color:var(--ok)} .hero3 .mid b{color:var(--mid)} .hero3 .bad b{color:var(--bad)} .hero3 .num b{color:var(--acc)}
+.steps{display:flex;gap:4px;margin:10px 0 0;padding:0;list-style:none}
+.steps li{flex:1 1 0;min-width:0;font-size:11.5px;line-height:1.35;text-align:center;padding:6px 3px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.steps li b{display:block;font-size:12.5px}
+.steps li.done{background:var(--ok-bg);color:var(--ok)}
+.steps li.now{background:var(--tw);color:var(--card)}
+
+/* 2 範圍帶：把一段範圍（高度、金額、稅率區間）照比例切成幾段 */
+.band{margin-top:14px;padding:16px 16px 14px}
+.band .rowlab{font-size:13px;font-weight:700;margin:10px 0 4px}
+.band .rowlab:first-child{margin-top:0}
+.band .track{position:relative;display:flex;height:30px;border-radius:7px;overflow:hidden;background:var(--soft)}
+.band .seg{height:100%}
+.seg.ok{background:var(--ok)} .seg.mid{background:var(--mid)} .seg.bad{background:var(--bad)} .seg.ask{background:var(--b-add)} .seg.num{background:var(--b-net)}
+.seg.no{background:repeating-linear-gradient(45deg,var(--b-oth) 0 6px,transparent 6px 12px)}
+.band .ticks{position:relative;height:34px;font-size:11.5px;color:var(--muted)}
+.band .ticks span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
+.band .ticks span.low{top:17px}
+.band .ticks span:first-child{transform:none}
+.band .ticks span:last-child{transform:translateX(-100%)}
+.keyl{display:grid;gap:5px;margin-top:10px;font-size:13.5px}
+.keyl span{display:flex;gap:8px;align-items:baseline}
+.keyl i{flex:0 0 14px;height:12px;border-radius:3px;display:inline-block;transform:translateY(1px)}
+
+/* 3 單位圖：一格代表固定數量，量級差很多時用（橫條會細到看不見） */
+.units{margin-top:14px;padding:14px 16px;display:grid;gap:12px}
+.urow{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:start}
+.urow .nm{font-size:13.5px;font-weight:700;line-height:1.4}
+.urow .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:2px;max-width:560px}
+.cells i{aspect-ratio:1;border-radius:2px;background:var(--b-net)}
+.cells.plan i{background:var(--b-add)}
+.cells.real i{background:var(--b-oth)}
+.cells i.half{background:linear-gradient(90deg,var(--b-net) 50%,var(--soft) 50%)}
+.cells.plan i.half{background:linear-gradient(90deg,var(--b-add) 50%,var(--soft) 50%)}
+.cells.real i.half{background:linear-gradient(90deg,var(--b-oth) 50%,var(--soft) 50%)}
+
+/* 4 階梯圖＋時間尺：幾個期限各要做到多少、彼此隔多久 */
+.ms{margin-top:14px;padding:16px}
+.ms .bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;align-items:end;height:150px;border-bottom:2px solid var(--line)}
+.ms .bars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.ms .bars b{font-size:14px;margin-bottom:3px}
+.ms .bars i{display:block;background:var(--b-net);border-radius:6px 6px 0 0;min-height:4px}
+.ms .lab{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;text-align:center;font-size:12.5px;margin-top:6px}
+.ms .lab small{display:block;color:var(--muted);font-size:11.5px}
+.ruler{display:flex;margin-top:14px;font-size:11.5px;color:var(--muted);text-align:center}
+.ruler span{border-top:4px solid var(--b-add);padding-top:4px;min-width:0}
+.ruler span.wait{border-top-color:var(--mid)}
+
+/* 5 裁決列：一列一個爭點，中間的色塊是結果 */
+.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)} .chip.mid{background:var(--mid-bg);color:var(--mid)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)} .chip.out{background:var(--soft);color:var(--muted)}
+.rul{display:grid;gap:8px;margin-top:14px}
+.rul .r{display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(0,1.6fr);gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.rul .r .chip{justify-self:start}
+.rul .issue{font-size:14.5px;font-weight:700;line-height:1.4}
+.rul .issue small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.rul .why{font-size:13.5px;line-height:1.5;color:var(--muted)}
+
+/* 6 來源強度條：這篇有多少靠官方原文 */
+.srcbar{margin-top:14px;padding:14px 16px}
+.srcbar .track{display:flex;height:26px;border-radius:7px;overflow:hidden}
+.srcbar .track i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:var(--card);min-width:0;white-space:nowrap;overflow:hidden}
+.srcbar .track i.a{background:var(--ok)} .srcbar .track i.b{background:var(--acc)} .srcbar .track i.u{background:var(--tw)} .srcbar .track i.c{background:var(--mid)}
+
+@media (max-width:640px){
+  .four dl{grid-template-columns:minmax(0,1fr);gap:2px}
+  .four dd{margin-bottom:8px}
+  .hero3{grid-template-columns:minmax(0,1fr)}
+  .hero3 div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center}
+  .hero3 b{font-size:20px;line-height:1.25}
+  .steps li{font-size:10.5px}
+  .steps li b{font-size:11.5px}
+  .urow{grid-template-columns:minmax(0,1fr);gap:4px}
+  .rul .r{grid-template-columns:minmax(0,1fr);gap:4px}
+}
+
+/* 相關議題（2026-12-06）：文末延伸問題，像 Perplexity；related.md 由 assemble_page.py 放進第 6 節最後 */
+.related{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 4px;box-shadow:var(--shadow)}
+.related h3{font-size:15.5px;margin:0}
+.related h3 small{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:2px}
+.related ol{list-style:none;margin:8px 0 0;padding:0}
+.related li{position:relative;border-top:1px solid var(--line);padding:9px 56px 9px 0}
+.related li::after{content:"\5F85\89E3\6790";position:absolute;right:0;top:11px;font-size:11.5px;line-height:1.4;padding:1px 6px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.related li.done::after{content:"\2192";background:none;font-size:16px;top:8px;font-weight:700;color:var(--tw)}
+.related .rq{display:block;font-weight:600;line-height:1.5}
+.related .rw{display:block;font-size:13px;line-height:1.5;color:var(--muted);margin-top:2px}
+.related li.done a{display:block;color:inherit;text-decoration:none}
+.related li.done .rq{color:var(--tw)}
+/* 本篇追加 */
+/* 沿用共用元件，無需新增樣式。 */
+.backlink{margin:0 0 8px;font-size:14px}.backlink a{color:var(--acc);text-decoration:none}.backlink a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="backlink"><a href="../../category.html?cat=news-analysis">← 新聞解析</a></p>
+  <p class="kicker">新聞解析｜資料截至 2026-12-12 10:23（台灣時間）</p>
+  <h1>融資壓力月底升高後回落，Fed已公布恢復買短券安排</h1>
+  <div class="hero3" role="img" aria-label="最新一期準備金管理購買計畫約100億美元，期間2026年12月14日至2027年1月14日，尚未執行；11月30日SOFR減IORB為13基點；同日SRF兩場承作總流量416.68億美元">
+    <div class="num"><b>100億美元</b><span>12/14至2027/1/14 RMP計畫<br>約數，尚未執行<sup><a href="#fn5">5</a></sup></span></div>
+    <div class="num"><b>13基點</b><span>11/30 SOFR−IORB<br>同日利差，研究者推算<sup><a href="#fn8">8</a><a href="#fn9">9</a></sup></span></div>
+    <div class="num"><b>416.68億</b><span>11/30 SRF兩場美元總流量<br>承作合計，研究者推算<sup><a href="#fn11">11</a></sup></span></div>
+  </div>
+  <ol class="steps" aria-label="兩條並行政策線的時間索引：2025年12月啟動RMP，2026年8月起四期暫停，11月30日融資壓力尖峰，美國12月10日FSOC核准文件，目前新一期買券安排已公布，12月15日首場排定">
+    <li class="done"><b>啟動買券</b>2025/12</li>
+    <li class="done"><b>四期暫停</b>2026/8起</li>
+    <li class="done"><b>壓力尖峰</b>11/30</li>
+    <li class="done"><b>年報核准</b>美國12/10</li>
+    <li class="now"><b>安排公布</b>截至目前</li>
+    <li><b>首場排定</b>12/15</li>
+  </ol>
+  <p class="note">上列是時間索引：FSOC的年報與監理指引、Fed的買券是並行政策線，並非FSOC核准Fed買券的審批鏈。<sup><a href="#fn1">1</a><a href="#fn5">5</a></sup></p>
+  <div class="four">
+    <h2>先看結論</h2>
+    <dl>
+      <dt>之前已經知道的</dt><dd>RMP（準備金管理購買，用買券維持銀行準備金充裕）在2025/12啟動，2026/8起連續四期為零；機構證券本金再投資仍持續。<sup><a href="#fn5">5</a><a href="#fn6">6</a></sup></dd>
+      <dt>這次新增的</dt><dd>美國12/10，FSOC一致核准年報與非銀行指定最終指引；截至本文，紐約Fed另已列新一期約100億美元RMP。月底壓力後續回落，數字見<a href="#s3">規模與時間線</a>。<sup><a href="#fn1">1</a><a href="#fn5">5</a><a href="#fn8">8</a><a href="#fn11">11</a></sup></dd>
+      <dt>還沒定的</dt><dd>12/15首場買券尚未執行，不能把上限當成交；監理指引須等聯邦公報刊登後30天生效，確定日期尚未核得。<sup><a href="#fn1">1</a><a href="#fn7">7</a></sup></dd>
+      <dt>下一個驗證點</dt><dd>12/14台灣21:00是依常態規則換算的SOFR發布觀察點；12/15台灣22:00起看首場買券，12/17再看買券與Fed資產負債表。<span class="rj">研究者推算</span><sup><a href="#fn7">7</a><a href="#fn12">12</a><a href="#fn13">13</a></sup></dd>
+    </dl>
+  </div>
+  <nav class="jump"><a href="#s1">看正式文件改變什麼 ↓</a><a href="#s3">看壓力尖峰與回落 ↓</a><a href="#s6">看下一場操作與期限 ↓</a></nav>
+  <nav class="toc"><a href="#s1">原文寫了什麼</a><a href="#s2">標題與原文</a><a href="#s3">規模與時間線</a><a href="#s4">各方說法</a><a href="#s5">對台灣的影響</a><a href="#s6">接下來看什麼</a></nav>
+  <details class="legend-pop"><summary>ⓘ 來源等級說明</summary><ul>
+    <li><span class="lv lvA">A</span> 當事機關或公司原文，證明文件與數字確實如此記載。</li>
+    <li><span class="lv lvB">B</span> 兩個以上獨立來源一致；本文沒有此級註腳。</li>
+    <li><span class="lv lvC">C</span> 單一媒體或其他網站；同份統計的多次轉述不升級。</li>
+    <li><span class="lv lvU">單方說法</span> 當事人的政策效果主張或預測，不等於已驗證的結果。</li>
+    <li><span class="rj">研究者推算</span> 本文依原始數字計算的差額、合計、比例或時間換算。</li>
+  </ul></details>
+</header>
+
+<section id="s1">
+  <h2 class="sec">原文寫了什麼：年報與最終指引已核准，買券另有安排</h2>
+  <p class="take">台灣12/11清晨看到的年報快訊，對應美國12/10由財長貝森特主持的金融穩定監督委員會（FSOC）會議。正式通過的是2026年報與非銀行金融公司指定最終解釋指引；紐約Fed的購買計畫是另一份文件。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a><a href="#fn5">5</a></sup></p>
+  <div class="g3">
+    <div class="card gc gok"><h3>FSOC：兩份文件已核准</h3><ul>
+      <li>理事會一致核准年報與最終指引，後者取代2023年的指定指引及風險分析框架。<sup><a href="#fn1">1</a></sup></li>
+      <li>年報仍認為美國金融市場與機構在2026年展現韌性，沒有宣布金融危機。<sup><a href="#fn1">1</a></sup></li>
+    </ul></div>
+    <div class="card gc g232"><h3>紐約Fed：新一期計畫已列出</h3><ul>
+      <li>12/14至2027/1/14，約100億美元RMP與約124億美元機構證券本金再投資，分屬兩種購買目的。<sup><a href="#fn5">5</a><a href="#fn6">6</a></sup></li>
+      <li>Fed公開市場交易室依聯邦公開市場委員會（FOMC）指令操作，授權來源與FSOC文件分開。<sup><a href="#fn5">5</a><a href="#fn10">10</a></sup></li>
+    </ul></div>
+    <div class="card gc g232"><h3>後續：執行與生效還在前面</h3><ul>
+      <li>首場排12/15、12/16交割，目前只有日程與上限；完整六場見<a href="#schedule">排程表</a>。<sup><a href="#fn7">7</a></sup></li>
+      <li>指引已完成核准，須公報刊登後30天才生效；不能直接從12/10加算。<sup><a href="#fn1">1</a><a href="#fn4">4</a></sup></li>
+    </ul></div>
+  </div>
+  <details class="oq"><summary>原文：財政部12/10新聞稿，開頭核准段落</summary><q>WASHINGTON – The Financial Stability Oversight Council (Council) today voted unanimously to issue final interpretive guidance on nonbank financial company designations and approve its 2026 annual report.</q><sup><a href="#fn1">1</a></sup></details>
+
+  <h3 class="subh">四項優先事項，與分散在各章的風險要分開讀</h3>
+  <p class="take">年報列的四項優先事項是：強化融資市場韌性（包括公債集中結算與GENIUS Act落實）、資安與資訊分享、超級智慧（SI，年報用語）採用，以及防詐。這是工作重點，不能改寫成四種危機已經爆發。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></p>
+  <div class="tbl-wrap"><table class="ctbl"><thead><tr><th>主題</th><th>年報實際指出什麼</th><th>所在位置（PDF實際頁碼）</th></tr></thead><tbody>
+    <tr><td>私募信貸</td><td>次級交易少、借款人資訊有限，使及時估值與透明度較難，不是全數違約。<sup><a href="#fn2">2</a></sup></td><td>4.1.2 Corporate Credit內的4.1.2.2；第36頁</td></tr>
+    <tr><td>避險基金</td><td>高槓桿若遇停損或補繳保證金，被迫快速平倉可能放大波動。<sup><a href="#fn2">2</a></sup></td><td>4.2.2 Investment Funds內的4.2.2.1；第50至52頁</td></tr>
+    <tr><td>穩定幣與數位資產</td><td>數位資產仍有擠兌、槓桿、流動性與期限轉換、不透明及作業結構風險。<sup><a href="#fn2">2</a></sup></td><td>3.2.1融資韌性與4.1.5 Digital Assets；第16頁起、第44至45頁</td></tr>
+    <tr><td>商業不動產</td><td>資產至少100億美元銀行的非農非住宅商用不動產逾期率略降；不能把各類不動產一概寫成惡化。<sup><a href="#fn2">2</a></sup></td><td>4.2.1 Depository Institutions內文；第47頁，非獨立目錄章</td></tr>
+  </tbody></table></div>
+  <p class="note">四項優先事項依次在第3.2.1至3.2.4節，PDF第16、22、24、27頁。市場監看另涵蓋短期融資、企業與家庭信用、住宅不動產、數位資產；機構則包含存款機構、投資基金、金融市場公用事業及保險業，並非只看上表四項。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></p>
+  <details class="oq"><summary>原文：年報主席信，第7頁，融資市場段落</summary><q>Resilient funding markets are a core strategic advantage because they support capital formation, market liquidity, credit intermediation, and, accordingly, America’s long-term economic growth. Continued attention to U.S. Treasury, repo, and stablecoin markets can help ensure that financial infrastructure efficiently allocates capital while reinforcing U.S. economic leadership.</q><sup><a href="#fn2">2</a></sup></details>
+
+  <h3 class="subh">「以活動為基礎」先看跨市場風險，個別指定權仍在</h3>
+  <p class="take">新方法先跨市場監看產品、活動與做法，再評估潛在風險是否值得進一步檢視或行動；需要處理時，原則上與既有聯邦及州主管機關協作。當活動層級做法無法、或未能充分處理風險時，仍可指定個別非銀行公司，交由Fed監督並適用審慎標準。<sup><a href="#fn1">1</a><a href="#fn4">4</a></sup></p>
+  <p class="take">最終指定前，須評估公司重大財務困難的可能性、指定後適用標準，以及預期利益是否足以支持成本；另設指定前的改善出口，讓公司或其主管機關採取措施處理威脅。截至年報日期，沒有非銀行公司受第113條最終指定，也沒有公司處於第1或第2階段審查。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></p>
+  <details class="oq"><summary>原文：年報主席信第6頁，活動基礎與個別指定</summary><q>By clarifying that the Council will pursue entity-specific determinations under the Dodd-Frank Act only if a potential risk to U.S. financial stability cannot be adequately addressed through an activities-based approach, the guidance emphasizes the importance of market discipline, rather than government intervention, to address such potential risks posed by nonbank financial companies.</q><sup><a href="#fn2">2</a></sup></details>
+  <details class="oq"><summary>原文：年報第65頁，指定程序更新段落</summary><q>Under the final guidance, the Council will consider impediments to economic growth and economic security when identifying potential risks to U.S. financial stability; prioritize identifying, assessing, and addressing potential risks to U.S. financial stability through a process that begins with an activities-based approach; enhance analytical rigor by committing to performing a cost-benefit analysis before a designation decision; provide a pre-designation “off-ramp” mechanism; and undertake other changes to its procedures in an effort to promote greater transparency.</q><sup><a href="#fn2">2</a></sup></details>
+  <details class="gloss-pop"><summary>名詞速查</summary><dl>
+    <dt>Repo（附買回）</dt><dd>以證券交換現金，約定日後買回；在本文Fed操作方向，是以合格擔保品供應短期現金。<sup><a href="#fn2">2</a><a href="#fn12">12</a></sup></dd>
+    <dt>SRF（常備附買回機制）</dt><dd>Fed的隔夜附買回後備安排；本文計晨場與午後場的承作流量。<sup><a href="#fn10">10</a><a href="#fn11">11</a></sup></dd>
+    <dt>RRP（逆附買回）</dt><dd>與上述方向相反：交易對手交出現金、取得證券，之後反向交割；不能當作SRF放款。<sup><a href="#fn2">2</a><a href="#fn12">12</a></sup></dd>
+    <dt>SOFR（擔保隔夜融資利率）</dt><dd>衡量以美國公債擔保、隔夜借現金的廣泛市場成本。<sup><a href="#fn12">12</a></sup></dd>
+    <dt>IORB（準備金餘額利率）</dt><dd>Fed付給合格機構準備金餘額的利率；比較SOFR時須取同日有效值。<sup><a href="#fn9">9</a><a href="#fn10">10</a><a href="#fn12">12</a></sup></dd>
+    <dt>RMP（準備金管理購買）</dt><dd>為維持充裕準備金而買斷證券，主要買國庫券，必要時可買剩餘期限3年以下其他公債。<sup><a href="#fn6">6</a></sup></dd>
+    <dt>再投資</dt><dd>把持有機構證券收到的本金，重新配置到國庫券，與額外RMP分列。<sup><a href="#fn6">6</a></sup></dd>
+    <dt>MMF（貨幣市場基金）</dt><dd>提供投資人日常贖回，同時持有短期資產、供應短期融資的基金；資產規模是存量。<sup><a href="#fn2">2</a></sup></dd>
+  </dl></details>
+</section>
+
+<section id="s2">
+  <h2 class="sec">標題與原文差在哪：公布了安排，仍不等於完成買券</h2>
+  <p class="take">本文對照的是已取得的新浪快訊與容易產生的解讀，沒有另列未取得的台灣媒體標題。買券消息要依最新官方表更新，利率與基金規模則要保留日期、基準與統計範圍。<sup><a href="#fn5">5</a><a href="#fn14">14</a><a href="#fn15">15</a></sup></p>
+  <div class="vs">
+    <div class="vr"><div class="h">「12/11發布年報」<small>快訊日期與會議日期</small></div><div class="o">台灣12/11清晨看到消息；年報核准與會議的美國文件日期是12/10。官方未列發布時分，不從快訊倒推。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a></sup></div></div>
+    <div class="vr"><div class="h">「是否重啟買短券」<small>新浪12/11凌晨報導的問題</small></div><div class="o">這反映公布前的市場分歧；最新官方計畫已列RMP，問題已轉為是否按排程執行，不能繼續寫成尚未決定，也不能預寫成交。<sup><a href="#fn5">5</a><a href="#fn7">7</a><a href="#fn14">14</a></sup></div></div>
+    <div class="vr"><div class="h">「SOFR升高，壓力再擴大」<small>只看絕對利率容易誤判</small></div><div class="o">12/10的SOFR為4.15%，同日IORB也升到4.15%；相對利差為0，不能沿用舊基準。完整數列見<a href="#spread">利差圖與表</a>。<span class="rj">研究者推算</span><sup><a href="#fn8">8</a><a href="#fn10">10</a></sup></div></div>
+    <div class="vr"><div class="h">「活動基礎」就是不再管公司<small>監理順序與權力範圍</small></div><div class="o">優先交由跨市場活動分析及既有主管機關處理；不足時，個別公司指定仍可使用。最終指引已核准，生效條件另見<a href="#s1">原文說明</a>。<sup><a href="#fn1">1</a><a href="#fn4">4</a></sup></div></div>
+    <div class="vr"><div class="h">「穩定幣鞏固美國領導地位」<small>主席信同一句的範圍</small></div><div class="o">原句並列美國公債、Repo與穩定幣三個市場，是貝森特的政策主張；數位資產章節仍列風險，沒有保證穩定幣本金安全。<sup><a href="#fn2">2</a></sup></div></div>
+    <div class="vr"><div class="h">「貨幣基金創高，全是等待投入的現金」<small>新浪轉述ICI約8.09兆美元</small></div><div class="o">約8.09兆及「歷史新高」保留為媒體對ICI序列的C級轉述。基金本身已持有證券、提供附買回融資，不能把資產全當閒置現金；詳見<a href="#mmf">基金口徑</a>。<sup><a href="#fn2">2</a><a href="#fn15">15</a></sup></div></div>
+    <div class="vr"><div class="h">「6月8.4兆，比12月8.09兆多，所以沒有新高」<small>不同統計不能相減</small></div><div class="o">年報6月數字屬較廣範圍；ICI週報是另一序列。Crane Data也說明ICI未涵蓋部分基金，不能據兩數算資產下降或否定該序列創高。ICI官方頁已定位，但本次直接取得原頁與PDF均遭HTTP 403拒絕，沒有可引用的官方保存稿，亦未獨立檢驗完整歷史最大值。<sup><a href="#fn2">2</a><a href="#fn15">15</a><a href="#fn16">16</a></sup></div></div>
+  </div>
+</section>
+<section id="s3">
+  <h2 class="sec">規模與時間線：月底尖峰後緩和，最新買券仍是計畫</h2>
+  <p class="take">判斷短期融資壓力，要同時看借款價格相對基準的差距，以及後備操作的用量。兩項在本次月底樣本都衝高後回落，限制了「壓力不斷擴大」的說法；這也不保證往後沒有波動。<sup><a href="#fn8">8</a><a href="#fn9">9</a><a href="#fn10">10</a><a href="#fn11">11</a></sup></p>
+  <h3 class="subh" id="spread">圖一：SOFR−IORB，從13基點回到0</h3>
+  <div class="card rates" role="img" aria-label="同日SOFR減IORB利差：11月24日4基點、27日8、30日13；12月1日12、2日9、3日3、9日1、10日0；最大值13基點">
+    <div class="rr"><div class="nm">11/24</div><div class="tr"><i class="net" style="width:30.77%"></i></div><div class="v"><b>4基點</b></div></div>
+    <div class="rr"><div class="nm">11/27</div><div class="tr"><i class="net" style="width:61.54%"></i></div><div class="v"><b>8基點</b></div></div>
+    <div class="rr tw"><div class="nm">11/30</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>13基點</b></div></div>
+    <div class="rr"><div class="nm">12/1</div><div class="tr"><i class="net" style="width:92.31%"></i></div><div class="v"><b>12基點</b></div></div>
+    <div class="rr"><div class="nm">12/2</div><div class="tr"><i class="net" style="width:69.23%"></i></div><div class="v"><b>9基點</b></div></div>
+    <div class="rr"><div class="nm">12/3</div><div class="tr"><i class="net" style="width:23.08%"></i></div><div class="v"><b>3基點</b></div></div>
+    <div class="rr"><div class="nm">12/9</div><div class="tr"><i class="net" style="width:7.69%"></i></div><div class="v"><b>1基點</b></div></div>
+    <div class="rr"><div class="nm">12/10</div><div class="tr"><i class="net" style="width:0%"></i></div><div class="v"><b>0基點</b></div></div>
+  </div>
+  <p class="note">寬度＝同日利差÷本圖最大13基點×100%，顯示至小數第2位；0就是零寬度。1基點＝0.01個百分點。負值不塞進正向橫條，另保留在下表。<span class="rj">研究者推算</span><sup><a href="#fn8">8</a><a href="#fn9">9</a><a href="#fn10">10</a></sup></p>
+  <p class="take">11/30 SOFR為4.03%、IORB為3.90%，相減為13基點；12/1至12/3依序降至12、9、3基點。12/10 SOFR雖升到4.15%，但IORB同日由3.90%升至4.15%、增加25基點，所以同日利差回到0。<span class="rj">研究者推算</span><sup><a href="#fn8">8</a><a href="#fn9">9</a><a href="#fn10">10</a></sup></p>
+  <details class="gloss-pop"><summary>查看圖中日期及負利差日的同日利率</summary>
+  <div class="tbl-wrap"><table class="ptbl"><thead><tr><th>美國交易日</th><th class="num">差額（基點）</th><th class="num">SOFR</th><th class="num">當日IORB</th></tr></thead><tbody>
+    <tr><td>11/6</td><td class="num">−1</td><td class="num">3.89%</td><td class="num">3.90%</td></tr>
+    <tr><td>11/9</td><td class="num">−2</td><td class="num">3.88%</td><td class="num">3.90%</td></tr>
+    <tr><td>11/10</td><td class="num">−1</td><td class="num">3.89%</td><td class="num">3.90%</td></tr>
+    <tr><td>11/24</td><td class="num">4</td><td class="num">3.94%</td><td class="num">3.90%</td></tr>
+    <tr><td>11/27</td><td class="num">8</td><td class="num">3.98%</td><td class="num">3.90%</td></tr>
+    <tr><td>11/30</td><td class="num">13</td><td class="num">4.03%</td><td class="num">3.90%</td></tr>
+    <tr><td>12/1</td><td class="num">12</td><td class="num">4.02%</td><td class="num">3.90%</td></tr>
+    <tr><td>12/2</td><td class="num">9</td><td class="num">3.99%</td><td class="num">3.90%</td></tr>
+    <tr><td>12/3</td><td class="num">3</td><td class="num">3.93%</td><td class="num">3.90%</td></tr>
+    <tr><td>12/9</td><td class="num">1</td><td class="num">3.91%</td><td class="num">3.90%</td></tr>
+    <tr><td>12/10</td><td class="num">0</td><td class="num">4.15%</td><td class="num">4.15%</td></tr>
+  </tbody></table></div>
+  <p class="note">原始樣本共27個交易日，11/2至12/10；此表選列圖中8日及3個負利差日。差額＝（SOFR百分比−當日IORB百分比）×100。<span class="rj">研究者推算</span><sup><a href="#fn8">8</a><a href="#fn9">9</a><a href="#fn10">10</a></sup></p></details>
+  <p class="note">年報本身稱2026年融資市場整體仍有韌性，但第32頁Repo利差圖只到9/30，不含11月底尖峰；上圖另以每日官方紀錄補足。已取得SOFR最新交易日為12/10，缺少12/11數值，不能填0，也不能跨日配IORB。<sup><a href="#fn2">2</a><a href="#fn8">8</a></sup></p>
+
+  <h3 class="subh">圖二：SRF兩場承作流量，尖峰後回落到不足一格</h3>
+  <div class="card units" role="img" aria-label="一格10億美元，SRF兩場總流量：11月27日231.50億為23.15格，30日416.68億為41.668格；12月1日340.10億為34.01格，2日26.04億為2.604格，10日300萬為0.003格，11日100萬為0.001格；最後兩列不是零">
+    <div class="urow"><div class="nm">11/27<small>231.50億美元｜23.15格<br>兩場承作總流量</small></div><div class="cells real" data-n="23.15"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="urow"><div class="nm">11/30<small>416.68億美元｜41.668格<br>兩場承作總流量</small></div><div class="cells real" data-n="41.668"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="half"></i></div></div>
+    <div class="urow"><div class="nm">12/1<small>340.10億美元｜34.01格<br>兩場承作總流量</small></div><div class="cells real" data-n="34.01"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="urow"><div class="nm">12/2<small>26.04億美元｜2.604格<br>兩場承作總流量</small></div><div class="cells real" data-n="2.604"><i></i><i></i><i class="half"></i></div></div>
+    <div class="urow"><div class="nm">12/10<small>300萬美元｜0.003格<br>兩場承作總流量</small></div><div class="cells real" data-n="0.003"></div></div>
+    <div class="urow"><div class="nm">12/11<small>100萬美元｜0.001格<br>兩場承作總流量</small></div><div class="cells real" data-n="0.001"></div></div>
+  </div>
+  <p class="note">一格＝10億美元；格數＝美元金額÷10億。整數畫滿格，小數滿0.5畫半格、不足0.5不畫；12/10與12/11都不是零。灰格表示實際承作；金額與格數保留精確值。<span class="rj">研究者推算</span><sup><a href="#fn11">11</a></sup></p>
+  <p class="take">11/30晨場247.50億美元、午後169.18億，合計416.68億；12/1仍有340.10億，12/2降至26.04億，12/10為300萬，12/11晨場0、午後100萬。這些是每日兩場的總流量，不能解讀為日終未償額、獨立借款需求或借款家數。<span class="rj">研究者推算</span><sup><a href="#fn11">11</a></sup></p>
+  <p class="note">每場只採承作總額，擔保品分項不再加一次；同日兩場也可能含重複融資。12/11另有3.76億美元逆附買回（RRP），方向相反，沒有計入SRF。<sup><a href="#fn11">11</a><a href="#fn12">12</a></sup></p>
+
+  <h3 class="subh">圖三：RMP暫停四期後恢復，再投資一直另列</h3>
+  <div class="card rates" role="img" aria-label="各操作期間起日的RMP計畫及再投資，單位億美元：2025年12月12日400及144；2026年4月14日250及155；7月14日100及176；8月14日0及170；9月15日0及156；10月15日0及146；11月16日0及140；12月14日100及124。最新一期尚未執行，全部是計畫">
+    <div class="rr"><div class="nm">2025/12/12</div><div class="tr"><i class="add" style="width:100%"></i></div><div class="v"><b>RMP 400億</b><small>再投資 144億</small></div></div>
+    <div class="rr"><div class="nm">2026/4/14</div><div class="tr"><i class="add" style="width:62.5%"></i></div><div class="v"><b>RMP 250億</b><small>再投資 155億</small></div></div>
+    <div class="rr"><div class="nm">7/14</div><div class="tr"><i class="add" style="width:25%"></i></div><div class="v"><b>RMP 100億</b><small>再投資 176億</small></div></div>
+    <div class="rr"><div class="nm">8/14</div><div class="tr"><i class="add" style="width:0%"></i></div><div class="v"><b>RMP 0億</b><small>再投資 170億</small></div></div>
+    <div class="rr"><div class="nm">9/15</div><div class="tr"><i class="add" style="width:0%"></i></div><div class="v"><b>RMP 0億</b><small>再投資 156億</small></div></div>
+    <div class="rr"><div class="nm">10/15</div><div class="tr"><i class="add" style="width:0%"></i></div><div class="v"><b>RMP 0億</b><small>再投資 146億</small></div></div>
+    <div class="rr"><div class="nm">11/16</div><div class="tr"><i class="add" style="width:0%"></i></div><div class="v"><b>RMP 0億</b><small>再投資 140億</small></div></div>
+    <div class="rr"><div class="nm">12/14</div><div class="tr"><i class="add" style="width:25%"></i></div><div class="v"><b>RMP 100億</b><small>再投資 124億</small></div></div>
+    <div class="rkey"><span><i style="background:var(--b-add)"></i>橫條只畫RMP計畫，再投資另列</span></div>
+  </div>
+  <p class="note">圖以期間起日標示，金額均為約數、美元計畫額，不是自然月成交量。寬度＝RMP億美元÷400×100%；400、250、100、0億各為100%、62.5%、25%、0%。<span class="rj">研究者推算</span><sup><a href="#fn5">5</a></sup></p>
+  <p class="take">從2025/12起至2026/4月中之前，各期RMP計畫約400億美元，4/14起一期間降至250億，5/14至8/13的三期各100億；8/14起四期為零，最新12/14起又列100億。暫停的是RMP，並非停止所有國庫券購買。<sup><a href="#fn5">5</a></sup></p>
+  <p class="take">RMP目的是維持充裕準備金，不能直接等同降息或購買長債的寬鬆政策。新一期另有124億美元再投資，是機構證券到期本金的配置；兩者合計約224億，也不能全稱新增RMP。FOMC的12/8至12/9會議已經發生，不能寫成下週待決。<span class="rj">研究者推算</span><sup><a href="#fn5">5</a><a href="#fn6">6</a><a href="#fn10">10</a><a href="#fn13">13</a></sup></p>
+
+  <h3 class="subh" id="schedule">12/14是期間起日，12/15操作、12/16交割</h3>
+  <div class="tbl-wrap"><table class="ctbl"><thead><tr><th>排定操作日（美東）</th><th>購買上限（美元）</th><th>排定交割日（美東）</th><th>國庫券剩餘期限</th></tr></thead><tbody>
+    <tr><td>2026/12/15</td><td>42.00億</td><td>12/16</td><td>1至4個月</td></tr>
+    <tr><td>12/17</td><td>28.00億</td><td>12/18</td><td>4至12個月</td></tr>
+    <tr><td>12/21</td><td>41.99億</td><td>12/22</td><td>1至4個月</td></tr>
+    <tr><td>2027/1/5</td><td>28.00億</td><td>1/6</td><td>4至12個月</td></tr>
+    <tr><td>1/7</td><td>41.99億</td><td>1/8</td><td>1至4個月</td></tr>
+    <tr><td>1/12</td><td>41.99億</td><td>1/13</td><td>1至4個月</td></tr>
+  </tbody></table></div>
+  <p class="note">六場皆排美東09:00至09:20，換算台灣同日22:00至22:20，均尚未發生。上限合計223.97億美元，與全期「約224億」為約數精度差異；每場含RMP及再投資，不能逐場拆配額，也不代表一定買滿。<span class="rj">研究者推算</span><sup><a href="#fn7">7</a></sup></p>
+
+  <h3 class="subh" id="mmf">貨幣基金是已配置的資產存量，不是全數閒置現金</h3>
+  <p class="take">新浪12/11轉述ICI約8.09兆美元創高，Crane Data轉述的是截至12/9的週資料；這項總額及創高說法採C級。年報另列2026/6月基金淨資產8.4兆美元、較一年前增加13%，時點與涵蓋範圍不同，兩組數字不相減、不計成長率。<sup><a href="#fn2">2</a><a href="#fn15">15</a><a href="#fn16">16</a></sup></p>
+  <p class="take">年報同一個6月時點，基金持有美國公債3.3兆美元、公債擔保附買回1.9兆，顯示基金已透過資產配置提供融資。政府型基金可持有政府證券及其擔保附買回，也不能把「政府型」當成「全部投國庫券」。基金資產存量、SRF承作流量、RMP買斷計畫與本金再投資，不能相加成一筆「投入資金」。<sup><a href="#fn2">2</a><a href="#fn5">5</a><a href="#fn6">6</a><a href="#fn11">11</a></sup></p>
+
+  <h3 class="subh">從既有制度到下一步：日期相連，不等於因果已證實</h3>
+  <ol class="tl">
+    <li class="us"><div class="d">2025/12/12<small>美國操作期間起日</small></div><div class="e">RMP啟動本輪購買序列；各期金額見上圖，不是本次才首次啟動。<sup><a href="#fn5">5</a></sup></div></li>
+    <li class="us"><div class="d">2026/3/25</div><div class="e">FSOC提出非銀行指定指引徵求意見，5/14意見期截止。<sup><a href="#fn4">4</a></sup></div></li>
+    <li class="us"><div class="d">8/14起</div><div class="e">連續四個操作期間RMP為零，再投資持續。<sup><a href="#fn5">5</a></sup></div></li>
+    <li class="us"><div class="d">11/30</div><div class="e">本次樣本的利差與SRF流量尖峰，之後回落，詳見前兩圖。<sup><a href="#fn8">8</a><a href="#fn11">11</a></sup></div></li>
+    <li class="us"><div class="d">12/8至12/9</div><div class="e">FOMC會議已舉行；12/9公布實施說明，隔日IORB新設定生效。<sup><a href="#fn10">10</a><a href="#fn13">13</a></sup></div></li>
+    <li class="big"><div class="d">12/10<small>美國文件日期</small></div><div class="e">FSOC核准兩份文件；這是台灣12/11清晨年報快訊對應的事件。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a></sup></div></li>
+    <li class="tw"><div class="d">截至12/12<small>台灣10:23</small></div><div class="e">新一期RMP安排已可核對；官方操作表未列精確更新時分，本文不補造公告時間。<sup><a href="#fn5">5</a><a href="#fn7">7</a></sup></div></li>
+    <li class="fut"><div class="d">12/14至12/18</div><div class="e">先進入購買期間，再依上表排首兩場操作及交割；SOFR與H.4.1發布觀察點見<a href="#s6">第6節檢核表</a>。<sup><a href="#fn5">5</a><a href="#fn7">7</a><a href="#fn12">12</a><a href="#fn13">13</a></sup></div></li>
+    <li class="fut"><div class="d">12/30、12/31</div><div class="e">先看已排定的FOMC紀錄，再到公債現券集中結算期限；兩者是不同程序。<sup><a href="#fn2">2</a><a href="#fn13">13</a></sup></div></li>
+    <li class="fut"><div class="d">2027/1/14<br>2027/6/30</div><div class="e">前者是本期購買期間結束，後者是公債附買回集中結算期限；不是共同的完成率門檻。<sup><a href="#fn2">2</a><a href="#fn5">5</a></sup></div></li>
+    <li class="fut"><div class="d">生效日未定</div><div class="e">最終指引仍依公報刊登後30天的條件確認。<sup><a href="#fn1">1</a><a href="#fn4">4</a></sup></div></li>
+  </ol>
+  <p class="note">美東12月與台灣相差13小時；只有日期的美國文件保留原日期，不自行補時分。官方未量化本次壓力各項成因的貢獻，不能僅憑時間先後就全歸因於財政部現金或短券供給，也不能寫成FSOC促成Fed買券。<sup><a href="#fn1">1</a><a href="#fn5">5</a><a href="#fn10">10</a></sup></p>
+</section>
+<section id="s4">
+  <h2 class="sec">各方說法：官方安排已明朗，公布前市場確有分歧</h2>
+  <p class="take">政策文件能確認機關的立場與操作安排；策略師的話則只能回顧當時為何意見不同。不能因為後來公布RMP，就把公布前的市場改寫成已有共識。<sup><a href="#fn1">1</a><a href="#fn5">5</a><a href="#fn14">14</a></sup></p>
+  <div class="cl">
+    <div class="card cc"><div class="top"><span class="lv lvA">A 原文</span><span class="lv lvU">政策效果為單方主張</span></div><p><b>貝森特／FSOC：</b>把融資韌性與資本形成、資金中介及長期成長連在一起；監理上恢復2019年活動基礎方法的主要要素。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></p><p class="chk">核對：原文見第1節收合引文；文件確有此主張，不代表本文已量化它的經濟成果。</p></div>
+    <div class="card cc"><div class="top"><span class="lv lvA">A 操作安排</span></div><p><b>紐約Fed公開市場交易室：</b>月度RMP依準備金供需推估、當前與預期貨幣市場情況調整，沒有固定路徑。<sup><a href="#fn5">5</a><a href="#fn6">6</a></sup></p><p class="chk">核對：新一期金額及六場排程均已公布，但沒有把100億美元承諾為後續每期固定額。<sup><a href="#fn5">5</a><a href="#fn7">7</a></sup></p></div>
+    <div class="card cc"><div class="top"><span class="lv lvC">C 公布前轉述</span></div><p><b>巴克萊策略師Sam Earl：</b>新浪轉述他認為融資吃緊跡象強化恢復RMP的理由。<sup><a href="#fn14">14</a></sup></p><p class="chk">未取得本人原始研究，只保留這項立場，不採用未來金額或時點預測。</p></div>
+    <div class="card cc"><div class="top"><span class="lv lvC">C 公布前轉述</span></div><p><b>RBC Capital Markets美國利率策略主管Blake Gwinn：</b>新浪轉述他質疑市場把重啟視為確定，並認為鼓勵使用SRF與重啟買券的訊息須一致。<sup><a href="#fn14">14</a></sup></p><p class="chk">未取得本人訪談原稿；這是公布前的政策溝通疑慮，不能改寫為反對已公布日程。</p></div>
+  </div>
+</section>
+
+<section id="s5">
+  <h2 class="sec">對台灣的影響：可檢視美元資金與作業韌性，尚無損失估計</h2>
+  <p class="take">年報談跨境美元融資、擔保品流動與資金依賴，但沒有提供本題台灣融資成本、損失或個別曝險的可用數字。以下是本文依年報主題整理的政策觀察範圍，不能說美國已對台灣金融業新增要求。<sup><a href="#fn2">2</a></sup></p>
+  <div class="tbl-wrap"><table class="ctbl"><thead><tr><th>業別</th><th>本文整理的觀察範圍</th><th>目前能說到哪裡</th></tr></thead><tbody>
+    <tr><td>銀行</td><td>美元現金流、附買回續作、合格擔保品與跨時區調度。</td><td>可對照資金鏈條，沒有台灣借款成本增加多少的估計。<sup><a href="#fn2">2</a></sup></td></tr>
+    <tr><td>保險</td><td>美元資產負債、流動性及與私募信貸相連的估值與融資管道。</td><td>沒有本題造成台灣保險業損失的數字。<sup><a href="#fn2">2</a></sup></td></tr>
+    <tr><td>資產管理</td><td>基金贖回速度、資產變現能力、Repo對手方與保證金。</td><td>不能用美國基金總額推台灣基金曝險或贖回量。<sup><a href="#fn2">2</a></sup></td></tr>
+    <tr><td>支付業</td><td>穩定幣儲備與贖回、資安、第三方服務及防詐制度。</td><td>美國制度是否適用，仍須看實際交易及機構身分。<sup><a href="#fn2">2</a></sup></td></tr>
+  </tbody></table></div>
+  <p class="note">保險私募信貸與債務上限空間已有本站前文，主題連結見註腳。<sup><a href="#fn17">17</a></sup>債限空間是可借款的法律空間，財政部一般帳戶（TGA）是現金餘額，銀行準備金又是另一項目；不能把三者或貨幣基金資產併成一筆可用資金。本文沒有本次壓力的官方歸因分解，也沒有台灣占SRF承作的比例。<sup><a href="#fn2">2</a><a href="#fn11">11</a><a href="#fn17">17</a></sup></p>
+</section>
+
+<section id="s6">
+  <h2 class="sec">接下來看什麼：用實際結果更新計畫，用正式文件確認期限</h2>
+  <p class="take">短期先看利差是否再擴大、買券是否按排程執行；制度面則等正式文件確認生效與集中結算範圍。以下均是觀察點或已排定程序，尚未取得結果。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn7">7</a><a href="#fn13">13</a></sup></p>
+  <div class="nx">
+    <div class="nr"><div class="d">12/14<br>台灣21:00左右</div><div class="t"><b>SOFR常態發布觀察點：</b>由每營業日美東約08:00換算，等待12/11交易日數值，不保證此時一定取得。若同日利差持續擴大、SRF又反覆高用量，才須修正「月底尖峰後緩和」的判斷；不設單日危機門檻。<span class="rj">研究者推算</span><sup><a href="#fn8">8</a><a href="#fn12">12</a></sup></div></div>
+    <div class="nr"><div class="d">12/15<br>台灣22:00至22:20</div><div class="t"><b>首場買券結果：</b>以實際得標量更新上限，並核對12/16交割；低於上限不等於未執行，若延期或取消則更新執行狀態。<span class="rj">研究者推算</span><sup><a href="#fn7">7</a></sup></div></div>
+    <div class="nr"><div class="d">12/17<br>台灣22:00至22:20</div><div class="t"><b>第二場買券結果：</b>核對12/18交割，用實際承作取代計畫，不能把當場上限全分給RMP或再投資。<span class="rj">研究者推算</span><sup><a href="#fn7">7</a></sup></div></div>
+    <div class="nr"><div class="d">12/17美東16:30<br>台灣12/18 05:30</div><div class="t"><b>H.4.1準備金與持有證券：</b>看負債端與證券持有量是否支持原先判斷。若準備金與融資指標不同向，需連同TGA等變動檢視，不能用買券額直接當準備金增額；週資料也不是全期執行結果。<span class="rj">研究者推算</span><sup><a href="#fn6">6</a><a href="#fn13">13</a></sup></div></div>
+    <div class="nr"><div class="d">12/30美東14:00<br>台灣12/31 03:00</div><div class="t"><b>12/8至12/9 FOMC會議紀錄：</b>取得後再核對充裕準備金與操作授權的討論；若文件增加限制或說明，再調整解讀，現在不預寫內容。<span class="rj">研究者推算</span><sup><a href="#fn13">13</a></sup></div></div>
+    <div class="nr"><div class="d">12/31<br>美國制度日期</div><div class="t"><b>公債現券集中結算期限：</b>以年報列出的現行期限為準；只有取得正式延期、豁免或實施範圍文件，才改寫期限與適用內容，不能把期限當成已完成。<sup><a href="#fn2">2</a></sup></div></div>
+    <div class="nr"><div class="d">2027/1/14<br>本期結束</div><div class="t"><b>本期逐場結果：</b>最後排定操作為1/12、交割1/13；以實際結果合計核對執行量，不能直接把全期約數當成交或新增RMP。<sup><a href="#fn5">5</a><a href="#fn7">7</a></sup></div></div>
+    <div class="nr"><div class="d">2027/6/30<br>美國制度日期</div><div class="t"><b>公債附買回集中結算期限：</b>與現券期限分開追蹤；若正式文件調整日期或範圍，再修正判斷。本文未取得公告以外的豁免新規。<sup><a href="#fn2">2</a></sup></div></div>
+    <div class="nr"><div class="d u">公報刊登後30天<br>確定日期未定</div><div class="t"><b>非銀行指定最終指引：</b>取得刊登日期才換算生效日；核准程序已完成，不是再等一次意見徵詢。<sup><a href="#fn1">1</a><a href="#fn4">4</a></sup></div></div>
+    <div class="nr"><div class="d u">每月約第9個營業日<br>下次確切日期未列</div><div class="t"><b>下一期購買計畫：</b>這是一般公布程序；若RMP維持、調整或回到零，依新期間改寫金額，不把本期100億外推。<sup><a href="#fn5">5</a><a href="#fn6">6</a></sup></div></div>
+  </div>
+  <div class="miss"><h3>這篇沒涵蓋的</h3><ul>
+    <li>ICI可引用的官方保存稿，以及完整歷史序列的最高值檢驗；創高仍是C級轉述。<sup><a href="#fn15">15</a><a href="#fn16">16</a></sup></li>
+    <li>RMP最新安排精確公告時分，以及尚未執行的逐場結果。<sup><a href="#fn5">5</a><a href="#fn7">7</a></sup></li>
+    <li>最終指引的確定公報刊登日與生效日。<sup><a href="#fn1">1</a><a href="#fn4">4</a></sup></li>
+    <li>台灣融資成本、相關損失與個別曝險的量化資料；沒有數字不等於零。<sup><a href="#fn2">2</a></sup></li>
+    <li>12/11交易日SOFR；目前最新取得值仍是12/10，不能補成0或跨日計算利差。<sup><a href="#fn8">8</a></sup></li>
+  </ul></div>
+
+  <div class="related">
+    <h3>相關議題<small>這篇沒展開、值得再追的問題；之後做成解析會在這裡加連結</small></h3>
+    <ol>
+      <li><span class="rq">財政部現金餘額變動，與月底附買回用量有多大關聯？</span><span class="rw">補上財政現金與銀行準備金之間的實際連動。</span></li>
+      <li><span class="rq">貨幣基金政府型占比增加，資金究竟投向短券還是附買回？</span><span class="rw">判斷基金擴大是否同時補足交易商的融資需求。</span></li>
+      <li><span class="rq">避險基金槓桿集中度，與附買回融資集中度是否一致？</span><span class="rw">判斷少數大型基金的平倉是否有較強傳導管道。</span></li>
+      <li><span class="rq">保險業私募信貸曝險，哪些部分與短期融資市場相連？</span><span class="rw">補上保險業前文與本篇融資韌性之間的連結。</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="sources">
+  <h2 class="sec">來源與核對</h2>
+  <p class="trial"><b>這篇怎麼寫的：</b>本文以財政部與Fed原始文件核對核准程序、利率與操作安排，利差和承作合計另列推算。市場立場與ICI數字只做具名短述，來源缺口保留；計畫、實際流量、資產存量及政策效果主張分開呈現。</p>
+  <div class="card srcbar" role="img" aria-label="文末註腳17則：A當事機關原文13則，占76.47%；C媒體與其他網站4則，占23.53%；B與單方說法獨立註腳各0則">
+    <div class="track"><i class="a" style="width:76.47%">官方原文 13</i><i class="c" style="width:23.53%">其他來源 4</i></div>
+    <div class="keyl"><span><i style="background:var(--ok)"></i>A：13則，官方政策主張仍不等於效果已實現。</span><span><i style="background:var(--mid)"></i>C：4則，包括市場報導、ICI轉述與本站主題連結。</span></div>
+  </div>
+  <p class="note">比例按下列17個註腳項目計算，每項計一次，同級相關文件合列者仍算一項；13÷17與4÷17，顯示至小數第2位。來源等級表示可核對程度，不是政策成功機率。<span class="rj">研究者推算</span></p>
+  <div class="stats"><div class="stat"><b>4組／5句</b><span>收合原文，逐字核對</span></div><div class="stat"><b>17則</b><span>註腳項目：13 A、4 C</span></div><div class="stat"><b>3張</b><span>融資與買券主圖</span></div></div>
+  <div class="card fn"><ol>
+    <li id="fn1"><span class="lv lvA">A</span>美國財政部，Financial Stability Oversight Council Issues Guidance on Nonbank Financial Company Designations and Releases 2026 Annual Report，2026-12-10。核准、四項優先事項、指定程序及生效條件。<a href="https://home.treasury.gov/news/press-releases/sb0710/">財政部新聞稿</a>。</li>
+    <li id="fn2"><span class="lv lvA">A</span>FSOC，2026 Annual Report，2026-12-10核准。本文頁碼為PDF實際頁碼：第4頁核准、第5至7頁主席信、第16／22／24／27頁優先事項、第19與57頁結算期限、第30至33頁短期融資與基金、第36頁私募信貸、第44至47頁數位資產與銀行信用、第50至52頁避險基金、第61至63頁保險、第65頁指定程序。<a href="https://home.treasury.gov/system/files/261/FSOC2026AnnualReport.pdf">年報全文</a>。</li>
+    <li id="fn3"><span class="lv lvA">A</span>美國財政部，Readout: Financial Stability Oversight Council Meeting on December 10, 2026，2026-12-10，第1至2頁。<a href="https://home.treasury.gov/system/files/261/FSOC_20261210_Readout.pdf">會議摘要</a>。</li>
+    <li id="fn4"><span class="lv lvA">A</span>FSOC，Authority to Require Supervision and Regulation of Certain Nonbank Financial Companies，最終解釋指引，2026-12-10核准；第1頁生效條件、第4頁提案及意見程序、第15至17頁活動基礎兩步驟與主管機關協作。<a href="https://home.treasury.gov/system/files/261/2026-Interpretive-Guidance-Regarding-Authority-to-Require-Supervision-and-Regulation-of-Certain-Nonbank-Financial-Companies.pdf">最終指引</a>。</li>
+    <li id="fn5"><span class="lv lvA">A</span>紐約Fed，Treasury Securities Operational Details，資料截至2026-12-12台灣10:23。含2025/12起各操作期間RMP與再投資計畫，最新為2026/12/14至2027/1/14；頁面未列精確更新時分。<a href="https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/treasury-securities/treasury-securities-operational-details">操作計畫表</a>。</li>
+    <li id="fn6"><span class="lv lvA">A</span>紐約Fed，FAQs: Reserve Management Purchases and Reinvestment Purchases，資料截至2026-12-12。RMP目的、購買標的、機構證券本金再投資、月度公布及H.4.1持有量說明。<a href="https://www.newyorkfed.org/markets/reserve-management-reinvestment-purchases-faq">購買問答</a>。</li>
+    <li id="fn7"><span class="lv lvA">A</span>紐約Fed，Treasury Securities Current Schedule，資料截至2026-12-12；2026/12/14至2027/1/14期間六場排程，結果均待發布。<a href="https://www.newyorkfed.org/medialibrary/media/markets/treasury-securities-schedule/current-schedule.csv">官方逐場日程</a>。操作與交割日分列，上限不是成交量。</li>
+    <li id="fn8"><span class="lv lvA">A</span>紐約Fed，SOFR官方每日紀錄，查詢範圍2026/11/2至12/11，實際已發布27個交易日至12/10；最新五筆亦截至12/10。<a href="https://markets.newyorkfed.org/api/rates/secured/sofr/search.json?startDate=2026-11-02&amp;endDate=2026-12-11">期間紀錄</a>、<a href="https://markets.newyorkfed.org/api/rates/secured/sofr/last/5.json">最新五筆</a>。利差為本文配對當日IORB推算。</li>
+    <li id="fn9"><span class="lv lvA">A</span>Fed，Implementation Note issued October 28, 2026，2026-10-28；IORB 3.90%於10/29起有效。<a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a1.htm">前期實施說明</a>。</li>
+    <li id="fn10"><span class="lv lvA">A</span>Fed，Implementation Note issued December 9, 2026，2026-12-09；12/10起IORB 4.15%、常備附買回4.25%，並列準備金管理及再投資指令。<a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a1.htm">最新實施說明</a>。</li>
+    <li id="fn11"><span class="lv lvA">A</span>紐約Fed，Repo及Reverse Repo官方逐場結果，2026/11/2至12/11。本文只取Repo、Full Allotment、Overnight的晨午56場，合為28日總流量；同場擔保品分項不重複加計，RRP另排除。<a href="https://markets.newyorkfed.org/api/rp/results/search.json?startDate=2026-11-02&amp;endDate=2026-12-11">逐場結果</a>。</li>
+    <li id="fn12"><span class="lv lvA">A</span>紐約Fed及Fed，利率與操作定義頁，資料截至2026-12-12。SOFR為公債擔保隔夜成本、每營業日約美東08:00發布；IORB定義與有效值另分辨。<a href="https://www.newyorkfed.org/markets/reference-rates/sofr">SOFR定義與發布方式</a>、<a href="https://www.newyorkfed.org/markets/desk-operations/repo">Repo操作頁</a>、<a href="https://www.federalreserve.gov/monetarypolicy/reserve-balances.htm">IORB定義</a>。Repo與RRP方向另參年報名詞表。</li>
+    <li id="fn13"><span class="lv lvA">A</span>Fed，December 2026 Calendar，資料截至2026-12-12；12/8至9會議、12/17美東16:30 H.4.1及12/30美東14:00會議紀錄。<a href="https://www.federalreserve.gov/newsevents/2026-December.htm">官方12月日曆</a>。</li>
+    <li id="fn14"><span class="lv lvC">C</span>新浪財經，〈美國融資市場壓力重現，華爾街對聯準會是否重啟國庫券購買看法不一〉，2026-12-11 00:35。僅短述Sam Earl與Blake Gwinn公布前的立場，未取得本人研究或訪談原稿。<a href="https://finance.sina.com.cn/stock/usstock/c/2026-12-11/doc-inkcspqi6594606.shtml">市場分歧報導</a>。</li>
+    <li id="fn15"><span class="lv lvC">C</span>新浪財經，ICI貨幣基金約8.09兆美元創高快訊，2026-12-11 04:34。<a href="https://finance.sina.cn/7x24/2026-12-11/detail-inkcsyct3469737.d.html">快訊原頁</a>。ICI官方週報頁及列印PDF雖已定位，直接取得均遭HTTP 403；本文未取得可引用的官方保存稿，也未獨立核驗全歷史新高。</li>
+    <li id="fn16"><span class="lv lvC">C</span>Crane Data，ICI: Money Funds Hit Another Record，頁面日期2026-12-11；轉述截至12/9的ICI週報，並說明ICI未含其追蹤的部分基金。<a href="https://k8.cranedata.com/archives/all-articles/11639/">ICI統計轉述與範圍說明</a>。與上一則同源，不升B，亦未混入該站自有資產序列。</li>
+    <li id="fn17"><span class="lv lvC">C</span>本站2026-12-10兩篇前文，僅供主題銜接：<a href="../2026-12-10_apollo-insurer-failures-private-credit/">保險業私募信貸</a>、<a href="../2026-12-10_us-debt-ceiling-headroom/">美國債務上限空間</a>。本文未另引用兩篇數據，不把債限空間與TGA現金合併。</li>
+  </ol></div>
+  <p class="foot">日期以原文件時區為準，未發生的操作與程序保留排定或條件；推算數字以文中口徑為準，後續官方更新可能改變判斷。這頁是資訊整理，不是投資建議。</p>
+</section>
+
+</div>
+</body>
+</html>

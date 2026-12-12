@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>OpenAI 上市與營收</title>
+<style>
+:root{
+  --bg:#f5f6f8; --card:#ffffff; --ink:#1b2230; --muted:#5a6577; --line:#dfe3ea; --soft:#eef1f5;
+  --acc:#1a5fd0; --acc-bg:#e1ecfd;
+  --tw:#c2410c; --tw-bg:#fdecdb;
+  --ok:#14804a; --ok-bg:#dcf3e6;
+  --mid:#a86b00; --mid-bg:#fbefd4;
+  --bad:#c0392b; --bad-bg:#fbe3df;
+  --b-net:#1a5fd0; --b-add:#8fb3ef; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#1a5fd0; --s-new:#c2410c;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+    --acc:#86b4ff; --acc-bg:#172a4b;
+    --tw:#ffa06b; --tw-bg:#3e2815;
+    --ok:#4cc586; --ok-bg:#12341f;
+    --mid:#e8ab3c; --mid-bg:#3a2c0c;
+    --bad:#ff7b6e; --bad-bg:#3d1a16;
+    --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+    --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+  --acc:#86b4ff; --acc-bg:#172a4b;
+  --tw:#ffa06b; --tw-bg:#3e2815;
+  --ok:#4cc586; --ok-bg:#12341f;
+  --mid:#e8ab3c; --mid-bg:#3a2c0c;
+  --bad:#ff7b6e; --bad-bg:#3d1a16;
+  --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;overflow-wrap:anywhere}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 64px}
+h1,h2,h3,h4,p{margin:0}
+sup{font-size:.7em;line-height:0}
+sup a{color:var(--acc);text-decoration:none;padding:0 1px}
+sup a + a::before{content:",";color:var(--muted);padding-right:1px}
+.kicker{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.03em}
+h1{font-size:clamp(23px,3.3vw,33px);line-height:1.32;margin-top:4px}
+.trial{margin-top:12px;font-size:14px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
+.trial b{color:var(--ink)}
+.three{margin-top:16px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.three h2{font-size:17px}
+.three ol{margin:8px 0 0;padding-left:1.4em;display:grid;gap:8px;font-size:16px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:14px;align-items:center;font-size:13px;color:var(--muted)}
+.lv{display:inline-flex;align-items:center;font-size:12px;font-weight:700;border-radius:6px;padding:0 7px;line-height:1.7;white-space:nowrap}
+.lvA{color:var(--ok);background:var(--ok-bg)}
+.lvB{color:var(--acc);background:var(--acc-bg)}
+.lvC{color:var(--mid);background:var(--mid-bg)}
+.lvU{color:var(--tw);background:var(--tw-bg)}
+.rj{background:var(--mid-bg);border-radius:4px;padding:0 4px;font-size:.92em;white-space:nowrap}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.toc a{font-size:13.5px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:3px 11px}
+
+section{margin-top:42px}
+h2.sec{font-size:clamp(20px,2.4vw,24px);line-height:1.35}
+.take{margin-top:8px;font-size:16px;max-width:54em}
+.note{margin-top:10px;font-size:13.5px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+
+/* 進度 */
+.ladder{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.ladder li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 10px 12px;font-size:13px;line-height:1.5}
+.ladder li b{display:block;font-size:14.5px;line-height:1.35;margin-bottom:3px}
+.ladder li span{color:var(--muted)}
+.ladder li.done{border-top:5px solid var(--ok)}
+.ladder li.now{border:2px solid var(--tw);border-top-width:5px;background:var(--tw-bg)}
+.ladder li.now::before{content:"現在在這";position:absolute;top:-13px;left:8px;background:var(--tw);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:0 8px;line-height:1.8}
+.ladder li.next{border-top:5px dashed var(--line)}
+
+/* 稅率比較 */
+.rates{margin-top:16px;padding:14px 16px}
+.rr{display:grid;grid-template-columns:92px minmax(0,1fr) 128px;gap:10px;align-items:center;padding:4px 0}
+.rr .nm{font-size:14.5px;font-weight:700;text-align:right}
+.rr.tw .nm{color:var(--tw)}
+.rr .tr{position:relative;height:24px;background:var(--soft);border-radius:6px;overflow:hidden}
+.rr .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.rr .tr i.net{background:var(--b-net)}
+.rr .tr i.add{background:var(--b-add)}
+.rr .tr i.oth{background:var(--b-oth)}
+.rr.tw .tr{outline:2px solid var(--tw);outline-offset:1px}
+.rr .v{font-size:14px;line-height:1.35}
+.rr .v b{font-size:15.5px}
+.rr .v small{display:block;color:var(--muted);font-size:12px}
+.rkey{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13.5px}
+.rkey span{display:inline-flex;align-items:center;gap:6px}
+.rkey i{width:14px;height:12px;border-radius:3px;display:inline-block}
+
+/* 不疊加的算法 */
+.stk{margin-top:16px;padding:14px 16px;display:grid;gap:10px}
+.sr{display:grid;grid-template-columns:150px minmax(0,1fr) 58px;gap:10px;align-items:center}
+.sr .nm{font-size:14px;line-height:1.4;font-weight:700}
+.sr .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.sr .bar{display:flex;height:30px;border-radius:6px;overflow:hidden;background:var(--soft)}
+.sr .bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;min-width:0}
+.sr .bar .mfn{background:var(--s-mfn)}
+.sr .bar .old{background:var(--s-old)}
+.sr .bar .new{background:var(--s-new)}
+.sr .tot{font-size:18px;font-weight:800;text-align:right}
+
+/* 時間線 */
+.tl{list-style:none;margin:16px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:131px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl li{position:relative;display:grid;grid-template-columns:118px minmax(0,1fr);gap:28px;padding:6px 0}
+.tl li::before{content:"";position:absolute;left:126px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--muted)}
+.tl li.us::before{border-color:var(--acc);background:var(--acc)}
+.tl li.tw::before{border-color:var(--tw);background:var(--tw)}
+.tl li.fut::before{border-style:dashed;background:var(--card)}
+.tl li.big::before{width:16px;height:16px;left:124px;top:12px;border-color:var(--tw);background:var(--tw);box-shadow:0 0 0 4px var(--tw-bg)}
+.tl .d{font-size:14px;font-weight:700;text-align:right;line-height:1.5;padding-top:4px}
+.tl .d small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.tl .e{font-size:15px;line-height:1.6;padding-top:3px}
+.tl .e .lv{margin-left:6px;vertical-align:1px}
+
+/* 豁免三欄 */
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.gc{padding:14px 16px;border-top:5px solid var(--c)}
+.gc h3{font-size:16px;color:var(--c);line-height:1.4}
+.gc p.sub{font-size:13px;color:var(--muted);margin-top:2px}
+.gc ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.gc li{font-size:14px;line-height:1.55;padding-left:12px;border-left:3px solid var(--line)}
+.gc li small{color:var(--muted)}
+.gok{--c:var(--ok)} .g232{--c:var(--acc)} .gno{--c:var(--bad)}
+.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.cnt div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.cnt b{display:block;font-size:22px;line-height:1.2}
+.cnt span{font-size:13px;color:var(--muted)}
+
+/* 標題對原文 */
+.vs{display:grid;gap:10px;margin-top:16px}
+.vr{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+.vr .h{background:var(--soft);padding:12px 14px;font-size:15px;font-weight:700;line-height:1.5}
+.vr .h small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.vr .o{padding:12px 16px;font-size:14.5px;line-height:1.65}
+.vr .o small{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+.vr .o q{font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;color:var(--muted);quotes:"“" "”"}
+
+/* 官方說法 */
+.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.cc{padding:12px 16px}
+.cc .top{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.cc p{font-size:14.5px;line-height:1.65}
+.cc p.chk{font-size:13px;color:var(--muted);margin-top:6px}
+
+/* 接下來 */
+.nx{display:grid;gap:8px;margin-top:16px}
+.nr{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.nr .d{font-weight:700;font-size:14.5px}
+.nr .d.u{color:var(--muted)}
+.nr .t{font-size:14.5px;line-height:1.6}
+.miss{margin-top:16px;background:var(--soft);border:1px dashed var(--muted);border-radius:12px;padding:12px 16px}
+.miss h3{font-size:15.5px}
+.miss ul{margin:6px 0 0;padding-left:1.2em;font-size:14.5px;display:grid;gap:4px}
+
+/* 來源 */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.stat b{display:block;font-size:clamp(19px,5vw,23px);line-height:1.25;white-space:nowrap}
+.stat span{display:block;font-size:13px;color:var(--muted)}
+.fn{margin-top:16px;padding:12px 16px}
+.fn ol{margin:0;padding-left:1.8em;display:grid;gap:7px;font-size:13.5px;line-height:1.6}
+.fn li .lv{margin-right:4px}
+.fn a{color:var(--acc);word-break:break-all}
+.foot{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.7}
+
+/* 新增：先搞懂背景與 17 項產品舉例 */
+.subh{margin-top:22px;font-size:16.5px;line-height:1.4}
+.bg-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.bgc{padding:14px 16px;display:grid;gap:8px;align-content:start}
+.bgc h3{font-size:16px;line-height:1.4}
+.bgc p{font-size:14.5px;line-height:1.65}
+.bgc ul{margin:0;padding-left:1.2em;display:grid;gap:5px;font-size:14px;line-height:1.55}
+.myth{margin-top:14px;background:var(--tw-bg);border:1px solid var(--tw);border-radius:12px;padding:12px 16px;font-size:14.5px;line-height:1.65}
+.myth h3{font-size:15.5px;color:var(--tw);margin-bottom:4px}
+.myth ul{margin:4px 0 0;padding-left:1.25em;display:grid;gap:5px}
+
+.tbl-wrap{margin-top:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.ctbl,.ptbl{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.55}
+.ctbl{min-width:540px}
+.ptbl{min-width:760px}
+.ctbl th,.ctbl td,.ptbl th,.ptbl td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ctbl thead th,.ptbl thead th{background:var(--soft);font-size:13px;font-weight:700;white-space:nowrap}
+.ctbl tbody tr:last-child td,.ptbl tbody tr:last-child td{border-bottom:none}
+.ptbl th.num,.ptbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ptbl td.num b{font-size:14.5px}
+.ptbl tr.grp td{background:var(--soft);font-weight:700;font-size:13.5px;color:var(--ink);padding:7px 11px}
+.ptbl .code{display:block;font-size:12px;color:var(--muted);font-family:Consolas,"Cascadia Mono",monospace}
+.ptbl .subv{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
+.ptbl .hi{color:var(--tw)}
+.ptbl .ok{color:var(--ok)}
+.ptbl .bad{color:var(--bad)}
+
+.chain{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.chain li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;box-shadow:var(--shadow)}
+.chain li .step{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.chain li .num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;flex-shrink:0}
+.chain li.now-step{border:2px solid var(--tw);background:var(--tw-bg)}
+.chain li.now-step .num{background:var(--tw)}
+.chain li b{display:block;font-size:15px;line-height:1.4;margin-bottom:4px}
+.chain li .src{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:12px;color:var(--muted)}
+
+.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.gloss div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.6}
+.gloss b{display:block;font-size:14.5px;margin-bottom:2px}
+
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.fc{padding:12px 14px;border-top:4px solid var(--c)}
+.fc h3{font-size:15px;color:var(--c);line-height:1.35}
+.fc p{font-size:13.5px;line-height:1.6;margin-top:5px}
+.fc .eq{margin-top:6px;background:var(--soft);border-radius:8px;padding:6px 9px;font-size:13px;font-weight:700}
+.f-now{--c:var(--s-old)} .f-prop{--c:var(--tw)} .f-alt{--c:var(--bad)}
+
+.assume{margin-top:14px;background:var(--mid-bg);border:1px dashed var(--mid);border-radius:12px;padding:11px 15px;font-size:14px;line-height:1.65}
+.assume b{color:var(--ink)}
+
+.pchart{margin-top:16px;padding:14px 16px;display:grid;gap:14px}
+.pr{display:grid;grid-template-columns:168px minmax(0,1fr);gap:12px;align-items:center}
+.pr .pn{font-size:14px;font-weight:700;line-height:1.4}
+.pr .pn small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.pr .bars{display:grid;gap:5px}
+.pr .br{display:grid;grid-template-columns:56px minmax(0,1fr) 48px;gap:8px;align-items:center;font-size:12.5px}
+.pr .br .lb{color:var(--muted);text-align:right;white-space:nowrap}
+.pr .br .tr{height:16px;background:var(--soft);border-radius:5px;overflow:hidden;position:relative}
+.pr .br .tr i{display:block;height:100%;border-radius:5px}
+.pr .br .tr i.c-now{background:var(--s-old)}
+.pr .br .tr i.c-prop{background:var(--s-new)}
+.pr .br .tr i.c-alt{background:var(--bad)}
+.pr .br .tr i.c-zero{background:var(--ok);min-width:4px}
+.pr .br .val{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll-hint{font-size:12.5px;color:var(--muted);margin-top:12px}
+
+@media (max-width:900px){
+  .ladder{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}
+  .g3,.cnt,.bg-cards,.chain,.f3{grid-template-columns:minmax(0,1fr)}
+  .cl,.gloss{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .ladder{grid-template-columns:minmax(0,1fr);row-gap:14px}
+  .ladder li.now{margin-top:6px}
+  .rr{grid-template-columns:64px minmax(0,1fr) 96px;gap:8px}
+  .rr .nm{font-size:13.5px}
+  .rr .v{font-size:13px}
+  .sr{grid-template-columns:minmax(0,1fr) 52px;row-gap:4px}
+  .sr .nm{grid-column:1 / -1}
+  .pr{grid-template-columns:minmax(0,1fr);gap:6px}
+  .pr .br{grid-template-columns:50px minmax(0,1fr) 46px;gap:6px}
+  .tl::before{left:7px}
+  .tl li{grid-template-columns:minmax(0,1fr);gap:2px;padding:6px 0 6px 28px}
+  .tl li::before{left:2px}
+  .tl li.big::before{left:0}
+  .tl .d{text-align:left}
+  .vr{grid-template-columns:minmax(0,1fr)}
+  .nr{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+/* ===== 共用追加樣式（301 那篇沒有、之後每篇都用）。init_template.py 會把這個檔併進 template\head.html ===== */
+
+/* 長引文自己一行 */
+.qline{display:block;margin-top:6px;font-family:Consolas,"Cascadia Mono",monospace;font-size:12.5px;line-height:1.6;color:var(--muted);quotes:"\201c" "\201d"}
+
+/* --- v2 結構：首屏四問、跳轉按鈕、收合的來源等級／名詞速查／原文 --- */
+.four{margin-top:14px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.four h2{font-size:17px}
+.four dl{margin:8px 0 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 12px}
+.four dt{font-size:13.5px;font-weight:800;color:var(--acc);padding-top:1px}
+.four dd{margin:0;font-size:15.5px;line-height:1.65}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.jump a{flex:1 1 220px;display:block;text-decoration:none;font-size:14.5px;font-weight:700;color:var(--acc);background:var(--acc-bg);border:1px solid var(--acc);border-radius:10px;padding:9px 12px}
+.legend-pop,.gloss-pop{margin-top:12px;font-size:13.5px}
+.legend-pop summary,.gloss-pop summary{cursor:pointer;color:var(--acc);font-weight:700}
+.legend-pop>div,.legend-pop>ul,.gloss-pop>dl{margin:8px 0 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.legend-pop>div,.legend-pop>ul{display:grid;gap:6px;list-style:none}
+.gloss-pop dl{display:grid;gap:6px}
+.gloss-pop dt{font-weight:700}
+.gloss-pop dd{margin:0 0 4px;color:var(--muted)}
+.oq{margin:6px 0 2px;font-size:13px}
+.oq summary{cursor:pointer;color:var(--muted);font-weight:600}
+.oq q{display:block;margin-top:6px;padding:8px 12px;background:var(--soft);border-left:3px solid var(--acc);border-radius:6px;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.6;color:var(--ink);quotes:"\201c" "\201d"}
+
+/* --- v3 圖像元件（2026-12-01）。顏色語意固定：綠＝准或已確認、黃＝附條件或延後、紅＝駁回或沒准、灰＝不在權限或媒體說法、藍＝中性數字 --- */
+
+/* 1 首屏：三個大數字＋進度條 */
+.hero3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.hero3 div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow)}
+.hero3 b{display:block;font-size:clamp(19px,5.6vw,28px);line-height:1.2}
+.hero3 span{display:block;font-size:12.5px;color:var(--muted);line-height:1.45}
+.hero3 .ok b{color:var(--ok)} .hero3 .mid b{color:var(--mid)} .hero3 .bad b{color:var(--bad)} .hero3 .num b{color:var(--acc)}
+.steps{display:flex;gap:4px;margin:10px 0 0;padding:0;list-style:none}
+.steps li{flex:1 1 0;min-width:0;font-size:11.5px;line-height:1.35;text-align:center;padding:6px 3px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.steps li b{display:block;font-size:12.5px}
+.steps li.done{background:var(--ok-bg);color:var(--ok)}
+.steps li.now{background:var(--tw);color:var(--card)}
+
+/* 2 範圍帶：把一段範圍（高度、金額、稅率區間）照比例切成幾段 */
+.band{margin-top:14px;padding:16px 16px 14px}
+.band .rowlab{font-size:13px;font-weight:700;margin:10px 0 4px}
+.band .rowlab:first-child{margin-top:0}
+.band .track{position:relative;display:flex;height:30px;border-radius:7px;overflow:hidden;background:var(--soft)}
+.band .seg{height:100%}
+.seg.ok{background:var(--ok)} .seg.mid{background:var(--mid)} .seg.bad{background:var(--bad)} .seg.ask{background:var(--b-add)} .seg.num{background:var(--b-net)}
+.seg.no{background:repeating-linear-gradient(45deg,var(--b-oth) 0 6px,transparent 6px 12px)}
+.band .ticks{position:relative;height:34px;font-size:11.5px;color:var(--muted)}
+.band .ticks span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
+.band .ticks span.low{top:17px}
+.band .ticks span:first-child{transform:none}
+.band .ticks span:last-child{transform:translateX(-100%)}
+.keyl{display:grid;gap:5px;margin-top:10px;font-size:13.5px}
+.keyl span{display:flex;gap:8px;align-items:baseline}
+.keyl i{flex:0 0 14px;height:12px;border-radius:3px;display:inline-block;transform:translateY(1px)}
+
+/* 3 單位圖：一格代表固定數量，量級差很多時用（橫條會細到看不見） */
+.units{margin-top:14px;padding:14px 16px;display:grid;gap:12px}
+.urow{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:start}
+.urow .nm{font-size:13.5px;font-weight:700;line-height:1.4}
+.urow .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:2px;max-width:560px}
+.cells i{aspect-ratio:1;border-radius:2px;background:var(--b-net)}
+.cells.plan i{background:var(--b-add)}
+.cells.real i{background:var(--b-oth)}
+.cells i.half{background:linear-gradient(90deg,var(--b-net) 50%,var(--soft) 50%)}
+.cells.plan i.half{background:linear-gradient(90deg,var(--b-add) 50%,var(--soft) 50%)}
+.cells.real i.half{background:linear-gradient(90deg,var(--b-oth) 50%,var(--soft) 50%)}
+
+/* 4 階梯圖＋時間尺：幾個期限各要做到多少、彼此隔多久 */
+.ms{margin-top:14px;padding:16px}
+.ms .bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;align-items:end;height:150px;border-bottom:2px solid var(--line)}
+.ms .bars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.ms .bars b{font-size:14px;margin-bottom:3px}
+.ms .bars i{display:block;background:var(--b-net);border-radius:6px 6px 0 0;min-height:4px}
+.ms .lab{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;text-align:center;font-size:12.5px;margin-top:6px}
+.ms .lab small{display:block;color:var(--muted);font-size:11.5px}
+.ruler{display:flex;margin-top:14px;font-size:11.5px;color:var(--muted);text-align:center}
+.ruler span{border-top:4px solid var(--b-add);padding-top:4px;min-width:0}
+.ruler span.wait{border-top-color:var(--mid)}
+
+/* 5 裁決列：一列一個爭點，中間的色塊是結果 */
+.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)} .chip.mid{background:var(--mid-bg);color:var(--mid)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)} .chip.out{background:var(--soft);color:var(--muted)}
+.rul{display:grid;gap:8px;margin-top:14px}
+.rul .r{display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(0,1.6fr);gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.rul .r .chip{justify-self:start}
+.rul .issue{font-size:14.5px;font-weight:700;line-height:1.4}
+.rul .issue small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.rul .why{font-size:13.5px;line-height:1.5;color:var(--muted)}
+
+/* 6 來源強度條：這篇有多少靠官方原文 */
+.srcbar{margin-top:14px;padding:14px 16px}
+.srcbar .track{display:flex;height:26px;border-radius:7px;overflow:hidden}
+.srcbar .track i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:var(--card);min-width:0;white-space:nowrap;overflow:hidden}
+.srcbar .track i.a{background:var(--ok)} .srcbar .track i.b{background:var(--acc)} .srcbar .track i.u{background:var(--tw)} .srcbar .track i.c{background:var(--mid)}
+
+@media (max-width:640px){
+  .four dl{grid-template-columns:minmax(0,1fr);gap:2px}
+  .four dd{margin-bottom:8px}
+  .hero3{grid-template-columns:minmax(0,1fr)}
+  .hero3 div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center}
+  .hero3 b{font-size:20px;line-height:1.25}
+  .steps li{font-size:10.5px}
+  .steps li b{font-size:11.5px}
+  .urow{grid-template-columns:minmax(0,1fr);gap:4px}
+  .rul .r{grid-template-columns:minmax(0,1fr);gap:4px}
+}
+
+/* 相關議題（2026-12-06）：文末延伸問題，像 Perplexity；related.md 由 assemble_page.py 放進第 6 節最後 */
+.related{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 4px;box-shadow:var(--shadow)}
+.related h3{font-size:15.5px;margin:0}
+.related h3 small{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:2px}
+.related ol{list-style:none;margin:8px 0 0;padding:0}
+.related li{position:relative;border-top:1px solid var(--line);padding:9px 56px 9px 0}
+.related li::after{content:"\5F85\89E3\6790";position:absolute;right:0;top:11px;font-size:11.5px;line-height:1.4;padding:1px 6px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.related li.done::after{content:"\2192";background:none;font-size:16px;top:8px;font-weight:700;color:var(--tw)}
+.related .rq{display:block;font-weight:600;line-height:1.5}
+.related .rw{display:block;font-size:13px;line-height:1.5;color:var(--muted);margin-top:2px}
+.related li.done a{display:block;color:inherit;text-decoration:none}
+.related li.done .rq{color:var(--tw)}
+/* 本篇追加 */
+/* 使用既有元件與配色，無須新增樣式。 */
+.backlink{margin:0 0 8px;font-size:14px}.backlink a{color:var(--acc);text-decoration:none}.backlink a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="backlink"><a href="../../category.html?cat=news-analysis">← 新聞解析</a></p>
+  <p class="kicker">新聞解析｜資料截至 2026-12-12 10:19（台灣時間）</p>
+  <h1>OpenAI 傳拚明年初上市：遞件已公告，營收與現金流仍待驗證</h1>
+  <div class="hero3" role="img" aria-label="官方可核對的三個重點：OpenAI 2026 年 6 月 8 日公告保密遞件；Anthropic 公開發行總額約 935 億美元，費用前且含舊股；那斯達克排定 12 月 21 日開盤前調整指數">
+    <div class="ok"><b>6/8</b><span>OpenAI 公告保密遞件<br>公告日，非核准日<sup><a href="#fn1">1</a></sup></span></div>
+    <div class="num"><b>935 億美元</b><span>Anthropic 公開發行約數<br>費用前、含舊股出售<sup><a href="#fn10">10</a></sup></span></div>
+    <div class="mid"><b>12/21</b><span>Anthropic 指數納入安排<br>美東開盤前，尚未生效<sup><a href="#fn12">12</a></sup></span></div>
+  </div>
+  <ol class="steps" role="img" aria-label="OpenAI：6 月 8 日公告保密遞件；台灣 12 月 12 日看到匿名時程傳聞；公開條件與掛牌日期均未定。報導不是審核進展">
+    <li class="done"><b>遞件公告</b>2026-06-08</li>
+    <li class="now"><b>時程傳聞</b>台灣 12/12</li>
+    <li><b>公開條件</b>日期未定</li>
+    <li><b>掛牌</b>日期未定</li>
+  </ol>
+  <p class="note">目前新增的是時程報導，沒有可據以更新審核進度或掛牌日的公司公告。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></p>
+  <div class="four">
+    <h2>先看結論</h2>
+    <dl>
+      <dt>之前已經知道的</dt><dd>OpenAI 6/8 已公告近期保密提交上市登記草案；當時尚未決定上市時點。<sup><a href="#fn1">1</a></sup></dd>
+      <dt>這次新增的</dt><dd>台灣 12/12 看到匿名上市預期及公司向媒體確認取消今年硬體揭曉安排；本次材料沒有新的官方 11 月財報。<sup><a href="#fn2">2</a><a href="#fn3">3</a><a href="#fn5">5</a></sup></dd>
+      <dt>還沒定的</dt><dd>2027 年初準備好不等於掛牌日；11 月部分客戶少買，也不能改寫成公司整體營收月減。<sup><a href="#fn2">2</a><a href="#fn5">5</a></sup></dd>
+      <dt>下一個驗證點</dt><dd>OpenAI 等正式上市與同口徑財務文件，日期未定；對照組 Anthropic 的指數調整排在美東 12/21 開盤前。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn12">12</a></sup></dd>
+    </dl>
+  </div>
+  <nav class="jump" aria-label="重點跳轉"><a href="#s2">看銷售下滑到底指什麼 ↓</a><a href="#s3">看現金消耗與募資拆解 ↓</a><a href="#s6">看下一份驗證文件 ↓</a></nav>
+  <nav class="toc" aria-label="文章目錄"><a href="#s1">1 原文與程序</a><a href="#s2">2 標題差異</a><a href="#s3">3 數字與時間</a><a href="#s4">4 各方說法</a><a href="#s5">5 台灣影響</a><a href="#s6">6 後續檢核</a></nav>
+  <details class="legend-pop">
+    <summary>ⓘ 來源等級說明</summary>
+    <div>
+      <div><span class="lv lvA">A</span> 公司或機關原文；能確認公告內容，不代表預期已實現。</div>
+      <div><span class="lv lvB">B</span> 本文用於媒體轉述公司確認；不表示另有兩份獨立證據。</div>
+      <div><span class="lv lvC">C</span> 單一媒體或轉述頁；多次轉載同一報導不提高等級。</div>
+      <div><span class="lv lvU">D 匿名消息</span> 未具名人士提供的時程或財務估計，保留匿名標記。</div>
+      <div><span class="lv lvU">單方說法</span> 當事人的主張或預期，仍須區分與實績的差別。</div>
+      <div><span class="rj">研究者推算</span> 本文依已列數字換算，算式另記。</div>
+    </div>
+  </details>
+</header>
+
+<section id="s1">
+  <h2 class="sec">1　保密遞件早已公告，新的上市日仍未定</h2>
+  <p class="take">OpenAI 的官方起點是 6/8 公告近期保密提交 S-1（上市登記草案），不是這次匿名時程報導。公告沒有把上市日期定下來，也不是出售證券的要約。<sup><a href="#fn1">1</a></sup></p>
+  <div class="g3">
+    <div class="card gc gok"><h3>已確認：公司公告遞件</h3><ul><li>原文寫 <q>We recently submitted a confidential S-1.</q>，只能確認公告前近期已提交，不能把 6/8 當成實際提交時刻。<sup><a href="#fn1">1</a></sup></li></ul></div>
+    <div class="card gc g232"><h3>仍有條件：時點待決</h3><ul><li>6/8 公告說當時尚未決定時點，保留較早上市的選項。這是歷史說法，不能冒充 12 月的新回覆。<sup><a href="#fn1">1</a></sup></li></ul></div>
+    <div class="card gc g232"><h3>未確認：正式掛牌安排</h3><ul><li>本次沒有新的公開發行條件或確切掛牌日；Business Insider 記錄公司對該次時程報導拒絕評論。<sup><a href="#fn2">2</a></sup></li></ul></div>
+  </div>
+  <details class="oq"><summary>原文：OpenAI 6/8 保密提交公告，首段第 3 句</summary><q>We have not decided on timing yet; it may be a while because there are things we want to do that are likely easier as a private company.</q><sup><a href="#fn1">1</a></sup></details>
+  <div class="tbl-wrap"><table class="ctbl">
+    <thead><tr><th>程序／說法</th><th>這次能確認到哪裡</th><th>仍不能畫上的等號</th></tr></thead>
+    <tbody>
+      <tr><td>保密提交草案</td><td>6/8 公司公告近期已提交。<sup><a href="#fn1">1</a></sup></td><td>不等於審核核准、發行定價或募集完成。</td></tr>
+      <tr><td>2027 年初準備好</td><td>匿名人士描述籌備目標。<sup><a href="#fn2">2</a></sup></td><td>不等於年初一定掛牌。</td></tr>
+      <tr><td>2027 上半年樂觀預期</td><td>同篇報導的匿名時程期待。<sup><a href="#fn2">2</a></sup></td><td>不等於公司正式日期，也不是另一項審核結果。</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">硬體有不同的確認方式：《財星》記錄公司確認取消 2026 年揭曉安排，但開賣原本就預期在 2027 年；新揭曉日與具體開賣日仍不明。<sup><a href="#fn3">3</a></sup></p>
+  <p class="note">新模型有官方發表頁，但產品更新不能證明營收已改善。<sup><a href="#fn4">4</a></sup></p>
+  <details class="gloss-pop"><summary>名詞速查</summary><dl>
+    <dt>保密提交 S-1</dt><dd>把上市登記草案交給美國證券交易委員會；提交與完成上市是不同階段。<sup><a href="#fn1">1</a><a href="#fn13">13</a></sup></dd>
+    <dt>首次公開發行（IPO）</dt><dd>首次向公開市場發行股份；公告仍須看是否已交割、是否包含舊股。<sup><a href="#fn10">10</a><a href="#fn13">13</a></sup></dd>
+    <dt>年化營收</dt><dd>把當時營收速度表成一年的尺度，不能當成全年已實現收入。<sup><a href="#fn7">7</a></sup></dd>
+    <dt>現金消耗估計</dt><dd>對一定期間現金消耗的預估；本篇比較兩次全年估計，並非完整實際現金流量表。<sup><a href="#fn8">8</a><a href="#fn9">9</a></sup></dd>
+    <dt>費用前總額與舊股出售</dt><dd>費用前尚未扣承銷折讓、佣金及其他發行費用；舊股出售款項歸出售股東，不能都算進公司所得。<sup><a href="#fn10">10</a></sup></dd>
+  </dl></details>
+</section>
+
+<section id="s2">
+  <h2 class="sec">2　客戶少買、整體增速與目標缺口，不能互換</h2>
+  <p class="take">新浪標題談的是關鍵客戶銷售下滑，同篇轉述的公司整體月增率仍是正 3%。部分客戶縮減採購、整體成長放慢、沒有達到內部目標，可以同時存在；它們回答的是不同問題。<sup><a href="#fn5">5</a></sup></p>
+  <div class="card rates" role="img" aria-label="新浪轉述 2026 年 10 月至 11 月月增率：企業銷售 1%、個人業務 6%、整體 3%。最大值 6%，非官方月表">
+    <div class="rr"><div class="nm">企業銷售</div><div class="tr"><i class="oth" style="width:16.67%"></i></div><div class="v"><b>月增 1%</b></div></div>
+    <div class="rr"><div class="nm">個人業務</div><div class="tr"><i class="oth" style="width:100%"></i></div><div class="v"><b>月增 6%</b></div></div>
+    <div class="rr"><div class="nm">整體</div><div class="tr"><i class="oth" style="width:50%"></i></div><div class="v"><b>月增 3%</b></div></div>
+    <div class="rkey"><span><i style="background:var(--b-oth)"></i>C 新浪轉述；原月表未取得</span></div>
+  </div>
+  <p class="note">各條寬度＝月增率÷6%：依序為 16.67%、100%、50%。三個月增率不能相加，也不足以反推出部門營收或占比。<span class="rj">研究者推算</span><sup><a href="#fn5">5</a></sup></p>
+  <div class="assume"><b>42% 要另外讀：</b>轉述頁稱企業產品較內部第四季營收目標落後 42%，不是 11 月營收月減 42%。本次沒有原始月表、目標設定文件與完整比較基準；第四季也尚未結束，不能把它當成完成季報的最終差額。<sup><a href="#fn6">6</a></sup></div>
+  <div class="vs">
+    <div class="vr"><div class="h">最快明年初上市<small>時程報導的讀法</small></div><div class="o">匿名來源分別談「盼年初準備好」與「對上半年上市樂觀」；準備、預期與確切掛牌日是三件事。公司未確認該時程。<sup><a href="#fn2">2</a></sup></div></div>
+    <div class="vr"><div class="h">11 月關鍵客戶銷售下滑<small>不能直接換成公司營收月減</small></div><div class="o">同篇內文列企業月增 1%、個人月增 6%、整體月增 3%；客戶採購範圍與公司整體營收範圍不同。<sup><a href="#fn5">5</a></sup></div></div>
+    <div class="vr"><div class="h">燒錢超標八成<small>比較的是全年估計</small></div><div class="o">2 月基準 250 億美元與 12 月報導估計 450 億美元相比，上修 80%；分母是原估計 250 億，不是營收，也不是已支出金額。算式見下一節。<span class="rj">研究者推算</span><sup><a href="#fn8">8</a><a href="#fn9">9</a></sup></div></div>
+    <div class="vr"><div class="h">今年不再發布硬體<small>要分揭曉與開賣</small></div><div class="o">公司向《財星》確認取消的是今年揭曉；原本銷售即預期在 2027 年。這份確認不足以宣告原定今年開賣落空。<sup><a href="#fn3">3</a></sup></div></div>
+    <div class="vr"><div class="h">Anthropic 募得 1,195 億美元<small>不能全稱 IPO 或公司實收</small></div><div class="o">約 1,195 億美元包含公開發行與同步私募，公開發行又包含舊股出售；公告使用費用前口徑。完整拆解見下一節。<sup><a href="#fn10">10</a></sup></div></div>
+  </div>
+</section>
+
+<section id="s3">
+  <h2 class="sec">3　數字的時間、收款者與用途不同</h2>
+  <p class="take">OpenAI 的 450 億美元是年度現金消耗估計；Anthropic 的約 1,195 億美元是已公告交割的公開發行加私募總額。兩家公司、估計與交割、支出與籌資都不同，不能拿來相減或推算資金可撐多久。<sup><a href="#fn8">8</a><a href="#fn10">10</a></sup></p>
+  <h3 class="subh">OpenAI：2026 全年現金消耗「估計修正」</h3>
+  <div class="card rates" role="img" aria-label="2026 全年現金消耗兩次估計：2 月原估計 250 億美元，12 月報導估計 450 億美元。差額 200 億，上修 80%，均非全年已實際支出">
+    <div class="rr"><div class="nm">2 月原估</div><div class="tr"><i class="oth" style="width:55.56%"></i></div><div class="v"><b>250 億美元</b><small>C 媒體轉述基準</small></div></div>
+    <div class="rr"><div class="nm">12 月估計</div><div class="tr"><i class="oth" style="width:100%"></i></div><div class="v"><b>450 億美元</b><small>D 匿名財務來源</small></div></div>
+    <div class="rkey"><span><i style="background:var(--b-oth)"></i>兩條都是 2026 全年估計，非實際支出</span></div>
+  </div>
+  <p class="note">以 450 億美元作同一把尺，250÷450＝55.56%，450÷450＝100%。差額 450−250＝200 億美元；200÷250＝80%。<span class="rj">研究者推算</span><sup><a href="#fn8">8</a><a href="#fn9">9</a></sup></p>
+  <p class="note">450 億的原始報導在美西 12/1 刊出，依據是熟悉公司財務的人士；250 億的 2 月基準由轉載交代。本次未取得公司兩版預算及全年實際現金流，這張圖只能表達估計上修。<sup><a href="#fn8">8</a><a href="#fn9">9</a></sup></p>
+  <div class="assume"><b>年化 500 億美元不能扣掉全年估計 450 億美元。</b>鉅亨轉述截至 11 月的年化營收約 500 億美元，是當時營收速度換成年尺度，並非全年已實現收入；現金消耗估計也不能直接當成同期間會計費用。相減無法得到獲利、自由現金流或剩餘資金。<sup><a href="#fn7">7</a><a href="#fn8">8</a></sup></div>
+  <h3 class="subh">Anthropic：約 1,195 億美元要先拆公開發行與私募</h3>
+  <div class="card stk" role="img" aria-label="Anthropic 11 月 20 日公告：公開發行約 935 億美元加同步私募約 260 億美元，費用前合計約 1,195 億美元。公開發行含舊股；其中歸公司約 916 億美元另列，不重複加總">
+    <div class="sr"><div class="nm">費用前合計<small>約數；公開發行含舊股</small></div><div class="bar"><i class="old" style="width:78.24%">935</i><i class="mfn" style="width:21.76%">260</i></div><div class="tot">1,195</div></div>
+    <div class="rkey"><span><i style="background:var(--s-old)"></i>公開發行約 935 億美元</span><span><i style="background:var(--s-mfn)"></i>同步私募約 260 億美元</span></div>
+  </div>
+  <p class="note">組合帶：935÷1,195＝78.24%，260÷1,195＝21.76%；935＋260＝1,195 億美元。<span class="rj">研究者推算</span>原公告各數均為約數、費用前。<sup><a href="#fn10">10</a></sup></p>
+  <div class="tbl-wrap"><table class="ctbl">
+    <thead><tr><th>項目</th><th>款項歸誰／如何讀</th><th>公告金額</th></tr></thead>
+    <tbody>
+      <tr><td>公開發行總額</td><td>含公司發行及舊股股東出售；尚未扣承銷折讓、佣金及其他費用。<sup><a href="#fn10">10</a></sup></td><td>約 935 億美元</td></tr>
+      <tr><td>公開發行中歸公司</td><td>是上列的一部分，不能再加進合計；仍是費用前，不能稱扣費後淨實收。<sup><a href="#fn10">10</a></sup></td><td>約 916 億美元</td></tr>
+      <tr><td>舊股股東出售</td><td>公司沒有取得這部分出售款；不能把整筆公開發行都當成公司募得。<sup><a href="#fn10">10</a></sup></td><td>不另推估金額</td></tr>
+      <tr><td>同步私募</td><td>公司同步出售股份的另一筆交易，與公開發行分列。<sup><a href="#fn10">10</a></sup></td><td>約 260 億美元</td></tr>
+      <tr><td>公開發行＋同步私募</td><td>含舊股、費用前的交易合計，並非全數公司淨實收。<sup><a href="#fn10">10</a></sup></td><td>約 1,195 億美元</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">同一公告另列公司公開出售 1,103,351,354 股、舊股股東出售 23,648,646 股、同步私募 313,253,007 股。股數與美元不同單位，不能疊在金額圖上。<sup><a href="#fn10">10</a></sup></p>
+  <h3 class="subh">先校正時區，才知道 12/11 新增了什麼</h3>
+  <ol class="tl" role="img" aria-label="2026 年時間線：6/1 Anthropic 保密遞件公告；6/8 OpenAI 遞件公告；11/19 Anthropic 開始交易、11/20 公告交割；美西 12/1 現金消耗報導；美東 12/3 指數預告；台灣 12/11 鉅亨刊稿；美國 12/11 的上市傳聞、硬體與完整名單消息對應台灣 12/12；指數調整排定美東 12/21 開盤前">
+    <li class="us"><div class="d">2026-06-01<small>公告未標時區</small></div><div class="e">Anthropic 公告保密提交草案，仍以市場情況等因素為公開發行條件。<sup><a href="#fn13">13</a></sup></div></li>
+    <li class="us"><div class="d">2026-06-08<small>公告未標時區</small></div><div class="e">OpenAI 公告近期保密提交；不是實際提交日或核准日。<sup><a href="#fn1">1</a></sup></div></li>
+    <li class="us"><div class="d">2026-11-19<small>美東日期</small></div><div class="e">Anthropic 開始在那斯達克交易。<sup><a href="#fn10">10</a></sup></div></li>
+    <li class="us"><div class="d">2026-11-20<small>公告未標時區</small></div><div class="e">Anthropic 公告公開發行與同步私募交割。<sup><a href="#fn10">10</a></sup></div></li>
+    <li class="us"><div class="d">12/1 10:36<small>美西；台灣 12/2 02:36</small></div><div class="e">《The Information》年度現金消耗估計報導刊出。<sup><a href="#fn8">8</a></sup></div></li>
+    <li class="us"><div class="d">12/3 20:00<small>美東；台灣 12/4 09:00</small></div><div class="e">那斯達克先公告 Anthropic 快速納入安排，並預告年度完整結果發布日。<sup><a href="#fn11">11</a></sup></div></li>
+    <li class="tw"><div class="d">12/11 01:00<small>台灣時間</small></div><div class="e">鉅亨刊出營收與現金消耗綜合稿；發稿時間不能當成公司發布財報的時間。<sup><a href="#fn7">7</a></sup></div></li>
+    <li class="big"><div class="d">12/12 06:01:49<small>台灣；UTC 12/11 22:01:49</small></div><div class="e">Business Insider 刊出 OpenAI 匿名上市時程報導。<sup><a href="#fn2">2</a></sup></div></li>
+    <li class="tw"><div class="d">12/12 07:33<small>台灣時間</small></div><div class="e">新浪刊出關鍵客戶銷售與整體月增率快訊。<sup><a href="#fn5">5</a></sup></div></li>
+    <li class="tw"><div class="d">12/12 08:17<small>台灣；美東 12/11 19:17</small></div><div class="e">《財星》刊出 OpenAI 確認今年不揭曉硬體的消息。<sup><a href="#fn3">3</a></sup></div></li>
+    <li class="tw"><div class="d">12/12 09:00<small>台灣；美東 12/11 20:00</small></div><div class="e">那斯達克公布完整年度調整，新增名單 5 家，包含 Anthropic。<sup><a href="#fn12">12</a></sup></div></li>
+    <li class="fut"><div class="d">2026-12-21<small>美東開盤前；排定</small></div><div class="e">那斯達克文件排定的指數調整生效點；截至本文時間尚未生效。<sup><a href="#fn12">12</a></sup></div></li>
+  </ol>
+  <p class="note">文字時間線：6/1、6/8 是兩家公司的遞件公告；11/19、11/20 是 Anthropic 交易與交割；12/3 是指數預告，完整結果到美東 12/11、台灣 12/12 才公布，生效另排在美東 12/21。<sup><a href="#fn1">1</a><a href="#fn10">10</a><a href="#fn11">11</a><a href="#fn12">12</a><a href="#fn13">13</a></sup></p>
+  <p class="note">台灣 12/11 的核心線索是鉅亨 01:00 綜合稿；上市時程、《財星》硬體消息與完整年度名單在台灣都已跨到 12/12。以上換算採 UTC＋8、美東標準時間＋13、美西標準時間＋16 小時；原公告未標時區的日期不另猜時刻。<span class="rj">研究者推算</span><sup><a href="#fn2">2</a><a href="#fn3">3</a><a href="#fn7">7</a><a href="#fn8">8</a><a href="#fn11">11</a><a href="#fn12">12</a></sup></p>
+  <div class="tbl-wrap"><table class="ctbl">
+    <thead><tr><th>事項</th><th>日期／期限</th><th>目前性質</th></tr></thead>
+    <tbody>
+      <tr><td>那斯達克年度完整名單</td><td>美東 12/11 收盤後；已於 20:00 公布。<sup><a href="#fn11">11</a><a href="#fn12">12</a></sup></td><td>已公告，不等於已生效</td></tr>
+      <tr><td>Anthropic 指數納入</td><td>美東 12/21 開盤前。<sup><a href="#fn12">12</a></sup></td><td>排定，尚未生效</td></tr>
+      <tr><td>OpenAI 上市與公開條件</td><td>日期未定。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></td><td>匿名預期不列為正式期限</td></tr>
+      <tr><td>OpenAI 硬體新安排</td><td>重新揭曉及具體開賣日期未定。<sup><a href="#fn3">3</a></sup></td><td>2027 年銷售預期不等於確切日期</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="s4">
+  <h2 class="sec">4　公司確認、匿名消息與原表格缺口要分開</h2>
+  <p class="take">上市時程與現金消耗估計依賴匿名來源；硬體則是媒體記錄公司確認。銷售報導說的是該報看過的數字，本文沒有取得原始月表，不能一概稱為已讀公司內部文件。<sup><a href="#fn2">2</a><a href="#fn3">3</a><a href="#fn6">6</a><a href="#fn8">8</a></sup></p>
+  <div class="cl">
+    <div class="card cc"><div class="top"><span class="lv lvA">A</span><b>OpenAI 官方公告</b></div><p>6/8 的書面依據能確認保密提交，並記錄當時未決定上市時間。<sup><a href="#fn1">1</a></sup></p><p class="chk">核對界線：沒有本次新的上市日或 11 月官方財務更新；產品頁不能補這個缺口。<sup><a href="#fn1">1</a><a href="#fn4">4</a><a href="#fn5">5</a></sup></p></div>
+    <div class="card cc"><div class="top"><span class="lv lvU">D 匿名消息</span><b>Business Insider</b></div><p>時程來自近期與領導層談過安排及熟悉情況的人士，姓名未公開。<sup><a href="#fn2">2</a></sup></p><p class="chk">取得範圍：有訂閱提示，僅用標題與可見摘要；公司拒絕評論僅對應這次上市報導。<sup><a href="#fn2">2</a></sup></p></div>
+    <div class="card cc"><div class="top"><span class="lv lvC">C 轉述鏈</span><b>《華爾街日報》銷售報導</b></div><p>第三方轉述頁稱該報看過的數字顯示企業產品距內部目標有落差。<sup><a href="#fn6">6</a></sup></p><p class="chk">取得範圍：原報導禁止自動抓取，正文未取得；轉述頁與新浪不算獨立月表，不能據此重算部門營收。<sup><a href="#fn5">5</a><a href="#fn6">6</a></sup></p></div>
+    <div class="card cc"><div class="top"><span class="lv lvU">D 匿名消息</span><b>《The Information》</b></div><p>公開摘要將年度現金消耗估計歸於熟悉公司財務的人士。<sup><a href="#fn8">8</a></sup></p><p class="chk">取得範圍：原文章頁只有標題與訂閱提示；同媒體公開摘要可讀，並非付費全文或公司預算。<sup><a href="#fn8">8</a></sup></p></div>
+    <div class="card cc"><div class="top"><span class="lv lvB">B 公司確認經媒體轉述</span><b>OpenAI 向《財星》確認</b></div><p>確認的是今年不再揭曉硬體，沒有進一步說明延後原因或整體安排。<sup><a href="#fn3">3</a></sup></p><p class="chk">核對界線：本次沒有公司獨立公告；報導中的其他推測不能當成延期原因。<sup><a href="#fn3">3</a></sup></p></div>
+    <div class="card cc"><div class="top"><span class="lv lvA">A</span><b>Anthropic</b></div><p>11/20 交割公告可分出公開發行、同步私募與舊股款項歸屬。<sup><a href="#fn10">10</a></sup></p><p class="chk">核對界線：這是對照公司的交易文件，不能替 OpenAI 證明募資條件或營運改善。</p></div>
+    <div class="card cc"><div class="top"><span class="lv lvA">A</span><b>那斯達克</b></div><p>12/3 預告已公開 Anthropic 納入安排；12/11 的新增內容是完整年度調整結果。<sup><a href="#fn11">11</a><a href="#fn12">12</a></sup></p><p class="chk">核對界線：公告與生效分開看，指數安排也不是對經營品質或另一家公司上市的保證。<sup><a href="#fn12">12</a></sup></p></div>
+  </div>
+</section>
+
+<section id="s5">
+  <h2 class="sec">5　本次沒有台灣訂單或貿易數字</h2>
+  <p class="take">這批公告與報導沒有可核對的台灣採購、出貨或貿易數字。本文因此只能列出判斷各產業影響還需要哪些資料，不能把上市期待或硬體揭曉延後換算成台灣業者已接到、失去多少訂單。<sup><a href="#fn3">3</a><a href="#fn4">4</a><a href="#fn5">5</a><a href="#fn10">10</a></sup></p>
+  <div class="tbl-wrap"><table class="ctbl">
+    <thead><tr><th>產業範圍</th><th>判斷影響還缺什麼</th><th>目前材料能說什麼</th></tr></thead>
+    <tbody>
+      <tr><td>雲端與軟體服務</td><td>台灣客戶帳單、實際用量與採購契約，才能評估成本或採用變化。</td><td>產品發表與客戶採購報導，沒有提供台灣需求增減證據。<sup><a href="#fn4">4</a><a href="#fn5">5</a></sup></td></tr>
+      <tr><td>運算硬體</td><td>伺服器、半導體、散熱及電源的採購量、交期與供應商出貨資料。</td><td>現金消耗估計未拆出台灣訂單；也不能把競爭對手募資總額當成硬體採購額。<sup><a href="#fn8">8</a><a href="#fn10">10</a></sup></td></tr>
+      <tr><td>消費硬體</td><td>明確揭曉與開賣日、規格、量產及供應商訂單。</td><td>公司確認取消今年揭曉安排，未確認取消台灣供應鏈訂單。<sup><a href="#fn3">3</a></sup></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="s6">
+  <h2 class="sec">6　先等正式日期與同口徑資料，再改判斷</h2>
+  <p class="take">目前能列出固定未來生效點的只有對照組指數調整；OpenAI 上市、財務更新與硬體新日期都未定。後續應看新文件實際補了什麼，而不是把預期當成倒數。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a><a href="#fn12">12</a></sup></p>
+  <div class="nx">
+    <div class="nr"><div class="d">2026-12-21<br>美東開盤前</div><div class="t"><b>那斯達克年度調整：</b>目前是文件排定、尚未生效。核對生效資料與修正公告；若正式變更名單或生效點，才更新 Anthropic 納入安排。<sup><a href="#fn11">11</a><a href="#fn12">12</a></sup></div></div>
+    <div class="nr"><div class="d u">日期未定</div><div class="t"><b>OpenAI 正式上市文件：</b>出現確切掛牌日、募集規模與發行條件，才將相應項目由匿名預期改為正式公告。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></div></div>
+    <div class="nr"><div class="d u">日期未定</div><div class="t"><b>同期間財務資料：</b>公司公布可比較的 11 月月度營收、客戶採購、目標基準及現金流，才能重算缺口，判斷是個別客戶變動或更廣泛的收縮。<sup><a href="#fn5">5</a><a href="#fn6">6</a><a href="#fn8">8</a></sup></div></div>
+    <div class="nr"><div class="d u">日期未定</div><div class="t"><b>公司硬體公告：</b>明列重新揭曉與開賣時間，才更新兩項安排；延後原因也須另有公司證實。<sup><a href="#fn3">3</a></sup></div></div>
+  </div>
+  <div class="miss"><h3>這篇沒涵蓋的</h3><ul>
+    <li>未取得原始月度營收表、內部目標設定與兩版全年預算，無法重算銷售缺口或驗證全年現金消耗實績。<sup><a href="#fn5">5</a><a href="#fn6">6</a><a href="#fn8">8</a><a href="#fn9">9</a></sup></li>
+    <li>沒有新的正式上市條件及確切掛牌日，也未據匿名時程推測最終結果。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></li>
+    <li>缺台灣訂單、貿易資料與硬體銷量，無法量化產業影響或預測開賣成績。<sup><a href="#fn3">3</a><a href="#fn4">4</a><a href="#fn10">10</a></sup></li>
+  </ul></div>
+
+  <div class="related">
+    <h3>相關議題<small>這篇沒展開、值得再追的問題；之後做成解析會在這裡加連結</small></h3>
+    <ol>
+      <li><span class="rq">Anthropic 募資現金與新增股數的分布一致嗎？</span><span class="rw">補上公開發行、舊股出售與私募對公司資本的不同意義。</span></li>
+      <li><span class="rq">OpenAI 公開評測的任務成本與模型單價，排序一致嗎？</span><span class="rw">補上客戶支出變化是否只由價目表決定的證據。</span></li>
+      <li><span class="rq">Anthropic 從保密遞件公告到募資交割，公開資訊增加了什麼？</span><span class="rw">補上上市程序何時才有可核對募資條件的證據。</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="sources">
+  <h2 class="sec">來源與核對</h2>
+  <p class="trial"><b>這篇怎麼寫的：</b>以公司公告與交易所文件確認程序、日期及募資口徑，再用媒體可見內容核對傳聞與財務估計的來源。沒有取得的月表、預算與付費全文直接註明；轉載不當成獨立證據，圖表換算與實際數分開。</p>
+  <div class="card srcbar" role="img" aria-label="本文註腳共 13 則：A 公司或機關原文 6 則，B 媒體轉述公司確認 1 則，C 單一媒體或轉述 4 則，D 匿名消息 2 則。按註腳計數，不按敘述數">
+    <div class="track"><i class="a" style="width:46.153846%">A 原文 6</i><i class="b" style="width:7.692308%">1</i><i class="c" style="width:30.769231%">C 媒體 4</i><i class="u" style="width:15.384615%">2</i></div>
+    <div class="keyl"><span><i style="background:var(--ok)"></i>A 公司／機關原文：6 則</span><span><i style="background:var(--acc)"></i>B 媒體轉述公司確認：1 則</span><span><i style="background:var(--mid)"></i>C 單一媒體／轉述：4 則</span><span><i style="background:var(--tw)"></i>D 匿名消息：2 則</span></div>
+  </div>
+  <p class="note">按下列註腳計數，同一報導的文章入口與公開摘要合為一則。寬度＝各等級則數÷13；來源比例不是判斷真實性的機率。<span class="rj">研究者推算</span></p>
+  <div class="stats"><div class="stat"><b>13 則</b><span>註腳來源</span></div><div class="stat"><b>6 則</b><span>A 級公司或機關原文</span></div><div class="stat"><b>2 則</b><span>保留 D 匿名標記</span></div></div>
+  <div class="card fn"><ol>
+    <li id="fn1"><span class="lv lvA">A</span>OpenAI，〈保密提交上市登記草案公告〉，2026-06-08，<a href="https://openai.com/index/openai-submits-confidential-s-1/">公司公告</a>。公告日不是實際提交日；未決定時點是當時說法。</li>
+    <li id="fn2"><span class="lv lvU">D 匿名消息</span>Business Insider，〈OpenAI 瞄準 2027 年初上市〉時程報導，2026-12-11 22:01:49 UTC，<a href="https://www.businessinsider.com/openai-to-aim-for-a-first-half-of-2027-2026-12">原始報導入口</a>。有訂閱提示，僅採標題與可見摘要；時程來自匿名人士，公司拒絕評論。</li>
+    <li id="fn3"><span class="lv lvB">B</span>《財星》，〈OpenAI 不再按原計畫於 2026 年揭曉硬體〉，2026-12-11 19:17 美東時間，<a href="https://fortune.com/2026/12/11/openai-will-not-reveal-hardware-device-in-2026-as-planned-ceo-sam-altman-says-leaks-could-start-to-happen/">公司確認的媒體報導</a>。B 指公司確認經媒體轉述；本次沒有公司獨立公告。</li>
+    <li id="fn4"><span class="lv lvA">A</span>OpenAI，〈新模型發表頁〉，頁內未標發布日期，<a href="https://openai.com/index/introducing-&#103;&#112;&#116;-6-3-astra/">官方產品說明</a>。僅用來確認有產品發表，未將能力或安全評測當成營收證據。</li>
+    <li id="fn5"><span class="lv lvC">C</span>新浪財經，〈OpenAI 11 月對關鍵客戶的銷售額大幅下滑〉，2026-12-12 07:33，<a href="https://finance.sina.cn/7x24/2026-12-12/detail-inkcvpsp3022239.d.html">銷售快訊</a>。月增率僅為媒體轉述，原始月表未取得。</li>
+    <li id="fn6"><span class="lv lvC">C</span>Updater，〈OpenAI 第四季銷售目標落差轉述〉，2026-12-12，<a href="https://updater.news/openai-missed-q4-sales-goals-after-weak-&#103;&#112;&#116;-6-2-wsj-says/">第三方轉述頁</a>；其指向的《華爾街日報》〈新模型發布與公司財務〉<a href="https://www.wsj.com/tech/ai/openai-financials-show-just-how-much-it-has-riding-on-new-model-launches-e6b6ac98">原報導入口</a>禁止自動抓取，正文未取得。42% 與該報看過數字的描述採 C 級短述，未取得內部文件。</li>
+    <li id="fn7"><span class="lv lvC">C</span>鉅亨網，〈營收不如預期、燒錢超標 8 成〉綜合報導，2026-12-11 01:00 台灣時間，<a href="https://news.cnyes.com/news/id/6688052">營收與現金消耗綜合稿</a>。年化約 500 億美元為媒體說法，刊稿不等於公司當日發布財報。</li>
+    <li id="fn8"><span class="lv lvU">D 匿名消息</span>《The Information》，〈OpenAI 預計本年現金消耗升至 450 億美元〉，2026-12-01 10:36 美西時間，<a href="https://www.theinformation.com/articles/openai-expects-cash-burn-surge-45-billion-year-forecasts">原文章入口</a>、<a href="https://www.theinformation.com/features/exclusive">同媒體公開摘要</a>。文章入口僅取得標題與訂閱提示；公開摘要描述熟悉公司財務的人士，不是公司財報。</li>
+    <li id="fn9"><span class="lv lvC">C</span>Yahoo Finance 轉載 Investing.com，〈OpenAI 2026 年現金消耗估計〉，2026-12-02，<a href="https://sg.finance.yahoo.com/news/openai-cash-burn-projected-hit-204911653.html">轉載報導</a>。僅採 2 月原估計 250 億美元基準；未採自動交易標籤或其他未驗證數字。</li>
+    <li id="fn10"><span class="lv lvA">A</span>Anthropic，〈首次公開發行及同步私募交割公告〉，2026-11-20，<a href="https://www.anthropic.com/news/ipo-close">公司交割公告</a>。金額為約數、費用前；公開發行含舊股，舊股出售款不歸公司。</li>
+    <li id="fn11"><span class="lv lvA">A</span>那斯達克，〈Anthropic 納入指數並配合年度調整〉，2026-12-03 20:00 美東時間，<a href="https://www.nasdaq.com/press-release/anthropic-pbc-join-nasdaq-100-indexr-inclusion-coincide-annual-december">官方預告</a>。已說明快速納入及完整年度結果的公布安排。</li>
+    <li id="fn12"><span class="lv lvA">A</span>那斯達克，〈那斯達克 100 指數年度調整結果〉，2026-12-11 20:00 美東時間，<a href="https://www.nasdaq.com/press-release/nasdaq-announces-annual-reconstitution-nasdaq-100-indexr-2026-12-12">官方完整公告</a>。網址採 UTC 日期 12/12；文件排定美東 12/21 開盤前生效，本文截至時間尚未生效。</li>
+    <li id="fn13"><span class="lv lvA">A</span>Anthropic，〈保密提交上市登記草案公告〉，2026-06-01，<a href="https://www.anthropic.com/news/confidential-draft-s1-sec">公司遞件公告</a>。當時公開發行仍取決於市場情況等因素，不是交割完成證明。</li>
+  </ol></div>
+  <p class="foot">公告確認程序，媒體內容保留來源與取得限制，估計不冒充已實現數字。這頁是資訊整理，不是投資建議。</p>
+</section>
+
+</div>
+</body>
+</html>

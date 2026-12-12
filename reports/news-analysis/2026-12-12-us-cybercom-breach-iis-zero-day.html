@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>網路司令部遭入侵與 IIS 漏洞</title>
+<style>
+:root{
+  --bg:#f5f6f8; --card:#ffffff; --ink:#1b2230; --muted:#5a6577; --line:#dfe3ea; --soft:#eef1f5;
+  --acc:#1a5fd0; --acc-bg:#e1ecfd;
+  --tw:#c2410c; --tw-bg:#fdecdb;
+  --ok:#14804a; --ok-bg:#dcf3e6;
+  --mid:#a86b00; --mid-bg:#fbefd4;
+  --bad:#c0392b; --bad-bg:#fbe3df;
+  --b-net:#1a5fd0; --b-add:#8fb3ef; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#1a5fd0; --s-new:#c2410c;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+    --acc:#86b4ff; --acc-bg:#172a4b;
+    --tw:#ffa06b; --tw-bg:#3e2815;
+    --ok:#4cc586; --ok-bg:#12341f;
+    --mid:#e8ab3c; --mid-bg:#3a2c0c;
+    --bad:#ff7b6e; --bad-bg:#3d1a16;
+    --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+    --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+  --acc:#86b4ff; --acc-bg:#172a4b;
+  --tw:#ffa06b; --tw-bg:#3e2815;
+  --ok:#4cc586; --ok-bg:#12341f;
+  --mid:#e8ab3c; --mid-bg:#3a2c0c;
+  --bad:#ff7b6e; --bad-bg:#3d1a16;
+  --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;overflow-wrap:anywhere}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 64px}
+h1,h2,h3,h4,p{margin:0}
+sup{font-size:.7em;line-height:0}
+sup a{color:var(--acc);text-decoration:none;padding:0 1px}
+sup a + a::before{content:",";color:var(--muted);padding-right:1px}
+.kicker{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.03em}
+h1{font-size:clamp(23px,3.3vw,33px);line-height:1.32;margin-top:4px}
+.trial{margin-top:12px;font-size:14px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
+.trial b{color:var(--ink)}
+.three{margin-top:16px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.three h2{font-size:17px}
+.three ol{margin:8px 0 0;padding-left:1.4em;display:grid;gap:8px;font-size:16px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:14px;align-items:center;font-size:13px;color:var(--muted)}
+.lv{display:inline-flex;align-items:center;font-size:12px;font-weight:700;border-radius:6px;padding:0 7px;line-height:1.7;white-space:nowrap}
+.lvA{color:var(--ok);background:var(--ok-bg)}
+.lvB{color:var(--acc);background:var(--acc-bg)}
+.lvC{color:var(--mid);background:var(--mid-bg)}
+.lvU{color:var(--tw);background:var(--tw-bg)}
+.rj{background:var(--mid-bg);border-radius:4px;padding:0 4px;font-size:.92em;white-space:nowrap}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.toc a{font-size:13.5px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:3px 11px}
+
+section{margin-top:42px}
+h2.sec{font-size:clamp(20px,2.4vw,24px);line-height:1.35}
+.take{margin-top:8px;font-size:16px;max-width:54em}
+.note{margin-top:10px;font-size:13.5px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+
+/* 進度 */
+.ladder{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.ladder li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 10px 12px;font-size:13px;line-height:1.5}
+.ladder li b{display:block;font-size:14.5px;line-height:1.35;margin-bottom:3px}
+.ladder li span{color:var(--muted)}
+.ladder li.done{border-top:5px solid var(--ok)}
+.ladder li.now{border:2px solid var(--tw);border-top-width:5px;background:var(--tw-bg)}
+.ladder li.now::before{content:"現在在這";position:absolute;top:-13px;left:8px;background:var(--tw);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:0 8px;line-height:1.8}
+.ladder li.next{border-top:5px dashed var(--line)}
+
+/* 稅率比較 */
+.rates{margin-top:16px;padding:14px 16px}
+.rr{display:grid;grid-template-columns:92px minmax(0,1fr) 128px;gap:10px;align-items:center;padding:4px 0}
+.rr .nm{font-size:14.5px;font-weight:700;text-align:right}
+.rr.tw .nm{color:var(--tw)}
+.rr .tr{position:relative;height:24px;background:var(--soft);border-radius:6px;overflow:hidden}
+.rr .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.rr .tr i.net{background:var(--b-net)}
+.rr .tr i.add{background:var(--b-add)}
+.rr .tr i.oth{background:var(--b-oth)}
+.rr.tw .tr{outline:2px solid var(--tw);outline-offset:1px}
+.rr .v{font-size:14px;line-height:1.35}
+.rr .v b{font-size:15.5px}
+.rr .v small{display:block;color:var(--muted);font-size:12px}
+.rkey{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13.5px}
+.rkey span{display:inline-flex;align-items:center;gap:6px}
+.rkey i{width:14px;height:12px;border-radius:3px;display:inline-block}
+
+/* 不疊加的算法 */
+.stk{margin-top:16px;padding:14px 16px;display:grid;gap:10px}
+.sr{display:grid;grid-template-columns:150px minmax(0,1fr) 58px;gap:10px;align-items:center}
+.sr .nm{font-size:14px;line-height:1.4;font-weight:700}
+.sr .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.sr .bar{display:flex;height:30px;border-radius:6px;overflow:hidden;background:var(--soft)}
+.sr .bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;min-width:0}
+.sr .bar .mfn{background:var(--s-mfn)}
+.sr .bar .old{background:var(--s-old)}
+.sr .bar .new{background:var(--s-new)}
+.sr .tot{font-size:18px;font-weight:800;text-align:right}
+
+/* 時間線 */
+.tl{list-style:none;margin:16px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:131px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl li{position:relative;display:grid;grid-template-columns:118px minmax(0,1fr);gap:28px;padding:6px 0}
+.tl li::before{content:"";position:absolute;left:126px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--muted)}
+.tl li.us::before{border-color:var(--acc);background:var(--acc)}
+.tl li.tw::before{border-color:var(--tw);background:var(--tw)}
+.tl li.fut::before{border-style:dashed;background:var(--card)}
+.tl li.big::before{width:16px;height:16px;left:124px;top:12px;border-color:var(--tw);background:var(--tw);box-shadow:0 0 0 4px var(--tw-bg)}
+.tl .d{font-size:14px;font-weight:700;text-align:right;line-height:1.5;padding-top:4px}
+.tl .d small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.tl .e{font-size:15px;line-height:1.6;padding-top:3px}
+.tl .e .lv{margin-left:6px;vertical-align:1px}
+
+/* 豁免三欄 */
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.gc{padding:14px 16px;border-top:5px solid var(--c)}
+.gc h3{font-size:16px;color:var(--c);line-height:1.4}
+.gc p.sub{font-size:13px;color:var(--muted);margin-top:2px}
+.gc ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.gc li{font-size:14px;line-height:1.55;padding-left:12px;border-left:3px solid var(--line)}
+.gc li small{color:var(--muted)}
+.gok{--c:var(--ok)} .g232{--c:var(--acc)} .gno{--c:var(--bad)}
+.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.cnt div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.cnt b{display:block;font-size:22px;line-height:1.2}
+.cnt span{font-size:13px;color:var(--muted)}
+
+/* 標題對原文 */
+.vs{display:grid;gap:10px;margin-top:16px}
+.vr{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+.vr .h{background:var(--soft);padding:12px 14px;font-size:15px;font-weight:700;line-height:1.5}
+.vr .h small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.vr .o{padding:12px 16px;font-size:14.5px;line-height:1.65}
+.vr .o small{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+.vr .o q{font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;color:var(--muted);quotes:"“" "”"}
+
+/* 官方說法 */
+.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.cc{padding:12px 16px}
+.cc .top{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.cc p{font-size:14.5px;line-height:1.65}
+.cc p.chk{font-size:13px;color:var(--muted);margin-top:6px}
+
+/* 接下來 */
+.nx{display:grid;gap:8px;margin-top:16px}
+.nr{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.nr .d{font-weight:700;font-size:14.5px}
+.nr .d.u{color:var(--muted)}
+.nr .t{font-size:14.5px;line-height:1.6}
+.miss{margin-top:16px;background:var(--soft);border:1px dashed var(--muted);border-radius:12px;padding:12px 16px}
+.miss h3{font-size:15.5px}
+.miss ul{margin:6px 0 0;padding-left:1.2em;font-size:14.5px;display:grid;gap:4px}
+
+/* 來源 */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.stat b{display:block;font-size:clamp(19px,5vw,23px);line-height:1.25;white-space:nowrap}
+.stat span{display:block;font-size:13px;color:var(--muted)}
+.fn{margin-top:16px;padding:12px 16px}
+.fn ol{margin:0;padding-left:1.8em;display:grid;gap:7px;font-size:13.5px;line-height:1.6}
+.fn li .lv{margin-right:4px}
+.fn a{color:var(--acc);word-break:break-all}
+.foot{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.7}
+
+/* 新增：先搞懂背景與 17 項產品舉例 */
+.subh{margin-top:22px;font-size:16.5px;line-height:1.4}
+.bg-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.bgc{padding:14px 16px;display:grid;gap:8px;align-content:start}
+.bgc h3{font-size:16px;line-height:1.4}
+.bgc p{font-size:14.5px;line-height:1.65}
+.bgc ul{margin:0;padding-left:1.2em;display:grid;gap:5px;font-size:14px;line-height:1.55}
+.myth{margin-top:14px;background:var(--tw-bg);border:1px solid var(--tw);border-radius:12px;padding:12px 16px;font-size:14.5px;line-height:1.65}
+.myth h3{font-size:15.5px;color:var(--tw);margin-bottom:4px}
+.myth ul{margin:4px 0 0;padding-left:1.25em;display:grid;gap:5px}
+
+.tbl-wrap{margin-top:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.ctbl,.ptbl{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.55}
+.ctbl{min-width:540px}
+.ptbl{min-width:760px}
+.ctbl th,.ctbl td,.ptbl th,.ptbl td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ctbl thead th,.ptbl thead th{background:var(--soft);font-size:13px;font-weight:700;white-space:nowrap}
+.ctbl tbody tr:last-child td,.ptbl tbody tr:last-child td{border-bottom:none}
+.ptbl th.num,.ptbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ptbl td.num b{font-size:14.5px}
+.ptbl tr.grp td{background:var(--soft);font-weight:700;font-size:13.5px;color:var(--ink);padding:7px 11px}
+.ptbl .code{display:block;font-size:12px;color:var(--muted);font-family:Consolas,"Cascadia Mono",monospace}
+.ptbl .subv{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
+.ptbl .hi{color:var(--tw)}
+.ptbl .ok{color:var(--ok)}
+.ptbl .bad{color:var(--bad)}
+
+.chain{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.chain li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;box-shadow:var(--shadow)}
+.chain li .step{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.chain li .num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;flex-shrink:0}
+.chain li.now-step{border:2px solid var(--tw);background:var(--tw-bg)}
+.chain li.now-step .num{background:var(--tw)}
+.chain li b{display:block;font-size:15px;line-height:1.4;margin-bottom:4px}
+.chain li .src{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:12px;color:var(--muted)}
+
+.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.gloss div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.6}
+.gloss b{display:block;font-size:14.5px;margin-bottom:2px}
+
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.fc{padding:12px 14px;border-top:4px solid var(--c)}
+.fc h3{font-size:15px;color:var(--c);line-height:1.35}
+.fc p{font-size:13.5px;line-height:1.6;margin-top:5px}
+.fc .eq{margin-top:6px;background:var(--soft);border-radius:8px;padding:6px 9px;font-size:13px;font-weight:700}
+.f-now{--c:var(--s-old)} .f-prop{--c:var(--tw)} .f-alt{--c:var(--bad)}
+
+.assume{margin-top:14px;background:var(--mid-bg);border:1px dashed var(--mid);border-radius:12px;padding:11px 15px;font-size:14px;line-height:1.65}
+.assume b{color:var(--ink)}
+
+.pchart{margin-top:16px;padding:14px 16px;display:grid;gap:14px}
+.pr{display:grid;grid-template-columns:168px minmax(0,1fr);gap:12px;align-items:center}
+.pr .pn{font-size:14px;font-weight:700;line-height:1.4}
+.pr .pn small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.pr .bars{display:grid;gap:5px}
+.pr .br{display:grid;grid-template-columns:56px minmax(0,1fr) 48px;gap:8px;align-items:center;font-size:12.5px}
+.pr .br .lb{color:var(--muted);text-align:right;white-space:nowrap}
+.pr .br .tr{height:16px;background:var(--soft);border-radius:5px;overflow:hidden;position:relative}
+.pr .br .tr i{display:block;height:100%;border-radius:5px}
+.pr .br .tr i.c-now{background:var(--s-old)}
+.pr .br .tr i.c-prop{background:var(--s-new)}
+.pr .br .tr i.c-alt{background:var(--bad)}
+.pr .br .tr i.c-zero{background:var(--ok);min-width:4px}
+.pr .br .val{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll-hint{font-size:12.5px;color:var(--muted);margin-top:12px}
+
+@media (max-width:900px){
+  .ladder{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}
+  .g3,.cnt,.bg-cards,.chain,.f3{grid-template-columns:minmax(0,1fr)}
+  .cl,.gloss{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .ladder{grid-template-columns:minmax(0,1fr);row-gap:14px}
+  .ladder li.now{margin-top:6px}
+  .rr{grid-template-columns:64px minmax(0,1fr) 96px;gap:8px}
+  .rr .nm{font-size:13.5px}
+  .rr .v{font-size:13px}
+  .sr{grid-template-columns:minmax(0,1fr) 52px;row-gap:4px}
+  .sr .nm{grid-column:1 / -1}
+  .pr{grid-template-columns:minmax(0,1fr);gap:6px}
+  .pr .br{grid-template-columns:50px minmax(0,1fr) 46px;gap:6px}
+  .tl::before{left:7px}
+  .tl li{grid-template-columns:minmax(0,1fr);gap:2px;padding:6px 0 6px 28px}
+  .tl li::before{left:2px}
+  .tl li.big::before{left:0}
+  .tl .d{text-align:left}
+  .vr{grid-template-columns:minmax(0,1fr)}
+  .nr{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+/* ===== 共用追加樣式（301 那篇沒有、之後每篇都用）。init_template.py 會把這個檔併進 template\head.html ===== */
+
+/* 長引文自己一行 */
+.qline{display:block;margin-top:6px;font-family:Consolas,"Cascadia Mono",monospace;font-size:12.5px;line-height:1.6;color:var(--muted);quotes:"\201c" "\201d"}
+
+/* --- v2 結構：首屏四問、跳轉按鈕、收合的來源等級／名詞速查／原文 --- */
+.four{margin-top:14px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.four h2{font-size:17px}
+.four dl{margin:8px 0 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 12px}
+.four dt{font-size:13.5px;font-weight:800;color:var(--acc);padding-top:1px}
+.four dd{margin:0;font-size:15.5px;line-height:1.65}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.jump a{flex:1 1 220px;display:block;text-decoration:none;font-size:14.5px;font-weight:700;color:var(--acc);background:var(--acc-bg);border:1px solid var(--acc);border-radius:10px;padding:9px 12px}
+.legend-pop,.gloss-pop{margin-top:12px;font-size:13.5px}
+.legend-pop summary,.gloss-pop summary{cursor:pointer;color:var(--acc);font-weight:700}
+.legend-pop>div,.legend-pop>ul,.gloss-pop>dl{margin:8px 0 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.legend-pop>div,.legend-pop>ul{display:grid;gap:6px;list-style:none}
+.gloss-pop dl{display:grid;gap:6px}
+.gloss-pop dt{font-weight:700}
+.gloss-pop dd{margin:0 0 4px;color:var(--muted)}
+.oq{margin:6px 0 2px;font-size:13px}
+.oq summary{cursor:pointer;color:var(--muted);font-weight:600}
+.oq q{display:block;margin-top:6px;padding:8px 12px;background:var(--soft);border-left:3px solid var(--acc);border-radius:6px;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.6;color:var(--ink);quotes:"\201c" "\201d"}
+
+/* --- v3 圖像元件（2026-12-01）。顏色語意固定：綠＝准或已確認、黃＝附條件或延後、紅＝駁回或沒准、灰＝不在權限或媒體說法、藍＝中性數字 --- */
+
+/* 1 首屏：三個大數字＋進度條 */
+.hero3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.hero3 div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow)}
+.hero3 b{display:block;font-size:clamp(19px,5.6vw,28px);line-height:1.2}
+.hero3 span{display:block;font-size:12.5px;color:var(--muted);line-height:1.45}
+.hero3 .ok b{color:var(--ok)} .hero3 .mid b{color:var(--mid)} .hero3 .bad b{color:var(--bad)} .hero3 .num b{color:var(--acc)}
+.steps{display:flex;gap:4px;margin:10px 0 0;padding:0;list-style:none}
+.steps li{flex:1 1 0;min-width:0;font-size:11.5px;line-height:1.35;text-align:center;padding:6px 3px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.steps li b{display:block;font-size:12.5px}
+.steps li.done{background:var(--ok-bg);color:var(--ok)}
+.steps li.now{background:var(--tw);color:var(--card)}
+
+/* 2 範圍帶：把一段範圍（高度、金額、稅率區間）照比例切成幾段 */
+.band{margin-top:14px;padding:16px 16px 14px}
+.band .rowlab{font-size:13px;font-weight:700;margin:10px 0 4px}
+.band .rowlab:first-child{margin-top:0}
+.band .track{position:relative;display:flex;height:30px;border-radius:7px;overflow:hidden;background:var(--soft)}
+.band .seg{height:100%}
+.seg.ok{background:var(--ok)} .seg.mid{background:var(--mid)} .seg.bad{background:var(--bad)} .seg.ask{background:var(--b-add)} .seg.num{background:var(--b-net)}
+.seg.no{background:repeating-linear-gradient(45deg,var(--b-oth) 0 6px,transparent 6px 12px)}
+.band .ticks{position:relative;height:34px;font-size:11.5px;color:var(--muted)}
+.band .ticks span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
+.band .ticks span.low{top:17px}
+.band .ticks span:first-child{transform:none}
+.band .ticks span:last-child{transform:translateX(-100%)}
+.keyl{display:grid;gap:5px;margin-top:10px;font-size:13.5px}
+.keyl span{display:flex;gap:8px;align-items:baseline}
+.keyl i{flex:0 0 14px;height:12px;border-radius:3px;display:inline-block;transform:translateY(1px)}
+
+/* 3 單位圖：一格代表固定數量，量級差很多時用（橫條會細到看不見） */
+.units{margin-top:14px;padding:14px 16px;display:grid;gap:12px}
+.urow{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:start}
+.urow .nm{font-size:13.5px;font-weight:700;line-height:1.4}
+.urow .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:2px;max-width:560px}
+.cells i{aspect-ratio:1;border-radius:2px;background:var(--b-net)}
+.cells.plan i{background:var(--b-add)}
+.cells.real i{background:var(--b-oth)}
+.cells i.half{background:linear-gradient(90deg,var(--b-net) 50%,var(--soft) 50%)}
+.cells.plan i.half{background:linear-gradient(90deg,var(--b-add) 50%,var(--soft) 50%)}
+.cells.real i.half{background:linear-gradient(90deg,var(--b-oth) 50%,var(--soft) 50%)}
+
+/* 4 階梯圖＋時間尺：幾個期限各要做到多少、彼此隔多久 */
+.ms{margin-top:14px;padding:16px}
+.ms .bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;align-items:end;height:150px;border-bottom:2px solid var(--line)}
+.ms .bars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.ms .bars b{font-size:14px;margin-bottom:3px}
+.ms .bars i{display:block;background:var(--b-net);border-radius:6px 6px 0 0;min-height:4px}
+.ms .lab{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;text-align:center;font-size:12.5px;margin-top:6px}
+.ms .lab small{display:block;color:var(--muted);font-size:11.5px}
+.ruler{display:flex;margin-top:14px;font-size:11.5px;color:var(--muted);text-align:center}
+.ruler span{border-top:4px solid var(--b-add);padding-top:4px;min-width:0}
+.ruler span.wait{border-top-color:var(--mid)}
+
+/* 5 裁決列：一列一個爭點，中間的色塊是結果 */
+.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)} .chip.mid{background:var(--mid-bg);color:var(--mid)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)} .chip.out{background:var(--soft);color:var(--muted)}
+.rul{display:grid;gap:8px;margin-top:14px}
+.rul .r{display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(0,1.6fr);gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.rul .r .chip{justify-self:start}
+.rul .issue{font-size:14.5px;font-weight:700;line-height:1.4}
+.rul .issue small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.rul .why{font-size:13.5px;line-height:1.5;color:var(--muted)}
+
+/* 6 來源強度條：這篇有多少靠官方原文 */
+.srcbar{margin-top:14px;padding:14px 16px}
+.srcbar .track{display:flex;height:26px;border-radius:7px;overflow:hidden}
+.srcbar .track i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:var(--card);min-width:0;white-space:nowrap;overflow:hidden}
+.srcbar .track i.a{background:var(--ok)} .srcbar .track i.b{background:var(--acc)} .srcbar .track i.u{background:var(--tw)} .srcbar .track i.c{background:var(--mid)}
+
+@media (max-width:640px){
+  .four dl{grid-template-columns:minmax(0,1fr);gap:2px}
+  .four dd{margin-bottom:8px}
+  .hero3{grid-template-columns:minmax(0,1fr)}
+  .hero3 div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center}
+  .hero3 b{font-size:20px;line-height:1.25}
+  .steps li{font-size:10.5px}
+  .steps li b{font-size:11.5px}
+  .urow{grid-template-columns:minmax(0,1fr);gap:4px}
+  .rul .r{grid-template-columns:minmax(0,1fr);gap:4px}
+}
+
+/* 相關議題（2026-12-06）：文末延伸問題，像 Perplexity；related.md 由 assemble_page.py 放進第 6 節最後 */
+.related{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 4px;box-shadow:var(--shadow)}
+.related h3{font-size:15.5px;margin:0}
+.related h3 small{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:2px}
+.related ol{list-style:none;margin:8px 0 0;padding:0}
+.related li{position:relative;border-top:1px solid var(--line);padding:9px 56px 9px 0}
+.related li::after{content:"\5F85\89E3\6790";position:absolute;right:0;top:11px;font-size:11.5px;line-height:1.4;padding:1px 6px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.related li.done::after{content:"\2192";background:none;font-size:16px;top:8px;font-weight:700;color:var(--tw)}
+.related .rq{display:block;font-weight:600;line-height:1.5}
+.related .rw{display:block;font-size:13px;line-height:1.5;color:var(--muted);margin-top:2px}
+.related li.done a{display:block;color:inherit;text-decoration:none}
+.related li.done .rq{color:var(--tw)}
+/* 本篇追加 */
+/* 使用共用元件，無新增樣式。 */
+.backlink{margin:0 0 8px;font-size:14px}.backlink a{color:var(--acc);text-decoration:none}.backlink a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="backlink"><a href="../../category.html?cat=news-analysis">← 新聞解析</a></p>
+  <p class="kicker">新聞解析｜資料截至 2026-12-12 10:23（台灣時間）</p>
+  <h1>白宮要各機關用AI補漏洞：值得注意的是新增的交付與回報責任</h1>
+  <div class="hero3" role="img" aria-label="2項不同漏洞；IIS漏洞KEV到期日期12月13日；白宮要求30日內盤點對外IT與OT系統">
+    <div class="num"><b>2項漏洞</b><span>ASP.NET與IIS分開修補<sup><a href="#fn2">2</a><a href="#fn4">4</a></sup></span></div>
+    <div class="mid"><b>12/13</b><span>IIS的KEV到期欄位<sup><a href="#fn4">4</a></sup></span></div>
+    <div class="mid"><b>30日</b><span>民用機關盤點對外IT／OT<sup><a href="#fn3">3</a></sup></span></div>
+  </div>
+  <ol class="steps" role="img" aria-label="文件程序：12月8日ASP.NET更新、12月10日IIS另補、12月11日白宮定責，現在執行與驗證，後續依15至180日及12個月期限交付與汰換">
+    <li class="done"><b>先補.NET</b>12/8</li>
+    <li class="done"><b>IIS另補</b>12/10</li>
+    <li class="done"><b>白宮定責</b>12/11</li>
+    <li class="now"><b>執行驗證</b>現在</li>
+    <li><b>回報汰換</b>依各期限</li>
+  </ol>
+  <p class="note">更新採供應商日期，白宮採美國官方日期；這是文件先後，不代表已證實的攻擊因果。<sup><a href="#fn2">2</a><a href="#fn3">3</a></sup></p>
+  <div class="four">
+    <h2>先看結論</h2>
+    <dl>
+      <dt>之前已經知道的</dt><dd>6/2已有AI防禦、跨機關責任及30／60日期限，6/10已有風險修補框架。<sup><a href="#fn9">9</a><a href="#fn7">7</a></sup></dd>
+      <dt>這次新增的</dt><dd>12/10另補IIS；12/11要求各民用機關交付清冊、風險分析、汰換與回報成果。<sup><a href="#fn1">1</a><a href="#fn3">3</a></sup></dd>
+      <dt>還沒定的</dt><dd>「2個網路遭入侵」仍是媒體引述，尚無官方調查原文或AI防禦成效可核對。<sup><a href="#fn11">11</a><a href="#fn13">13</a><a href="#fn3">3</a></sup></dd>
+      <dt>下一個驗證點</dt><dd>先看12/12、12/13兩項漏洞的處置證據，再看30日清冊的覆蓋與缺口。<sup><a href="#fn4">4</a><a href="#fn3">3</a></sup></dd>
+    </dl>
+  </div>
+  <nav class="jump"><a href="#s1">兩項更新怎麼分 ↓</a><a href="#s3">新要求與既有制度 ↓</a><a href="#s6">用什麼驗證成果 ↓</a></nav>
+  <nav class="toc"><a href="#s1">原文要求</a><a href="#s2">消息界線</a><a href="#s3">規模與期限</a><a href="#s4">各方說法</a><a href="#s5">台灣公告</a><a href="#s6">後續檢核</a></nav>
+  <details class="legend-pop"><summary>ⓘ 來源等級說明</summary><ul>
+    <li><span class="lv lvA">A</span>當事機關或公司原文。</li>
+    <li><span class="lv lvB">B</span>通常指獨立來源一致；本文國防部回應特標「官方發言經媒體轉述」，不算獨立證實。</li>
+    <li><span class="lv lvC">C</span>單一媒體或匿名消息。</li>
+    <li><span class="lv lvU">單方說法</span>當事人的主張，與查證結果分開。</li>
+    <li><span class="rj">研究者推算</span>依原始數值計算，非官方另行公布。</li>
+  </ul></details>
+</header>
+
+<section id="s1">
+  <h2 class="sec">修補兩項漏洞，與建立AI防禦程序，是不同工作</h2>
+  <p class="take">微軟12/11區分兩項正在被利用的漏洞；白宮同日要求民用機關盤點、驗證與處置，尚非完成成果。<sup><a href="#fn2">2</a><a href="#fn3">3</a></sup></p>
+  <div class="g3">
+    <div class="card gc g232"><h3>ASP.NET：NemesIIS</h3><ul><li>CVE-2026-142748屬.NET Framework，12/8已有更新。<sup><a href="#fn2">2</a></sup></li></ul></div>
+    <div class="card gc g232"><h3>IIS：另一項弱點</h3><ul><li>CVE-2026-105519於12/10非例行修補，不能視為前項改名。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></li></ul></div>
+    <div class="card gc g232"><h3>白宮：新增交付</h3><ul><li>各機關須交清冊缺口、已驗證弱點與處置摘要，由國家網路總監及國安／國土安全會議人員追蹤。<sup><a href="#fn3">3</a></sup></li></ul></div>
+  </div>
+  <p class="note">12/10累積Windows更新可取代12/8的Windows更新，卻不取代.NET Framework更新；兩項裝妥可一次完整重啟，僅重啟IIS不足。疑似遭入侵者仍須查後門與金鑰外洩。<sup><a href="#fn2">2</a></sup></p>
+  <details class="oq"><summary>原文：微軟12/11指引，Immediate actions／Reboot affected servers</summary><q>Both required updates can be installed before a single full server reboot.</q><sup><a href="#fn2">2</a></sup></details>
+  <p class="note">白宮第2節以民用機關為對象，第7節排除軍事部門；工具須獲授權、適切且有效，執行受法律及可用預算限制。<sup><a href="#fn3">3</a></sup></p>
+  <details class="oq"><summary>原文：NSPM-19第2(a)節的工具條件</summary><q>using SI models and SI-enabled tools as authorized, appropriate, and effective</q><sup><a href="#fn3">3</a></sup></details>
+  <details class="gloss-pop"><summary>名詞速查</summary><dl>
+    <dt>IIS／ASP.NET</dt><dd>前者是微軟網站伺服器軟體，後者是建置網站應用的框架。<sup><a href="#fn1">1</a><a href="#fn5">5</a></sup></dd>
+    <dt>KEV／BOD</dt><dd>已知遭利用弱點清單／具約束力的作業指令；本文涉及部分美國民用行政機關。<sup><a href="#fn6">6</a><a href="#fn7">7</a></sup></dd>
+    <dt>machine key</dt><dd>ASP.NET保護驗證與應用資料使用的金鑰，外洩後補丁不一定能清除既有存取。<sup><a href="#fn1">1</a></sup></dd>
+    <dt>SI</dt><dd>白宮稱Super Intelligence；本文僅作文件用語，不視為通用超級智慧已獲證實。<sup><a href="#fn3">3</a></sup></dd>
+  </dl></details>
+</section>
+
+<section id="s2">
+  <h2 class="sec">「2個網路」不等於核心指揮系統已證實遭入侵</h2>
+  <p class="take">NBC公開副標引述消息人士稱2個網路遭存取；本文未取得官方確認原文，不能擴張成核心作戰系統失守。<sup><a href="#fn11">11</a><a href="#fn13">13</a></sup></p>
+  <div class="vs">
+    <div class="vr"><div class="h">網路＝指揮系統？<small>新浪快訊與NBC用語差異</small></div><div class="o">新浪稱內部系統；NBC只足以支持2個網路。國防部所稱已穩定的是非機密開發環境，不能套到這2個網路。<sup><a href="#fn12">12</a><a href="#fn11">11</a><a href="#fn13">13</a></sup></div></div>
+    <div class="vr"><div class="h">142748＝105519？</div><div class="o">兩者編號、組件與補丁日期不同，不能共用一項修補完成判定。<sup><a href="#fn2">2</a></sup></div></div>
+    <div class="vr"><div class="h">KEV列入＝另發緊急指令？</div><div class="o">執行路徑是既有BOD26-04；所附指令目錄未見本週IIS專屬ED。到期欄不等於全球企業法定期限。<sup><a href="#fn4">4</a><a href="#fn6">6</a><a href="#fn7">7</a></sup></div></div>
+    <div class="vr"><div class="h">民用機關分期工作＝全政府立即上AI？</div><div class="o">適用範圍與工具條件見<a href="#s1">第1節</a>；文件也沒有把新令與司令部、兩漏洞寫成單一攻擊鏈。<sup><a href="#fn3">3</a></sup></div></div>
+  </div>
+</section>
+
+<section id="s3">
+  <h2 class="sec">清單項目增加，不能當成受害人增加</h2>
+  <p class="take">可核對的是漏洞、日期與交付要求；沒有可加總的全球受害母體。<sup><a href="#fn4">4</a><a href="#fn3">3</a></sup></p>
+  <ol class="tl" role="img" aria-label="2026年雙漏洞日期對照：142748補丁12月8日、KEV加入12月9日、到期12月12日；105519補丁12月10日、加入12月10日、到期12月13日；加入到到期的日期差均為3日">
+    <li class="us"><div class="d">142748<small>ASP.NET</small></div><div class="e">補丁12/8 → KEV 12/9 → 到期12/12<sup><a href="#fn2">2</a><a href="#fn4">4</a></sup></div></li>
+    <li class="us"><div class="d">105519<small>IIS</small></div><div class="e">補丁12/10 → KEV 12/10 → 到期12/13<sup><a href="#fn2">2</a><a href="#fn4">4</a></sup></div></li>
+  </ol>
+  <p class="note">單位均為日期，加入至到期各差3日，非精確72小時。兩項都要求鑑識初查，個別資產仍依BOD曝露與風險條件處置；鑑識指引的小時階段是建議。<span class="rj">研究者推算</span><sup><a href="#fn4">4</a><a href="#fn7">7</a><a href="#fn8">8</a></sup></p>
+  <div class="card rates" role="img" aria-label="各年1月1日至12月9日KEV項目：2024年174，橫條51.63%；2025年233，69.14%；2026年337，100%">
+    <div class="rr"><div class="nm">2024</div><div class="tr"><i class="net" style="width:51.63%"></i></div><div class="v"><b>174項</b></div></div>
+    <div class="rr"><div class="nm">2025</div><div class="tr"><i class="net" style="width:69.14%"></i></div><div class="v"><b>233項</b></div></div>
+    <div class="rr"><div class="nm">2026</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>337項</b></div></div>
+  </div>
+  <p class="note">依2026.12.11清單dateAdded重算各年1/1～12/9，條寬＝項目數÷337。這是收錄項目，非新漏洞總量、網攻、全球受害機構或AI攻擊件數。<span class="rj">研究者推算</span><sup><a href="#fn4">4</a></sup></p>
+  <h3 class="subh">白宮期限：有要求，尚無完成率</h3>
+  <ol class="tl" role="img" aria-label="以2026年12月11日起算：15日12月26日指定官員；30日2027年1月10日盤點；60日2月9日辨識高影響系統；90日3月11日對外系統風險評估；180日6月9日延伸分析；12個月12月11日汰換老舊系統。日期為推算，非完成率">
+    <li class="fut"><div class="d">15日</div><div class="e">12/26：指定執行官員</div></li>
+    <li class="fut"><div class="d">30日</div><div class="e">2027-01-10：對外IT／OT清冊、跨部會應變程序</div></li>
+    <li class="fut"><div class="d">60日</div><div class="e">02/09：辨識高影響系統、深入掃描參數；合作、補助與通報政策</div></li>
+    <li class="fut"><div class="d">90日</div><div class="e">03/11：對外系統風險評估、優先汰換或零信任計畫</div></li>
+    <li class="fut"><div class="d">180日</div><div class="e">06/09：完成非高影響系統延伸弱點分析</div></li>
+    <li class="fut"><div class="d">12個月</div><div class="e">12/11：移除或替換老舊系統，受撥款限制</div></li>
+  </ol>
+  <p class="note">以上2026-12-11加原文日數或12個曆月，不順延假日；時間線按節點列示，間距不代表日數比例。高影響系統評估另從清冊建立後60日起算。<span class="rj">研究者推算</span><sup><a href="#fn3">3</a></sup></p>
+  <div class="tbl-wrap"><table class="ctbl"><thead><tr><th>前例與新增日期</th><th>做法與交付差別</th></tr></thead><tbody>
+    <tr><td>2021-11-03</td><td>BOD22-01已建立KEV修補制度。<sup><a href="#fn7">7</a></sup></td></tr>
+    <tr><td>2026-06-02／06-10</td><td>前令已有AI工具、資訊交換中心、30／60日期限；BOD再依風險排序。<sup><a href="#fn9">9</a><a href="#fn7">7</a></sup></td></tr>
+    <tr><td>12/10～12/12</td><td>12/10另補IIS並列KEV；12/11微軟整合指引、白宮具體列各民用機關交付；12/12為142748清單到期日，非完成證據。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a><a href="#fn4">4</a></sup></td></tr>
+  </tbody></table></div>
+  <p class="note">差別在每個機關須交付什麼，不是12月首次採AI或首次設期限。<sup><a href="#fn9">9</a><a href="#fn3">3</a></sup></p>
+</section>
+
+<section id="s4">
+  <h2 class="sec">配置、制度與適用條件，都限制了趨勢判斷</h2>
+  <p class="take">一次非例行修補與一道新令，仍不足以證明長期攻防成果；限制外推也不代表事件已結束。<sup><a href="#fn1">1</a><a href="#fn3">3</a></sup></p>
+  <div class="cl">
+    <div class="card cc"><div class="top"><b>微軟</b><span class="lv lvA">A</span></div><p>確認利用，但105519須有ASP.NET表單驗證及設定式存取限制，並非所有部署都有。<sup><a href="#fn1">1</a><a href="#fn5">5</a></sup></p><p class="chk">兩項均列Critical；CVSS v3.1分別為142748的9.8、105519的8.1，分類與分數不同，均非成功率。<sup><a href="#fn5">5</a></sup></p></div>
+    <div class="card cc"><div class="top"><b>CISA</b><span class="lv lvA">A</span></div><p>沿用6月框架，依資產曝露及風險決定處置。<sup><a href="#fn7">7</a></sup></p><p class="chk">142748勒索欄為Known，105519為Unknown；未知不等於沒有。<sup><a href="#fn4">4</a></sup></p></div>
+    <div class="card cc"><div class="top"><b>白宮</b><span class="lv lvA">A</span></div><p>要求驗證弱點、回報完成與規劃處置，尚無成果可核對。<sup><a href="#fn3">3</a></sup></p><p class="chk">預算、工具授權與資訊敏感性均限制適用或公開範圍。<sup><a href="#fn3">3</a></sup></p></div>
+    <div class="card cc"><div class="top"><b>國防部</b><span class="lv lvB">B 官方發言經媒體轉述</span><span class="lv lvU">單方說法</span></div><p>12/11稱正調查非機密開發環境可能的未授權活動，環境已穩定，未發現機密網路或核心作戰影響。<sup><a href="#fn13">13</a></sup></p><p class="chk">局部影響說法尚非獨立鑑識；未證實的跨案連結也不等於已駁回。<sup><a href="#fn13">13</a></sup></p></div>
+  </div>
+</section>
+
+<section id="s5">
+  <h2 class="sec">台灣公告要先對CVE編號</h2>
+  <p class="take">資安署12/9警示是142748，涵蓋傳統ASP.NET／.NET Framework，要求盤點、更新、重啟與驗證；不能換成105519的新公告。<sup><a href="#fn10">10</a></sup></p>
+  <p class="note">公告「未列KEV」與本次清單不同；兩者同載12/9且無足夠時刻，不判先後。本文未取得105519台灣新公告或台灣受害數，也無文件證明美國新令直接適用台灣。<sup><a href="#fn10">10</a><a href="#fn4">4</a><a href="#fn3">3</a></sup></p>
+</section>
+
+<section id="s6">
+  <h2 class="sec">用清冊、驗證與處置成果檢驗轉折</h2>
+  <p class="take">判斷要從「要求」提高到「持續成效」，須有覆蓋、缺口、驗證與修補成果；只數AI提出的漏洞不夠。清冊受敏感性保護，未公開不等於未做。<sup><a href="#fn3">3</a></sup></p>
+  <div class="nx">
+    <div class="nr"><div class="d">12/12、12/13</div><div class="t">看兩CVE處置及鑑識紀錄；有更新、重啟與入侵處置證據，才改判為已處置。<sup><a href="#fn4">4</a><a href="#fn2">2</a><a href="#fn7">7</a></sup></div></div>
+    <div class="nr"><div class="d">15／30日</div><div class="t">看執行官員、清冊與應變程序；有覆蓋與缺口才能判斷盤點進展。<sup><a href="#fn3">3</a></sup></div></div>
+    <div class="nr"><div class="d">60／90日</div><div class="t">看高影響辨識、已驗證弱點、對外風險評估及對策；只有清冊不能判為完成防禦。<sup><a href="#fn3">3</a></sup></div></div>
+    <div class="nr"><div class="d">180日／12個月</div><div class="t">看延伸分析與實際退役、替換數；有持續處置成果才支持政策落實。日期換算見<a href="#s3">期限表</a>。<sup><a href="#fn3">3</a></sup></div></div>
+    <div class="nr"><div class="d u">調查日期未定</div><div class="t">看司令部／國防部正式調查；官方確認才提高事件確定性，共同技術證據才支持跨案連結。<sup><a href="#fn11">11</a><a href="#fn13">13</a></sup></div></div>
+  </div>
+  <div class="miss"><h3>這篇沒涵蓋的</h3><ul>
+    <li>尚未取得：官方入侵原文、全球受害總數、跨案技術連結、聯邦完成率與AI成效、105519台灣新公告。<sup><a href="#fn11">11</a><a href="#fn13">13</a><a href="#fn3">3</a><a href="#fn10">10</a></sup></li>
+  </ul></div>
+
+  <div class="related">
+    <h3>相關議題<small>這篇沒展開、值得再追的問題；之後做成解析會在這裡加連結</small></h3>
+    <ol>
+      <li><span class="rq">KEV清單增加，反映利用變多還是收錄範圍改變？</span><span class="rw">釐清337項能支持多少威脅擴張的判斷。</span></li>
+      <li><span class="rq">聯邦雲端服務的修補責任，如何分給機關與供應商？</span><span class="rw">補上期限要求能否涵蓋外包系統的執行缺口。</span></li>
+      <li><span class="rq">兩項漏洞的設定門檻，如何改變盤點範圍？</span><span class="rw">分清哪些系統需要另補，避免把IIS全數當受害者。</span></li>
+      <li><span class="rq">自願通報的處罰寬免，保留了哪些強制通報義務？</span><span class="rw">判讀資訊共享政策是否只是降低部分通報阻力。</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="sources">
+  <h2 class="sec">來源與核對</h2>
+  <p class="trial"><b>這篇怎麼寫的：</b>依供應商、白宮、CISA與台灣官方文字核對編號及日期；媒體僅短述。日期換算與清單計數另標推算，要求不當成成果。</p>
+  <div class="card srcbar" role="img" aria-label="13則註腳：A官方原文10則，76.92%；B官方發言經媒體轉述1則，7.69%；C媒體2則，15.38%。國防部仍是當事人說法">
+    <div class="track"><i class="a" style="width:76.9231%">官方原文10</i><i class="b" style="width:7.6923%">1</i><i class="c" style="width:15.3846%">2</i></div>
+    <div class="keyl"><span><i style="background:var(--ok)"></i>A：10則</span><span><i style="background:var(--acc)"></i>B：1則，官方發言經媒體轉述，仍屬當事人說法</span><span><i style="background:var(--mid)"></i>C：2則媒體</span></div>
+  </div>
+  <p class="note">比例按下列註腳則數計算，同稿不重複計為獨立證據；來源比例不代表事件確定機率。<span class="rj">研究者推算</span></p>
+  <div class="stats"><div class="stat"><b>2／2</b><span>原文引句已逐字核對</span></div><div class="stat"><b>13則</b><span>註腳，含10則官方原文</span></div><div class="stat"><b>6張</b><span>數字或日期圖</span></div></div>
+  <div class="card fn"><ol>
+    <li id="fn1"><span class="lv lvA">A</span>微軟，Customer guidance for the out-of-band IIS security update CVE-2026-105519，2026-12-10、12/11修訂，<a href="https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519">更新指引</a>。</li>
+    <li id="fn2"><span class="lv lvA">A</span>微軟，Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft guidance，2026-12-11，<a href="https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/">雙漏洞說明</a>。</li>
+    <li id="fn3"><span class="lv lvA">A</span>白宮，NSPM-19，2026-12-11，第2～8節，<a href="https://www.whitehouse.gov/presidential-actions/2026/12/national-security-presidential-memorandum-nspm-19/">備忘錄全文</a>。成果尚未取得，日期換算由本文計算。</li>
+    <li id="fn4"><span class="lv lvA">A</span>CISA，Known Exploited Vulnerabilities Catalog，版本2026.12.11，<a href="https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json">官方清單</a>。兩CVE日期與鑑識欄、各年同截止計數均依此核對。</li>
+    <li id="fn5"><span class="lv lvA">A</span>微軟，2026-Dec CVRF，2026-12月版、本次資料截至12/12，<a href="https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2026-Dec">官方機器可讀公告</a>。核對兩CVE的FAQ、產品嚴重性與CVSS v3.1。</li>
+    <li id="fn6"><span class="lv lvA">A</span>CISA，Cybersecurity Directives及指令目錄，2026-12-12取得，<a href="https://www.cisa.gov/news-events/directives">指令總覽</a>、<a href="https://www.cisa.gov/news-events/directives/all?f%5B0%5D=directive_type%3A35">目錄</a>。所附目錄未見本週IIS專屬ED，不宣稱已遍查所有歷史指令。</li>
+    <li id="fn7"><span class="lv lvA">A</span>CISA，BOD26-04: Prioritizing Security Updates Based on Risk，2026-06-10，<a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk">適用範圍、背景與附錄A</a>。</li>
+    <li id="fn8"><span class="lv lvA">A</span>CISA，BOD26-04 Implementation Guidance，2026-06-10，<a href="https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk">鑑識初查指引</a>。小時階段為建議最佳實務。</li>
+    <li id="fn9"><span class="lv lvA">A</span>白宮，EO14409: Promoting Advanced Artificial Intelligence Innovation and Security，2026-06-02，<a href="https://www.whitehouse.gov/presidential-actions/2026/06/promoting-advanced-artificial-intelligence-innovation-and-security/">全文</a>、<a href="https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14409.pdf">公報版</a>第1～2頁；同一命令合列1則。</li>
+    <li id="fn10"><span class="lv lvA">A</span>資安署，〈因應微軟IIS／ASP.NET重大安全漏洞〉，2026-12-09，<a href="https://moda.gov.tw/ACS/press/news/press/21778">官方公告</a>。對應142748，非105519。</li>
+    <li id="fn11"><span class="lv lvC">C</span>NBC，New cyber incidents targeted Defense Department systems, sources say，2026-12-10 11:32 EST（台灣12/11 00:32），<a href="https://www.nbcnews.com/politics/national-security/new-cyber-incidents-targeted-defense-department-systems-sources-say-rcna613881">報導</a>。僅核對公開副標與首段；2個網路為匿名消息。</li>
+    <li id="fn12"><span class="lv lvC">C</span>新浪，〈攻擊涉及兩個內部系統〉短快訊，2026-12-11 00:37台灣時間，<a href="https://finance.sina.cn/7x24/2026-12-11/detail-inkcsppx3639448.d.html">快訊</a>。不算獨立官方確認。</li>
+    <li id="fn13"><span class="lv lvB">B</span>國防部官方發言經Defense One轉述，Foreign hackers targeted Cyber Command: sources，2026-12-10刊、12/11增回應，<a href="https://www.defenseone.com/threats/2026/12/cyber-command-defense-hackers/417726/">報導與回應</a>。仍屬當事人說法；Nextgov同稿不作第二份獨立證實，匿名跨案推測不採作已證實事實。</li>
+  </ol></div>
+  <p class="foot">文件要求、媒體消息與當事人回應分別標示；未取得的調查與成果保留不確定性。這頁是資訊整理，不是投資建議。</p>
+</section>
+
+</div>
+</body>
+</html>

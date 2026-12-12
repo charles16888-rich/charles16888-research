@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>Fed 官員與 AI 通膨</title>
+<style>
+:root{
+  --bg:#f5f6f8; --card:#ffffff; --ink:#1b2230; --muted:#5a6577; --line:#dfe3ea; --soft:#eef1f5;
+  --acc:#1a5fd0; --acc-bg:#e1ecfd;
+  --tw:#c2410c; --tw-bg:#fdecdb;
+  --ok:#14804a; --ok-bg:#dcf3e6;
+  --mid:#a86b00; --mid-bg:#fbefd4;
+  --bad:#c0392b; --bad-bg:#fbe3df;
+  --b-net:#1a5fd0; --b-add:#8fb3ef; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#1a5fd0; --s-new:#c2410c;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+    --acc:#86b4ff; --acc-bg:#172a4b;
+    --tw:#ffa06b; --tw-bg:#3e2815;
+    --ok:#4cc586; --ok-bg:#12341f;
+    --mid:#e8ab3c; --mid-bg:#3a2c0c;
+    --bad:#ff7b6e; --bad-bg:#3d1a16;
+    --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+    --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+  --acc:#86b4ff; --acc-bg:#172a4b;
+  --tw:#ffa06b; --tw-bg:#3e2815;
+  --ok:#4cc586; --ok-bg:#12341f;
+  --mid:#e8ab3c; --mid-bg:#3a2c0c;
+  --bad:#ff7b6e; --bad-bg:#3d1a16;
+  --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;overflow-wrap:anywhere}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 64px}
+h1,h2,h3,h4,p{margin:0}
+sup{font-size:.7em;line-height:0}
+sup a{color:var(--acc);text-decoration:none;padding:0 1px}
+sup a + a::before{content:",";color:var(--muted);padding-right:1px}
+.kicker{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.03em}
+h1{font-size:clamp(23px,3.3vw,33px);line-height:1.32;margin-top:4px}
+.trial{margin-top:12px;font-size:14px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
+.trial b{color:var(--ink)}
+.three{margin-top:16px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.three h2{font-size:17px}
+.three ol{margin:8px 0 0;padding-left:1.4em;display:grid;gap:8px;font-size:16px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:14px;align-items:center;font-size:13px;color:var(--muted)}
+.lv{display:inline-flex;align-items:center;font-size:12px;font-weight:700;border-radius:6px;padding:0 7px;line-height:1.7;white-space:nowrap}
+.lvA{color:var(--ok);background:var(--ok-bg)}
+.lvB{color:var(--acc);background:var(--acc-bg)}
+.lvC{color:var(--mid);background:var(--mid-bg)}
+.lvU{color:var(--tw);background:var(--tw-bg)}
+.rj{background:var(--mid-bg);border-radius:4px;padding:0 4px;font-size:.92em;white-space:nowrap}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.toc a{font-size:13.5px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:3px 11px}
+
+section{margin-top:42px}
+h2.sec{font-size:clamp(20px,2.4vw,24px);line-height:1.35}
+.take{margin-top:8px;font-size:16px;max-width:54em}
+.note{margin-top:10px;font-size:13.5px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+
+/* 進度 */
+.ladder{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.ladder li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 10px 12px;font-size:13px;line-height:1.5}
+.ladder li b{display:block;font-size:14.5px;line-height:1.35;margin-bottom:3px}
+.ladder li span{color:var(--muted)}
+.ladder li.done{border-top:5px solid var(--ok)}
+.ladder li.now{border:2px solid var(--tw);border-top-width:5px;background:var(--tw-bg)}
+.ladder li.now::before{content:"現在在這";position:absolute;top:-13px;left:8px;background:var(--tw);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:0 8px;line-height:1.8}
+.ladder li.next{border-top:5px dashed var(--line)}
+
+/* 稅率比較 */
+.rates{margin-top:16px;padding:14px 16px}
+.rr{display:grid;grid-template-columns:92px minmax(0,1fr) 128px;gap:10px;align-items:center;padding:4px 0}
+.rr .nm{font-size:14.5px;font-weight:700;text-align:right}
+.rr.tw .nm{color:var(--tw)}
+.rr .tr{position:relative;height:24px;background:var(--soft);border-radius:6px;overflow:hidden}
+.rr .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.rr .tr i.net{background:var(--b-net)}
+.rr .tr i.add{background:var(--b-add)}
+.rr .tr i.oth{background:var(--b-oth)}
+.rr.tw .tr{outline:2px solid var(--tw);outline-offset:1px}
+.rr .v{font-size:14px;line-height:1.35}
+.rr .v b{font-size:15.5px}
+.rr .v small{display:block;color:var(--muted);font-size:12px}
+.rkey{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13.5px}
+.rkey span{display:inline-flex;align-items:center;gap:6px}
+.rkey i{width:14px;height:12px;border-radius:3px;display:inline-block}
+
+/* 不疊加的算法 */
+.stk{margin-top:16px;padding:14px 16px;display:grid;gap:10px}
+.sr{display:grid;grid-template-columns:150px minmax(0,1fr) 58px;gap:10px;align-items:center}
+.sr .nm{font-size:14px;line-height:1.4;font-weight:700}
+.sr .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.sr .bar{display:flex;height:30px;border-radius:6px;overflow:hidden;background:var(--soft)}
+.sr .bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;min-width:0}
+.sr .bar .mfn{background:var(--s-mfn)}
+.sr .bar .old{background:var(--s-old)}
+.sr .bar .new{background:var(--s-new)}
+.sr .tot{font-size:18px;font-weight:800;text-align:right}
+
+/* 時間線 */
+.tl{list-style:none;margin:16px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:131px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl li{position:relative;display:grid;grid-template-columns:118px minmax(0,1fr);gap:28px;padding:6px 0}
+.tl li::before{content:"";position:absolute;left:126px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--muted)}
+.tl li.us::before{border-color:var(--acc);background:var(--acc)}
+.tl li.tw::before{border-color:var(--tw);background:var(--tw)}
+.tl li.fut::before{border-style:dashed;background:var(--card)}
+.tl li.big::before{width:16px;height:16px;left:124px;top:12px;border-color:var(--tw);background:var(--tw);box-shadow:0 0 0 4px var(--tw-bg)}
+.tl .d{font-size:14px;font-weight:700;text-align:right;line-height:1.5;padding-top:4px}
+.tl .d small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.tl .e{font-size:15px;line-height:1.6;padding-top:3px}
+.tl .e .lv{margin-left:6px;vertical-align:1px}
+
+/* 豁免三欄 */
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.gc{padding:14px 16px;border-top:5px solid var(--c)}
+.gc h3{font-size:16px;color:var(--c);line-height:1.4}
+.gc p.sub{font-size:13px;color:var(--muted);margin-top:2px}
+.gc ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.gc li{font-size:14px;line-height:1.55;padding-left:12px;border-left:3px solid var(--line)}
+.gc li small{color:var(--muted)}
+.gok{--c:var(--ok)} .g232{--c:var(--acc)} .gno{--c:var(--bad)}
+.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.cnt div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.cnt b{display:block;font-size:22px;line-height:1.2}
+.cnt span{font-size:13px;color:var(--muted)}
+
+/* 標題對原文 */
+.vs{display:grid;gap:10px;margin-top:16px}
+.vr{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+.vr .h{background:var(--soft);padding:12px 14px;font-size:15px;font-weight:700;line-height:1.5}
+.vr .h small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.vr .o{padding:12px 16px;font-size:14.5px;line-height:1.65}
+.vr .o small{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+.vr .o q{font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;color:var(--muted);quotes:"“" "”"}
+
+/* 官方說法 */
+.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.cc{padding:12px 16px}
+.cc .top{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.cc p{font-size:14.5px;line-height:1.65}
+.cc p.chk{font-size:13px;color:var(--muted);margin-top:6px}
+
+/* 接下來 */
+.nx{display:grid;gap:8px;margin-top:16px}
+.nr{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.nr .d{font-weight:700;font-size:14.5px}
+.nr .d.u{color:var(--muted)}
+.nr .t{font-size:14.5px;line-height:1.6}
+.miss{margin-top:16px;background:var(--soft);border:1px dashed var(--muted);border-radius:12px;padding:12px 16px}
+.miss h3{font-size:15.5px}
+.miss ul{margin:6px 0 0;padding-left:1.2em;font-size:14.5px;display:grid;gap:4px}
+
+/* 來源 */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.stat b{display:block;font-size:clamp(19px,5vw,23px);line-height:1.25;white-space:nowrap}
+.stat span{display:block;font-size:13px;color:var(--muted)}
+.fn{margin-top:16px;padding:12px 16px}
+.fn ol{margin:0;padding-left:1.8em;display:grid;gap:7px;font-size:13.5px;line-height:1.6}
+.fn li .lv{margin-right:4px}
+.fn a{color:var(--acc);word-break:break-all}
+.foot{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.7}
+
+/* 新增：先搞懂背景與 17 項產品舉例 */
+.subh{margin-top:22px;font-size:16.5px;line-height:1.4}
+.bg-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.bgc{padding:14px 16px;display:grid;gap:8px;align-content:start}
+.bgc h3{font-size:16px;line-height:1.4}
+.bgc p{font-size:14.5px;line-height:1.65}
+.bgc ul{margin:0;padding-left:1.2em;display:grid;gap:5px;font-size:14px;line-height:1.55}
+.myth{margin-top:14px;background:var(--tw-bg);border:1px solid var(--tw);border-radius:12px;padding:12px 16px;font-size:14.5px;line-height:1.65}
+.myth h3{font-size:15.5px;color:var(--tw);margin-bottom:4px}
+.myth ul{margin:4px 0 0;padding-left:1.25em;display:grid;gap:5px}
+
+.tbl-wrap{margin-top:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.ctbl,.ptbl{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.55}
+.ctbl{min-width:540px}
+.ptbl{min-width:760px}
+.ctbl th,.ctbl td,.ptbl th,.ptbl td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ctbl thead th,.ptbl thead th{background:var(--soft);font-size:13px;font-weight:700;white-space:nowrap}
+.ctbl tbody tr:last-child td,.ptbl tbody tr:last-child td{border-bottom:none}
+.ptbl th.num,.ptbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ptbl td.num b{font-size:14.5px}
+.ptbl tr.grp td{background:var(--soft);font-weight:700;font-size:13.5px;color:var(--ink);padding:7px 11px}
+.ptbl .code{display:block;font-size:12px;color:var(--muted);font-family:Consolas,"Cascadia Mono",monospace}
+.ptbl .subv{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
+.ptbl .hi{color:var(--tw)}
+.ptbl .ok{color:var(--ok)}
+.ptbl .bad{color:var(--bad)}
+
+.chain{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.chain li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;box-shadow:var(--shadow)}
+.chain li .step{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.chain li .num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;flex-shrink:0}
+.chain li.now-step{border:2px solid var(--tw);background:var(--tw-bg)}
+.chain li.now-step .num{background:var(--tw)}
+.chain li b{display:block;font-size:15px;line-height:1.4;margin-bottom:4px}
+.chain li .src{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:12px;color:var(--muted)}
+
+.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.gloss div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.6}
+.gloss b{display:block;font-size:14.5px;margin-bottom:2px}
+
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.fc{padding:12px 14px;border-top:4px solid var(--c)}
+.fc h3{font-size:15px;color:var(--c);line-height:1.35}
+.fc p{font-size:13.5px;line-height:1.6;margin-top:5px}
+.fc .eq{margin-top:6px;background:var(--soft);border-radius:8px;padding:6px 9px;font-size:13px;font-weight:700}
+.f-now{--c:var(--s-old)} .f-prop{--c:var(--tw)} .f-alt{--c:var(--bad)}
+
+.assume{margin-top:14px;background:var(--mid-bg);border:1px dashed var(--mid);border-radius:12px;padding:11px 15px;font-size:14px;line-height:1.65}
+.assume b{color:var(--ink)}
+
+.pchart{margin-top:16px;padding:14px 16px;display:grid;gap:14px}
+.pr{display:grid;grid-template-columns:168px minmax(0,1fr);gap:12px;align-items:center}
+.pr .pn{font-size:14px;font-weight:700;line-height:1.4}
+.pr .pn small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.pr .bars{display:grid;gap:5px}
+.pr .br{display:grid;grid-template-columns:56px minmax(0,1fr) 48px;gap:8px;align-items:center;font-size:12.5px}
+.pr .br .lb{color:var(--muted);text-align:right;white-space:nowrap}
+.pr .br .tr{height:16px;background:var(--soft);border-radius:5px;overflow:hidden;position:relative}
+.pr .br .tr i{display:block;height:100%;border-radius:5px}
+.pr .br .tr i.c-now{background:var(--s-old)}
+.pr .br .tr i.c-prop{background:var(--s-new)}
+.pr .br .tr i.c-alt{background:var(--bad)}
+.pr .br .tr i.c-zero{background:var(--ok);min-width:4px}
+.pr .br .val{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll-hint{font-size:12.5px;color:var(--muted);margin-top:12px}
+
+@media (max-width:900px){
+  .ladder{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}
+  .g3,.cnt,.bg-cards,.chain,.f3{grid-template-columns:minmax(0,1fr)}
+  .cl,.gloss{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .ladder{grid-template-columns:minmax(0,1fr);row-gap:14px}
+  .ladder li.now{margin-top:6px}
+  .rr{grid-template-columns:64px minmax(0,1fr) 96px;gap:8px}
+  .rr .nm{font-size:13.5px}
+  .rr .v{font-size:13px}
+  .sr{grid-template-columns:minmax(0,1fr) 52px;row-gap:4px}
+  .sr .nm{grid-column:1 / -1}
+  .pr{grid-template-columns:minmax(0,1fr);gap:6px}
+  .pr .br{grid-template-columns:50px minmax(0,1fr) 46px;gap:6px}
+  .tl::before{left:7px}
+  .tl li{grid-template-columns:minmax(0,1fr);gap:2px;padding:6px 0 6px 28px}
+  .tl li::before{left:2px}
+  .tl li.big::before{left:0}
+  .tl .d{text-align:left}
+  .vr{grid-template-columns:minmax(0,1fr)}
+  .nr{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+/* ===== 共用追加樣式（301 那篇沒有、之後每篇都用）。init_template.py 會把這個檔併進 template\head.html ===== */
+
+/* 長引文自己一行 */
+.qline{display:block;margin-top:6px;font-family:Consolas,"Cascadia Mono",monospace;font-size:12.5px;line-height:1.6;color:var(--muted);quotes:"\201c" "\201d"}
+
+/* --- v2 結構：首屏四問、跳轉按鈕、收合的來源等級／名詞速查／原文 --- */
+.four{margin-top:14px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.four h2{font-size:17px}
+.four dl{margin:8px 0 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 12px}
+.four dt{font-size:13.5px;font-weight:800;color:var(--acc);padding-top:1px}
+.four dd{margin:0;font-size:15.5px;line-height:1.65}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.jump a{flex:1 1 220px;display:block;text-decoration:none;font-size:14.5px;font-weight:700;color:var(--acc);background:var(--acc-bg);border:1px solid var(--acc);border-radius:10px;padding:9px 12px}
+.legend-pop,.gloss-pop{margin-top:12px;font-size:13.5px}
+.legend-pop summary,.gloss-pop summary{cursor:pointer;color:var(--acc);font-weight:700}
+.legend-pop>div,.legend-pop>ul,.gloss-pop>dl{margin:8px 0 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.legend-pop>div,.legend-pop>ul{display:grid;gap:6px;list-style:none}
+.gloss-pop dl{display:grid;gap:6px}
+.gloss-pop dt{font-weight:700}
+.gloss-pop dd{margin:0 0 4px;color:var(--muted)}
+.oq{margin:6px 0 2px;font-size:13px}
+.oq summary{cursor:pointer;color:var(--muted);font-weight:600}
+.oq q{display:block;margin-top:6px;padding:8px 12px;background:var(--soft);border-left:3px solid var(--acc);border-radius:6px;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.6;color:var(--ink);quotes:"\201c" "\201d"}
+
+/* --- v3 圖像元件（2026-12-01）。顏色語意固定：綠＝准或已確認、黃＝附條件或延後、紅＝駁回或沒准、灰＝不在權限或媒體說法、藍＝中性數字 --- */
+
+/* 1 首屏：三個大數字＋進度條 */
+.hero3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.hero3 div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow)}
+.hero3 b{display:block;font-size:clamp(19px,5.6vw,28px);line-height:1.2}
+.hero3 span{display:block;font-size:12.5px;color:var(--muted);line-height:1.45}
+.hero3 .ok b{color:var(--ok)} .hero3 .mid b{color:var(--mid)} .hero3 .bad b{color:var(--bad)} .hero3 .num b{color:var(--acc)}
+.steps{display:flex;gap:4px;margin:10px 0 0;padding:0;list-style:none}
+.steps li{flex:1 1 0;min-width:0;font-size:11.5px;line-height:1.35;text-align:center;padding:6px 3px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.steps li b{display:block;font-size:12.5px}
+.steps li.done{background:var(--ok-bg);color:var(--ok)}
+.steps li.now{background:var(--tw);color:var(--card)}
+
+/* 2 範圍帶：把一段範圍（高度、金額、稅率區間）照比例切成幾段 */
+.band{margin-top:14px;padding:16px 16px 14px}
+.band .rowlab{font-size:13px;font-weight:700;margin:10px 0 4px}
+.band .rowlab:first-child{margin-top:0}
+.band .track{position:relative;display:flex;height:30px;border-radius:7px;overflow:hidden;background:var(--soft)}
+.band .seg{height:100%}
+.seg.ok{background:var(--ok)} .seg.mid{background:var(--mid)} .seg.bad{background:var(--bad)} .seg.ask{background:var(--b-add)} .seg.num{background:var(--b-net)}
+.seg.no{background:repeating-linear-gradient(45deg,var(--b-oth) 0 6px,transparent 6px 12px)}
+.band .ticks{position:relative;height:34px;font-size:11.5px;color:var(--muted)}
+.band .ticks span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
+.band .ticks span.low{top:17px}
+.band .ticks span:first-child{transform:none}
+.band .ticks span:last-child{transform:translateX(-100%)}
+.keyl{display:grid;gap:5px;margin-top:10px;font-size:13.5px}
+.keyl span{display:flex;gap:8px;align-items:baseline}
+.keyl i{flex:0 0 14px;height:12px;border-radius:3px;display:inline-block;transform:translateY(1px)}
+
+/* 3 單位圖：一格代表固定數量，量級差很多時用（橫條會細到看不見） */
+.units{margin-top:14px;padding:14px 16px;display:grid;gap:12px}
+.urow{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:start}
+.urow .nm{font-size:13.5px;font-weight:700;line-height:1.4}
+.urow .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:2px;max-width:560px}
+.cells i{aspect-ratio:1;border-radius:2px;background:var(--b-net)}
+.cells.plan i{background:var(--b-add)}
+.cells.real i{background:var(--b-oth)}
+.cells i.half{background:linear-gradient(90deg,var(--b-net) 50%,var(--soft) 50%)}
+.cells.plan i.half{background:linear-gradient(90deg,var(--b-add) 50%,var(--soft) 50%)}
+.cells.real i.half{background:linear-gradient(90deg,var(--b-oth) 50%,var(--soft) 50%)}
+
+/* 4 階梯圖＋時間尺：幾個期限各要做到多少、彼此隔多久 */
+.ms{margin-top:14px;padding:16px}
+.ms .bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;align-items:end;height:150px;border-bottom:2px solid var(--line)}
+.ms .bars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.ms .bars b{font-size:14px;margin-bottom:3px}
+.ms .bars i{display:block;background:var(--b-net);border-radius:6px 6px 0 0;min-height:4px}
+.ms .lab{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;text-align:center;font-size:12.5px;margin-top:6px}
+.ms .lab small{display:block;color:var(--muted);font-size:11.5px}
+.ruler{display:flex;margin-top:14px;font-size:11.5px;color:var(--muted);text-align:center}
+.ruler span{border-top:4px solid var(--b-add);padding-top:4px;min-width:0}
+.ruler span.wait{border-top-color:var(--mid)}
+
+/* 5 裁決列：一列一個爭點，中間的色塊是結果 */
+.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)} .chip.mid{background:var(--mid-bg);color:var(--mid)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)} .chip.out{background:var(--soft);color:var(--muted)}
+.rul{display:grid;gap:8px;margin-top:14px}
+.rul .r{display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(0,1.6fr);gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.rul .r .chip{justify-self:start}
+.rul .issue{font-size:14.5px;font-weight:700;line-height:1.4}
+.rul .issue small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.rul .why{font-size:13.5px;line-height:1.5;color:var(--muted)}
+
+/* 6 來源強度條：這篇有多少靠官方原文 */
+.srcbar{margin-top:14px;padding:14px 16px}
+.srcbar .track{display:flex;height:26px;border-radius:7px;overflow:hidden}
+.srcbar .track i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:var(--card);min-width:0;white-space:nowrap;overflow:hidden}
+.srcbar .track i.a{background:var(--ok)} .srcbar .track i.b{background:var(--acc)} .srcbar .track i.u{background:var(--tw)} .srcbar .track i.c{background:var(--mid)}
+
+@media (max-width:640px){
+  .four dl{grid-template-columns:minmax(0,1fr);gap:2px}
+  .four dd{margin-bottom:8px}
+  .hero3{grid-template-columns:minmax(0,1fr)}
+  .hero3 div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center}
+  .hero3 b{font-size:20px;line-height:1.25}
+  .steps li{font-size:10.5px}
+  .steps li b{font-size:11.5px}
+  .urow{grid-template-columns:minmax(0,1fr);gap:4px}
+  .rul .r{grid-template-columns:minmax(0,1fr);gap:4px}
+}
+
+/* 相關議題（2026-12-06）：文末延伸問題，像 Perplexity；related.md 由 assemble_page.py 放進第 6 節最後 */
+.related{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 4px;box-shadow:var(--shadow)}
+.related h3{font-size:15.5px;margin:0}
+.related h3 small{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:2px}
+.related ol{list-style:none;margin:8px 0 0;padding:0}
+.related li{position:relative;border-top:1px solid var(--line);padding:9px 56px 9px 0}
+.related li::after{content:"\5F85\89E3\6790";position:absolute;right:0;top:11px;font-size:11.5px;line-height:1.4;padding:1px 6px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.related li.done::after{content:"\2192";background:none;font-size:16px;top:8px;font-weight:700;color:var(--tw)}
+.related .rq{display:block;font-weight:600;line-height:1.5}
+.related .rw{display:block;font-size:13px;line-height:1.5;color:var(--muted);margin-top:2px}
+.related li.done a{display:block;color:inherit;text-decoration:none}
+.related li.done .rq{color:var(--tw)}
+/* 本篇追加 */
+/* 沿用共用樣式，無新增規則。 */
+.backlink{margin:0 0 8px;font-size:14px}.backlink a{color:var(--acc);text-decoration:none}.backlink a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="backlink"><a href="../../category.html?cat=news-analysis">← 新聞解析</a></p>
+  <p class="kicker">新聞解析｜資料截至 2026-12-12 10:24（台灣時間）</p>
+  <h1>Fed 官員傾向再升息、步調有別；資料中心推升整體通膨仍缺完整歸因</h1>
+  <div class="hero3" role="img" aria-label="11 月電腦軟體與配件 CPI 年增 25.4%；對整體 CPI 年增率影響 0.006 個百分點；11 月 PPI 排定 12 月 15 日公布">
+    <div class="num"><b>25.4%</b><span>11 月軟體配件 CPI 年增<br>分類價格漲幅</span></div>
+    <div class="num"><b>0.006 點</b><span>同品項對整體 CPI 年增率的影響<br>點＝個百分點，非資料中心貢獻</span></div>
+    <div class="mid"><b>12/15</b><span>11 月 PPI 排定公布<br>台灣時間 21:30</span></div>
+  </div>
+  <ol class="steps" role="img" aria-label="美東日期：12 月 9 日既有決議、12 月 10 日 CPI 公布、12 月 11 日會後表態為現在、12 月 15 日 PPI 排定公布">
+    <li class="done"><b>既有決議</b>12/9</li><li class="done"><b>CPI 公布</b>12/10</li><li class="now"><b>會後表態</b>12/11</li><li><b>PPI 排定</b>12/15</li>
+  </ol>
+  <p class="note">大數字取自 BLS 11 月 CPI 表 2、表 7 與 PPI 公布預告；進度條採美東日期，12/11 談話在台灣跨至 12/12。活動與公布時刻詳見下方時間線。<sup><a href="#fn11">11</a><a href="#fn12">12</a><a href="#fn17">17</a><a href="#fn18">18</a></sup></p>
+  <div class="four">
+    <h2>先看結論</h2>
+    <dl>
+      <dt>之前已經知道的</dt><dd>12/9 決議與 12/10 的 11 月 CPI 都已公布；部分電子細項漲價，尚不能概括全部科技商品。<sup><a href="#fn10">10</a><a href="#fn11">11</a></sup></dd>
+      <dt>這次新增的</dt><dd>美國 12/11 四位官員解釋會後看法：更積極、再升 2～3 次、做幾次再看、慢而穩，各有不同條件與步調。<sup><a href="#fn3">3</a><a href="#fn5">5</a><a href="#fn6">6</a><a href="#fn8">8</a></sup></dd>
+      <dt>還沒定的</dt><dd>下一次升息幅度與全年次數尚未決定；2025 年批發電價已有作者模型，但未量出資料中心對 11 月整體 CPI 的完整影響。<sup><a href="#fn6">6</a><a href="#fn11">11</a><a href="#fn16">16</a><a href="#fn19">19</a></sup></dd>
+      <dt>下一個驗證點</dt><dd>12/15 台灣 21:30 排定公布 11 月 PPI，檢查電腦設備、資料處理與電力價格壓力是否延續。<sup><a href="#fn12">12</a></sup></dd>
+    </dl>
+  </div>
+  <nav class="jump"><a href="#s1">先看四人說法與原文 ↓</a><a href="#s3">看漲幅與 CPI 貢獻 ↓</a><a href="#s6">看排定日期與檢核點 ↓</a></nav>
+  <nav class="toc"><a href="#s1">原文寫了什麼</a><a href="#s2">標題與原文差在哪</a><a href="#s3">規模與時間線</a><a href="#s4">各方說法</a><a href="#s5">對台灣的影響</a><a href="#s6">接下來看什麼</a></nav>
+  <details class="legend-pop"><summary>ⓘ 來源等級說明</summary><ul>
+    <li><span class="lv lvA">A</span>當事機關或主辦方原始文件；能核對出處，不表示其中的個人判斷已獲政策採納。</li>
+    <li><span class="lv lvB">B</span>兩個以上獨立來源一致；本篇利率問答缺官方文字者，即使媒體一致仍列 C。</li>
+    <li><span class="lv lvC">C</span>媒體轉述，原始問答或通知未取得。</li>
+    <li><span class="lv lvU">單方說法</span>官員個人判斷或作者模型結論，可與原始來源等級並列。</li>
+    <li><span class="rj">研究者推算</span>本文依已公布數字換算，公式另列於圖註。</li>
+  </ul></details>
+</header>
+
+<section id="s1">
+  <h2 class="sec">原文寫了什麼：新增的是四人解釋，升息步調並未一致</h2>
+  <p class="take">美國 12/11 的新消息是官員在各自活動中的表態。華勒有主辦方未校訂逐字稿；古爾斯比、巴爾金與庫克的利率談話，目前只能依媒體轉述，不能把它們寫成委員會的新決議。<sup><a href="#fn1">1</a><a href="#fn3">3</a><a href="#fn5">5</a><a href="#fn6">6</a><a href="#fn7">7</a><a href="#fn8">8</a></sup></p>
+  <h3 class="subh">古爾斯比：更積極升息有「通膨惡化」的前提</h3>
+  <p>芝加哥 Fed 總裁古爾斯比出席第 40 屆經濟展望研討會，與主持人 Kai Ryssdal 座談；官方頁可核對活動與影音入口，未取得談話文字。鉅亨轉述他支持本次升息，Reuters 轉述的更積極升息則帶有通膨惡化的條件；新浪另轉述他認為資料中心通膨正在擴散。後兩項都是其判斷，還不是統計歸因。<span class="lv lvC">C</span><sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a><a href="#fn4">4</a></sup></p>
+  <h3 class="subh">巴爾金：慢而穩，仍是升息方向</h3>
+  <p>里奇蒙 Fed 總裁巴爾金在華府活動及對記者談話，新浪轉述他偏好緩慢而穩定地升息。官方當日講稿與精確開始時刻未取得；「慢」描述步調，不能讀成反對升息。<span class="lv lvC">C</span><sup><a href="#fn3">3</a><a href="#fn5">5</a></sup></p>
+  <h3 class="subh">華勒：25＋25 是訊號比較，後續仍看數據</h3>
+  <p>Fed 理事華勒在邁阿密 Atlantic Council 活動解釋，對他而言，12 月 25 基點加上 1 月 25 基點，相當於 12 月 50 基點的訊號。他又說可以做幾次再看通膨，並明說取決於數據；因此不能把比較中的 1 月升息當作已決議。逐字稿是主辦方版本，註明未校訂、應以現場發言為準，並非 Fed 發布的定稿。<span class="lv lvA">A</span> <span class="lv lvU">單方說法</span><sup><a href="#fn6">6</a><a href="#fn17">17</a></sup></p>
+  <details class="oq"><summary>原文：Atlantic Council 12/11 逐字稿，華勒回答為何支持 25 基點的首段</summary><q>So then I felt like twenty-five in December and twenty-five in January it’s the same as fifty in December.</q><sup><a href="#fn6">6</a></sup></details>
+  <details class="oq"><summary>原文：同份逐字稿，回答 1 月 25 基點是否足夠</summary><q>You know, like I said, we can do a few and then see where inflation goes.</q><sup><a href="#fn6">6</a></sup></details>
+  <details class="oq"><summary>原文：同份逐字稿，回答 2027 年底是否可能降息</summary><q>Well, I mean, it all depends on how the data comes in.</q><sup><a href="#fn6">6</a></sup></details>
+  <h3 class="subh">庫克：2～3 次是個人看法，官方準備稿談的是金融穩定</h3>
+  <p>Fed 理事庫克在紐約商業經濟協會（NYABE）活動演講並接受問答。鉅亨與 American Banker 均報導她認為還需升息 2～3 次；官方利率問答文字未取得，本文維持 C 級，且不採「至少」為硬下限。鉅亨另轉述她擔心通膨預期失錨，但目前尚未看到美國出現這種跡象，風險不能寫成已發生。<span class="lv lvC">C</span><sup><a href="#fn7">7</a><a href="#fn8">8</a><a href="#fn9">9</a><a href="#fn17">17</a><a href="#fn21">21</a></sup></p>
+  <p class="note">她的官方準備稿〈持續改善金融穩定分析〉談的是增進金融穩定分析；稿內的內容只能證明演講主題，不能拿來證明問答中的利率次數。<sup><a href="#fn7">7</a></sup></p>
+  <details class="oq"><summary>原文：庫克 12/11 官方講稿，開場說明演講焦點段落</summary><q>The focus of my speech today is on ways the Fed is augmenting its financial-stability program.</q><sup><a href="#fn7">7</a></sup></details>
+  <details class="gloss-pop"><summary>名詞速查</summary><dl>
+    <dt>基點</dt><dd>25 基點＝0.25 個百分點；用來表達利率調整幅度。<sup><a href="#fn6">6</a><a href="#fn10">10</a></sup></dd>
+    <dt>CPI／核心 CPI</dt><dd>消費端價格指數；核心 CPI 扣除食品與能源，本文的整體與核心數字分列。<sup><a href="#fn11">11</a></sup></dd>
+    <dt>PPI</dt><dd>生產端價格指數，不能直接當作消費者支付的價格。<sup><a href="#fn12">12</a></sup></dd>
+    <dt>SA／NSA</dt><dd>SA 是季節調整後，NSA 是未季節調整；表內年增率採 NSA，月變動依各品項註記。<sup><a href="#fn11">11</a><a href="#fn12">12</a></sup></dd>
+    <dt>漲幅／貢獻</dt><dd>漲幅是該品項變貴多少；貢獻是它影響整體 CPI 年增率多少個百分點。兩者都沒有自動辨認漲價原因。<sup><a href="#fn11">11</a></sup></dd>
+    <dt>模型反事實</dt><dd>在同一套模型下比較有、無資料中心需求的結果；與實際零售均價的年增率不同。<sup><a href="#fn16">16</a></sup></dd>
+  </dl></details>
+</section>
+
+<section id="s2">
+  <h2 class="sec">標題與原文差在哪：限定詞、次數與漲價原因都不能省</h2>
+  <p class="take">更積極、幾次與小幅，指的不是同一件事；價格漲幅與資料中心造成的影響，也要分開核對。<sup><a href="#fn3">3</a><a href="#fn6">6</a><a href="#fn11">11</a></sup></p>
+  <div class="vs">
+    <div class="vr"><div class="h">「AI晶片需求推升物價！Fed古爾斯比：升息恐需更積極」<small>鉅亨，12/12 01:58 台灣時間</small></div><div class="o">更積極的前提是通膨惡化，尚非加快升息的決定。CPI 與 PPI 分類也沒有單獨辨識 AI 晶片的需求或單價，標題的價格因果須另外舉證。<sup><a href="#fn2">2</a><a href="#fn3">3</a><a href="#fn11">11</a><a href="#fn12">12</a></sup></div></div>
+    <div class="vr"><div class="h">「至少還有兩到三次升息是必要的」<small>新浪，12/12 04:02；繁體轉寫</small></div><div class="o">鉅亨標題寫「可能還需升息2至3次」，另一家現場媒體也報導 two or three；未取得官方利率問答，「至少」是否原話仍未核實。可寫個人認為還需 2～3 次，不能設定委員會承諾的最低次數。<sup><a href="#fn8">8</a><a href="#fn9">9</a><a href="#fn21">21</a></sup></div></div>
+    <div class="vr"><div class="h">華勒的 <span lang="en">a few</span> 能否翻成「小幅」？<small>用語核對</small></div><div class="o">主辦方逐字稿是「做幾次再看通膨」，a few 指次數，該句沒有定義每次幅度。幅度比較要回到另一段 25＋25 的解釋，不能混成固定政策路徑。<sup><a href="#fn6">6</a></sup></div></div>
+    <div class="vr"><div class="h">軟體配件年增 25.4%，是否就是資料中心通膨？<small>數字核對</small></div><div class="o">這是消費價格細項，對整體 CPI 年增率的官方影響值為 0.006 個百分點；BLS 表內沒有把漲幅拆成資料中心需求與其他原因。它也不是電腦等的 10.5%，或 10 月電腦設備 PPI 的 21.4%。<sup><a href="#fn11">11</a><a href="#fn12">12</a></sup></div></div>
+    <div class="vr"><div class="h">「資料中心通膨開始擴散」<small>新浪轉述古爾斯比；繁體摘要</small></div><div class="o">這是官員判斷。媒體提及的 15% 電子產品籃子，定義、權重與原始序列未核；不能拿 25.4% 或 10.5% 代換，也無法核實其貢獻已超過油價。<sup><a href="#fn2">2</a><a href="#fn4">4</a><a href="#fn11">11</a></sup></div></div>
+  </div>
+  <p class="note">新浪於台灣 12/12 05:50 轉述的 1 月升息 25 基點機率 82.7%，僅為 C 級的歷史市場定價截面，CME 原始快照未取得，不能當作下次升息承諾、官員談話造成變動的證明，或推算全年次數。<sup><a href="#fn22">22</a></sup></p>
+</section>
+
+<section id="s3">
+  <h2 class="sec">規模與時間線：高漲幅不等於大貢獻，最新價壓也有反向數字</h2>
+  <p class="take">三個不重疊的 CPI 品項中，軟體配件年增率最高，對整體年增率的影響卻最小。PPI 與 EIA 又分屬不同月份、交易階段，不能拼成同一份「資料中心通膨」總額。<sup><a href="#fn11">11</a><a href="#fn12">12</a><a href="#fn13">13</a></sup></p>
+  <h3 class="subh">圖一｜11 月 CPI：左看價格漲幅，右看對整體的影響</h3>
+<div class="card rates" role="img" aria-label="11 月 CPI 分類年增率與貢獻：電價 3.7%、0.093 個百分點；電腦等 10.5%、0.032 個百分點；軟體配件 25.4%、0.006 個百分點。橫條僅按貢獻畫。"><div class="rr"><div class="nm">電價</div><div class="tr"><i class="net" style="width:100.00%"></i></div><div class="v"><b>0.093 點</b><small>年增 3.7%</small></div></div><div class="rr"><div class="nm">電腦、周邊與智慧家庭助理</div><div class="tr"><i class="net" style="width:34.41%"></i></div><div class="v"><b>0.032 點</b><small>年增 10.5%</small></div></div><div class="rr"><div class="nm">電腦軟體與配件</div><div class="tr"><i class="net" style="width:6.45%"></i></div><div class="v"><b>0.006 點</b><small>年增 25.4%</small></div></div></div>
+  <p class="note">橫條只比較年增率影響，單位為個百分點，寬度＝影響值÷最大值 0.093×100%。圖的寬度為換算；影響值直接採 BLS 表 7，不用現期權重乘年增率重算，也不是資料中心的份額。<span class="rj">研究者推算</span><sup><a href="#fn11">11</a></sup></p>
+<div class="tbl-wrap"><table class="ptbl"><thead><tr><th>品項</th><th>對整體年增率影響（個百分點）</th><th>品項年增率（%）</th><th>10 月權重（%）</th></tr></thead><tbody><tr><td>電價<sup><a href="#fn11">11</a></sup></td><td class="num">0.093</td><td class="num">3.7</td><td class="num">2.491</td></tr><tr><td>電腦、周邊與智慧家庭助理<sup><a href="#fn11">11</a></sup></td><td class="num">0.032</td><td class="num">10.5</td><td class="num">0.323</td></tr><tr><td>電腦軟體與配件<sup><a href="#fn11">11</a></sup></td><td class="num">0.006</td><td class="num">25.4</td><td class="num">0.030</td></tr><tr><td>資訊科技商品<sup><a href="#fn11">11</a></sup></td><td class="num">-0.014</td><td class="num">-2.0</td><td class="num">0.752</td></tr><tr><td>扣除能源服務的服務<sup><a href="#fn11">11</a></sup></td><td class="num">2.173</td><td class="num">3.6</td><td class="num">60.178</td></tr><tr><td>核心 CPI<sup><a href="#fn11">11</a></sup></td><td class="num">2.307</td><td class="num">2.9</td><td class="num">78.919</td></tr></tbody></table></div>
+  <p class="note">上表年增率未季調；權重為 2026 年 10 月相對重要性。前三列互不重疊，後三列是較廣分類：資訊科技商品包含電腦、軟體配件，核心 CPI 又包含其他細項，不能把全表加總。<sup><a href="#fn11">11</a></sup></p>
+  <p>11 月整體 CPI 年增 3.7%，季調月減 0.1%；核心 CPI 年增 2.9%、季調月增 0.2%。更廣的資訊科技商品年減 2.0%，電腦、周邊與智慧家庭助理當月未季調減 2.5%；扣除能源服務的服務則年增 3.6%、季調月增 0.3%。這些資料支持部分價格壓力，尚未一致顯示全部科技商品或服務由資料中心帶動上漲。<sup><a href="#fn11">11</a></sup></p>
+  <details class="gloss-pop"><summary>展開：6 類 CPI 的月變動與季調口徑</summary>
+<div class="tbl-wrap"><table class="ptbl"><thead><tr><th>品項</th><th>11 月變動（%）</th><th>9 月變動（%）</th><th>10 月變動（%）</th></tr></thead><tbody><tr><td>電價<sup><a href="#fn11">11</a></sup></td><td class="num">0.7 SA<br>（NSA -0.6）</td><td class="num">0.2 SA</td><td class="num">0.9 SA</td></tr><tr><td>電腦、周邊與智慧家庭助理<sup><a href="#fn11">11</a></sup></td><td class="num">-2.5 NSA<br>（NSA -2.5）</td><td class="num">1.4 NSA</td><td class="num">0.5 NSA</td></tr><tr><td>電腦軟體與配件<sup><a href="#fn11">11</a></sup></td><td class="num">0.1 NSA<br>（NSA 0.1）</td><td class="num">0.4 NSA</td><td class="num">-1.5 NSA</td></tr><tr><td>資訊科技商品<sup><a href="#fn11">11</a></sup></td><td class="num">-0.1 SA<br>（NSA -0.7）</td><td class="num">0.9 SA</td><td class="num">0.4 SA</td></tr><tr><td>扣除能源服務的服務<sup><a href="#fn11">11</a></sup></td><td class="num">0.3 SA<br>（NSA 0.2）</td><td class="num">0.4 SA</td><td class="num">0.3 SA</td></tr><tr><td>核心 CPI<sup><a href="#fn11">11</a></sup></td><td class="num">0.2 SA<br>（NSA 0.0）</td><td class="num">0.3 SA</td><td class="num">0.3 SA</td></tr></tbody></table></div>
+  <p class="note">每格先列報表月變動，再標 SA／NSA；11 月括號另列 NSA。兩個電子細項均為 NSA，不能與 SA 月變動直接視為同一口徑。<sup><a href="#fn11">11</a></sup></p></details>
+  <h3 class="subh">圖二｜10 月 PPI：各品項去年同月設 100，工業用電低於基準</h3>
+<div class="card pchart" role="img" aria-label="10 月 PPI 各品項 2025 年同月各設 100，2026 年同月重設比較值依序：電腦設備 121.4、資料處理 102.1、住宅用電 103.1、商業用電 100.6、工業用電 98.0、中間需求服務 103.5。"><div class="pr"><div class="pn">電子電腦與電腦設備</div><div class="bars"><div class="br"><span class="lb">2025/10</span><div class="tr"><i style="background:var(--b-add);width:82.37%"></i></div><span class="val">100.0</span></div><div class="br"><span class="lb">2026/10</span><div class="tr"><i style="background:var(--b-net);width:100.00%"></i></div><span class="val">121.4</span></div></div></div><div class="pr"><div class="pn">資料處理及相關服務</div><div class="bars"><div class="br"><span class="lb">2025/10</span><div class="tr"><i style="background:var(--b-add);width:82.37%"></i></div><span class="val">100.0</span></div><div class="br"><span class="lb">2026/10</span><div class="tr"><i style="background:var(--b-net);width:84.10%"></i></div><span class="val">102.1</span></div></div></div><div class="pr"><div class="pn">住宅用電</div><div class="bars"><div class="br"><span class="lb">2025/10</span><div class="tr"><i style="background:var(--b-add);width:82.37%"></i></div><span class="val">100.0</span></div><div class="br"><span class="lb">2026/10</span><div class="tr"><i style="background:var(--b-net);width:84.93%"></i></div><span class="val">103.1</span></div></div></div><div class="pr"><div class="pn">商業用電</div><div class="bars"><div class="br"><span class="lb">2025/10</span><div class="tr"><i style="background:var(--b-add);width:82.37%"></i></div><span class="val">100.0</span></div><div class="br"><span class="lb">2026/10</span><div class="tr"><i style="background:var(--b-net);width:82.87%"></i></div><span class="val">100.6</span></div></div></div><div class="pr"><div class="pn">工業用電</div><div class="bars"><div class="br"><span class="lb">2025/10</span><div class="tr"><i style="background:var(--b-add);width:82.37%"></i></div><span class="val">100.0</span></div><div class="br"><span class="lb">2026/10</span><div class="tr"><i style="background:var(--b-net);width:80.72%"></i></div><span class="val">98.0</span></div></div></div><div class="pr"><div class="pn">中間需求服務（扣除貿易、運輸、倉儲）</div><div class="bars"><div class="br"><span class="lb">2025/10</span><div class="tr"><i style="background:var(--b-add);width:82.37%"></i></div><span class="val">100.0</span></div><div class="br"><span class="lb">2026/10</span><div class="tr"><i style="background:var(--b-net);width:85.26%"></i></div><span class="val">103.5</span></div></div></div></div>
+  <p class="note">各品項的 2025/10 各設 100，2026/10 比較值＝100＋未季調年增率；橫條寬度＝比較值÷最大值 121.4×100%。這是重設基準的推算比較，不是 BLS 原始指數，也不表示不同產品的價格水準相同；負年增率轉為正的比較值，沒有負寬度。<span class="rj">研究者推算</span><sup><a href="#fn12">12</a></sup></p>
+<div class="tbl-wrap"><table class="ptbl"><thead><tr><th>品項</th><th>10 月年增率（%）</th><th>10 月變動（%）</th><th>重設比較值</th></tr></thead><tbody><tr><td>電子電腦與電腦設備<sup><a href="#fn12">12</a></sup></td><td class="num">21.4</td><td class="num">0.0 NSA</td><td class="num">121.4</td></tr><tr><td>資料處理及相關服務<sup><a href="#fn12">12</a></sup></td><td class="num">2.1</td><td class="num">-0.2 NSA</td><td class="num">102.1</td></tr><tr><td>住宅用電<sup><a href="#fn12">12</a></sup></td><td class="num">3.1</td><td class="num">-0.8 SA</td><td class="num">103.1</td></tr><tr><td>商業用電<sup><a href="#fn12">12</a></sup></td><td class="num">0.6</td><td class="num">0.2 SA</td><td class="num">100.6</td></tr><tr><td>工業用電<sup><a href="#fn12">12</a></sup></td><td class="num">-2.0</td><td class="num">-4.2 SA</td><td class="num">98.0</td></tr><tr><td>中間需求服務（扣除貿易、運輸、倉儲）<sup><a href="#fn12">12</a></sup></td><td class="num">3.5</td><td class="num">0.2 SA</td><td class="num">103.5</td></tr></tbody></table></div>
+  <p class="note">10 月數值為初值；年增率均 NSA。月變動的季調口徑列在數字旁。中間需求服務列完整名稱為「中間需求服務（扣除貿易、運輸、倉儲）」。<sup><a href="#fn12">12</a></sup></p>
+  <p>10 月最終需求 PPI 季調月增 0.3%。電腦設備年增 21.4%，但當月未變；資料處理服務年增 2.1%，當月反而未季調減 0.2%。工業用電年減 2.0%、季調月減 4.2%，與住宅、商業用電的年增方向不同。這份生產端統計不能證明成本已全面擴散，也沒有標出資料中心造成的部分。<sup><a href="#fn12">12</a></sup></p>
+  <details class="gloss-pop"><summary>展開：6 類 PPI 的 6～9 月變動</summary><div class="tbl-wrap"><table class="ptbl"><thead><tr><th>品項</th><th>9 月（%）</th><th>8 月（%）</th><th>7 月（%）</th></tr></thead><tbody><tr><td>電子電腦與電腦設備<sup><a href="#fn12">12</a></sup></td><td class="num">0.1</td><td class="num">0.2</td><td class="num">5.8</td></tr><tr><td>資料處理及相關服務<sup><a href="#fn12">12</a></sup></td><td class="num">-0.8</td><td class="num">2.6</td><td class="num">1.3</td></tr><tr><td>住宅用電<sup><a href="#fn12">12</a></sup></td><td class="num">1.1</td><td class="num">-0.4</td><td class="num">0.8</td></tr><tr><td>商業用電<sup><a href="#fn12">12</a></sup></td><td class="num">-0.6</td><td class="num">-0.1</td><td class="num">1.1</td></tr><tr><td>工業用電<sup><a href="#fn12">12</a></sup></td><td class="num">0.3</td><td class="num">0.8</td><td class="num">1.0</td></tr><tr><td>中間需求服務（扣除貿易、運輸、倉儲）<sup><a href="#fn12">12</a></sup></td><td class="num">0.3</td><td class="num">0.1</td><td class="num">0.5</td></tr></tbody></table></div><div class="tbl-wrap"><table class="ptbl"><thead><tr><th>品項</th><th>6 月（%）</th><th>月變動口徑</th></tr></thead><tbody><tr><td>電子電腦與電腦設備<sup><a href="#fn12">12</a></sup></td><td class="num">8.5</td><td class="num">NSA</td></tr><tr><td>資料處理及相關服務<sup><a href="#fn12">12</a></sup></td><td class="num">0.2</td><td class="num">NSA</td></tr><tr><td>住宅用電<sup><a href="#fn12">12</a></sup></td><td class="num">0.3</td><td class="num">SA</td></tr><tr><td>商業用電<sup><a href="#fn12">12</a></sup></td><td class="num">-1.0</td><td class="num">SA</td></tr><tr><td>工業用電<sup><a href="#fn12">12</a></sup></td><td class="num">2.4</td><td class="num">SA</td></tr><tr><td>中間需求服務（扣除貿易、運輸、倉儲）<sup><a href="#fn12">12</a></sup></td><td class="num">0.5</td><td class="num">SA</td></tr></tbody></table></div><p class="note">單位為 %，各列 SA／NSA 沿用上表；10 月值已列於上表，保留較早月份以便檢查高年增率形成的時間。<sup><a href="#fn12">12</a></sup></p></details>
+  <h3 class="subh">圖三｜9 月住宅售電均價：全美與維吉尼亞的變化不同</h3>
+<div class="card pchart" role="img" aria-label="9 月住宅售電均價，美分每度：全美 2025 年 18.05、2026 年 18.17；維吉尼亞 2025 年 16.61、2026 年 17.74。"><div class="pr"><div class="pn">全美住宅</div><div class="bars"><div class="br"><span class="lb">2025/9</span><div class="tr"><i style="background:var(--b-add);width:99.34%"></i></div><span class="val">18.05</span></div><div class="br"><span class="lb">2026/9</span><div class="tr"><i style="background:var(--b-net);width:100.00%"></i></div><span class="val">18.17</span></div></div></div><div class="pr"><div class="pn">維吉尼亞住宅</div><div class="bars"><div class="br"><span class="lb">2025/9</span><div class="tr"><i style="background:var(--b-add);width:91.41%"></i></div><span class="val">16.61</span></div><div class="br"><span class="lb">2026/9</span><div class="tr"><i style="background:var(--b-net);width:97.63%"></i></div><span class="val">17.74</span></div></div></div></div>
+  <p class="note">單位為美分／度（kWh），兩地、兩年共用最大值 18.17 作尺，寬度＝價格÷18.17×100%。年增率＝（2026/9 價格÷2025/9 價格−1）×100，全美約 0.66%、維吉尼亞約 6.80%。<span class="rj">研究者推算</span><sup><a href="#fn13">13</a></sup></p>
+  <p>EIA 的全美住宅均價為 18.05→18.17 美分／度，維吉尼亞為 16.61→17.74；全美商業為 13.92→14.27，工業為 8.90→9.52。2025 年是最終值，2026 年是樣本模型初步估計。它們是各部門零售均價，不是資料中心專用費率；州別差異也不能直接當作資料中心的因果效果。<sup><a href="#fn13">13</a></sup></p>
+  <details class="gloss-pop"><summary>展開：全美及 4 州、5 部門完整售電均價比較</summary><div class="tbl-wrap"><table class="ptbl"><thead><tr><th>地區／部門</th><th>2026/9 均價</th><th>2025/9 均價</th><th>年增率（%）</th></tr></thead><tbody><tr><td>全美／住宅<sup><a href="#fn13">13</a></sup></td><td class="num">18.17</td><td class="num">18.05</td><td class="num">0.66</td></tr><tr><td>全美／商業<sup><a href="#fn13">13</a></sup></td><td class="num">14.27</td><td class="num">13.92</td><td class="num">2.51</td></tr><tr><td>全美／工業<sup><a href="#fn13">13</a></sup></td><td class="num">9.52</td><td class="num">8.90</td><td class="num">6.97</td></tr><tr><td>全美／運輸<sup><a href="#fn13">13</a></sup></td><td class="num">14.97</td><td class="num">15.31</td><td class="num">-2.22</td></tr><tr><td>全美／全部<sup><a href="#fn13">13</a></sup></td><td class="num">14.62</td><td class="num">14.13</td><td class="num">3.47</td></tr><tr><td>維吉尼亞／住宅<sup><a href="#fn13">13</a></sup></td><td class="num">17.74</td><td class="num">16.61</td><td class="num">6.80</td></tr><tr><td>維吉尼亞／商業<sup><a href="#fn13">13</a></sup></td><td class="num">11.50</td><td class="num">10.35</td><td class="num">11.11</td></tr><tr><td>維吉尼亞／工業<sup><a href="#fn13">13</a></sup></td><td class="num">9.86</td><td class="num">9.73</td><td class="num">1.34</td></tr><tr><td>維吉尼亞／運輸<sup><a href="#fn13">13</a></sup></td><td class="num">13.12</td><td class="num">10.73</td><td class="num">22.27</td></tr><tr><td>維吉尼亞／全部<sup><a href="#fn13">13</a></sup></td><td class="num">13.16</td><td class="num">12.01</td><td class="num">9.58</td></tr><tr><td>賓州／住宅<sup><a href="#fn13">13</a></sup></td><td class="num">22.20</td><td class="num">20.43</td><td class="num">8.66</td></tr><tr><td>賓州／商業<sup><a href="#fn13">13</a></sup></td><td class="num">13.74</td><td class="num">12.70</td><td class="num">8.19</td></tr><tr><td>賓州／工業<sup><a href="#fn13">13</a></sup></td><td class="num">10.31</td><td class="num">9.09</td><td class="num">13.42</td></tr><tr><td>賓州／運輸<sup><a href="#fn13">13</a></sup></td><td class="num">10.69</td><td class="num">10.22</td><td class="num">4.60</td></tr><tr><td>賓州／全部<sup><a href="#fn13">13</a></sup></td><td class="num">15.65</td><td class="num">14.08</td><td class="num">11.15</td></tr><tr><td>德州／住宅<sup><a href="#fn13">13</a></sup></td><td class="num">15.91</td><td class="num">15.77</td><td class="num">0.89</td></tr><tr><td>德州／商業<sup><a href="#fn13">13</a></sup></td><td class="num">8.96</td><td class="num">8.63</td><td class="num">3.82</td></tr><tr><td>德州／工業<sup><a href="#fn13">13</a></sup></td><td class="num">6.99</td><td class="num">6.56</td><td class="num">6.55</td></tr><tr><td>德州／運輸<sup><a href="#fn13">13</a></sup></td><td class="num">6.77</td><td class="num">3.75</td><td class="num">80.53</td></tr><tr><td>德州／全部<sup><a href="#fn13">13</a></sup></td><td class="num">11.00</td><td class="num">10.38</td><td class="num">5.97</td></tr><tr><td>加州／住宅<sup><a href="#fn13">13</a></sup></td><td class="num">30.86</td><td class="num">31.89</td><td class="num">-3.23</td></tr><tr><td>加州／商業<sup><a href="#fn13">13</a></sup></td><td class="num">30.38</td><td class="num">30.17</td><td class="num">0.70</td></tr><tr><td>加州／工業<sup><a href="#fn13">13</a></sup></td><td class="num">24.17</td><td class="num">24.65</td><td class="num">-1.95</td></tr><tr><td>加州／運輸<sup><a href="#fn13">13</a></sup></td><td class="num">20.13</td><td class="num">18.89</td><td class="num">6.56</td></tr><tr><td>加州／全部<sup><a href="#fn13">13</a></sup></td><td class="num">29.51</td><td class="num">29.87</td><td class="num">-1.21</td></tr></tbody></table></div><p class="note">價格單位為美分／度；年增率由兩年均價推算，四捨五入至小數第 2 位。全部部門含各類客戶；運輸亦保留，不把它當成資料中心用電。<span class="rj">研究者推算</span><sup><a href="#fn13">13</a></sup></p></details>
+  <h3 class="subh">已公布的背景與排定程序，分清當地日和台灣日</h3>
+  <p>既有背景是美東 12/9 FOMC 將聯邦基金利率目標區間升至 4.00%～4.25%；本篇接著追蹤會後談話與通膨證據。<sup><a href="#fn10">10</a></sup></p>
+  <ol class="tl" role="img" aria-label="美東 12/9 決議對應台灣 12/10 03:00；12/10 CPI 對應台灣 21:30；古爾斯比 12/11 台灣 22:40、華勒 12/12 03:00、庫克 03:15 為活動排定開始；後續 PPI 12/15、EIA 12/23、紀要 12/30、FOMC 2027/1/26 至 27、金融穩定會議 5/21 均屬排定">
+    <li class="us"><div class="d">12/9 14:00<small>美東 EST</small></div><div class="e">既有決議發布；台灣為 12/10 03:00。<sup><a href="#fn10">10</a></sup></div></li>
+    <li class="us"><div class="d">12/10 08:30<small>美東 EST</small></div><div class="e">BLS 公布 11 月 CPI；台灣同日 21:30。<sup><a href="#fn11">11</a></sup></div></li>
+    <li class="us big"><div class="d">12/11 08:40<small>芝加哥 CST</small></div><div class="e">古爾斯比座談排定開始；台灣 12/11 22:40，不代表每句話的發言時刻。<sup><a href="#fn1">1</a><a href="#fn18">18</a></sup></div></li>
+    <li class="us"><div class="d">美國 12/11<small>開始時刻未核</small></div><div class="e">巴爾金在華府活動及對記者談話；不補單一台灣時刻。<sup><a href="#fn3">3</a><a href="#fn5">5</a></sup></div></li>
+    <li class="us big"><div class="d">12/11 14:00<small>美東 EST</small></div><div class="e">華勒活動排定開始；台灣 12/12 03:00。<sup><a href="#fn17">17</a></sup></div></li>
+    <li class="us big"><div class="d">12/11 14:15<small>美東 EST</small></div><div class="e">庫克活動排定開始；台灣 12/12 03:15。<sup><a href="#fn7">7</a><a href="#fn17">17</a></sup></div></li>
+    <li class="tw"><div class="d">12/12 04:02<small>台灣・媒體發布</small></div><div class="e">新浪刊出庫克升息次數快訊；這是新聞時間，不是活動開始或發言時間。<sup><a href="#fn21">21</a></sup></div></li>
+    <li class="us fut"><div class="d">12/15 08:30<small>美東 EST・排定</small></div><div class="e">11 月 PPI；台灣同日 21:30。<sup><a href="#fn12">12</a></sup></div></li>
+    <li class="us fut"><div class="d">美國 12/23<small>時刻未列・排定</small></div><div class="e">EIA 下一期月報；不補台灣精確日期與時刻。<sup><a href="#fn13">13</a></sup></div></li>
+    <li class="us fut"><div class="d">12/30 14:00<small>美東 EST・排定</small></div><div class="e">12 月會議紀要；台灣 12/31 03:00。<sup><a href="#fn17">17</a></sup></div></li>
+    <li class="us fut"><div class="d">2027/1/26～27<small>美東日期・暫定</small></div><div class="e">下一次 FOMC 會議；未填決議結果或精確台灣時刻。<sup><a href="#fn19">19</a></sup></div></li>
+    <li class="us fut"><div class="d">美國 2027/5/21<small>排定</small></div><div class="e">年度金融穩定會議，與利率決策會議不同。<sup><a href="#fn7">7</a></sup></div></li>
+  </ol>
+  <p class="note">12 月美東 EST 至台灣加 13 小時，芝加哥 CST 加 14 小時；時間換算為本文整理，開始時刻不等於發言時刻。白宮聽證是獨立程序，另見第 6 節短註。<span class="rj">研究者推算</span><sup><a href="#fn17">17</a><a href="#fn18">18</a><a href="#fn20">20</a></sup></p>
+</section>
+
+<section id="s4">
+  <h2 class="sec">各方說法：官員談政策風險，統計與模型回答不同問題</h2>
+  <p class="take">BLS、EIA 能確認價格發生什麼變化；達拉斯 Fed 刊載的作者模型，則嘗試估計資料中心需求對批發電價的影響。電力管道已有模型證據，不能說全部只是口頭主張，也不能據此聲稱已量出整體 CPI 的資料中心效果。<sup><a href="#fn11">11</a><a href="#fn12">12</a><a href="#fn13">13</a><a href="#fn15">15</a><a href="#fn16">16</a></sup></p>
+  <h3 class="subh">圖四｜2025 年批發電價：作者模型的有、無資料中心比較</h3>
+<div class="card rates" role="img" aria-label="2025 年有、無資料中心需求的模型反事實批發電價差：全國 6.9%，北維吉尼亞 15.0%；作者研究，非零售年增率或 CPI 貢獻。"><div class="rr"><div class="nm">美國全國</div><div class="tr"><i class="net" style="width:46.00%"></i></div><div class="v"><b>6.9%</b><small>2025 模型回估</small></div></div><div class="rr"><div class="nm">北維吉尼亞</div><div class="tr"><i class="net" style="width:100.00%"></i></div><div class="v"><b>15.0%</b><small>2025 模型回估</small></div></div></div>
+  <p class="note">Owen Kay、Robert Reaser、Reid Taylor，工作論文 2606，2026/10/9 修訂。採作者偏好的利用率情境；圖示是相對於沒有資料中心需求的模型反事實價格差，非年增率。寬度＝模型影響值÷15.0×100%，全國 46%、北維吉尼亞 100%；只畫 2025 年回估。<span class="rj">研究者推算</span><sup><a href="#fn15">15</a><a href="#fn16">16</a></sup></p>
+  <div class="cl">
+    <div class="card cc"><div class="top"><b>古爾斯比｜有條件更積極</b><span class="lv lvC">C</span><span class="lv lvU">單方說法</span></div><p>媒體轉述的升息與擴散判斷見<a href="#s1">第 1 節</a>。<sup><a href="#fn2">2</a><a href="#fn3">3</a><a href="#fn4">4</a></sup></p><p class="chk">核對：官方活動頁僅能確認場合，無法逐字核對其利率與資料中心說法。<sup><a href="#fn1">1</a></sup></p></div>
+    <div class="card cc"><div class="top"><b>巴爾金｜慢而穩</b><span class="lv lvC">C</span><span class="lv lvU">單方說法</span></div><p>立場仍指向升息，與更積極的步調有別。<sup><a href="#fn5">5</a></sup></p><p class="chk">核對：只取得媒體轉述，未取得當日官方問答文字。<sup><a href="#fn3">3</a><a href="#fn5">5</a></sup></p></div>
+    <div class="card cc"><div class="top"><b>華勒｜做幾次再看</b><span class="lv lvA">A</span><span class="lv lvU">單方說法</span></div><p>用語及可展開原句見<a href="#s1">第 1 節</a>；25＋25 是他對政策訊號的解釋。<sup><a href="#fn6">6</a></sup></p><p class="chk">核對：主辦方原始但未校訂的逐字稿，不是下一次會議決議。<sup><a href="#fn6">6</a></sup></p></div>
+    <div class="card cc"><div class="top"><b>庫克｜還需 2～3 次</b><span class="lv lvC">C</span><span class="lv lvU">單方說法</span></div><p>個人次數判斷不能變成委員會的既定路徑。<sup><a href="#fn8">8</a><a href="#fn9">9</a></sup></p><p class="chk">核對：兩家媒體一致仍列 C；金融穩定準備稿無法補足利率問答缺口。<sup><a href="#fn7">7</a><a href="#fn8">8</a><a href="#fn9">9</a></sup></p></div>
+    <div class="card cc"><div class="top"><b>BLS｜描述價格與分類貢獻</b><span class="lv lvA">A</span></div><p>CPI 的影響值與 PPI 生產端價格可供核對，表內沒有按資料中心需求拆解原因。<sup><a href="#fn11">11</a><a href="#fn12">12</a></sup></p><p class="chk">核對：分類貢獻不是因果貢獻；11 月消費端與 10 月生產端不能直接相加。<sup><a href="#fn11">11</a><a href="#fn12">12</a></sup></p></div>
+    <div class="card cc"><div class="top"><b>EIA｜描述零售均價</b><span class="lv lvA">A</span></div><p>平均售電價也受燃料、電廠、輸配電、天氣與管制影響。<sup><a href="#fn13">13</a><a href="#fn14">14</a></sup></p><p class="chk">核對：全州與部門均價沒有資料中心專屬費率，與批發市場模型不是同一口徑。<sup><a href="#fn13">13</a><a href="#fn16">16</a></sup></p></div>
+    <div class="card cc"><div class="top"><b>達拉斯論文作者｜估計電力管道</b><span class="lv lvA">A 原始研究</span><span class="lv lvU">單方說法</span></div><p>以 23 個區域市場的每小時機組調度模型，比較有、無資料中心需求，納入停機、機組爬坡與跨區交易限制。實際利用率沒有直接觀察值，作者依資料中心類型及產業資料設定情境，結果受利用率與供給設定影響。<sup><a href="#fn15">15</a><a href="#fn16">16</a></sup></p><p class="chk">核對：這是工作論文作者的模型估計，並非 Fed 政策立場；不能與 CPI、EIA 年增率相加，也不能相減算「超額電價」。<sup><a href="#fn16">16</a></sup></p></div>
+  </div>
+  <details class="oq"><summary>原文：工作論文 2606，PDF 第 1 頁，作者觀點聲明</summary><q>The views in this paper are those of the authors and do not necessarily reflect the views of the Federal Reserve Bank of Dallas or the Federal Reserve System.</q><sup><a href="#fn16">16</a></sup></details>
+  <p class="note">仍欠缺的是：把 2026 年 11 月電子產品、服務與電價變動，完整拆成資料中心需求及其他因素的估計。2025 年批發市場模型沒有填補這整段缺口。<sup><a href="#fn11">11</a><a href="#fn12">12</a><a href="#fn13">13</a><a href="#fn16">16</a></sup></p>
+</section>
+
+<section id="s5">
+  <h2 class="sec">對台灣的影響：能看美國端成本條件，還不能換算訂單與利潤</h2>
+  <p class="take">電子產品、電腦設備、資料中心與電力設備相關產業，可從這批材料辨認美國端的價格條件；材料沒有提供台灣產業訂單、出口單價、利潤或台灣電價的因果數字。<sup><a href="#fn11">11</a><a href="#fn12">12</a><a href="#fn13">13</a><a href="#fn16">16</a></sup></p>
+  <div class="tbl-wrap"><table class="ctbl"><thead><tr><th>台灣讀者關心的環節</th><th>材料可支持到哪裡</th><th>仍缺什麼</th></tr></thead><tbody>
+    <tr><td>電子產品、電腦設備</td><td>美國部分消費端與生產端細項價格偏高，月變動有漲有跌。<sup><a href="#fn11">11</a><a href="#fn12">12</a></sup></td><td>不是台灣出口報價，也沒有台灣供應商轉嫁成本的資料。<sup><a href="#fn11">11</a><a href="#fn12">12</a></sup></td></tr>
+    <tr><td>資料中心與電力設備</td><td>美國零售電價統計與批發市場模型可說明用電成本條件。<sup><a href="#fn13">13</a><a href="#fn16">16</a></sup></td><td>沒有台灣設備訂單、售價或毛利變動的歸因，不能推出產業獲利方向。<sup><a href="#fn13">13</a><a href="#fn16">16</a></sup></td></tr>
+    <tr><td>台灣電價與利率</td><td>資料範圍是美國價格與 Fed 官員看法。<sup><a href="#fn6">6</a><a href="#fn13">13</a></sup></td><td>沒有台灣費率與央行決策的量化連結，不能據此宣稱台灣必須跟進。<sup><a href="#fn6">6</a><a href="#fn13">13</a><a href="#fn16">16</a></sup></td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="s6">
+  <h2 class="sec">接下來看什麼：先驗證價格延續，再以正式文件更新政策</h2>
+  <p class="take">排定公布日只是檢核時間，尚未包含結果；要等價格表、紀要與會議聲明實際發布，才更新判斷。<sup><a href="#fn12">12</a><a href="#fn13">13</a><a href="#fn17">17</a><a href="#fn19">19</a></sup></p>
+  <div class="nx">
+    <div class="nr"><div class="d">12/15 台灣 21:30</div><div class="t"><b>排定：11 月 PPI。</b>核對電腦設備、資料處理、用電與中間需求服務，連同 10 月修訂；若方向轉變，更新「部分價壓是否延續」，不預填未公布數字。原時間為美東 08:30。<sup><a href="#fn12">12</a></sup></div></div>
+    <div class="nr"><div class="d">美國 12/23</div><div class="t"><b>排定：EIA 月報。</b>查表 5.6.A 的新期別與修訂；若零售均價改變，更新地區及部門比較，仍不當成資料中心專用費率。時刻未列，不補台灣單一日期。<sup><a href="#fn13">13</a></sup></div></div>
+    <div class="nr"><div class="d">12/31 台灣 03:00</div><div class="t"><b>排定：12 月 FOMC 紀要。</b>原時間為美東 12/30 14:00；只有實際揭露會內討論，才修正個人表態與委員會共識之間的描述。<sup><a href="#fn17">17</a></sup></div></div>
+    <div class="nr"><div class="d">2027/1/26～27<br>美東日期</div><div class="t"><b>暫定：下一次 FOMC。</b>以正式聲明、決議與公開說明更新政策；官員次數判斷或市場機率不能預先替代結果。<sup><a href="#fn19">19</a></sup></div></div>
+    <div class="nr"><div class="d">美國 2027/5/21</div><div class="t"><b>排定：年度金融穩定會議。</b>看公開議程與研究，若新增 AI 融資或資安證據，補充金融穩定分析；此會議不是利率決策會議。<sup><a href="#fn7">7</a></sup></div></div>
+    <div class="nr"><div class="d u">日期未定</div><div class="t"><b>古爾斯比、庫克官方問答文字。</b>若取得完整逐字稿或可核實字幕，優先核對條件詞、升息次數與資料中心說法；如與媒體不同，修正用語與等級。<sup><a href="#fn1">1</a><a href="#fn7">7</a><a href="#fn8">8</a><a href="#fn9">9</a></sup></div></div>
+  </div>
+  <div class="assume"><b>獨立程序短註｜美國 12/14 白宮聽證。</b>Reuters 轉述白宮發言人稱仍按排定日期舉行，官方通知與精確時刻未取得，列 C 級；台灣日期可能跨至 12/15。只在公開日程、書面通知或程序變更出現後更新日期與程序，不將它連到官員利率主張，也不預判結果。<sup><a href="#fn20">20</a></sup></div>
+  <div class="miss"><h3>這篇沒涵蓋的</h3><ul>
+    <li>15% 電子產品籃子的完整底表與對油價貢獻比較。<sup><a href="#fn2">2</a></sup></li>
+    <li>資料中心對整體 CPI 的完整因果分解、台灣成本轉嫁與出口歸因。<sup><a href="#fn11">11</a><a href="#fn16">16</a></sup></li>
+    <li>CME 同時點原始快照、白宮聽證正式通知，以及尚未公布的數據和會議結果。<sup><a href="#fn20">20</a><a href="#fn22">22</a></sup></li>
+  </ul></div>
+
+  <div class="related">
+    <h3>相關議題<small>這篇沒展開、值得再追的問題；之後做成解析會在這裡加連結</small></h3>
+    <ol>
+      <li><span class="rq">資料中心需求較高地區的零售電價，與其他地區差多少？</span><span class="rw">補上批發電價模型與家庭實付價格之間的落差。</span></li>
+      <li><span class="rq">電腦設備漲價集中在哪些月份與交易階段？</span><span class="rw">判斷高年增率是否代表最近仍持續加速漲價。</span></li>
+      <li><span class="rq">服務價格壓力集中在哪些 CPI 與 PPI 細項？</span><span class="rw">檢查通膨擴散說法涵蓋哪些服務，以及哪些仍缺歸因。</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="sources">
+  <h2 class="sec">來源與核對</h2>
+  <p class="trial"><b>這篇怎麼寫的：</b>以活動原始文件、官方價格表與工作論文核對數字；媒體僅採標題與短述。古爾斯比、巴爾金與庫克的利率談話未取得官方文字，保留 C 級；作者模型同時標出原始來源強度與作者說法性質。</p>
+  <div class="card srcbar" role="img" aria-label="實際註腳共 22 則，A 原始來源 13 則，C 媒體 9 則，B 級 0 則；官員與模型的個人判斷另行標示">
+    <div class="track"><i class="a" style="width:59.09%">A 原始來源 13</i><i class="c" style="width:40.91%">C 媒體 9</i></div>
+    <div class="keyl"><span><i style="background:var(--ok)"></i>A：13 則，包含主辦方逐字稿與作者原始研究</span><span><i style="background:var(--mid)"></i>C：9 則，官方問答或通知未取得</span></div>
+  </div>
+  <p class="note">按下列註腳逐則計數，每則只按原始來源強度計一次；作者說法與個人判斷不重複加總。寬度＝13÷22 與 9÷22，各乘 100%，不代表論點已獲證實的比例。<span class="rj">研究者推算</span></p>
+  <div class="stats"><div class="stat"><b>22 則</b><span>實際引用的來源註腳</span></div><div class="stat"><b>13 則 A</b><span>原始文件與原始研究</span></div><div class="stat"><b>5／5</b><span>展開原句已逐字核對</span></div></div>
+  <div class="card fn"><ol>
+<li id="fn1"><span class="lv lvA">A</span>芝加哥 Fed，Chicago Fed Annual Economic Outlook Symposium，2026-12-11。<a href="https://www.chicagofed.org/publications/speeches/2026/dec-11-chicago-economic-outlook-symposium">原始來源</a>。活動與影音入口；談話文字未取得。</li>
+<li id="fn2"><span class="lv lvC">C</span>鉅亨，〈AI晶片需求推升物價！Fed古爾斯比：升息恐需更積極〉，2026-12-12 01:58 台灣。<a href="https://news.cnyes.com/news/id/6691316">原始來源</a>。僅採支持升息與籃子口徑缺口的短述；非官方問答。</li>
+<li id="fn3"><span class="lv lvC">C</span>Reuters 經 Yahoo，Fed policymakers express concerns about inflation path，2026-12-12 04:41 台灣更新版。<a href="https://finance.yahoo.com/economy/policy/articles/fed-policymakers-express-concerns-inflation-180142429.html">原始來源</a>。僅採古爾斯比的條件式及巴爾金場合短述；官方談話文字未取得。</li>
+<li id="fn4"><span class="lv lvC">C</span>新浪，古爾斯比資料中心通膨擴散快訊，2026-12-11 23:12 台灣。<a href="https://finance.sina.cn/7x24/2026-12-11/detail-inkcusnx3318025.d.html">原始來源</a>。官員判斷的媒體轉述。</li>
+<li id="fn5"><span class="lv lvC">C</span>新浪，巴爾金慢而穩升息快訊，2026-12-12 00:02 台灣。<a href="https://finance.sina.cn/7x24/2026-12-12/detail-inkcuspa5875721.d.html">原始來源</a>。官方當日文字未取得。</li>
+<li id="fn6"><span class="lv lvA">A</span>Atlantic Council，The Federal Reserve’s Christopher Waller on where interest rates are headed in 2027，2026-12-11 16:01 美東。<a href="https://www.atlanticcouncil.org/news/transcripts/the-federal-reserves-christopher-waller-on-where-interest-rates-are-headed-in-2027/">原始來源</a>。主辦方原始逐字稿，註明未校訂、須核對現場；內容性質為華勒個人說法，非 Fed 定稿或決議。</li>
+<li id="fn7"><span class="lv lvA">A</span>Fed，Lisa D. Cook：Continuous Improvement in Financial Stability Analysis，2026-12-11。<a href="https://www.federalreserve.gov/newsevents/speech/cook20261211a.htm">原始來源</a>。官方準備稿，不含利率問答。含 2027/5/21 金融穩定會議公告。</li>
+<li id="fn8"><span class="lv lvC">C</span>鉅亨，〈通膨超標已五年多 Fed理事庫克：可能還需升息2至3次〉，2026-12-12 08:20 台灣。<a href="https://news.cnyes.com/news/id/6691446?source=research">原始來源</a>。僅採利率次數及預期風險短述；官方問答未取得。</li>
+<li id="fn9"><span class="lv lvC">C</span>American Banker，Cook: Fed still needs two or three hikes to curb inflation，2026-12-11 16:41 美東，16:59 更新。<a href="https://www.americanbanker.com/news/cook-fed-still-needs-two-or-three-hikes-to-curb-inflation?x=1">原始來源</a>。獨立現場報導；只有次數與另一媒體一致，仍列 C，無完整官方問答。</li>
+<li id="fn10"><span class="lv lvA">A</span>Fed，Federal Reserve issues FOMC statement，2026-12-09。<a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm">原始來源</a>。僅作既有決議背景。</li>
+<li id="fn11"><span class="lv lvA">A</span>BLS，Consumer Price Index — November 2026，表 2、表 7，2026-12-10。<a href="https://www.bls.gov/news.release/archives/cpi_12102026.htm">BLS 原網址</a>；<a href="https://web.archive.org/web/20261211113659/https://www.bls.gov/news.release/archives/cpi_12102026.htm">Wayback 典藏</a>。CPI 原始發布稿；以 Wayback 官方頁典藏副本核對，典藏時間 2026-12-11 11:36:59 UTC。</li>
+<li id="fn12"><span class="lv lvA">A</span>BLS，Producer Price Indexes — October 2026，表 2 與下次公布預告，2026-11-13。<a href="https://www.bls.gov/news.release/ppi.htm">BLS 原網址</a>；<a href="https://web.archive.org/web/20261127225043/https://www.bls.gov/news.release/ppi.htm">Wayback 典藏</a>。PPI 原始發布稿；以 Wayback 官方頁典藏副本核對，典藏時間 2026-11-27 22:50:43 UTC；10 月為初值。</li>
+<li id="fn13"><span class="lv lvA">A</span>EIA，Electric Power Monthly，表 5.6.A，2026-11-24。<a href="https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a">原始來源</a>。資料期 2026/9，並列 2025/9；2025 最終值、2026 樣本模型初估，下次發布日 12/23。</li>
+<li id="fn14"><span class="lv lvA">A</span>EIA，Factors affecting electricity prices，查閱截至 2026-12-12。<a href="https://www.eia.gov/energyexplained/electricity/prices-and-factors-affecting-prices.php">原始來源</a>。價格因素包括燃料、電廠、輸配電、天氣、管制。</li>
+<li id="fn15"><span class="lv lvA">A</span>達拉斯 Fed，Processing Power: The Effect of Data Centers on Wholesale Electricity Markets，工作論文 2606 入口，2026 年 10 月修訂。<a href="https://www.dallasfed.org/research/papers/2026/wp2606">原始來源</a>。作者 Owen Kay、Robert Reaser、Reid Taylor；原始研究，結論性質為作者說法。</li>
+<li id="fn16"><span class="lv lvA">A</span>Owen Kay、Robert Reaser、Reid Taylor，Processing Power: The Effect of Data Centers on Wholesale Electricity Markets，2026-10-09 修訂。<a href="https://www.dallasfed.org/-/media/documents/research/papers/2026/wp2606r1.pdf">原始來源</a>。工作論文 2606，PDF 第 1 頁作者聲明、第 2 頁摘要、第 4～5 頁模型與 2025 回估、第 17～19 頁利用率情境。結論性質為作者說法，不代表達拉斯 Fed 或 Fed 體系立場。</li>
+<li id="fn17"><span class="lv lvA">A</span>Fed，Calendar: December 2026，2026 年 12 月。<a href="https://www.federalreserve.gov/newsevents/2026-december.htm">原始來源</a>。12/11 華勒、庫克活動及 12/30 紀要時刻；活動開始與發言、新聞時間分開。</li>
+<li id="fn18"><span class="lv lvA">A</span>芝加哥 Fed，40th Annual Economic Outlook Symposium 活動議程，2026-12-11。<a href="https://www.chicagofed.org/events/2026/40th-annual-economic-outlook-symposium">原始來源</a>。座談排定 08:40 芝加哥時間開始。</li>
+<li id="fn19"><span class="lv lvA">A</span>Fed，Revised tentative schedule of Federal Open Market Committee meetings in 2027，2026-11-12。<a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm">原始來源</a>。採修訂暫定日程，下一次為 2027/1/26～27。</li>
+<li id="fn20"><span class="lv lvC">C</span>Reuters 經 Hindustan Times，White House to proceed with hearing for Fed’s Cook despite lawyer’s objections，2026-12-12 02:51:30 台灣。<a href="https://www.hindustantimes.com/world-news/us-news/white-house-to-proceed-with-hearing-for-fed-s-cook-despite-lawyer-s-objections-101797015090730.html">原始來源</a>。僅採白宮程序仍排定美國 12/14 的短述；官方通知與精確時刻未取得。</li>
+<li id="fn21"><span class="lv lvC">C</span>新浪，庫克升息次數快訊，2026-12-12 04:02 台灣。<a href="https://finance.sina.cn/7x24/2026-12-12/detail-inkcvcaw5701323.d.html">原始來源</a>。標題中的「至少」未取得官方問答核實。</li>
+<li id="fn22"><span class="lv lvC">C</span>新浪，1 月升息機率快訊，2026-12-12 05:50 台灣。<a href="https://finance.sina.cn/7x24/2026-12-12/detail-inkcviku5612406.d.html">原始來源</a>。只採歷史市場定價截面；未取得 CME 同時點原始快照，不採標題的因果解釋。</li>
+  </ol></div>
+  <p class="foot">價格統計依各自月份、季調方式與修訂狀態解讀；個人談話及作者模型不當作政策承諾。這頁是資訊整理，不是投資建議。</p>
+</section>
+
+</div>
+</body>
+</html>

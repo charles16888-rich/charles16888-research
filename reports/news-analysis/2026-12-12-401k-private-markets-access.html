@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>401(k) 開放私募</title>
+<style>
+:root{
+  --bg:#f5f6f8; --card:#ffffff; --ink:#1b2230; --muted:#5a6577; --line:#dfe3ea; --soft:#eef1f5;
+  --acc:#1a5fd0; --acc-bg:#e1ecfd;
+  --tw:#c2410c; --tw-bg:#fdecdb;
+  --ok:#14804a; --ok-bg:#dcf3e6;
+  --mid:#a86b00; --mid-bg:#fbefd4;
+  --bad:#c0392b; --bad-bg:#fbe3df;
+  --b-net:#1a5fd0; --b-add:#8fb3ef; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#1a5fd0; --s-new:#c2410c;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+    --acc:#86b4ff; --acc-bg:#172a4b;
+    --tw:#ffa06b; --tw-bg:#3e2815;
+    --ok:#4cc586; --ok-bg:#12341f;
+    --mid:#e8ab3c; --mid-bg:#3a2c0c;
+    --bad:#ff7b6e; --bad-bg:#3d1a16;
+    --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+    --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+  --acc:#86b4ff; --acc-bg:#172a4b;
+  --tw:#ffa06b; --tw-bg:#3e2815;
+  --ok:#4cc586; --ok-bg:#12341f;
+  --mid:#e8ab3c; --mid-bg:#3a2c0c;
+  --bad:#ff7b6e; --bad-bg:#3d1a16;
+  --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;overflow-wrap:anywhere}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 64px}
+h1,h2,h3,h4,p{margin:0}
+sup{font-size:.7em;line-height:0}
+sup a{color:var(--acc);text-decoration:none;padding:0 1px}
+sup a + a::before{content:",";color:var(--muted);padding-right:1px}
+.kicker{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.03em}
+h1{font-size:clamp(23px,3.3vw,33px);line-height:1.32;margin-top:4px}
+.trial{margin-top:12px;font-size:14px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
+.trial b{color:var(--ink)}
+.three{margin-top:16px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.three h2{font-size:17px}
+.three ol{margin:8px 0 0;padding-left:1.4em;display:grid;gap:8px;font-size:16px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:14px;align-items:center;font-size:13px;color:var(--muted)}
+.lv{display:inline-flex;align-items:center;font-size:12px;font-weight:700;border-radius:6px;padding:0 7px;line-height:1.7;white-space:nowrap}
+.lvA{color:var(--ok);background:var(--ok-bg)}
+.lvB{color:var(--acc);background:var(--acc-bg)}
+.lvC{color:var(--mid);background:var(--mid-bg)}
+.lvU{color:var(--tw);background:var(--tw-bg)}
+.rj{background:var(--mid-bg);border-radius:4px;padding:0 4px;font-size:.92em;white-space:nowrap}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.toc a{font-size:13.5px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:3px 11px}
+
+section{margin-top:42px}
+h2.sec{font-size:clamp(20px,2.4vw,24px);line-height:1.35}
+.take{margin-top:8px;font-size:16px;max-width:54em}
+.note{margin-top:10px;font-size:13.5px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+
+/* 進度 */
+.ladder{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.ladder li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 10px 12px;font-size:13px;line-height:1.5}
+.ladder li b{display:block;font-size:14.5px;line-height:1.35;margin-bottom:3px}
+.ladder li span{color:var(--muted)}
+.ladder li.done{border-top:5px solid var(--ok)}
+.ladder li.now{border:2px solid var(--tw);border-top-width:5px;background:var(--tw-bg)}
+.ladder li.now::before{content:"現在在這";position:absolute;top:-13px;left:8px;background:var(--tw);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:0 8px;line-height:1.8}
+.ladder li.next{border-top:5px dashed var(--line)}
+
+/* 稅率比較 */
+.rates{margin-top:16px;padding:14px 16px}
+.rr{display:grid;grid-template-columns:92px minmax(0,1fr) 128px;gap:10px;align-items:center;padding:4px 0}
+.rr .nm{font-size:14.5px;font-weight:700;text-align:right}
+.rr.tw .nm{color:var(--tw)}
+.rr .tr{position:relative;height:24px;background:var(--soft);border-radius:6px;overflow:hidden}
+.rr .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.rr .tr i.net{background:var(--b-net)}
+.rr .tr i.add{background:var(--b-add)}
+.rr .tr i.oth{background:var(--b-oth)}
+.rr.tw .tr{outline:2px solid var(--tw);outline-offset:1px}
+.rr .v{font-size:14px;line-height:1.35}
+.rr .v b{font-size:15.5px}
+.rr .v small{display:block;color:var(--muted);font-size:12px}
+.rkey{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13.5px}
+.rkey span{display:inline-flex;align-items:center;gap:6px}
+.rkey i{width:14px;height:12px;border-radius:3px;display:inline-block}
+
+/* 不疊加的算法 */
+.stk{margin-top:16px;padding:14px 16px;display:grid;gap:10px}
+.sr{display:grid;grid-template-columns:150px minmax(0,1fr) 58px;gap:10px;align-items:center}
+.sr .nm{font-size:14px;line-height:1.4;font-weight:700}
+.sr .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.sr .bar{display:flex;height:30px;border-radius:6px;overflow:hidden;background:var(--soft)}
+.sr .bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;min-width:0}
+.sr .bar .mfn{background:var(--s-mfn)}
+.sr .bar .old{background:var(--s-old)}
+.sr .bar .new{background:var(--s-new)}
+.sr .tot{font-size:18px;font-weight:800;text-align:right}
+
+/* 時間線 */
+.tl{list-style:none;margin:16px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:131px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl li{position:relative;display:grid;grid-template-columns:118px minmax(0,1fr);gap:28px;padding:6px 0}
+.tl li::before{content:"";position:absolute;left:126px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--muted)}
+.tl li.us::before{border-color:var(--acc);background:var(--acc)}
+.tl li.tw::before{border-color:var(--tw);background:var(--tw)}
+.tl li.fut::before{border-style:dashed;background:var(--card)}
+.tl li.big::before{width:16px;height:16px;left:124px;top:12px;border-color:var(--tw);background:var(--tw);box-shadow:0 0 0 4px var(--tw-bg)}
+.tl .d{font-size:14px;font-weight:700;text-align:right;line-height:1.5;padding-top:4px}
+.tl .d small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.tl .e{font-size:15px;line-height:1.6;padding-top:3px}
+.tl .e .lv{margin-left:6px;vertical-align:1px}
+
+/* 豁免三欄 */
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.gc{padding:14px 16px;border-top:5px solid var(--c)}
+.gc h3{font-size:16px;color:var(--c);line-height:1.4}
+.gc p.sub{font-size:13px;color:var(--muted);margin-top:2px}
+.gc ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.gc li{font-size:14px;line-height:1.55;padding-left:12px;border-left:3px solid var(--line)}
+.gc li small{color:var(--muted)}
+.gok{--c:var(--ok)} .g232{--c:var(--acc)} .gno{--c:var(--bad)}
+.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.cnt div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.cnt b{display:block;font-size:22px;line-height:1.2}
+.cnt span{font-size:13px;color:var(--muted)}
+
+/* 標題對原文 */
+.vs{display:grid;gap:10px;margin-top:16px}
+.vr{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+.vr .h{background:var(--soft);padding:12px 14px;font-size:15px;font-weight:700;line-height:1.5}
+.vr .h small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.vr .o{padding:12px 16px;font-size:14.5px;line-height:1.65}
+.vr .o small{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+.vr .o q{font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;color:var(--muted);quotes:"“" "”"}
+
+/* 官方說法 */
+.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.cc{padding:12px 16px}
+.cc .top{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.cc p{font-size:14.5px;line-height:1.65}
+.cc p.chk{font-size:13px;color:var(--muted);margin-top:6px}
+
+/* 接下來 */
+.nx{display:grid;gap:8px;margin-top:16px}
+.nr{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.nr .d{font-weight:700;font-size:14.5px}
+.nr .d.u{color:var(--muted)}
+.nr .t{font-size:14.5px;line-height:1.6}
+.miss{margin-top:16px;background:var(--soft);border:1px dashed var(--muted);border-radius:12px;padding:12px 16px}
+.miss h3{font-size:15.5px}
+.miss ul{margin:6px 0 0;padding-left:1.2em;font-size:14.5px;display:grid;gap:4px}
+
+/* 來源 */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.stat b{display:block;font-size:clamp(19px,5vw,23px);line-height:1.25;white-space:nowrap}
+.stat span{display:block;font-size:13px;color:var(--muted)}
+.fn{margin-top:16px;padding:12px 16px}
+.fn ol{margin:0;padding-left:1.8em;display:grid;gap:7px;font-size:13.5px;line-height:1.6}
+.fn li .lv{margin-right:4px}
+.fn a{color:var(--acc);word-break:break-all}
+.foot{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.7}
+
+/* 新增：先搞懂背景與 17 項產品舉例 */
+.subh{margin-top:22px;font-size:16.5px;line-height:1.4}
+.bg-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.bgc{padding:14px 16px;display:grid;gap:8px;align-content:start}
+.bgc h3{font-size:16px;line-height:1.4}
+.bgc p{font-size:14.5px;line-height:1.65}
+.bgc ul{margin:0;padding-left:1.2em;display:grid;gap:5px;font-size:14px;line-height:1.55}
+.myth{margin-top:14px;background:var(--tw-bg);border:1px solid var(--tw);border-radius:12px;padding:12px 16px;font-size:14.5px;line-height:1.65}
+.myth h3{font-size:15.5px;color:var(--tw);margin-bottom:4px}
+.myth ul{margin:4px 0 0;padding-left:1.25em;display:grid;gap:5px}
+
+.tbl-wrap{margin-top:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.ctbl,.ptbl{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.55}
+.ctbl{min-width:540px}
+.ptbl{min-width:760px}
+.ctbl th,.ctbl td,.ptbl th,.ptbl td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ctbl thead th,.ptbl thead th{background:var(--soft);font-size:13px;font-weight:700;white-space:nowrap}
+.ctbl tbody tr:last-child td,.ptbl tbody tr:last-child td{border-bottom:none}
+.ptbl th.num,.ptbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ptbl td.num b{font-size:14.5px}
+.ptbl tr.grp td{background:var(--soft);font-weight:700;font-size:13.5px;color:var(--ink);padding:7px 11px}
+.ptbl .code{display:block;font-size:12px;color:var(--muted);font-family:Consolas,"Cascadia Mono",monospace}
+.ptbl .subv{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
+.ptbl .hi{color:var(--tw)}
+.ptbl .ok{color:var(--ok)}
+.ptbl .bad{color:var(--bad)}
+
+.chain{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.chain li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;box-shadow:var(--shadow)}
+.chain li .step{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.chain li .num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;flex-shrink:0}
+.chain li.now-step{border:2px solid var(--tw);background:var(--tw-bg)}
+.chain li.now-step .num{background:var(--tw)}
+.chain li b{display:block;font-size:15px;line-height:1.4;margin-bottom:4px}
+.chain li .src{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:12px;color:var(--muted)}
+
+.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.gloss div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.6}
+.gloss b{display:block;font-size:14.5px;margin-bottom:2px}
+
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.fc{padding:12px 14px;border-top:4px solid var(--c)}
+.fc h3{font-size:15px;color:var(--c);line-height:1.35}
+.fc p{font-size:13.5px;line-height:1.6;margin-top:5px}
+.fc .eq{margin-top:6px;background:var(--soft);border-radius:8px;padding:6px 9px;font-size:13px;font-weight:700}
+.f-now{--c:var(--s-old)} .f-prop{--c:var(--tw)} .f-alt{--c:var(--bad)}
+
+.assume{margin-top:14px;background:var(--mid-bg);border:1px dashed var(--mid);border-radius:12px;padding:11px 15px;font-size:14px;line-height:1.65}
+.assume b{color:var(--ink)}
+
+.pchart{margin-top:16px;padding:14px 16px;display:grid;gap:14px}
+.pr{display:grid;grid-template-columns:168px minmax(0,1fr);gap:12px;align-items:center}
+.pr .pn{font-size:14px;font-weight:700;line-height:1.4}
+.pr .pn small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.pr .bars{display:grid;gap:5px}
+.pr .br{display:grid;grid-template-columns:56px minmax(0,1fr) 48px;gap:8px;align-items:center;font-size:12.5px}
+.pr .br .lb{color:var(--muted);text-align:right;white-space:nowrap}
+.pr .br .tr{height:16px;background:var(--soft);border-radius:5px;overflow:hidden;position:relative}
+.pr .br .tr i{display:block;height:100%;border-radius:5px}
+.pr .br .tr i.c-now{background:var(--s-old)}
+.pr .br .tr i.c-prop{background:var(--s-new)}
+.pr .br .tr i.c-alt{background:var(--bad)}
+.pr .br .tr i.c-zero{background:var(--ok);min-width:4px}
+.pr .br .val{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll-hint{font-size:12.5px;color:var(--muted);margin-top:12px}
+
+@media (max-width:900px){
+  .ladder{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}
+  .g3,.cnt,.bg-cards,.chain,.f3{grid-template-columns:minmax(0,1fr)}
+  .cl,.gloss{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .ladder{grid-template-columns:minmax(0,1fr);row-gap:14px}
+  .ladder li.now{margin-top:6px}
+  .rr{grid-template-columns:64px minmax(0,1fr) 96px;gap:8px}
+  .rr .nm{font-size:13.5px}
+  .rr .v{font-size:13px}
+  .sr{grid-template-columns:minmax(0,1fr) 52px;row-gap:4px}
+  .sr .nm{grid-column:1 / -1}
+  .pr{grid-template-columns:minmax(0,1fr);gap:6px}
+  .pr .br{grid-template-columns:50px minmax(0,1fr) 46px;gap:6px}
+  .tl::before{left:7px}
+  .tl li{grid-template-columns:minmax(0,1fr);gap:2px;padding:6px 0 6px 28px}
+  .tl li::before{left:2px}
+  .tl li.big::before{left:0}
+  .tl .d{text-align:left}
+  .vr{grid-template-columns:minmax(0,1fr)}
+  .nr{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+/* ===== 共用追加樣式（301 那篇沒有、之後每篇都用）。init_template.py 會把這個檔併進 template\head.html ===== */
+
+/* 長引文自己一行 */
+.qline{display:block;margin-top:6px;font-family:Consolas,"Cascadia Mono",monospace;font-size:12.5px;line-height:1.6;color:var(--muted);quotes:"\201c" "\201d"}
+
+/* --- v2 結構：首屏四問、跳轉按鈕、收合的來源等級／名詞速查／原文 --- */
+.four{margin-top:14px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.four h2{font-size:17px}
+.four dl{margin:8px 0 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 12px}
+.four dt{font-size:13.5px;font-weight:800;color:var(--acc);padding-top:1px}
+.four dd{margin:0;font-size:15.5px;line-height:1.65}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.jump a{flex:1 1 220px;display:block;text-decoration:none;font-size:14.5px;font-weight:700;color:var(--acc);background:var(--acc-bg);border:1px solid var(--acc);border-radius:10px;padding:9px 12px}
+.legend-pop,.gloss-pop{margin-top:12px;font-size:13.5px}
+.legend-pop summary,.gloss-pop summary{cursor:pointer;color:var(--acc);font-weight:700}
+.legend-pop>div,.legend-pop>ul,.gloss-pop>dl{margin:8px 0 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.legend-pop>div,.legend-pop>ul{display:grid;gap:6px;list-style:none}
+.gloss-pop dl{display:grid;gap:6px}
+.gloss-pop dt{font-weight:700}
+.gloss-pop dd{margin:0 0 4px;color:var(--muted)}
+.oq{margin:6px 0 2px;font-size:13px}
+.oq summary{cursor:pointer;color:var(--muted);font-weight:600}
+.oq q{display:block;margin-top:6px;padding:8px 12px;background:var(--soft);border-left:3px solid var(--acc);border-radius:6px;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.6;color:var(--ink);quotes:"\201c" "\201d"}
+
+/* --- v3 圖像元件（2026-12-01）。顏色語意固定：綠＝准或已確認、黃＝附條件或延後、紅＝駁回或沒准、灰＝不在權限或媒體說法、藍＝中性數字 --- */
+
+/* 1 首屏：三個大數字＋進度條 */
+.hero3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.hero3 div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow)}
+.hero3 b{display:block;font-size:clamp(19px,5.6vw,28px);line-height:1.2}
+.hero3 span{display:block;font-size:12.5px;color:var(--muted);line-height:1.45}
+.hero3 .ok b{color:var(--ok)} .hero3 .mid b{color:var(--mid)} .hero3 .bad b{color:var(--bad)} .hero3 .num b{color:var(--acc)}
+.steps{display:flex;gap:4px;margin:10px 0 0;padding:0;list-style:none}
+.steps li{flex:1 1 0;min-width:0;font-size:11.5px;line-height:1.35;text-align:center;padding:6px 3px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.steps li b{display:block;font-size:12.5px}
+.steps li.done{background:var(--ok-bg);color:var(--ok)}
+.steps li.now{background:var(--tw);color:var(--card)}
+
+/* 2 範圍帶：把一段範圍（高度、金額、稅率區間）照比例切成幾段 */
+.band{margin-top:14px;padding:16px 16px 14px}
+.band .rowlab{font-size:13px;font-weight:700;margin:10px 0 4px}
+.band .rowlab:first-child{margin-top:0}
+.band .track{position:relative;display:flex;height:30px;border-radius:7px;overflow:hidden;background:var(--soft)}
+.band .seg{height:100%}
+.seg.ok{background:var(--ok)} .seg.mid{background:var(--mid)} .seg.bad{background:var(--bad)} .seg.ask{background:var(--b-add)} .seg.num{background:var(--b-net)}
+.seg.no{background:repeating-linear-gradient(45deg,var(--b-oth) 0 6px,transparent 6px 12px)}
+.band .ticks{position:relative;height:34px;font-size:11.5px;color:var(--muted)}
+.band .ticks span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
+.band .ticks span.low{top:17px}
+.band .ticks span:first-child{transform:none}
+.band .ticks span:last-child{transform:translateX(-100%)}
+.keyl{display:grid;gap:5px;margin-top:10px;font-size:13.5px}
+.keyl span{display:flex;gap:8px;align-items:baseline}
+.keyl i{flex:0 0 14px;height:12px;border-radius:3px;display:inline-block;transform:translateY(1px)}
+
+/* 3 單位圖：一格代表固定數量，量級差很多時用（橫條會細到看不見） */
+.units{margin-top:14px;padding:14px 16px;display:grid;gap:12px}
+.urow{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:start}
+.urow .nm{font-size:13.5px;font-weight:700;line-height:1.4}
+.urow .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:2px;max-width:560px}
+.cells i{aspect-ratio:1;border-radius:2px;background:var(--b-net)}
+.cells.plan i{background:var(--b-add)}
+.cells.real i{background:var(--b-oth)}
+.cells i.half{background:linear-gradient(90deg,var(--b-net) 50%,var(--soft) 50%)}
+.cells.plan i.half{background:linear-gradient(90deg,var(--b-add) 50%,var(--soft) 50%)}
+.cells.real i.half{background:linear-gradient(90deg,var(--b-oth) 50%,var(--soft) 50%)}
+
+/* 4 階梯圖＋時間尺：幾個期限各要做到多少、彼此隔多久 */
+.ms{margin-top:14px;padding:16px}
+.ms .bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;align-items:end;height:150px;border-bottom:2px solid var(--line)}
+.ms .bars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.ms .bars b{font-size:14px;margin-bottom:3px}
+.ms .bars i{display:block;background:var(--b-net);border-radius:6px 6px 0 0;min-height:4px}
+.ms .lab{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;text-align:center;font-size:12.5px;margin-top:6px}
+.ms .lab small{display:block;color:var(--muted);font-size:11.5px}
+.ruler{display:flex;margin-top:14px;font-size:11.5px;color:var(--muted);text-align:center}
+.ruler span{border-top:4px solid var(--b-add);padding-top:4px;min-width:0}
+.ruler span.wait{border-top-color:var(--mid)}
+
+/* 5 裁決列：一列一個爭點，中間的色塊是結果 */
+.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)} .chip.mid{background:var(--mid-bg);color:var(--mid)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)} .chip.out{background:var(--soft);color:var(--muted)}
+.rul{display:grid;gap:8px;margin-top:14px}
+.rul .r{display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(0,1.6fr);gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.rul .r .chip{justify-self:start}
+.rul .issue{font-size:14.5px;font-weight:700;line-height:1.4}
+.rul .issue small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.rul .why{font-size:13.5px;line-height:1.5;color:var(--muted)}
+
+/* 6 來源強度條：這篇有多少靠官方原文 */
+.srcbar{margin-top:14px;padding:14px 16px}
+.srcbar .track{display:flex;height:26px;border-radius:7px;overflow:hidden}
+.srcbar .track i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:var(--card);min-width:0;white-space:nowrap;overflow:hidden}
+.srcbar .track i.a{background:var(--ok)} .srcbar .track i.b{background:var(--acc)} .srcbar .track i.u{background:var(--tw)} .srcbar .track i.c{background:var(--mid)}
+
+@media (max-width:640px){
+  .four dl{grid-template-columns:minmax(0,1fr);gap:2px}
+  .four dd{margin-bottom:8px}
+  .hero3{grid-template-columns:minmax(0,1fr)}
+  .hero3 div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center}
+  .hero3 b{font-size:20px;line-height:1.25}
+  .steps li{font-size:10.5px}
+  .steps li b{font-size:11.5px}
+  .urow{grid-template-columns:minmax(0,1fr);gap:4px}
+  .rul .r{grid-template-columns:minmax(0,1fr);gap:4px}
+}
+
+/* 相關議題（2026-12-06）：文末延伸問題，像 Perplexity；related.md 由 assemble_page.py 放進第 6 節最後 */
+.related{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 4px;box-shadow:var(--shadow)}
+.related h3{font-size:15.5px;margin:0}
+.related h3 small{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:2px}
+.related ol{list-style:none;margin:8px 0 0;padding:0}
+.related li{position:relative;border-top:1px solid var(--line);padding:9px 56px 9px 0}
+.related li::after{content:"\5F85\89E3\6790";position:absolute;right:0;top:11px;font-size:11.5px;line-height:1.4;padding:1px 6px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.related li.done::after{content:"\2192";background:none;font-size:16px;top:8px;font-weight:700;color:var(--tw)}
+.related .rq{display:block;font-weight:600;line-height:1.5}
+.related .rw{display:block;font-size:13px;line-height:1.5;color:var(--muted);margin-top:2px}
+.related li.done a{display:block;color:inherit;text-decoration:none}
+.related li.done .rq{color:var(--tw)}
+/* 本篇追加 */
+/* 使用既有共用元件，無須新增樣式。 */
+.backlink{margin:0 0 8px;font-size:14px}.backlink a{color:var(--acc);text-decoration:none}.backlink a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="backlink"><a href="../../category.html?cat=news-analysis">← 新聞解析</a></p>
+  <p class="kicker">新聞解析｜資料截至 2026-12-12 10:24（台灣時間）</p>
+  <h1>401(k) 私募通道更明確，信用壓力卻未退：先看採用，再談資金潮</h1>
+  <div class="hero3" role="img" aria-label="401(k) 全部資產：2026-06-30 為 10.8 兆美元；受託人評估因素 6 項；最終規則排定 2027-02-16 生效，尚未發生。">
+    <div class="num"><b>10.8 兆美元</b><span>401(k) 既有全部資產<br>2026-06-30｜A 級<sup><a href="#fn2">2</a></sup></span></div>
+    <div class="num"><b>6 項</b><span>受託人評估因素<br>不是配置比例｜A 級<sup><a href="#fn1">1</a></sup></span></div>
+    <div class="mid"><b>2027-02-16</b><span>排定生效<br>尚未發生｜A 級<sup><a href="#fn1">1</a></sup></span></div>
+  </div>
+  <ol class="steps" aria-label="程序：2025-08-07 行政命令、2026-03-31 提案、2026-12-10 最終公告為目前進度、2027-02-16 排定生效、具名實際採用日期未定。">
+    <li class="done"><b>行政命令</b>2025-08-07<sup><a href="#fn6">6</a></sup></li>
+    <li class="done"><b>提案</b>2026-03-31<sup><a href="#fn1">1</a></sup></li>
+    <li class="now" aria-current="step"><b>最終公告</b>2026-12-10<sup><a href="#fn1">1</a></sup></li>
+    <li><b>排定生效</b>2027-02-16<sup><a href="#fn1">1</a></sup></li>
+    <li><b>實際採用</b>具名、日期未定</li>
+  </ol>
+  <div class="four">
+    <h2>先看結論</h2>
+    <dl>
+      <dt>之前已經知道的</dt><dd>2020 年已有含私募股權配置基金的條件式通道；401(k) 是美國雇主提供的確定提撥退休計畫。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></dd>
+      <dt>這次新增的</dt><dd>12/10 最終規則提供投資選擇的可選安全港，排定 2027-02-16 生效，並非本週首次全面解禁。<sup><a href="#fn1">1</a></sup></dd>
+      <dt>還沒定的</dt><dd>10.8 兆美元是存量；本文未取得新規帶動的實際採用及配置額，尚不能判定資金潮成立。<sup><a href="#fn2">2</a></sup></dd>
+      <dt>下一個驗證點</dt><dd>先核對 2/16 的適用狀態，再看具名採用與配置文件；違約率、現金收息及淨流量要一起追。<sup><a href="#fn1">1</a><a href="#fn4">4</a><a href="#fn5">5</a></sup></dd>
+    </dl>
+  </div>
+  <nav class="jump" aria-label="重點跳轉"><a href="#s1">安全港保護到哪裡 ↓</a><a href="#s3">規模與違約率怎麼看 ↓</a><a href="#s6">什麼證據會改變判斷 ↓</a></nav>
+  <nav class="toc" aria-label="章節"><a href="#s1">原文範圍</a><a href="#s2">標題對照</a><a href="#s3">規模與前例</a><a href="#s4">各方說法</a><a href="#s5">台灣邊界</a><a href="#s6">驗證條件</a></nav>
+  <details class="legend-pop"><summary>ⓘ 來源等級說明</summary><ul>
+    <li><span class="lv lvA">A</span>當事機關或公司原文；不代表每項主張均經獨立驗證。</li>
+    <li><span class="lv lvB">B</span>2 個以上獨立來源一致；本文未使用此等級。</li>
+    <li><span class="lv lvC">C</span>單一媒體或事務所；轉述同一聲明不算獨立驗證。</li>
+    <li><span class="lv lvU">單方說法</span>當事人的觀察、主張或預測，可與 A、C 並列。</li>
+    <li><span class="rj">研究者推算</span>本文換算的圖寬或差額，另交代分母。</li>
+  </ul></details>
+</header>
+
+<section id="s1">
+  <h2 class="sec">安全港處理投資選擇，並非免責證書</h2>
+  <p class="take">美國勞工部這次釐清的是 ERISA（美國退休計畫受託責任法律）下，受託人挑選指定投資選項的審慎責任；安全港是符合條件便視為滿足這項責任的可選途徑，不是唯一合規方法。<sup><a href="#fn1">1</a></sup></p>
+  <ul>
+    <li><b>適用範圍：</b>參與人自行選擇投資的個人帳戶計畫，包含持有另類資產的配置基金及合格預設投資選項；券商自選窗口及透過它取得的投資排除在外。架構採投資類別中立，並非只替私募基金設規則。<sup><a href="#fn1">1</a></sup></li>
+    <li><b>保護條件：</b>客觀、充分分析相關情況，作成合理判斷並據以行動，不能只勾選表格；自行評估或審慎選用專家協助，仍須符合相應責任。<sup><a href="#fn1">1</a></sup></li>
+    <li><b>責任仍在：</b>忠實義務、為參與人利益及支付合理管理費用的專屬目的要求、禁止交易規範均未免除；本次未處理持續監督，不能把選擇階段的安全港延伸過去。<sup><a href="#fn1">1</a></sup></li>
+  </ul>
+  <details class="oq"><summary>原文：S01，2550.404a-6(f)(3)，公報 81377 頁<sup><a href="#fn1">1</a></sup></summary><q>The safe harbor in this paragraph (f) sets forth an optional means for satisfying the duties under section 404(a)(1)(B) of ERISA. It does not establish minimum requirements or the exclusive means for satisfying such responsibilities.</q></details>
+  <details class="oq"><summary>原文：S01，2550.404a-6(e)(1)，公報 81376 頁<sup><a href="#fn1">1</a></sup></summary><q>Consistency with section 404(a)(1)(B) of ERISA or this paragraph (e) does not, however, excuse such a fiduciary with responsibility for selecting a designated investment alternative from complying with its additional obligations under ERISA, including under any other provision in section 404, including, but not limited to, the duty of loyalty and ERISA’s exclusive purpose rule, and section 406.</q></details>
+  <div class="tbl-wrap"><table class="ctbl"><caption>6 項評估因素：非窮盡清單，也沒有等分權重</caption><thead><tr><th scope="col">因素</th><th scope="col">受託人要判斷什麼</th><th scope="col">條文</th></tr></thead><tbody>
+    <tr><th scope="row">績效</th><td>適當期間、扣除費用後的風險調整預期報酬。</td><td>(g)<sup><a href="#fn1">1</a></sup></td></tr>
+    <tr><th scope="row">費用</th><td>和相似選項比較，理解費用結構與價值。</td><td>(h)<sup><a href="#fn1">1</a></sup></td></tr>
+    <tr><th scope="row">流動性</th><td>同時符合計畫與參與人的預期需求。</td><td>(i)<sup><a href="#fn1">1</a></sup></td></tr>
+    <tr><th scope="row">估值</th><td>及時、準確估值，處理估值利益衝突。</td><td>(j)<sup><a href="#fn1">1</a></sup></td></tr>
+    <tr><th scope="row">績效基準</th><td>有意義的比較；沒有可投資指數時，須辨認多個基準。</td><td>(k)<sup><a href="#fn1">1</a></sup></td></tr>
+    <tr><th scope="row">複雜度</th><td>自身能力是否足夠，是否需審慎選出的專家協助。</td><td>(l)<sup><a href="#fn1">1</a></sup></td></tr>
+  </tbody></table></div>
+  <p class="note">流動性要涵蓋計畫終止、換服務機構，以及參與人提領等需求，不能只因退休期限長便忽略；未選最便宜或完全流動的產品，本身不必然違規，也不表示任何高費用、低流動性產品都合適。<sup><a href="#fn1">1</a></sup></p>
+  <details class="gloss-pop"><summary>名詞速查</summary><dl>
+    <dt>指定投資選項／合格預設投資選項</dt><dd>計畫列入投資菜單的選項；定義也涵蓋合格的預設投資安排。<sup><a href="#fn1">1</a></sup></dd>
+    <dt>私募信貸</dt><dd>本文依聯準會定義：由非銀行投資基金發起、私下協商的企業貸款。<sup><a href="#fn3">3</a></sup></dd>
+    <dt>BDC（企業發展公司）</dt><dd>提供私募信貸的載體之一；本文贖回資料指長存續、非上市的一群，不能代表所有私募基金。<sup><a href="#fn3">3</a><a href="#fn5">5</a></sup></dd>
+    <dt>PIK／非應計貸款</dt><dd>PIK 是把利息加入本金、延後付息；英格蘭銀行以非應計貸款反映借款人停付利息或本金的狀況，兩者不可當作同一指標。<sup><a href="#fn4">4</a><a href="#fn5">5</a></sup></dd>
+  </dl></details>
+</section>
+
+<section id="s2">
+  <h2 class="sec">「放寬」省略的，是前例、分母與實際進度</h2>
+  <p class="take">以下節錄新浪標題並轉為繁體。要核對的是法律變了什麼、數字量到什麼，而非把期待當成結果。<sup><a href="#fn7">7</a><a href="#fn8">8</a><a href="#fn9">9</a></sup></p>
+  <div class="vs">
+    <div class="vr"><div class="h">「放寬401(k)退休計畫進入私募市場的渠道」<small>12/8 新浪<sup><a href="#fn7">7</a></sup></small></div><div class="o"><b>放寬不等於此前全禁。</b>2020 年已有條件式通道；這次新增成文安全港，適用與責任見<a href="#s1">上節</a>，尚未生效。<sup><a href="#fn1">1</a></sup></div></div>
+    <div class="vr"><div class="h">「有望為私募帶來增量資金」<small>12/8 新浪<sup><a href="#fn8">8</a></sup></small></div><div class="o"><b>10.8 兆存量不等於新增資金。</b>ICI 統計的是全部 401(k) 資產；媒體所述增量是業者期待，未有本文可核對的實際流入額。<sup><a href="#fn2">2</a><a href="#fn8">8</a></sup></div></div>
+    <div class="vr"><div class="h">「已拒絕回購請求」<small>12/4 新浪<sup><a href="#fn9">9</a></sup></small></div><div class="o"><b>回購受限不等於全部停止。</b>另一則媒體轉述黑石私募信貸基金 BCRED 公司稱，預計兌付約 55% 申請份額；分母是申請份額，且不是已付款結果，本文未取得公司信函原文。<span class="lv lvC">C</span><span class="lv lvU">單方說法</span><sup><a href="#fn10">10</a></sup></div></div>
+  </div>
+</section>
+
+<section id="s3">
+  <h2 class="sec">放大的是可用通道，尚未量到持續流量</h2>
+  <p class="take">把退休資產與私募信貸並列，能看出潛在通道的量級；但兩組存量無法回答有多少退休金轉進私募，也不能替承壓貸款估算損失。<sup><a href="#fn2">2</a><a href="#fn3">3</a></sup></p>
+  <h3 class="subh">資產量級：期間與範圍不同</h3>
+  <div class="card rates" role="img" aria-label="零起點量級比較，單位兆美元：2026-06-30 全部401(k)資產10.8；2025年底具美國足跡私募信貸載體金融資產2.661。圖寬分別100%與24.64%，只比較量級。">
+    <div class="rr"><div class="nm">全部<br>401(k)</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>10.8 兆美元</b><small>2026-06-30</small></div></div>
+    <div class="rr"><div class="nm">私募信貸<br>載體資產</div><div class="tr"><i class="net" style="width:24.64%"></i></div><div class="v"><b>2.661 兆美元</b><small>2025 年底</small></div></div>
+  </div>
+  <p class="note">零起點，同尺滿格為 10.8 兆美元；寬度＝各值÷10.8×100%，僅看量級，不能相加。10.8 是全部持有資產，2.661 是具美國足跡的境內外載體金融資產，並非全球所有私募市場。<span class="rj">研究者推算</span><sup><a href="#fn2">2</a><a href="#fn3">3</a></sup></p>
+  <p class="note">ICI 的全部雇主確定提撥計畫資產為 15.0 兆美元，已包含上述 401(k)，也不等於本規則的全部適用資產；聯準會另列對美國企業的私募信貸貸款 1.458 兆美元，與載體總資產的定義不同，兩者不能直接相除當市場占比。<sup><a href="#fn2">2</a><a href="#fn3">3</a></sup></p>
+  <h3 class="subh">信用壓力：英格蘭銀行引述 Fitch</h3>
+  <div class="card rates" role="img" aria-label="英格蘭銀行引述Fitch：美國私募信貸過去12個月違約率，2025年9月5.4%、2026年6月6.0%、2026年9月6.3%；零起點，滿格6.3%，寬度85.71%、95.24%、100%。">
+    <div class="rr"><div class="nm">2025/9</div><div class="tr"><i class="net" style="width:85.71%"></i></div><div class="v"><b>5.4%</b><small>過去 12 個月</small></div></div>
+    <div class="rr"><div class="nm">2026/6</div><div class="tr"><i class="net" style="width:95.24%"></i></div><div class="v"><b>6.0%</b><small>過去 12 個月</small></div></div>
+    <div class="rr"><div class="nm">2026/9</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>6.3%</b><small>過去 12 個月</small></div></div>
+  </div>
+  <p class="note">零起點、滿格 6.3%；寬度＝各值÷6.3×100%。同一報告回顧同一 Fitch 系列，這是違約率，並非每筆貸款的損失率，也不是 12 月當週新增違約；本文未取得 Fitch 底層原表。<span class="rj">研究者推算</span><sup><a href="#fn4">4</a></sup></p>
+  <p class="note">從 5.4% 到 6.3%，增加 0.9 個百分點；它支持信用壓力升高，不能單獨證明系統危機。<span class="rj">研究者推算</span><sup><a href="#fn4">4</a></sup></p>
+  <h3 class="subh">政策前例：方向曾改變，不能跳過採用證據</h3>
+  <ol class="tl" role="img" aria-label="政策前例日期線，非等比例：2020-06-03資訊函已有條件式通道；2021-12-21補充聲明較審慎；2025-08-12撤回該聲明；2026-12-10刊登最終規則；2027-02-16排定生效，尚未發生。">
+    <li class="us"><div class="d">2020-06-03</div><div class="e">資訊函：專業配置基金含私募股權，在所述條件下不僅因這點違反受託責任。<sup><a href="#fn1">1</a></sup></div></li>
+    <li class="us"><div class="d">2021-12-21</div><div class="e">補充聲明：對一般 401(k) 受託人的私募股權評估能力提出審慎提醒。<sup><a href="#fn1">1</a></sup></div></li>
+    <li class="us"><div class="d">2025-08-12</div><div class="e">撤回補充聲明，方向調整早於本週。<sup><a href="#fn1">1</a></sup></div></li>
+    <li class="us big"><div class="d">2026-12-10</div><div class="e">最終規則刊登：從解釋性指引，推進到投資類別中立的成文安全港。<sup><a href="#fn1">1</a></sup></div></li>
+    <li class="fut"><div class="d">2027-02-16<small>尚未發生</small></div><div class="e">排定生效；不代表資金當天入場。<sup><a href="#fn1">1</a></sup></div></li>
+  </ol>
+  <p class="note">依政策前例逐日排列，間距不代表相隔時間。早有通道、政策曾轉向，加上新規不強制配置，都限制「持續流入已成立」的說法；同樣不能據此斷定未來只會是一次性變化。<sup><a href="#fn1">1</a><a href="#fn6">6</a></sup></p>
+  <div class="tbl-wrap"><table class="ctbl"><caption>目前唯一固定的未來法定日期</caption><thead><tr><th scope="col">關卡</th><th scope="col">日期與意義</th></tr></thead><tbody><tr><th scope="row">規則生效</th><td>2027-02-16；是法律適用關卡，沒有同日必須達成的採用量或配置額。<sup><a href="#fn1">1</a></sup></td></tr></tbody></table></div>
+</section>
+
+<section id="s4">
+  <h2 class="sec">壓力有數據，危機論仍受反證限制</h2>
+  <p class="take">聯準會同時記錄信用轉弱與贖回緩和，業者說法也有差異。它們量的不是同一件事，不能挑一項便判定全市場安全或危機成立。<sup><a href="#fn5">5</a><a href="#fn11">11</a><a href="#fn12">12</a></sup></p>
+  <div class="cl">
+    <div class="card cc"><div class="top"><b>勞工部與公報內反方意見</b><span class="lv lvA">A</span></div><p>勞工部希望減少干擾合理投資選擇的訴訟風險；公報記錄的反方則擔心安全港淪為勾選程序、削弱保障。<sup><a href="#fn1">1</a></sup></p><p class="chk">核對：最終版要求合理判斷並據以行動；政策理由不是私募報酬優於公開市場的保證，也沒有證據證明規則是為承壓基金解套。<sup><a href="#fn1">1</a></sup></p></div>
+    <div class="card cc"><div class="top"><b>聯準會：壓力與緩衝並存</b><span class="lv lvA">A</span></div><p>違約率較前次報告淨升、PIK 使用偏高；PIK 可保留現金，也可能反映償款困難，但第 2 季非應計貸款略降。<sup><a href="#fn5">5</a></sup></p><p>部分非上市 BDC 贖回要求到第 3 季下降，仍高於平常；季度限額執行有序，淨流量卻仍為負。<sup><a href="#fn5">5</a></sup></p><p class="chk">核對：可管理不等於足額兌付；英格蘭銀行也提醒 BDC 樣本有估值落後、代表性有限的問題。<sup><a href="#fn4">4</a><a href="#fn5">5</a></sup></p></div>
+    <div class="card cc"><div class="top"><b>資產管理業者：表現分化</b><span class="lv lvC">C</span><span class="lv lvU">單方說法</span></div><p>12/9 媒體轉述貝萊德財務長稱，未見大規模私募信貸違約潮；官方訪談原文未取得。<sup><a href="#fn11">11</a></sup></p><p>同日彭博訪談中，KKR 合夥人 Alisa Wood 稱，自家公司私募股權退出規模較以往最高年份高 50%；公司正式原文未取得。<sup><a href="#fn12">12</a></sup></p><p class="chk">核對：前者是業者觀察，後者是單一公司的私募股權退出，不能拿來抵銷私募信貸違約率；它們只限制把所有業者寫成同樣困境。<sup><a href="#fn11">11</a><a href="#fn12">12</a></sup></p></div>
+  </div>
+</section>
+
+<section id="s5">
+  <h2 class="sec">台灣可比較治理要求，不能照搬開放結論</h2>
+  <p class="take">這份規則處理美國 ERISA 下的計畫，不能當作台灣退休資產規則已改變的依據；台灣可比較的是退休監理、保險資金運用與資產管理如何處理費用、估值、流動性及專業能力。<sup><a href="#fn1">1</a></sup></p>
+  <p class="note">接續 12/10 保險資本與私募信貸的討論，本篇補上退休計畫通道；保險、退休計畫與基金載體的統計不能混加。本文沒有台灣新增配置、特定曝險或損失資料，不據此推算影響。<sup><a href="#fn3">3</a><a href="#fn5">5</a></sup></p>
+</section>
+
+<section id="s6">
+  <h2 class="sec">具名採用與實際配置，才是資金通道擴張的證據</h2>
+  <p class="take">以下是本文改變判斷的取證條件；除了法規明定生效日，其餘尚無可確認的固定日期。規則落地與信用改善要分別驗證。<sup><a href="#fn1">1</a><a href="#fn4">4</a><a href="#fn5">5</a></sup></p>
+  <div class="nx">
+    <div class="nr"><div class="d">2027-02-16</div><div class="t"><b>核對適用狀態：</b>看最終規則、正式修正或司法命令；若文件改變生效或適用範圍，就修正目前判斷。<sup><a href="#fn1">1</a></sup></div></div>
+    <div class="nr"><div class="d u">日期未定</div><div class="t"><b>採用與配置文件：</b>看具名雇主或受託人的正式投資選項、費用及配置額；實際採用再加資金資料，才支持通道擴張，產品宣傳不足以證明。</div></div>
+    <div class="nr"><div class="d u">日期未定</div><div class="t"><b>同口徑信用報告：</b>追違約率、PIK 與非應計貸款；信用及現金收息持續同步轉弱，才增加壓力擴散的證據，持續改善則限制危機論。<sup><a href="#fn4">4</a><a href="#fn5">5</a></sup></div></div>
+    <div class="nr"><div class="d u">日期未定</div><div class="t"><b>基金回購與淨流量：</b>看 BCRED 最終回購文件、實際兌付、重送申請及淨流量；足額程度與資金是否回流，才能區別要求減少和退出仍困難，不預設付款日。<sup><a href="#fn10">10</a><a href="#fn5">5</a></sup></div></div>
+    <div class="nr"><div class="d u">日期未定</div><div class="t"><b>勞工部後續文件：</b>持續監督與 Form 5500 揭露目前僅稱考慮後續工作；有正式新文件，才補選擇後責任或採用統計缺口。<sup><a href="#fn1">1</a></sup></div></div>
+    <div class="nr"><div class="d u">日期未定</div><div class="t"><b>服務連續性另看：</b>Principal 12/11 公司稱核心交易與資產管理仍運作、全面恢復日未定，後續只以服務更新核對退休帳戶交易是否恢復，不當作貸款信用證據。<span class="lv lvU">單方說法</span><sup><a href="#fn13">13</a></sup></div></div>
+  </div>
+  <div class="miss"><h3>這篇沒涵蓋的</h3><ul>
+    <li>全國 401(k) 實際私募持倉、各基金費後績效與新規帶動的配置額；未取得不等於零。</li>
+    <li>Fitch 底層逐筆資料、BCRED 公司信函、貝萊德官方訪談及 KKR 公司正式逐字稿。</li>
+    <li>Hudson Bay 本次人事名單與原因未確認，不能用未具名人事短訊證明信用損失。</li>
+  </ul></div>
+
+  <div class="related">
+    <h3>相關議題<small>這篇沒展開、值得再追的問題；之後做成解析會在這裡加連結</small></h3>
+    <ol>
+      <li><span class="rq">私募信貸的 2.6 兆美元，有多少真正貸給美國企業？</span><span class="rw">拆開載體資產與貸款，才能避免把規模當新增融資。</span></li>
+      <li><span class="rq">私募信貸基金與保險業，透過哪些資金來源相連？</span><span class="rw">接續保險業前文，釐清同一風險如何跨產品持有。</span></li>
+      <li><span class="rq">同是私募信貸，哪些載體承擔較多流動性轉換？</span><span class="rw">區分封閉基金與較零售化載體，補上贖回風險差異。</span></li>
+      <li><span class="rq">最終規則的估值與績效基準要求，比早期指引多了什麼？</span><span class="rw">檢查降低訴訟疑慮時，產品比較要求是否更具體。</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="sources">
+  <h2 class="sec">來源與核對</h2>
+  <p class="trial"><b>這篇怎麼寫的：</b>法律範圍回到聯邦公報，量級與信用指標核對原始發布文件；媒體只保留標題節錄與短述。來源等級依文末註腳逐則計數，公司原稿仍可能只是當事人主張，並不自動成為獨立驗證。</p>
+  <div class="card srcbar" role="img" aria-label="文末13則註腳：A級當事機關或公司原文7則，C級單一媒體6則；B級0則，單獨列為單方說法的註腳0則；A寬53.85%，C寬46.15%。">
+    <div class="track"><i class="a" style="width:53.85%">A 原文 7</i><i class="c" style="width:46.15%">C 媒體 6</i></div>
+    <div class="keyl"><span><i style="background:var(--ok)"></i>A 當事機關或公司原文：7 則</span><span><i style="background:var(--mid)"></i>C 單一媒體：6 則；當事人主張另標單方說法</span></div>
+  </div>
+  <p class="note">寬度＝各級註腳數÷13×100%，四捨五入至小數第 2 位；這是來源分布，並非結論為真的機率。<span class="rj">研究者推算</span></p>
+  <div class="stats"><div class="stat"><b>13 則</b><span>註腳來源</span></div><div class="stat"><b>7 則</b><span>A 級原文</span></div><div class="stat"><b>2／2</b><span>英文引文逐字核對</span></div></div>
+  <div class="card fn"><ol>
+    <li id="fn1"><span class="lv lvA">A</span>美國勞工部，Fiduciary Duties in Selecting Designated Investment Alternatives，2026-12-10，91 FR 81280–81378。範圍與安全港見 2550.404a-6(e)–(m)；前例見 2.3.4；反方意見見第 4、5 節；監督及揭露見第 16、19 節；提案日見註 274。<a href="https://www.govinfo.gov/content/pkg/FR-2026-12-10/pdf/2026-25049.pdf">聯邦公報最終規則</a>。</li>
+    <li id="fn2"><span class="lv lvA">A</span>Investment Company Institute，ICI: US Retirement Assets Soar to $51.2 Trillion，2026-09-17，Defined Contribution Plans 段。由 ICI 自行發布、PRNewswire 分送，非 ICI 主站取得版本。<a href="https://www.prnewswire.com/news-releases/ici-us-retirement-assets-soar-to-51-2-trillion-302882483.html">發行者新聞稿</a>。</li>
+    <li id="fn3"><span class="lv lvA">A</span>聯準會，Introducing Private Credit into the Financial Accounts of the United States，2026-10-16，第 1、2、4 節及表 1。2.661 與 1.458 兆美元取表 1，非後續工具表的其他口徑。<a href="https://www.federalreserve.gov/econres/notes/feds-notes/introducing-private-credit-into-the-financial-accounts-of-the-united-states-20261016.html">統計研究原文</a>。</li>
+    <li id="fn4"><span class="lv lvA">A</span>英格蘭銀行，Financial Stability Report，2026 年 11 月，第 1.5 節。5.4%、6.0%、6.3% 是報告引述 Fitch 的同系列違約率，非本文直接取得 Fitch 原表。<a href="https://www.bankofengland.co.uk/financial-stability-report/2026/november-2026/">報告原文</a>。</li>
+    <li id="fn5"><span class="lv lvA">A</span>聯準會，Financial Stability Report，2026-11-13，印刷第 21 頁（違約、PIK、非應計）與第 46 頁（贖回及淨流量）；統計連結另見第 17–18 頁。<a href="https://www.federalreserve.gov/publications/files/financial-stability-report-20261113.pdf">報告原文</a>。</li>
+    <li id="fn6"><span class="lv lvA">A</span>美國總統行政命令 14330，Democratizing Access to Alternative Assets for 401(k) Investors，2025-08-07 簽署、08-12 刊登，第 3(b)(c) 節要求重審指引並考慮安全港，非實際配置公告。<a href="https://www.govinfo.gov/content/pkg/FR-2025-08-12/pdf/2025-15340.pdf">聯邦公報原文</a>。</li>
+    <li id="fn7"><span class="lv lvC">C</span>新浪財經，〈美國放寬401(k)退休計畫進入私募市場的渠道〉，2026-12-08；標題轉為繁體。<a href="https://finance.sina.cn/7x24/2026-12-08/detail-inkcmuzk2759132.d.html">媒體短訊</a>。</li>
+    <li id="fn8"><span class="lv lvC">C</span>新浪財經，〈美國放開退休資金配置另類資產門檻 有望為私募帶來增量資金〉，2026-12-08；增量為媒體轉述業者期待。<a href="https://finance.sina.cn/7x24/2026-12-08/detail-inkcmuzc3054001.d.html">媒體報導</a>。</li>
+    <li id="fn9"><span class="lv lvC">C</span>新浪財經，〈黑石私募信貸基金：已拒絕回購請求〉，2026-12-04；與下一則合讀，不延伸為全部停止。<a href="https://finance.sina.cn/7x24/2026-12-04/detail-inkayqiu2211710.d.html">媒體短訊</a>。</li>
+    <li id="fn10"><span class="lv lvC">C</span>新浪財經，〈黑石私募信貸基金第四季度回購申請環比下降13%〉，2026-12-04；媒體轉述公司估計及單方說法，55% 為預計兌付申請份額，公司信函原文未取得。<a href="https://finance.sina.cn/7x24/2026-12-04/detail-inkayqim5183750.d.html">媒體報導</a>。</li>
+    <li id="fn11"><span class="lv lvC">C</span>新浪財經，〈貝萊德首席財務官：並未看到私人信貸領域出現大規模違約潮〉，2026-12-09；媒體轉述業者單方說法，官方訪談未取得。<a href="https://finance.sina.cn/7x24/2026-12-09/detail-inkcnfrv6543904.d.html">媒體短訊</a>。</li>
+    <li id="fn12"><span class="lv lvC">C</span>彭博於 Yahoo 刊出的 KKR's Wood Sees “Deployment Problem,” Not Exit Issue，2026-12-09，影片逐字稿 00:47 起；單方說法限自家公司私募股權退出，非公司正式公告。<a href="https://finance.yahoo.com/video/kkrs-wood-sees-deployment-problem-104425888.html">媒體訪談逐字稿</a>。</li>
+    <li id="fn13"><span class="lv lvA">A</span>Principal，Principal system disruption: Customer updates and support，更新 2026-12-11，Current update、Restoration and updates；A 級公司原稿，服務狀態仍是單方說法。<a href="https://www.principal.com/service-update">公司服務更新</a>。</li>
+  </ol></div>
+  <p class="foot">日期以原文件為準；媒體頁標日期不等於精確發言時間，預計兌付不等於付款完成。這頁是資訊整理，不是投資建議。</p>
+</section>
+
+</div>
+</body>
+</html>

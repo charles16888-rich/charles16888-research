@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>德州電網審計</title>
+<style>
+:root{
+  --bg:#f5f6f8; --card:#ffffff; --ink:#1b2230; --muted:#5a6577; --line:#dfe3ea; --soft:#eef1f5;
+  --acc:#1a5fd0; --acc-bg:#e1ecfd;
+  --tw:#c2410c; --tw-bg:#fdecdb;
+  --ok:#14804a; --ok-bg:#dcf3e6;
+  --mid:#a86b00; --mid-bg:#fbefd4;
+  --bad:#c0392b; --bad-bg:#fbe3df;
+  --b-net:#1a5fd0; --b-add:#8fb3ef; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#1a5fd0; --s-new:#c2410c;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+    --acc:#86b4ff; --acc-bg:#172a4b;
+    --tw:#ffa06b; --tw-bg:#3e2815;
+    --ok:#4cc586; --ok-bg:#12341f;
+    --mid:#e8ab3c; --mid-bg:#3a2c0c;
+    --bad:#ff7b6e; --bad-bg:#3d1a16;
+    --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+    --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+  --acc:#86b4ff; --acc-bg:#172a4b;
+  --tw:#ffa06b; --tw-bg:#3e2815;
+  --ok:#4cc586; --ok-bg:#12341f;
+  --mid:#e8ab3c; --mid-bg:#3a2c0c;
+  --bad:#ff7b6e; --bad-bg:#3d1a16;
+  --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;overflow-wrap:anywhere}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 64px}
+h1,h2,h3,h4,p{margin:0}
+sup{font-size:.7em;line-height:0}
+sup a{color:var(--acc);text-decoration:none;padding:0 1px}
+sup a + a::before{content:",";color:var(--muted);padding-right:1px}
+.kicker{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.03em}
+h1{font-size:clamp(23px,3.3vw,33px);line-height:1.32;margin-top:4px}
+.trial{margin-top:12px;font-size:14px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
+.trial b{color:var(--ink)}
+.three{margin-top:16px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.three h2{font-size:17px}
+.three ol{margin:8px 0 0;padding-left:1.4em;display:grid;gap:8px;font-size:16px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:14px;align-items:center;font-size:13px;color:var(--muted)}
+.lv{display:inline-flex;align-items:center;font-size:12px;font-weight:700;border-radius:6px;padding:0 7px;line-height:1.7;white-space:nowrap}
+.lvA{color:var(--ok);background:var(--ok-bg)}
+.lvB{color:var(--acc);background:var(--acc-bg)}
+.lvC{color:var(--mid);background:var(--mid-bg)}
+.lvU{color:var(--tw);background:var(--tw-bg)}
+.rj{background:var(--mid-bg);border-radius:4px;padding:0 4px;font-size:.92em;white-space:nowrap}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.toc a{font-size:13.5px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:3px 11px}
+
+section{margin-top:42px}
+h2.sec{font-size:clamp(20px,2.4vw,24px);line-height:1.35}
+.take{margin-top:8px;font-size:16px;max-width:54em}
+.note{margin-top:10px;font-size:13.5px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+
+/* 進度 */
+.ladder{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.ladder li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 10px 12px;font-size:13px;line-height:1.5}
+.ladder li b{display:block;font-size:14.5px;line-height:1.35;margin-bottom:3px}
+.ladder li span{color:var(--muted)}
+.ladder li.done{border-top:5px solid var(--ok)}
+.ladder li.now{border:2px solid var(--tw);border-top-width:5px;background:var(--tw-bg)}
+.ladder li.now::before{content:"現在在這";position:absolute;top:-13px;left:8px;background:var(--tw);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:0 8px;line-height:1.8}
+.ladder li.next{border-top:5px dashed var(--line)}
+
+/* 稅率比較 */
+.rates{margin-top:16px;padding:14px 16px}
+.rr{display:grid;grid-template-columns:92px minmax(0,1fr) 128px;gap:10px;align-items:center;padding:4px 0}
+.rr .nm{font-size:14.5px;font-weight:700;text-align:right}
+.rr.tw .nm{color:var(--tw)}
+.rr .tr{position:relative;height:24px;background:var(--soft);border-radius:6px;overflow:hidden}
+.rr .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.rr .tr i.net{background:var(--b-net)}
+.rr .tr i.add{background:var(--b-add)}
+.rr .tr i.oth{background:var(--b-oth)}
+.rr.tw .tr{outline:2px solid var(--tw);outline-offset:1px}
+.rr .v{font-size:14px;line-height:1.35}
+.rr .v b{font-size:15.5px}
+.rr .v small{display:block;color:var(--muted);font-size:12px}
+.rkey{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13.5px}
+.rkey span{display:inline-flex;align-items:center;gap:6px}
+.rkey i{width:14px;height:12px;border-radius:3px;display:inline-block}
+
+/* 不疊加的算法 */
+.stk{margin-top:16px;padding:14px 16px;display:grid;gap:10px}
+.sr{display:grid;grid-template-columns:150px minmax(0,1fr) 58px;gap:10px;align-items:center}
+.sr .nm{font-size:14px;line-height:1.4;font-weight:700}
+.sr .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.sr .bar{display:flex;height:30px;border-radius:6px;overflow:hidden;background:var(--soft)}
+.sr .bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;min-width:0}
+.sr .bar .mfn{background:var(--s-mfn)}
+.sr .bar .old{background:var(--s-old)}
+.sr .bar .new{background:var(--s-new)}
+.sr .tot{font-size:18px;font-weight:800;text-align:right}
+
+/* 時間線 */
+.tl{list-style:none;margin:16px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:131px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl li{position:relative;display:grid;grid-template-columns:118px minmax(0,1fr);gap:28px;padding:6px 0}
+.tl li::before{content:"";position:absolute;left:126px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--muted)}
+.tl li.us::before{border-color:var(--acc);background:var(--acc)}
+.tl li.tw::before{border-color:var(--tw);background:var(--tw)}
+.tl li.fut::before{border-style:dashed;background:var(--card)}
+.tl li.big::before{width:16px;height:16px;left:124px;top:12px;border-color:var(--tw);background:var(--tw);box-shadow:0 0 0 4px var(--tw-bg)}
+.tl .d{font-size:14px;font-weight:700;text-align:right;line-height:1.5;padding-top:4px}
+.tl .d small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.tl .e{font-size:15px;line-height:1.6;padding-top:3px}
+.tl .e .lv{margin-left:6px;vertical-align:1px}
+
+/* 豁免三欄 */
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.gc{padding:14px 16px;border-top:5px solid var(--c)}
+.gc h3{font-size:16px;color:var(--c);line-height:1.4}
+.gc p.sub{font-size:13px;color:var(--muted);margin-top:2px}
+.gc ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.gc li{font-size:14px;line-height:1.55;padding-left:12px;border-left:3px solid var(--line)}
+.gc li small{color:var(--muted)}
+.gok{--c:var(--ok)} .g232{--c:var(--acc)} .gno{--c:var(--bad)}
+.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.cnt div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.cnt b{display:block;font-size:22px;line-height:1.2}
+.cnt span{font-size:13px;color:var(--muted)}
+
+/* 標題對原文 */
+.vs{display:grid;gap:10px;margin-top:16px}
+.vr{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+.vr .h{background:var(--soft);padding:12px 14px;font-size:15px;font-weight:700;line-height:1.5}
+.vr .h small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.vr .o{padding:12px 16px;font-size:14.5px;line-height:1.65}
+.vr .o small{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+.vr .o q{font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;color:var(--muted);quotes:"“" "”"}
+
+/* 官方說法 */
+.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.cc{padding:12px 16px}
+.cc .top{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.cc p{font-size:14.5px;line-height:1.65}
+.cc p.chk{font-size:13px;color:var(--muted);margin-top:6px}
+
+/* 接下來 */
+.nx{display:grid;gap:8px;margin-top:16px}
+.nr{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.nr .d{font-weight:700;font-size:14.5px}
+.nr .d.u{color:var(--muted)}
+.nr .t{font-size:14.5px;line-height:1.6}
+.miss{margin-top:16px;background:var(--soft);border:1px dashed var(--muted);border-radius:12px;padding:12px 16px}
+.miss h3{font-size:15.5px}
+.miss ul{margin:6px 0 0;padding-left:1.2em;font-size:14.5px;display:grid;gap:4px}
+
+/* 來源 */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.stat b{display:block;font-size:clamp(19px,5vw,23px);line-height:1.25;white-space:nowrap}
+.stat span{display:block;font-size:13px;color:var(--muted)}
+.fn{margin-top:16px;padding:12px 16px}
+.fn ol{margin:0;padding-left:1.8em;display:grid;gap:7px;font-size:13.5px;line-height:1.6}
+.fn li .lv{margin-right:4px}
+.fn a{color:var(--acc);word-break:break-all}
+.foot{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.7}
+
+/* 新增：先搞懂背景與 17 項產品舉例 */
+.subh{margin-top:22px;font-size:16.5px;line-height:1.4}
+.bg-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.bgc{padding:14px 16px;display:grid;gap:8px;align-content:start}
+.bgc h3{font-size:16px;line-height:1.4}
+.bgc p{font-size:14.5px;line-height:1.65}
+.bgc ul{margin:0;padding-left:1.2em;display:grid;gap:5px;font-size:14px;line-height:1.55}
+.myth{margin-top:14px;background:var(--tw-bg);border:1px solid var(--tw);border-radius:12px;padding:12px 16px;font-size:14.5px;line-height:1.65}
+.myth h3{font-size:15.5px;color:var(--tw);margin-bottom:4px}
+.myth ul{margin:4px 0 0;padding-left:1.25em;display:grid;gap:5px}
+
+.tbl-wrap{margin-top:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.ctbl,.ptbl{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.55}
+.ctbl{min-width:540px}
+.ptbl{min-width:760px}
+.ctbl th,.ctbl td,.ptbl th,.ptbl td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ctbl thead th,.ptbl thead th{background:var(--soft);font-size:13px;font-weight:700;white-space:nowrap}
+.ctbl tbody tr:last-child td,.ptbl tbody tr:last-child td{border-bottom:none}
+.ptbl th.num,.ptbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ptbl td.num b{font-size:14.5px}
+.ptbl tr.grp td{background:var(--soft);font-weight:700;font-size:13.5px;color:var(--ink);padding:7px 11px}
+.ptbl .code{display:block;font-size:12px;color:var(--muted);font-family:Consolas,"Cascadia Mono",monospace}
+.ptbl .subv{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
+.ptbl .hi{color:var(--tw)}
+.ptbl .ok{color:var(--ok)}
+.ptbl .bad{color:var(--bad)}
+
+.chain{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.chain li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;box-shadow:var(--shadow)}
+.chain li .step{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.chain li .num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;flex-shrink:0}
+.chain li.now-step{border:2px solid var(--tw);background:var(--tw-bg)}
+.chain li.now-step .num{background:var(--tw)}
+.chain li b{display:block;font-size:15px;line-height:1.4;margin-bottom:4px}
+.chain li .src{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:12px;color:var(--muted)}
+
+.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.gloss div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.6}
+.gloss b{display:block;font-size:14.5px;margin-bottom:2px}
+
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.fc{padding:12px 14px;border-top:4px solid var(--c)}
+.fc h3{font-size:15px;color:var(--c);line-height:1.35}
+.fc p{font-size:13.5px;line-height:1.6;margin-top:5px}
+.fc .eq{margin-top:6px;background:var(--soft);border-radius:8px;padding:6px 9px;font-size:13px;font-weight:700}
+.f-now{--c:var(--s-old)} .f-prop{--c:var(--tw)} .f-alt{--c:var(--bad)}
+
+.assume{margin-top:14px;background:var(--mid-bg);border:1px dashed var(--mid);border-radius:12px;padding:11px 15px;font-size:14px;line-height:1.65}
+.assume b{color:var(--ink)}
+
+.pchart{margin-top:16px;padding:14px 16px;display:grid;gap:14px}
+.pr{display:grid;grid-template-columns:168px minmax(0,1fr);gap:12px;align-items:center}
+.pr .pn{font-size:14px;font-weight:700;line-height:1.4}
+.pr .pn small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.pr .bars{display:grid;gap:5px}
+.pr .br{display:grid;grid-template-columns:56px minmax(0,1fr) 48px;gap:8px;align-items:center;font-size:12.5px}
+.pr .br .lb{color:var(--muted);text-align:right;white-space:nowrap}
+.pr .br .tr{height:16px;background:var(--soft);border-radius:5px;overflow:hidden;position:relative}
+.pr .br .tr i{display:block;height:100%;border-radius:5px}
+.pr .br .tr i.c-now{background:var(--s-old)}
+.pr .br .tr i.c-prop{background:var(--s-new)}
+.pr .br .tr i.c-alt{background:var(--bad)}
+.pr .br .tr i.c-zero{background:var(--ok);min-width:4px}
+.pr .br .val{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll-hint{font-size:12.5px;color:var(--muted);margin-top:12px}
+
+@media (max-width:900px){
+  .ladder{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}
+  .g3,.cnt,.bg-cards,.chain,.f3{grid-template-columns:minmax(0,1fr)}
+  .cl,.gloss{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .ladder{grid-template-columns:minmax(0,1fr);row-gap:14px}
+  .ladder li.now{margin-top:6px}
+  .rr{grid-template-columns:64px minmax(0,1fr) 96px;gap:8px}
+  .rr .nm{font-size:13.5px}
+  .rr .v{font-size:13px}
+  .sr{grid-template-columns:minmax(0,1fr) 52px;row-gap:4px}
+  .sr .nm{grid-column:1 / -1}
+  .pr{grid-template-columns:minmax(0,1fr);gap:6px}
+  .pr .br{grid-template-columns:50px minmax(0,1fr) 46px;gap:6px}
+  .tl::before{left:7px}
+  .tl li{grid-template-columns:minmax(0,1fr);gap:2px;padding:6px 0 6px 28px}
+  .tl li::before{left:2px}
+  .tl li.big::before{left:0}
+  .tl .d{text-align:left}
+  .vr{grid-template-columns:minmax(0,1fr)}
+  .nr{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+/* ===== 共用追加樣式（301 那篇沒有、之後每篇都用）。init_template.py 會把這個檔併進 template\head.html ===== */
+
+/* 長引文自己一行 */
+.qline{display:block;margin-top:6px;font-family:Consolas,"Cascadia Mono",monospace;font-size:12.5px;line-height:1.6;color:var(--muted);quotes:"\201c" "\201d"}
+
+/* --- v2 結構：首屏四問、跳轉按鈕、收合的來源等級／名詞速查／原文 --- */
+.four{margin-top:14px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.four h2{font-size:17px}
+.four dl{margin:8px 0 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 12px}
+.four dt{font-size:13.5px;font-weight:800;color:var(--acc);padding-top:1px}
+.four dd{margin:0;font-size:15.5px;line-height:1.65}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.jump a{flex:1 1 220px;display:block;text-decoration:none;font-size:14.5px;font-weight:700;color:var(--acc);background:var(--acc-bg);border:1px solid var(--acc);border-radius:10px;padding:9px 12px}
+.legend-pop,.gloss-pop{margin-top:12px;font-size:13.5px}
+.legend-pop summary,.gloss-pop summary{cursor:pointer;color:var(--acc);font-weight:700}
+.legend-pop>div,.legend-pop>ul,.gloss-pop>dl{margin:8px 0 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.legend-pop>div,.legend-pop>ul{display:grid;gap:6px;list-style:none}
+.gloss-pop dl{display:grid;gap:6px}
+.gloss-pop dt{font-weight:700}
+.gloss-pop dd{margin:0 0 4px;color:var(--muted)}
+.oq{margin:6px 0 2px;font-size:13px}
+.oq summary{cursor:pointer;color:var(--muted);font-weight:600}
+.oq q{display:block;margin-top:6px;padding:8px 12px;background:var(--soft);border-left:3px solid var(--acc);border-radius:6px;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.6;color:var(--ink);quotes:"\201c" "\201d"}
+
+/* --- v3 圖像元件（2026-12-01）。顏色語意固定：綠＝准或已確認、黃＝附條件或延後、紅＝駁回或沒准、灰＝不在權限或媒體說法、藍＝中性數字 --- */
+
+/* 1 首屏：三個大數字＋進度條 */
+.hero3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.hero3 div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow)}
+.hero3 b{display:block;font-size:clamp(19px,5.6vw,28px);line-height:1.2}
+.hero3 span{display:block;font-size:12.5px;color:var(--muted);line-height:1.45}
+.hero3 .ok b{color:var(--ok)} .hero3 .mid b{color:var(--mid)} .hero3 .bad b{color:var(--bad)} .hero3 .num b{color:var(--acc)}
+.steps{display:flex;gap:4px;margin:10px 0 0;padding:0;list-style:none}
+.steps li{flex:1 1 0;min-width:0;font-size:11.5px;line-height:1.35;text-align:center;padding:6px 3px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.steps li b{display:block;font-size:12.5px}
+.steps li.done{background:var(--ok-bg);color:var(--ok)}
+.steps li.now{background:var(--tw);color:var(--card)}
+
+/* 2 範圍帶：把一段範圍（高度、金額、稅率區間）照比例切成幾段 */
+.band{margin-top:14px;padding:16px 16px 14px}
+.band .rowlab{font-size:13px;font-weight:700;margin:10px 0 4px}
+.band .rowlab:first-child{margin-top:0}
+.band .track{position:relative;display:flex;height:30px;border-radius:7px;overflow:hidden;background:var(--soft)}
+.band .seg{height:100%}
+.seg.ok{background:var(--ok)} .seg.mid{background:var(--mid)} .seg.bad{background:var(--bad)} .seg.ask{background:var(--b-add)} .seg.num{background:var(--b-net)}
+.seg.no{background:repeating-linear-gradient(45deg,var(--b-oth) 0 6px,transparent 6px 12px)}
+.band .ticks{position:relative;height:34px;font-size:11.5px;color:var(--muted)}
+.band .ticks span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
+.band .ticks span.low{top:17px}
+.band .ticks span:first-child{transform:none}
+.band .ticks span:last-child{transform:translateX(-100%)}
+.keyl{display:grid;gap:5px;margin-top:10px;font-size:13.5px}
+.keyl span{display:flex;gap:8px;align-items:baseline}
+.keyl i{flex:0 0 14px;height:12px;border-radius:3px;display:inline-block;transform:translateY(1px)}
+
+/* 3 單位圖：一格代表固定數量，量級差很多時用（橫條會細到看不見） */
+.units{margin-top:14px;padding:14px 16px;display:grid;gap:12px}
+.urow{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:start}
+.urow .nm{font-size:13.5px;font-weight:700;line-height:1.4}
+.urow .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:2px;max-width:560px}
+.cells i{aspect-ratio:1;border-radius:2px;background:var(--b-net)}
+.cells.plan i{background:var(--b-add)}
+.cells.real i{background:var(--b-oth)}
+.cells i.half{background:linear-gradient(90deg,var(--b-net) 50%,var(--soft) 50%)}
+.cells.plan i.half{background:linear-gradient(90deg,var(--b-add) 50%,var(--soft) 50%)}
+.cells.real i.half{background:linear-gradient(90deg,var(--b-oth) 50%,var(--soft) 50%)}
+
+/* 4 階梯圖＋時間尺：幾個期限各要做到多少、彼此隔多久 */
+.ms{margin-top:14px;padding:16px}
+.ms .bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;align-items:end;height:150px;border-bottom:2px solid var(--line)}
+.ms .bars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.ms .bars b{font-size:14px;margin-bottom:3px}
+.ms .bars i{display:block;background:var(--b-net);border-radius:6px 6px 0 0;min-height:4px}
+.ms .lab{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;text-align:center;font-size:12.5px;margin-top:6px}
+.ms .lab small{display:block;color:var(--muted);font-size:11.5px}
+.ruler{display:flex;margin-top:14px;font-size:11.5px;color:var(--muted);text-align:center}
+.ruler span{border-top:4px solid var(--b-add);padding-top:4px;min-width:0}
+.ruler span.wait{border-top-color:var(--mid)}
+
+/* 5 裁決列：一列一個爭點，中間的色塊是結果 */
+.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)} .chip.mid{background:var(--mid-bg);color:var(--mid)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)} .chip.out{background:var(--soft);color:var(--muted)}
+.rul{display:grid;gap:8px;margin-top:14px}
+.rul .r{display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(0,1.6fr);gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.rul .r .chip{justify-self:start}
+.rul .issue{font-size:14.5px;font-weight:700;line-height:1.4}
+.rul .issue small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.rul .why{font-size:13.5px;line-height:1.5;color:var(--muted)}
+
+/* 6 來源強度條：這篇有多少靠官方原文 */
+.srcbar{margin-top:14px;padding:14px 16px}
+.srcbar .track{display:flex;height:26px;border-radius:7px;overflow:hidden}
+.srcbar .track i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:var(--card);min-width:0;white-space:nowrap;overflow:hidden}
+.srcbar .track i.a{background:var(--ok)} .srcbar .track i.b{background:var(--acc)} .srcbar .track i.u{background:var(--tw)} .srcbar .track i.c{background:var(--mid)}
+
+@media (max-width:640px){
+  .four dl{grid-template-columns:minmax(0,1fr);gap:2px}
+  .four dd{margin-bottom:8px}
+  .hero3{grid-template-columns:minmax(0,1fr)}
+  .hero3 div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center}
+  .hero3 b{font-size:20px;line-height:1.25}
+  .steps li{font-size:10.5px}
+  .steps li b{font-size:11.5px}
+  .urow{grid-template-columns:minmax(0,1fr);gap:4px}
+  .rul .r{grid-template-columns:minmax(0,1fr);gap:4px}
+}
+
+/* 相關議題（2026-12-06）：文末延伸問題，像 Perplexity；related.md 由 assemble_page.py 放進第 6 節最後 */
+.related{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 4px;box-shadow:var(--shadow)}
+.related h3{font-size:15.5px;margin:0}
+.related h3 small{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:2px}
+.related ol{list-style:none;margin:8px 0 0;padding:0}
+.related li{position:relative;border-top:1px solid var(--line);padding:9px 56px 9px 0}
+.related li::after{content:"\5F85\89E3\6790";position:absolute;right:0;top:11px;font-size:11.5px;line-height:1.4;padding:1px 6px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.related li.done::after{content:"\2192";background:none;font-size:16px;top:8px;font-weight:700;color:var(--tw)}
+.related .rq{display:block;font-weight:600;line-height:1.5}
+.related .rw{display:block;font-size:13px;line-height:1.5;color:var(--muted);margin-top:2px}
+.related li.done a{display:block;color:inherit;text-decoration:none}
+.related li.done .rq{color:var(--tw)}
+/* 本篇追加 */
+/* 使用既有元件，無新增樣式。 */
+.backlink{margin:0 0 8px;font-size:14px}.backlink a{color:var(--acc);text-decoration:none}.backlink a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="backlink"><a href="../../category.html?cat=news-analysis">← 新聞解析</a></p>
+  <p class="kicker">新聞解析｜資料截至 2026-12-12 10:25（台灣時間）</p>
+  <h1>德州 18 案失去本輪資格：能進接電程序，與找到算力客戶是兩道關</h1>
+  <div class="hero3" role="img" aria-label="10 月自報快照：429 處中 286 處、約 67% 尚無算力終端客戶；分析設施申請電網需求 177.4 GW；大型負載門檻 75 MW，調查另含 25 至未滿 75 MW 設施">
+    <div class="num"><b>67%</b><span>286／429 處尚無算力終端客戶<br>10 月自報快照<sup><a href="#fn1">1</a></sup></span></div>
+    <div class="num"><b>177.4 GW</b><span>分析設施申請電網需求<br>不是核准量或預測<sup><a href="#fn1">1</a></sup></span></div>
+    <div class="num"><b>75 MW</b><span>大型負載門檻<br>問卷另含中型設施<sup><a href="#fn1">1</a></sup></span></div>
+  </div>
+  <ol class="steps" role="img" aria-label="2026 年 8 月 3 日州長命令、9 月 14 日影響問卷、10 月 8 日規則生效、12 月 10 日兩份報告公布為現在；12 月 17 日 PUC 會議與 2027 年 1 月研究尚未發生">
+    <li class="done"><b>州長命令</b>2026-08-03</li>
+    <li class="done"><b>影響問卷</b>09-14</li>
+    <li class="done"><b>規則生效</b>10-08</li>
+    <li class="now"><b>兩報公布</b>12-10｜現在</li>
+    <li><b>公開會議</b>12-17</li>
+    <li><b>研究預告</b>2027 年 1 月</li>
+  </ol>
+  <div class="four">
+    <h2>先看結論</h2>
+    <dl>
+      <dt>之前已經知道的</dt><dd>州長 8/3 已要求先稽核再推進；落實 SB6 的大型負載併網規則已於 10/8 生效。<sup><a href="#fn5">5</a><a href="#fn7">7</a></sup></dd>
+      <dt>這次新增的</dt><dd>德州 12/10 公布資格稽核及州與社區影響兩份報告：18 案失去本輪資格；另一份調查有 67% 分析設施自報尚無算力終端客戶。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a></sup></dd>
+      <dt>還沒定的</dt><dd>234 個待驗證案符合條件，不代表已獲全部容量或可立即送電；429 處設施的客戶調查也不能判定哪 18 案被排除。<sup><a href="#fn1">1</a><a href="#fn3">3</a></sup></dd>
+      <dt>下一個驗證點</dt><dd>先看 12/17 PUC 公開會議的正式文件，再核對 ERCOT 預告的 2027 年 1 月研究是否實際啟動；研究不等於送電。<sup><a href="#fn1">1</a><a href="#fn3">3</a></sup></dd>
+    </dl>
+  </div>
+  <nav class="jump"><a href="#s1">看 18 案與 67% 各指什麼 ↓</a><a href="#s5">看台灣設備出口的判斷界線 ↓</a><a href="#s6">看下一份要核對的文件 ↓</a></nav>
+  <nav class="toc"><a href="#s1">原文寫了什麼</a><a href="#s2">標題與原文</a><a href="#s3">規模與時間線</a><a href="#s4">各方說法</a><a href="#s5">對台灣的影響</a><a href="#s6">接下來看什麼</a></nav>
+  <details class="legend-pop"><summary>ⓘ 來源等級說明</summary><ul>
+    <li><span class="lv lvA">A</span>當事機關或公司原文；調查原文仍可能只是自報資料。</li>
+    <li><span class="lv lvB">B</span>兩個以上獨立來源一致；轉述同一份報告不因此升級。</li>
+    <li><span class="lv lvC">C</span>單一媒體或次級資料來源。</li>
+    <li><span class="lv lvU">單方說法</span>當事人自己的主張、計畫或預期，不表示結果已發生。</li>
+    <li><span class="rj">研究者推算</span>本文按已列數字計算，算式另列於圖下。</li>
+  </ul></details>
+</header>
+
+<section id="s1">
+  <h2 class="sec">原文寫了什麼：一份查資格，一份問計畫與客戶</h2>
+  <p class="take">台灣 12/11 新聞對應的是 ERCOT 在德州 12/10 公布的兩份報告，回應 8/3 州長命令。資格稽核決定哪些大型負載案能留在本輪程序；影響調查則整理擬建設施自報的用電、水、財務、社區及客戶資訊。<sup><a href="#fn1">1</a><a href="#fn3">3</a><a href="#fn5">5</a></sup></p>
+  <div class="card band" role="img" aria-label="2026 年 10 月自報的 429 處分析設施：286 處尚無算力終端客戶，官方約 67%；39 處部分算力已有客戶，約 9%；104 處全部算力已有客戶，約 24%">
+    <div class="rowlab">算力終端客戶狀態｜429 處＝整條 100%</div>
+    <div class="track"><div class="seg num" style="width:66.6667%"></div><div class="seg ask" style="width:9.0909%"></div><div class="seg num" style="width:24.2424%;background:var(--b-oth)"></div></div>
+    <div class="keyl">
+      <span><i style="background:var(--b-net)"></i>286 處｜尚無客戶｜官方約 67%</span>
+      <span><i style="background:var(--b-add)"></i>39 處｜部分算力有客戶｜官方約 9%</span>
+      <span><i style="background:var(--b-oth)"></i>104 處｜全部算力有客戶｜官方約 24%</span>
+    </div>
+  </div>
+  <p class="note">帶寬依 286÷429、39÷429、104÷429 計算，合計 100%；標示比例沿用報告約數。顏色只區分客戶狀態，不表示核准或駁回。尚無客戶這群占申請電網需求的 <b>61%</b>，這才是容量占比，不能換成設施數的 67%。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a></sup></p>
+
+  <h3 class="subh">州與社區影響報告：67% 的分母只限這 429 處</h3>
+  <p class="take">《資料中心州與社區影響報告》的問卷門檻是申請用電至少 25 MW，包含 25 至未滿 75 MW 的中型設施。465 處中有 433 份回覆，實際分析 429 處；報告也把 22 處全部或部分從事虛擬貨幣挖礦的設施納入「資料中心」，不能全稱純 AI 機房。<sup><a href="#fn1">1</a></sup></p>
+  <p class="take">這是開發商在 2026 年 10 月申報的快照，未經 ERCOT 獨立驗證。調查不涵蓋已在 ERCOT 電網營運的機房，也不涵蓋不打算接入該電網的德州擬建機房。因此，67% 不能稱為全德州機房空置率，也不能代表所有 AI 業者的訂單狀態。<sup><a href="#fn1">1</a></sup></p>
+  <details class="oq"><summary>原文：影響報告 PDF 第 12 頁，Key Caveats</summary><q>All data in this report were provided by the responding data center developers and have not been independently verified by ERCOT.</q><sup><a href="#fn1">1</a></sup></details>
+
+  <h3 class="subh">資格稽核報告：18 的分母是 252 個待驗證案</h3>
+  <p class="take">《Batch Zero 資格驗證與稽核報告》處理的是大型負載首輪併網程序，門檻為 75 MW。APPA 轉述，252 個待驗證案中有 234 個符合所選路徑的條件；另有 18 案被排除本輪，仍可透過未來批次申請。這是本輪資格結果，不能解讀為 18 個已營運機房停電或永久禁建。案數的可逐字核對引文目前為 C 級。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a></sup></p>
+  <div class="tbl-wrap"><table class="ctbl">
+    <thead><tr><th>統計範圍</th><th>結果代表什麼</th><th>母體與來源限制</th></tr></thead>
+    <tbody>
+      <tr><td>待驗證案</td><td>234 案符合條件；18 案失去本輪資格</td><td>分母 252；媒體轉述，C 級。<sup><a href="#fn2">2</a><a href="#fn3">3</a></sup></td></tr>
+      <tr><td>包含既有案的完整表</td><td>344 案符合條件，不能稱全部新增接電</td><td>總口徑 362 案，另含已初始送電、免做本次驗證者；原 PDF 未取得。<sup><a href="#fn4">4</a></sup></td></tr>
+      <tr><td>影響調查</td><td>429 處的計畫與客戶狀態</td><td>問卷自 25 MW 起，與資格驗證的時點、問題、對象不同。<sup><a href="#fn1">1</a></sup></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">344－234＝110 案，是兩種口徑的案數差。先前線上對讀紀錄將這 110 案列為已初始送電、免驗證者，但稽核原 PDF 尚未取得，本文不將這段說明列為已取得的 A 級原表證據，也不由案數差推算新增容量。已初始送電仍不等於達到全部規劃負載。<span class="rj">研究者推算</span><sup><a href="#fn4">4</a><a href="#fn1">1</a></sup></p>
+
+  <div class="g3">
+    <div class="card gc gok"><h3>符合的是資格條件</h3><ul><li>234 個待驗證案可依其所選路徑繼續；不是這次新增 234 張送電許可。<sup><a href="#fn3">3</a><a href="#fn1">1</a></sup></li></ul></div>
+    <div class="card gc g232"><h3>後面仍有研究與承諾</h3><ul><li>須研究的負載仍要經工程研究與容量分配；可能獲全部、部分容量，或留待後續批次。<sup><a href="#fn1">1</a></sup></li></ul></div>
+    <div class="card gc gno"><h3>沒有核准立即送電</h3><ul><li>暫定分類不是送電核准；財務承諾與支持文件仍受查核。<sup><a href="#fn1">1</a><a href="#fn7">7</a></sup></li></ul></div>
+  </div>
+  <details class="oq"><summary>原文：影響報告 PDF 第 18 頁，The Batch Zero interconnection process</summary><q>Provisional classification is not an approval to energize [B8; B9].</q><sup><a href="#fn1">1</a></sup></details>
+  <div class="tbl-wrap"><table class="ctbl">
+    <thead><tr><th>關卡</th><th>能確認什麼</th><th>不能直接推出什麼</th></tr></thead>
+    <tbody>
+      <tr><td>申請與自報需求</td><td>開發商希望電網供應多少</td><td>不是核准容量或實際用電。<sup><a href="#fn1">1</a></sup></td></tr>
+      <tr><td>資格驗證</td><td>是否符合本輪所選路徑條件</td><td>不是工程研究已完成。<sup><a href="#fn3">3</a><a href="#fn1">1</a></sup></td></tr>
+      <tr><td>工程研究與核配</td><td>評估電網與升級需求、分配容量</td><td>不是立即送電；後續還有協議及財務義務。<sup><a href="#fn1">1</a><a href="#fn7">7</a></sup></td></tr>
+      <tr><td>算力客戶狀態</td><td>有多少算力已找到終端客戶</td><td>無客戶不是所有資格路徑都直接失格的充分條件，不能用 286 處反推被排除名單。<sup><a href="#fn1">1</a><a href="#fn4">4</a></sup></td></tr>
+    </tbody>
+  </table></div>
+  <details class="gloss-pop"><summary>名詞速查</summary><dl>
+    <dt>ERCOT／PUC</dt><dd>前者營運電網與辦理併網程序；後者為德州公用事業監管機關。<sup><a href="#fn1">1</a><a href="#fn7">7</a></sup></dd>
+    <dt>Batch Zero</dt><dd>大型負載的首輪併網程序；合格資格、研究、容量分配與送電各有關卡。<sup><a href="#fn1">1</a></sup></dd>
+    <dt>算力終端客戶</dt><dd>此調查指使用設施運算能力的客戶；不是電力公司有沒有售電客戶。<sup><a href="#fn1">1</a></sup></dd>
+    <dt>非同時最大需求</dt><dd>把各設施各自的最大需求相加，不表示它們同一時刻都用到最大。<sup><a href="#fn1">1</a></sup></dd>
+    <dt>MW／GW</dt><dd>都是功率單位；本文依報告原單位呈現，不能與一段時間累計的耗電量混用。<sup><a href="#fn1">1</a></sup></dd>
+  </dl></details>
+</section>
+
+<section id="s2">
+  <h2 class="sec">標題與原文差在哪：省掉母體與程序，意思就變了</h2>
+  <p class="take">鉅亨的 18 案報導內文已補上未來批次途徑，不能只看標題就指稱整篇誤報。要避免的，是把資格、客戶與容量這幾種不同問題串成同一個結論。<sup><a href="#fn2">2</a><a href="#fn1">1</a></sup></p>
+  <div class="vs">
+    <div class="vr"><div class="h">AI搶電碰壁！美德州18座資料中心未過接電審查<small>鉅亨 12/11 標題</small></div><div class="o"><small>補回「大型負載案」與「本輪資格」</small>這次排除的是本輪程序資格，不能讀成已營運 AI 機房遭斷電；內文也保留未來批次途徑。<sup><a href="#fn2">2</a></sup></div></div>
+    <div class="vr"><div class="h">344 案符合標準＝新增 344 案獲准接電？<small>數字容易引出的誤讀</small></div><div class="o"><small>先分開統計範圍</small>較大口徑另含已初始送電者；待驗證者的結果見<a href="#s1">前節</a>。暫定資格不等於送電核准。<sup><a href="#fn4">4</a><a href="#fn1">1</a></sup></div></div>
+    <div class="vr"><div class="h">67% 的用電需求沒有客戶？</div><div class="o"><small>設施數與容量占比不同</small>67% 是 286／429 處；這群設施占申請電網需求的 61%。兩個百分比不能互換。<sup><a href="#fn1">1</a></sup></div></div>
+    <div class="vr"><div class="h">AI基建虛胖？德州67%資料中心計畫還沒找到客戶<small>鉅亨 12/12 標題</small></div><div class="o"><small>客戶是算力使用者，資料是 10 月自報</small>這項調查不能當成全德州空置率、電網沒有客戶，或全體 AI 業者訂單變化；單次快照也不足以判定需求反轉。<sup><a href="#fn4">4</a><a href="#fn1">1</a></sup></div></div>
+    <div class="vr"><div class="h">474 GW → 177.4 GW，只剩這些案子？<small>不能成立的漏斗</small></div><div class="o"><small>兩個時點、兩種範圍</small>前者是 2026 年 6 月完整大型負載申請隊列；後者是本次分析設施的自報申請量。不可算流失率或取消量。<sup><a href="#fn1">1</a></sup></div></div>
+    <div class="vr"><div class="h">2032 年需求確定大增？<small>把申報情境當確定預測</small></div><div class="o"><small>184.3 GW 是開發商的預期</small>它是非同時總尖峰的申報值，還含預計由場內主力電源供應的部分，並非 ERCOT 的負載預測。<sup><a href="#fn1">1</a></sup></div></div>
+  </div>
+</section>
+
+<section id="s3">
+  <h2 class="sec">規模與時間線：同樣以 GW 計算，也未必能直接比較</h2>
+  <p class="take">全部算力已有客戶的比例，大型設施為 35%、中型為 11%。同一份調查內已有差異，整體 67% 不能套用到每種規模，更不能套到個別開發案。<sup><a href="#fn1">1</a></sup></p>
+  <div class="card rates" role="img" aria-label="全部算力已有客戶的設施比例：大型負載 75 MW 以上為 35%；中型負載 25 至未滿 75 MW 為 11%。兩條共用 35% 最大值，圖寬為 100% 與 約31.4%">
+    <div class="rr"><div class="nm">大型負載</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>35%</b><small>75 MW 以上</small></div></div>
+    <div class="rr"><div class="nm">中型負載</div><div class="tr"><i class="net" style="width:31.4286%"></i></div><div class="v"><b>11%</b><small>25 至未滿 75 MW</small></div></div>
+  </div>
+  <p class="note">兩列共用最大值 35：帶寬＝35÷35、11÷35，各為 100%、約31.4%；右側顯示的原始統計仍是 35%、11%。這是「各類設施中全部算力已有客戶」的比例，不是用電容量或已送電比例。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a></sup></p>
+
+  <h3 class="subh">容量逐列看定義，不串成刪減流程</h3>
+  <div class="tbl-wrap"><table class="ctbl">
+    <thead><tr><th>數字與時點</th><th>實際代表什麼</th><th>比較界線</th></tr></thead>
+    <tbody>
+      <tr><td>約 474 GW<br>2026 年 6 月</td><td>完整大型負載申請隊列，約 90% 是資料中心</td><td>不是 12 月最新用電量，也不限 Batch Zero。<sup><a href="#fn1">1</a></sup></td></tr>
+      <tr><td>177.4 GW<br>10 月申報快照</td><td>429 處分析設施要求電網供應的非同時最大需求總和</td><td>不是 474 GW 刪減後的結果，也不是已核配量。<sup><a href="#fn1">1</a></sup></td></tr>
+      <tr><td>約 166 GW／94%</td><td>上述分析設施中，大型負載的申請量與占比</td><td>不是完整隊列的資料中心占比。<sup><a href="#fn1">1</a></sup></td></tr>
+      <tr><td>11.3 GW</td><td>上述分析設施中，中型負載的申請量</td><td>分類數字有約數，不用加總差額另造一類設施。<sup><a href="#fn1">1</a></sup></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">原報告沒有提供完整隊列中資料中心的精確 GW，本文不拿「約 90%」倒算精確值。報告也明說，影響調查與資格驗證的資料可能因時間及問題不同而有差異，不宜直接比較。<sup><a href="#fn1">1</a></sup></p>
+
+  <h3 class="subh">先有命令與規則，才有這次兩份結果</h3>
+  <ol class="tl" role="img" aria-label="完整時間線：2026 年 6 月隊列統計；8 月 3 日命令；9 月 14 日問卷；10 月 8 日規則生效及 10 月自報快照；12 月 10 日兩報告公布；台灣 12 月 11 至 12 日報導；未來 12 月 14、15、17 日程序及 2027 年 1 月研究預告">
+    <li class="us"><div class="d">2026 年 6 月</div><div class="e">約 474 GW 完整隊列的統計時點。<sup><a href="#fn1">1</a></sup></div></li>
+    <li class="us"><div class="d">2026-08-03<small>德州日期</small></div><div class="e">州長要求先完成驗證與稽核，再批准其他案子推進。<sup><a href="#fn5">5</a></sup></div></li>
+    <li class="us"><div class="d">2026-09-14</div><div class="e">向申請至少 25 MW 的開發商發出影響問卷。<sup><a href="#fn1">1</a></sup></div></li>
+    <li class="us"><div class="d">2026-10-08</div><div class="e">16 TAC §25.194 大型負載併網規則生效。<sup><a href="#fn7">7</a></sup></div></li>
+    <li class="us"><div class="d">2026 年 10 月</div><div class="e">開發商申報快照；不是 12 月現場普查。<sup><a href="#fn1">1</a></sup></div></li>
+    <li class="big"><div class="d">2026-12-10<small>德州日期</small></div><div class="e"><b>兩份報告公布</b>，新增資格結果與計畫狀態資訊。<sup><a href="#fn1">1</a><a href="#fn3">3</a></sup></div></li>
+    <li class="tw"><div class="d">2026-12-11<small>台灣 09:28</small></div><div class="e">鉅亨刊出 18 案新聞；不是另一次官方稽核。<sup><a href="#fn2">2</a><a href="#fn3">3</a></sup></div></li>
+    <li class="tw"><div class="d">2026-12-12<small>台灣 04:56</small></div><div class="e">鉅亨刊出 67% 客戶狀態新聞。<sup><a href="#fn4">4</a></sup></div></li>
+    <li class="us fut"><div class="d">2026-12-14</div><div class="e">機關預期完成書面通知；尚待實際文件。<sup><a href="#fn8">8</a></sup></div></li>
+    <li class="us fut"><div class="d">2026-12-15</div><div class="e">機關預告向 PUC 提交簡報及建議研究時程。<sup><a href="#fn8">8</a></sup></div></li>
+    <li class="us fut"><div class="d">2026-12-17</div><div class="e">排定公開會議討論兩份報告，結果尚未發生。<sup><a href="#fn3">3</a></sup></div></li>
+    <li class="us fut"><div class="d">2027 年 1 月</div><div class="e">ERCOT 預告恢復研究的月份，尚無確日。<sup><a href="#fn3">3</a></sup></div></li>
+  </ol>
+  <p class="note">未另標示的美國事件沿用德州日期。報告發布時刻與未來會議時刻尚未取得，不強行換算台灣時間；日期先後也不代表已完成送電。<sup><a href="#fn1">1</a><a href="#fn3">3</a></sup></p>
+  <div class="tbl-wrap"><table class="ctbl">
+    <thead><tr><th>程序日期</th><th>截至本文的狀態</th><th>對應文件</th></tr></thead>
+    <tbody>
+      <tr><td>2026-08-03</td><td>命令已公布</td><td>州長指示函。<sup><a href="#fn5">5</a></sup></td></tr>
+      <tr><td>2026-09-14</td><td>問卷已發出</td><td>影響報告第 3 頁。<sup><a href="#fn1">1</a></sup></td></tr>
+      <tr><td>2026-10-08</td><td>規則已生效</td><td>Texas Register 最終採納文本。<sup><a href="#fn7">7</a></sup></td></tr>
+      <tr><td>2026-12-10</td><td>兩報告已公布</td><td>影響報告封面；APPA 公布消息。<sup><a href="#fn1">1</a><a href="#fn3">3</a></sup></td></tr>
+      <tr><td>2026-12-14</td><td>機關預期，不保證完成</td><td>結果通知；可核對的離線引文為 C 級。<sup><a href="#fn8">8</a></sup></td></tr>
+      <tr><td>2026-12-15</td><td>機關預告</td><td>向 PUC 提交的簡報與建議時程；C 級。<sup><a href="#fn8">8</a></sup></td></tr>
+      <tr><td>2026-12-17</td><td>已預告會議，未有結果</td><td>待核對正式議程、紀錄與命令。<sup><a href="#fn3">3</a></sup></td></tr>
+      <tr><td>2027 年 1 月</td><td>機關預告月份</td><td>待核對研究起始案例與狀態通知。<sup><a href="#fn3">3</a></sup></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="s4">
+  <h2 class="sec">各方說法：查核開發步驟，與查核客戶並非同一標準</h2>
+  <p class="take">州長要求先查核、機關說多數案已有具體開發步驟、問卷卻顯示不少設施尚無終端客戶，三者可以同時成立。資格條件與商業成熟度回答不同問題；這次資料不足以判定 AI 需求反轉。<sup><a href="#fn5">5</a><a href="#fn3">3</a><a href="#fn1">1</a></sup></p>
+  <div class="cl">
+    <div class="card cc"><div class="top"><b>Greg Abbott｜德州州長</b><span class="lv lvA">A</span></div><p>8/3 的要求是先稽核再推進，同時交代水電、財務支持、社區影響與所有權。已取得和預期取得的稅務優惠、補助都須揭露；預期補助不等於已核准。<sup><a href="#fn5">5</a><a href="#fn6">6</a></sup></p><details class="oq"><summary>原文：8/3 州長函 PDF 第 1 頁，指示段</summary><q>The Public Utility Commission of Texas (PUC) and ERCOT must conduct a comprehensive verification and audit of all data centers advancing through ERCOT’s interconnection process before any additional data centers are approved to move forward.</q><sup><a href="#fn5">5</a></sup></details><p class="chk">核對：這是先前的命令，不是 12/11 才新增的停建措施。<sup><a href="#fn5">5</a><a href="#fn3">3</a></sup></p></div>
+    <div class="card cc"><div class="top"><b>ERCOT｜電網與程序機關</b><span class="lv lvA">A</span><span class="lv lvC">C 轉述</span></div><p>執行長 Pablo Vegas 在影響報告致函寫道：<q>This report presents what respondents told us.</q>也就是呈現回覆者告知的計畫。<sup><a href="#fn1">1</a></sup></p><p class="chk">核對：先前官方稿的線上對讀紀錄載有機關稱多數開發商已採取具體步驟；該稿下載未成功，本文僅保留為 C 級轉述。234／252 的資格結果不表示機關替全部客戶合約或未來用電背書。<sup><a href="#fn3">3</a><a href="#fn1">1</a></sup></p></div>
+    <div class="card cc"><div class="top"><b>PUC｜規則制定與監管機關</b><span class="lv lvA">A</span></div><p>現行規則要求支持文件可受稽核；未配合或無法提出支持資料，可能面臨行政處罰或喪失已分配輸電容量。<sup><a href="#fn7">7</a></sup></p><details class="oq"><summary>原文：16 TAC §25.194(h)(2)(A)，Batch Zero 稽核條款</summary><q>All information provided or attested to by a large load customer under ERCOT Planning Guide Section 9, as of the effective date of this section, is subject to audit and verification by ERCOT and commission staff.</q><sup><a href="#fn7">7</a></sup></details><p class="chk">核對：這是生效規則的要求，本文沒有取得 PUC 對此次結果另發的聲明，也不能預寫 12/17 的決定。<sup><a href="#fn7">7</a><a href="#fn3">3</a></sup></p></div>
+    <div class="card cc"><div class="top"><b>調查開發商｜計畫回覆者</b><span class="lv lvA">A 原始彙整</span><span class="lv lvU">單方說法</span></div><p>286 處回報尚無算力終端客戶，39 處部分已有，104 處全部已有。報告所問的是 <q>end-use customer for their computing capacity</q>。<sup><a href="#fn1">1</a></sup></p><p class="chk">核對：問卷未經 ERCOT 獨立驗證，也未公開逐案客戶合約；不能把整體比例當成特定公司已失去訂單的證據。<sup><a href="#fn1">1</a></sup></p></div>
+  </div>
+  <p class="note">前文談能源許可改革與個別建案的融資、地方許可關卡，這次是 ERCOT 對申請資格與計畫成熟度的檢查。<sup><a href="#fn1">1</a><a href="#fn3">3</a></sup></p>
+</section>
+
+<section id="s5">
+  <h2 class="sec">對台灣的影響：先看專案承諾，尚無出口增減的數字</h2>
+  <p class="take">對電力設備、變壓器及資料中心設備出口，這次可用來檢視的是承接專案的條件：電網研究、容量分配、資金擔保、設備採購與算力客戶各走到哪一步。文件沒有提供台灣訂單、交貨或出口增減資料，無法據此列出受惠或減單名單。<sup><a href="#fn1">1</a><a href="#fn7">7</a></sup></p>
+  <h3 class="subh">SB6 落實成規則：要有文件，也要有財務承諾</h3>
+  <p class="take">16 TAC §25.194 落實 SB6 增訂的法定併網標準，已於 10/8 生效。一般流程要求土地控制權、場址研究與開發進度、州及地方許可里程碑、分階段送電時程，以及水、冷卻、備援與供電規劃等資料，並要求有權代表客戶的人簽署聲明。<sup><a href="#fn7">7</a></sup></p>
+  <div class="tbl-wrap"><table class="ctbl">
+    <thead><tr><th>階段</th><th>現行財務要求</th><th>適用界線</th></tr></thead>
+    <tbody>
+      <tr><td>一般中間協議：研究費</td><td>10 萬美元，繳給接網配電或輸電業者</td><td>未使用餘額須退回；另可能有 ERCOT 固定研究費，不是全部接網成本。<sup><a href="#fn7">7</a></sup></td></tr>
+      <tr><td>一般中間協議：擔保</td><td>新申請尖峰或擴建新增尖峰，每 MW 5 萬美元</td><td>是擔保門檻，不是專案總成本封頂。<sup><a href="#fn7">7</a></sup></td></tr>
+      <tr><td>正式標準大型負載併網協議</td><td>契約尖峰每 MW 5 萬美元，與分配的系統升級成本，取較高者</td><td>另有直接接網成本與其他義務。<sup><a href="#fn7">7</a></sup></td></tr>
+      <tr><td>Batch Zero</td><td>依過渡條款及適用路徑辦理，既有付款可能可抵扣</td><td>不能直接用一般門檻計算 18 案實際欠繳款。<sup><a href="#fn7">7</a></sup></td></tr>
+    </tbody>
+  </table></div>
+  <h3 class="subh">電力設備與變壓器：擔保不足，採購前須補差額</h3>
+  <p class="take">規則把重要設備定義為交期至少 18 個月的設備；若在正式協議前採購，而既有擔保不足以涵蓋設備或服務成本，客戶須先補足差額，接網業者才採購。對承接這類專案的供應商，這是核對資金與採購條件的依據。<sup><a href="#fn7">7</a></sup></p>
+  <details class="oq"><summary>原文：16 TAC §25.194(d)(2)(C)(iii)，重要設備與服務定義</summary><q>For purposes of this section, significant equipment or services is equipment with a lead time of at least 18 months and services are those necessary to interconnect the large load customer.</q><sup><a href="#fn7">7</a></sup></details>
+  <p class="note">「至少 18 個月」是德州規則的定義，不是台灣變壓器或電力設備的平均出口交期；文件也沒有認定每一項台灣設備都屬此類。<sup><a href="#fn7">7</a></sup></p>
+  <h3 class="subh">伺服器、網通與冷卻設備：客戶缺口不是取消採購數</h3>
+  <p class="take">對資料中心設備，尚無終端客戶反映的是申報當時的商業成熟度，不能直接換成已取消的設備訂單。要判斷台灣出口，還缺專案對應的採購合約、付款、改期、交貨與出口統計；這份自報調查沒有給出這些效果量。<sup><a href="#fn1">1</a></sup></p>
+</section>
+
+<section id="s6">
+  <h2 class="sec">接下來看什麼：12/17 看正式程序，1 月看研究是否啟動</h2>
+  <p class="take">下一步要核對文件帶來的實際改變：分類是否更動、研究時程是否更新、研究是否真的開始。12/17 討論兩份報告及 2027 年 1 月恢復研究，都是已預告程序，本文不預測會議決定或完成日期。<sup><a href="#fn3">3</a></sup></p>
+  <div class="nx">
+    <div class="nr"><div class="d">2026-12-17<br>公開會議</div><div class="t"><b>看 PUC 正式議程、ERCOT 簡報、會議紀錄與命令。</b>若有正式改類，須更新資格案數；若更新研究安排，改用新時程。討論、機關指示與有法律效果的命令要分開描述。本次尚未取得最終議程時刻。<span class="lv lvC">C</span><sup><a href="#fn3">3</a></sup></div></div>
+    <div class="nr"><div class="d">2027 年 1 月<br>機關預告月份</div><div class="t"><b>看 MIS Secure Area 的研究起始案例與公開狀態通知。</b>有實際張貼或啟動證據，才能把「預告恢復」改成「研究已開始」；這仍不等於全部案子獲准接電。尚無確日。<span class="lv lvC">C</span><span class="lv lvU">單方說法</span><sup><a href="#fn3">3</a><a href="#fn1">1</a></sup></div></div>
+    <div class="nr"><div class="d">2026-12-14<br>機關預期</div><div class="t"><b>看 ERCOT 實際書面結果通知。</b>次級來源記載機關預期不晚於當日 17:00 完成通知，排除自書面通知生效；原句未明示時區，不換算台灣截止時間。若分類變動，須依通知改寫案數，不能把預期當完成。<span class="lv lvC">C</span><sup><a href="#fn8">8</a></sup></div></div>
+    <div class="nr"><div class="d">2026-12-15<br>機關預告</div><div class="t"><b>看提交 PUC 的簡報及建議研究時程。</b>若出現新的研究起點或容量分配安排，須取代舊排程；「建議」尚不是完成研究或正式接電承諾。細程序的官方函未取得，可逐字核對引文為 C 級。<sup><a href="#fn8">8</a></sup></div></div>
+    <div class="nr"><div class="d u">沒有排定日期</div><div class="t"><b>看可取得的稽核原件、更正及逐案正式命令。</b>原件可補強證據；官方解釋才能釐清容量差額，具名文件才能確認個案歸屬。另須有新合約、退出或實際送電資訊，才更新相應狀態；不能把 10 月的 67% 持續當最新指標。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a><a href="#fn4">4</a></sup></div></div>
+  </div>
+  <div class="miss"><h3>這篇沒涵蓋的</h3><ul>
+    <li>稽核 PDF、提交函、官方新聞稿及通知的可下載原件仍有缺口。影響報告已取得的是 ERCOT 原報告的 KXAN 託管副本，不能宣稱兩份官方 PDF 都已取得。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a><a href="#fn8">8</a></sup></li>
+    <li>18 案的逐案名單、排除理由、未來批次順位與送電日期未核得；Rowan 公司原稿及相關容量說法尚未核清，Rowan、Eolian 也不能直接列入這 18 案。<sup><a href="#fn2">2</a><a href="#fn4">4</a></sup></li>
+    <li>新聞稿容量與先前線上原表扣除結果仍有小差額，尚無官方解釋；本文不重算一個替代容量，也不假定是捨入造成。<sup><a href="#fn3">3</a><a href="#fn4">4</a></sup></li>
+    <li>台灣訂單、出口增減、改期與付款數字未取得，無法把德州申請量換算成台灣出貨影響。<sup><a href="#fn1">1</a><a href="#fn7">7</a></sup></li>
+  </ul></div>
+
+  <div class="related">
+    <h3>相關議題<small>這篇沒展開、值得再追的問題；之後做成解析會在這裡加連結</small></h3>
+    <ol>
+      <li><span class="rq">資料中心的備援發電，有多少能用來降低電網緊急負載？</span><span class="rw">備援裝置容量若不等於可調度電力，接網壓力的判讀就不同。</span></li>
+      <li><span class="rq">少用冷卻水的資料中心，申報用電與冷卻效率差多少？</span><span class="rw">用水限制可能改變設備設計，還要分辨是否增加用電負擔。</span></li>
+      <li><span class="rq">德州資料中心申報的公共補助，有多少已核准？</span><span class="rw">把預期優惠當成已核准補助，會高估政府承諾與專案成熟度。</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="sources">
+  <h2 class="sec">來源與核對</h2>
+  <p class="trial"><b>這篇怎麼寫的：</b>用影響報告、州長文件及已生效規則核對調查口徑、程序與條件，保留開發商自報未經獨立驗證的限制。稽核原 PDF 及部分官方稿下載未成功，相關案數與預告日期保守標 C 級，不以線上對讀紀錄冒充已取得的官方逐字引文。</p>
+  <div class="card srcbar" role="img" aria-label="按實際註腳文件計數共 8 則：A 級當事機關原文 4 則占 50%；C 級媒體與次級來源 4 則占 50%；B 級 0 則，單方說法獨立文件 0 則">
+    <div class="track"><i class="a" style="width:50%">官方原文 4</i><i class="c" style="width:50%">次級來源 4</i></div>
+    <div class="keyl"><span><i style="background:var(--ok)"></i>A：影響報告、州長函、州長新聞稿、最終規則，共 4 則</span><span><i style="background:var(--mid)"></i>C：鉅亨 2 篇、APPA、次級程序資料，共 4 則</span></div>
+  </div>
+  <p class="note">帶寬各為 4÷8＝50%。同一報告經多家媒體轉述，不算多次獨立調查，也不升成 B 級。開發商預期及機關排程另在相應段落標明性質，不重複增加文件數。<span class="rj">研究者推算</span></p>
+  <div class="stats"><div class="stat"><b>8 則</b><span>實際引用文件</span></div><div class="stat"><b>4 則 A</b><span>當事機關原文</span></div><div class="stat"><b>4 則 C</b><span>媒體與次級資料</span></div><div class="stat"><b>7／7</b><span>官方引句逐字核對</span></div></div>
+  <div class="card fn"><ol>
+    <li id="fn1"><span class="lv lvA">A</span>ERCOT，《Data Center State and Community Impact Report》，2026-12-10，<a href="https://www.kxan.com/wp-content/uploads/sites/40/2026/12/ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf">ERCOT 報告的 KXAN 託管副本</a>，146 頁。本文使用 PDF 第 3、4、12、18、25、31、121 頁。A 指原始調查報告，不表示開發商回覆已被獨立驗證；官網二進位原件未取得，不宣稱與副本經雜湊一致檢驗。</li>
+    <li id="fn2"><span class="lv lvC">C</span>鉅亨轉述路透，〈AI搶電碰壁！美德州18座資料中心未過接電審查〉，2026-12-11 09:28（台灣時間），<a href="https://news.cnyes.com/news/id/6690102">報導與本輪資格說明</a>。僅短述 18 案排除及未來批次途徑，不引成官方英文原文；所涉 11,237 MW 是申請需求，不是已斷電容量。</li>
+    <li id="fn3"><span class="lv lvC">C</span>American Public Power Association（APPA）轉述 ERCOT，〈ERCOT Publishes Data Center State and Community Impact Report and Batch Zero Eligibility Verification Report〉，2026-12-11，<a href="https://www.publicpower.org/periodical/article/ercot-publishes-data-center-state-and-community-impact-report-and-batch-zero-eligibility">公布消息、資格案數與後續程序</a>。支持德州 12/10 公布、234／252、12/17 會議及 1 月研究預告；2027 年份另據先前官方通知對讀紀錄。官方稿及稽核 PDF 下載未成功，機關稱多數已採取具體步驟的說法僅留線上對讀紀錄，不另列 A 級。容量小差額尚未釐清。</li>
+    <li id="fn4"><span class="lv lvC">C</span>鉅亨轉述彭博，〈AI基建虛胖？德州67%資料中心計畫還沒找到客戶〉，2026-12-12 04:56（台灣時間），<a href="https://news.cnyes.com/news/id/6691387">標題及 344 案較大口徑</a>。客戶數字回到 [1]；362 總口徑與 110 個已初始送電者的說明依先前官方原表線上對讀紀錄，原 PDF 未取得，不作 A 級原表或官方引句。個案身分、容量及合約原件仍有缺口。</li>
+    <li id="fn5"><span class="lv lvA">A</span>德州州長 Greg Abbott，致 PUC 主席及 ERCOT 執行長指示函，2026-08-03，<a href="https://gov.texas.gov/uploads/files/press/Thomas_Gleeson_Pablo_Vegas_Data_Centers_Directive_Letter_to_PUCT_ERCOT_August_2026_.pdf">州長函全文</a>，PDF 第 1 至 2 頁；先驗證稽核再推進，以及應提供的資料。</li>
+    <li id="fn6"><span class="lv lvA">A</span>德州州長辦公室，〈Governor Abbott Directs Comprehensive Data Center Audit〉，2026-08-03，<a href="https://gov.texas.gov/news/post/governor-abbott-directs-comprehensive-data-center-audit">官方新聞稿</a>；公共財務支持包含已取得或預期取得的稅務優惠、補助與減免。</li>
+    <li id="fn7"><span class="lv lvA">A</span>PUC，16 TAC §25.194，〈Large Load Interconnection Standards〉最終採納說明與條文，Texas Register 2026-10-02，10/8 生效，<a href="https://www.sos.texas.gov/sites/default/files/register/issue-edd7a0be-2026-10-02/html/October22026/Adopted%20Rules/16.ECONOMIC%20REGULATION.html">最終採納文本</a>。使用採納說明、(d)(1)、(d)(2)(A) 至 (C)、(f)(2)(B)、(h)；同頁其他規則與意見摘要不當成本文現行門檻。</li>
+    <li id="fn8"><span class="lv lvC">C</span>Data Center Fact Check，〈Texas Batch Zero Audit〉，2026-12-12 核對，<a href="https://datacenterfactcheck.org/articles/texas-batch-zero-audit">12/14 通知與 12/15 簡報程序</a>。僅用保留的兩個程序句；官方通知與函文已於先前線上對讀，但下載未成功，故保守列 C，不據此預告如期完成。</li>
+  </ol></div>
+  <p class="foot">調查數字限原報告母體與 10 月申報時點；引句與規則以原文為準，後續以正式通知及命令更新。這頁是資訊整理，不是投資建議。</p>
+</section>
+
+</div>
+</body>
+</html>

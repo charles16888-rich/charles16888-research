@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>台灣碳交易試行</title>
+<style>
+:root{
+  --bg:#f5f6f8; --card:#ffffff; --ink:#1b2230; --muted:#5a6577; --line:#dfe3ea; --soft:#eef1f5;
+  --acc:#1a5fd0; --acc-bg:#e1ecfd;
+  --tw:#c2410c; --tw-bg:#fdecdb;
+  --ok:#14804a; --ok-bg:#dcf3e6;
+  --mid:#a86b00; --mid-bg:#fbefd4;
+  --bad:#c0392b; --bad-bg:#fbe3df;
+  --b-net:#1a5fd0; --b-add:#8fb3ef; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#1a5fd0; --s-new:#c2410c;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+    --acc:#86b4ff; --acc-bg:#172a4b;
+    --tw:#ffa06b; --tw-bg:#3e2815;
+    --ok:#4cc586; --ok-bg:#12341f;
+    --mid:#e8ab3c; --mid-bg:#3a2c0c;
+    --bad:#ff7b6e; --bad-bg:#3d1a16;
+    --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+    --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+  --acc:#86b4ff; --acc-bg:#172a4b;
+  --tw:#ffa06b; --tw-bg:#3e2815;
+  --ok:#4cc586; --ok-bg:#12341f;
+  --mid:#e8ab3c; --mid-bg:#3a2c0c;
+  --bad:#ff7b6e; --bad-bg:#3d1a16;
+  --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;overflow-wrap:anywhere}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 64px}
+h1,h2,h3,h4,p{margin:0}
+sup{font-size:.7em;line-height:0}
+sup a{color:var(--acc);text-decoration:none;padding:0 1px}
+sup a + a::before{content:",";color:var(--muted);padding-right:1px}
+.kicker{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.03em}
+h1{font-size:clamp(23px,3.3vw,33px);line-height:1.32;margin-top:4px}
+.trial{margin-top:12px;font-size:14px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
+.trial b{color:var(--ink)}
+.three{margin-top:16px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.three h2{font-size:17px}
+.three ol{margin:8px 0 0;padding-left:1.4em;display:grid;gap:8px;font-size:16px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:14px;align-items:center;font-size:13px;color:var(--muted)}
+.lv{display:inline-flex;align-items:center;font-size:12px;font-weight:700;border-radius:6px;padding:0 7px;line-height:1.7;white-space:nowrap}
+.lvA{color:var(--ok);background:var(--ok-bg)}
+.lvB{color:var(--acc);background:var(--acc-bg)}
+.lvC{color:var(--mid);background:var(--mid-bg)}
+.lvU{color:var(--tw);background:var(--tw-bg)}
+.rj{background:var(--mid-bg);border-radius:4px;padding:0 4px;font-size:.92em;white-space:nowrap}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.toc a{font-size:13.5px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:3px 11px}
+
+section{margin-top:42px}
+h2.sec{font-size:clamp(20px,2.4vw,24px);line-height:1.35}
+.take{margin-top:8px;font-size:16px;max-width:54em}
+.note{margin-top:10px;font-size:13.5px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+
+/* 進度 */
+.ladder{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.ladder li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 10px 12px;font-size:13px;line-height:1.5}
+.ladder li b{display:block;font-size:14.5px;line-height:1.35;margin-bottom:3px}
+.ladder li span{color:var(--muted)}
+.ladder li.done{border-top:5px solid var(--ok)}
+.ladder li.now{border:2px solid var(--tw);border-top-width:5px;background:var(--tw-bg)}
+.ladder li.now::before{content:"現在在這";position:absolute;top:-13px;left:8px;background:var(--tw);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:0 8px;line-height:1.8}
+.ladder li.next{border-top:5px dashed var(--line)}
+
+/* 稅率比較 */
+.rates{margin-top:16px;padding:14px 16px}
+.rr{display:grid;grid-template-columns:92px minmax(0,1fr) 128px;gap:10px;align-items:center;padding:4px 0}
+.rr .nm{font-size:14.5px;font-weight:700;text-align:right}
+.rr.tw .nm{color:var(--tw)}
+.rr .tr{position:relative;height:24px;background:var(--soft);border-radius:6px;overflow:hidden}
+.rr .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.rr .tr i.net{background:var(--b-net)}
+.rr .tr i.add{background:var(--b-add)}
+.rr .tr i.oth{background:var(--b-oth)}
+.rr.tw .tr{outline:2px solid var(--tw);outline-offset:1px}
+.rr .v{font-size:14px;line-height:1.35}
+.rr .v b{font-size:15.5px}
+.rr .v small{display:block;color:var(--muted);font-size:12px}
+.rkey{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13.5px}
+.rkey span{display:inline-flex;align-items:center;gap:6px}
+.rkey i{width:14px;height:12px;border-radius:3px;display:inline-block}
+
+/* 不疊加的算法 */
+.stk{margin-top:16px;padding:14px 16px;display:grid;gap:10px}
+.sr{display:grid;grid-template-columns:150px minmax(0,1fr) 58px;gap:10px;align-items:center}
+.sr .nm{font-size:14px;line-height:1.4;font-weight:700}
+.sr .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.sr .bar{display:flex;height:30px;border-radius:6px;overflow:hidden;background:var(--soft)}
+.sr .bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;min-width:0}
+.sr .bar .mfn{background:var(--s-mfn)}
+.sr .bar .old{background:var(--s-old)}
+.sr .bar .new{background:var(--s-new)}
+.sr .tot{font-size:18px;font-weight:800;text-align:right}
+
+/* 時間線 */
+.tl{list-style:none;margin:16px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:131px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl li{position:relative;display:grid;grid-template-columns:118px minmax(0,1fr);gap:28px;padding:6px 0}
+.tl li::before{content:"";position:absolute;left:126px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--muted)}
+.tl li.us::before{border-color:var(--acc);background:var(--acc)}
+.tl li.tw::before{border-color:var(--tw);background:var(--tw)}
+.tl li.fut::before{border-style:dashed;background:var(--card)}
+.tl li.big::before{width:16px;height:16px;left:124px;top:12px;border-color:var(--tw);background:var(--tw);box-shadow:0 0 0 4px var(--tw-bg)}
+.tl .d{font-size:14px;font-weight:700;text-align:right;line-height:1.5;padding-top:4px}
+.tl .d small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.tl .e{font-size:15px;line-height:1.6;padding-top:3px}
+.tl .e .lv{margin-left:6px;vertical-align:1px}
+
+/* 豁免三欄 */
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.gc{padding:14px 16px;border-top:5px solid var(--c)}
+.gc h3{font-size:16px;color:var(--c);line-height:1.4}
+.gc p.sub{font-size:13px;color:var(--muted);margin-top:2px}
+.gc ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.gc li{font-size:14px;line-height:1.55;padding-left:12px;border-left:3px solid var(--line)}
+.gc li small{color:var(--muted)}
+.gok{--c:var(--ok)} .g232{--c:var(--acc)} .gno{--c:var(--bad)}
+.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.cnt div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.cnt b{display:block;font-size:22px;line-height:1.2}
+.cnt span{font-size:13px;color:var(--muted)}
+
+/* 標題對原文 */
+.vs{display:grid;gap:10px;margin-top:16px}
+.vr{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+.vr .h{background:var(--soft);padding:12px 14px;font-size:15px;font-weight:700;line-height:1.5}
+.vr .h small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.vr .o{padding:12px 16px;font-size:14.5px;line-height:1.65}
+.vr .o small{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+.vr .o q{font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;color:var(--muted);quotes:"“" "”"}
+
+/* 官方說法 */
+.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.cc{padding:12px 16px}
+.cc .top{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.cc p{font-size:14.5px;line-height:1.65}
+.cc p.chk{font-size:13px;color:var(--muted);margin-top:6px}
+
+/* 接下來 */
+.nx{display:grid;gap:8px;margin-top:16px}
+.nr{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.nr .d{font-weight:700;font-size:14.5px}
+.nr .d.u{color:var(--muted)}
+.nr .t{font-size:14.5px;line-height:1.6}
+.miss{margin-top:16px;background:var(--soft);border:1px dashed var(--muted);border-radius:12px;padding:12px 16px}
+.miss h3{font-size:15.5px}
+.miss ul{margin:6px 0 0;padding-left:1.2em;font-size:14.5px;display:grid;gap:4px}
+
+/* 來源 */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.stat b{display:block;font-size:clamp(19px,5vw,23px);line-height:1.25;white-space:nowrap}
+.stat span{display:block;font-size:13px;color:var(--muted)}
+.fn{margin-top:16px;padding:12px 16px}
+.fn ol{margin:0;padding-left:1.8em;display:grid;gap:7px;font-size:13.5px;line-height:1.6}
+.fn li .lv{margin-right:4px}
+.fn a{color:var(--acc);word-break:break-all}
+.foot{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.7}
+
+/* 新增：先搞懂背景與 17 項產品舉例 */
+.subh{margin-top:22px;font-size:16.5px;line-height:1.4}
+.bg-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.bgc{padding:14px 16px;display:grid;gap:8px;align-content:start}
+.bgc h3{font-size:16px;line-height:1.4}
+.bgc p{font-size:14.5px;line-height:1.65}
+.bgc ul{margin:0;padding-left:1.2em;display:grid;gap:5px;font-size:14px;line-height:1.55}
+.myth{margin-top:14px;background:var(--tw-bg);border:1px solid var(--tw);border-radius:12px;padding:12px 16px;font-size:14.5px;line-height:1.65}
+.myth h3{font-size:15.5px;color:var(--tw);margin-bottom:4px}
+.myth ul{margin:4px 0 0;padding-left:1.25em;display:grid;gap:5px}
+
+.tbl-wrap{margin-top:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.ctbl,.ptbl{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.55}
+.ctbl{min-width:540px}
+.ptbl{min-width:760px}
+.ctbl th,.ctbl td,.ptbl th,.ptbl td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ctbl thead th,.ptbl thead th{background:var(--soft);font-size:13px;font-weight:700;white-space:nowrap}
+.ctbl tbody tr:last-child td,.ptbl tbody tr:last-child td{border-bottom:none}
+.ptbl th.num,.ptbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ptbl td.num b{font-size:14.5px}
+.ptbl tr.grp td{background:var(--soft);font-weight:700;font-size:13.5px;color:var(--ink);padding:7px 11px}
+.ptbl .code{display:block;font-size:12px;color:var(--muted);font-family:Consolas,"Cascadia Mono",monospace}
+.ptbl .subv{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
+.ptbl .hi{color:var(--tw)}
+.ptbl .ok{color:var(--ok)}
+.ptbl .bad{color:var(--bad)}
+
+.chain{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.chain li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;box-shadow:var(--shadow)}
+.chain li .step{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.chain li .num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;flex-shrink:0}
+.chain li.now-step{border:2px solid var(--tw);background:var(--tw-bg)}
+.chain li.now-step .num{background:var(--tw)}
+.chain li b{display:block;font-size:15px;line-height:1.4;margin-bottom:4px}
+.chain li .src{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:12px;color:var(--muted)}
+
+.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.gloss div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.6}
+.gloss b{display:block;font-size:14.5px;margin-bottom:2px}
+
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.fc{padding:12px 14px;border-top:4px solid var(--c)}
+.fc h3{font-size:15px;color:var(--c);line-height:1.35}
+.fc p{font-size:13.5px;line-height:1.6;margin-top:5px}
+.fc .eq{margin-top:6px;background:var(--soft);border-radius:8px;padding:6px 9px;font-size:13px;font-weight:700}
+.f-now{--c:var(--s-old)} .f-prop{--c:var(--tw)} .f-alt{--c:var(--bad)}
+
+.assume{margin-top:14px;background:var(--mid-bg);border:1px dashed var(--mid);border-radius:12px;padding:11px 15px;font-size:14px;line-height:1.65}
+.assume b{color:var(--ink)}
+
+.pchart{margin-top:16px;padding:14px 16px;display:grid;gap:14px}
+.pr{display:grid;grid-template-columns:168px minmax(0,1fr);gap:12px;align-items:center}
+.pr .pn{font-size:14px;font-weight:700;line-height:1.4}
+.pr .pn small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.pr .bars{display:grid;gap:5px}
+.pr .br{display:grid;grid-template-columns:56px minmax(0,1fr) 48px;gap:8px;align-items:center;font-size:12.5px}
+.pr .br .lb{color:var(--muted);text-align:right;white-space:nowrap}
+.pr .br .tr{height:16px;background:var(--soft);border-radius:5px;overflow:hidden;position:relative}
+.pr .br .tr i{display:block;height:100%;border-radius:5px}
+.pr .br .tr i.c-now{background:var(--s-old)}
+.pr .br .tr i.c-prop{background:var(--s-new)}
+.pr .br .tr i.c-alt{background:var(--bad)}
+.pr .br .tr i.c-zero{background:var(--ok);min-width:4px}
+.pr .br .val{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll-hint{font-size:12.5px;color:var(--muted);margin-top:12px}
+
+@media (max-width:900px){
+  .ladder{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}
+  .g3,.cnt,.bg-cards,.chain,.f3{grid-template-columns:minmax(0,1fr)}
+  .cl,.gloss{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .ladder{grid-template-columns:minmax(0,1fr);row-gap:14px}
+  .ladder li.now{margin-top:6px}
+  .rr{grid-template-columns:64px minmax(0,1fr) 96px;gap:8px}
+  .rr .nm{font-size:13.5px}
+  .rr .v{font-size:13px}
+  .sr{grid-template-columns:minmax(0,1fr) 52px;row-gap:4px}
+  .sr .nm{grid-column:1 / -1}
+  .pr{grid-template-columns:minmax(0,1fr);gap:6px}
+  .pr .br{grid-template-columns:50px minmax(0,1fr) 46px;gap:6px}
+  .tl::before{left:7px}
+  .tl li{grid-template-columns:minmax(0,1fr);gap:2px;padding:6px 0 6px 28px}
+  .tl li::before{left:2px}
+  .tl li.big::before{left:0}
+  .tl .d{text-align:left}
+  .vr{grid-template-columns:minmax(0,1fr)}
+  .nr{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+/* ===== 共用追加樣式（301 那篇沒有、之後每篇都用）。init_template.py 會把這個檔併進 template\head.html ===== */
+
+/* 長引文自己一行 */
+.qline{display:block;margin-top:6px;font-family:Consolas,"Cascadia Mono",monospace;font-size:12.5px;line-height:1.6;color:var(--muted);quotes:"\201c" "\201d"}
+
+/* --- v2 結構：首屏四問、跳轉按鈕、收合的來源等級／名詞速查／原文 --- */
+.four{margin-top:14px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.four h2{font-size:17px}
+.four dl{margin:8px 0 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 12px}
+.four dt{font-size:13.5px;font-weight:800;color:var(--acc);padding-top:1px}
+.four dd{margin:0;font-size:15.5px;line-height:1.65}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.jump a{flex:1 1 220px;display:block;text-decoration:none;font-size:14.5px;font-weight:700;color:var(--acc);background:var(--acc-bg);border:1px solid var(--acc);border-radius:10px;padding:9px 12px}
+.legend-pop,.gloss-pop{margin-top:12px;font-size:13.5px}
+.legend-pop summary,.gloss-pop summary{cursor:pointer;color:var(--acc);font-weight:700}
+.legend-pop>div,.legend-pop>ul,.gloss-pop>dl{margin:8px 0 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.legend-pop>div,.legend-pop>ul{display:grid;gap:6px;list-style:none}
+.gloss-pop dl{display:grid;gap:6px}
+.gloss-pop dt{font-weight:700}
+.gloss-pop dd{margin:0 0 4px;color:var(--muted)}
+.oq{margin:6px 0 2px;font-size:13px}
+.oq summary{cursor:pointer;color:var(--muted);font-weight:600}
+.oq q{display:block;margin-top:6px;padding:8px 12px;background:var(--soft);border-left:3px solid var(--acc);border-radius:6px;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.6;color:var(--ink);quotes:"\201c" "\201d"}
+
+/* --- v3 圖像元件（2026-12-01）。顏色語意固定：綠＝准或已確認、黃＝附條件或延後、紅＝駁回或沒准、灰＝不在權限或媒體說法、藍＝中性數字 --- */
+
+/* 1 首屏：三個大數字＋進度條 */
+.hero3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.hero3 div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow)}
+.hero3 b{display:block;font-size:clamp(19px,5.6vw,28px);line-height:1.2}
+.hero3 span{display:block;font-size:12.5px;color:var(--muted);line-height:1.45}
+.hero3 .ok b{color:var(--ok)} .hero3 .mid b{color:var(--mid)} .hero3 .bad b{color:var(--bad)} .hero3 .num b{color:var(--acc)}
+.steps{display:flex;gap:4px;margin:10px 0 0;padding:0;list-style:none}
+.steps li{flex:1 1 0;min-width:0;font-size:11.5px;line-height:1.35;text-align:center;padding:6px 3px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.steps li b{display:block;font-size:12.5px}
+.steps li.done{background:var(--ok-bg);color:var(--ok)}
+.steps li.now{background:var(--tw);color:var(--card)}
+
+/* 2 範圍帶：把一段範圍（高度、金額、稅率區間）照比例切成幾段 */
+.band{margin-top:14px;padding:16px 16px 14px}
+.band .rowlab{font-size:13px;font-weight:700;margin:10px 0 4px}
+.band .rowlab:first-child{margin-top:0}
+.band .track{position:relative;display:flex;height:30px;border-radius:7px;overflow:hidden;background:var(--soft)}
+.band .seg{height:100%}
+.seg.ok{background:var(--ok)} .seg.mid{background:var(--mid)} .seg.bad{background:var(--bad)} .seg.ask{background:var(--b-add)} .seg.num{background:var(--b-net)}
+.seg.no{background:repeating-linear-gradient(45deg,var(--b-oth) 0 6px,transparent 6px 12px)}
+.band .ticks{position:relative;height:34px;font-size:11.5px;color:var(--muted)}
+.band .ticks span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
+.band .ticks span.low{top:17px}
+.band .ticks span:first-child{transform:none}
+.band .ticks span:last-child{transform:translateX(-100%)}
+.keyl{display:grid;gap:5px;margin-top:10px;font-size:13.5px}
+.keyl span{display:flex;gap:8px;align-items:baseline}
+.keyl i{flex:0 0 14px;height:12px;border-radius:3px;display:inline-block;transform:translateY(1px)}
+
+/* 3 單位圖：一格代表固定數量，量級差很多時用（橫條會細到看不見） */
+.units{margin-top:14px;padding:14px 16px;display:grid;gap:12px}
+.urow{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:start}
+.urow .nm{font-size:13.5px;font-weight:700;line-height:1.4}
+.urow .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:2px;max-width:560px}
+.cells i{aspect-ratio:1;border-radius:2px;background:var(--b-net)}
+.cells.plan i{background:var(--b-add)}
+.cells.real i{background:var(--b-oth)}
+.cells i.half{background:linear-gradient(90deg,var(--b-net) 50%,var(--soft) 50%)}
+.cells.plan i.half{background:linear-gradient(90deg,var(--b-add) 50%,var(--soft) 50%)}
+.cells.real i.half{background:linear-gradient(90deg,var(--b-oth) 50%,var(--soft) 50%)}
+
+/* 4 階梯圖＋時間尺：幾個期限各要做到多少、彼此隔多久 */
+.ms{margin-top:14px;padding:16px}
+.ms .bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;align-items:end;height:150px;border-bottom:2px solid var(--line)}
+.ms .bars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.ms .bars b{font-size:14px;margin-bottom:3px}
+.ms .bars i{display:block;background:var(--b-net);border-radius:6px 6px 0 0;min-height:4px}
+.ms .lab{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;text-align:center;font-size:12.5px;margin-top:6px}
+.ms .lab small{display:block;color:var(--muted);font-size:11.5px}
+.ruler{display:flex;margin-top:14px;font-size:11.5px;color:var(--muted);text-align:center}
+.ruler span{border-top:4px solid var(--b-add);padding-top:4px;min-width:0}
+.ruler span.wait{border-top-color:var(--mid)}
+
+/* 5 裁決列：一列一個爭點，中間的色塊是結果 */
+.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)} .chip.mid{background:var(--mid-bg);color:var(--mid)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)} .chip.out{background:var(--soft);color:var(--muted)}
+.rul{display:grid;gap:8px;margin-top:14px}
+.rul .r{display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(0,1.6fr);gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.rul .r .chip{justify-self:start}
+.rul .issue{font-size:14.5px;font-weight:700;line-height:1.4}
+.rul .issue small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.rul .why{font-size:13.5px;line-height:1.5;color:var(--muted)}
+
+/* 6 來源強度條：這篇有多少靠官方原文 */
+.srcbar{margin-top:14px;padding:14px 16px}
+.srcbar .track{display:flex;height:26px;border-radius:7px;overflow:hidden}
+.srcbar .track i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:var(--card);min-width:0;white-space:nowrap;overflow:hidden}
+.srcbar .track i.a{background:var(--ok)} .srcbar .track i.b{background:var(--acc)} .srcbar .track i.u{background:var(--tw)} .srcbar .track i.c{background:var(--mid)}
+
+@media (max-width:640px){
+  .four dl{grid-template-columns:minmax(0,1fr);gap:2px}
+  .four dd{margin-bottom:8px}
+  .hero3{grid-template-columns:minmax(0,1fr)}
+  .hero3 div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center}
+  .hero3 b{font-size:20px;line-height:1.25}
+  .steps li{font-size:10.5px}
+  .steps li b{font-size:11.5px}
+  .urow{grid-template-columns:minmax(0,1fr);gap:4px}
+  .rul .r{grid-template-columns:minmax(0,1fr);gap:4px}
+}
+
+/* 相關議題（2026-12-06）：文末延伸問題，像 Perplexity；related.md 由 assemble_page.py 放進第 6 節最後 */
+.related{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 4px;box-shadow:var(--shadow)}
+.related h3{font-size:15.5px;margin:0}
+.related h3 small{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:2px}
+.related ol{list-style:none;margin:8px 0 0;padding:0}
+.related li{position:relative;border-top:1px solid var(--line);padding:9px 56px 9px 0}
+.related li::after{content:"\5F85\89E3\6790";position:absolute;right:0;top:11px;font-size:11.5px;line-height:1.4;padding:1px 6px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.related li.done::after{content:"\2192";background:none;font-size:16px;top:8px;font-weight:700;color:var(--tw)}
+.related .rq{display:block;font-weight:600;line-height:1.5}
+.related .rw{display:block;font-size:13px;line-height:1.5;color:var(--muted);margin-top:2px}
+.related li.done a{display:block;color:inherit;text-decoration:none}
+.related li.done .rq{color:var(--tw)}
+/* 本篇追加 */
+.ets-pending{--c:var(--mid)}
+.ets-sector-row{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) 64px;gap:8px}
+.backlink{margin:0 0 8px;font-size:14px}.backlink a{color:var(--acc);text-decoration:none}.backlink a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="backlink"><a href="../../category.html?cat=news-analysis">← 新聞解析</a></p>
+  <p class="kicker">新聞解析｜資料截至 2026-12-12 10:23（台灣時間）</p>
+  <h1>台灣ETS公布核配與交易演練程序，正式總量約束還待驗證</h1>
+  <div class="hero3" role="img" aria-label="初估優先邀請19家企業集團；2027至2028試行拍賣交易無實際金流；排定2027年3月開始試行拍賣">
+    <div class="num"><b>19集團</b><span>初估優先邀請範圍<br>不是已成交家數</span></div>
+    <div class="num"><b>0實際金流</b><span>2027–2028拍賣交易<br>不等於零碳價</span></div>
+    <div class="mid"><b>2027年3月</b><span>排定開始試行拍賣<br>尚未執行</span></div>
+  </div>
+  <p class="note">三格均依環境部12/11公告；金流為0是「不涉及實際金流收付」的表達，並非額度價格。<sup><a href="#fn1">1</a></sup></p>
+  <ol class="steps" role="img" aria-label="碳費2025年起算，2026年6月1日完成首期繳費；2026年12月11日平台啟動為現在；2027年3月試行拍賣、2028年試行交易均為排定；正式制度日期未定">
+    <li class="done"><b>碳費起算</b>2025</li>
+    <li class="done"><b>首期繳費</b>2026/6/1</li>
+    <li class="now"><b>平台啟動</b>2026/12/11</li>
+    <li><b>試行拍賣</b>2027/3</li>
+    <li><b>試行交易</b>2028</li>
+    <li><b>正式制度</b>日期未定</li>
+  </ol>
+  <p class="note">程序格按階段排列，格寬不代表時間長短；正式制度仍須法定計畫與規則。<sup><a href="#fn7">7</a><a href="#fn5">5</a><a href="#fn1">1</a><a href="#fn3">3</a></sup></p>
+  <div class="four">
+    <h2>先看結論</h2>
+    <dl>
+      <dt>之前已經知道的</dt><dd>2024年已有專案減量額度平台，2026年碳費已有真實徵收；9月已提出2028年ETS試行目標。<sup><a href="#fn4">4</a><a href="#fn5">5</a><a href="#fn6">6</a></sup></dd>
+      <dt>這次新增的</dt><dd>12/11啟動排放交易試行平台，公布核配基準、帳戶及分年程序：2027拍賣、2028加入事業間試行交易。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></dd>
+      <dt>還沒定的</dt><dd>兩年試行沒有實際金流；目前取得的公告未列試行總量與核配係數數值，正式制度上路日也未公告。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a></sup></dd>
+      <dt>下一個驗證點</dt><dd>先看2027年2月前帳戶與核配結果，再看3月起按月拍賣紀錄；有操作結果，才可把排定程序改寫為實績。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></dd>
+    </dl>
+  </div>
+  <nav class="jump" aria-label="重點跳轉"><a href="#s1">核配怎麼做、正式規則還缺什麼 ↓</a><a href="#s5">碳費仍在收，產業負擔在哪裡 ↓</a><a href="#s6">接下來用什麼結果驗證 ↓</a></nav>
+  <nav class="toc" aria-label="文章目錄"><a href="#s1">原文寫了什麼</a><a href="#s2">標題與原文</a><a href="#s3">規模與時間線</a><a href="#s4">各方說法</a><a href="#s5">對台灣的影響</a><a href="#s6">接下來看什麼</a></nav>
+  <details class="legend-pop"><summary>ⓘ 來源等級說明</summary><ul>
+    <li><span class="lv lvA">A</span>當事機關或公司原文；來源直接，不表示政策期待已實現。</li>
+    <li><span class="lv lvB">B</span>2個以上獨立來源一致。</li>
+    <li><span class="lv lvC">C</span>單一媒體或事務所；轉述仍須保留出處。</li>
+    <li><span class="lv lvU">單方說法</span>當事人的主張、期待或預測。</li>
+    <li><span class="rj">研究者推算</span>由原始數字換算的圖形比例；不增加事實證據。</li>
+  </ul></details>
+</header>
+
+<section id="s1">
+  <h2 class="sec">1　已公布無金流試行，正式總量規則仍有缺件</h2>
+  <p class="take">12/11（週五），環境部與碳交所啟動TW ETS（總量管制排放交易）試行平台，讓事業演練額度核配、拍賣、交易與繳交。這使制度準備有了操作程序，但2027–2028年均無實際金流，尚不足以證明有效總量約束、真實價格發現或實際減量。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></p>
+  <div class="g3">
+    <div class="card gc gok"><h3>已宣布：開戶、核配、分年操作</h3><ul>
+      <li>優先邀請綠色成長聯盟，初估涵蓋19家企業集團、36家公司、約127廠。<sup><a href="#fn1">1</a></sup></li>
+      <li>排定2027年2月前完成試行帳戶建置與額度核配，3月開始試行拍賣；2028年加入事業間試行交易。<sup><a href="#fn1">1</a></sup></li>
+    </ul></div>
+    <div class="card gc g232"><h3>核配條件：年度目標再調整</h3><ul>
+      <li>免費核配採「自主減量年度指定目標＋減量係數調整」：以自主減量計畫的年度指定目標為基準，再調整免費核配量；不是平均分配，也不是全部拍賣。<sup><a href="#fn1">1</a></sup></li>
+      <li>碳交所說明按月拍賣，並設底價與得標上限；現有公告未給具體數值。<sup><a href="#fn2">2</a></sup></li>
+    </ul></div>
+    <div class="card gc ets-pending"><h3>未定：總量、比例與正式銜接</h3><ul>
+      <li>本文未取得試行總量噸數、免費核配比例、減量係數、拍賣量、底價與得標上限數值，無從判斷額度稀缺程度。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></li>
+      <li>正式計畫核定公告及碳費銜接細則仍待核對；不能從平台啟動推論已完成正式總量管制程序。<sup><a href="#fn3">3</a><a href="#fn1">1</a></sup></li>
+    </ul></div>
+  </div>
+  <details class="oq"><summary>原文：環境部12/11公告，主文第3段（試行金流）</summary><q>由於制度涉及額度核配、拍賣、交易及繳交等環節，環境部將於116年至117年先行試辦，期間的拍賣及交易均不涉及實際金流收付。</q><sup><a href="#fn1">1</a></sup></details>
+  <details class="oq"><summary>原文：環境部12/11公告，主文第4段（免費核配）</summary><q>試行期間免費核配會以自主減量計畫的年度指定目標為基準，並配合減量係數調整免費核配量，讓事業有實際演練透過拍賣或交易來取得額度的機會。</q><sup><a href="#fn1">1</a></sup></details>
+  <h3 class="subh">法律已有架構，啟動儀式不代替核定公告</h3>
+  <div class="tbl-wrap"><table class="ctbl"><thead><tr><th>條文</th><th>正式制度須處理什麼</th><th>本次可確認的界線</th></tr></thead><tbody>
+    <tr><td>第34條：程序</td><td>主管機關擬訂總量管制及排放交易計畫，會商有關機關，報行政院核定後公告實施。<sup><a href="#fn3">3</a></sup></td><td>12/11公告是試行安排，本文未取得正式計畫已核定實施的文件。<sup><a href="#fn1">1</a><a href="#fn3">3</a></sup></td></tr>
+    <tr><td>第35條：分配</td><td>公告納管排放源、分階段訂總量；可免費核配、拍賣或配售，並考量貿易強度、碳洩漏與競爭力。<sup><a href="#fn3">3</a></sup></td><td>試行已給免費核配基準，尚不能據此推出正式總量或免費比例。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></td></tr>
+    <tr><td>第36條：帳戶與遵約</td><td>開立額度帳戶，指定期間排放量不得超過期限內帳戶可供扣減的額度；另授權訂定帳戶與交易辦法。<sup><a href="#fn3">3</a></sup></td><td>本次演練含額度管理與繳交，但無金流；不等同正式遵約義務已啟動。<sup><a href="#fn1">1</a></sup></td></tr>
+  </tbody></table></div>
+  <p class="note">本次兩份啟動公告沒有明列無金流模擬所依的專屬試行辦法。以上是正式ETS的法定架構，本文不自行指定某條文就是本次模擬的直接法源。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a></sup></p>
+  <details class="oq"><summary>原文：《氣候變遷因應法》第34條第2項（核定程序）</summary><q>總量管制應於實施排放量盤查、查驗、登錄制度，並建立自願減量、排放額度核配及交易制度後，由中央主管機關擬訂溫室氣體總量管制及排放交易計畫，會商有關中央目的事業主管機關，報請行政院核定後公告實施，並得與外國政府或國際組織協議共同實施。</q><sup><a href="#fn3">3</a></sup></details>
+  <details class="gloss-pop"><summary>名詞速查</summary><dl>
+    <dt>排放額度</dt><dd>總量管制下分配給排放源、用來扣減指定期間排放量的額度；本次演練管理與繳交這類額度。<sup><a href="#fn3">3</a><a href="#fn1">1</a></sup></dd>
+    <dt>專案減量額度</dt><dd>執行抵換、先期或自願減量專案取得的額度，第25條另訂帳戶、移轉及交易架構；不能和總量核配的排放額度混稱。<sup><a href="#fn3">3</a></sup></dd>
+    <dt>核配／遵約</dt><dd>核配是分配額度；遵約是依規定準備及繳交足夠額度，以對應排放義務。<sup><a href="#fn3">3</a><a href="#fn1">1</a></sup></dd>
+    <dt>流動性／價格發現</dt><dd>本文分別指能否持續找到交易對手，以及買賣如何形成價格；本次是官方要觀察的試行項目，尚無結果。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></dd>
+    <dt>CO2e／碳洩漏</dt><dd>CO2e為二氧化碳當量，用以統一計算溫室氣體；碳洩漏是總量分配與收費設計須處理的競爭力及全球減碳風險。<sup><a href="#fn8">8</a><a href="#fn3">3</a></sup></dd>
+  </dl></details>
+</section>
+
+<section id="s2">
+  <h2 class="sec">2　「19家」與「2028交易」，都要補回限定詞</h2>
+  <p class="take">標題能提示方向，判斷制度進度仍要回到「初估」「優先邀請」「試行」。最容易被省掉的，是參與單位、金流性質，以及碳費尚在運作這3件事。<sup><a href="#fn18">18</a><a href="#fn1">1</a><a href="#fn2">2</a></sup></p>
+  <div class="vs">
+    <div class="vr"><div class="h">碳交所ETS試行平台啟動……19家企業試行拍賣<small>鉅亨12/11 19:56；題名節錄，省略公司名<sup><a href="#fn18">18</a></sup></small></div><div class="o"><small>原文口徑</small>初估19家企業集團、36家公司、約127廠，是優先邀請範圍。不能當成19家已投標、已成交，或全部大排放源都已納管。<sup><a href="#fn1">1</a></sup></div></div>
+    <div class="vr"><div class="h">2028導入交易<small>碳交所公告用語節錄<sup><a href="#fn2">2</a></sup></small></div><div class="o"><small>補回試行性質</small>環境部寫的是2028年加入「參與事業間試行交易」，仍屬2027–2028無實際金流安排；沒有正式實盤市場開市日。<sup><a href="#fn1">1</a></sup></div></div>
+    <div class="vr"><div class="h">碳費之後，邁向下一步<small>政策方向的概括；不是廢止公告<sup><a href="#fn2">2</a></sup></small></div><div class="o"><small>碳費仍在運作</small>氣候署在同份公告仍說持續徵收碳費、查驗自主減量計畫。環境部承諾正式ETS避免同一事業雙重遵約負擔，屬未來銜接原則，不能改寫為碳費已退場。<span class="lv lvU">銜接承諾為單方說法</span><sup><a href="#fn2">2</a><a href="#fn1">1</a></sup></div></div>
+  </div>
+  <p class="note">國際消息也要分層：12/11中央社財經訊息平台的COP31轉型稿明列顧問供稿，是單方觀察，不能當獨立採訪或新法證據；新浪12/12 08:29報導歐盟改革未達共識，本文僅採媒體C級短述，改革協商結果不等於現行ETS失效。<span class="lv lvU">顧問觀察</span><span class="lv lvC">歐盟消息C級</span><sup><a href="#fn20">20</a><a href="#fn19">19</a><a href="#fn15">15</a></sup></p>
+</section>
+
+<section id="s3">
+  <h2 class="sec">3　從碳費實收走到交易演練，新增的是分段程序</h2>
+  <p class="take">台灣已有碳費真實徵收，這次增加的是排放額度核配與交易遵約的操作演練。9月以2028試行為目標，12月進一步拆出2027拍賣與2028事業間交易；這支持「程序具體化」，不足以宣稱正式制度提前1年。<sup><a href="#fn5">5</a><a href="#fn6">6</a><a href="#fn1">1</a></sup></p>
+  <ol class="tl" role="img" aria-label="政策時間線：2023年2月15日法制架構；2024年10月21日專案減量額度平台及費率公告；2025年1月1日碳費起算；2026年6月1日首期繳費；9月17日與11月18日舊規劃；12月11日試行平台啟動；2027年2月前帳戶核配、3月起拍賣；2028試行交易；正式制度日期未公告">
+    <li class="tw"><div class="d">2023-02-15</div><div class="e">氣候法修正，碳費與總量交易法制架構已存在。<sup><a href="#fn3">3</a></sup></div></li>
+    <li class="tw"><div class="d">2024-10-21</div><div class="e">國內專案減量額度平台啟動，當時上架6個專案；同日另公告碳費費率。兩者的標的與機制不同。<sup><a href="#fn4">4</a><a href="#fn7">7</a></sup></div></li>
+    <li class="tw"><div class="d">2025-01-01</div><div class="e">碳費費率生效，2025全年排放量納入首期計算。<sup><a href="#fn7">7</a></sup></div></li>
+    <li class="tw"><div class="d">2026-06-01</div><div class="e">首期最後繳費日；6/3公告461廠、240家企業全數完成，實收49.7億元。<sup><a href="#fn5">5</a></sup></div></li>
+    <li class="tw"><div class="d">2026-09-17</div><div class="e">舊路徑：2026年底草案、2027整備、2028試行目標，並預期11月試行拍賣平台上線。<sup><a href="#fn6">6</a></sup></div></li>
+    <li class="tw"><div class="d">2026-11-18</div><div class="e">業務報告仍列11月底平台、年底草案及2028試行目標。<sup><a href="#fn9">9</a></sup></div></li>
+    <li class="tw big"><div class="d">2026-12-11<small>本次啟動</small></div><div class="e"><b>公布初估邀請範圍、免費核配基準與分年安排。</b><sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></div></li>
+    <li class="fut"><div class="d">2027年2月前</div><div class="e">排定完成試行帳戶建置與排放額度核配。<sup><a href="#fn1">1</a></sup></div></li>
+    <li class="fut"><div class="d">2027年3月起</div><div class="e">排定開始試行拍賣，碳交所說明按月辦理。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></div></li>
+    <li class="fut"><div class="d">2028年</div><div class="e">排定加入事業間試行交易，仍無實際金流。<sup><a href="#fn1">1</a></sup></div></li>
+    <li class="fut"><div class="d">日期未公告</div><div class="e">正式計畫核定、分配與帳戶規則，以及碳費銜接，仍待正式文件確認。<sup><a href="#fn3">3</a><a href="#fn1">1</a></sup></div></li>
+  </ol>
+  <p class="note">時間線依官方日期逐列排列，間距不按天數換算。11月預期上線與12/11啟動儀式不是同一件事；缺少技術上線完成紀錄，本文不據此判定延誤。<sup><a href="#fn6">6</a><a href="#fn9">9</a><a href="#fn1">1</a></sup></p>
+  <p class="note">19、36、約127分別是互有包含的集團、公司、廠數，不能相加或畫成3段比例，也不是實際開戶數。本文未取得排放涵蓋量與相應全國分母，不能計算排放覆蓋率；更不能用約127廠除以碳費461廠替代。<sup><a href="#fn1">1</a><a href="#fn5">5</a></sup></p>
+  <h3 class="subh">現行碳費：每公噸300、100、50元，各有條件</h3>
+  <div class="card rates" role="img" aria-label="現行碳費費率，單位新臺幣元每公噸二氧化碳當量：一般300元；優惠B為100元，須符合技術標竿指定削減率；優惠A為50元，須符合行業別指定削減率">
+    <div class="rr"><div class="nm">一般費率</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>300元</b><small>按收費排放量計</small></div></div>
+    <div class="rr"><div class="nm">優惠B</div><div class="tr"><i class="net" style="width:33.33%"></i></div><div class="v"><b>100元</b><small>技術標竿條件</small></div></div>
+    <div class="rr"><div class="nm">優惠A</div><div class="tr"><i class="net" style="width:16.67%"></i></div><div class="v"><b>50元</b><small>行業別條件</small></div></div>
+  </div>
+  <p class="note">單位均為新臺幣元／公噸CO2e；以300為最長條，寬度＝費率÷300×100%，依序100%、33.33%、16.67%。<span class="rj">研究者推算</span> 費率自2025-01-01生效。<sup><a href="#fn7">7</a></sup></p>
+  <p class="take">碳費對象是全廠直接與用電間接排放合計，年達2.5萬公噸CO2e的電力、燃氣供應業及製造業。優惠須自主減量計畫核定，並符合行業別或技術標竿指定削減率及執行進度；不能把50元當所有事業都能用的費率。<sup><a href="#fn8">8</a><a href="#fn7">7</a><a href="#fn5">5</a></sup></p>
+  <p class="note">計費基礎是「收費排放量×費率」，收費排放量為「（年排放量－K值）×排放量調整係數」。K值原則為2.5萬公噸，高碳洩漏風險事業為0，調整係數另依辦法；因此圖上的費率不是平均有效碳成本，也不能和無金流模擬拍賣價直接相加。<sup><a href="#fn8">8</a><a href="#fn1">1</a></sup></p>
+  <h3 class="subh">期限表：舊目標、試行安排與例行義務分開看</h3>
+  <div class="tbl-wrap"><table class="ctbl"><thead><tr><th>程序</th><th>日期或期限</th><th>性質與應有文件</th></tr></thead><tbody>
+    <tr><td>首期碳費繳納</td><td>2026-06-01，已完成</td><td>按2025排放量繳費；原5月底遇週日，當期最後一天為6/1。<sup><a href="#fn5">5</a></sup></td></tr>
+    <tr><td>試行草案</td><td>2026年底，舊規劃</td><td>9月與11月文件所列目標；本文尚未取得完整文本，不視為已發布。<sup><a href="#fn6">6</a><a href="#fn9">9</a></sup></td></tr>
+    <tr><td>試行帳戶、核配</td><td>2027年2月前</td><td>官方排定；原文是「2月前」，不能改成2月底。<sup><a href="#fn1">1</a></sup></td></tr>
+    <tr><td>試行拍賣</td><td>2027年3月起，按月</td><td>官方排定；尚未公布每月哪一天、供給量與底價數值。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></td></tr>
+    <tr><td>自主減量進度報告</td><td>2027-04-30前</td><td>例行年度規定對應2026執行進度；不是ETS減量成果發布日。<sup><a href="#fn16">16</a><a href="#fn5">5</a></sup></td></tr>
+    <tr><td>次期碳費申報繳納</td><td>2027年5月底前</td><td>按2026排放年度計算；保留法定年度期限，不自行推算假日順延日。<sup><a href="#fn8">8</a></sup></td></tr>
+    <tr><td>事業間試行交易</td><td>2028年，月日未定</td><td>官方排定；仍在兩年無實際金流試行內。<sup><a href="#fn1">1</a></sup></td></tr>
+    <tr><td>正式總量制度、碳費銜接</td><td>日期未公告</td><td>待計畫核定公告與相關規則，不能套用2028為正式上路日。<sup><a href="#fn3">3</a><a href="#fn1">1</a></sup></td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="s4">
+  <h2 class="sec">4　期待累積市場經驗，仍須面對無金流與邀請樣本限制</h2>
+  <p class="take">試行能否驗證操作，與能否驗證真實付費意願，是不同問題。無實際金流、優先邀請的參與範圍，加上正式規則缺件，使目前結果最多支持制度準備進展，不能直接代表全體事業的交易需求。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a></sup></p>
+  <div class="cl">
+    <div class="card cc"><div class="top"><b>環境部｜12/11</b><span class="lv lvU">政策期待</span></div><p>希望透過試行累積經驗、找出問題、修正規則，並以供需與流動性研訂正式制度。<sup><a href="#fn1">1</a></sup></p><p class="chk">核對：公告已明列兩年無金流。效率提升與減量收益是政策期待，本文沒有取得已實現成果。<sup><a href="#fn1">1</a></sup></p></div>
+    <div class="card cc"><div class="top"><b>碳交所／經濟部｜12/11</b><span class="lv lvA">操作安排</span><span class="lv lvU">政策期待</span></div><p>碳交所說明按月拍賣及底價、得標上限設計；經濟部期待觀察流動性、價格形成、產業參與能力與供應鏈影響。<sup><a href="#fn2">2</a></sup></p><p class="chk">核對：公告有功能與方向，沒有供給量、底價及上限數值；也沒有實際投標資料可驗證這些期待。<sup><a href="#fn2">2</a></sup></p></div>
+    <div class="card cc"><div class="top"><b>德國專家Jürgen Landgrebe｜9月對談</b><span class="lv lvU">專家觀點</span></div><p>環境部9/16活動紀錄指出，ETS須在試行中持續調整總量、核配與市場規則，並充分溝通。<sup><a href="#fn10">10</a></sup></p><p class="chk">核對：這是9月的設計提醒，不能當作對12/11具體參數的認可；公開紀錄也不足以證明規則已定案。<sup><a href="#fn10">10</a><a href="#fn1">1</a></sup></p></div>
+    <div class="card cc"><div class="top"><b>民間疑慮｜中央社2026-06-03轉述</b><span class="lv lvC">C 媒體轉述</span></div><p>中央社當時轉述台灣氣候行動網絡意見：同步推行ETS恐增加行政與企業學習成本，使價格訊號不清。<sup><a href="#fn11">11</a></sup></p><p class="chk">限制：這是6月歷史意見，並非12月新回應；本文未取得團體原始聲明，也不能據此認定其反對本次具體方案。<sup><a href="#fn11">11</a></sup></p></div>
+  </div>
+  <h3 class="subh">歐盟早期試行提醒：有平台，仍可能沒有有效稀缺性</h3>
+  <p class="take">歐盟2005–2007年是3年試行。官方歷史說明記載，早期缺乏可靠排放資料，核發額度超過排放量，且第一期額度不能留到第二期使用，2007年價格降至零。這是總量與效期設計的前例，不是台灣碳價預測。<sup><a href="#fn12">12</a></sup></p>
+  <p class="note">因此，台灣即使日後連續出現模擬成交，也仍要追問：供給是否有約束、參與者是否有真實付費義務、排放資料是否足以支持核配。現有兩年無金流安排，尚不能回答這3項成效問題。<sup><a href="#fn1">1</a><a href="#fn12">12</a></sup></p>
+</section>
+
+<section id="s5">
+  <h2 class="sec">5　台灣已有真實碳費負擔，交易試行先測管理能力</h2>
+  <p class="take">對產業而言，已發生的成本在碳費，交易試行則增加帳戶與額度管理演練。首期實收49.7億元的產業分布，可以看見費用落在哪些類別；它不等於未來拍賣需求，更不能推成個別企業的成本變化。<sup><a href="#fn5">5</a><a href="#fn1">1</a></sup></p>
+  <div class="card rates" role="img" aria-label="2026首期碳費繳費金額占總額比重：半導體44.3%、電力供應12.77%、化學原材料10.97%、鋼鐵8.06%、石油及煤製品4.83%、水泥及其製品2.61%、印刷電路板2.45%、塑膠及合成橡膠原料2.41%、其他電子零組件1.48%、光電材料及元件1.40%；只列官方前10行業">
+    <div class="rr ets-sector-row"><div class="nm">半導體業</div><div class="tr"><i class="oth" style="width:100%"></i></div><div class="v"><b>44.3%</b></div></div>
+    <div class="rr ets-sector-row"><div class="nm">電力供應業</div><div class="tr"><i class="oth" style="width:28.83%"></i></div><div class="v"><b>12.77%</b></div></div>
+    <div class="rr ets-sector-row"><div class="nm">化學原材料製造業</div><div class="tr"><i class="oth" style="width:24.76%"></i></div><div class="v"><b>10.97%</b></div></div>
+    <div class="rr ets-sector-row"><div class="nm">鋼鐵製造業</div><div class="tr"><i class="oth" style="width:18.19%"></i></div><div class="v"><b>8.06%</b></div></div>
+    <div class="rr ets-sector-row"><div class="nm">石油及煤製品製造業</div><div class="tr"><i class="oth" style="width:10.90%"></i></div><div class="v"><b>4.83%</b></div></div>
+    <div class="rr ets-sector-row"><div class="nm">水泥及其製品製造業</div><div class="tr"><i class="oth" style="width:5.89%"></i></div><div class="v"><b>2.61%</b></div></div>
+    <div class="rr ets-sector-row"><div class="nm">印刷電路板製造業</div><div class="tr"><i class="oth" style="width:5.53%"></i></div><div class="v"><b>2.45%</b></div></div>
+    <div class="rr ets-sector-row"><div class="nm">塑膠及合成橡膠原料製造業</div><div class="tr"><i class="oth" style="width:5.44%"></i></div><div class="v"><b>2.41%</b></div></div>
+    <div class="rr ets-sector-row"><div class="nm">其他電子零組件製造業</div><div class="tr"><i class="oth" style="width:3.34%"></i></div><div class="v"><b>1.48%</b></div></div>
+    <div class="rr ets-sector-row"><div class="nm">光電材料及元件製造業</div><div class="tr"><i class="oth" style="width:3.16%"></i></div><div class="v"><b>1.40%</b></div></div>
+  </div>
+  <p class="note">來源：環境部6/3首期繳費公告，對應2025排放年度；灰色表示實際繳費資料。各百分比的分母是首期總繳費金額，只列官方前10行業，不重算成前10名內占比。條寬另以最大值44.3為分母：占比÷44.3×100%，僅圖形比例為<span class="rj">研究者推算</span>。這不是排放占比或ETS參與率。<sup><a href="#fn5">5</a></sup></p>
+  <p class="take">本次制度連結在於：原用來申請碳費優惠的年度指定目標，成為試行免費核配的基準。要判斷這個連結是否合理，須看核配係數、實際排放與查驗品質，不能只看模擬成交價。<sup><a href="#fn7">7</a><a href="#fn1">1</a></sup></p>
+  <p class="note">經濟部要求考量出口製造業與中小企業供應鏈特性，氣候法第35條也要求處理貿易強度及碳洩漏。這些是制度設計條件，現有文件未證明出口成本已下降或供應鏈已獲得收益。<sup><a href="#fn2">2</a><a href="#fn3">3</a></sup></p>
+  <h3 class="subh">台灣兩項工具：先分清真實繳費與無金流演練</h3>
+  <div class="tbl-wrap"><table class="ctbl"><thead><tr><th>項目</th><th>台灣ETS試行</th><th>台灣碳費</th></tr></thead><tbody>
+    <tr><td>進度／範圍</td><td>12/11啟動；初估優先邀請19集團、36公司、約127廠。<sup><a href="#fn1">1</a></sup></td><td>2025排放年度、2026首期已繳；電力、燃氣供應與製造業達2.5萬公噸CO2e門檻。<sup><a href="#fn8">8</a><a href="#fn5">5</a></sup></td></tr>
+    <tr><td>價格與總量</td><td>練習核配、拍賣與交易；公告未列試行總量數值。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></td><td>行政公告300／100／50元條件費率，按收費排放量計費。<sup><a href="#fn7">7</a><a href="#fn8">8</a></sup></td></tr>
+    <tr><td>分配／金流</td><td>年度指定目標作免費核配基準，再按減量係數調整；2027–2028拍賣交易無實際金流。<sup><a href="#fn1">1</a></sup></td><td>首期461廠、240家企業實繳49.7億元；每年申報繳費並查核減量計畫。<sup><a href="#fn5">5</a><a href="#fn8">8</a></sup></td></tr>
+    <tr><td>轉換關卡</td><td>正式總量、分配與遵約規則，以及碳費銜接尚待文件確認。<sup><a href="#fn3">3</a><a href="#fn1">1</a></sup></td><td>仍持續徵收；避免同一事業雙重遵約是未來承諾。<sup><a href="#fn2">2</a><a href="#fn1">1</a></sup></td></tr>
+  </tbody></table></div>
+  <h3 class="subh">國際對照：固定遞減總量與強度型免費分配，不能混為一談</h3>
+  <div class="tbl-wrap"><table class="ctbl"><thead><tr><th>項目</th><th>歐盟ETS1</th><th>中國全國碳市場</th></tr></thead><tbody>
+    <tr><td>範圍</td><td>發電供熱、工業、航空及2024起海運；2013起對電廠與工業設施採共同總量。<sup><a href="#fn13">13</a></sup></td><td>2026配額方案列發電、鋼鐵、水泥、鋁冶煉，限名錄內單位的直接排放。<sup><a href="#fn17">17</a></sup></td></tr>
+    <tr><td>總量設計</td><td>固定總量逐年遞減，1額度代表1公噸CO2e；2024–2027線性減量係數4.3%，2028起排定4.4%。<sup><a href="#fn13">13</a><a href="#fn15">15</a></sup></td><td>以碳排放強度控制免費分配；發電採強度基準法，鋼鐵、水泥、鋁冶煉2026採強度係數法。<sup><a href="#fn17">17</a></sup></td></tr>
+    <tr><td>拍賣與免費核配</td><td>2021–2030一般額度至多57%拍賣，其餘免費分配以因應碳洩漏等需求；有實際拍賣及遵約。<sup><a href="#fn14">14</a><a href="#fn15">15</a></sup></td><td>現行方案免費分配；免費與有償搭配是後續方向。預分配原則按上年度核查排放量50%，可依風險與生產情形調低，最終多退少補。<sup><a href="#fn17">17</a></sup></td></tr>
+    <tr><td>數字不能怎麼用</td><td>4.3%／4.4%作用於法定參考排放量，並非實際排放同比降幅；改革談判不等於新法生效。<sup><a href="#fn15">15</a></sup></td><td>50%是預分配進度，不是最終免費比例，不能和歐盟至多57%的拍賣比重並比。<sup><a href="#fn17">17</a><a href="#fn14">14</a></sup></td></tr>
+  </tbody></table></div>
+  <p class="note">兩張表比較設計條件，不比較即時碳價。台灣試行尚缺總量及分配數值，不能因採用拍賣介面，就認定已建立歐盟式稀缺性；中國的強度型分配也不等於固定遞減總量。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn13">13</a><a href="#fn17">17</a></sup></p>
+</section>
+
+<section id="s6">
+  <h2 class="sec">6　先等帳戶與拍賣結果，再看正式計畫和碳費銜接</h2>
+  <p class="take">下一步先驗證「排定的事是否做成」，再驗證「是否形成正式約束」。以下日期取自官方安排或年度法定期限；各列的觀察指標與改判斷條件，是本文的檢核方式。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn8">8</a><a href="#fn16">16</a></sup></p>
+  <div class="nx">
+    <div class="nr"><div class="d">2026年底<small>（舊規劃）</small></div><div class="t"><b>看完整試行草案與版本日期。</b>核對參與資格、總量、核配單位及效期；取得新文本才補齊公告摘要，不能將舊目標當作全文已發布。<sup><a href="#fn6">6</a><a href="#fn9">9</a></sup></div></div>
+    <div class="nr"><div class="d">2027年2月前</div><div class="t"><b>看帳戶建置與核配結果。</b>實際集團／公司／廠數、免費額度噸數與減量係數公布後，才可把初估改為實績；若未完成，程序進度就須下修。<sup><a href="#fn1">1</a></sup></div></div>
+    <div class="nr"><div class="d">2027年3月起<small>按月</small></div><div class="t"><b>看拍賣公告與連續結果。</b>追供給量、投標家數、底價、未成交量及得標集中度；有連續資料才支持操作能力逐步形成，模擬成交仍不能證明真實付費意願。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></div></div>
+    <div class="nr"><div class="d">2027-04-30前</div><div class="t"><b>看2026年度自主減量計畫進度報告。</b>核對指定目標達成及查核品質；若目標落實，能增加對核配基準的理解，仍不能當成ETS已產生減量。<sup><a href="#fn16">16</a><a href="#fn5">5</a><a href="#fn1">1</a></sup></div></div>
+    <div class="nr"><div class="d">2027年5月底前</div><div class="t"><b>看2026排放年度碳費申報與費率公告。</b>檢視實收、追繳與適用條件；若有依法公告的新費率才更新制度對照，不預寫調升。<sup><a href="#fn8">8</a><a href="#fn7">7</a></sup></div></div>
+    <div class="nr"><div class="d">2028年<small>月日未定</small></div><div class="t"><b>看事業間試行交易及評估。</b>觀察交易是否持續、成交量相對核配量及參與集中度；完成後才支持程序由拍賣擴充到交易。若仍無金流，就維持試行定位。<sup><a href="#fn1">1</a></sup></div></div>
+    <div class="nr"><div class="d u">正式日期未公告</div><div class="t"><b>看第34條計畫核定公告、第35／36條規則及碳費銜接細則。</b>確認正式總量、免費與拍賣比例、履約義務及避免雙重負擔的機制；有核定公告且實際執行後，才可改判為正式總量約束落實。<sup><a href="#fn3">3</a><a href="#fn1">1</a></sup></div></div>
+    <div class="nr"><div class="d u">歐盟協商日期未確認</div><div class="t"><b>看理事會正式立場與最終法規公報。</b>即使通過談判立場，也須再確認最終法規及生效日；目前媒體所報僵局，不足以推論ETS終止。<sup><a href="#fn19">19</a><a href="#fn15">15</a></sup></div></div>
+  </div>
+  <div class="miss"><h3>這篇沒涵蓋的</h3><ul>
+    <li>完整試行計畫及拍賣規則附件尚未取得；試行總量、核配比例與係數、拍賣量、底價、得標上限、效期、結轉、違規效果及抵換比例等參數，不能由現有公告補猜。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></li>
+    <li>實際帳戶及排放涵蓋資料未取得，無法估算全國排放覆蓋率、真實付費需求或ETS減量成果。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></li>
+    <li>正式計畫核定與碳費銜接全文尚待確認；歐盟改革結果僅採媒體短述，未引用無法取得的理事會官方全文。<sup><a href="#fn3">3</a><a href="#fn1">1</a><a href="#fn19">19</a></sup></li>
+  </ul></div>
+
+  <div class="related">
+    <h3>相關議題<small>這篇沒展開、值得再追的問題；之後做成解析會在這裡加連結</small></h3>
+    <ol>
+      <li><span class="rq">碳費繳費集中在哪些產業，和試行參與範圍有何差異？</span><span class="rw">可檢查試行涵蓋的是主要碳費負擔，還是少數參與者。</span></li>
+      <li><span class="rq">免費核配如何影響歐盟與中國碳市場的減量約束？</span><span class="rw">可拆開拍賣比例、總量與強度，避免只比較碳價。</span></li>
+      <li><span class="rq">自主減量計畫的年度查核，如何連到碳費優惠與試行核配？</span><span class="rw">同一目標被兩種制度引用，須釐清計算與查核差別。</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="sources">
+  <h2 class="sec">來源與核對</h2>
+  <p class="trial"><b>這篇怎麼寫的：</b>以環境部與碳交所12/11原文對照現行法規、過去公開時程及官方跨國制度資料，將已發生、官方排定與政策期待分開。媒體只用題名或短述；本文未新增網路搜尋，也未以模擬程序推論實際減量。</p>
+  <div class="card srcbar" role="img" aria-label="本文採用註腳共20則：A級原文16則占80%，C級單一媒體3則占15%，單方顧問供稿1則占5%；B級0則">
+    <div class="track"><i class="a" style="width:80%">A 原文16</i><i class="c" style="width:15%">3</i><i class="u" style="width:5%">1</i></div>
+    <div class="keyl"><span><i style="background:var(--ok)"></i>A 當事機關原文：16則</span><span><i style="background:var(--mid)"></i>C 單一媒體：3則</span><span><i style="background:var(--tw)"></i>單方顧問供稿：1則</span></div>
+  </div>
+  <p class="note">分母只計下列實際採用的20則註腳，每則計1次：16÷20＝80%、3÷20＝15%、1÷20＝5%。<span class="rj">研究者推算</span> 官方原文中的政策期待仍另標單方說法；來源直接，不等於成效已驗證。</p>
+  <div class="stats"><div class="stat"><b>20則</b><span>實際採用的註腳來源</span></div><div class="stat"><b>3／3句</b><span>可展開引文逐字核對</span></div><div class="stat"><b>0次</b><span>本文新增網路搜尋</span></div></div>
+  <div class="card fn"><ol>
+    <li id="fn1"><span class="lv lvA">A</span>環境部氣候變遷署，〈臺灣總量管制排放交易(TW ETS)試行計畫啟動〉，2026-12-11。<a href="https://enews.moenv.gov.tw/moenv-news/zh-tw/News/14690">環境部啟動公告</a>。規模、核配、金流、日期與銜接承諾；政策期待不作已實現成果。</li>
+    <li id="fn2"><span class="lv lvA">A</span>臺灣碳權交易所，〈臺灣碳排放交易(TW ETS)試行平台啟動　邁向碳定價下一步〉，2026-12-11。<a href="https://www.tcx.com.tw/learn/studio/articleContent/40289084a1347d2201a2645df6c2025b">碳交所啟動說明</a>。按月拍賣、底價與得標上限方向，以及各部會期待。</li>
+    <li id="fn3"><span class="lv lvA">A</span>環境部主管法規系統，《氣候變遷因應法》，2023-02-15修正，第25、28、29、34–36條。<a href="https://oaout.moenv.gov.tw/law/LawContent.aspx?id=GL005511">氣候法全文</a>。正式制度授權及程序，不據此認定本次模擬已啟動強制總量管制。</li>
+    <li id="fn4"><span class="lv lvA">A</span>臺灣碳權交易所，〈國內減量額度交易平台正式啟動，加速臺灣淨零轉型進程〉，2024-10-21。<a href="https://www.tcx.com.tw/learn/studio/articleContent/40289084921d61230192ae4dce7506d2">專案減量額度平台公告</a>。只採平台前例與當時6個上架專案。</li>
+    <li id="fn5"><span class="lv lvA">A</span>環境部，〈我國碳定價制度關鍵里程碑 企業申報碳費總額達49.7億元〉，2026-06-03，國家永續發展委員會轉載。<a href="https://ncsd.ndc.gov.tw/Fore/News_detail/c59f68a0-078a-45f1-a4ae-1334ec3eb21c">首期碳費徵收結果</a>。繳費口徑、產業占比與年度查核。</li>
+    <li id="fn6"><span class="lv lvA">A</span>臺灣碳權交易所，〈碳交所參與臺德氣候合作交流 借鏡國際經驗推進臺灣排放交易市場建設〉，2026-09-17。<a href="https://www.tcx.com.tw/learn/studio/articleContent/40289084a1347d2201a215724c950172">9月公開路徑</a>。屬當時規劃，非完成紀錄。</li>
+    <li id="fn7"><span class="lv lvA">A</span>環境部，〈環境部公告「碳費徵收費率」〉，2024-10-23，國家永續發展委員會轉載。<a href="https://ncsd.ndc.gov.tw/Fore/News_detail/bf6d57a1-4b4c-489c-9fdc-f71f9f1bafed">費率及生效日說明</a>。費率公告日為10/21，生效日為2025-01-01。</li>
+    <li id="fn8"><span class="lv lvA">A</span>環境部，《碳費收費辦法》，2026-09-01修正，第3–6條等。<a href="https://oaout.moenv.gov.tw/law/LawContent.aspx?id=GL007914">收費辦法全文</a>。對象、期限、計算方式與高碳洩漏調整。</li>
+    <li id="fn9"><span class="lv lvA">A</span>環境部，《業務概況報告》，2026-11-18，PDF第8–9頁（內頁6–7）。<a href="https://service.moenv.gov.tw/File/Get/moenv/zh-tw/hBkchBjhFzzPyjg">11月業務報告</a>。採舊時程，未採預估減量數字。</li>
+    <li id="fn10"><span class="lv lvA">A</span>環境部，〈台德深度對談 台灣碳定價制度邁向下一階段！〉，2026-09-16，記錄9/15對談。<a href="https://enews.moenv.gov.tw/moenv-news/zh-tw/News/14120">德國專家對談紀錄</a>。專家建議標為觀點。</li>
+    <li id="fn11"><span class="lv lvC">C</span>中央社，〈首筆碳費近50億元　環團：年底前應公告提升費率〉，2026-06-03 16:02。<a href="https://www.cna.com.tw/news/ahel/202606030221.aspx">6月民間疑慮報導</a>。只短述行政與學習成本疑慮；未取得團體原始聲明，非12月回應。</li>
+    <li id="fn12"><span class="lv lvA">A</span>歐盟執委會，Development of EU ETS (2005–2020)，Phase 1 (2005–2007)段落，頁面未標發布日，2026-12-12取得。<a href="https://climate.ec.europa.eu/areas-action/carbon-markets/eu-emissions-trading-system-eu-ets/development-eu-ets-2005-2020_en">歐盟早期試行歷史</a>。過量核配與不可跨期使用的設計前例。</li>
+    <li id="fn13"><span class="lv lvA">A</span>歐盟執委會，EU ETS emissions cap，頁面標示更新2025-12-11。<a href="https://climate.ec.europa.eu/areas-action/carbon-markets/eu-emissions-trading-system-eu-ets/eu-ets-emissions-cap_en">歐盟總量設計</a>。範圍、共同總量與額度單位；現行係數另核對註15。</li>
+    <li id="fn14"><span class="lv lvA">A</span>歐盟執委會，Auctioning of allowances，2026-12-12取得。<a href="https://climate.ec.europa.eu/areas-action/carbon-markets/eu-emissions-trading-system-eu-ets/auctioning-allowances_en">歐盟拍賣制度</a>。至多57%限2021–2030一般額度。</li>
+    <li id="fn15"><span class="lv lvA">A</span>歐盟執委會，COM(2026)596碳市場年度報告，2026-11-09，PDF第15頁（內頁14）等。<a href="https://climate.ec.europa.eu/document/download/55aa1fb6-55a5-4ba7-b375-77ab6423980c_en?filename=com_2026_596_en.pdf">2026年度碳市場報告</a>。現行框架、係數與遵約，不將改革提案當作生效法。</li>
+    <li id="fn16"><span class="lv lvA">A</span>環境部，《自主減量計畫管理辦法》，2026-09-01修正，第9條。<a href="https://oaout.moenv.gov.tw/law/LawContent.aspx?id=GL007915">年度進度報告規定</a>。每年4/30前提交前一年度報告。</li>
+    <li id="fn17"><span class="lv lvA">A</span>中國生態環境部，2025、2026年度發電及2026年度鋼鐵、水泥、鋁冶煉配額總量和分配方案，2026年9月，PDF第1–3、13–14頁。<a href="https://www.mee.gov.cn/xxgk2018/xxgk/xxgk03/202609/W020260903551498752549.pdf">中國配額方案全文</a>。免費強度型分配、預分配與多退少補。</li>
+    <li id="fn18"><span class="lv lvC">C</span>鉅亨，〈碳交所ETS試行平台啟動……19家企業試行拍賣〉，2026-12-11 19:56，題名節錄，省略公司名。<a href="https://news.cnyes.com/news/id/6690983">平台啟動報導</a>。只用題名對照，核心事實採註1、2。</li>
+    <li id="fn19"><span class="lv lvC">C</span>新浪財經，〈歐盟成員國未能就碳市場改革達成共識〉（題名轉繁體），2026-12-12 08:29（台灣時間）。<a href="https://finance.sina.cn/7x24/2026-12-12/detail-inkcvpss5559511.d.html">歐盟改革短訊</a>。官方會議全文未能取得，僅按媒體等級使用。</li>
+    <li id="fn20"><span class="lv lvU">單方說法</span>顧問供稿，中央社財經訊息平台，〈COP31淨零新賽局……電氣化、AI、金融成轉型關鍵〉，2026-12-11 10:06:34，題名節錄，省略公司名。<a href="https://www.cna.com.tw/business/chinese/452655">COP31顧問觀察</a>。供稿來源為KPMG，非中央社獨立採訪，不作試行成效證據。</li>
+  </ol></div>
+  <p class="foot">官方未公告的參數保留未知；未來排定程序不當作已執行，政策期待不當作已實現成果。這頁是資訊整理，不是投資建議。</p>
+</section>
+
+</div>
+</body>
+</html>

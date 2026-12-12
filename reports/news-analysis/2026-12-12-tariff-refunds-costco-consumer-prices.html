@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>關稅退款回流</title>
+<style>
+:root{
+  --bg:#f5f6f8; --card:#ffffff; --ink:#1b2230; --muted:#5a6577; --line:#dfe3ea; --soft:#eef1f5;
+  --acc:#1a5fd0; --acc-bg:#e1ecfd;
+  --tw:#c2410c; --tw-bg:#fdecdb;
+  --ok:#14804a; --ok-bg:#dcf3e6;
+  --mid:#a86b00; --mid-bg:#fbefd4;
+  --bad:#c0392b; --bad-bg:#fbe3df;
+  --b-net:#1a5fd0; --b-add:#8fb3ef; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#1a5fd0; --s-new:#c2410c;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+    --acc:#86b4ff; --acc-bg:#172a4b;
+    --tw:#ffa06b; --tw-bg:#3e2815;
+    --ok:#4cc586; --ok-bg:#12341f;
+    --mid:#e8ab3c; --mid-bg:#3a2c0c;
+    --bad:#ff7b6e; --bad-bg:#3d1a16;
+    --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+    --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+  --acc:#86b4ff; --acc-bg:#172a4b;
+  --tw:#ffa06b; --tw-bg:#3e2815;
+  --ok:#4cc586; --ok-bg:#12341f;
+  --mid:#e8ab3c; --mid-bg:#3a2c0c;
+  --bad:#ff7b6e; --bad-bg:#3d1a16;
+  --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;overflow-wrap:anywhere}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 64px}
+h1,h2,h3,h4,p{margin:0}
+sup{font-size:.7em;line-height:0}
+sup a{color:var(--acc);text-decoration:none;padding:0 1px}
+sup a + a::before{content:",";color:var(--muted);padding-right:1px}
+.kicker{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.03em}
+h1{font-size:clamp(23px,3.3vw,33px);line-height:1.32;margin-top:4px}
+.trial{margin-top:12px;font-size:14px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
+.trial b{color:var(--ink)}
+.three{margin-top:16px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.three h2{font-size:17px}
+.three ol{margin:8px 0 0;padding-left:1.4em;display:grid;gap:8px;font-size:16px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:14px;align-items:center;font-size:13px;color:var(--muted)}
+.lv{display:inline-flex;align-items:center;font-size:12px;font-weight:700;border-radius:6px;padding:0 7px;line-height:1.7;white-space:nowrap}
+.lvA{color:var(--ok);background:var(--ok-bg)}
+.lvB{color:var(--acc);background:var(--acc-bg)}
+.lvC{color:var(--mid);background:var(--mid-bg)}
+.lvU{color:var(--tw);background:var(--tw-bg)}
+.rj{background:var(--mid-bg);border-radius:4px;padding:0 4px;font-size:.92em;white-space:nowrap}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.toc a{font-size:13.5px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:3px 11px}
+
+section{margin-top:42px}
+h2.sec{font-size:clamp(20px,2.4vw,24px);line-height:1.35}
+.take{margin-top:8px;font-size:16px;max-width:54em}
+.note{margin-top:10px;font-size:13.5px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+
+/* 進度 */
+.ladder{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.ladder li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 10px 12px;font-size:13px;line-height:1.5}
+.ladder li b{display:block;font-size:14.5px;line-height:1.35;margin-bottom:3px}
+.ladder li span{color:var(--muted)}
+.ladder li.done{border-top:5px solid var(--ok)}
+.ladder li.now{border:2px solid var(--tw);border-top-width:5px;background:var(--tw-bg)}
+.ladder li.now::before{content:"現在在這";position:absolute;top:-13px;left:8px;background:var(--tw);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:0 8px;line-height:1.8}
+.ladder li.next{border-top:5px dashed var(--line)}
+
+/* 稅率比較 */
+.rates{margin-top:16px;padding:14px 16px}
+.rr{display:grid;grid-template-columns:92px minmax(0,1fr) 128px;gap:10px;align-items:center;padding:4px 0}
+.rr .nm{font-size:14.5px;font-weight:700;text-align:right}
+.rr.tw .nm{color:var(--tw)}
+.rr .tr{position:relative;height:24px;background:var(--soft);border-radius:6px;overflow:hidden}
+.rr .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.rr .tr i.net{background:var(--b-net)}
+.rr .tr i.add{background:var(--b-add)}
+.rr .tr i.oth{background:var(--b-oth)}
+.rr.tw .tr{outline:2px solid var(--tw);outline-offset:1px}
+.rr .v{font-size:14px;line-height:1.35}
+.rr .v b{font-size:15.5px}
+.rr .v small{display:block;color:var(--muted);font-size:12px}
+.rkey{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13.5px}
+.rkey span{display:inline-flex;align-items:center;gap:6px}
+.rkey i{width:14px;height:12px;border-radius:3px;display:inline-block}
+
+/* 不疊加的算法 */
+.stk{margin-top:16px;padding:14px 16px;display:grid;gap:10px}
+.sr{display:grid;grid-template-columns:150px minmax(0,1fr) 58px;gap:10px;align-items:center}
+.sr .nm{font-size:14px;line-height:1.4;font-weight:700}
+.sr .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.sr .bar{display:flex;height:30px;border-radius:6px;overflow:hidden;background:var(--soft)}
+.sr .bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;min-width:0}
+.sr .bar .mfn{background:var(--s-mfn)}
+.sr .bar .old{background:var(--s-old)}
+.sr .bar .new{background:var(--s-new)}
+.sr .tot{font-size:18px;font-weight:800;text-align:right}
+
+/* 時間線 */
+.tl{list-style:none;margin:16px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:131px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl li{position:relative;display:grid;grid-template-columns:118px minmax(0,1fr);gap:28px;padding:6px 0}
+.tl li::before{content:"";position:absolute;left:126px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--muted)}
+.tl li.us::before{border-color:var(--acc);background:var(--acc)}
+.tl li.tw::before{border-color:var(--tw);background:var(--tw)}
+.tl li.fut::before{border-style:dashed;background:var(--card)}
+.tl li.big::before{width:16px;height:16px;left:124px;top:12px;border-color:var(--tw);background:var(--tw);box-shadow:0 0 0 4px var(--tw-bg)}
+.tl .d{font-size:14px;font-weight:700;text-align:right;line-height:1.5;padding-top:4px}
+.tl .d small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.tl .e{font-size:15px;line-height:1.6;padding-top:3px}
+.tl .e .lv{margin-left:6px;vertical-align:1px}
+
+/* 豁免三欄 */
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.gc{padding:14px 16px;border-top:5px solid var(--c)}
+.gc h3{font-size:16px;color:var(--c);line-height:1.4}
+.gc p.sub{font-size:13px;color:var(--muted);margin-top:2px}
+.gc ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.gc li{font-size:14px;line-height:1.55;padding-left:12px;border-left:3px solid var(--line)}
+.gc li small{color:var(--muted)}
+.gok{--c:var(--ok)} .g232{--c:var(--acc)} .gno{--c:var(--bad)}
+.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.cnt div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.cnt b{display:block;font-size:22px;line-height:1.2}
+.cnt span{font-size:13px;color:var(--muted)}
+
+/* 標題對原文 */
+.vs{display:grid;gap:10px;margin-top:16px}
+.vr{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+.vr .h{background:var(--soft);padding:12px 14px;font-size:15px;font-weight:700;line-height:1.5}
+.vr .h small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.vr .o{padding:12px 16px;font-size:14.5px;line-height:1.65}
+.vr .o small{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+.vr .o q{font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;color:var(--muted);quotes:"“" "”"}
+
+/* 官方說法 */
+.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.cc{padding:12px 16px}
+.cc .top{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.cc p{font-size:14.5px;line-height:1.65}
+.cc p.chk{font-size:13px;color:var(--muted);margin-top:6px}
+
+/* 接下來 */
+.nx{display:grid;gap:8px;margin-top:16px}
+.nr{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.nr .d{font-weight:700;font-size:14.5px}
+.nr .d.u{color:var(--muted)}
+.nr .t{font-size:14.5px;line-height:1.6}
+.miss{margin-top:16px;background:var(--soft);border:1px dashed var(--muted);border-radius:12px;padding:12px 16px}
+.miss h3{font-size:15.5px}
+.miss ul{margin:6px 0 0;padding-left:1.2em;font-size:14.5px;display:grid;gap:4px}
+
+/* 來源 */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.stat b{display:block;font-size:clamp(19px,5vw,23px);line-height:1.25;white-space:nowrap}
+.stat span{display:block;font-size:13px;color:var(--muted)}
+.fn{margin-top:16px;padding:12px 16px}
+.fn ol{margin:0;padding-left:1.8em;display:grid;gap:7px;font-size:13.5px;line-height:1.6}
+.fn li .lv{margin-right:4px}
+.fn a{color:var(--acc);word-break:break-all}
+.foot{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.7}
+
+/* 新增：先搞懂背景與 17 項產品舉例 */
+.subh{margin-top:22px;font-size:16.5px;line-height:1.4}
+.bg-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.bgc{padding:14px 16px;display:grid;gap:8px;align-content:start}
+.bgc h3{font-size:16px;line-height:1.4}
+.bgc p{font-size:14.5px;line-height:1.65}
+.bgc ul{margin:0;padding-left:1.2em;display:grid;gap:5px;font-size:14px;line-height:1.55}
+.myth{margin-top:14px;background:var(--tw-bg);border:1px solid var(--tw);border-radius:12px;padding:12px 16px;font-size:14.5px;line-height:1.65}
+.myth h3{font-size:15.5px;color:var(--tw);margin-bottom:4px}
+.myth ul{margin:4px 0 0;padding-left:1.25em;display:grid;gap:5px}
+
+.tbl-wrap{margin-top:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.ctbl,.ptbl{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.55}
+.ctbl{min-width:540px}
+.ptbl{min-width:760px}
+.ctbl th,.ctbl td,.ptbl th,.ptbl td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ctbl thead th,.ptbl thead th{background:var(--soft);font-size:13px;font-weight:700;white-space:nowrap}
+.ctbl tbody tr:last-child td,.ptbl tbody tr:last-child td{border-bottom:none}
+.ptbl th.num,.ptbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ptbl td.num b{font-size:14.5px}
+.ptbl tr.grp td{background:var(--soft);font-weight:700;font-size:13.5px;color:var(--ink);padding:7px 11px}
+.ptbl .code{display:block;font-size:12px;color:var(--muted);font-family:Consolas,"Cascadia Mono",monospace}
+.ptbl .subv{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
+.ptbl .hi{color:var(--tw)}
+.ptbl .ok{color:var(--ok)}
+.ptbl .bad{color:var(--bad)}
+
+.chain{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.chain li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;box-shadow:var(--shadow)}
+.chain li .step{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.chain li .num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;flex-shrink:0}
+.chain li.now-step{border:2px solid var(--tw);background:var(--tw-bg)}
+.chain li.now-step .num{background:var(--tw)}
+.chain li b{display:block;font-size:15px;line-height:1.4;margin-bottom:4px}
+.chain li .src{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:12px;color:var(--muted)}
+
+.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.gloss div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.6}
+.gloss b{display:block;font-size:14.5px;margin-bottom:2px}
+
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.fc{padding:12px 14px;border-top:4px solid var(--c)}
+.fc h3{font-size:15px;color:var(--c);line-height:1.35}
+.fc p{font-size:13.5px;line-height:1.6;margin-top:5px}
+.fc .eq{margin-top:6px;background:var(--soft);border-radius:8px;padding:6px 9px;font-size:13px;font-weight:700}
+.f-now{--c:var(--s-old)} .f-prop{--c:var(--tw)} .f-alt{--c:var(--bad)}
+
+.assume{margin-top:14px;background:var(--mid-bg);border:1px dashed var(--mid);border-radius:12px;padding:11px 15px;font-size:14px;line-height:1.65}
+.assume b{color:var(--ink)}
+
+.pchart{margin-top:16px;padding:14px 16px;display:grid;gap:14px}
+.pr{display:grid;grid-template-columns:168px minmax(0,1fr);gap:12px;align-items:center}
+.pr .pn{font-size:14px;font-weight:700;line-height:1.4}
+.pr .pn small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.pr .bars{display:grid;gap:5px}
+.pr .br{display:grid;grid-template-columns:56px minmax(0,1fr) 48px;gap:8px;align-items:center;font-size:12.5px}
+.pr .br .lb{color:var(--muted);text-align:right;white-space:nowrap}
+.pr .br .tr{height:16px;background:var(--soft);border-radius:5px;overflow:hidden;position:relative}
+.pr .br .tr i{display:block;height:100%;border-radius:5px}
+.pr .br .tr i.c-now{background:var(--s-old)}
+.pr .br .tr i.c-prop{background:var(--s-new)}
+.pr .br .tr i.c-alt{background:var(--bad)}
+.pr .br .tr i.c-zero{background:var(--ok);min-width:4px}
+.pr .br .val{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll-hint{font-size:12.5px;color:var(--muted);margin-top:12px}
+
+@media (max-width:900px){
+  .ladder{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}
+  .g3,.cnt,.bg-cards,.chain,.f3{grid-template-columns:minmax(0,1fr)}
+  .cl,.gloss{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .ladder{grid-template-columns:minmax(0,1fr);row-gap:14px}
+  .ladder li.now{margin-top:6px}
+  .rr{grid-template-columns:64px minmax(0,1fr) 96px;gap:8px}
+  .rr .nm{font-size:13.5px}
+  .rr .v{font-size:13px}
+  .sr{grid-template-columns:minmax(0,1fr) 52px;row-gap:4px}
+  .sr .nm{grid-column:1 / -1}
+  .pr{grid-template-columns:minmax(0,1fr);gap:6px}
+  .pr .br{grid-template-columns:50px minmax(0,1fr) 46px;gap:6px}
+  .tl::before{left:7px}
+  .tl li{grid-template-columns:minmax(0,1fr);gap:2px;padding:6px 0 6px 28px}
+  .tl li::before{left:2px}
+  .tl li.big::before{left:0}
+  .tl .d{text-align:left}
+  .vr{grid-template-columns:minmax(0,1fr)}
+  .nr{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+/* ===== 共用追加樣式（301 那篇沒有、之後每篇都用）。init_template.py 會把這個檔併進 template\head.html ===== */
+
+/* 長引文自己一行 */
+.qline{display:block;margin-top:6px;font-family:Consolas,"Cascadia Mono",monospace;font-size:12.5px;line-height:1.6;color:var(--muted);quotes:"\201c" "\201d"}
+
+/* --- v2 結構：首屏四問、跳轉按鈕、收合的來源等級／名詞速查／原文 --- */
+.four{margin-top:14px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.four h2{font-size:17px}
+.four dl{margin:8px 0 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 12px}
+.four dt{font-size:13.5px;font-weight:800;color:var(--acc);padding-top:1px}
+.four dd{margin:0;font-size:15.5px;line-height:1.65}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.jump a{flex:1 1 220px;display:block;text-decoration:none;font-size:14.5px;font-weight:700;color:var(--acc);background:var(--acc-bg);border:1px solid var(--acc);border-radius:10px;padding:9px 12px}
+.legend-pop,.gloss-pop{margin-top:12px;font-size:13.5px}
+.legend-pop summary,.gloss-pop summary{cursor:pointer;color:var(--acc);font-weight:700}
+.legend-pop>div,.legend-pop>ul,.gloss-pop>dl{margin:8px 0 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.legend-pop>div,.legend-pop>ul{display:grid;gap:6px;list-style:none}
+.gloss-pop dl{display:grid;gap:6px}
+.gloss-pop dt{font-weight:700}
+.gloss-pop dd{margin:0 0 4px;color:var(--muted)}
+.oq{margin:6px 0 2px;font-size:13px}
+.oq summary{cursor:pointer;color:var(--muted);font-weight:600}
+.oq q{display:block;margin-top:6px;padding:8px 12px;background:var(--soft);border-left:3px solid var(--acc);border-radius:6px;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.6;color:var(--ink);quotes:"\201c" "\201d"}
+
+/* --- v3 圖像元件（2026-12-01）。顏色語意固定：綠＝准或已確認、黃＝附條件或延後、紅＝駁回或沒准、灰＝不在權限或媒體說法、藍＝中性數字 --- */
+
+/* 1 首屏：三個大數字＋進度條 */
+.hero3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.hero3 div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow)}
+.hero3 b{display:block;font-size:clamp(19px,5.6vw,28px);line-height:1.2}
+.hero3 span{display:block;font-size:12.5px;color:var(--muted);line-height:1.45}
+.hero3 .ok b{color:var(--ok)} .hero3 .mid b{color:var(--mid)} .hero3 .bad b{color:var(--bad)} .hero3 .num b{color:var(--acc)}
+.steps{display:flex;gap:4px;margin:10px 0 0;padding:0;list-style:none}
+.steps li{flex:1 1 0;min-width:0;font-size:11.5px;line-height:1.35;text-align:center;padding:6px 3px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.steps li b{display:block;font-size:12.5px}
+.steps li.done{background:var(--ok-bg);color:var(--ok)}
+.steps li.now{background:var(--tw);color:var(--card)}
+
+/* 2 範圍帶：把一段範圍（高度、金額、稅率區間）照比例切成幾段 */
+.band{margin-top:14px;padding:16px 16px 14px}
+.band .rowlab{font-size:13px;font-weight:700;margin:10px 0 4px}
+.band .rowlab:first-child{margin-top:0}
+.band .track{position:relative;display:flex;height:30px;border-radius:7px;overflow:hidden;background:var(--soft)}
+.band .seg{height:100%}
+.seg.ok{background:var(--ok)} .seg.mid{background:var(--mid)} .seg.bad{background:var(--bad)} .seg.ask{background:var(--b-add)} .seg.num{background:var(--b-net)}
+.seg.no{background:repeating-linear-gradient(45deg,var(--b-oth) 0 6px,transparent 6px 12px)}
+.band .ticks{position:relative;height:34px;font-size:11.5px;color:var(--muted)}
+.band .ticks span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
+.band .ticks span.low{top:17px}
+.band .ticks span:first-child{transform:none}
+.band .ticks span:last-child{transform:translateX(-100%)}
+.keyl{display:grid;gap:5px;margin-top:10px;font-size:13.5px}
+.keyl span{display:flex;gap:8px;align-items:baseline}
+.keyl i{flex:0 0 14px;height:12px;border-radius:3px;display:inline-block;transform:translateY(1px)}
+
+/* 3 單位圖：一格代表固定數量，量級差很多時用（橫條會細到看不見） */
+.units{margin-top:14px;padding:14px 16px;display:grid;gap:12px}
+.urow{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:start}
+.urow .nm{font-size:13.5px;font-weight:700;line-height:1.4}
+.urow .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:2px;max-width:560px}
+.cells i{aspect-ratio:1;border-radius:2px;background:var(--b-net)}
+.cells.plan i{background:var(--b-add)}
+.cells.real i{background:var(--b-oth)}
+.cells i.half{background:linear-gradient(90deg,var(--b-net) 50%,var(--soft) 50%)}
+.cells.plan i.half{background:linear-gradient(90deg,var(--b-add) 50%,var(--soft) 50%)}
+.cells.real i.half{background:linear-gradient(90deg,var(--b-oth) 50%,var(--soft) 50%)}
+
+/* 4 階梯圖＋時間尺：幾個期限各要做到多少、彼此隔多久 */
+.ms{margin-top:14px;padding:16px}
+.ms .bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;align-items:end;height:150px;border-bottom:2px solid var(--line)}
+.ms .bars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.ms .bars b{font-size:14px;margin-bottom:3px}
+.ms .bars i{display:block;background:var(--b-net);border-radius:6px 6px 0 0;min-height:4px}
+.ms .lab{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;text-align:center;font-size:12.5px;margin-top:6px}
+.ms .lab small{display:block;color:var(--muted);font-size:11.5px}
+.ruler{display:flex;margin-top:14px;font-size:11.5px;color:var(--muted);text-align:center}
+.ruler span{border-top:4px solid var(--b-add);padding-top:4px;min-width:0}
+.ruler span.wait{border-top-color:var(--mid)}
+
+/* 5 裁決列：一列一個爭點，中間的色塊是結果 */
+.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)} .chip.mid{background:var(--mid-bg);color:var(--mid)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)} .chip.out{background:var(--soft);color:var(--muted)}
+.rul{display:grid;gap:8px;margin-top:14px}
+.rul .r{display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(0,1.6fr);gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.rul .r .chip{justify-self:start}
+.rul .issue{font-size:14.5px;font-weight:700;line-height:1.4}
+.rul .issue small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.rul .why{font-size:13.5px;line-height:1.5;color:var(--muted)}
+
+/* 6 來源強度條：這篇有多少靠官方原文 */
+.srcbar{margin-top:14px;padding:14px 16px}
+.srcbar .track{display:flex;height:26px;border-radius:7px;overflow:hidden}
+.srcbar .track i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:var(--card);min-width:0;white-space:nowrap;overflow:hidden}
+.srcbar .track i.a{background:var(--ok)} .srcbar .track i.b{background:var(--acc)} .srcbar .track i.u{background:var(--tw)} .srcbar .track i.c{background:var(--mid)}
+
+@media (max-width:640px){
+  .four dl{grid-template-columns:minmax(0,1fr);gap:2px}
+  .four dd{margin-bottom:8px}
+  .hero3{grid-template-columns:minmax(0,1fr)}
+  .hero3 div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center}
+  .hero3 b{font-size:20px;line-height:1.25}
+  .steps li{font-size:10.5px}
+  .steps li b{font-size:11.5px}
+  .urow{grid-template-columns:minmax(0,1fr);gap:4px}
+  .rul .r{grid-template-columns:minmax(0,1fr);gap:4px}
+}
+
+/* 相關議題（2026-12-06）：文末延伸問題，像 Perplexity；related.md 由 assemble_page.py 放進第 6 節最後 */
+.related{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 4px;box-shadow:var(--shadow)}
+.related h3{font-size:15.5px;margin:0}
+.related h3 small{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:2px}
+.related ol{list-style:none;margin:8px 0 0;padding:0}
+.related li{position:relative;border-top:1px solid var(--line);padding:9px 56px 9px 0}
+.related li::after{content:"\5F85\89E3\6790";position:absolute;right:0;top:11px;font-size:11.5px;line-height:1.4;padding:1px 6px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.related li.done::after{content:"\2192";background:none;font-size:16px;top:8px;font-weight:700;color:var(--tw)}
+.related .rq{display:block;font-weight:600;line-height:1.5}
+.related .rw{display:block;font-size:13px;line-height:1.5;color:var(--muted);margin-top:2px}
+.related li.done a{display:block;color:inherit;text-decoration:none}
+.related li.done .rq{color:var(--tw)}
+/* 本篇追加 */
+/* 全文使用既有元件，無新增樣式。 */
+.backlink{margin:0 0 8px;font-size:14px}.backlink a{color:var(--acc);text-decoration:none}.backlink a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="backlink"><a href="../../category.html?cat=news-analysis">← 新聞解析</a></p>
+  <p class="kicker">新聞解析｜資料截至 2026-12-12 10:25（台灣時間）</p>
+  <h1>好市多退款降價為何值得注意：成本回流已看見，物價轉向仍待驗證</h1>
+  <div class="hero3" role="img" aria-label="三個重點：好市多第1季退款扣部分回饋後，每股稀釋盈餘淨增加0.26美元；截至11月24日，海關核定送財政部撥付1,309.4億美元，含利息；11月居家食品季調月增0.6%">
+    <div class="num"><b>0.26 美元</b><span>第1季退款扣部分回饋後<br>每股稀釋盈餘淨增加額<sup><a href="#fn1">1</a></sup></span></div>
+    <div class="num"><b>1,309.4 億</b><span>美元，含利息；截至11/24<br>海關核定送財政部撥付<sup><a href="#fn5">5</a></sup></span></div>
+    <div class="num"><b>0.6%</b><span>11月居家食品<br>季節調整後月增率<sup><a href="#fn8">8</a></sup></span></div>
+  </div>
+  <ol class="steps" aria-label="2026年進度：2月20日最高法院判決；3至4月建置退款程序；4月20日CAPE上線；9月24日已披露回饋；12月10日披露本季降價，現在；2027年3月4日美西時間第2季法說，尚未發生">
+    <li class="done"><b>法院判決</b>2/20<sup><a href="#fn9">9</a></sup></li>
+    <li class="done"><b>程序建置</b>3～4月<sup><a href="#fn10">10</a></sup></li>
+    <li class="done"><b>CAPE上線</b>4/20<sup><a href="#fn5">5</a></sup></li>
+    <li class="done"><b>已有回饋</b>9/24<sup><a href="#fn3">3</a></sup></li>
+    <li class="now"><b>披露降價</b>12/10<sup><a href="#fn2">2</a></sup></li>
+    <li><b>Q2驗證</b>2027/3/4 美西<sup><a href="#fn15">15</a></sup></li>
+  </ol>
+  <div class="four">
+    <h2>先看結論</h2>
+    <dl>
+      <dt>之前已經知道的</dt><dd>9/24財報已披露部分會員價格回饋，退款淨增加每股盈餘0.15美元，並稱為非經常性。<sup><a href="#fn3">3</a></sup></dd>
+      <dt>這次新增的</dt><dd>12/10簡報列出實際舊價、新價；管理層另稱預期Q2是最後影響季，細節來自第三方逐字稿。<span class="lv lvC">C 法說文字</span><sup><a href="#fn2">2</a><a href="#fn4">4</a></sup></dd>
+      <dt>還沒定的</dt><dd>截至12/12，精確回饋總額、台灣適用清單，以及全體退款實際入銀行帳戶的總額，仍無可確認數字。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn5">5</a></sup></dd>
+      <dt>下一個驗證點</dt><dd>1/13台灣時間的12月CPI檢驗範圍；3/4美西時間的Q2法說檢驗退款及回饋是否收尾。<sup><a href="#fn8">8</a><a href="#fn15">15</a></sup></dd>
+    </dl>
+  </div>
+  <nav class="jump"><a href="#s1">看哪些商品真的降價 ↓</a><a href="#s2">拆開4.89億與最後影響季 ↓</a><a href="#s5">看台灣能確認什麼 ↓</a></nav>
+  <nav class="toc"><a href="#s1">原文與價格</a><a href="#s2">標題與限定</a><a href="#s3">規模與時間線</a><a href="#s4">各方與法律</a><a href="#s5">台灣範圍</a><a href="#s6">後續驗證</a></nav>
+  <details class="legend-pop"><summary>ⓘ 來源等級說明</summary><ul>
+    <li><span class="lv lvA">A</span>當事機關或公司原文；官方內容的保存副本另註明。</li>
+    <li><span class="lv lvB">B</span>兩個以上獨立來源一致。</li>
+    <li><span class="lv lvC">C</span>單一媒體或事務所；本文法說文字屬此級。</li>
+    <li><span class="lv lvU">單方說法</span>當事人的主張或展望，不等於已實現。</li>
+    <li><span class="rj">研究者推算</span>本文依原始數字換算，算式另行說明。</li>
+  </ul></details>
+</header>
+
+<section id="s1">
+  <h2 class="sec">1　退款已轉成價格回饋，4.89億卻不是已降價總額</h2>
+  <p class="take">好市多12/10正式財報確認，FY2027第1季收到IEEPA（《國際緊急經濟權力法》）關稅退款，扣除部分會員價格回饋後，每股稀釋盈餘仍淨增加0.26美元。同期官方簡報列出商品前後價，讓成本回流到售價有了可核對的案例。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></p>
+  <h3 class="subh">官方簡報列出的四項前後價</h3>
+  <div class="card pchart" role="img" aria-label="美元價格：夏威夷豆15.69降至13.99，降10.83%；有機蜂蜜3入每瓶24盎司19.69降至17.79，降9.65%；有機特級初榨橄欖油16.89降至15.59，降7.70%；帕瑪森起司絲19.99降至17.99，降10.01%。降幅為研究者推算，每組舊價為滿長">
+    <div class="pr"><div class="pn">KS 夏威夷豆<small>降幅10.83%｜研究者推算</small></div><div class="bars">
+      <div class="br"><span class="lb">舊價</span><div class="tr"><i style="width:100%;background:var(--b-oth)"></i></div><span class="val">15.69</span></div>
+      <div class="br"><span class="lb">新價</span><div class="tr"><i class="c-now" style="width:89.17%"></i></div><span class="val">13.99</span></div>
+    </div></div>
+    <div class="pr"><div class="pn">KS 有機蜂蜜<small>3入、每瓶24盎司<br>降幅9.65%｜研究者推算</small></div><div class="bars">
+      <div class="br"><span class="lb">舊價</span><div class="tr"><i style="width:100%;background:var(--b-oth)"></i></div><span class="val">19.69</span></div>
+      <div class="br"><span class="lb">新價</span><div class="tr"><i class="c-now" style="width:90.35%"></i></div><span class="val">17.79</span></div>
+    </div></div>
+    <div class="pr"><div class="pn">KS 有機特級初榨橄欖油<small>降幅7.70%｜研究者推算</small></div><div class="bars">
+      <div class="br"><span class="lb">舊價</span><div class="tr"><i style="width:100%;background:var(--b-oth)"></i></div><span class="val">16.89</span></div>
+      <div class="br"><span class="lb">新價</span><div class="tr"><i class="c-now" style="width:92.30%"></i></div><span class="val">15.59</span></div>
+    </div></div>
+    <div class="pr"><div class="pn">KS 帕瑪森起司絲<small>降幅10.01%｜研究者推算</small></div><div class="bars">
+      <div class="br"><span class="lb">舊價</span><div class="tr"><i style="width:100%;background:var(--b-oth)"></i></div><span class="val">19.99</span></div>
+      <div class="br"><span class="lb">新價</span><div class="tr"><i class="c-now" style="width:89.99%"></i></div><span class="val">17.99</span></div>
+    </div></div>
+    <div class="rkey"><span><i style="background:var(--b-oth)"></i>舊價</span><span><i style="background:var(--b-net)"></i>新價（美元）</span></div>
+  </div>
+  <p class="note">每組舊價設為100%，新條寬＝新價÷舊價；降幅＝（舊價−新價）÷舊價。四項不加總，百分比四捨五入至小數第2位。<span class="rj">研究者推算</span> 價格取自公司補充簡報第9頁；簡報未逐項標示適用國別、期間，也未把每項折扣配對到某筆退款。<sup><a href="#fn2">2</a></sup></p>
+  <p class="take">因此，官方文件支持的是「已有部分回饋，也有實際降價」，不能據此算出退款在公司與會員間的精確分配。0.26美元是扣除部分回饋後的會計淨效益，既不是每件商品便宜多少，也不是收到的退款本金。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></p>
+  <details class="oq"><summary>原文：12/10財報，淨利段落的退款說明</summary><q>Additionally, we had a benefit of $0.26 per diluted share from IEEPA tariff refunds received in the quarter, less partial investment of those refunds in increased member values.</q></details>
+  <h3 class="subh">收到多少、已回饋多少，是兩個問題</h3>
+  <p class="take">據第三方逐字稿所記，財務長Gary Millerchip表示，第1季收到3.05億美元，累計收到4.89億美元，超過公司預期IEEPA退款總額的90%。官方文字逐字稿本次未找到，以下收款拆分均限C級。<span class="lv lvC">C</span><sup><a href="#fn4">4</a></sup></p>
+  <div class="tbl-wrap"><table class="ctbl"><thead><tr><th>數字</th><th>代表什麼</th><th>不能怎麼用</th></tr></thead><tbody>
+    <tr><td>3.05億美元</td><td>第1季收款＝2.89億本金＋1,600萬利息。<span class="lv lvC">C</span><sup><a href="#fn4">4</a></sup></td><td>不能視為純本金或全部已給會員。</td></tr>
+    <tr><td>4.89億美元</td><td>截至12/10法說的累計收款，包含上述當季款項。<span class="lv lvC">C</span><sup><a href="#fn4">4</a></sup></td><td>不能與3.05億相加，也不是降價總額。</td></tr>
+    <tr><td>每股0.26美元</td><td>當季退款扣部分回饋後的稀釋盈餘淨增加額。<span class="lv lvA">A</span><sup><a href="#fn1">1</a></sup></td><td>不能拿來與收款金額相加，或反推精確回饋額。</td></tr>
+    <tr><td>價格回饋總額</td><td>公司未披露精確金額。<sup><a href="#fn1">1</a><a href="#fn4">4</a></sup></td><td>不能把「逾90%」反推成精確應收款，再推算折扣。</td></tr>
+  </tbody></table></div>
+  <p class="note">更廣的品項清單也來自第三方文字：據其所記，執行長Ron Vachris表示，降價包括肋眼牛排、衛生紙、牛肉條、楓糖漿、整豆咖啡、膠原蛋白、聖誕樹及嬰兒濕紙巾。這是公司發言紀錄，沒有獨立收據樣本可確認各地實售範圍。<span class="lv lvC">C</span><sup><a href="#fn4">4</a></sup></p>
+  <details class="gloss-pop"><summary>名詞速查</summary><dl>
+    <dt>IEEPA</dt><dd>《國際緊急經濟權力法》。本案退的是以這部法律課徵的關稅；最高法院已判它不授權總統課關稅。<sup><a href="#fn9">9</a></sup></dd>
+    <dt>IOR（登記進口商）</dt><dd>報單上的進口主體；CAPE申報限該IOR或原代為申報的授權報關業者。<sup><a href="#fn12">12</a></sup></dd>
+    <dt>結算／重新結算</dt><dd>海關確認一筆報單最後應繳多少稅，或重新確認該稅額；超額預繳款及利息依此退款。<sup><a href="#fn11">11</a></sup></dd>
+    <dt>CAPE</dt><dd>海關在ACE通關系統內建置的集中申報與處理功能，可合併處理符合條件的IEEPA退款及利息。<sup><a href="#fn12">12</a></sup></dd>
+    <dt>EPS淨影響</dt><dd>每股盈餘受退款及部分價格回饋合計影響的結果，與收到現金的總額不同。<sup><a href="#fn1">1</a></sup></dd>
+    <dt>季調月增率</dt><dd>排除可辨識季節因素後，與上月相比的價格變化；不要與未季調年增率混成同一條趨勢。<sup><a href="#fn8">8</a></sup></dd>
+  </dl></details>
+</section>
+
+<section id="s2">
+  <h2 class="sec">2　最後影響季，不等於最後獲利受惠季</h2>
+  <p class="take">判讀收尾訊號，必須同時保留「預期」「財報影響」與「淨負面」。據第三方逐字稿所記，財務長在12/10表示，管理層預期Q2新收退款減少，但會投入更多前兩季款項降價，所以退款及相關回饋對Q2財報的淨影響偏負面；並預期Q2為最後影響季。<span class="lv lvC">C</span><span class="lv lvU">管理層展望</span><sup><a href="#fn4">4</a></sup></p>
+  <div class="vs">
+    <div class="vr"><div class="h">讀成12月才開始回饋<small>常見時間誤讀</small></div><div class="o"><b>9/24已披露。</b>上季財報已列會員回饋與非經常性淨效益。12月的新增資訊是實際價格案例及管理層的收尾描述。<sup><a href="#fn3">3</a><a href="#fn2">2</a><a href="#fn4">4</a></sup></div></div>
+    <div class="vr"><div class="h">好市多拿4.89億美元關稅退款降肋眼牛排、咖啡售價<small>鉅亨12/11標題前段<sup><a href="#fn16">16</a></sup></small></div><div class="o"><b>4.89億是累計收款。</b>價格回饋精確總額未披露，不能把標題中的金額全算成消費者已得到的折扣。收款細節限C級。<sup><a href="#fn1">1</a><a href="#fn4">4</a></sup></div></div>
+    <div class="vr"><div class="h">讀成下季最後受惠<small>把影響誤讀成正貢獻</small></div><div class="o"><b>同段明說預期Q2淨負面。</b>所謂最後一季，指退款及相關價格回饋對財報的預期影響；不是確定最後一次收款，也不是最後一次正面獲利貢獻。<span class="lv lvC">C</span><sup><a href="#fn4">4</a></sup></div></div>
+    <div class="vr"><div class="h">讀成CBP已退1,309.4億美元<small>把轉付誤讀成全體到帳</small></div><div class="o"><b>截至11/24核定並送財政部撥付，且含利息。</b>美國海關及邊境保護局（CBP）說款項持續撥付，沒有公布全體成功入銀行帳戶的總額。<sup><a href="#fn5">5</a></sup></div></div>
+  </div>
+  <p class="note">退款帶來的當季淨效益結束，與先前已降低的售價是否維持，是兩個觀察問題。管理層的損益展望不能單獨證明所有售價將回升，也不能證明每季還會新增相同幅度的折扣。<sup><a href="#fn1">1</a><a href="#fn3">3</a><a href="#fn4">4</a></sup></p>
+</section>
+
+<section id="s3">
+  <h2 class="sec">3　處理量增加、回饋跨兩季，仍不足以證明全國降價</h2>
+  <p class="take">過去對照顯示兩條已發生的變化：海關核定轉付額持續增加，好市多也連續兩季披露退款與會員回饋。但全國居家食品及家用品分類的最近月增率仍為正，不能把一家公司折扣當成全美物價方向。<sup><a href="#fn5">5</a><a href="#fn6">6</a><a href="#fn7">7</a><a href="#fn1">1</a><a href="#fn3">3</a><a href="#fn8">8</a></sup></p>
+  <h3 class="subh">海關核定送財政部撥付：三個累計快照</h3>
+  <div class="card rates" role="img" aria-label="2026年CBP核定送財政部撥付的累計額，本金加利息：10月23日1,277億美元，11月5日1,284億，11月24日1,309.4億。從零起算，以1,309.4億為滿長，並非全體銀行入帳統計">
+    <div class="rr"><div class="nm">10/23</div><div class="tr"><i class="net" style="width:97.53%"></i></div><div class="v"><b>1,277億</b><small>美元，含利息</small></div></div>
+    <div class="rr"><div class="nm">11/5</div><div class="tr"><i class="net" style="width:98.06%"></i></div><div class="v"><b>1,284億</b><small>美元，含利息</small></div></div>
+    <div class="rr"><div class="nm">11/24</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>1,309.4億</b><small>美元，含利息</small></div></div>
+  </div>
+  <p class="note">寬度＝各期金額÷1,309.4億，最大值為100%，零點相同。<span class="rj">研究者推算</span> 三筆是不同截止日的累計額，不能相加；日期均為美東時間，分別見10/26、11/10、12/1提出的聲明第5段。這是核定轉財政部額，尚非全體銀行入帳額。<sup><a href="#fn6">6</a><a href="#fn7">7</a><a href="#fn5">5</a></sup></p>
+  <p class="take">11/24受理處理的潛在及已核定退款共1,387.3億美元，是另一個口徑；同日仍有17,619筆、約6.47億美元因缺少ACH電子轉帳資料，未轉送財政部。本文不把受理額畫成已付與未付的精確分配。<sup><a href="#fn5">5</a></sup></p>
+  <h3 class="subh">兩季都有回饋後的每股淨效益</h3>
+  <div class="card rates" role="img" aria-label="退款扣部分會員回饋後的每股稀釋盈餘淨效益：FY2026第4季0.15美元，涵蓋16週，截至8月30日；FY2027第1季0.26美元，涵蓋12週，截至11月22日。期間不同，不計成長率">
+    <div class="rr"><div class="nm">FY26 Q4</div><div class="tr"><i class="net" style="width:57.69%"></i></div><div class="v"><b>0.15美元</b><small>16週｜截至8/30</small></div></div>
+    <div class="rr"><div class="nm">FY27 Q1</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>0.26美元</b><small>12週｜截至11/22</small></div></div>
+  </div>
+  <p class="note">寬度＝各季每股淨效益÷0.26美元。<span class="rj">研究者推算</span> Q4為16週、Q1為12週，沒有計算可比成長率；兩者都已扣除部分會員回饋。Q4官方稱為<q>non-recurring benefit</q>，是不能把這筆效果當作持續性來源的直接提醒。<sup><a href="#fn3">3</a><a href="#fn1">1</a></sup></p>
+  <p class="note">Q2只保留管理層預期淨負面、預期最後影響季的文字；公司未提供可填入圖中的負值金額。<span class="lv lvC">C</span><sup><a href="#fn4">4</a></sup></p>
+  <h3 class="subh">同類物價對照：局部折扣與分類上漲並存</h3>
+  <div class="tbl-wrap" role="img" aria-label="全美城市平均季調月增率，按9月至11月：食品0.0%、0.5%、0.5%；居家食品負0.1%、0.4%、0.6%；家居設備與用品負0.2%、0.7%、0.9%。負號表示較上月下跌">
+    <table class="ptbl"><thead><tr><th>分類／季調月增率</th><th class="num">2026年11月</th><th class="num">10月</th><th class="num">9月</th></tr></thead><tbody>
+      <tr><td>食品</td><td class="num">0.5%</td><td class="num">0.5%</td><td class="num">0.0%</td></tr>
+      <tr><td>居家食品</td><td class="num">0.6%</td><td class="num">0.4%</td><td class="num">−0.1%</td></tr>
+      <tr><td>家居設備與用品（原表註8）</td><td class="num">0.9%</td><td class="num">0.7%</td><td class="num">−0.2%</td></tr>
+    </tbody></table>
+  </div>
+  <p class="note">取BLS全美城市平均CPI-U的Table A及Table 2，採數字表保留負號，不將負數畫成正長條。Table 2註8表示指數基期為2009年12月＝100；原表註1是未季調項目，本文未把那些項目混入這張季調表。此處不與未季調年增率合併比較。<sup><a href="#fn8">8</a></sup></p>
+  <p class="take">較廣的「家居設備與家務營運」（household furnishings and operations）11月月增0.7%，10月為0.2%；上表較窄的「家居設備與用品」（household furnishings and supplies）11月則為0.9%，兩者不能接成同一序列。<sup><a href="#fn8">8</a></sup></p>
+  <p class="take">全體CPI在11月季調月減0.1%，主要由汽油下跌帶動；排除食品與能源後仍月增0.2%。所以既不能說所有價格都上漲，也不能把總指數下跌歸因好市多退款；這份統計沒有估計該公司折扣的貢獻。<sup><a href="#fn8">8</a></sup></p>
+  <h3 class="subh">從判決、系統建置，到兩季回饋的時間線</h3>
+  <ol class="tl">
+    <li class="us"><div class="d">2026-02-20</div><div class="e">最高法院判決：IEEPA不授權總統課關稅。<sup><a href="#fn9">9</a></sup></div></li>
+    <li class="us"><div class="d">03-04～03-06<small>美國文件日期</small></div><div class="e">國際貿易法院（CIT）下令不計IEEPA稅額結算／重結，3/5修正範圍，3/6暫緩立即履行以便建置自動化工具。<sup><a href="#fn10">10</a></sup></div></li>
+    <li class="us"><div class="d">04-07～04-08</div><div class="e">Euro-Notions案接替Atmus案成為退款程序測試案，相關程序持續由CIT監督。<sup><a href="#fn10">10</a></sup></div></li>
+    <li class="us"><div class="d">04-20 07:11<small>美東夏令時間</small></div><div class="e">CAPE第1階段供進口商與報關業者使用；法院判決日與系統上線日不同，更不等於所有人同日收款。<sup><a href="#fn5">5</a><a href="#fn9">9</a></sup></div></li>
+    <li class="us"><div class="d">06-29 05:00<small>美東時間</small></div><div class="e">擴及已標記對帳、但尚未提出Type 09對帳報單的情形。<sup><a href="#fn5">5</a></sup></div></li>
+    <li class="us"><div class="d">09-24</div><div class="e">好市多上季公告已列部分會員回饋，退款每股淨效益0.15美元。<sup><a href="#fn3">3</a></sup></div></li>
+    <li class="us"><div class="d">10-06 05:10<small>美東時間</small></div><div class="e">CAPE第3階段上線，涵蓋法院已命令重結的原告最終結算報單。<sup><a href="#fn5">5</a></sup></div></li>
+    <li class="us"><div class="d">10-23／11-05<small>美東時間快照</small></div><div class="e">核定送財政部撥付累計額先後達1,277億、1,284億美元，均含利息。<sup><a href="#fn6">6</a><a href="#fn7">7</a></sup></div></li>
+    <li class="us"><div class="d">11-24 12:00<small>美東時間快照</small></div><div class="e">同口徑達1,309.4億美元；這份進度於12/1向法院提出。<sup><a href="#fn5">5</a></sup></div></li>
+    <li class="us"><div class="d">12-08</div><div class="e">lululemon公布第3季補充說明，列出退款及利息進入損益的處理。<sup><a href="#fn13">13</a></sup></div></li>
+    <li class="us"><div class="d">12-10 08:30<small>美東標準時間</small></div><div class="e">BLS公布11月CPI；居家食品月增0.6%。<sup><a href="#fn8">8</a></sup></div></li>
+    <li class="big"><div class="d">12-10<small>法說14:00美西</small></div><div class="e">好市多公告Q1財報與補充簡報；法說收款及收尾細節採第三方文字、限C級。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn4">4</a></sup></div></li>
+    <li class="fut"><div class="d">2027-01～03月</div><div class="e">官方已排定銷售公告、12月CPI與Q2法說，均尚未發生；各自時間及檢核條件見<a href="#s6">第6節</a>。<sup><a href="#fn14">14</a><a href="#fn8">8</a><a href="#fn15">15</a></sup></div></li>
+  </ol>
+  <p class="note">程序與公司公告採原文件日期；跨時區的未來行程另列台灣時間。CBP後續公開申報日期未定，沒有另編下一個截止日。<sup><a href="#fn5">5</a></sup></p>
+</section>
+
+<section id="s4">
+  <h2 class="sec">4　法院退的是進口稅，零售回饋還有另一層分配</h2>
+  <p class="take">法律鏈可用3句話讀懂：2/20最高法院判IEEPA不授權課關稅；CIT命令與海關結算／重新結算把退款落實到報單；19 U.S.C. §1505(b)規定退還超額預繳款及利息。這些步驟處理進口端的稅，不是直接向所有消費者發現金。<sup><a href="#fn9">9</a><a href="#fn10">10</a><a href="#fn11">11</a><a href="#fn12">12</a></sup></p>
+  <div class="cl">
+    <div class="card cc"><div class="top"><b>好市多正式財報</b><span class="lv lvA">A</span></div><p>公司確認退款扣部分回饋後仍有當季淨效益；簡報提供實際前後價。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></p><p class="chk">核對：能確認回饋發生，不能得出精確回饋總額；上季已明稱非經常性。<sup><a href="#fn3">3</a></sup></p></div>
+    <div class="card cc"><div class="top"><b>執行長與財務長法說</b><span class="lv lvC">C</span><span class="lv lvU">公司說法／展望</span></div><p>據第三方逐字稿所記，執行長表示持續用退款降價；財務長表示已收逾預期總額90%，並提出Q2淨負面及最後影響季的預期。<sup><a href="#fn4">4</a></sup></p><p class="chk">核對：官方文字未找到，不能因有官方重播就把第三方文字升為A級；逾九成也是公司口徑。<sup><a href="#fn4">4</a></sup></p></div>
+    <div class="card cc"><div class="top"><b>美國最高法院</b><span class="lv lvA">A</span></div><p>判決摘要的結論是：<q>IEEPA does not authorize the President to impose tariffs.</q><sup><a href="#fn9">9</a></sup></p><p class="chk">核對：這是關稅授權的判斷；後續退款操作另見CIT命令與CBP程序。<sup><a href="#fn10">10</a><a href="#fn12">12</a></sup></p></div>
+    <div class="card cc"><div class="top"><b>CBP與國際貿易法院</b><span class="lv lvA">A</span></div><p>CAPE由登記進口商或原授權報關業者申報，依結算／重結結果處理；第3階段另涉及法院命令及原告資格。<sup><a href="#fn12">12</a><a href="#fn5">5</a></sup></p><p class="chk">核對：核定轉付與銀行入帳不同，法定付款時鐘與系統受理時鐘也不同，見下表。<sup><a href="#fn5">5</a><a href="#fn11">11</a><a href="#fn12">12</a></sup></p></div>
+    <div class="card cc"><div class="top"><b>BLS價格統計</b><span class="lv lvA">A 原文保存副本</span></div><p>全國食品與家居分類仍有上漲，與個別商品降價並存。<sup><a href="#fn8">8</a></sup></p><p class="chk">核對：這提供範圍限制，沒有單獨估計好市多退款對CPI的因果效果；本文採Wayback的官方原頁副本。<sup><a href="#fn8">8</a></sup></p></div>
+    <div class="card cc"><div class="top"><b>對照零售商lululemon</b><span class="lv lvA">A</span></div><p>第3季收到8,550萬美元IEEPA退款及380萬美元利息，分別減少銷貨成本、增加其他收益；合計增加每股稀釋盈餘0.56美元。<sup><a href="#fn13">13</a></sup></p><p class="chk">核對：可確認另一家公司收到退款；該披露未確認等額降價，也不能反推它完全沒有回饋。<sup><a href="#fn13">13</a></sup></p></div>
+  </div>
+  <h3 class="subh">同樣談天數，起算點不同</h3>
+  <div class="tbl-wrap"><table class="ctbl"><thead><tr><th>程序</th><th>起算與條件</th><th>讀者要保留的限制</th></tr></thead><tbody>
+    <tr><td>法典付款時限</td><td>§1505(b)：結算或重新結算後30天內付還超額預繳款及利息。<sup><a href="#fn11">11</a></sup></td><td>不是送出申請後30天保證到帳。</td></tr>
+    <tr><td>CBP一般作業說明</td><td>CAPE申報接受後，通常60至90天發出有效退款。<sup><a href="#fn12">12</a></sup></td><td>法遵疑慮須進一步審查者例外；部分報單仍待結算。</td></tr>
+    <tr><td>操作頁的重結條件</td><td>接受前80天內已結算報單，為法定90天自行重結期間預留處理時間。<sup><a href="#fn12">12</a></sup></td><td>80天、90天不是同一個收款期限；其他情形須另核資格。</td></tr>
+  </tbody></table></div>
+  <p class="take">操作頁主摘要只列CAPE第1、2階段，但後出的12/1宣誓聲明明載第3階段已於10/6上線。本文採該聲明說明後續進展；它仍限定法院命令重結的原告報單，不能擴寫成所有最終結算案件都已適用。另有已提出Type 09對帳及退稅申請報單等類別，合計逾38萬筆、約50億美元IEEPA稅款，仍在後續功能規劃中。<sup><a href="#fn12">12</a><a href="#fn5">5</a></sup></p>
+  <p class="note">退款範圍也有限：CBP明示，反傾銷／平衡稅與232關稅等其餘稅費仍照常保留及徵收；IEEPA退款不等於其他關稅一併消失。<sup><a href="#fn10">10</a></sup></p>
+</section>
+
+<section id="s5">
+  <h2 class="sec">5　台灣能確認報關條件與品類，不能確認同步降價</h2>
+  <p class="take">美國進口端要核對的是IOR身分、報單結算日期與退款程序。商品來自台灣，不代表台灣出口商就是政府退款對象；官方文件也沒有依台灣產業公布退款額。<sup><a href="#fn12">12</a><a href="#fn5">5</a></sup></p>
+  <div class="tbl-wrap"><table class="ctbl"><thead><tr><th>台灣讀者的問題</th><th>目前能確認的範圍</th></tr></thead><tbody>
+    <tr><td>涉及哪些供應品類？</td><td>本案商品可歸入食品、咖啡加工、紙製品與家用品等類別。這是依商品整理的觀察範圍，並非官方台灣受款產業名單。<span class="rj">研究者整理</span><sup><a href="#fn2">2</a><a href="#fn4">4</a></sup></td></tr>
+    <tr><td>台灣賣場是否一起降？</td><td>公司公告有台灣14家賣場，但沒有台灣退款或降價清單；補充簡報的美元價也未逐項標示國別，不能當成台灣售價。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></td></tr>
+    <tr><td>對美出口是否全面少繳稅？</td><td>只能就IEEPA退款條件逐筆核對；232、反傾銷／平衡稅等仍需分開處理。<sup><a href="#fn10">10</a></sup></td></tr>
+  </tbody></table></div>
+  <p class="note">本文沒有台灣供應商的訂單、毛利或售價資料，無法確認美國採購商收款後，是否已傳到台灣供應端或消費端。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn5">5</a></sup></p>
+</section>
+
+<section id="s6">
+  <h2 class="sec">6　用三份排定文件，檢驗降價範圍與退款收尾</h2>
+  <p class="take">接下來要分別看銷售、全國同類物價與公司退款拆解。下列都是官方排定的公布或法說行程，尚未發生；驗證條件用來修正判斷，不預測結果。<sup><a href="#fn14">14</a><a href="#fn8">8</a><a href="#fn15">15</a></sup></p>
+  <div class="nx">
+    <div class="nr"><div class="d">2027-01-07<br>05:15 台灣</div><div class="t"><b>好市多12月銷售公告。</b>原定1/6美西標準時間13:15。看同店銷售，並留意有無來客、客單及價格說明；若沒有價格拆解，銷售成長本身不足以確認退款折扣延續，應保留回饋範圍未定的判斷。<sup><a href="#fn14">14</a></sup></div></div>
+    <div class="nr"><div class="d">2027-01-13<br>21:30 台灣</div><div class="t"><b>BLS 12月CPI。</b>原定同日美東標準時間08:30。看居家食品、家居設備與用品等相近分類；若同類連續回落，才增加降價範圍擴大的證據，仍不能單獨歸因一家通路。<sup><a href="#fn8">8</a></sup></div></div>
+    <div class="nr"><div class="d">2027-03-05<br>06:00 台灣</div><div class="t"><b>好市多FY2027 Q2法說及當季財報。</b>法說原定3/4美西標準時間14:00。看新增退款、價格回饋、淨損益及影響期間；若仍有新增大額退款或延長影響期，就要修正接近收尾的判斷。即使淨負面，也不能直接讀成取消降價。<sup><a href="#fn14">14</a><a href="#fn15">15</a><a href="#fn4">4</a></sup></div></div>
+    <div class="nr"><div class="d u">日期未定</div><div class="t"><b>CBP下一份公開進度與後續CAPE公告。</b>看核定轉財政部額、實際入帳口徑、未轉款原因與新階段適用範圍。核定額增加只代表處理進度；若仍無銀行成功入帳統計，就不能補上全體收款總額。後續功能須正式上線，才算擴大操作範圍。<sup><a href="#fn5">5</a></sup></div></div>
+  </div>
+  <p class="note">台灣時間換算：美西標準時間加16小時，美東標準時間加13小時；上述日期保留跨日差異。<span class="rj">研究者推算</span><sup><a href="#fn14">14</a><a href="#fn8">8</a><a href="#fn15">15</a></sup></p>
+  <div class="miss"><h3>這篇沒涵蓋的</h3><ul>
+    <li>精確價格回饋總額，以及每項降價的適用國別與期間。</li>
+    <li>全體退款成功入銀行帳戶的總額。</li>
+    <li>消費者求償卷宗與完整回應；本文不作相關法律判斷。</li>
+    <li>台灣供應商數據及台灣賣場同步調價清單。</li>
+  </ul></div>
+
+  <div class="related">
+    <h3>相關議題<small>這篇沒展開、值得再追的問題；之後做成解析會在這裡加連結</small></h3>
+    <ol>
+      <li><span class="rq">收到關稅退款的零售商，如何在降價與獲利之間分配？</span><span class="rw">分配方式若不同，單一通路降價就不能代表整個零售業。</span></li>
+      <li><span class="rq">牛排、咖啡與紙用品的降價，和全美同類物價差在哪？</span><span class="rw">可分辨會員折扣與同類商品價格的廣泛變化。</span></li>
+      <li><span class="rq">關稅退款從核定到入帳，哪些程序仍卡住款項？</span><span class="rw">退款核定額不等於企業已能動用的現金。</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="sources">
+  <h2 class="sec">來源與核對</h2>
+  <p class="trial"><b>這篇怎麼寫的：</b>主要判斷以公司正式財報與簡報、法院、CBP及CPI原文核對；價格降幅、圖寬與時區另標推算。BLS原站未能取得，改用Wayback官方原頁副本；官方法說文字未找到，收款拆分、品項清單及Q2展望只採第三方逐字稿具名發言，限C級。</p>
+  <div class="card srcbar" role="img" aria-label="實際註腳共16則：A級官方原文14則，占87.5%；C級第三方文字及媒體標題2則，占12.5%。同一註腳重複引用不另計">
+    <div class="track"><i class="a" style="width:87.5%">官方原文 14</i><i class="c" style="width:12.5%">2</i></div>
+    <div class="keyl"><span><i style="background:var(--ok)"></i>A 官方原文：14則，含BLS保存副本</span><span><i style="background:var(--mid)"></i>C 第三方文字／媒體標題：2則</span></div>
+  </div>
+  <p class="note">比例按下列註腳則數計算：14÷16、2÷16；同一文件的反覆引用不另加一則。<span class="rj">研究者推算</span> 來源等級表示文件性質，不代表其中的管理層展望已實現。</p>
+  <div class="stats"><div class="stat"><b>16則</b><span>實際註腳，14則A、2則C</span></div><div class="stat"><b>3／3</b><span>英文引文逐字核對</span></div><div class="stat"><b>4項</b><span>官方前後價，降幅另算</span></div><div class="stat"><b>3期</b><span>海關同口徑累計快照</span></div></div>
+  <div class="card fn"><ol>
+    <li id="fn1"><span class="lv lvA">A</span>好市多，〈First Quarter Fiscal Year 2027 Operating Results〉，2026-12-10。淨利段落、期間及賣場分布，<a href="https://investor.costco.com/news/news-details/2026/Costco-Wholesale-Corporation-Reports-First-Quarter-Fiscal-Year-2027-Operating-Results/default.aspx">公司正式財報</a>。</li>
+    <li id="fn2"><span class="lv lvA">A</span>好市多，〈First Quarter FY 2027 Supplemental Information〉，2026-12-10，第5、9頁，<a href="https://s201.q4cdn.com/287523651/files/doc_presentations/2026/Dec/10/Q1-FY-27-Earnings-Supplement.pdf">官方補充簡報</a>。第9頁未逐項列國別、期間或退款資金對應。</li>
+    <li id="fn3"><span class="lv lvA">A</span>好市多，〈Fourth Quarter and Fiscal Year 2026 Operating Results〉，2026-09-24。淨利段落及16週期間，<a href="https://investor.costco.com/news/news-details/2026/Costco-Wholesale-Corporation-Reports-Fourth-Quarter-and-Fiscal-Year-2026-Operating-Results/default.aspx">上季正式財報</a>。</li>
+    <li id="fn4"><span class="lv lvC">C</span>The Motley Fool，〈Costco Q1 2027 Earnings Call Transcript〉，2026-12-11刊登，法說為12/10美西時間。只採Full Conference Call Transcript中Ron Vachris與Gary Millerchip具名發言，<a href="https://www.fool.com/earnings/call-transcripts/2026/12/11/costco-cost-q1-2027-earnings-call-transcript/">第三方逐字稿</a>。官方文字未找到；逾90%是公司口徑，Q2為管理層展望。</li>
+    <li id="fn5"><span class="lv lvA">A</span>CBP，Brandon Lord第17份宣誓聲明，2026-12-01，第3、5至9段，<a href="https://www.cit.uscourts.gov/sites/cit/files/17th%20CBP%20Decl.pdf">法院公開聲明</a>。1,309.4億美元口徑見第5段、PDF第2至3頁：本金加利息，核定送財政部撥付，未公布全體銀行成功入帳總額。</li>
+    <li id="fn6"><span class="lv lvA">A</span>CBP，Brandon Lord第15份宣誓聲明，2026-10-26，第5段，10/23美東15:00快照，<a href="https://www.cit.uscourts.gov/sites/cit/files/15th%20CBP%20Decl.pdf">第15份聲明</a>。</li>
+    <li id="fn7"><span class="lv lvA">A</span>CBP，Brandon Lord第16份宣誓聲明，2026-11-10，第5段，11/5美東12:00快照，<a href="https://www.cit.uscourts.gov/sites/cit/files/16th%20CBP%20Decl.pdf">第16份聲明</a>。</li>
+    <li id="fn8"><span class="lv lvA">A</span>BLS，〈Consumer Price Index — November 2026〉，2026-12-10美東08:30發布，Table A、Table 2及分類文字；<a href="https://web.archive.org/web/20261211003047id_/https://www.bls.gov/news.release/archives/cpi_12102026.htm">Wayback保存的官方原頁</a>，副本時間2026-12-11 00:30:47 UTC。原站取得失敗，非另採媒體估計；Table A註1與Table 2註1為未季調，Table 2註8為基期。12月CPI行程見文末公布預告。</li>
+    <li id="fn9"><span class="lv lvA">A</span>美國最高法院，〈Learning Resources, Inc. v. Trump〉，2026-02-20，判決摘要Held段，<a href="https://www.supremecourt.gov/opinions/25pdf/607us2r12_8nj9.pdf">最高法院判決</a>。</li>
+    <li id="fn10"><span class="lv lvA">A</span>CBP，〈Court-Ordered Refunds Under the International Emergency Economic Powers Act Worksheet〉，2026-10-05，Federal Register第63300至63301頁，<a href="https://www.govinfo.gov/content/pkg/FR-2026-10-05/pdf/2026-20228.pdf">官方法律沿革及CAPE說明</a>。用於CIT命令、建置原因及其餘關稅保留範圍。</li>
+    <li id="fn11"><span class="lv lvA">A</span>美國法典，19 U.S.C. §1505(b)，官方文字更新至2026-10-22通過法律，<a href="https://uscode.house.gov/us/usc/119-136/t19/s1505/">關稅、費用及利息的結算與退款規定</a>。</li>
+    <li id="fn12"><span class="lv lvA">A</span>CBP，〈IEEPA — Duty Refunds〉，頁面標示最後更新2026-11-02，資格與申報接受、結算／重結等操作問答，<a href="https://www.cbp.gov/trade/programs-administration/trade-remedies/ieepa-duty-refunds">官方退款操作頁</a>。主摘要只列第1、2階段；第3階段以較後的註5聲明為準。</li>
+    <li id="fn13"><span class="lv lvA">A</span>lululemon，2026年第3季財報及〈Q3 Fiscal 2026 Earnings Commentary〉，2026-12-08，補充說明第3頁註1，<a href="https://corporate.lululemon.com/newsroom/press-releases/2026/12-08-2026-210549350">公司公告</a>、<a href="https://corporate.lululemon.com/~/media/Files/L/Lululemon/investors/results-center/q3-2026-financial-supplement.pdf">補充說明</a>。該披露沒有確認等額消費降價。</li>
+    <li id="fn14"><span class="lv lvA">A</span>好市多，2027年官方公開活動清單，資料截至2026-12-12，<a href="https://investor.costco.com/feed/Event.svc/GetEventList?LanguageId=1&amp;eventSelection=3&amp;eventDateFilter=3&amp;includeFinancialReports=true&amp;includePresentations=true&amp;includePressReleases=true&amp;sortOperator=1&amp;pageSize=-1&amp;pageNumber=0&amp;tagList=&amp;includeTags=true&amp;year=2027&amp;excludeSelection=1">公司排定行程</a>。列12月銷售公告1/6美西13:15、Q2財報3/4美西13:15、法說14:00。</li>
+    <li id="fn15"><span class="lv lvA">A</span>好市多，〈Q2 2027 Earnings Call〉活動頁，資料截至2026-12-12，<a href="https://investor.costco.com/events-and-presentations/events/event-details/2027/Q2-2027-Earnings-Call/default.aspx">官方Q2法說時間</a>：2027-03-04 14:00 PT。</li>
+    <li id="fn16"><span class="lv lvC">C</span>鉅亨，〈好市多拿4.89億美元關稅退款降肋眼牛排、咖啡售價 降價效益能撐多久？下份財報恐先遭拖累〉，2026-12-11台灣時間23:40，<a href="https://news.cnyes.com/news/id/6689876">報導標題</a>。只用於核對標題措辭，收款與財報展望仍按註4限定。</li>
+  </ol></div>
+  <p class="foot">價格案例不能代替全國物價統計；退款核定、轉付、入帳與零售回饋各有不同口徑。未披露的金額與台灣適用範圍保留未定。這頁是資訊整理，不是投資建議。</p>
+</section>
+
+</div>
+</body>
+</html>
