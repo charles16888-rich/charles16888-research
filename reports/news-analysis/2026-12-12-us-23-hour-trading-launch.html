@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>美股 23 小時交易</title>
+<style>
+:root{
+  --bg:#f5f6f8; --card:#ffffff; --ink:#1b2230; --muted:#5a6577; --line:#dfe3ea; --soft:#eef1f5;
+  --acc:#1a5fd0; --acc-bg:#e1ecfd;
+  --tw:#c2410c; --tw-bg:#fdecdb;
+  --ok:#14804a; --ok-bg:#dcf3e6;
+  --mid:#a86b00; --mid-bg:#fbefd4;
+  --bad:#c0392b; --bad-bg:#fbe3df;
+  --b-net:#1a5fd0; --b-add:#8fb3ef; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#1a5fd0; --s-new:#c2410c;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+    --acc:#86b4ff; --acc-bg:#172a4b;
+    --tw:#ffa06b; --tw-bg:#3e2815;
+    --ok:#4cc586; --ok-bg:#12341f;
+    --mid:#e8ab3c; --mid-bg:#3a2c0c;
+    --bad:#ff7b6e; --bad-bg:#3d1a16;
+    --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+    --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+  --acc:#86b4ff; --acc-bg:#172a4b;
+  --tw:#ffa06b; --tw-bg:#3e2815;
+  --ok:#4cc586; --ok-bg:#12341f;
+  --mid:#e8ab3c; --mid-bg:#3a2c0c;
+  --bad:#ff7b6e; --bad-bg:#3d1a16;
+  --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;overflow-wrap:anywhere}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 64px}
+h1,h2,h3,h4,p{margin:0}
+sup{font-size:.7em;line-height:0}
+sup a{color:var(--acc);text-decoration:none;padding:0 1px}
+sup a + a::before{content:",";color:var(--muted);padding-right:1px}
+.kicker{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.03em}
+h1{font-size:clamp(23px,3.3vw,33px);line-height:1.32;margin-top:4px}
+.trial{margin-top:12px;font-size:14px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
+.trial b{color:var(--ink)}
+.three{margin-top:16px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.three h2{font-size:17px}
+.three ol{margin:8px 0 0;padding-left:1.4em;display:grid;gap:8px;font-size:16px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:14px;align-items:center;font-size:13px;color:var(--muted)}
+.lv{display:inline-flex;align-items:center;font-size:12px;font-weight:700;border-radius:6px;padding:0 7px;line-height:1.7;white-space:nowrap}
+.lvA{color:var(--ok);background:var(--ok-bg)}
+.lvB{color:var(--acc);background:var(--acc-bg)}
+.lvC{color:var(--mid);background:var(--mid-bg)}
+.lvU{color:var(--tw);background:var(--tw-bg)}
+.rj{background:var(--mid-bg);border-radius:4px;padding:0 4px;font-size:.92em;white-space:nowrap}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.toc a{font-size:13.5px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:3px 11px}
+
+section{margin-top:42px}
+h2.sec{font-size:clamp(20px,2.4vw,24px);line-height:1.35}
+.take{margin-top:8px;font-size:16px;max-width:54em}
+.note{margin-top:10px;font-size:13.5px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+
+/* 進度 */
+.ladder{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.ladder li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 10px 12px;font-size:13px;line-height:1.5}
+.ladder li b{display:block;font-size:14.5px;line-height:1.35;margin-bottom:3px}
+.ladder li span{color:var(--muted)}
+.ladder li.done{border-top:5px solid var(--ok)}
+.ladder li.now{border:2px solid var(--tw);border-top-width:5px;background:var(--tw-bg)}
+.ladder li.now::before{content:"現在在這";position:absolute;top:-13px;left:8px;background:var(--tw);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:0 8px;line-height:1.8}
+.ladder li.next{border-top:5px dashed var(--line)}
+
+/* 稅率比較 */
+.rates{margin-top:16px;padding:14px 16px}
+.rr{display:grid;grid-template-columns:92px minmax(0,1fr) 128px;gap:10px;align-items:center;padding:4px 0}
+.rr .nm{font-size:14.5px;font-weight:700;text-align:right}
+.rr.tw .nm{color:var(--tw)}
+.rr .tr{position:relative;height:24px;background:var(--soft);border-radius:6px;overflow:hidden}
+.rr .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.rr .tr i.net{background:var(--b-net)}
+.rr .tr i.add{background:var(--b-add)}
+.rr .tr i.oth{background:var(--b-oth)}
+.rr.tw .tr{outline:2px solid var(--tw);outline-offset:1px}
+.rr .v{font-size:14px;line-height:1.35}
+.rr .v b{font-size:15.5px}
+.rr .v small{display:block;color:var(--muted);font-size:12px}
+.rkey{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13.5px}
+.rkey span{display:inline-flex;align-items:center;gap:6px}
+.rkey i{width:14px;height:12px;border-radius:3px;display:inline-block}
+
+/* 不疊加的算法 */
+.stk{margin-top:16px;padding:14px 16px;display:grid;gap:10px}
+.sr{display:grid;grid-template-columns:150px minmax(0,1fr) 58px;gap:10px;align-items:center}
+.sr .nm{font-size:14px;line-height:1.4;font-weight:700}
+.sr .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.sr .bar{display:flex;height:30px;border-radius:6px;overflow:hidden;background:var(--soft)}
+.sr .bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;min-width:0}
+.sr .bar .mfn{background:var(--s-mfn)}
+.sr .bar .old{background:var(--s-old)}
+.sr .bar .new{background:var(--s-new)}
+.sr .tot{font-size:18px;font-weight:800;text-align:right}
+
+/* 時間線 */
+.tl{list-style:none;margin:16px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:131px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl li{position:relative;display:grid;grid-template-columns:118px minmax(0,1fr);gap:28px;padding:6px 0}
+.tl li::before{content:"";position:absolute;left:126px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--muted)}
+.tl li.us::before{border-color:var(--acc);background:var(--acc)}
+.tl li.tw::before{border-color:var(--tw);background:var(--tw)}
+.tl li.fut::before{border-style:dashed;background:var(--card)}
+.tl li.big::before{width:16px;height:16px;left:124px;top:12px;border-color:var(--tw);background:var(--tw);box-shadow:0 0 0 4px var(--tw-bg)}
+.tl .d{font-size:14px;font-weight:700;text-align:right;line-height:1.5;padding-top:4px}
+.tl .d small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.tl .e{font-size:15px;line-height:1.6;padding-top:3px}
+.tl .e .lv{margin-left:6px;vertical-align:1px}
+
+/* 豁免三欄 */
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.gc{padding:14px 16px;border-top:5px solid var(--c)}
+.gc h3{font-size:16px;color:var(--c);line-height:1.4}
+.gc p.sub{font-size:13px;color:var(--muted);margin-top:2px}
+.gc ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.gc li{font-size:14px;line-height:1.55;padding-left:12px;border-left:3px solid var(--line)}
+.gc li small{color:var(--muted)}
+.gok{--c:var(--ok)} .g232{--c:var(--acc)} .gno{--c:var(--bad)}
+.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.cnt div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.cnt b{display:block;font-size:22px;line-height:1.2}
+.cnt span{font-size:13px;color:var(--muted)}
+
+/* 標題對原文 */
+.vs{display:grid;gap:10px;margin-top:16px}
+.vr{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+.vr .h{background:var(--soft);padding:12px 14px;font-size:15px;font-weight:700;line-height:1.5}
+.vr .h small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.vr .o{padding:12px 16px;font-size:14.5px;line-height:1.65}
+.vr .o small{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+.vr .o q{font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;color:var(--muted);quotes:"“" "”"}
+
+/* 官方說法 */
+.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.cc{padding:12px 16px}
+.cc .top{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.cc p{font-size:14.5px;line-height:1.65}
+.cc p.chk{font-size:13px;color:var(--muted);margin-top:6px}
+
+/* 接下來 */
+.nx{display:grid;gap:8px;margin-top:16px}
+.nr{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.nr .d{font-weight:700;font-size:14.5px}
+.nr .d.u{color:var(--muted)}
+.nr .t{font-size:14.5px;line-height:1.6}
+.miss{margin-top:16px;background:var(--soft);border:1px dashed var(--muted);border-radius:12px;padding:12px 16px}
+.miss h3{font-size:15.5px}
+.miss ul{margin:6px 0 0;padding-left:1.2em;font-size:14.5px;display:grid;gap:4px}
+
+/* 來源 */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.stat b{display:block;font-size:clamp(19px,5vw,23px);line-height:1.25;white-space:nowrap}
+.stat span{display:block;font-size:13px;color:var(--muted)}
+.fn{margin-top:16px;padding:12px 16px}
+.fn ol{margin:0;padding-left:1.8em;display:grid;gap:7px;font-size:13.5px;line-height:1.6}
+.fn li .lv{margin-right:4px}
+.fn a{color:var(--acc);word-break:break-all}
+.foot{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.7}
+
+/* 新增：先搞懂背景與 17 項產品舉例 */
+.subh{margin-top:22px;font-size:16.5px;line-height:1.4}
+.bg-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.bgc{padding:14px 16px;display:grid;gap:8px;align-content:start}
+.bgc h3{font-size:16px;line-height:1.4}
+.bgc p{font-size:14.5px;line-height:1.65}
+.bgc ul{margin:0;padding-left:1.2em;display:grid;gap:5px;font-size:14px;line-height:1.55}
+.myth{margin-top:14px;background:var(--tw-bg);border:1px solid var(--tw);border-radius:12px;padding:12px 16px;font-size:14.5px;line-height:1.65}
+.myth h3{font-size:15.5px;color:var(--tw);margin-bottom:4px}
+.myth ul{margin:4px 0 0;padding-left:1.25em;display:grid;gap:5px}
+
+.tbl-wrap{margin-top:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.ctbl,.ptbl{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.55}
+.ctbl{min-width:540px}
+.ptbl{min-width:760px}
+.ctbl th,.ctbl td,.ptbl th,.ptbl td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ctbl thead th,.ptbl thead th{background:var(--soft);font-size:13px;font-weight:700;white-space:nowrap}
+.ctbl tbody tr:last-child td,.ptbl tbody tr:last-child td{border-bottom:none}
+.ptbl th.num,.ptbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ptbl td.num b{font-size:14.5px}
+.ptbl tr.grp td{background:var(--soft);font-weight:700;font-size:13.5px;color:var(--ink);padding:7px 11px}
+.ptbl .code{display:block;font-size:12px;color:var(--muted);font-family:Consolas,"Cascadia Mono",monospace}
+.ptbl .subv{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
+.ptbl .hi{color:var(--tw)}
+.ptbl .ok{color:var(--ok)}
+.ptbl .bad{color:var(--bad)}
+
+.chain{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.chain li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;box-shadow:var(--shadow)}
+.chain li .step{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.chain li .num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;flex-shrink:0}
+.chain li.now-step{border:2px solid var(--tw);background:var(--tw-bg)}
+.chain li.now-step .num{background:var(--tw)}
+.chain li b{display:block;font-size:15px;line-height:1.4;margin-bottom:4px}
+.chain li .src{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:12px;color:var(--muted)}
+
+.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.gloss div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.6}
+.gloss b{display:block;font-size:14.5px;margin-bottom:2px}
+
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.fc{padding:12px 14px;border-top:4px solid var(--c)}
+.fc h3{font-size:15px;color:var(--c);line-height:1.35}
+.fc p{font-size:13.5px;line-height:1.6;margin-top:5px}
+.fc .eq{margin-top:6px;background:var(--soft);border-radius:8px;padding:6px 9px;font-size:13px;font-weight:700}
+.f-now{--c:var(--s-old)} .f-prop{--c:var(--tw)} .f-alt{--c:var(--bad)}
+
+.assume{margin-top:14px;background:var(--mid-bg);border:1px dashed var(--mid);border-radius:12px;padding:11px 15px;font-size:14px;line-height:1.65}
+.assume b{color:var(--ink)}
+
+.pchart{margin-top:16px;padding:14px 16px;display:grid;gap:14px}
+.pr{display:grid;grid-template-columns:168px minmax(0,1fr);gap:12px;align-items:center}
+.pr .pn{font-size:14px;font-weight:700;line-height:1.4}
+.pr .pn small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.pr .bars{display:grid;gap:5px}
+.pr .br{display:grid;grid-template-columns:56px minmax(0,1fr) 48px;gap:8px;align-items:center;font-size:12.5px}
+.pr .br .lb{color:var(--muted);text-align:right;white-space:nowrap}
+.pr .br .tr{height:16px;background:var(--soft);border-radius:5px;overflow:hidden;position:relative}
+.pr .br .tr i{display:block;height:100%;border-radius:5px}
+.pr .br .tr i.c-now{background:var(--s-old)}
+.pr .br .tr i.c-prop{background:var(--s-new)}
+.pr .br .tr i.c-alt{background:var(--bad)}
+.pr .br .tr i.c-zero{background:var(--ok);min-width:4px}
+.pr .br .val{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll-hint{font-size:12.5px;color:var(--muted);margin-top:12px}
+
+@media (max-width:900px){
+  .ladder{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}
+  .g3,.cnt,.bg-cards,.chain,.f3{grid-template-columns:minmax(0,1fr)}
+  .cl,.gloss{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .ladder{grid-template-columns:minmax(0,1fr);row-gap:14px}
+  .ladder li.now{margin-top:6px}
+  .rr{grid-template-columns:64px minmax(0,1fr) 96px;gap:8px}
+  .rr .nm{font-size:13.5px}
+  .rr .v{font-size:13px}
+  .sr{grid-template-columns:minmax(0,1fr) 52px;row-gap:4px}
+  .sr .nm{grid-column:1 / -1}
+  .pr{grid-template-columns:minmax(0,1fr);gap:6px}
+  .pr .br{grid-template-columns:50px minmax(0,1fr) 46px;gap:6px}
+  .tl::before{left:7px}
+  .tl li{grid-template-columns:minmax(0,1fr);gap:2px;padding:6px 0 6px 28px}
+  .tl li::before{left:2px}
+  .tl li.big::before{left:0}
+  .tl .d{text-align:left}
+  .vr{grid-template-columns:minmax(0,1fr)}
+  .nr{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+/* ===== 共用追加樣式（301 那篇沒有、之後每篇都用）。init_template.py 會把這個檔併進 template\head.html ===== */
+
+/* 長引文自己一行 */
+.qline{display:block;margin-top:6px;font-family:Consolas,"Cascadia Mono",monospace;font-size:12.5px;line-height:1.6;color:var(--muted);quotes:"\201c" "\201d"}
+
+/* --- v2 結構：首屏四問、跳轉按鈕、收合的來源等級／名詞速查／原文 --- */
+.four{margin-top:14px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.four h2{font-size:17px}
+.four dl{margin:8px 0 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 12px}
+.four dt{font-size:13.5px;font-weight:800;color:var(--acc);padding-top:1px}
+.four dd{margin:0;font-size:15.5px;line-height:1.65}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.jump a{flex:1 1 220px;display:block;text-decoration:none;font-size:14.5px;font-weight:700;color:var(--acc);background:var(--acc-bg);border:1px solid var(--acc);border-radius:10px;padding:9px 12px}
+.legend-pop,.gloss-pop{margin-top:12px;font-size:13.5px}
+.legend-pop summary,.gloss-pop summary{cursor:pointer;color:var(--acc);font-weight:700}
+.legend-pop>div,.legend-pop>ul,.gloss-pop>dl{margin:8px 0 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.legend-pop>div,.legend-pop>ul{display:grid;gap:6px;list-style:none}
+.gloss-pop dl{display:grid;gap:6px}
+.gloss-pop dt{font-weight:700}
+.gloss-pop dd{margin:0 0 4px;color:var(--muted)}
+.oq{margin:6px 0 2px;font-size:13px}
+.oq summary{cursor:pointer;color:var(--muted);font-weight:600}
+.oq q{display:block;margin-top:6px;padding:8px 12px;background:var(--soft);border-left:3px solid var(--acc);border-radius:6px;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.6;color:var(--ink);quotes:"\201c" "\201d"}
+
+/* --- v3 圖像元件（2026-12-01）。顏色語意固定：綠＝准或已確認、黃＝附條件或延後、紅＝駁回或沒准、灰＝不在權限或媒體說法、藍＝中性數字 --- */
+
+/* 1 首屏：三個大數字＋進度條 */
+.hero3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.hero3 div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow)}
+.hero3 b{display:block;font-size:clamp(19px,5.6vw,28px);line-height:1.2}
+.hero3 span{display:block;font-size:12.5px;color:var(--muted);line-height:1.45}
+.hero3 .ok b{color:var(--ok)} .hero3 .mid b{color:var(--mid)} .hero3 .bad b{color:var(--bad)} .hero3 .num b{color:var(--acc)}
+.steps{display:flex;gap:4px;margin:10px 0 0;padding:0;list-style:none}
+.steps li{flex:1 1 0;min-width:0;font-size:11.5px;line-height:1.35;text-align:center;padding:6px 3px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.steps li b{display:block;font-size:12.5px}
+.steps li.done{background:var(--ok-bg);color:var(--ok)}
+.steps li.now{background:var(--tw);color:var(--card)}
+
+/* 2 範圍帶：把一段範圍（高度、金額、稅率區間）照比例切成幾段 */
+.band{margin-top:14px;padding:16px 16px 14px}
+.band .rowlab{font-size:13px;font-weight:700;margin:10px 0 4px}
+.band .rowlab:first-child{margin-top:0}
+.band .track{position:relative;display:flex;height:30px;border-radius:7px;overflow:hidden;background:var(--soft)}
+.band .seg{height:100%}
+.seg.ok{background:var(--ok)} .seg.mid{background:var(--mid)} .seg.bad{background:var(--bad)} .seg.ask{background:var(--b-add)} .seg.num{background:var(--b-net)}
+.seg.no{background:repeating-linear-gradient(45deg,var(--b-oth) 0 6px,transparent 6px 12px)}
+.band .ticks{position:relative;height:34px;font-size:11.5px;color:var(--muted)}
+.band .ticks span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
+.band .ticks span.low{top:17px}
+.band .ticks span:first-child{transform:none}
+.band .ticks span:last-child{transform:translateX(-100%)}
+.keyl{display:grid;gap:5px;margin-top:10px;font-size:13.5px}
+.keyl span{display:flex;gap:8px;align-items:baseline}
+.keyl i{flex:0 0 14px;height:12px;border-radius:3px;display:inline-block;transform:translateY(1px)}
+
+/* 3 單位圖：一格代表固定數量，量級差很多時用（橫條會細到看不見） */
+.units{margin-top:14px;padding:14px 16px;display:grid;gap:12px}
+.urow{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:start}
+.urow .nm{font-size:13.5px;font-weight:700;line-height:1.4}
+.urow .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:2px;max-width:560px}
+.cells i{aspect-ratio:1;border-radius:2px;background:var(--b-net)}
+.cells.plan i{background:var(--b-add)}
+.cells.real i{background:var(--b-oth)}
+.cells i.half{background:linear-gradient(90deg,var(--b-net) 50%,var(--soft) 50%)}
+.cells.plan i.half{background:linear-gradient(90deg,var(--b-add) 50%,var(--soft) 50%)}
+.cells.real i.half{background:linear-gradient(90deg,var(--b-oth) 50%,var(--soft) 50%)}
+
+/* 4 階梯圖＋時間尺：幾個期限各要做到多少、彼此隔多久 */
+.ms{margin-top:14px;padding:16px}
+.ms .bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;align-items:end;height:150px;border-bottom:2px solid var(--line)}
+.ms .bars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.ms .bars b{font-size:14px;margin-bottom:3px}
+.ms .bars i{display:block;background:var(--b-net);border-radius:6px 6px 0 0;min-height:4px}
+.ms .lab{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;text-align:center;font-size:12.5px;margin-top:6px}
+.ms .lab small{display:block;color:var(--muted);font-size:11.5px}
+.ruler{display:flex;margin-top:14px;font-size:11.5px;color:var(--muted);text-align:center}
+.ruler span{border-top:4px solid var(--b-add);padding-top:4px;min-width:0}
+.ruler span.wait{border-top-color:var(--mid)}
+
+/* 5 裁決列：一列一個爭點，中間的色塊是結果 */
+.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)} .chip.mid{background:var(--mid-bg);color:var(--mid)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)} .chip.out{background:var(--soft);color:var(--muted)}
+.rul{display:grid;gap:8px;margin-top:14px}
+.rul .r{display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(0,1.6fr);gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.rul .r .chip{justify-self:start}
+.rul .issue{font-size:14.5px;font-weight:700;line-height:1.4}
+.rul .issue small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.rul .why{font-size:13.5px;line-height:1.5;color:var(--muted)}
+
+/* 6 來源強度條：這篇有多少靠官方原文 */
+.srcbar{margin-top:14px;padding:14px 16px}
+.srcbar .track{display:flex;height:26px;border-radius:7px;overflow:hidden}
+.srcbar .track i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:var(--card);min-width:0;white-space:nowrap;overflow:hidden}
+.srcbar .track i.a{background:var(--ok)} .srcbar .track i.b{background:var(--acc)} .srcbar .track i.u{background:var(--tw)} .srcbar .track i.c{background:var(--mid)}
+
+@media (max-width:640px){
+  .four dl{grid-template-columns:minmax(0,1fr);gap:2px}
+  .four dd{margin-bottom:8px}
+  .hero3{grid-template-columns:minmax(0,1fr)}
+  .hero3 div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center}
+  .hero3 b{font-size:20px;line-height:1.25}
+  .steps li{font-size:10.5px}
+  .steps li b{font-size:11.5px}
+  .urow{grid-template-columns:minmax(0,1fr);gap:4px}
+  .rul .r{grid-template-columns:minmax(0,1fr);gap:4px}
+}
+
+/* 相關議題（2026-12-06）：文末延伸問題，像 Perplexity；related.md 由 assemble_page.py 放進第 6 節最後 */
+.related{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 4px;box-shadow:var(--shadow)}
+.related h3{font-size:15.5px;margin:0}
+.related h3 small{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:2px}
+.related ol{list-style:none;margin:8px 0 0;padding:0}
+.related li{position:relative;border-top:1px solid var(--line);padding:9px 56px 9px 0}
+.related li::after{content:"\5F85\89E3\6790";position:absolute;right:0;top:11px;font-size:11.5px;line-height:1.4;padding:1px 6px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.related li.done::after{content:"\2192";background:none;font-size:16px;top:8px;font-weight:700;color:var(--tw)}
+.related .rq{display:block;font-weight:600;line-height:1.5}
+.related .rw{display:block;font-size:13px;line-height:1.5;color:var(--muted);margin-top:2px}
+.related li.done a{display:block;color:inherit;text-decoration:none}
+.related li.done .rq{color:var(--tw)}
+/* 本篇追加 */
+/* 調查題目較長，另加專用類別，保留共同百分比尺。 */
+.survey-wide .rowlab{font-size:13px;font-weight:700;color:var(--muted);margin-bottom:10px}
+.survey-wide .rr{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 52px;gap:12px;padding:9px 0}
+.survey-wide .nm{text-align:left;font-size:14px;line-height:1.5}
+@media(max-width:640px){
+  .survey-wide .rr{grid-template-columns:minmax(0,1fr) 46px;gap:6px}
+  .survey-wide .nm{grid-column:1 / -1}
+}
+.backlink{margin:0 0 8px;font-size:14px}.backlink a{color:var(--acc);text-decoration:none}.backlink a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="backlink"><a href="../../category.html?cat=news-analysis">← 新聞解析</a></p>
+  <p class="kicker">新聞解析｜資料截至 2026-12-12 10:23（台灣時間）</p>
+  <h1>美股 23 小時交易已上路：制度先接通，機構採用仍待實績驗證</h1>
+  <div class="hero3" role="img" aria-label="三個重點：那斯達克已啟用每日約23小時、每週5天交易；夜日交接另停5分鐘；機構調查樣本268家，屬開辦前預期">
+    <div class="ok"><b>23/5</b><span>那斯達克已啟用<br>每日約 23 小時、每週 5 天<sup><a href="#fn1">1</a></sup></span></div>
+    <div class="num"><b>5 分鐘</b><span>夜日交接另有停頓<br>不能視為連續撮合<sup><a href="#fn2">2</a></sup></span></div>
+    <div class="num"><b>268 家</b><span>金融機構調查樣本<br>開辦前預期，非採用實績<sup><a href="#fn3">3</a></sup></span></div>
+  </div>
+  <ol class="steps" role="img" aria-label="程序進度：2025年12月29日申請；2026年4月10日核准；6月29日公告清算已啟用；12月4日最終提醒；12月6日交易所啟用；現在為持續需求驗證，日期未定">
+    <li class="done"><b>申請</b>2025/12/29</li>
+    <li class="done"><b>核准</b>2026/04/10</li>
+    <li class="done"><b>清算就緒</b>06/29 公告</li>
+    <li class="done"><b>最終提醒</b>12/04</li>
+    <li class="done"><b>交易啟用</b>12/06</li>
+    <li class="now"><b>需求驗證</b>日期未定</li>
+  </ol>
+  <p class="note">進度依申請、核准、已啟用公告及正式啟用分列；6/29 是清算已啟用的公告日，需求驗證沒有排定完成日。<sup><a href="#fn4">4</a><a href="#fn5">5</a><a href="#fn6">6</a><a href="#fn1">1</a></sup></p>
+  <div class="four">
+    <h2>先看結論</h2>
+    <dl>
+      <dt>之前已經知道的</dt><dd>夜間交易原本就存在於另類交易系統（ATS，交易所以外的交易場所）；那斯達克擴時申請在 2026-04-10 已獲核准。<sup><a href="#fn2">2</a><a href="#fn4">4</a></sup></dd>
+      <dt>這次新增的</dt><dd>那斯達克確認美東 12/06 21:00、台灣 12/07 10:00 已啟用，綜合行情配套也以 12/06 為啟用日；改變的是夜盤進入更完整的交易所架構。時間為冬令換算。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a><a href="#fn7">7</a></sup></dd>
+      <dt>還沒定的</dt><dd>268 家機構的調查是 10 月預期，尚不能回答首週到底有多少機構成交，也不能證明台股資金已被排擠。<sup><a href="#fn3">3</a><a href="#fn15">15</a></sup></dd>
+      <dt>下一個驗證點</dt><dd>先核對 12/24～12/28 的聖誕節時程，再看同口徑、多期夜盤成交與正式接入紀錄；需求數據發布日未定。<sup><a href="#fn10">10</a><a href="#fn12">12</a></sup></dd>
+    </dl>
+  </div>
+  <nav class="jump"><a href="#s1">看 23 小時怎麼拆 ↓</a><a href="#s4">看機構調查說了什麼 ↓</a><a href="#s5">看台灣白天交集 ↓</a></nav>
+  <nav class="toc"><a href="#s1">原文寫了什麼</a><a href="#s2">標題與原文</a><a href="#s3">規模與時間線</a><a href="#s4">各方說法</a><a href="#s5">對台灣的影響</a><a href="#s6">接下來看什麼</a></nav>
+  <details class="legend-pop"><summary>ⓘ 來源等級說明</summary><p><span class="lv lvA">A</span>當事機關或公司原文；不代表預期已實現。</p><p><span class="lv lvB">B</span>兩個以上獨立來源一致。</p><p><span class="lv lvC">C</span>單一媒體或事務所轉述。</p><p><span class="lv lvU">單方說法</span>當事人的主張或預測，須另找結果驗證。</p><p><span class="rj">研究者推算</span>依已列來源換算時間、合計或比例。</p></details>
+</header>
+
+<section id="s1">
+  <h2 class="sec">原文寫了什麼：新增夜盤接上交易所，正常盤仍照舊</h2>
+  <p class="take">那斯達克與 NYSE Arca 都已確認 12/06 啟用延長交易；Arca 是特定電子交易所，不能把它的安排套到所有紐約證交所場所。那斯達克的每日約 23 小時，仍要扣掉夜日交接的 5 分鐘。<sup><a href="#fn1">1</a><a href="#fn8">8</a><a href="#fn2">2</a></sup></p>
+  <div class="card band" role="img" aria-label="那斯達克標準交易日24小時共1440分鐘：新增夜盤415分鐘，美東前日21:00至當日03:55，台灣當日10:00至16:55；交接5分鐘至17:00；盤前330分鐘至22:30；正常盤390分鐘至次日05:00；盤後240分鐘至次日09:00；維護60分鐘至次日10:00">
+    <div class="rowlab">同一把 24 小時尺：台灣當日 10:00 → 次日 10:00（冬令）</div>
+    <div class="track"><div class="seg num" style="width:28.819444%"></div><div class="seg mid" style="width:0.347222%"></div><div class="seg ask" style="width:22.916667%"></div><div class="seg num" style="width:27.083333%"></div><div class="seg ask" style="width:16.666667%"></div><div class="seg no" style="width:4.166667%"></div></div>
+    <div class="ticks"><span style="left:0">10:00</span><span style="left:29.166667%">17:00</span><span style="left:52.083333%">22:30</span><span style="left:79.166667%">次日 05:00</span><span style="left:100%">次日 10:00</span></div>
+    <div class="keyl">
+      <span><i style="background:var(--b-net)"></i>新增夜盤：台灣 10:00～16:55｜美東前日 21:00～當日 03:55｜415 分鐘</span>
+      <span><i style="background:var(--mid)"></i>夜日交接：台灣 16:55～17:00｜美東 03:55～04:00｜5 分鐘</span>
+      <span><i style="background:var(--b-add)"></i>盤前：台灣 17:00～22:30｜美東 04:00～09:30｜330 分鐘</span>
+      <span><i style="background:var(--b-net)"></i>正常盤：台灣 22:30～次日 05:00｜美東 09:30～16:00｜390 分鐘</span>
+      <span><i style="background:var(--b-add)"></i>盤後：台灣次日 05:00～09:00｜美東 16:00～20:00｜240 分鐘</span>
+      <span><i style="background:var(--b-oth)"></i>維護：台灣次日 09:00～10:00｜美東 20:00～21:00｜60 分鐘</span>
+    </div>
+  </div>
+  <p class="note">圖是標準交易日的時段長度，非成交占比。以美國交易日為「當日」，美東冬令時間加 13 小時；每段寬度＝分鐘÷1,440。原有 330＋390＋240＝960 分鐘；新增 415 分鐘，合計可撮合時段 1,375 分鐘，再加交接 5 分鐘、維護 60 分鐘＝1,440 分鐘。<span class="rj">研究者推算</span><sup><a href="#fn2">2</a><a href="#fn1">1</a></sup></p>
+  <h3 class="subh">新增、維持與限制，分開看</h3>
+  <ul>
+    <li><b>新增的是交易所夜盤與監看覆蓋。</b>ATS 原本已有美東 21:00～03:55 的交易；這次把相同時段納入註冊交易所，並擴展 MarketWatch 的監看與支援。<sup><a href="#fn2">2</a></sup></li>
+    <li><b>股票與 ETF 適用，期貨、選擇權不一起改。</b>正常盤美東 09:30～16:00、開收盤競價，以及發行人的揭露、投資人關係與申報要求，均維持原安排。<sup><a href="#fn2">2</a></sup></li>
+    <li><b>時段開放仍有委託限制。</b>夜盤接受限價委託，但不接受連動報價及指定開收盤競價等委託，另有價帶與風控限制；03:55 尚未成交的委託會取消，04:00 可重新輸入。<sup><a href="#fn9">9</a><a href="#fn2">2</a></sup></li>
+    <li><b>不涵蓋整個週末。</b>那斯達克從美東週日 21:00 運作到週五 20:00，中間有每日維護與夜日交接，並遵守美國市場假日。1,375 分鐘是各段相加，不能解讀成連續撮合、每檔證券全程可交易，或每家券商都有相同服務。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn12">12</a></sup></li>
+  </ul>
+  <details class="oq"><summary>原文：那斯達克 12/06 啟用說明，開頭段落</summary><q>On Sunday, December 6, 2026, at 9 p.m. ET, Nasdaq expanded trading of U.S. equities to 23 hours a day, five days a week.</q><sup><a href="#fn1">1</a></sup></details>
+  <details class="oq"><summary>原文：發行人問答第 6 頁，夜日交接</summary><q>To effectuate an orderly transition, trading in the new extended hours trading session will cease at 3:55 a.m. ET, for 5 minutes.</q><sup><a href="#fn2">2</a></sup></details>
+  <h3 class="subh">04:00 與 03:55 為何同時出現在文件裡？</h3>
+  <div class="tbl-wrap"><table class="ctbl"><thead><tr><th>文件／場所</th><th>讀者應採用的理解</th><th>美東夜盤時段</th></tr></thead><tbody>
+    <tr><td>SEC 4/10 核准的那斯達克規則</td><td>核准框架的夜盤上限，不等於現行每分鐘均撮合。<sup><a href="#fn4">4</a></sup></td><td>前日 21:00～當日 04:00</td></tr>
+    <tr><td>那斯達克 12 月推出細節</td><td>本文時段圖採此安排，先停 5 分鐘交接。<sup><a href="#fn2">2</a></sup></td><td>前日 21:00～當日 03:55</td></tr>
+    <tr><td>NYSE Arca 啟用頁</td><td>另一個場所的安排，不拿來補滿那斯達克的交接。<sup><a href="#fn8">8</a></sup></td><td>前日 21:00～當日 04:00</td></tr>
+  </tbody></table></div>
+  <h3 class="subh">交易、行情、清算、交割，各有自己的時鐘</h3>
+  <p>交易所負責撮合，綜合行情系統（SIP，彙整報價與成交資訊）負責讓各方看見市場。核准命令要求，資訊計畫能處理整個夜盤的報價與成交後，才可啟動夜盤；UTP 的時程公告及 12/04 最終提醒均列 12/06 啟用。這是資訊能力與時程的確認，並非成交量已擴大的證明。<sup><a href="#fn4">4</a><a href="#fn21">21</a><a href="#fn7">7</a></sup></p>
+  <p>CTA 另明定，延長時段交易由參與者自願選擇；即使不交易，參與者與資料訂閱者仍須處理相關時程與訊息變更。因此，行情系統運作更久，也不等於每家機構或每位客戶都會交易。<sup><a href="#fn10">10</a></sup></p>
+  <p>清算則是成交後的受理、義務計算與風險管理。DTCC 早在 6/29 就公告旗下 NSCC 已具備 24x5 清算能力，美東週日 20:00 至週五 20:00 連續受理合格交易，不隨交易所每日 1 小時維護而停；擴大處理期間每 15 分鐘重算曝險。這並不表示款項與證券能 24 小時立即完成交割。<sup><a href="#fn5">5</a><a href="#fn11">11</a></sup></p>
+  <p>交易日也不是台灣午夜換日：那斯達克美東 21:00～午夜的成交記在下一個日曆日，交割條件仍以交易日為基準；FINRA 的跨場所說明以 20:00 為切點，不能因此把那斯達克寫成 20:00 開盤。<sup><a href="#fn9">9</a><a href="#fn12">12</a></sup></p>
+  <details class="oq"><summary>原文：SEC 核准命令第 26 頁，行情配套啟動條件</summary><q>Finally, trading overnight will be transparent because Nasdaq will not commence operations of the proposed extended hours until the Equity Data Plans are prepared to collect, consolidate, process, and disseminate quotation and transaction information at all times during the Night Session.</q><sup><a href="#fn4">4</a></sup></details>
+  <details class="gloss-pop"><summary>名詞速查</summary><dl>
+    <dt>ATS</dt><dd>另類交易系統，是交易所以外也能交易的場所；夜盤並非這次才出現。<sup><a href="#fn2">2</a></sup></dd>
+    <dt>SIP／UTP／CTA</dt><dd>SIP 是綜合行情處理系統；UTP 與 CTA 是本文核對的不同綜合行情計畫，時程要依各自文件。<sup><a href="#fn21">21</a><a href="#fn10">10</a></sup></dd>
+    <dt>DTCC／NSCC</dt><dd>DTCC 是交易後基礎設施機構；NSCC 是其負責證券清算的子公司，24x5 指清算受理能力。<sup><a href="#fn5">5</a></sup></dd>
+    <dt>清算與交割</dt><dd>清算處理成交後義務與風險；交割完成款券移轉，交易時間拉長不表示交割條件一起改。<sup><a href="#fn11">11</a><a href="#fn9">9</a></sup></dd>
+    <dt>流動性與造市</dt><dd>流動性關乎是否有足夠買賣雙方承接委託；造市者提供報價，但新夜盤的參與是自願的。<sup><a href="#fn12">12</a><a href="#fn2">2</a></sup></dd>
+  </dl></details>
+</section>
+
+<section id="s2">
+  <h2 class="sec">標題與原文差在哪：上路已確認，全面採用還沒有答案</h2>
+  <p class="take">最容易改變判斷的落差，是把交易所開門當成全市場已移過去。以下保留報導日期與標題，逐項補回適用範圍。<sup><a href="#fn1">1</a><a href="#fn3">3</a></sup></p>
+  <div class="vs">
+    <div class="vr"><div class="h">每天23小時！美股那斯達克將開啟「通宵交易」<small>鉅亨，2026-12-04 09:28<sup><a href="#fn13">13</a></sup></small></div><div class="o">「每天」須限於每週 5 個交易日；另有每日維護與 5 分鐘交接。啟用日期已由後續原文確認，不能延伸成連續交易或週末也開。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></div></div>
+    <div class="vr"><div class="h">告別「朝九晚四」！美股開啟23小時交易時代但華爾街大型機構不捧場　流動性與夜盤考驗並行<small>鉅亨，2026-12-07 06:40<sup><a href="#fn14">14</a></sup></small></div><div class="o">沒有全體大型機構的實際採用統計。可核對的是開辦前調查：只有 10% 預期首日流動性足供機構規模交易，不能反推其餘 90% 反對或缺席。<sup><a href="#fn3">3</a></sup></div></div>
+    <div class="vr"><div class="h">美股23小時交易上路 彭金隆：無社會共識前 台股不會貿然跟進延長交易<small>鉅亨，2026-12-09 17:23<sup><a href="#fn15">15</a></sup></small></div><div class="o">報導泛稱台灣 09:00 起重疊；依本月冬令時間，那斯達克新增夜盤應從 10:00 算，與台股普通交易交集到 13:30。政策脈絡見<a href="#s5">台灣一節</a>。<span class="rj">研究者推算</span><sup><a href="#fn2">2</a><a href="#fn19">19</a></sup></div></div>
+    <div class="vr"><div class="h">策略師：延長東京股市交易時間 恐反而導致流動性萎縮<small>鉅亨，2026-12-10 15:10<sup><a href="#fn16">16</a></sup></small></div><div class="o">這是策略師對進一步延長的疑慮，並非已測得流動性萎縮。東證已實施的 30 分鐘延長始於 2024-11-05，不能和本月新一輪研議混成同一事件。<sup><a href="#fn17">17</a><a href="#fn18">18</a></sup></div></div>
+  </div>
+</section>
+
+<section id="s3">
+  <h2 class="sec">規模與時間線：美國多開夜間時段，日本前例只延長半小時</h2>
+  <p class="take">那斯達克從原有 16 小時擴為官方所稱約 23 小時，是制度供給的明確變化；這張圖衡量開放時長，不能據此比較成交量或判定資金轉向。<sup><a href="#fn2">2</a><a href="#fn1">1</a></sup></p>
+  <div class="card rates" role="img" aria-label="那斯達克標準交易日新舊時段：12月6日改制前960分鐘；啟用後名目1380分鐘，另扣5分鐘交接，可撮合時段合計1375分鐘。橫條以1380分鐘為最大值">
+    <div class="rr"><div class="nm">改制前</div><div class="tr"><i class="net" style="width:69.565217%"></i></div><div class="v"><b>960 分鐘</b><small>美東 04:00～20:00</small></div></div>
+    <div class="rr"><div class="nm">啟用後</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>名目 1,380 分鐘</b><small>另扣交接 5 分鐘</small></div></div>
+    <div class="rkey"><span><i style="background:var(--b-net)"></i>時程長度，非成交量</span></div>
+  </div>
+  <p class="note">同圖最大值為 1,380；寬度＝960÷1,380、1,380÷1,380。1,380＝23×60；可撮合時段實際合計為 960＋415＝1,375 分鐘。這是規則換算，非首週成交實績。<span class="rj">研究者推算</span><sup><a href="#fn2">2</a><a href="#fn1">1</a></sup></p>
+  <h3 class="subh">日本另圖呈現：2024 年的既定變動</h3>
+  <div class="card rates" role="img" aria-label="東證標準日時間：2024年延長前300分鐘，延長後330分鐘；上午150分鐘不變，下午由150增為180分鐘，含15:25至15:30收盤競價收單。此圖以330分鐘為最大值">
+    <div class="rr"><div class="nm">延長前</div><div class="tr"><i class="net" style="width:90.909091%"></i></div><div class="v"><b>300 分鐘</b><small>下午到日本 15:00</small></div></div>
+    <div class="rr"><div class="nm">延長後</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>330 分鐘</b><small>下午到日本 15:30</small></div></div>
+  </div>
+  <p class="note">上午日本 09:00～11:30＝150 分鐘；下午 12:30～15:00＝150 分鐘，延長後到 15:30＝180 分鐘。300＝150＋150；330＝150＋180；寬度＝各值÷330。延長後含 15:25～15:30 只收單、不連續成交的收盤競價準備，與美國可撮合分鐘口徑不同，兩圖不作跨國流動性排名。<span class="rj">研究者推算</span><sup><a href="#fn17">17</a><a href="#fn18">18</a></sup></p>
+  <p>東證在 2023-09-20 正式決定延長，2024-11-20 的事後回顧確認 11/05 已實施。本月新一輪研議尚未取得正式決議，不能把既有延長重新報成剛上路，也不能把策略師疑慮當成成效評估。<sup><a href="#fn17">17</a><a href="#fn18">18</a><a href="#fn16">16</a></sup></p>
+  <h3 class="subh">從決定、配套到啟用，哪些已發生？</h3>
+  <ol class="tl">
+    <li class="us"><div class="d">2023-09-20<small>日本日期</small></div><div class="e">東證正式決定延長收盤 30 分鐘。<sup><a href="#fn17">17</a></sup></div></li>
+    <li class="us"><div class="d">2024-11-05<small>日本日期</small></div><div class="e">東證延長與收盤競價已實施，11/20 回顧確認。<sup><a href="#fn18">18</a></sup></div></li>
+    <li class="us"><div class="d">2025-12-29<small>美國日期</small></div><div class="e">那斯達克提出延長交易規則申請。<sup><a href="#fn4">4</a></sup></div></li>
+    <li class="us"><div class="d">2026-04-10<small>美國日期</small></div><div class="e">SEC 加速核准修正版規則；4/15 刊登公報，核准與啟用不是同一天。<sup><a href="#fn4">4</a></sup></div></li>
+    <li class="us"><div class="d">2026-06-29<small>美國公告日</small></div><div class="e">DTCC 宣布 NSCC 24x5 清算已啟用；不把公告日當成精確首個啟用日。<sup><a href="#fn5">5</a></sup></div></li>
+    <li class="tw"><div class="d">2026-07-08</div><div class="e">中央社轉述台股延長暫不實施、無時間表，官方原文本次未找到。<sup><a href="#fn20">20</a></sup></div></li>
+    <li class="us"><div class="d">2026-11-24<small>美國公告日</small></div><div class="e">公布 10 月、268 家金融機構調查，屬預期與計畫。<sup><a href="#fn3">3</a></sup></div></li>
+    <li class="us"><div class="d">2026-12-04<small>美國公告日</small></div><div class="e">那斯達克與 UTP 發出 12/06 啟用的最終提醒。<sup><a href="#fn6">6</a><a href="#fn7">7</a></sup></div></li>
+    <li class="us big"><div class="d">2026-12-06 21:00<small>美東冬令時間</small></div><div class="e"><b>那斯達克確認啟用；台灣為 12/07 10:00。</b>NYSE Arca 另確認同日啟用。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a><a href="#fn8">8</a></sup></div></li>
+    <li class="tw"><div class="d">2026-12-09</div><div class="e">鉅亨轉述彭金隆維持共識門檻，詳見<a href="#s5">台灣一節</a>；官方原文本次未找到。<sup><a href="#fn15">15</a></sup></div></li>
+    <li class="us"><div class="d">2026-12-10<small>美國日期</small></div><div class="e">DTCC 再說明 23x5 交易與 24x5 清算的差別。<sup><a href="#fn11">11</a></sup></div></li>
+    <li class="fut"><div class="d">2026-12-24<small>美東冬令時間</small></div><div class="e">已排定短日：正常盤 13:00 結束，CTA 資料系統 17:01 結束；兩個時點功能不同。<sup><a href="#fn10">10</a></sup></div></li>
+    <li class="fut"><div class="d">2026-12-25<small>美國假日</small></div><div class="e">依 CTA 聖誕節例子，前晚不開場、當天正常盤不開，週五夜間亦不開。<sup><a href="#fn10">10</a></sup></div></li>
+    <li class="fut"><div class="d">2026-12-27 21:00<small>美東冬令時間</small></div><div class="e">下一個 CTA 場次，台灣為 12/28 10:00；日期由官方週日例子對日曆換算。<span class="rj">研究者推算</span><sup><a href="#fn10">10</a></sup></div></li>
+  </ol>
+  <p class="note">虛線點是尚未發生的官方假日時程，具體時刻與核對方式列在<a href="#s6">文末檢核表</a>；沒有官方宣布的試辦到期日，不另設結束期限。<sup><a href="#fn1">1</a><a href="#fn10">10</a></sup></p>
+</section>
+
+<section id="s4">
+  <h2 class="sec">各方說法：機構有服務意向，也有流動性與後台顧慮</h2>
+  <p class="take">目前能量化的採用限制，來自 10 月調查，而非 12/06 上路後的成交結果。受訪者中有 40% 想在年底前提供服務，與只有 10% 預期首日足供機構規模交易，可以同時成立。<sup><a href="#fn3">3</a></sup></p>
+  <div class="card rates survey-wide" role="img" aria-label="268家金融機構開辦前調查，2026年10月調查、11月24日公布：40%有意在2026年底前提供接近23小時每週5天服務；42%未決定如何營運覆蓋延長時段；10%預期首日流動性足供機構規模交易；另一題42%預期交割系統需停機超過1小時。各題獨立，使用0至100%共同尺度，非實際採用率">
+    <div class="rowlab">268 家金融機構｜開辦前預期｜共同尺度 0～100%</div>
+    <div class="rr"><div class="nm">有意在 2026 年底前提供接近 23 小時、每週 5 天服務</div><div class="tr"><i class="net" style="width:40%"></i></div><div class="v"><b>40%</b></div></div>
+    <div class="rr"><div class="nm">尚未決定如何在營運上覆蓋延長交易時段</div><div class="tr"><i class="net" style="width:42%"></i></div><div class="v"><b>42%</b></div></div>
+    <div class="rr"><div class="nm">預期首日流動性足以支應機構規模交易</div><div class="tr"><i class="net" style="width:10%"></i></div><div class="v"><b>10%</b></div></div>
+    <div class="rr"><div class="nm">預期延長時段上線後，自家交割系統需停機超過 1 小時</div><div class="tr"><i class="net" style="width:42%"></i></div><div class="v"><b>42%</b></div></div>
+  </div>
+  <p class="note">11/24 公布，調查於 10 月進行；橫條寬度＝各題百分比÷100%。兩個 42% 是不同問題，各題不得相加或堆疊。新聞稿未附完整問卷、抽樣框、逐題有效樣本與回覆率，也不能把百分比乘 268 換成精確家數。<sup><a href="#fn3">3</a></sup></p>
+  <p>另一個限制是造市參與自願。那斯達克問答雖稱既有 ATS 夜盤成交不到 1%，卻未交代統計期及以股數或金額計算的分母；它只能作為舊夜盤背景，不能當成首週占比，更不能與不同口徑的年增率相除。這些限制讓「需求已全面轉向」缺乏支持，並不證明制度必然失敗。<sup><a href="#fn2">2</a><a href="#fn3">3</a></sup></p>
+  <details class="oq"><summary>原文：機構調查新聞稿，About the survey 段落</summary><q>Figures reflect respondents’ expectations and plans, not observed outcomes.</q><sup><a href="#fn3">3</a></sup></details>
+  <div class="cl">
+    <div class="card cc"><div class="top"><b>那斯達克｜交易所</b><span class="lv lvA">A</span></div><p>把跨時區投資需求列為擴時理由，並確認 12/06 已啟用。<sup><a href="#fn1">1</a></sup></p><p class="chk">核對：啟用是已發生的事；全球需求會如何轉成夜盤成交，仍是待驗證的主張。<span class="lv lvU">單方說法</span><sup><a href="#fn1">1</a></sup></p></div>
+    <div class="card cc"><div class="top"><b>DTCC／NSCC｜清算機構</b><span class="lv lvA">A</span></div><p>24x5 清算支援交易所與 ATS，交易所維護時仍可受理合格交易。<sup><a href="#fn11">11</a></sup></p><p class="chk">核對：這是基礎設施能力；受理清算與完成款券交割須分開。<sup><a href="#fn11">11</a><a href="#fn9">9</a></sup></p></div>
+    <div class="card cc"><div class="top"><b>Broadridge、SIFMA、The ValueExchange｜調查主辦與執行者</b><span class="lv lvA">A</span></div><p>提醒成交能力與人員、系統及交割支援之間仍有準備落差。<sup><a href="#fn3">3</a></sup></p><p class="chk">核對：上圖是受訪者計畫與預期；文件來自當事方，仍不能把預期升格為實績。<sup><a href="#fn3">3</a></sup></p></div>
+    <div class="card cc"><div class="top"><b>FINRA｜自律組織</b><span class="lv lvA">A</span></div><p>券商可能限制可用時段、產品及委託，甚至不提供延長時段服務；流動性不足可能導致部分成交或完全未成交。<sup><a href="#fn12">12</a></sup></p><p class="chk">核對：這是風險與服務範圍說明，不是本週損失或事故統計。<sup><a href="#fn12">12</a></sup></p></div>
+    <div class="card cc"><div class="top"><b>彭金隆｜金管會主委，媒體轉述</b><span class="lv lvC">C</span></div><p>12/09 的共識門檻與當時市場觀察，詳見<a href="#s5">台灣政策段落</a>。<sup><a href="#fn15">15</a></sup></p><p class="chk">核對：官方原文本次未找到；官員觀察不能替代資金排擠的因果檢驗。<sup><a href="#fn15">15</a></sup></p></div>
+    <div class="card cc"><div class="top"><b>日本市場策略師｜媒體受訪者</b><span class="lv lvC">C</span></div><p>12/10 對流動性分散的疑慮，見<a href="#s2">標題對照</a>。<sup><a href="#fn16">16</a></sup></p><p class="chk">核對：本次未取得新一輪正式決議與成效測量，不能當成已發生的萎縮。<sup><a href="#fn16">16</a><a href="#fn18">18</a></sup></p></div>
+  </div>
+</section>
+
+<section id="s5">
+  <h2 class="sec">對台灣的影響：210 分鐘重疊可確定，資金排擠尚無因果證據</h2>
+  <p class="take">台灣集中市場普通交易標準時段為 09:00～13:30，共 270 分鐘；其中 10:00～13:30 的 210 分鐘，與那斯達克新增夜盤重疊。這是交易機會在時間上相遇，並非成交或資金移轉的證據。<span class="rj">研究者推算</span><sup><a href="#fn19">19</a><a href="#fn2">2</a></sup></p>
+  <div class="card band" role="img" aria-label="台灣普通交易270分鐘，09:00至13:30：09:00至10:00為60分鐘，未與那斯達克新增夜盤重疊；10:00至13:30為210分鐘，與新增夜盤重疊，占時段77.78%。前60分鐘交易所維護，ATS仍可能交易，非資金占比">
+    <div class="rowlab">台灣普通交易的 270 分鐘（冬令時間對照）</div>
+    <div class="track"><div class="seg no" style="width:22.222222%"></div><div class="seg num" style="width:77.777778%"></div></div>
+    <div class="ticks"><span style="left:0">09:00</span><span style="left:22.222222%">10:00</span><span style="left:100%">13:30</span></div>
+    <div class="keyl"><span><i style="background:var(--b-oth)"></i>60 分鐘：那斯達克交易所維護窗，ATS 仍可能交易</span><span><i style="background:var(--b-net)"></i>210 分鐘：與那斯達克新增夜盤重疊</span></div>
+  </div>
+  <p class="note">270＝13:30−09:00；210＝13:30−10:00；寬度＝各段分鐘÷270，交集占 77.78%。只算普通交易標準時段，不含盤後或其他盤別；比例不是投資人、成交或資金占比，也不把 09:00～10:00 寫成美國所有場所休市。<span class="rj">研究者推算</span><sup><a href="#fn19">19</a><a href="#fn2">2</a><a href="#fn12">12</a></sup></p>
+  <h3 class="subh">先影響服務選項與作業銜接</h3>
+  <p>對使用複委託的投資人，關鍵是券商實際開放哪個場次、哪些標的、哪些委託，以及取消與重送規則；交易所啟用本身不能回答這些問題。12/09 的券商服務進度僅是當時媒體轉述，本文不把準備上線者加成已供應服務的家數，也不當成 12/12 最新官方統計。<sup><a href="#fn12">12</a><a href="#fn9">9</a><a href="#fn15">15</a></sup></p>
+  <p>對證券服務、行情資訊、清算保管與基金後台，實務上要核對的是不同時鐘如何銜接：委託取消能否正確處理、成交被歸在哪個交易日、行情與參考資料能否接續，以及清算風控如何配合。正常盤的美東 16:00 收盤仍用於基金淨值等用途，不能因多了夜盤就假定所有後台流程一起延後。這是依文件辨識的作業核對項目，並非美方對台灣業者新增的法律義務。<sup><a href="#fn9">9</a><a href="#fn2">2</a><a href="#fn11">11</a></sup></p>
+  <h3 class="subh">共識門檻有前例，不能寫成本週新禁令</h3>
+  <p>鉅亨 12/09 轉述彭金隆表示，未有社會共識前不貿然延長，當時尚未觀察到明顯交易量排擠；中央社 7/08 已轉述暫不實施、沒有時間表，兩次說法的官方原文本次未找到。<span class="lv lvC">C</span><sup><a href="#fn15">15</a><a href="#fn20">20</a></sup></p>
+  <p>這些說法呈現相同政策門檻的延續，不能算成兩次獨立制度變更，也不代表永久排除延長。本文未取得可排除其他因素、辨識資金是否被吸走的同口徑證據；因此既不能宣稱台股資金已外流，也不能將「尚未觀察到」改寫成零影響已獲證實。<sup><a href="#fn15">15</a><a href="#fn20">20</a></sup></p>
+</section>
+
+<section id="s6">
+  <h2 class="sec">接下來看什麼：持續成交與正式接入，才能把制度改變推進到需求改變</h2>
+  <p class="take">CTA 規則允許符合成交條件代碼的延長時段成交納入綜合量，但不能只看總量就斷言夜盤成長。本文的驗證門檻是同時段、同分母的多期數據，再搭配實際服務與參與範圍；以下需求指標均未有排定發布日。<sup><a href="#fn10">10</a><a href="#fn3">3</a><a href="#fn12">12</a></sup></p>
+  <div class="nx">
+    <div class="nr"><div class="d u">逐交易日<br>發布日期未定</div><div class="t"><b>夜盤成交占比與集中度。</b>核對交易所資訊、UTP／CTA 綜合成交訊息，固定場所、夜盤起訖及成交量分母；連續多期增加，且標的與參與者擴大，才支持持續需求改變。單一事件夜晚放量不夠，不能先編首週基準。這是本文的判斷條件。<sup><a href="#fn1">1</a><a href="#fn7">7</a><a href="#fn10">10</a></sup></div></div>
+    <div class="nr"><div class="d u">日期未定</div><div class="t"><b>機構接入及客戶服務公告。</b>看會員與券商正式文件是否列出生效日、場次及可用範圍；取得這些紀錄，才能把服務意向改列實際供給。要進一步證明機構成交，仍須參與與成交資料。<sup><a href="#fn3">3</a><a href="#fn12">12</a></sup></div></div>
+    <div class="nr"><div class="d">12/24 13:00<br>美東冬令</div><div class="t"><b>短日正常盤提前結束。</b>台灣為 12/25 02:00。CTA 問答 Q8 列短日正常盤至 13:00；應對照交易所假日公告與行情時戳，不把正常盤結束當成所有服務同時停止。<span class="rj">研究者推算</span><sup><a href="#fn10">10</a></sup></div></div>
+    <div class="nr"><div class="d">12/24 17:01<br>美東冬令</div><div class="t"><b>CTA 資料系統結束。</b>台灣為 12/25 06:01。Q8 的 End of Day 指資料傳送與系統終日作業；17:01 不是交易所撮合時刻的保證，須分別核對。<span class="rj">研究者推算</span><sup><a href="#fn10">10</a></sup></div></div>
+    <div class="nr"><div class="d">12/25～12/27<br>美東日期</div><div class="t"><b>聖誕停盤與下一場。</b>依 CTA Q7 的週五聖誕節例子，週四夜間、週五正常盤與週五夜間不開；下一場美東 12/27 21:00，台灣 12/28 10:00。12/27 是官方週日規則對日曆的換算，非另一份單日通知；若有更新公告，須據此修正。<span class="rj">研究者推算</span><sup><a href="#fn10">10</a></sup></div></div>
+    <div class="nr"><div class="d u">日期未定</div><div class="t"><b>夜日交接是否調整。</b>發行人問答第 6 頁指定，交接長度若改，將由 Equity Trader Alert 公告；只有見到正式修訂，才更新 1,375 分鐘，不能先補成完整 1,380 分鐘撮合。<sup><a href="#fn2">2</a></sup></div></div>
+    <div class="nr"><div class="d u">日期未定</div><div class="t"><b>台灣正式制度程序。</b>看金管會、證交所研究、草案與公聽紀錄，是否出現適用盤別及生效日；取得正式文件，才把口頭評估改列制度變動。日本新一輪延長也須等正式決議，不能以疑慮代替決定。<sup><a href="#fn19">19</a><a href="#fn15">15</a><a href="#fn16">16</a></sup></div></div>
+  </div>
+  <div class="miss"><h3>這篇沒涵蓋的</h3><ul><li>尚未取得本週同口徑夜盤成交占比、機構參與家數與委託規模，也未取得全市場事故彙整；缺資料不等於沒有參與或沒有事故。</li><li>尚未取得台灣 12/09 備詢及 7/08 發言的官方逐字稿；政策說法維持媒體轉述等級。</li><li>尚未取得日本新一輪延長的正式決議、完整程序時程與流動性成效測量。</li></ul></div>
+
+  <div class="related">
+    <h3>相關議題<small>這篇沒展開、值得再追的問題；之後做成解析會在這裡加連結</small></h3>
+    <ol>
+      <li><span class="rq">延長交易後，哪些揭露與停牌程序仍沿用白天規則？</span><span class="rw">可補上交易時間變長與企業資訊供應之間的落差。</span></li>
+      <li><span class="rq">東京多開30分鐘，為何還得重排投信的後台流程？</span><span class="rw">可檢驗延長時段的成本是否只在交易系統。</span></li>
+      <li><span class="rq">券商開放夜盤與交易所開放夜盤，服務範圍差在哪？</span><span class="rw">可釐清制度可交易時段與客戶實際可用範圍的差距。</span></li>
+      <li><span class="rq">交易所與ATS的交易日切點不同，成交統計怎麼比？</span><span class="rw">切點與時區不同，可能讓跨市場成交量比較失真。</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="sources">
+  <h2 class="sec">來源與核對</h2>
+  <p class="trial"><b>這篇怎麼寫的：</b>以交易所、主管機關、行情與清算文件為主，逐項區分申請、核准、啟用與調查預期。媒體只保留標題及必要短述，台灣政策與日本疑慮維持轉述等級；未取得的證據明列，不補作實績。</p>
+  <div class="card srcbar" role="img" aria-label="實際引用21份獨立文件：A級當事機關或公司原文16份，占76.19%；C級單一媒體5份，占23.81%；核准命令不同排版只算1份，40條材料查核項目不當成40份來源">
+    <div class="track"><i class="a" style="width:76.190476%">A 原文 16</i><i class="c" style="width:23.809524%">C 媒體 5</i></div>
+    <div class="keyl"><span><i style="background:var(--ok)"></i>A 當事機關或公司原文：16 份</span><span><i style="background:var(--mid)"></i>C 單一媒體：5 份</span></div>
+  </div>
+  <p class="note">按下列實際註腳的獨立文件計數，16÷21＝76.19%、5÷21＝23.81%；同一核准命令的不同排版只算 1 份。調查主辦方原文列 A，數字性質仍是預期，來源等級不替代事件進度。<span class="rj">研究者推算</span></p>
+  <div class="stats"><div class="stat"><b>40 條</b><span>材料已完成原句查核的項目數</span></div><div class="stat"><b>21 份</b><span>本文實際引用的獨立文件</span></div><div class="stat"><b>16 份</b><span>A 級原文，不等於全部為實績</span></div></div>
+  <div class="card fn"><ol>
+    <li id="fn1"><span class="lv lvA">A</span>那斯達克，〈Nasdaq Explains: What is 23/5 Trading?〉，2026-12-06 21:00 EST，<a href="https://www.nasdaq.com/newsroom/nasdaq-explains-what-is-23-5-trading">啟用說明</a>。</li>
+    <li id="fn2"><span class="lv lvA">A</span>那斯達克，〈23/5 Trading — Frequently Asked Questions for Issuers〉，2026-12，第 1～3、5～7 頁，<a href="https://www.nasdaq.com/docs/nasdaq-global-trading-hours-faqs-for-issuers">發行人問答</a>。時段圖以現行推出細節為準。</li>
+    <li id="fn3"><span class="lv lvA">A</span>Broadridge、SIFMA、The ValueExchange，〈Wall Street Wants a 23-hour Trading Day, Is the Back Office Ready?〉，2026-11-24，<a href="https://www.broadridge.com/press-release/2026/wall-street-wants-a-23-hour-trading-day-is-the-back-office-ready">調查新聞稿</a>。10 月樣本 268 家；預期與計畫，非觀察結果。</li>
+    <li id="fn4"><span class="lv lvA">A</span>SEC，SR-Nasdaq-2025-109 修正版加速核准命令，Release No. 34-105199，2026-04-10（4/15 刊登），第 1、6、26、40 頁，<a href="https://public-inspection.federalregister.gov/2026-07259.pdf">官方公報公開文件</a>。另一排版未重複計數。</li>
+    <li id="fn5"><span class="lv lvA">A</span>DTCC，〈NSCC Now Live with Clearing Hours Extended to 24x5 Model〉，2026-06-29，<a href="https://www.dtcc.com/news/2026/june/29/nscc-now-live-with-clearing-hours-extended">清算已啟用公告</a>。</li>
+    <li id="fn6"><span class="lv lvA">A</span>那斯達克，Equity Trader Alert 2026-77，〈The Nasdaq Stock Market Moves to 23/5 Trading on December 6〉，2026-12-04，<a href="https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2026-77">最終提醒</a>。</li>
+    <li id="fn7"><span class="lv lvA">A</span>UTP，Vendor Alert 2026-36，〈REMINDER: UTP SIP Extended Trading Hours〉，2026-12-04，<a href="https://www.nasdaqtrader.com/TraderNews.aspx?id=UTP2026-36">行情啟用最終提醒</a>。</li>
+    <li id="fn8"><span class="lv lvA">A</span>NYSE Arca，〈Extended Hours Trading〉，確認 2026-12-06 啟用（12/12 核對），<a href="https://www.nyse.com/trade/equities/extended-hours-trading">啟用與場次頁</a>。同頁舊有計畫措辭不覆蓋開頭的啟用確認。</li>
+    <li id="fn9"><span class="lv lvA">A</span>那斯達克，〈Nasdaq global trading hours — Frequently Asked Questions〉，未標發布日（2026-12-12 核對），第 2～5 頁，<a href="https://www.nasdaq.com/docs/nasdaq-global-trading-hours-faqs">操作問答</a>。操作細節與新時程交叉核對，舊段落的待核准語氣不作目前進度。</li>
+    <li id="fn10"><span class="lv lvA">A</span>CTA／SIAC，〈CTA Extended Trading Hours — Frequently Asked Questions〉，v1.3，2026-11-20，Q2、Q6～8、Q12，<a href="https://www.ctaplan.com/publicdocs/ctaplan/CTA_Extended_Trading_Hours_FAQ.pdf">行情與假日問答</a>。聖誕後 12/27 日期由 Q7 週日例子換算。</li>
+    <li id="fn11"><span class="lv lvA">A</span>DTCC，〈Supporting 23x5 Trading for the U.S. Markets〉，2026-12-10，<a href="https://www.dtcc.com/insights/2026/supporting-23-by-5-trading-for-the-us-markets">交易與清算時鐘說明</a>。</li>
+    <li id="fn12"><span class="lv lvA">A</span>FINRA，〈延長時段交易須知〉，2026-12-03 發布，<a href="https://syndication.finra.org/content/extended-hours-trading-know-&#102;acts-0">官方風險與服務範圍說明</a>。內文另述跨場所交易日與 ATS 可於交易所維護窗交易。</li>
+    <li id="fn13"><span class="lv lvC">C</span>鉅亨，〈每天23小時！美股那斯達克將開啟「通宵交易」〉，2026-12-04 09:28，<a href="https://news.cnyes.com/news/id/6679995">報導原頁</a>。僅保留標題對照。</li>
+    <li id="fn14"><span class="lv lvC">C</span>鉅亨，〈告別「朝九晚四」！美股開啟23小時交易時代但華爾街大型機構不捧場　流動性與夜盤考驗並行〉，2026-12-07 06:40，<a href="https://news.cnyes.com/news/id/6682085">報導原頁</a>。不當成全體機構採用統計。</li>
+    <li id="fn15"><span class="lv lvC">C</span>鉅亨，〈美股23小時交易上路 彭金隆：無社會共識前 台股不會貿然跟進延長交易〉，2026-12-09 17:23，<a href="https://news.cnyes.com/news/id/6684577">報導原頁</a>。官方原文本次未找到；當時觀察與服務進度不升格為官方實績。</li>
+    <li id="fn16"><span class="lv lvC">C</span>鉅亨，〈策略師：延長東京股市交易時間 恐反而導致流動性萎縮〉，2026-12-10 15:10，<a href="https://m.cnyes.com/news/id/6688142">報導原頁</a>。疑慮不當成測量結果。</li>
+    <li id="fn17"><span class="lv lvA">A</span>東京證券交易所，〈取引時間の延伸の正式決定について〉，2023-09-20，第 1～2 頁，<a href="https://www.jpx.co.jp/corporate/news/news-releases/1030/jr4eth0000002b72-att/pressrelease_extension_of_trading_hours_ja.pdf">正式決定與時段圖</a>。</li>
+    <li id="fn18"><span class="lv lvA">A</span>JPX 自有媒體，東證交易時間延長回顧，2024-11-20，<a href="https://money-bu-jpx.com/news/article056602/">事後實施確認</a>。確認 11/05 已實施，並說明收盤競價收單。</li>
+    <li id="fn19"><span class="lv lvA">A</span>台灣證券交易所，〈交易制度〉「交易時間」段落，現行規則（2026-12-12 核對），<a href="https://www.twse.com.tw/zh/products/system/trading.html?hl=zh-TW">普通交易標準時段</a>。</li>
+    <li id="fn20"><span class="lv lvC">C</span>中央社，〈彭金隆：台股延長交易時間暫不實施　非現在優先事項〉，2026-07-08 10:37、14:24 更新，<a href="https://www.cna.com.tw/news/afe/202607080062.aspx">報導原頁</a>。官方原文本次未找到。</li>
+    <li id="fn21"><span class="lv lvA">A</span>UTP，Vendor Notice 2026-33，延長時段資料政策，2026-11-09，<a href="https://www.nasdaqtrader.com/TraderNews.aspx?id=UTP2026-33">行情時程與資料政策公告</a>。</li>
+  </ol></div>
+  <p class="foot">時間換算採本月美東冬令時間，台灣快 13 小時；圖中的分鐘合計與比例均標示推算。來源文件數與查核項目數分開計算，文件原文的預期也與已發生結果分開。這頁是資訊整理，不是投資建議。</p>
+</section>
+
+</div>
+</body>
+</html>

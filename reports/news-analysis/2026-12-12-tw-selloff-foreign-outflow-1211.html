@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>台股重挫的資金面</title>
+<style>
+:root{
+  --bg:#f5f6f8; --card:#ffffff; --ink:#1b2230; --muted:#5a6577; --line:#dfe3ea; --soft:#eef1f5;
+  --acc:#1a5fd0; --acc-bg:#e1ecfd;
+  --tw:#c2410c; --tw-bg:#fdecdb;
+  --ok:#14804a; --ok-bg:#dcf3e6;
+  --mid:#a86b00; --mid-bg:#fbefd4;
+  --bad:#c0392b; --bad-bg:#fbe3df;
+  --b-net:#1a5fd0; --b-add:#8fb3ef; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#1a5fd0; --s-new:#c2410c;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+    --acc:#86b4ff; --acc-bg:#172a4b;
+    --tw:#ffa06b; --tw-bg:#3e2815;
+    --ok:#4cc586; --ok-bg:#12341f;
+    --mid:#e8ab3c; --mid-bg:#3a2c0c;
+    --bad:#ff7b6e; --bad-bg:#3d1a16;
+    --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+    --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+  --acc:#86b4ff; --acc-bg:#172a4b;
+  --tw:#ffa06b; --tw-bg:#3e2815;
+  --ok:#4cc586; --ok-bg:#12341f;
+  --mid:#e8ab3c; --mid-bg:#3a2c0c;
+  --bad:#ff7b6e; --bad-bg:#3d1a16;
+  --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;overflow-wrap:anywhere}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 64px}
+h1,h2,h3,h4,p{margin:0}
+sup{font-size:.7em;line-height:0}
+sup a{color:var(--acc);text-decoration:none;padding:0 1px}
+sup a + a::before{content:",";color:var(--muted);padding-right:1px}
+.kicker{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.03em}
+h1{font-size:clamp(23px,3.3vw,33px);line-height:1.32;margin-top:4px}
+.trial{margin-top:12px;font-size:14px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
+.trial b{color:var(--ink)}
+.three{margin-top:16px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.three h2{font-size:17px}
+.three ol{margin:8px 0 0;padding-left:1.4em;display:grid;gap:8px;font-size:16px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:14px;align-items:center;font-size:13px;color:var(--muted)}
+.lv{display:inline-flex;align-items:center;font-size:12px;font-weight:700;border-radius:6px;padding:0 7px;line-height:1.7;white-space:nowrap}
+.lvA{color:var(--ok);background:var(--ok-bg)}
+.lvB{color:var(--acc);background:var(--acc-bg)}
+.lvC{color:var(--mid);background:var(--mid-bg)}
+.lvU{color:var(--tw);background:var(--tw-bg)}
+.rj{background:var(--mid-bg);border-radius:4px;padding:0 4px;font-size:.92em;white-space:nowrap}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.toc a{font-size:13.5px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:3px 11px}
+
+section{margin-top:42px}
+h2.sec{font-size:clamp(20px,2.4vw,24px);line-height:1.35}
+.take{margin-top:8px;font-size:16px;max-width:54em}
+.note{margin-top:10px;font-size:13.5px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+
+/* 進度 */
+.ladder{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.ladder li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 10px 12px;font-size:13px;line-height:1.5}
+.ladder li b{display:block;font-size:14.5px;line-height:1.35;margin-bottom:3px}
+.ladder li span{color:var(--muted)}
+.ladder li.done{border-top:5px solid var(--ok)}
+.ladder li.now{border:2px solid var(--tw);border-top-width:5px;background:var(--tw-bg)}
+.ladder li.now::before{content:"現在在這";position:absolute;top:-13px;left:8px;background:var(--tw);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:0 8px;line-height:1.8}
+.ladder li.next{border-top:5px dashed var(--line)}
+
+/* 稅率比較 */
+.rates{margin-top:16px;padding:14px 16px}
+.rr{display:grid;grid-template-columns:92px minmax(0,1fr) 128px;gap:10px;align-items:center;padding:4px 0}
+.rr .nm{font-size:14.5px;font-weight:700;text-align:right}
+.rr.tw .nm{color:var(--tw)}
+.rr .tr{position:relative;height:24px;background:var(--soft);border-radius:6px;overflow:hidden}
+.rr .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.rr .tr i.net{background:var(--b-net)}
+.rr .tr i.add{background:var(--b-add)}
+.rr .tr i.oth{background:var(--b-oth)}
+.rr.tw .tr{outline:2px solid var(--tw);outline-offset:1px}
+.rr .v{font-size:14px;line-height:1.35}
+.rr .v b{font-size:15.5px}
+.rr .v small{display:block;color:var(--muted);font-size:12px}
+.rkey{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13.5px}
+.rkey span{display:inline-flex;align-items:center;gap:6px}
+.rkey i{width:14px;height:12px;border-radius:3px;display:inline-block}
+
+/* 不疊加的算法 */
+.stk{margin-top:16px;padding:14px 16px;display:grid;gap:10px}
+.sr{display:grid;grid-template-columns:150px minmax(0,1fr) 58px;gap:10px;align-items:center}
+.sr .nm{font-size:14px;line-height:1.4;font-weight:700}
+.sr .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.sr .bar{display:flex;height:30px;border-radius:6px;overflow:hidden;background:var(--soft)}
+.sr .bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;min-width:0}
+.sr .bar .mfn{background:var(--s-mfn)}
+.sr .bar .old{background:var(--s-old)}
+.sr .bar .new{background:var(--s-new)}
+.sr .tot{font-size:18px;font-weight:800;text-align:right}
+
+/* 時間線 */
+.tl{list-style:none;margin:16px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:131px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl li{position:relative;display:grid;grid-template-columns:118px minmax(0,1fr);gap:28px;padding:6px 0}
+.tl li::before{content:"";position:absolute;left:126px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--muted)}
+.tl li.us::before{border-color:var(--acc);background:var(--acc)}
+.tl li.tw::before{border-color:var(--tw);background:var(--tw)}
+.tl li.fut::before{border-style:dashed;background:var(--card)}
+.tl li.big::before{width:16px;height:16px;left:124px;top:12px;border-color:var(--tw);background:var(--tw);box-shadow:0 0 0 4px var(--tw-bg)}
+.tl .d{font-size:14px;font-weight:700;text-align:right;line-height:1.5;padding-top:4px}
+.tl .d small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.tl .e{font-size:15px;line-height:1.6;padding-top:3px}
+.tl .e .lv{margin-left:6px;vertical-align:1px}
+
+/* 豁免三欄 */
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.gc{padding:14px 16px;border-top:5px solid var(--c)}
+.gc h3{font-size:16px;color:var(--c);line-height:1.4}
+.gc p.sub{font-size:13px;color:var(--muted);margin-top:2px}
+.gc ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.gc li{font-size:14px;line-height:1.55;padding-left:12px;border-left:3px solid var(--line)}
+.gc li small{color:var(--muted)}
+.gok{--c:var(--ok)} .g232{--c:var(--acc)} .gno{--c:var(--bad)}
+.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.cnt div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.cnt b{display:block;font-size:22px;line-height:1.2}
+.cnt span{font-size:13px;color:var(--muted)}
+
+/* 標題對原文 */
+.vs{display:grid;gap:10px;margin-top:16px}
+.vr{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+.vr .h{background:var(--soft);padding:12px 14px;font-size:15px;font-weight:700;line-height:1.5}
+.vr .h small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.vr .o{padding:12px 16px;font-size:14.5px;line-height:1.65}
+.vr .o small{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+.vr .o q{font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;color:var(--muted);quotes:"“" "”"}
+
+/* 官方說法 */
+.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.cc{padding:12px 16px}
+.cc .top{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.cc p{font-size:14.5px;line-height:1.65}
+.cc p.chk{font-size:13px;color:var(--muted);margin-top:6px}
+
+/* 接下來 */
+.nx{display:grid;gap:8px;margin-top:16px}
+.nr{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.nr .d{font-weight:700;font-size:14.5px}
+.nr .d.u{color:var(--muted)}
+.nr .t{font-size:14.5px;line-height:1.6}
+.miss{margin-top:16px;background:var(--soft);border:1px dashed var(--muted);border-radius:12px;padding:12px 16px}
+.miss h3{font-size:15.5px}
+.miss ul{margin:6px 0 0;padding-left:1.2em;font-size:14.5px;display:grid;gap:4px}
+
+/* 來源 */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.stat b{display:block;font-size:clamp(19px,5vw,23px);line-height:1.25;white-space:nowrap}
+.stat span{display:block;font-size:13px;color:var(--muted)}
+.fn{margin-top:16px;padding:12px 16px}
+.fn ol{margin:0;padding-left:1.8em;display:grid;gap:7px;font-size:13.5px;line-height:1.6}
+.fn li .lv{margin-right:4px}
+.fn a{color:var(--acc);word-break:break-all}
+.foot{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.7}
+
+/* 新增：先搞懂背景與 17 項產品舉例 */
+.subh{margin-top:22px;font-size:16.5px;line-height:1.4}
+.bg-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.bgc{padding:14px 16px;display:grid;gap:8px;align-content:start}
+.bgc h3{font-size:16px;line-height:1.4}
+.bgc p{font-size:14.5px;line-height:1.65}
+.bgc ul{margin:0;padding-left:1.2em;display:grid;gap:5px;font-size:14px;line-height:1.55}
+.myth{margin-top:14px;background:var(--tw-bg);border:1px solid var(--tw);border-radius:12px;padding:12px 16px;font-size:14.5px;line-height:1.65}
+.myth h3{font-size:15.5px;color:var(--tw);margin-bottom:4px}
+.myth ul{margin:4px 0 0;padding-left:1.25em;display:grid;gap:5px}
+
+.tbl-wrap{margin-top:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.ctbl,.ptbl{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.55}
+.ctbl{min-width:540px}
+.ptbl{min-width:760px}
+.ctbl th,.ctbl td,.ptbl th,.ptbl td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ctbl thead th,.ptbl thead th{background:var(--soft);font-size:13px;font-weight:700;white-space:nowrap}
+.ctbl tbody tr:last-child td,.ptbl tbody tr:last-child td{border-bottom:none}
+.ptbl th.num,.ptbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ptbl td.num b{font-size:14.5px}
+.ptbl tr.grp td{background:var(--soft);font-weight:700;font-size:13.5px;color:var(--ink);padding:7px 11px}
+.ptbl .code{display:block;font-size:12px;color:var(--muted);font-family:Consolas,"Cascadia Mono",monospace}
+.ptbl .subv{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
+.ptbl .hi{color:var(--tw)}
+.ptbl .ok{color:var(--ok)}
+.ptbl .bad{color:var(--bad)}
+
+.chain{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.chain li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;box-shadow:var(--shadow)}
+.chain li .step{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.chain li .num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;flex-shrink:0}
+.chain li.now-step{border:2px solid var(--tw);background:var(--tw-bg)}
+.chain li.now-step .num{background:var(--tw)}
+.chain li b{display:block;font-size:15px;line-height:1.4;margin-bottom:4px}
+.chain li .src{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:12px;color:var(--muted)}
+
+.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.gloss div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.6}
+.gloss b{display:block;font-size:14.5px;margin-bottom:2px}
+
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.fc{padding:12px 14px;border-top:4px solid var(--c)}
+.fc h3{font-size:15px;color:var(--c);line-height:1.35}
+.fc p{font-size:13.5px;line-height:1.6;margin-top:5px}
+.fc .eq{margin-top:6px;background:var(--soft);border-radius:8px;padding:6px 9px;font-size:13px;font-weight:700}
+.f-now{--c:var(--s-old)} .f-prop{--c:var(--tw)} .f-alt{--c:var(--bad)}
+
+.assume{margin-top:14px;background:var(--mid-bg);border:1px dashed var(--mid);border-radius:12px;padding:11px 15px;font-size:14px;line-height:1.65}
+.assume b{color:var(--ink)}
+
+.pchart{margin-top:16px;padding:14px 16px;display:grid;gap:14px}
+.pr{display:grid;grid-template-columns:168px minmax(0,1fr);gap:12px;align-items:center}
+.pr .pn{font-size:14px;font-weight:700;line-height:1.4}
+.pr .pn small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.pr .bars{display:grid;gap:5px}
+.pr .br{display:grid;grid-template-columns:56px minmax(0,1fr) 48px;gap:8px;align-items:center;font-size:12.5px}
+.pr .br .lb{color:var(--muted);text-align:right;white-space:nowrap}
+.pr .br .tr{height:16px;background:var(--soft);border-radius:5px;overflow:hidden;position:relative}
+.pr .br .tr i{display:block;height:100%;border-radius:5px}
+.pr .br .tr i.c-now{background:var(--s-old)}
+.pr .br .tr i.c-prop{background:var(--s-new)}
+.pr .br .tr i.c-alt{background:var(--bad)}
+.pr .br .tr i.c-zero{background:var(--ok);min-width:4px}
+.pr .br .val{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll-hint{font-size:12.5px;color:var(--muted);margin-top:12px}
+
+@media (max-width:900px){
+  .ladder{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}
+  .g3,.cnt,.bg-cards,.chain,.f3{grid-template-columns:minmax(0,1fr)}
+  .cl,.gloss{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .ladder{grid-template-columns:minmax(0,1fr);row-gap:14px}
+  .ladder li.now{margin-top:6px}
+  .rr{grid-template-columns:64px minmax(0,1fr) 96px;gap:8px}
+  .rr .nm{font-size:13.5px}
+  .rr .v{font-size:13px}
+  .sr{grid-template-columns:minmax(0,1fr) 52px;row-gap:4px}
+  .sr .nm{grid-column:1 / -1}
+  .pr{grid-template-columns:minmax(0,1fr);gap:6px}
+  .pr .br{grid-template-columns:50px minmax(0,1fr) 46px;gap:6px}
+  .tl::before{left:7px}
+  .tl li{grid-template-columns:minmax(0,1fr);gap:2px;padding:6px 0 6px 28px}
+  .tl li::before{left:2px}
+  .tl li.big::before{left:0}
+  .tl .d{text-align:left}
+  .vr{grid-template-columns:minmax(0,1fr)}
+  .nr{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+/* ===== 共用追加樣式（301 那篇沒有、之後每篇都用）。init_template.py 會把這個檔併進 template\head.html ===== */
+
+/* 長引文自己一行 */
+.qline{display:block;margin-top:6px;font-family:Consolas,"Cascadia Mono",monospace;font-size:12.5px;line-height:1.6;color:var(--muted);quotes:"\201c" "\201d"}
+
+/* --- v2 結構：首屏四問、跳轉按鈕、收合的來源等級／名詞速查／原文 --- */
+.four{margin-top:14px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.four h2{font-size:17px}
+.four dl{margin:8px 0 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 12px}
+.four dt{font-size:13.5px;font-weight:800;color:var(--acc);padding-top:1px}
+.four dd{margin:0;font-size:15.5px;line-height:1.65}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.jump a{flex:1 1 220px;display:block;text-decoration:none;font-size:14.5px;font-weight:700;color:var(--acc);background:var(--acc-bg);border:1px solid var(--acc);border-radius:10px;padding:9px 12px}
+.legend-pop,.gloss-pop{margin-top:12px;font-size:13.5px}
+.legend-pop summary,.gloss-pop summary{cursor:pointer;color:var(--acc);font-weight:700}
+.legend-pop>div,.legend-pop>ul,.gloss-pop>dl{margin:8px 0 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.legend-pop>div,.legend-pop>ul{display:grid;gap:6px;list-style:none}
+.gloss-pop dl{display:grid;gap:6px}
+.gloss-pop dt{font-weight:700}
+.gloss-pop dd{margin:0 0 4px;color:var(--muted)}
+.oq{margin:6px 0 2px;font-size:13px}
+.oq summary{cursor:pointer;color:var(--muted);font-weight:600}
+.oq q{display:block;margin-top:6px;padding:8px 12px;background:var(--soft);border-left:3px solid var(--acc);border-radius:6px;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.6;color:var(--ink);quotes:"\201c" "\201d"}
+
+/* --- v3 圖像元件（2026-12-01）。顏色語意固定：綠＝准或已確認、黃＝附條件或延後、紅＝駁回或沒准、灰＝不在權限或媒體說法、藍＝中性數字 --- */
+
+/* 1 首屏：三個大數字＋進度條 */
+.hero3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.hero3 div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow)}
+.hero3 b{display:block;font-size:clamp(19px,5.6vw,28px);line-height:1.2}
+.hero3 span{display:block;font-size:12.5px;color:var(--muted);line-height:1.45}
+.hero3 .ok b{color:var(--ok)} .hero3 .mid b{color:var(--mid)} .hero3 .bad b{color:var(--bad)} .hero3 .num b{color:var(--acc)}
+.steps{display:flex;gap:4px;margin:10px 0 0;padding:0;list-style:none}
+.steps li{flex:1 1 0;min-width:0;font-size:11.5px;line-height:1.35;text-align:center;padding:6px 3px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.steps li b{display:block;font-size:12.5px}
+.steps li.done{background:var(--ok-bg);color:var(--ok)}
+.steps li.now{background:var(--tw);color:var(--card)}
+
+/* 2 範圍帶：把一段範圍（高度、金額、稅率區間）照比例切成幾段 */
+.band{margin-top:14px;padding:16px 16px 14px}
+.band .rowlab{font-size:13px;font-weight:700;margin:10px 0 4px}
+.band .rowlab:first-child{margin-top:0}
+.band .track{position:relative;display:flex;height:30px;border-radius:7px;overflow:hidden;background:var(--soft)}
+.band .seg{height:100%}
+.seg.ok{background:var(--ok)} .seg.mid{background:var(--mid)} .seg.bad{background:var(--bad)} .seg.ask{background:var(--b-add)} .seg.num{background:var(--b-net)}
+.seg.no{background:repeating-linear-gradient(45deg,var(--b-oth) 0 6px,transparent 6px 12px)}
+.band .ticks{position:relative;height:34px;font-size:11.5px;color:var(--muted)}
+.band .ticks span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
+.band .ticks span.low{top:17px}
+.band .ticks span:first-child{transform:none}
+.band .ticks span:last-child{transform:translateX(-100%)}
+.keyl{display:grid;gap:5px;margin-top:10px;font-size:13.5px}
+.keyl span{display:flex;gap:8px;align-items:baseline}
+.keyl i{flex:0 0 14px;height:12px;border-radius:3px;display:inline-block;transform:translateY(1px)}
+
+/* 3 單位圖：一格代表固定數量，量級差很多時用（橫條會細到看不見） */
+.units{margin-top:14px;padding:14px 16px;display:grid;gap:12px}
+.urow{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:start}
+.urow .nm{font-size:13.5px;font-weight:700;line-height:1.4}
+.urow .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:2px;max-width:560px}
+.cells i{aspect-ratio:1;border-radius:2px;background:var(--b-net)}
+.cells.plan i{background:var(--b-add)}
+.cells.real i{background:var(--b-oth)}
+.cells i.half{background:linear-gradient(90deg,var(--b-net) 50%,var(--soft) 50%)}
+.cells.plan i.half{background:linear-gradient(90deg,var(--b-add) 50%,var(--soft) 50%)}
+.cells.real i.half{background:linear-gradient(90deg,var(--b-oth) 50%,var(--soft) 50%)}
+
+/* 4 階梯圖＋時間尺：幾個期限各要做到多少、彼此隔多久 */
+.ms{margin-top:14px;padding:16px}
+.ms .bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;align-items:end;height:150px;border-bottom:2px solid var(--line)}
+.ms .bars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.ms .bars b{font-size:14px;margin-bottom:3px}
+.ms .bars i{display:block;background:var(--b-net);border-radius:6px 6px 0 0;min-height:4px}
+.ms .lab{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;text-align:center;font-size:12.5px;margin-top:6px}
+.ms .lab small{display:block;color:var(--muted);font-size:11.5px}
+.ruler{display:flex;margin-top:14px;font-size:11.5px;color:var(--muted);text-align:center}
+.ruler span{border-top:4px solid var(--b-add);padding-top:4px;min-width:0}
+.ruler span.wait{border-top-color:var(--mid)}
+
+/* 5 裁決列：一列一個爭點，中間的色塊是結果 */
+.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)} .chip.mid{background:var(--mid-bg);color:var(--mid)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)} .chip.out{background:var(--soft);color:var(--muted)}
+.rul{display:grid;gap:8px;margin-top:14px}
+.rul .r{display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(0,1.6fr);gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.rul .r .chip{justify-self:start}
+.rul .issue{font-size:14.5px;font-weight:700;line-height:1.4}
+.rul .issue small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.rul .why{font-size:13.5px;line-height:1.5;color:var(--muted)}
+
+/* 6 來源強度條：這篇有多少靠官方原文 */
+.srcbar{margin-top:14px;padding:14px 16px}
+.srcbar .track{display:flex;height:26px;border-radius:7px;overflow:hidden}
+.srcbar .track i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:var(--card);min-width:0;white-space:nowrap;overflow:hidden}
+.srcbar .track i.a{background:var(--ok)} .srcbar .track i.b{background:var(--acc)} .srcbar .track i.u{background:var(--tw)} .srcbar .track i.c{background:var(--mid)}
+
+@media (max-width:640px){
+  .four dl{grid-template-columns:minmax(0,1fr);gap:2px}
+  .four dd{margin-bottom:8px}
+  .hero3{grid-template-columns:minmax(0,1fr)}
+  .hero3 div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center}
+  .hero3 b{font-size:20px;line-height:1.25}
+  .steps li{font-size:10.5px}
+  .steps li b{font-size:11.5px}
+  .urow{grid-template-columns:minmax(0,1fr);gap:4px}
+  .rul .r{grid-template-columns:minmax(0,1fr);gap:4px}
+}
+
+/* 相關議題（2026-12-06）：文末延伸問題，像 Perplexity；related.md 由 assemble_page.py 放進第 6 節最後 */
+.related{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 4px;box-shadow:var(--shadow)}
+.related h3{font-size:15.5px;margin:0}
+.related h3 small{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:2px}
+.related ol{list-style:none;margin:8px 0 0;padding:0}
+.related li{position:relative;border-top:1px solid var(--line);padding:9px 56px 9px 0}
+.related li::after{content:"\5F85\89E3\6790";position:absolute;right:0;top:11px;font-size:11.5px;line-height:1.4;padding:1px 6px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.related li.done::after{content:"\2192";background:none;font-size:16px;top:8px;font-weight:700;color:var(--tw)}
+.related .rq{display:block;font-weight:600;line-height:1.5}
+.related .rw{display:block;font-size:13px;line-height:1.5;color:var(--muted);margin-top:2px}
+.related li.done a{display:block;color:inherit;text-decoration:none}
+.related li.done .rq{color:var(--tw)}
+/* 本篇追加 */
+/* 沿用既有元件，無新增樣式。 */
+.backlink{margin:0 0 8px;font-size:14px}.backlink a{color:var(--acc);text-decoration:none}.backlink a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="backlink"><a href="../../category.html?cat=news-analysis">← 新聞解析</a></p>
+  <p class="kicker">新聞解析｜資料截至 2026-12-12 10:16（台灣時間）</p>
+  <h1>外資賣超501.88億元：現貨減碼、期貨淨買與台幣走貶，要分開看</h1>
+  <div class="hero3" role="img" aria-label="2026年12月11日三種口徑：上市集中市場外資及陸資、不含外資自營商，現貨淨賣超501.88億元；臺股期貨TXF外資未平倉淨空單96,653口；銀行間收盤1美元兌新台幣33.096元。三項不能相加。">
+    <div class="num"><b>501.88億</b><span>新台幣｜上市現貨淨賣超<br>外資及陸資，不含外資自營商</span></div>
+    <div class="num"><b>96,653口</b><span>臺股期貨TXF<br>外資未平倉淨空餘額</span></div>
+    <div class="num"><b>33.096</b><span>1美元兌新台幣元<br>銀行間成交收盤匯率</span></div>
+  </div>
+  <p class="note">三格分別是成交差額、契約部位與匯率，沒有共同的加總單位；金額由元除以100,000,000，四捨五入至小數2位。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn4">4</a></sup></p>
+  <ol class="steps" role="img" aria-label="資訊進度，非因果鏈：Fed決議於台灣2026年12月10日公開；閉門聽證於台灣12月11日舉行；12月11日現貨、期貨及匯率已公布，是目前進度；央行會議排定12月17日。">
+    <li class="done"><b>Fed決議</b>台灣12/10</li>
+    <li class="done"><b>閉門聽證</b>台灣12/11</li>
+    <li class="now"><b>三市公布</b>12/11・現在</li>
+    <li><b>央行會議</b>12/17・預定</li>
+  </ol>
+  <p class="note">這是資訊公開的進度，不是已證明的因果順序；各格等寬，不表示事件間隔長短。<sup><a href="#fn11">11</a><a href="#fn15">15</a><a href="#fn16">16</a><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn4">4</a><a href="#fn17">17</a></sup></p>
+  <div class="four">
+    <h2>先看結論</h2>
+    <dl>
+      <dt>之前已經知道的</dt><dd>Fed升息決議在台灣12/10凌晨公開，並非12/11才決定。<sup><a href="#fn11">11</a></sup></dd>
+      <dt>這次新增的</dt><dd>12/11現貨外資及陸資賣超501.88億元；期貨當日淨買3,386口，仍留96,653口淨空單；台幣收33.096。三種結果可以同日並存。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn4">4</a></sup></dd>
+      <dt>還沒定的</dt><dd>12/11官方單日淨匯出與央行調節細節尚未取得；Nscale完整融資未到位的說法仍是媒體轉述。<sup><a href="#fn6">6</a><a href="#fn7">7</a><a href="#fn13">13</a></sup></dd>
+      <dt>下一個驗證點</dt><dd>12/17央行會議的決議與公開說明。是否調整政策，以當天文件為準。<sup><a href="#fn17">17</a></sup></dd>
+    </dl>
+  </div>
+  <nav class="jump" aria-label="重點跳轉"><a href="#s1">501.88億元量的是什麼 ↓</a><a href="#s2">707.9億與3,386口差在哪 ↓</a><a href="#s6">下一份文件何時看 ↓</a></nav>
+  <nav class="toc" aria-label="文章目錄"><a href="#s1">原文與口徑</a><a href="#s2">媒體對照</a><a href="#s3">規模與時間線</a><a href="#s4">各方說法</a><a href="#s5">台灣影響</a><a href="#s6">後續驗證</a></nav>
+  <details class="legend-pop"><summary>ⓘ 來源等級說明</summary><ul>
+    <li><span class="lv lvA">A</span>當事機關或公司原始文件；仍須限定它能證明的事情。</li>
+    <li><span class="lv lvB">B</span>兩個以上獨立來源一致；共同轉述同一份聲明不算獨立。</li>
+    <li><span class="lv lvC">C</span>單一媒體或事務所；本文的融資轉述維持此級。</li>
+    <li><span class="lv lvU">單方說法</span>當事人的主張或預測；公司自述的合約狀態與機關統計分開標示。</li>
+    <li><span class="rj">研究者推算</span>依原數值換算、相減或比較，並非另有一份官方結論。</li>
+  </ul></details>
+</header>
+
+<section id="s1">
+  <h2 class="sec">現貨賣超不等於匯出：先確認誰賣、統計到哪裡</h2>
+  <p class="take">12/11的501.88億元，是上市集中市場「外資及陸資、不含外資自營商」賣出減買進的差額；不含上櫃，也不是全部外資的跨境資金流。期貨口數及外匯收盤各有自己的統計，不能拿來接成同一筆錢的去向。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn4">4</a><a href="#fn6">6</a></sup></p>
+  <div class="card rates" role="img" aria-label="2026年12月11日上市集中市場法人四個互斥分項的淨賣超：外資及陸資不含外資自營商501.88億元，投信97.16億元，自營商自行買賣75.78億元，自營商避險32.72億元。合計707.54億元，合計不另畫一條。">
+    <div class="rr"><div class="nm">外資及陸資</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>501.88億元</b><small>不含外資自營商</small></div></div>
+    <div class="rr"><div class="nm">投信</div><div class="tr"><i class="net" style="width:19.3590%"></i></div><div class="v"><b>97.16億元</b><small>淨賣超</small></div></div>
+    <div class="rr"><div class="nm">自營商<br>自行買賣</div><div class="tr"><i class="net" style="width:15.0986%"></i></div><div class="v"><b>75.78億元</b><small>淨賣超</small></div></div>
+    <div class="rr"><div class="nm">自營商<br>避險</div><div class="tr"><i class="net" style="width:6.5199%"></i></div><div class="v"><b>32.72億元</b><small>淨賣超</small></div></div>
+  </div>
+  <p class="note">單位為新台幣億元；圖寬＝各分項原始淨賣超元數÷50,187,919,204×100%，全用藍色表示中性數字。四項加總70,753,650,336元，顯示707.54億元；合計不再加入分項。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a></sup></p>
+  <h3 class="subh">三張表回答的是不同問題</h3>
+  <div class="tbl-wrap"><table class="ctbl"><thead><tr><th scope="col">市場</th><th scope="col">12/11可以確認什麼</th><th scope="col">不能由此確認什麼</th></tr></thead><tbody>
+    <tr><th scope="row">上市現貨成交</th><td>外資及陸資買進1,906.54億元、賣出2,408.42億元；淨賣超501.88億元。<sup><a href="#fn1">1</a></sup></td><td>資金是否換成美元、何時匯出及匯出多少，成交表沒有提供。<sup><a href="#fn1">1</a></sup></td></tr>
+    <tr><th scope="row">臺股期貨TXF</th><td>當日交易多空淨額正3,386口；未平倉多空淨額負96,653口。前者量當日流量，後者量留下的部位。<sup><a href="#fn2">2</a></sup></td><td>不能換成現貨賣股金額或匯出量，也不能推定所有外資採同一策略。<sup><a href="#fn2">2</a></sup></td></tr>
+    <tr><th scope="row">銀行間外匯收盤</th><td>1美元兌新台幣33.096元，來源為台北外匯經紀。<sup><a href="#fn4">4</a></sup></td><td>收盤值沒有列交易對手，也沒有列央行當日調節金額。<sup><a href="#fn4">4</a></sup></td></tr>
+  </tbody></table></div>
+  <p class="note">證交所的成交範圍含一般、零股、盤後定價與鉅額交易，不含拍賣、標購；外資自營商已計入自營商，不能再加一次。本文各筆現貨元數均除以100,000,000後顯示至小數2位。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a></sup></p>
+  <details class="oq"><summary>原文：證交所12/11統計表，外資及陸資完整資料列與統計範圍附註</summary><p>欄位依序為單位名稱、買進金額、賣出金額、買賣差額；單位為元。</p><q>["外資及陸資(不含外資自營商)","190,653,700,081","240,841,619,285","-50,187,919,204"]</q><p><q>本統計資訊含一般、零股、盤後定價、鉅額，不含拍賣、標購。</q><sup><a href="#fn1">1</a></sup></p></details>
+  <details class="oq"><summary>原文：期交所12/11臺股期貨表，外資完整資料列</summary><p>依序為當日交易多方、空方、多空淨額，再接未平倉多方、空方、多空淨額；每組先口數、後契約金額（千元）。金額不是匯出統計。</p><q>外資 100,156 749,626,628 96,770 724,737,435 3,386 24,889,193 11,818 86,440,644 108,471 792,957,164 -96,653 -706,516,520</q><sup><a href="#fn2">2</a></sup></details>
+  <details class="oq"><summary>原文：央行銀行間收盤匯率表，12/11日期與數值</summary><q>2026/12/11 33.096</q><sup><a href="#fn4">4</a></sup></details>
+  <h3 class="subh">真正的匯出資料，目前只有不同期間的月報</h3>
+  <p class="take">金管會12/4公布11月外資及陸資淨匯出82.78億美元，是整月流量；央行公布11月底存底5,896.38億美元，是月底存量。存底較前月底少67.99億美元，變動因素包含投資收益、匯率變動及進場調節，不能倒算成12/11的賣匯量，也不能與501.88億元相加減。<sup><a href="#fn6">6</a><a href="#fn7">7</a></sup></p>
+  <details class="oq"><summary>原文：金管會11月統計第2頁，月份匯出入完整表</summary><q>（一）外資及陸資115 年11 月份淨匯(出)入情形： 金額單位：美元/億元 115 年11 月份 115 年累計至11 月底 境外外國機構投資人、華僑及外國自然人 累積淨匯(出)入 (82.69) 934.06 陸資累積淨匯(出)入 (0.09) 2.45 合計 (82.78) 936.51</q><sup><a href="#fn6">6</a></sup></details>
+  <details class="gloss-pop"><summary>名詞速查</summary><dl>
+    <dt>淨賣超</dt><dd>同一統計範圍內，賣出金額超過買進金額的部分；不等於淨匯出。<sup><a href="#fn1">1</a><a href="#fn6">6</a></sup></dd>
+    <dt>交易多空淨額</dt><dd>當日多方口數減空方口數，是流量；未平倉餘額則是尚未沖銷的部位存量。<sup><a href="#fn2">2</a></sup></dd>
+    <dt>淨空單</dt><dd>未平倉空方多於多方的差額；本文以正數表示空方超出的口數。<sup><a href="#fn2">2</a></sup></dd>
+    <dt>銀行間收盤匯率</dt><dd>本文採每美元可兌的新台幣元數；數字上升表示新台幣貶值。<sup><a href="#fn4">4</a></sup></dd>
+  </dl></details>
+</section>
+
+<section id="s2">
+  <h2 class="sec">707.9億、回補3,386口與33.1防線，都要補上口徑</h2>
+  <p class="take">有些數字對得上，描述卻跨了欄位；也有金額直接對不上。本文以官方原表呈現成交結果，同時保留媒體版本與尚未釐清的差異。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn8">8</a><a href="#fn9">9</a></sup></p>
+  <div class="vs">
+    <div class="vr"><div class="h">法人合計707.9億元<small>鉅亨法人報導；匯率報導另列707.89億元</small></div><div class="o">官方合計為707.54億元；投信為97.16億元，媒體兩篇均列97.52億元。本文未取得媒體計算底表及官方版本歷程，差額原因未知，不能自行解釋成修訂或口徑差異。<sup><a href="#fn1">1</a><a href="#fn8">8</a><a href="#fn9">9</a></sup></div></div>
+    <div class="vr"><div class="h">自營商108.49億元<small>鉅亨匯率報導</small></div><div class="o">官方自行買賣與避險兩項原始元數相加為10,849,854,066元，換算108.50億元；法人報導列108.5億元，與此顯示值相同。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a><a href="#fn8">8</a><a href="#fn9">9</a></sup></div></div>
+    <div class="vr"><div class="h">外資回補3,386口<small>鉅亨法人報導</small></div><div class="o">3,386是當日交易淨買口數。未平倉淨空單實際減少3,348口，兩者相差38口；本次沒有可解釋差距的調節資料。多空兩邊的存量拆解見<a href="#s3">下一節</a>。<span class="rj">研究者推算</span><sup><a href="#fn2">2</a><a href="#fn3">3</a><a href="#fn8">8</a></sup></div></div>
+    <div class="vr"><div class="h">提款逾501億元<small>鉅亨匯率報導</small></div><div class="o">501.88億元與現貨原表換算一致；「提款」卻不能替代跨境匯出統計。本文未取得12/11官方日流量，不能寫成這筆錢已全數匯出。<sup><a href="#fn1">1</a><a href="#fn6">6</a><a href="#fn9">9</a></sup></div></div>
+    <div class="vr"><div class="h">央行力守33.1<small>鉅亨匯率報導</small></div><div class="o">33.096只能確認銀行間收盤值。央行公開政策寫明沒有預設目標或特定防守價位，本次也未取得當日調節金額；媒體描述不能寫成官方承諾。<sup><a href="#fn4">4</a><a href="#fn5">5</a><a href="#fn9">9</a></sup></div></div>
+    <div class="vr"><div class="h">「三大利空」是哪三項？<small>鉅亨全球因素分析</small></div><div class="o">該報導列的是AI融資、Fed及通膨；本文另核對國會聽證，不把聽證冒充該報導原列的第三項，也不把媒體解讀寫成官方因果認定。<sup><a href="#fn10">10</a><a href="#fn16">16</a></sup></div></div>
+  </div>
+</section>
+
+<section id="s3">
+  <h2 class="sec">淨買期貨仍留淨空部位，台幣則比前日貶8.8分</h2>
+  <p class="take">期貨交易淨額從12/10的負2,540口轉為12/11的正3,386口，未平倉餘額仍為淨空。匯率比較的是相鄰交易日收盤；兩張圖量的事情不同，不能用其中一張替另一張解釋動機。<sup><a href="#fn2">2</a><a href="#fn3">3</a><a href="#fn4">4</a></sup></p>
+  <h3 class="subh">先看部位：淨空從100,001口降至96,653口</h3>
+  <div class="card rates" role="img" aria-label="臺股期貨TXF外資未平倉淨空單，2026年12月10日100,001口，12月11日96,653口，減少3,348口；兩條從零起算，不合併小型或微型契約。">
+    <div class="rr"><div class="nm">12/10</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>100,001口</b><small>未平倉淨空</small></div></div>
+    <div class="rr"><div class="nm">12/11</div><div class="tr"><i class="net" style="width:96.6520%"></i></div><div class="v"><b>96,653口</b><small>未平倉淨空</small></div></div>
+  </div>
+  <p class="note">只比較同一TXF契約類別、同一外資欄，不合併乘數不同的小型與微型契約。圖寬＝淨空口數÷100,001×100%；淨空減少＝100,001－96,653＝3,348口。<span class="rj">研究者推算</span><sup><a href="#fn2">2</a><a href="#fn3">3</a></sup></p>
+  <div class="tbl-wrap"><table class="ptbl"><thead><tr><th scope="col">外資欄位</th><th scope="col">12/11（口）</th><th scope="col">12/10（口）</th><th scope="col">兩日變化</th></tr></thead><tbody>
+    <tr><th scope="row">未平倉多方</th><td class="num">11,818</td><td class="num">9,739</td><td>增加2,079口</td></tr>
+    <tr><th scope="row">未平倉空方</th><td class="num">108,471</td><td class="num">109,740</td><td>減少1,269口</td></tr>
+    <tr><th scope="row">未平倉淨空</th><td class="num">96,653</td><td class="num">100,001</td><td>減少3,348口</td></tr>
+  </tbody></table></div>
+  <p class="note">變化欄為相減推算：3,348＝2,079＋1,269，不能全部稱為空單回補；空方存量減少也不是逐筆平倉明細。<span class="rj">研究者推算</span><sup><a href="#fn2">2</a><a href="#fn3">3</a></sup></p>
+  <p class="take">再看當日交易：買方100,156口減賣方96,770口，等於淨買3,386口；它與上表的存量變化相差38口，原因維持未知。期交所也提醒，法人淨額只是許多機構不同看法互抵的結果，不能當成整類法人的共同策略。<span class="rj">研究者推算</span><sup><a href="#fn2">2</a><a href="#fn3">3</a></sup></p>
+  <h3 class="subh">再看匯率：圖長只比每日變動大小，升貶另標</h3>
+  <div class="card rates" role="img" aria-label="2026年12月7日至11日，相較前一交易日銀行間收盤的新台幣變動：12月7日升2.6分，8日貶2.4分，9日貶3.7分，10日升0.8分，11日貶8.8分。橫條同為藍色，長度只比變動絕對值。">
+    <div class="rr"><div class="nm">12/7</div><div class="tr"><i class="net" style="width:29.5455%"></i></div><div class="v"><b>升2.6分</b><small>比前一交易日</small></div></div>
+    <div class="rr"><div class="nm">12/8</div><div class="tr"><i class="net" style="width:27.2727%"></i></div><div class="v"><b>貶2.4分</b><small>比前一交易日</small></div></div>
+    <div class="rr"><div class="nm">12/9</div><div class="tr"><i class="net" style="width:42.0455%"></i></div><div class="v"><b>貶3.7分</b><small>比前一交易日</small></div></div>
+    <div class="rr"><div class="nm">12/10</div><div class="tr"><i class="net" style="width:9.0909%"></i></div><div class="v"><b>升0.8分</b><small>比前一交易日</small></div></div>
+    <div class="rr"><div class="nm">12/11</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>貶8.8分</b><small>比前一交易日</small></div></div>
+  </div>
+  <p class="note">變動分數＝（當日收盤－前一交易日收盤）×100，正值為台幣貶值、負值為升值；圖寬＝變動分數絕對值÷8.8×100%。圖長只比變動絕對值，不表示匯率水準或央行調節量；12/7比較基準為12/4的32.981。<span class="rj">研究者推算</span><sup><a href="#fn4">4</a></sup></p>
+  <div class="tbl-wrap"><table class="ctbl"><thead><tr><th scope="col">收盤日期</th><th scope="col">1美元兌新台幣元</th><th scope="col">比前一交易日</th></tr></thead><tbody>
+    <tr><th scope="row">2026-12-07</th><td>32.955</td><td>升2.6分</td></tr>
+    <tr><th scope="row">2026-12-08</th><td>32.979</td><td>貶2.4分</td></tr>
+    <tr><th scope="row">2026-12-09</th><td>33.016</td><td>貶3.7分</td></tr>
+    <tr><th scope="row">2026-12-10</th><td>33.008</td><td>升0.8分</td></tr>
+    <tr><th scope="row">2026-12-11</th><td>33.096</td><td>貶8.8分</td></tr>
+  </tbody></table></div>
+  <p class="note">收盤為原表數字，升貶為前述算式所得，並非盤中變動。<span class="rj">研究者推算</span><sup><a href="#fn4">4</a></sup></p>
+  <h3 class="subh">現貨減碼也不是12/11才開始</h3>
+  <div class="card rates" role="img" aria-label="上市集中市場外資及陸資不含外資自營商，2026年12月7日至11日每日淨賣超：107.07、249.46、357.31、82.98、501.88億元新台幣。只比較這五個交易日。">
+    <div class="rr"><div class="nm">12/7</div><div class="tr"><i class="net" style="width:21.3341%"></i></div><div class="v"><b>107.07億元</b><small>淨賣超</small></div></div>
+    <div class="rr"><div class="nm">12/8</div><div class="tr"><i class="net" style="width:49.7051%"></i></div><div class="v"><b>249.46億元</b><small>淨賣超</small></div></div>
+    <div class="rr"><div class="nm">12/9</div><div class="tr"><i class="net" style="width:71.1936%"></i></div><div class="v"><b>357.31億元</b><small>淨賣超</small></div></div>
+    <div class="rr"><div class="nm">12/10</div><div class="tr"><i class="net" style="width:16.5335%"></i></div><div class="v"><b>82.98億元</b><small>淨賣超</small></div></div>
+    <div class="rr"><div class="nm">12/11</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>501.88億元</b><small>淨賣超</small></div></div>
+  </div>
+  <p class="note">五日均為上市集中市場同口徑成交差額；億元＝原始淨賣超元數÷100,000,000，圖寬＝各日淨賣超元數÷50,187,919,204×100%。這只能顯示五日持續賣超，沒有提供每日交易理由。<span class="rj">研究者推算</span><sup><a href="#fn21">21</a><a href="#fn22">22</a><a href="#fn23">23</a><a href="#fn24">24</a><a href="#fn1">1</a></sup></p>
+  <h3 class="subh">發生時間、報導時間與預定日期分開排</h3>
+  <ol class="tl" role="img" aria-label="時間線：台灣2026年12月10日03時Fed公布決議；12月11日03時為閉門聽證排定時刻，會後已確認作證；05時44分綜合報導、05時47分Nscale報導、09時38分開盤解讀；12月11日現貨期貨資料已公布，匯率平日16至17時提供；12月17日央行會議；2027年1月6日16時20分存底發布；1月26至27日美東FOMC。">
+    <li class="us"><div class="d">2026-12-10<br>03:00<small>台灣時間</small></div><div class="e">Fed公布升息決議；原發布時間為美東12/9 14:00。<sup><a href="#fn11">11</a></sup></div></li>
+    <li class="us"><div class="d">2026-12-11<br>03:00<small>台灣時間</small></div><div class="e">黃仁勳閉門聽證的排定時刻，對應美東12/10 14:00；會後官方聲明已確認作證，不另填結束時刻。<sup><a href="#fn15">15</a><a href="#fn16">16</a></sup></div></li>
+    <li class="us"><div class="d">12/11 05:44<small>台灣・報導時間</small></div><div class="e">鉅亨綜合報導融資、利率與聽證線索，是媒體串聯的市場解讀。<sup><a href="#fn19">19</a></sup></div></li>
+    <li class="us"><div class="d">12/11 05:47<small>台灣・報導時間</small></div><div class="e">鉅亨刊出Nscale融資與施工縮減報導；原始聲明未取得，不把刊出時刻當成公司宣布時刻。<sup><a href="#fn13">13</a></sup></div></li>
+    <li class="tw"><div class="d">12/11 09:38<small>台灣・報導時間</small></div><div class="e">鉅亨開盤稿串聯AI與Fed因素，仍屬媒體解讀。<sup><a href="#fn20">20</a></sup></div></li>
+    <li class="big"><div class="d">2026-12-11<small>台灣日期</small></div><div class="e">當日現貨、期貨統計已公布；原頁未列確切發布時刻。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></div></li>
+    <li class="tw"><div class="d">12/11<br>16:00～17:00<small>平日提供時窗</small></div><div class="e">央行網站說明工作日此時段提供銀行間收盤匯率；不是當日介入時點。<sup><a href="#fn4">4</a></sup></div></li>
+    <li class="tw fut"><div class="d">2026-12-17<small>台灣・預定</small></div><div class="e">央行理監事聯席會議。<sup><a href="#fn17">17</a></sup></div></li>
+    <li class="tw fut"><div class="d">2027-01-06<br>16:20<small>台灣・預告</small></div><div class="e">外匯存底新聞稿所載下一次發布。<sup><a href="#fn7">7</a></sup></div></li>
+    <li class="us fut"><div class="d">2027-01-26～27<small>美東・預定</small></div><div class="e">FOMC會議；排定日期不是利率決議。<sup><a href="#fn18">18</a></sup></div></li>
+  </ol>
+  <p class="note">時間線依先後排列，點與點的距離不按時數縮放。美東冬令時間加13小時換算台灣時間；只有決議發布與聽證日程有明確原始時刻，Nscale事件時刻不補填。<span class="rj">研究者推算</span><sup><a href="#fn11">11</a><a href="#fn15">15</a><a href="#fn13">13</a></sup></p>
+  <div class="tbl-wrap"><table class="ctbl"><thead><tr><th scope="col">排定程序</th><th scope="col">日期或時刻</th><th scope="col">目前能確認的進度</th></tr></thead><tbody>
+    <tr><th scope="row">央行理監事聯席會議</th><td>2026-12-17，台灣日期</td><td>年度日程預定，會後有記者會；尚非本次決議。<sup><a href="#fn17">17</a></sup></td></tr>
+    <tr><th scope="row">外匯存底下一次發布</th><td>2027-01-06 16:20，台灣時間</td><td>依11月存底新聞稿預告，不自行提前。<sup><a href="#fn7">7</a></sup></td></tr>
+    <tr><th scope="row">FOMC會議</th><td>2027-01-26～27，美東日期</td><td>官網排定會期，不推演政策結果。<sup><a href="#fn18">18</a></sup></td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="s4">
+  <h2 class="sec">三條外部線索，文件強度與事件日期都不同</h2>
+  <p class="take">利率決議有原始政策文件，聽證有會後確認，融資警訊則仍靠媒體轉述。這些材料沒有量化各因素對501.88億元賣超的貢獻，不能分配誰造成多少，也不能認定所有外資出於同一理由。<sup><a href="#fn11">11</a><a href="#fn16">16</a><a href="#fn13">13</a><a href="#fn2">2</a></sup></p>
+  <div class="cl">
+    <div class="card cc"><div class="top"><span class="lv lvA">A</span><b>Fed：已決議與預測分開</b></div><p>美東12/9政策聲明決議升息0.25個百分點至4.00%～4.25%；同日SEP（經濟預測摘要）是與會者依資訊、合宜政策與其他假設提出的預測，不是下一次升息決議。<sup><a href="#fn11">11</a><a href="#fn12">12</a></sup></p><p class="chk">能確認利率政策；不能據此算出12/11現貨賣超的原因占比。<sup><a href="#fn11">11</a></sup></p><details class="oq"><summary>原文：Fed12/9政策聲明，決議首句</summary><q>The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent, in support of the Federal Reserve's dual mandate.</q><sup><a href="#fn11">11</a></sup></details></div>
+    <div class="card cc"><div class="top"><span class="lv lvC">C</span><b>Nscale：融資警訊仍是轉述</b></div><p>鉅亨12/11轉述Nscale說Monarch完整融資尚未到位、工程逐步縮減；本文未取得這份原始聲明，不能升級為獨立確認的全面停工。<sup><a href="#fn13">13</a></sup></p><p class="chk">公司12/9另一份收購終止稿說雙方維持獨立、既有客戶合約及支援不變；這是公司自述，並非Monarch停工或融資到位的證明。<span class="lv lvU">單方說法</span><sup><a href="#fn14">14</a></sup></p><details class="oq"><summary>原文：Nscale12/9收購終止稿，客戶合約段落首句</summary><q>Both companies remain independent, with no change to existing customer contracts or support.</q><sup><a href="#fn14">14</a></sup></details></div>
+    <div class="card cc"><div class="top"><span class="lv lvA">A</span><b>國會：聽證已發生，機密問答未公開</b></div><p>眾院情報委員會美東12/10會後聲明確認黃仁勳已在機密聽證作證；公開日程換算為台灣12/11凌晨，不能繼續寫成尚待出席。<sup><a href="#fn15">15</a><a href="#fn16">16</a></sup></p><p class="chk">會後聲明不是機密問答全文，也不是新增對台灣產業限制的法規文本。本文不推測閉門內容或後續處分。<sup><a href="#fn16">16</a></sup></p></div>
+    <div class="card cc"><div class="top"><span class="lv lvA">A</span><b>央行：政策原則不等於當日明細</b></div><p>央行11/30公開政策是維持匯率動態穩定，沒有特定防守價位；鉅亨12/11稱尾盤有調節，該說法維持媒體等級。<sup><a href="#fn5">5</a><a href="#fn9">9</a></sup></p><p class="chk">11月存底月報列有進場調節因素，也不能替代12/11的時刻、金額與交易對手資料。<sup><a href="#fn7">7</a></sup></p><details class="oq"><summary>原文：央行11/30匯率政策說明，第4點末句</summary><q>本行致力於維持新台幣匯率之動態穩定，並無預設匯率目標或特定防守價位。</q><sup><a href="#fn5">5</a></sup></details></div>
+  </div>
+</section>
+
+<section id="s5">
+  <h2 class="sec">對台灣的判斷，只能落在政策文件與履約條件</h2>
+  <p class="take">Fed升息與台幣收33.096，並沒有替台灣12/17會議先作決定；既有匯率政策也沒有給出33.1的官方承諾。政策判斷須等本次會議文件更新。<sup><a href="#fn11">11</a><a href="#fn4">4</a><a href="#fn5">5</a><a href="#fn17">17</a></sup></p>
+  <p class="take">產業端要核對的是資料中心專案融資是否可動用、施工與電力及冷卻設施能否按約交付，再看伺服器及相關設備的驗收、付款條件。Nscale園區介紹談到電力、冷卻與運算設施，但本文取得的公司文件未提供台灣供應商取消訂單、付款延誤或出貨下修的資料，不能寫成台灣產業已全面縮單。<sup><a href="#fn14">14</a></sup></p>
+  <p class="take">聽證會後聲明也沒有新增對台灣產業的明文法律義務；要改變合規判斷，仍須有後續正式規範。<sup><a href="#fn16">16</a></sup></p>
+  <p class="note">媒體報導韓交所啟動賣方sidecar，官方原文本次未取得。<span class="lv lvC">C</span><sup><a href="#fn25">25</a></sup></p>
+</section>
+
+<section id="s6">
+  <h2 class="sec">下一個驗證點是12/17，日期未定的資料不能自行排程</h2>
+  <p class="take">已排定的會議與發布時間可列成檢核表；每份文件能更新的判斷仍有範圍，月資料不能補成單日紀錄。<sup><a href="#fn17">17</a><a href="#fn7">7</a><a href="#fn18">18</a><a href="#fn6">6</a></sup></p>
+  <div class="nx">
+    <div class="nr"><div class="d">2026-12-17<br>台灣日期</div><div class="t"><b>央行會議決議及會後說明。</b>若明示政策調整，才更新台灣政策判斷；沒有揭露12/11調節細節，該缺口仍在。<sup><a href="#fn17">17</a></sup></div></div>
+    <div class="nr"><div class="d">2027-01-06<br>16:20・台灣</div><div class="t"><b>外匯存底新聞稿及變動因素。</b>依原文預告的下一次時間檢核，可更新月存量；不能由月減額還原12/11干預規模。<sup><a href="#fn7">7</a></sup></div></div>
+    <div class="nr"><div class="d">2027-01-26～27<br>美東日期</div><div class="t"><b>FOMC聲明與執行說明。</b>新決議公布後才更新利率政策；會期、SEP與媒體預期都不先當成決議。<sup><a href="#fn18">18</a><a href="#fn12">12</a></sup></div></div>
+    <div class="nr"><div class="d u">日期未定</div><div class="t"><b>金管會12月匯出入月報、成交統計後續版本。</b>本次未取得確定發布日期；月報只更新整月判斷，若另有可核對的12/11日資料，才補單日匯出。<sup><a href="#fn6">6</a><a href="#fn1">1</a></sup></div></div>
+    <div class="nr"><div class="d u">日期未定</div><div class="t"><b>Nscale正式融資、施工與履約文件。</b>取得原始文件後，才重新評估融資轉述的證據強度；是否足以確認進度，仍要看文件內容。<sup><a href="#fn13">13</a><a href="#fn14">14</a></sup></div></div>
+    <div class="nr"><div class="d u">日期未定</div><div class="t"><b>國會公開紀錄、後續程序或正式出口規範。</b>出現新文件才更新程序與合規判斷，本次未取得下一場確定日期。<sup><a href="#fn16">16</a></sup></div></div>
+    <div class="nr"><div class="d u">日期未定</div><div class="t"><b>韓國當日制度公告、馬來西亞官方歷史序列。</b>取得可核原文後才補官方細節；目前不填市場數值或紀錄。<sup><a href="#fn25">25</a></sup></div></div>
+  </div>
+  <div class="miss"><h3>這篇沒涵蓋的</h3><ul>
+    <li>12/11官方單日淨匯出、資金最終去向，以及央行調節的時刻、金額與交易對手；不能用現貨賣超或月存底代替。<sup><a href="#fn1">1</a><a href="#fn6">6</a><a href="#fn7">7</a></sup></li>
+    <li>媒體與官方現貨金額落差的原因、期貨38口差距的調節明細；目前沒有足以解釋的資料。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a><a href="#fn8">8</a><a href="#fn9">9</a></sup></li>
+    <li>Nscale融資與施工縮減的原始聲明、可動用融資與台灣設備訂單的履約明細。<sup><a href="#fn13">13</a><a href="#fn14">14</a></sup></li>
+    <li>機密聽證問答全文，以及三條外部因素各自造成多少賣超的量化證據。<sup><a href="#fn11">11</a><a href="#fn13">13</a><a href="#fn16">16</a></sup></li>
+    <li>韓國制度公告原文及馬來西亞可重建序列的官方數字；前者入口為維護提示，後者統計頁未成功取得。<sup><a href="#fn25">25</a></sup></li>
+  </ul></div>
+
+  <div class="related">
+    <h3>相關議題<small>這篇沒展開、值得再追的問題；之後做成解析會在這裡加連結</small></h3>
+    <ol>
+      <li><span class="rq">月度外資賣超與淨匯出，差額在哪些月份擴大？</span><span class="rw">補上現貨成交與跨境資金流不能直接畫等號的缺口。</span></li>
+      <li><span class="rq">淨空單減少，是多單增加還是空單減少？</span><span class="rw">拆開兩邊存量，避免把淨額變化全部稱為回補。</span></li>
+      <li><span class="rq">外匯存底月變動與外資淨匯出，能對上多少？</span><span class="rw">補上存底含收益、匯率換算與調節等多個因素的差別。</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="sources">
+  <h2 class="sec">來源與核對</h2>
+  <p class="trial"><b>這篇怎麼寫的：</b>本文只使用提供的原始文件與數字表，逐字核對引文，並重算金額、期貨部位差額與匯率變動；未使用網路搜尋。本站已分別解析利率、AI建案融資、國會聽證、台灣匯市與信用風險，本篇只補12/11資金流的新數字。</p>
+  <div class="card srcbar" role="img" aria-label="實際註腳共25則：A當事機關原文17則，占68%；單方說法1則，占4%；C單一媒體7則，占28%；B為0則不畫。這是來源分類，不是原因的機率。">
+    <div class="track"><i class="a" style="width:68%">A 原文17</i><i class="u" style="width:4%">1</i><i class="c" style="width:28%">C 媒體7</i></div>
+    <div class="keyl"><span><i style="background:var(--ok)"></i>A 當事機關原文：17則</span><span><i style="background:var(--tw)"></i>單方說法：1則（公司文件中的自述）</span><span><i style="background:var(--mid)"></i>C 單一媒體：7則</span></div>
+  </div>
+  <p class="note">比例＝各級註腳則數÷25×100%，依實際註腳分類，同一註腳重複引用仍只算1則。公司原文中的自述另列單方說法；媒體轉述不升級，也沒有B級註腳。比例僅呈現引用結構，不表示市場原因已獲確認。<span class="rj">研究者推算</span></p>
+  <div class="stats"><div class="stat"><b>25則</b><span>實際註腳</span></div><div class="stat"><b>8張</b><span>含數字或日期的圖</span></div><div class="stat"><b>0次</b><span>網路搜尋</span></div></div>
+  <div class="card fn"><ol>
+    <li id="fn1"><span class="lv lvA">A</span>臺灣證券交易所，〈115年12月11日三大法人買賣金額統計表〉，2026-12-11，<a href="https://www.twse.com.tw/fund/BFI82U?response=json&amp;type=day&amp;dayDate=20261211">當日原始統計</a>。單位為元；合計與四個互斥分項依原表，並非匯出資料。</li>
+    <li id="fn2"><span class="lv lvA">A</span>臺灣期貨交易所，〈三大法人區分各期貨契約・臺股期貨〉，2026-12-11，<a href="https://www.taifex.com.tw/cht/3/futContractsDate?queryType=1&amp;goDay=&amp;doQuery=1&amp;dateaddcnt=&amp;queryDate=2026%2F12%2F11&amp;commodityId=TXF">TXF外資交易與未平倉原表</a>。包含法人淨額不代表整類法人策略的提醒。</li>
+    <li id="fn3"><span class="lv lvA">A</span>臺灣期貨交易所，同契約、同類別原表，2026-12-10，<a href="https://www.taifex.com.tw/cht/3/futContractsDate?queryType=1&amp;goDay=&amp;doQuery=1&amp;dateaddcnt=&amp;queryDate=2026%2F12%2F10&amp;commodityId=TXF">前一交易日TXF統計</a>。兩日差額為本文推算，不推定38口差距原因。</li>
+    <li id="fn4"><span class="lv lvA">A</span>中央銀行，〈新臺幣／美元銀行間收盤匯率〉，資料截至2026-12-11，<a href="https://www.cbc.gov.tw/tw/lp-645-1.html">收盤序列與提供時窗</a>。資料來源為台北外匯經紀；不是央行調節紀錄。</li>
+    <li id="fn5"><span class="lv lvA">A</span>中央銀行，〈新台幣匯率由市場供需決定；近期新台幣貶值並非台美利差所致〉，2026-11-30，<a href="https://www.cbc.gov.tw/tw/cp-302-195262-83102-1.html">公開政策說明第4點</a>。本文只引用政策原則，不以此認定12/11的原因。</li>
+    <li id="fn6"><span class="lv lvA">A</span>金融監督管理委員會，〈外資及陸資投資國內證券情形〉，2026-12-04，第2頁11月匯出入表，<a href="https://www.fsc.gov.tw/uploaddowndoc?file=news/202612041619530.pdf&amp;filedisplay=115%E5%B9%B411%E6%9C%88-%E5%A4%96%E8%B3%87%E6%96%B0%E8%81%9E%E7%A8%BF-%E4%B8%AD%E6%96%87.pdf&amp;flag=doc">官方月報</a>。只涵蓋11月，不能證明12/11沒有或有多少匯出。</li>
+    <li id="fn7"><span class="lv lvA">A</span>中央銀行，〈115年11月底外匯存底〉，2026-12-04，<a href="https://www.cbc.gov.tw/tw/cp-302-195283-18c6a-1.html">存底月報與下一次發布預告</a>。原文預告2027-01-06 16:20；變動因素不等於單日干預金額。</li>
+    <li id="fn8"><span class="lv lvC">C</span>鉅亨網記者張欽發，法人賣超與期貨部位報導，2026-12-11 17:12（台灣），<a href="https://news.cnyes.com/news/id/6690841">原刊</a>。僅短述金額與欄位用語，未取得其計算底表。</li>
+    <li id="fn9"><span class="lv lvC">C</span>鉅亨網記者張韶雯，匯率及央行調節說法報導，2026-12-11 17:14（台灣），<a href="https://news.cnyes.com/news/id/6673179">原刊</a>。調節描述未有當日官方明細佐證。</li>
+    <li id="fn10"><span class="lv lvC">C</span>鉅亨網編輯林羿君，全球市場三項因素分析，2026-12-11 13:30（台灣），<a href="https://m.cnyes.com/news/id/6690364">原刊</a>。三項列AI融資、Fed及通膨，本文不另採其數值或預測。</li>
+    <li id="fn11"><span class="lv lvA">A</span>美國聯邦準備理事會，Federal Reserve issues FOMC statement，2026-12-09 14:00 EST，<a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm">政策聲明</a>。台灣時間為12/10 03:00，時差換算由本文計算。</li>
+    <li id="fn12"><span class="lv lvA">A</span>美國聯邦準備理事會，Summary of Economic Projections可讀版，2026-12-09，<a href="https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm">預測摘要開頭的假設說明</a>。只用預測性質說明，不作未來利率預報。</li>
+    <li id="fn13"><span class="lv lvC">C</span>鉅亨網編譯羅昀玫，Nscale融資與施工縮減報導，2026-12-11 05:47（台灣），<a href="https://news.cnyes.com/news/id/6689826">原刊</a>。原始施工縮減聲明未取得；刊出時間不是已確認的宣布時間。</li>
+    <li id="fn14"><span class="lv lvU">單方說法</span>Nscale，Nscale and Anyscale End Acquisition Agreement and Announce New Strategic Partnership，2026-12-09，<a href="https://www.nscale.com/press-releases/nscale-and-anyscale-end-acquisition-agreement">公司收購終止稿</a>；另參照<a href="https://www.nscale.com/ai-infrastructure/monarch">Monarch園區介紹</a>（頁面未列發布日，2026-12-12取得）。均為公司原文中的自述，合併為同一級註腳；合約不變的主張不等於履約獲獨立確認，亦非停工公告。</li>
+    <li id="fn15"><span class="lv lvA">A</span>美國眾議院公開日程，Foreign CI Threats to Advanced U.S. Technology Companies (CLOSED)，美東2026-12-10 14:00，<a href="https://docs.house.gov/Committee/Calendar/ByEvent.aspx?EventID=119632">聽證日程與證人名單</a>。台灣時間為12/11 03:00，為排定時刻。</li>
+    <li id="fn16"><span class="lv lvA">A</span>美國眾院情報委員會，Chairman Crawford Statement on Jensen Huang Testimony Before House Intel Committee，美東2026-12-10，<a href="https://intelligence.house.gov/2026/12/10/chairman-crawford-statement-on-jensen-huang-testimony-before-house-intel-committee/">會後官方聲明</a>。本文只用已作證的程序確認，不採主席評價為機關裁決。</li>
+    <li id="fn17"><span class="lv lvA">A</span>中央銀行，〈115年中央銀行理監事聯席會議預定日期〉，2025-12-18發布，<a href="https://www.cbc.gov.tw/tw/cp-357-189514-82841-1.html">2026年度日程</a>。列12/17及會後記者會，沒有本次決議內容。</li>
+    <li id="fn18"><span class="lv lvA">A</span>美國聯邦準備理事會，FOMC meeting calendars，2026-12-09更新，<a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm">2027年會議日程</a>。首場列美東1/26～27；日程不等於利率決定。</li>
+    <li id="fn19"><span class="lv lvC">C</span>鉅亨網，美國前一交易日融資、利率及聽證綜合報導，2026-12-11 05:44（台灣），<a href="https://news.cnyes.com/news/id/6689822">原刊</a>。僅用其報導時刻與議題串聯，不作事件首次發生時間。</li>
+    <li id="fn20"><span class="lv lvC">C</span>鉅亨網，台灣開盤AI及Fed因素解讀，2026-12-11 09:38（台灣），<a href="https://news.cnyes.com/news/id/6684488">原刊</a>。僅列為媒體解讀。</li>
+    <li id="fn21"><span class="lv lvA">A</span>臺灣證券交易所，〈三大法人買賣金額統計表〉，2026-12-07，<a href="https://www.twse.com.tw/fund/BFI82U?response=json&amp;type=day&amp;dayDate=20261207">當日原表</a>。外資及陸資不含外資自營商；元換億元由本文計算。</li>
+    <li id="fn22"><span class="lv lvA">A</span>臺灣證券交易所，同口徑統計，2026-12-08，<a href="https://www.twse.com.tw/fund/BFI82U?response=json&amp;type=day&amp;dayDate=20261208">當日原表</a>。</li>
+    <li id="fn23"><span class="lv lvA">A</span>臺灣證券交易所，同口徑統計，2026-12-09，<a href="https://www.twse.com.tw/fund/BFI82U?response=json&amp;type=day&amp;dayDate=20261209">當日原表</a>。</li>
+    <li id="fn24"><span class="lv lvA">A</span>臺灣證券交易所，同口徑統計，2026-12-10，<a href="https://www.twse.com.tw/fund/BFI82U?response=json&amp;type=day&amp;dayDate=20261210">當日原表</a>。</li>
+    <li id="fn25"><span class="lv lvC">C</span>新浪，韓國賣方sidecar制度動作短訊，2026-12-11 08:07（台灣），<a href="https://finance.sina.cn/7x24/2026-12-11/detail-inkctemu6074005.d.html">原刊</a>。官方公告原文未取得，不引用發動時刻、次數、門檻或市場行情。取得情形另註：提供的<a href="https://kind.krx.co.kr/disclosure/detailsExt.do?method=searchDetailsMktactMainExt">韓交所公告入口</a>內容為維護提示，<a href="https://www.bursamalaysia.com/market_information/market_statistic/securities">馬來西亞交易所統計頁</a>未成功取得；兩者均不作事件證據。</li>
+  </ol></div>
+  <p class="foot">官方統計依原始欄位解讀；媒體僅短述並保留來源層級，未取得的文件與差額原因不以推測補齊。這頁是資訊整理，不是投資建議。</p>
+</section>
+
+</div>
+</body>
+</html>

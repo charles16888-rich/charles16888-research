@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>紅海復航與貨櫃運力</title>
+<style>
+:root{
+  --bg:#f5f6f8; --card:#ffffff; --ink:#1b2230; --muted:#5a6577; --line:#dfe3ea; --soft:#eef1f5;
+  --acc:#1a5fd0; --acc-bg:#e1ecfd;
+  --tw:#c2410c; --tw-bg:#fdecdb;
+  --ok:#14804a; --ok-bg:#dcf3e6;
+  --mid:#a86b00; --mid-bg:#fbefd4;
+  --bad:#c0392b; --bad-bg:#fbe3df;
+  --b-net:#1a5fd0; --b-add:#8fb3ef; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#1a5fd0; --s-new:#c2410c;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+    --acc:#86b4ff; --acc-bg:#172a4b;
+    --tw:#ffa06b; --tw-bg:#3e2815;
+    --ok:#4cc586; --ok-bg:#12341f;
+    --mid:#e8ab3c; --mid-bg:#3a2c0c;
+    --bad:#ff7b6e; --bad-bg:#3d1a16;
+    --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+    --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+  --acc:#86b4ff; --acc-bg:#172a4b;
+  --tw:#ffa06b; --tw-bg:#3e2815;
+  --ok:#4cc586; --ok-bg:#12341f;
+  --mid:#e8ab3c; --mid-bg:#3a2c0c;
+  --bad:#ff7b6e; --bad-bg:#3d1a16;
+  --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;overflow-wrap:anywhere}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 64px}
+h1,h2,h3,h4,p{margin:0}
+sup{font-size:.7em;line-height:0}
+sup a{color:var(--acc);text-decoration:none;padding:0 1px}
+sup a + a::before{content:",";color:var(--muted);padding-right:1px}
+.kicker{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.03em}
+h1{font-size:clamp(23px,3.3vw,33px);line-height:1.32;margin-top:4px}
+.trial{margin-top:12px;font-size:14px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
+.trial b{color:var(--ink)}
+.three{margin-top:16px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.three h2{font-size:17px}
+.three ol{margin:8px 0 0;padding-left:1.4em;display:grid;gap:8px;font-size:16px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:14px;align-items:center;font-size:13px;color:var(--muted)}
+.lv{display:inline-flex;align-items:center;font-size:12px;font-weight:700;border-radius:6px;padding:0 7px;line-height:1.7;white-space:nowrap}
+.lvA{color:var(--ok);background:var(--ok-bg)}
+.lvB{color:var(--acc);background:var(--acc-bg)}
+.lvC{color:var(--mid);background:var(--mid-bg)}
+.lvU{color:var(--tw);background:var(--tw-bg)}
+.rj{background:var(--mid-bg);border-radius:4px;padding:0 4px;font-size:.92em;white-space:nowrap}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.toc a{font-size:13.5px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:3px 11px}
+
+section{margin-top:42px}
+h2.sec{font-size:clamp(20px,2.4vw,24px);line-height:1.35}
+.take{margin-top:8px;font-size:16px;max-width:54em}
+.note{margin-top:10px;font-size:13.5px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+
+/* 進度 */
+.ladder{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.ladder li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 10px 12px;font-size:13px;line-height:1.5}
+.ladder li b{display:block;font-size:14.5px;line-height:1.35;margin-bottom:3px}
+.ladder li span{color:var(--muted)}
+.ladder li.done{border-top:5px solid var(--ok)}
+.ladder li.now{border:2px solid var(--tw);border-top-width:5px;background:var(--tw-bg)}
+.ladder li.now::before{content:"現在在這";position:absolute;top:-13px;left:8px;background:var(--tw);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:0 8px;line-height:1.8}
+.ladder li.next{border-top:5px dashed var(--line)}
+
+/* 稅率比較 */
+.rates{margin-top:16px;padding:14px 16px}
+.rr{display:grid;grid-template-columns:92px minmax(0,1fr) 128px;gap:10px;align-items:center;padding:4px 0}
+.rr .nm{font-size:14.5px;font-weight:700;text-align:right}
+.rr.tw .nm{color:var(--tw)}
+.rr .tr{position:relative;height:24px;background:var(--soft);border-radius:6px;overflow:hidden}
+.rr .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.rr .tr i.net{background:var(--b-net)}
+.rr .tr i.add{background:var(--b-add)}
+.rr .tr i.oth{background:var(--b-oth)}
+.rr.tw .tr{outline:2px solid var(--tw);outline-offset:1px}
+.rr .v{font-size:14px;line-height:1.35}
+.rr .v b{font-size:15.5px}
+.rr .v small{display:block;color:var(--muted);font-size:12px}
+.rkey{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13.5px}
+.rkey span{display:inline-flex;align-items:center;gap:6px}
+.rkey i{width:14px;height:12px;border-radius:3px;display:inline-block}
+
+/* 不疊加的算法 */
+.stk{margin-top:16px;padding:14px 16px;display:grid;gap:10px}
+.sr{display:grid;grid-template-columns:150px minmax(0,1fr) 58px;gap:10px;align-items:center}
+.sr .nm{font-size:14px;line-height:1.4;font-weight:700}
+.sr .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.sr .bar{display:flex;height:30px;border-radius:6px;overflow:hidden;background:var(--soft)}
+.sr .bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;min-width:0}
+.sr .bar .mfn{background:var(--s-mfn)}
+.sr .bar .old{background:var(--s-old)}
+.sr .bar .new{background:var(--s-new)}
+.sr .tot{font-size:18px;font-weight:800;text-align:right}
+
+/* 時間線 */
+.tl{list-style:none;margin:16px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:131px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl li{position:relative;display:grid;grid-template-columns:118px minmax(0,1fr);gap:28px;padding:6px 0}
+.tl li::before{content:"";position:absolute;left:126px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--muted)}
+.tl li.us::before{border-color:var(--acc);background:var(--acc)}
+.tl li.tw::before{border-color:var(--tw);background:var(--tw)}
+.tl li.fut::before{border-style:dashed;background:var(--card)}
+.tl li.big::before{width:16px;height:16px;left:124px;top:12px;border-color:var(--tw);background:var(--tw);box-shadow:0 0 0 4px var(--tw-bg)}
+.tl .d{font-size:14px;font-weight:700;text-align:right;line-height:1.5;padding-top:4px}
+.tl .d small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.tl .e{font-size:15px;line-height:1.6;padding-top:3px}
+.tl .e .lv{margin-left:6px;vertical-align:1px}
+
+/* 豁免三欄 */
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.gc{padding:14px 16px;border-top:5px solid var(--c)}
+.gc h3{font-size:16px;color:var(--c);line-height:1.4}
+.gc p.sub{font-size:13px;color:var(--muted);margin-top:2px}
+.gc ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.gc li{font-size:14px;line-height:1.55;padding-left:12px;border-left:3px solid var(--line)}
+.gc li small{color:var(--muted)}
+.gok{--c:var(--ok)} .g232{--c:var(--acc)} .gno{--c:var(--bad)}
+.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.cnt div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.cnt b{display:block;font-size:22px;line-height:1.2}
+.cnt span{font-size:13px;color:var(--muted)}
+
+/* 標題對原文 */
+.vs{display:grid;gap:10px;margin-top:16px}
+.vr{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+.vr .h{background:var(--soft);padding:12px 14px;font-size:15px;font-weight:700;line-height:1.5}
+.vr .h small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.vr .o{padding:12px 16px;font-size:14.5px;line-height:1.65}
+.vr .o small{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+.vr .o q{font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;color:var(--muted);quotes:"“" "”"}
+
+/* 官方說法 */
+.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.cc{padding:12px 16px}
+.cc .top{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.cc p{font-size:14.5px;line-height:1.65}
+.cc p.chk{font-size:13px;color:var(--muted);margin-top:6px}
+
+/* 接下來 */
+.nx{display:grid;gap:8px;margin-top:16px}
+.nr{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.nr .d{font-weight:700;font-size:14.5px}
+.nr .d.u{color:var(--muted)}
+.nr .t{font-size:14.5px;line-height:1.6}
+.miss{margin-top:16px;background:var(--soft);border:1px dashed var(--muted);border-radius:12px;padding:12px 16px}
+.miss h3{font-size:15.5px}
+.miss ul{margin:6px 0 0;padding-left:1.2em;font-size:14.5px;display:grid;gap:4px}
+
+/* 來源 */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.stat b{display:block;font-size:clamp(19px,5vw,23px);line-height:1.25;white-space:nowrap}
+.stat span{display:block;font-size:13px;color:var(--muted)}
+.fn{margin-top:16px;padding:12px 16px}
+.fn ol{margin:0;padding-left:1.8em;display:grid;gap:7px;font-size:13.5px;line-height:1.6}
+.fn li .lv{margin-right:4px}
+.fn a{color:var(--acc);word-break:break-all}
+.foot{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.7}
+
+/* 新增：先搞懂背景與 17 項產品舉例 */
+.subh{margin-top:22px;font-size:16.5px;line-height:1.4}
+.bg-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.bgc{padding:14px 16px;display:grid;gap:8px;align-content:start}
+.bgc h3{font-size:16px;line-height:1.4}
+.bgc p{font-size:14.5px;line-height:1.65}
+.bgc ul{margin:0;padding-left:1.2em;display:grid;gap:5px;font-size:14px;line-height:1.55}
+.myth{margin-top:14px;background:var(--tw-bg);border:1px solid var(--tw);border-radius:12px;padding:12px 16px;font-size:14.5px;line-height:1.65}
+.myth h3{font-size:15.5px;color:var(--tw);margin-bottom:4px}
+.myth ul{margin:4px 0 0;padding-left:1.25em;display:grid;gap:5px}
+
+.tbl-wrap{margin-top:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.ctbl,.ptbl{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.55}
+.ctbl{min-width:540px}
+.ptbl{min-width:760px}
+.ctbl th,.ctbl td,.ptbl th,.ptbl td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ctbl thead th,.ptbl thead th{background:var(--soft);font-size:13px;font-weight:700;white-space:nowrap}
+.ctbl tbody tr:last-child td,.ptbl tbody tr:last-child td{border-bottom:none}
+.ptbl th.num,.ptbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ptbl td.num b{font-size:14.5px}
+.ptbl tr.grp td{background:var(--soft);font-weight:700;font-size:13.5px;color:var(--ink);padding:7px 11px}
+.ptbl .code{display:block;font-size:12px;color:var(--muted);font-family:Consolas,"Cascadia Mono",monospace}
+.ptbl .subv{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
+.ptbl .hi{color:var(--tw)}
+.ptbl .ok{color:var(--ok)}
+.ptbl .bad{color:var(--bad)}
+
+.chain{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.chain li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;box-shadow:var(--shadow)}
+.chain li .step{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.chain li .num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;flex-shrink:0}
+.chain li.now-step{border:2px solid var(--tw);background:var(--tw-bg)}
+.chain li.now-step .num{background:var(--tw)}
+.chain li b{display:block;font-size:15px;line-height:1.4;margin-bottom:4px}
+.chain li .src{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:12px;color:var(--muted)}
+
+.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.gloss div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.6}
+.gloss b{display:block;font-size:14.5px;margin-bottom:2px}
+
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.fc{padding:12px 14px;border-top:4px solid var(--c)}
+.fc h3{font-size:15px;color:var(--c);line-height:1.35}
+.fc p{font-size:13.5px;line-height:1.6;margin-top:5px}
+.fc .eq{margin-top:6px;background:var(--soft);border-radius:8px;padding:6px 9px;font-size:13px;font-weight:700}
+.f-now{--c:var(--s-old)} .f-prop{--c:var(--tw)} .f-alt{--c:var(--bad)}
+
+.assume{margin-top:14px;background:var(--mid-bg);border:1px dashed var(--mid);border-radius:12px;padding:11px 15px;font-size:14px;line-height:1.65}
+.assume b{color:var(--ink)}
+
+.pchart{margin-top:16px;padding:14px 16px;display:grid;gap:14px}
+.pr{display:grid;grid-template-columns:168px minmax(0,1fr);gap:12px;align-items:center}
+.pr .pn{font-size:14px;font-weight:700;line-height:1.4}
+.pr .pn small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.pr .bars{display:grid;gap:5px}
+.pr .br{display:grid;grid-template-columns:56px minmax(0,1fr) 48px;gap:8px;align-items:center;font-size:12.5px}
+.pr .br .lb{color:var(--muted);text-align:right;white-space:nowrap}
+.pr .br .tr{height:16px;background:var(--soft);border-radius:5px;overflow:hidden;position:relative}
+.pr .br .tr i{display:block;height:100%;border-radius:5px}
+.pr .br .tr i.c-now{background:var(--s-old)}
+.pr .br .tr i.c-prop{background:var(--s-new)}
+.pr .br .tr i.c-alt{background:var(--bad)}
+.pr .br .tr i.c-zero{background:var(--ok);min-width:4px}
+.pr .br .val{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll-hint{font-size:12.5px;color:var(--muted);margin-top:12px}
+
+@media (max-width:900px){
+  .ladder{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}
+  .g3,.cnt,.bg-cards,.chain,.f3{grid-template-columns:minmax(0,1fr)}
+  .cl,.gloss{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .ladder{grid-template-columns:minmax(0,1fr);row-gap:14px}
+  .ladder li.now{margin-top:6px}
+  .rr{grid-template-columns:64px minmax(0,1fr) 96px;gap:8px}
+  .rr .nm{font-size:13.5px}
+  .rr .v{font-size:13px}
+  .sr{grid-template-columns:minmax(0,1fr) 52px;row-gap:4px}
+  .sr .nm{grid-column:1 / -1}
+  .pr{grid-template-columns:minmax(0,1fr);gap:6px}
+  .pr .br{grid-template-columns:50px minmax(0,1fr) 46px;gap:6px}
+  .tl::before{left:7px}
+  .tl li{grid-template-columns:minmax(0,1fr);gap:2px;padding:6px 0 6px 28px}
+  .tl li::before{left:2px}
+  .tl li.big::before{left:0}
+  .tl .d{text-align:left}
+  .vr{grid-template-columns:minmax(0,1fr)}
+  .nr{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+/* ===== 共用追加樣式（301 那篇沒有、之後每篇都用）。init_template.py 會把這個檔併進 template\head.html ===== */
+
+/* 長引文自己一行 */
+.qline{display:block;margin-top:6px;font-family:Consolas,"Cascadia Mono",monospace;font-size:12.5px;line-height:1.6;color:var(--muted);quotes:"\201c" "\201d"}
+
+/* --- v2 結構：首屏四問、跳轉按鈕、收合的來源等級／名詞速查／原文 --- */
+.four{margin-top:14px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.four h2{font-size:17px}
+.four dl{margin:8px 0 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 12px}
+.four dt{font-size:13.5px;font-weight:800;color:var(--acc);padding-top:1px}
+.four dd{margin:0;font-size:15.5px;line-height:1.65}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.jump a{flex:1 1 220px;display:block;text-decoration:none;font-size:14.5px;font-weight:700;color:var(--acc);background:var(--acc-bg);border:1px solid var(--acc);border-radius:10px;padding:9px 12px}
+.legend-pop,.gloss-pop{margin-top:12px;font-size:13.5px}
+.legend-pop summary,.gloss-pop summary{cursor:pointer;color:var(--acc);font-weight:700}
+.legend-pop>div,.legend-pop>ul,.gloss-pop>dl{margin:8px 0 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.legend-pop>div,.legend-pop>ul{display:grid;gap:6px;list-style:none}
+.gloss-pop dl{display:grid;gap:6px}
+.gloss-pop dt{font-weight:700}
+.gloss-pop dd{margin:0 0 4px;color:var(--muted)}
+.oq{margin:6px 0 2px;font-size:13px}
+.oq summary{cursor:pointer;color:var(--muted);font-weight:600}
+.oq q{display:block;margin-top:6px;padding:8px 12px;background:var(--soft);border-left:3px solid var(--acc);border-radius:6px;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.6;color:var(--ink);quotes:"\201c" "\201d"}
+
+/* --- v3 圖像元件（2026-12-01）。顏色語意固定：綠＝准或已確認、黃＝附條件或延後、紅＝駁回或沒准、灰＝不在權限或媒體說法、藍＝中性數字 --- */
+
+/* 1 首屏：三個大數字＋進度條 */
+.hero3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.hero3 div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow)}
+.hero3 b{display:block;font-size:clamp(19px,5.6vw,28px);line-height:1.2}
+.hero3 span{display:block;font-size:12.5px;color:var(--muted);line-height:1.45}
+.hero3 .ok b{color:var(--ok)} .hero3 .mid b{color:var(--mid)} .hero3 .bad b{color:var(--bad)} .hero3 .num b{color:var(--acc)}
+.steps{display:flex;gap:4px;margin:10px 0 0;padding:0;list-style:none}
+.steps li{flex:1 1 0;min-width:0;font-size:11.5px;line-height:1.35;text-align:center;padding:6px 3px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.steps li b{display:block;font-size:12.5px}
+.steps li.done{background:var(--ok-bg);color:var(--ok)}
+.steps li.now{background:var(--tw);color:var(--card)}
+
+/* 2 範圍帶：把一段範圍（高度、金額、稅率區間）照比例切成幾段 */
+.band{margin-top:14px;padding:16px 16px 14px}
+.band .rowlab{font-size:13px;font-weight:700;margin:10px 0 4px}
+.band .rowlab:first-child{margin-top:0}
+.band .track{position:relative;display:flex;height:30px;border-radius:7px;overflow:hidden;background:var(--soft)}
+.band .seg{height:100%}
+.seg.ok{background:var(--ok)} .seg.mid{background:var(--mid)} .seg.bad{background:var(--bad)} .seg.ask{background:var(--b-add)} .seg.num{background:var(--b-net)}
+.seg.no{background:repeating-linear-gradient(45deg,var(--b-oth) 0 6px,transparent 6px 12px)}
+.band .ticks{position:relative;height:34px;font-size:11.5px;color:var(--muted)}
+.band .ticks span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
+.band .ticks span.low{top:17px}
+.band .ticks span:first-child{transform:none}
+.band .ticks span:last-child{transform:translateX(-100%)}
+.keyl{display:grid;gap:5px;margin-top:10px;font-size:13.5px}
+.keyl span{display:flex;gap:8px;align-items:baseline}
+.keyl i{flex:0 0 14px;height:12px;border-radius:3px;display:inline-block;transform:translateY(1px)}
+
+/* 3 單位圖：一格代表固定數量，量級差很多時用（橫條會細到看不見） */
+.units{margin-top:14px;padding:14px 16px;display:grid;gap:12px}
+.urow{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:start}
+.urow .nm{font-size:13.5px;font-weight:700;line-height:1.4}
+.urow .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:2px;max-width:560px}
+.cells i{aspect-ratio:1;border-radius:2px;background:var(--b-net)}
+.cells.plan i{background:var(--b-add)}
+.cells.real i{background:var(--b-oth)}
+.cells i.half{background:linear-gradient(90deg,var(--b-net) 50%,var(--soft) 50%)}
+.cells.plan i.half{background:linear-gradient(90deg,var(--b-add) 50%,var(--soft) 50%)}
+.cells.real i.half{background:linear-gradient(90deg,var(--b-oth) 50%,var(--soft) 50%)}
+
+/* 4 階梯圖＋時間尺：幾個期限各要做到多少、彼此隔多久 */
+.ms{margin-top:14px;padding:16px}
+.ms .bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;align-items:end;height:150px;border-bottom:2px solid var(--line)}
+.ms .bars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.ms .bars b{font-size:14px;margin-bottom:3px}
+.ms .bars i{display:block;background:var(--b-net);border-radius:6px 6px 0 0;min-height:4px}
+.ms .lab{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;text-align:center;font-size:12.5px;margin-top:6px}
+.ms .lab small{display:block;color:var(--muted);font-size:11.5px}
+.ruler{display:flex;margin-top:14px;font-size:11.5px;color:var(--muted);text-align:center}
+.ruler span{border-top:4px solid var(--b-add);padding-top:4px;min-width:0}
+.ruler span.wait{border-top-color:var(--mid)}
+
+/* 5 裁決列：一列一個爭點，中間的色塊是結果 */
+.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)} .chip.mid{background:var(--mid-bg);color:var(--mid)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)} .chip.out{background:var(--soft);color:var(--muted)}
+.rul{display:grid;gap:8px;margin-top:14px}
+.rul .r{display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(0,1.6fr);gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.rul .r .chip{justify-self:start}
+.rul .issue{font-size:14.5px;font-weight:700;line-height:1.4}
+.rul .issue small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.rul .why{font-size:13.5px;line-height:1.5;color:var(--muted)}
+
+/* 6 來源強度條：這篇有多少靠官方原文 */
+.srcbar{margin-top:14px;padding:14px 16px}
+.srcbar .track{display:flex;height:26px;border-radius:7px;overflow:hidden}
+.srcbar .track i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:var(--card);min-width:0;white-space:nowrap;overflow:hidden}
+.srcbar .track i.a{background:var(--ok)} .srcbar .track i.b{background:var(--acc)} .srcbar .track i.u{background:var(--tw)} .srcbar .track i.c{background:var(--mid)}
+
+@media (max-width:640px){
+  .four dl{grid-template-columns:minmax(0,1fr);gap:2px}
+  .four dd{margin-bottom:8px}
+  .hero3{grid-template-columns:minmax(0,1fr)}
+  .hero3 div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center}
+  .hero3 b{font-size:20px;line-height:1.25}
+  .steps li{font-size:10.5px}
+  .steps li b{font-size:11.5px}
+  .urow{grid-template-columns:minmax(0,1fr);gap:4px}
+  .rul .r{grid-template-columns:minmax(0,1fr);gap:4px}
+}
+
+/* 相關議題（2026-12-06）：文末延伸問題，像 Perplexity；related.md 由 assemble_page.py 放進第 6 節最後 */
+.related{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 4px;box-shadow:var(--shadow)}
+.related h3{font-size:15.5px;margin:0}
+.related h3 small{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:2px}
+.related ol{list-style:none;margin:8px 0 0;padding:0}
+.related li{position:relative;border-top:1px solid var(--line);padding:9px 56px 9px 0}
+.related li::after{content:"\5F85\89E3\6790";position:absolute;right:0;top:11px;font-size:11.5px;line-height:1.4;padding:1px 6px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.related li.done::after{content:"\2192";background:none;font-size:16px;top:8px;font-weight:700;color:var(--tw)}
+.related .rq{display:block;font-weight:600;line-height:1.5}
+.related .rw{display:block;font-size:13px;line-height:1.5;color:var(--muted);margin-top:2px}
+.related li.done a{display:block;color:inherit;text-decoration:none}
+.related li.done .rq{color:var(--tw)}
+/* 本篇追加 */
+/* 沿用共用元件，無新增樣式。 */
+.backlink{margin:0 0 8px;font-size:14px}.backlink a{color:var(--acc);text-decoration:none}.backlink a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="backlink"><a href="../../category.html?cat=news-analysis">← 新聞解析</a></p>
+  <p class="kicker">新聞解析｜資料截至 2026-12-12 10:27（台灣時間）</p>
+  <h1>蘇伊士船次回升、現貨運價仍漲：運費靠什麼支撐，還要再驗證</h1>
+  <div class="hero3" role="img" aria-label="三個不同維度：12月11日SCFI綜合指數3,715.63；2026年11月7日至12月6日蘇伊士貨櫃船日均14.83艘次；台灣截至2026年10月貨櫃裝卸量同期增加0.07%">
+    <div class="num"><b>3,715.63</b><span>12/11 上海出口現貨指數<br>SCFI 綜合值｜A<sup><a href="#fn1">1</a></sup></span></div>
+    <div class="num"><b>14.83</b><span>艘次／日｜蘇伊士貨櫃船<br>11/7～12/6｜A，研究者推算<sup><a href="#fn2">2</a></sup></span></div>
+    <div class="num"><b>0.07%</b><span>台灣貨櫃裝卸量同期增幅<br>截至 2026/10 累計｜A<sup><a href="#fn3">3</a></sup></span></div>
+  </div>
+  <ol class="steps" role="img" aria-label="觀察進度：2025年供需前例，2026年9至11月蘇伊士通行回升，12月11日現貨反彈為現在；12月14日結算核對、12月18日現貨續查為未來排程">
+    <li class="done"><b>供需前例</b>2025<sup><a href="#fn6">6</a></sup></li>
+    <li class="done"><b>通行回升</b>2026/9～11<sup><a href="#fn2">2</a></sup></li>
+    <li class="now"><b>現貨反彈</b>12/11 現在<sup><a href="#fn1">1</a></sup></li>
+    <li><b>結算核對</b>12/14 排程<sup><a href="#fn16">16</a></sup></li>
+    <li><b>現貨續查</b>12/18 排程<sup><a href="#fn17">17</a></sup></li>
+  </ol>
+  <p class="note">三格是不同維度，不能比大小或加總；日均 14.83＝445÷30，屬<span class="rj">研究者推算</span>。<sup><a href="#fn2">2</a></sup>進度條表示觀察順序，後兩步只有公布排程。<sup><a href="#fn16">16</a><a href="#fn17">17</a></sup></p>
+  <div class="four">
+    <h2>先看結論</h2>
+    <dl>
+      <dt>之前已經知道的</dt><dd>繞道會占用船舶，供給擴張也早有前例；2025 年貨櫃運載容量增 7.1%，貨量增 5.3%。<sup><a href="#fn6">6</a></sup></dd>
+      <dt>這次新增的</dt><dd>截至 12/6 的蘇伊士貨櫃船次回升，12/11 SCFI 仍週漲約 3.03%；兩者並存，還不能證明運價支撐已經換手。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></dd>
+      <dt>還沒定的</dt><dd>68% 復航的分母、2027 年船隊增 9.6% 的公開原表，以及新年度長約實際成交，都未核實。<sup><a href="#fn7">7</a><a href="#fn8">8</a></sup></dd>
+      <dt>下一個驗證點</dt><dd>12/14 看 SCFIS 結算運價、12/18 看 SCFI 現貨是否延續，再與後續通行量對照；兩日目前都只有排程。<sup><a href="#fn16">16</a><a href="#fn17">17</a></sup></dd>
+    </dl>
+  </div>
+  <nav class="jump" aria-label="重點跳轉"><a href="#s2">近七成、9.6% 能怎麼讀 ↓</a><a href="#s3">看船次與運價的實際數字 ↓</a><a href="#s6">下一份資料怎樣改變判斷 ↓</a></nav>
+  <nav class="toc" aria-label="文章目錄"><a href="#s1">1 原文</a><a href="#s2">2 標題對照</a><a href="#s3">3 規模與時間線</a><a href="#s4">4 各方說法</a><a href="#s5">5 台灣影響</a><a href="#s6">6 後續觀察</a></nav>
+  <details class="legend-pop"><summary>ⓘ 來源等級說明</summary><ul>
+    <li><span class="lv lvA">A</span>當事機關或公司原文；原文中的預估仍是預估。</li>
+    <li><span class="lv lvB">B</span>至少 2 個獨立來源一致；轉述同一材料不算獨立。</li>
+    <li><span class="lv lvC">C</span>單一媒體、事務所或資料整理網站。</li>
+    <li><span class="lv lvU">單方說法</span>當事人自己的主張或預測。</li>
+    <li><span class="rj">研究者推算</span>本文依原數據計算，與原機關直接公布的數值區分。</li>
+  </ul></details>
+</header>
+
+<section id="s1">
+  <h2 class="sec">1　現貨、通行船次與船隊預估，回答的是不同問題</h2>
+  <p class="take">SCFI（上海出口貨櫃即期運價指數）回答現在訂艙的價格；PortWatch 用 AIS 船舶自動識別訊號估計蘇伊士通行船次；明年船隊的預估則談未來供給。把三者連成「復航就會跌價」或「現貨漲就能談成高長約」，都跨過了目前證據。<sup><a href="#fn4">4</a><a href="#fn5">5</a><a href="#fn8">8</a></sup></p>
+  <div class="g3">
+    <div class="card gc gok"><h3>已核實：價格與通行量</h3><ul>
+      <li>12/11 綜合指數與 12/4 前期值能由交易所公開介接核對；不是年度長約價。<sup><a href="#fn1">1</a><a href="#fn4">4</a></sup></li>
+      <li>PortWatch 日資料最新到 12/6，可重算貨櫃船與五類商船船次；這套數字屬 AIS 估計。<sup><a href="#fn2">2</a><a href="#fn5">5</a></sup></li>
+    </ul></div>
+    <div class="card gc g232"><h3>僅轉述：預估與談約說法</h3><ul>
+      <li>近七成的歸屬與船隊增幅，詳見<a href="#s2">下節核對</a>；目前證據強度都是 C。<sup><a href="#fn7">7</a><a href="#fn8">8</a></sup></li>
+      <li>談約期的期待，仍缺已簽價格與合約涵蓋貨量，不能視為成交結果。<sup><a href="#fn7">7</a></sup></li>
+    </ul></div>
+    <div class="card gc g232"><h3>仍缺資料：不能把空白填成結論</h3><ul>
+      <li>官方當期結構同時有歐洲 20 呎與 40 呎分項，但分線值為 null（空值），不表示運價為零。<sup><a href="#fn1">1</a></sup></li>
+      <li>沒有完整實載率與空班量，無法算出季節出貨、控艙、壅塞各自支撐多少運價。<sup><a href="#fn13">13</a><a href="#fn14">14</a></sup></li>
+    </ul></div>
+  </div>
+  <p class="note">船次也不是運力：PortWatch 的 n_total 是貨櫃、乾散貨、一般貨船、滾裝船與油輪五類合計，貨櫃船是其中一部分，不能再相加；capacity 欄位是估計載貨公噸，不是船隊 TEU 容量，也不是蘇伊士運河管理局的全部行政船次。<sup><a href="#fn5">5</a></sup></p>
+  <details class="oq"><summary>原文：上海航運交易所當期介接，綜合指數完整紀錄</summary><q>{"properties":{"weighting_EN":"","unit_ZH":"","lineName_ZH":"上海出口集装箱运价指数","lineName_EN":"Comprehensive Index","weighting_ZH":"","unit_EN":""},"currentContent":3715.6293,"lastContent":3606.4447,"absolute":109.1846,"percentage":3.0275,"dataItemTypeName":"SCFI_T"}</q><p class="note">資料日期為 2026-12-11、前期為 2026-12-04；這是結構化紀錄，並非機關發言。<sup><a href="#fn1">1</a></sup></p></details>
+  <details class="oq"><summary>原文：PortWatch 蘇伊士日資料，2026-12-06 完整紀錄</summary><q>{ "attributes" : { "date" : "2026-12-06", "portid" : "chokepoint1", "portname" : "Suez Canal", "n_container" : 15, "n_total" : 49, "capacity_container" : 677279, "capacity" : 1823690 } }</q><p class="note">當日貨櫃船 15 艘次、五類合計 49 艘次；載貨公噸欄與船次分開解讀。<sup><a href="#fn2">2</a><a href="#fn5">5</a></sup></p></details>
+  <details class="oq"><summary>原文：UNCTAD《海運評論 2026》印刷頁 85，供需前例段落</summary><q>As growth in container fleet capacity (7.1 per cent) continued to outpace trade growth (5.3 per cent) in 2025, the container shipping market remained oversupplied (figure III.1).</q><p class="note">報告描述的是 2025 年，未替 2027 年預估背書。<sup><a href="#fn6">6</a></sup></p></details>
+  <details class="gloss-pop"><summary>名詞速查</summary><dl>
+    <dt>SCFI／即期運價</dt><dd>上海出口貨櫃現貨訂艙價格的指標；綜合值是指數，分線費率另有箱型與幣別。<sup><a href="#fn1">1</a><a href="#fn4">4</a></sup></dd>
+    <dt>SCFIS／結算運價</dt><dd>以結算運價編製的另一套上海出口貨櫃指數；本文用來觀察價格傳導，不能將它與 SCFI 點位直接相減。<sup><a href="#fn16">16</a></sup></dd>
+    <dt>TEU／FEU</dt><dd>分別是 20 呎／40 呎標準櫃單位；不同箱型的單價不能直接乘 2 換算。<sup><a href="#fn1">1</a><a href="#fn4">4</a></sup></dd>
+    <dt>艘次／AIS</dt><dd>指通行事件，不是不同船舶的總艘數；PortWatch 跨日通行只計一次，同船再次計數須間隔 48 小時。<sup><a href="#fn5">5</a></sup></dd>
+    <dt>噸海里／有效運力</dt><dd>噸海里把載貨重量與運距一起計入需求；繞道拉長航程，同樣船隊能提供的運輸服務也受限制。<sup><a href="#fn9">9</a><a href="#fn6">6</a></sup></dd>
+    <dt>空班、控艙／實載率</dt><dd>取消航次、調整可售艙位，與船上實際裝載程度分屬供給安排和使用情形；目前只有部分業者觀察，欠缺完整量化資料。<sup><a href="#fn13">13</a></sup></dd>
+  </dl></details>
+</section>
+
+<section id="s2">
+  <h2 class="sec">2　近七成與 9.6% 都有出處，仍缺可直接比較的口徑</h2>
+  <p class="take">最需要補上的不是另一個大數字，而是分母、期間與資料性質。以下左欄整理容易混淆的說法，右欄寫明目前能核對到哪裡。<sup><a href="#fn7">7</a><a href="#fn8">8</a><a href="#fn9">9</a><a href="#fn10">10</a></sup></p>
+  <div class="vs">
+    <div class="vr"><div class="h">紅海復航近七成<small>法說會報導的比例</small></div><div class="o">鉅亨 12/11 轉述航商法說會稱紅海航班恢復比重約 68%，同篇另列 82%、西北歐 92%、地中海 93%，並提及其他航線與實際通行時間落差。<span class="lv lvC">C</span><sup><a href="#fn7">7</a></sup><br>本文沒有取得原始分母與觀察期，無法判斷究竟按服務航班、艘次或容量計算；不能寫成運河管理局公布。UNCTAD 轉引 Murphy 的 9 月雙向全月平均路由正常化程度為 27%，日期與方法不同，不能相減成復航進度。<sup><a href="#fn6">6</a></sup></div></div>
+    <div class="vr"><div class="h">明年船隊將增加 9.6%<small>預估不能寫成交付</small></div><div class="o">鉅亨 12/9 轉述 Clarksons 對 2027 年全球貨櫃船隊擴大 9.6% 的預估。<span class="lv lvC">C</span><sup><a href="#fn8">8</a></sup><br>公開原表未取得，還不知道單位是 TEU、艘數或載重噸，也不知道是否扣除拆船、延交；這不是已交付數。<sup><a href="#fn8">8</a></sup>GDP 是經濟活動，船隊是供給容量，不能把兩個成長率相減當成過剩運力；與不同年度貨量的成長率也不能直接相減。</div></div>
+    <div class="vr"><div class="h">今年海運零成長<small>貨物範圍與量法要拆開</small></div><div class="o">UNCTAD 在 11/26 估計 2026 年整體海運噸數零成長，同稿卻估貨櫃貿易增 3.3%、噸海里需求增 1.5%。這些都是估計，不能改寫成貨櫃需求已停滯；噸海里仍增加，也提醒航程長短會影響用船需求。<span class="lv lvA">A</span><sup><a href="#fn9">9</a></sup></div></div>
+    <div class="vr"><div class="h">歐洲約漲一成、全面進旺季<small>同週各線並不同向</small></div><div class="o">12/11 媒體列歐洲 40 呎櫃週增 15.85%、地中海增 9.48%、美西減 3.15%、美東增 0.23%。<span class="lv lvC">C</span><sup><a href="#fn10">10</a></sup><br>「約一成」不能概括各線，前置出貨也尚未證明需求全面上升；部分業者觀察與反方證據見<a href="#s4">第 4 節</a>。官方分線空值不能替媒體數值提供 A 級認證，舊版單位簡介也不能取代當期的 20 呎、40 呎欄位。<sup><a href="#fn1">1</a><a href="#fn4">4</a></sup></div></div>
+  </div>
+</section>
+
+<section id="s3">
+  <h2 class="sec">3　船次回升有規模，三週反彈仍不足以定義趨勢</h2>
+  <p class="take">最新資料把兩條線拉到一起：蘇伊士貨櫃船通行增加，SCFI 在先前下滑後回升。但回升的船型、價格的時間長短，以及供需前例，都限制了能下的結論。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn6">6</a><a href="#fn12">12</a></sup></p>
+  <h3 class="subh">現貨：先下滑，再連續三次回升</h3>
+  <div class="card rates" role="img" aria-label="SCFI七期：10月30日3,687.35，11月6日3,633.45，11月13日3,572.33，11月20日3,503.78，11月27日3,569.54，12月4日3,606.44，12月11日3,715.63；前五期C，最後兩期A">
+    <div class="rr"><div class="nm">10/30</div><div class="tr"><i class="oth" style="width:99.24%"></i></div><div class="v"><b>3,687.35</b><small>C｜歷史整理</small></div></div>
+    <div class="rr"><div class="nm">11/6</div><div class="tr"><i class="oth" style="width:97.79%"></i></div><div class="v"><b>3,633.45</b><small>C｜歷史整理</small></div></div>
+    <div class="rr"><div class="nm">11/13</div><div class="tr"><i class="oth" style="width:96.14%"></i></div><div class="v"><b>3,572.33</b><small>C｜歷史整理</small></div></div>
+    <div class="rr"><div class="nm">11/20</div><div class="tr"><i class="oth" style="width:94.30%"></i></div><div class="v"><b>3,503.78</b><small>C｜歷史整理</small></div></div>
+    <div class="rr"><div class="nm">11/27</div><div class="tr"><i class="oth" style="width:96.07%"></i></div><div class="v"><b>3,569.54</b><small>C｜歷史整理</small></div></div>
+    <div class="rr"><div class="nm">12/4</div><div class="tr"><i class="net" style="width:97.06%"></i></div><div class="v"><b>3,606.44</b><small>A｜交易所</small></div></div>
+    <div class="rr"><div class="nm">12/11</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>3,715.63</b><small>A｜交易所</small></div></div>
+    <div class="rkey"><span><i style="background:var(--b-oth)"></i>C 資料網站歷史值</span><span><i style="background:var(--b-net)"></i>A 官方最近兩期</span></div>
+  </div>
+  <p class="note">橫條從零起算，寬度＝各值÷3,715.63×100%。前 5 期來自日本資料網站，僅 C；最近 2 期由官方介接核對為 A，整段不能稱官方歷史序列。寬度為<span class="rj">研究者推算</span>。<sup><a href="#fn1">1</a><a href="#fn12">12</a></sup></p>
+  <p class="take">10/30 至 11/20 先跌，11/27、12/4、12/11 才逐次回升；從 11/20 到 12/11 累計升約 6.05%，但歷史起點仍是 C 級。12/11 週變動用官方原精度計算約為 3.03%，不能把三週的方向直接延長成全年走勢。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a><a href="#fn12">12</a></sup></p>
+
+  <h3 class="subh">通行：貨櫃船回升，比五類商船合計更明顯</h3>
+  <div class="card pchart" role="img" aria-label="各年11月7日至12月6日共30日，單位艘次每日：貨櫃船2023年19.13、2025年9.00、2026年14.83；五類商船合計2023年75.77、2025年42.87、2026年45.50；兩組共用最大值75.77的尺度，不疊加">
+    <div class="pr"><div class="pn">貨櫃船<small>五類合計的子集</small></div><div class="bars">
+      <div class="br"><span class="lb">2023</span><div class="tr"><i class="c-now" style="width:25.25%"></i></div><span class="val">19.13</span></div>
+      <div class="br"><span class="lb">2025</span><div class="tr"><i class="c-now" style="width:11.88%"></i></div><span class="val">9.00</span></div>
+      <div class="br"><span class="lb">2026</span><div class="tr"><i class="c-now" style="width:19.58%"></i></div><span class="val">14.83</span></div>
+    </div></div>
+    <div class="pr"><div class="pn">五類商船合計<small>含貨櫃船，不能再相加</small></div><div class="bars">
+      <div class="br"><span class="lb">2023</span><div class="tr"><i class="c-now" style="width:100%"></i></div><span class="val">75.77</span></div>
+      <div class="br"><span class="lb">2025</span><div class="tr"><i class="c-now" style="width:56.58%"></i></div><span class="val">42.87</span></div>
+      <div class="br"><span class="lb">2026</span><div class="tr"><i class="c-now" style="width:60.05%"></i></div><span class="val">45.50</span></div>
+    </div></div>
+  </div>
+  <p class="note">來源為 PortWatch 原始日資料（A），每年皆取 11/7～12/6 的 30 個 UTC 日。日均＝船次合計÷30；兩組共用零起點與尺度，寬度按未四捨五入日均÷（2,273÷30）計算。<span class="rj">研究者推算</span><sup><a href="#fn2">2</a><a href="#fn5">5</a></sup></p>
+  <p class="take">2026 年窗口貨櫃船 445 艘次、五類合計 1,365 艘次；2025 年同窗口為 270 與 1,286 艘次，分別年增 64.81%、6.14%。貨櫃船回流較快，不能說所有商船都以同樣速度恢復；兩組也都低於 2023 年同窗口的 574 與 2,273 艘次。這是另一套可重算的觀察，不能拿來驗證分母不明的 68%。<span class="rj">研究者推算</span><sup><a href="#fn2">2</a></sup></p>
+  <div class="tbl-wrap"><table class="ctbl"><thead><tr><th>2026 完整月</th><th>貨櫃船日均（艘次／日）</th><th>合計／觀察日</th></tr></thead><tbody>
+    <tr><td>9 月</td><td>10.77</td><td>323／30</td></tr>
+    <tr><td>10 月</td><td>13.19</td><td>409／31</td></tr>
+    <tr><td>11 月</td><td>14.43</td><td>433／30</td></tr>
+  </tbody></table></div>
+  <p class="note">月表亦由同一批日資料計算，呈現完整月的連續回升。12 月目前只有前 6 日，未列入完整月比較；不同日數不宜直接用月總數判斷強弱。<span class="rj">研究者推算</span><sup><a href="#fn2">2</a></sup></p>
+
+  <h3 class="subh">前例：供給長得較快，與運價仍高可以並存</h3>
+  <div class="card rates" role="img" aria-label="2025年已發生的供需前例：貨櫃運載容量年增7.1%，貨櫃貿易量估計年增5.3%；不含2027年預估">
+    <div class="rr"><div class="nm">運載容量</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>+7.1%</b><small>2025｜TEU 容量</small></div></div>
+    <div class="rr"><div class="nm">貨櫃貨量</div><div class="tr"><i class="net" style="width:74.65%"></i></div><div class="v"><b>+5.3%</b><small>2025｜裝載 TEU 估計</small></div></div>
+  </div>
+  <p class="note">UNCTAD 圖 III.1，A 級。寬度＝增幅÷7.1×100%；容量含多用途及其他可載櫃船，貨量以裝載 TEU 計，兩者分母不同。差額 1.8 個百分點不能解讀成閒置船比例。<span class="rj">研究者推算</span><sup><a href="#fn6">6</a></sup></p>
+  <p class="take">同一份報告記載，2025 年 SCFI 年均為 1,581，較 2024 年低 37%，卻仍比 2023 年高 57%。報告另轉引 Clarksons 研究指出，好望角繞道使亞歐平均航程增加約 30%；這不是全球船隊額外需要 30%。因此，新船增加與航程、壅塞的支撐能同時存在，不能只看船隊增幅決定當期價格。<sup><a href="#fn6">6</a></sup></p>
+
+  <h3 class="subh">已發生的資訊，與尚未到來的公布日</h3>
+  <ol class="tl">
+    <li class="us"><div class="d">2025 全年</div><div class="e">留下供給增速高於貨量、運價仍高於 2023 年的前例。<sup><a href="#fn6">6</a></sup></div></li>
+    <li class="us"><div class="d">2026/9～11<small>觀察期間</small></div><div class="e">蘇伊士貨櫃船完整月日均逐月回升；不是資料發布時間。<sup><a href="#fn2">2</a></sup></div></li>
+    <li class="us"><div class="d">11/26<small>發布日，時刻未確認</small></div><div class="e">UNCTAD 發布 2026 年海運評論與估計，須保留全年預估的性質。<sup><a href="#fn9">9</a><a href="#fn6">6</a></sup></div></li>
+    <li class="tw"><div class="d">12/4<small>出版日</small></div><div class="e">航港局出版截至 10 月的指標，觀察期間早於本週運價。<sup><a href="#fn3">3</a></sup></div></li>
+    <li class="us"><div class="d">12/9 23:40<small>台灣時間，報導時刻</small></div><div class="e">媒體刊出船隊預估報導；預估來源與限制見<a href="#s2">第 2 節</a>。<sup><a href="#fn8">8</a></sup></div></li>
+    <li class="big"><div class="d">12/11<small>價格資料日</small></div><div class="e">SCFI 最新一期；法說會報導為台灣時間 16:35、分線價格報導為 17:28。SCFI 例行公布時間為 15:00，不能當成本次實際上網時間戳。<sup><a href="#fn1">1</a><a href="#fn4">4</a><a href="#fn7">7</a><a href="#fn10">10</a></sup></div></li>
+    <li class="fut"><div class="d">12/14、12/18<small>尚未發生</small></div><div class="e">依序核對結算與現貨；完整檢核條件見<a href="#s6">第 6 節</a>。<sup><a href="#fn16">16</a><a href="#fn17">17</a></sup></div></li>
+  </ol>
+  <div class="tbl-wrap"><table class="ctbl"><thead><tr><th>後續資料</th><th>已公告日期（台灣時間）</th><th>目前狀態</th></tr></thead><tbody>
+    <tr><td>SCFIS 結算運價</td><td>12/14、12/21</td><td>公布排程，未有結果<sup><a href="#fn16">16</a></sup></td></tr>
+    <tr><td>SCFI 即期運價</td><td>12/18、12/25；例行 15:00</td><td>公布排程，未有結果<sup><a href="#fn4">4</a><a href="#fn17">17</a></sup></td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="s4">
+  <h2 class="sec">4　季節出貨、控艙與壅塞都可能撐價，還缺因果拆解</h2>
+  <p class="take">同一週歐洲漲、美西跌，已經限制「全面旺季」的說法。更穩妥的問題是：短期可售艙位是否仍緊，以及這份緊張能否持續到結算價格與長約成交。<sup><a href="#fn10">10</a><a href="#fn13">13</a><a href="#fn16">16</a></sup></p>
+  <div class="card pchart" role="img" aria-label="四航線媒體轉述價格，全部C級，美元每FEU：歐洲12月4日4,063、12月11日4,707；地中海6,064、6,639；美西6,091、5,899；美東8,096、8,115">
+    <div class="pr"><div class="pn">歐洲<small>40 呎櫃</small></div><div class="bars">
+      <div class="br"><span class="lb">12/4</span><div class="tr"><i class="c-now" style="width:50.07%"></i></div><span class="val">4,063</span></div>
+      <div class="br"><span class="lb">12/11</span><div class="tr"><i class="c-now" style="width:58.00%"></i></div><span class="val">4,707</span></div>
+    </div></div>
+    <div class="pr"><div class="pn">地中海<small>40 呎櫃</small></div><div class="bars">
+      <div class="br"><span class="lb">12/4</span><div class="tr"><i class="c-now" style="width:74.73%"></i></div><span class="val">6,064</span></div>
+      <div class="br"><span class="lb">12/11</span><div class="tr"><i class="c-now" style="width:81.81%"></i></div><span class="val">6,639</span></div>
+    </div></div>
+    <div class="pr"><div class="pn">美西<small>40 呎櫃</small></div><div class="bars">
+      <div class="br"><span class="lb">12/4</span><div class="tr"><i class="c-now" style="width:75.06%"></i></div><span class="val">6,091</span></div>
+      <div class="br"><span class="lb">12/11</span><div class="tr"><i class="c-now" style="width:72.69%"></i></div><span class="val">5,899</span></div>
+    </div></div>
+    <div class="pr"><div class="pn">美東<small>40 呎櫃</small></div><div class="bars">
+      <div class="br"><span class="lb">12/4</span><div class="tr"><i class="c-now" style="width:99.77%"></i></div><span class="val">8,096</span></div>
+      <div class="br"><span class="lb">12/11</span><div class="tr"><i class="c-now" style="width:100%"></i></div><span class="val">8,115</span></div>
+    </div></div>
+  </div>
+  <p class="note">全部為鉅亨轉述的當週分線費率，證據強度 C；統一美元／FEU，非官方已核實分線序列。寬度＝費率÷8,115×100%，兩期使用同一尺度；未加入媒體提到的未來 FAK 參考運價喊價。寬度為<span class="rj">研究者推算</span>。<sup><a href="#fn10">10</a><a href="#fn11">11</a></sup></p>
+  <div class="cl">
+    <div class="card cc"><div class="top"><span class="lv lvA">A</span><b>上海航運交易所｜指數發布者</b></div><p>SCFI 定義原文為 <q>spot rates of Shanghai export container transport market</q>，指向上海出口即期市場。<sup><a href="#fn4">4</a></sup></p><p class="chk">核對：綜合指數可證明近期反彈；未提供年度長約已加價的證據。<sup><a href="#fn1">1</a></sup></p></div>
+    <div class="card cc"><div class="top"><span class="lv lvA">A</span><b>IMF PortWatch｜通行估計發布者</b></div><p>以跨越航道邊界辨識通行，能用同一方法比較不同日期的船型與船次。<sup><a href="#fn5">5</a></sup></p><p class="chk">核對：支持貨櫃船通行回升；不能替代船隊利用率、全球復航比重或管理局原表。<sup><a href="#fn2">2</a></sup></p></div>
+    <div class="card cc"><div class="top"><span class="lv lvA">A</span><b>UNCTAD｜國際組織</b></div><p>11/26 仍描述部分定期航商回航與許多船舶繞好望角同時存在。<sup><a href="#fn9">9</a></sup></p><p class="chk">核對：報告把大規模回航釋放船舶容量列為供給風險，並未確認何時全面正常化。<sup><a href="#fn6">6</a></sup></p></div>
+    <div class="card cc"><div class="top"><span class="lv lvC">C</span><b>航商法說會｜媒體轉述</b></div><p>法說會對明年歐洲長約價高於今年的期待，仍屬談判期的當事人主張；復航比例的口徑限制見<a href="#s2">第 2 節</a>。<sup><a href="#fn7">7</a></sup></p><p class="chk">核對：本文未取得已簽平均價與貨量，不能將期待升為實績。<sup><a href="#fn7">7</a></sup></p></div>
+    <div class="card cc"><div class="top"><span class="lv lvC">C</span><b>貨代與航線專家｜媒體轉述</b></div><p>12/8 報導提到節前前置出貨與空班控艙，所引航線專家也指出東南亞並非各地同步漲價。<sup><a href="#fn13">13</a></sup></p><p class="chk">核對：可作暫時性支撐的解釋，仍缺完整取消航次、實載率及前置貨量，不能定量歸因。<sup><a href="#fn13">13</a></sup></p></div>
+    <div class="card cc"><div class="top"><span class="lv lvC">C</span><b>東南亞貨運承攬業者｜媒體轉述</b></div><p>12/5 報導將部分東南亞短程艙位偏緊，與馬尼拉等港口壅塞連在一起。<sup><a href="#fn14">14</a></sup></p><p class="chk">核對：這是局部觀察，沒有全區占艙率，不能外推為所有航線需求同步走強。<sup><a href="#fn14">14</a></sup></p></div>
+  </div>
+  <h3 class="subh">反方證據：還不能排除只是季節性反彈</h3>
+  <p class="take">2025 年既有全年運價仍高、年初卻急跌的前例：UNCTAD 記載當年 SCFI 從 1/3 的 2,505 降到 3 月底 1,357，降幅為 46%。這提醒「價格高」與「價格能繼續漲」是兩回事。<sup><a href="#fn6">6</a></sup></p>
+  <p class="take">本次只有三次連續週升，還沒有同口徑的多年季節調整；歐洲與美西分化、東南亞不同步，也不支持全面上行。缺少完整實載率、空班與已簽長約資料，目前只能把季節出貨、控艙與壅塞列為可能解釋，不能證明支撐已換手，也不能反過來宣稱已證明只是一次性。<sup><a href="#fn1">1</a><a href="#fn12">12</a><a href="#fn10">10</a><a href="#fn13">13</a><a href="#fn14">14</a></sup></p>
+</section>
+
+<section id="s5">
+  <h2 class="sec">5　台灣港口累計量近乎持平，無法直接推到出口或長約價</h2>
+  <p class="take">航港局截至 2026 年 10 月的貨櫃裝卸量為 1,124.96 萬 TEU、同期增 0.07%；高雄減少、臺北增加，合計持平掩蓋了港別差異。這是港埠作業量，沒有直接回答台灣紅海航線曝險。<sup><a href="#fn3">3</a></sup></p>
+  <div class="card rates" role="img" aria-label="台灣截至2026年10月累計四大港貨櫃裝卸量，萬TEU：高雄726.98、基隆133.68、臺中132.33、臺北131.87；同期變動分別負1.91%、正1.19%、正0.69%、正10.50%">
+    <div class="rr"><div class="nm">高雄港</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>726.98</b><small>同期 −1.91%</small></div></div>
+    <div class="rr"><div class="nm">基隆港</div><div class="tr"><i class="net" style="width:18.39%"></i></div><div class="v"><b>133.68</b><small>同期 +1.19%</small></div></div>
+    <div class="rr"><div class="nm">臺中港</div><div class="tr"><i class="net" style="width:18.20%"></i></div><div class="v"><b>132.33</b><small>同期 +0.69%</small></div></div>
+    <div class="rr"><div class="nm">臺北港</div><div class="tr"><i class="net" style="width:18.14%"></i></div><div class="v"><b>131.87</b><small>同期 +10.50%</small></div></div>
+  </div>
+  <p class="note">來源為航港局 10 月指標第十五項，A 級，12/4 出版。圖以四大港累計量比較，單位均為萬 TEU，寬度＝各港量÷726.98×100%；右側同期變動是原表數值，未用正長條畫負成長。另有安平港 0.10 萬 TEU、同期 −47.76%，以文字補充；全體合計不與港別重複相加，四捨五入差也不改動官方總計。寬度為<span class="rj">研究者推算</span>。<sup><a href="#fn3">3</a></sup></p>
+  <p class="take">年度比較另採同一份 2025 年報表 15：2025 全年為 13,546,112 TEU，2024 年為 13,933,254 TEU，年減約 2.78%。不能拿截至 2026 年 10 月的累計與 2025 全年計算增減，也不混用舊年報的修訂前數值。<span class="rj">研究者推算</span><sup><a href="#fn15">15</a></sup></p>
+  <p class="take">對海運與貨運承攬業，下一步應核對各航線即期費率、合約價與實際裝載；對港口裝卸業，需看港別與貨櫃組成；出口製造業則需分辨自身合約、出貨日期與交期。這是閱讀資料的順序，目前官方港埠量沒有把紅海航線、空重櫃、轉口與本國出口拆到足以回答這些問題，也不能直接當成台灣出口貨量、業者獲利或長約價格的證明。<sup><a href="#fn4">4</a><a href="#fn3">3</a><a href="#fn15">15</a></sup></p>
+</section>
+
+<section id="s6">
+  <h2 class="sec">6　先看結算是否跟進，再看通行回升能否持續</h2>
+  <p class="take">若通行連續回升、現貨及結算運價卻走低，供給釋放的解釋才會更強；若只是現貨短彈、結算未跟進，季節性支撐的持續性仍待驗證。這些是改判條件，目前沒有後續結果，也不設定預測值。<sup><a href="#fn2">2</a><a href="#fn6">6</a><a href="#fn16">16</a><a href="#fn17">17</a></sup></p>
+  <div class="nx">
+    <div class="nr"><div class="d">12/14</div><div class="t"><b>SCFIS 結算運價：</b>看歐洲結算價格是否跟進現貨；若未跟進，就不能把即期反彈寫成已傳到結算。不同指數點位不直接相減。<sup><a href="#fn16">16</a></sup></div></div>
+    <div class="nr"><div class="d">12/18 15:00</div><div class="t"><b>SCFI 綜合與同箱型分線：</b>看反彈是否延續，以及歐洲、美西是否仍分化；若只有個別航線上修，須降低全面走強的解讀。日期與例行時間已公告，尚未公布。<sup><a href="#fn4">4</a><a href="#fn17">17</a></sup></div></div>
+    <div class="nr"><div class="d">12/21</div><div class="t"><b>再查 SCFIS：</b>重複比較結算方向；若現貨曾漲、結算仍未持續跟進，短期訂艙與實際結算之間的落差就更需要保留。<sup><a href="#fn16">16</a></sup></div></div>
+    <div class="nr"><div class="d">12/25 15:00</div><div class="t"><b>再查 SCFI：</b>若連同前週一起回落，且通行量持續增加，供給釋放的解釋增強；若仍漲，則需續查實載與空班，才能辨認支撐。<sup><a href="#fn4">4</a><a href="#fn17">17</a></sup></div></div>
+    <div class="nr"><div class="d u">下次日期未確認</div><div class="t"><b>PortWatch 同船型 30 日窗口與完整月：</b>以 UTC 資料日重算；若連續數月回升，才增加復航持續性的證據，若再回落則須重評供給釋放。AIS 缺值不能補零。<sup><a href="#fn2">2</a><a href="#fn5">5</a></sup></div></div>
+    <div class="nr"><div class="d u">日期未定</div><div class="t"><b>蘇伊士運河管理局（SCA）原表、68% 原始定義：</b>取得同船型、同分母及實際通行期間，才有條件核對「近七成」；本文目前未取得可用原表。<sup><a href="#fn7">7</a></sup></div></div>
+    <div class="nr"><div class="d u">日期未定</div><div class="t"><b>船隊實際交付與拆船：</b>先核實原預估單位及基期，再查交付、拆解、延交是否改變淨容量；有原表之前，9.6% 仍僅保留為媒體轉述預估。<sup><a href="#fn8">8</a></sup></div></div>
+    <div class="nr"><div class="d u">下次日期未確認</div><div class="t"><b>航港局後續月表與年表修訂：</b>若各港、轉口／出口及空重櫃出現可比較的分解，才適合收窄台灣曝險判斷。官方有按月彙編制度，但沒有已核實的下一刊行日。<sup><a href="#fn18">18</a></sup></div></div>
+  </div>
+  <div class="miss"><h3>這篇沒涵蓋的</h3><ul>
+    <li>68% 的原始定義、分母、觀察期間及法說會原表，仍未取得。<sup><a href="#fn7">7</a></sup></li>
+    <li>2027 年 9.6% 的公開原表、淨增與容量單位，以及可完整核對的交付／拆船清單。<sup><a href="#fn8">8</a></sup></li>
+    <li>SCA 通行量原表未取得；本文的蘇伊士時間序列採 PortWatch 估計，兩者不冒充彼此。<sup><a href="#fn2">2</a><a href="#fn5">5</a></sup></li>
+    <li>已簽長約平均價、對應貨量、完整實載率與空班量，及各支撐因素的定量貢獻。<sup><a href="#fn7">7</a><a href="#fn13">13</a><a href="#fn14">14</a></sup></li>
+  </ul></div>
+
+  <div class="related">
+    <h3>相關議題<small>這篇沒展開、值得再追的問題；之後做成解析會在這裡加連結</small></h3>
+    <ol>
+      <li><span class="rq">蘇伊士通行回升，是船更多還是每船載貨更多？</span><span class="rw">船次與載貨量的落差，會改變復航釋放運力的解讀。</span></li>
+      <li><span class="rq">台灣貨櫃量的變化集中在哪些港口？</span><span class="rw">全台接近持平，可能掩蓋港口間的貨流轉移。</span></li>
+      <li><span class="rq">南南貨櫃貿易成長，改變了哪些主要航線？</span><span class="rw">區域貨流重分配能補上總量無法解釋的航線分化。</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="sources">
+  <h2 class="sec">來源與核對</h2>
+  <p class="trial"><b>這篇怎麼寫的：</b>價格、船次、台灣港埠量分別回到發布者原始資料；歷史與分線價格若只有媒體或資料網站，就保留 C 級。引文按完整句或完整結構化紀錄核對，衍生數值標示推算；預估、實績與未來公布排程分開呈現。</p>
+  <div class="card srcbar" role="img" aria-label="實際引用註腳18則：A原始發布來源11則，占61.11%；C單一媒體或資料網站7則，占38.89%；沒有B級或單方說法獨立註腳">
+    <div class="track"><i class="a" style="width:61.11%">A 原始來源 11</i><i class="c" style="width:38.89%">C 媒體 7</i></div>
+    <div class="keyl"><span><i style="background:var(--ok)"></i>A：11 則，原始發布來源</span><span><i style="background:var(--mid)"></i>C：7 則，單一媒體或資料整理網站</span></div>
+  </div>
+  <p class="note">依下列實際引用的 18 則註腳計算：11÷18、7÷18；不按文中出現次數重複計數，也不代表各級提供同樣多資訊。A 級文件若轉引他人研究或提出估計，仍保留歸屬與預估性質；媒體轉述當事人期待，來源本身仍為 C。比例為<span class="rj">研究者推算</span>。</p>
+  <div class="stats"><div class="stat"><b>18 則</b><span>實際引用來源</span></div><div class="stat"><b>11 A／7 C</b><span>按註腳各計一次</span></div><div class="stat"><b>4／4</b><span>原文引句或完整紀錄已核對</span></div><div class="stat"><b>12/6、12/11</b><span>通行與現貨的不同資料日</span></div></div>
+  <div class="card fn"><ol>
+    <li id="fn1"><span class="lv lvA">A</span>上海航運交易所，SCFI 當期公開介接，資料日 2026-12-11／前期 12-04，<a href="https://en.sse.net.cn/currentIndex?indexName=scfi">綜合指數與當期箱型欄位</a>。原精度 3715.6293、3606.4447；分線數值為 null。</li>
+    <li id="fn2"><span class="lv lvA">A</span>IMF PortWatch／UN Global Platform，蘇伊士逐日通行與估計載貨資料，2023-01-01～2026-12-06，2026-12-12 核對，<a href="https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/Daily_Chokepoints_Data/FeatureServer/0/query?where=portid%3D%27chokepoint1%27+AND+date+%3E%3D+DATE+%272023-01-01%27+AND+date+%3C%3D+DATE+%272026-12-11%27&amp;outFields=date%2Cportid%2Cportname%2Cn_container%2Cn_total%2Ccapacity_container%2Ccapacity&amp;orderByFields=date+ASC&amp;resultRecordCount=2000&amp;returnGeometry=false&amp;f=pjson">蘇伊士日資料查詢</a>。查詢上限雖設至 12/11，回傳最新僅 12/6；日均與窗口比較由本文計算。</li>
+    <li id="fn3"><span class="lv lvA">A</span>交通部航港局，〈115 年 10 月航港統計指標〉，2026-12-04 出版，印刷頁 10（PDF 第 11 頁）第十五項，<a href="https://www.motcmpb.gov.tw/Uploads/KindEditorUpload/0321de85-8b83-4db0-8054-0f50b9d36c23.pdf">截至 10 月累計貨櫃裝卸量</a>。非 10 月單月。</li>
+    <li id="fn4"><span class="lv lvA">A</span>上海航運交易所，SCFI 編製與發布說明，頁面未列發布日期，2026-12-12 核對，<a href="https://en.sse.net.cn/indices/intro_scfitt.htm">SCFI 定義與例行公布時間</a>。箱型採當期欄位，未以舊簡介否定歐洲 40 呎項目。</li>
+    <li id="fn5"><span class="lv lvA">A</span>IMF PortWatch，Daily Chokepoints Data 資料集說明，2026-12-12 核對，<a href="https://www.arcgis.com/sharing/rest/content/items/3da2b9ca97684916b75c4013f95d18ab?f=pjson">AIS 方法、五類船型與公噸單位</a>。日期採 UTC；同船再次計數設 48 小時門檻。</li>
+    <li id="fn6"><span class="lv lvA">A</span>UNCTAD，Review of Maritime Transport 2026，2026-11-26，印刷頁 10、41、85～86，<a href="https://unctad.org/system/files/official-document/rmt2026_en.pdf">海運評論全文</a>。供需圖含可載櫃的多用途船；亞歐航程增加約 30% 轉引 Clarksons，9 月路由正常化 27% 轉引 Murphy，不能視為本文獨立重算。</li>
+    <li id="fn7"><span class="lv lvC">C</span>鉅亨，紅海航班恢復比例與年度長約說法報導，2026-12-11 16:35（台灣時間），<a href="https://news.cnyes.com/news/id/6690791">法說會報導</a>。比例口徑未有原表，談約期待不是成交結果。</li>
+    <li id="fn8"><span class="lv lvC">C</span>鉅亨，2027 年貨櫃船隊擴張預估報導，2026-12-09 23:40（台灣時間），<a href="https://news.cnyes.com/news/id/6685581">船隊預估報導</a>。轉述 Clarksons；未取得 9.6% 的公開原表與淨增單位。</li>
+    <li id="fn9"><span class="lv lvA">A</span>UNCTAD，Global maritime trade set to stall in 2026 amid shipping disruptions and trade uncertainty，2026-11-26，<a href="https://unctad.org/news/global-maritime-trade-set-stall-2026-amid-shipping-disruptions-and-trade-uncertainty">海運評論發布稿</a>。2026 年整體海運、貨櫃與噸海里數值均為當日估計。</li>
+    <li id="fn10"><span class="lv lvC">C</span>鉅亨，12/11 SCFI 與分線 40 呎櫃費率報導，2026-12-11 17:28（台灣時間），<a href="https://news.cnyes.com/news/id/6690849">12/11 分航線報導</a>。分線數值未取得官方可讀值。</li>
+    <li id="fn11"><span class="lv lvC">C</span>鉅亨，12/4 SCFI 與分線 40 呎櫃費率報導，2026-12-04 19:52（台灣時間），<a href="https://news.cnyes.com/news/id/6680704">12/4 分航線報導</a>。僅採當週分線費率。</li>
+    <li id="fn12"><span class="lv lvC">C</span>日本資料網站，SCFI 歷史週表，資料截至 2026-12-11，頁面 12/12 更新、發布時刻未核實，<a href="https://stock-marketdata.com/container-scfi-index">歷史數值整理</a>。本文只取 10/30～11/27 的 5 期作脈絡；最近 2 期改採註 1。</li>
+    <li id="fn13"><span class="lv lvC">C</span>鉅亨，部分航線前置出貨與控艙報導，2026-12-08 10:53（台灣時間），<a href="https://news.cnyes.com/news/id/6683836">出貨與艙位觀察</a>。只採業者觀察與不同步的限制，未採行情高點預言。</li>
+    <li id="fn14"><span class="lv lvC">C</span>鉅亨，東南亞短程貨櫃艙位與港口壅塞報導，2026-12-05 21:52（台灣時間），<a href="https://news.cnyes.com/news/id/6681668">東南亞艙位觀察</a>。沒有全區官方實載率。</li>
+    <li id="fn15"><span class="lv lvA">A</span>交通部航港局，〈114 年航港統計年報〉，統計年 2025，2026-12-12 核對，表 15 印刷頁 39（PDF 第 45 頁），<a href="https://www.motcmpb.gov.tw/ServerFile/Get/2551f262-b8c5-49c7-b366-c024fc8c6493?DLCount=1">同版年度貨櫃裝卸量</a>。2024、2025 年均用此版本，年變動由本文計算。</li>
+    <li id="fn16"><span class="lv lvA">A</span>上海航運交易所，2026 年 SCFIS 公布日曆，2025-12-05 公告，<a href="https://en.sse.net.cn/eninfo/Bulletin/202512/t20251205_1411581.shtml">SCFIS 發布排程</a>。12/14、12/21 為尚未發生的公布日。</li>
+    <li id="fn17"><span class="lv lvA">A</span>上海航運交易所，2026 年指數公布日曆，2025-12-05 公告，<a href="https://en.sse.net.cn/eninfo/Bulletin/202512/t20251205_1411579.shtml">SCFI 週指數發布排程</a>。12/18、12/25 為尚未發生的公布日。</li>
+    <li id="fn18"><span class="lv lvA">A</span>交通部航港局，公務統計及重要統計指標目錄，頁面最後修改 2026-12-03，2026-12-12 核對，<a href="https://www.motcmpb.gov.tw/Information/Detail/8c96a7c1-5e55-40c2-bf8c-39df292b6c4d?NodeId=390&amp;SiteId=1">月指標與年報彙編制度</a>。未確認下一次出版日。</li>
+  </ol></div>
+  <p class="foot">各項資料日不同：SCFI 到 12/11、PortWatch 到 12/6、台灣月指標截至 10 月，年度資料到 2025；頁首截止時間不代表每項統計更新到同一天。本文未取得 SCA 可讀原表，交易所歷史登入頁也未作證據；官方分線空值保留為空，媒體僅作短述與連結。這頁是資訊整理，不是投資建議。</p>
+</section>
+
+</div>
+</body>
+</html>

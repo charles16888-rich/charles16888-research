@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>記憶體現貨急跌</title>
+<style>
+:root{
+  --bg:#f5f6f8; --card:#ffffff; --ink:#1b2230; --muted:#5a6577; --line:#dfe3ea; --soft:#eef1f5;
+  --acc:#1a5fd0; --acc-bg:#e1ecfd;
+  --tw:#c2410c; --tw-bg:#fdecdb;
+  --ok:#14804a; --ok-bg:#dcf3e6;
+  --mid:#a86b00; --mid-bg:#fbefd4;
+  --bad:#c0392b; --bad-bg:#fbe3df;
+  --b-net:#1a5fd0; --b-add:#8fb3ef; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#1a5fd0; --s-new:#c2410c;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+    --acc:#86b4ff; --acc-bg:#172a4b;
+    --tw:#ffa06b; --tw-bg:#3e2815;
+    --ok:#4cc586; --ok-bg:#12341f;
+    --mid:#e8ab3c; --mid-bg:#3a2c0c;
+    --bad:#ff7b6e; --bad-bg:#3d1a16;
+    --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+    --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+  --acc:#86b4ff; --acc-bg:#172a4b;
+  --tw:#ffa06b; --tw-bg:#3e2815;
+  --ok:#4cc586; --ok-bg:#12341f;
+  --mid:#e8ab3c; --mid-bg:#3a2c0c;
+  --bad:#ff7b6e; --bad-bg:#3d1a16;
+  --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;overflow-wrap:anywhere}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 64px}
+h1,h2,h3,h4,p{margin:0}
+sup{font-size:.7em;line-height:0}
+sup a{color:var(--acc);text-decoration:none;padding:0 1px}
+sup a + a::before{content:",";color:var(--muted);padding-right:1px}
+.kicker{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.03em}
+h1{font-size:clamp(23px,3.3vw,33px);line-height:1.32;margin-top:4px}
+.trial{margin-top:12px;font-size:14px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
+.trial b{color:var(--ink)}
+.three{margin-top:16px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.three h2{font-size:17px}
+.three ol{margin:8px 0 0;padding-left:1.4em;display:grid;gap:8px;font-size:16px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:14px;align-items:center;font-size:13px;color:var(--muted)}
+.lv{display:inline-flex;align-items:center;font-size:12px;font-weight:700;border-radius:6px;padding:0 7px;line-height:1.7;white-space:nowrap}
+.lvA{color:var(--ok);background:var(--ok-bg)}
+.lvB{color:var(--acc);background:var(--acc-bg)}
+.lvC{color:var(--mid);background:var(--mid-bg)}
+.lvU{color:var(--tw);background:var(--tw-bg)}
+.rj{background:var(--mid-bg);border-radius:4px;padding:0 4px;font-size:.92em;white-space:nowrap}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.toc a{font-size:13.5px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:3px 11px}
+
+section{margin-top:42px}
+h2.sec{font-size:clamp(20px,2.4vw,24px);line-height:1.35}
+.take{margin-top:8px;font-size:16px;max-width:54em}
+.note{margin-top:10px;font-size:13.5px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+
+/* 進度 */
+.ladder{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.ladder li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 10px 12px;font-size:13px;line-height:1.5}
+.ladder li b{display:block;font-size:14.5px;line-height:1.35;margin-bottom:3px}
+.ladder li span{color:var(--muted)}
+.ladder li.done{border-top:5px solid var(--ok)}
+.ladder li.now{border:2px solid var(--tw);border-top-width:5px;background:var(--tw-bg)}
+.ladder li.now::before{content:"現在在這";position:absolute;top:-13px;left:8px;background:var(--tw);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:0 8px;line-height:1.8}
+.ladder li.next{border-top:5px dashed var(--line)}
+
+/* 稅率比較 */
+.rates{margin-top:16px;padding:14px 16px}
+.rr{display:grid;grid-template-columns:92px minmax(0,1fr) 128px;gap:10px;align-items:center;padding:4px 0}
+.rr .nm{font-size:14.5px;font-weight:700;text-align:right}
+.rr.tw .nm{color:var(--tw)}
+.rr .tr{position:relative;height:24px;background:var(--soft);border-radius:6px;overflow:hidden}
+.rr .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.rr .tr i.net{background:var(--b-net)}
+.rr .tr i.add{background:var(--b-add)}
+.rr .tr i.oth{background:var(--b-oth)}
+.rr.tw .tr{outline:2px solid var(--tw);outline-offset:1px}
+.rr .v{font-size:14px;line-height:1.35}
+.rr .v b{font-size:15.5px}
+.rr .v small{display:block;color:var(--muted);font-size:12px}
+.rkey{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13.5px}
+.rkey span{display:inline-flex;align-items:center;gap:6px}
+.rkey i{width:14px;height:12px;border-radius:3px;display:inline-block}
+
+/* 不疊加的算法 */
+.stk{margin-top:16px;padding:14px 16px;display:grid;gap:10px}
+.sr{display:grid;grid-template-columns:150px minmax(0,1fr) 58px;gap:10px;align-items:center}
+.sr .nm{font-size:14px;line-height:1.4;font-weight:700}
+.sr .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.sr .bar{display:flex;height:30px;border-radius:6px;overflow:hidden;background:var(--soft)}
+.sr .bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;min-width:0}
+.sr .bar .mfn{background:var(--s-mfn)}
+.sr .bar .old{background:var(--s-old)}
+.sr .bar .new{background:var(--s-new)}
+.sr .tot{font-size:18px;font-weight:800;text-align:right}
+
+/* 時間線 */
+.tl{list-style:none;margin:16px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:131px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl li{position:relative;display:grid;grid-template-columns:118px minmax(0,1fr);gap:28px;padding:6px 0}
+.tl li::before{content:"";position:absolute;left:126px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--muted)}
+.tl li.us::before{border-color:var(--acc);background:var(--acc)}
+.tl li.tw::before{border-color:var(--tw);background:var(--tw)}
+.tl li.fut::before{border-style:dashed;background:var(--card)}
+.tl li.big::before{width:16px;height:16px;left:124px;top:12px;border-color:var(--tw);background:var(--tw);box-shadow:0 0 0 4px var(--tw-bg)}
+.tl .d{font-size:14px;font-weight:700;text-align:right;line-height:1.5;padding-top:4px}
+.tl .d small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.tl .e{font-size:15px;line-height:1.6;padding-top:3px}
+.tl .e .lv{margin-left:6px;vertical-align:1px}
+
+/* 豁免三欄 */
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.gc{padding:14px 16px;border-top:5px solid var(--c)}
+.gc h3{font-size:16px;color:var(--c);line-height:1.4}
+.gc p.sub{font-size:13px;color:var(--muted);margin-top:2px}
+.gc ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.gc li{font-size:14px;line-height:1.55;padding-left:12px;border-left:3px solid var(--line)}
+.gc li small{color:var(--muted)}
+.gok{--c:var(--ok)} .g232{--c:var(--acc)} .gno{--c:var(--bad)}
+.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.cnt div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.cnt b{display:block;font-size:22px;line-height:1.2}
+.cnt span{font-size:13px;color:var(--muted)}
+
+/* 標題對原文 */
+.vs{display:grid;gap:10px;margin-top:16px}
+.vr{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+.vr .h{background:var(--soft);padding:12px 14px;font-size:15px;font-weight:700;line-height:1.5}
+.vr .h small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.vr .o{padding:12px 16px;font-size:14.5px;line-height:1.65}
+.vr .o small{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+.vr .o q{font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;color:var(--muted);quotes:"“" "”"}
+
+/* 官方說法 */
+.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.cc{padding:12px 16px}
+.cc .top{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.cc p{font-size:14.5px;line-height:1.65}
+.cc p.chk{font-size:13px;color:var(--muted);margin-top:6px}
+
+/* 接下來 */
+.nx{display:grid;gap:8px;margin-top:16px}
+.nr{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.nr .d{font-weight:700;font-size:14.5px}
+.nr .d.u{color:var(--muted)}
+.nr .t{font-size:14.5px;line-height:1.6}
+.miss{margin-top:16px;background:var(--soft);border:1px dashed var(--muted);border-radius:12px;padding:12px 16px}
+.miss h3{font-size:15.5px}
+.miss ul{margin:6px 0 0;padding-left:1.2em;font-size:14.5px;display:grid;gap:4px}
+
+/* 來源 */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.stat b{display:block;font-size:clamp(19px,5vw,23px);line-height:1.25;white-space:nowrap}
+.stat span{display:block;font-size:13px;color:var(--muted)}
+.fn{margin-top:16px;padding:12px 16px}
+.fn ol{margin:0;padding-left:1.8em;display:grid;gap:7px;font-size:13.5px;line-height:1.6}
+.fn li .lv{margin-right:4px}
+.fn a{color:var(--acc);word-break:break-all}
+.foot{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.7}
+
+/* 新增：先搞懂背景與 17 項產品舉例 */
+.subh{margin-top:22px;font-size:16.5px;line-height:1.4}
+.bg-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.bgc{padding:14px 16px;display:grid;gap:8px;align-content:start}
+.bgc h3{font-size:16px;line-height:1.4}
+.bgc p{font-size:14.5px;line-height:1.65}
+.bgc ul{margin:0;padding-left:1.2em;display:grid;gap:5px;font-size:14px;line-height:1.55}
+.myth{margin-top:14px;background:var(--tw-bg);border:1px solid var(--tw);border-radius:12px;padding:12px 16px;font-size:14.5px;line-height:1.65}
+.myth h3{font-size:15.5px;color:var(--tw);margin-bottom:4px}
+.myth ul{margin:4px 0 0;padding-left:1.25em;display:grid;gap:5px}
+
+.tbl-wrap{margin-top:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.ctbl,.ptbl{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.55}
+.ctbl{min-width:540px}
+.ptbl{min-width:760px}
+.ctbl th,.ctbl td,.ptbl th,.ptbl td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ctbl thead th,.ptbl thead th{background:var(--soft);font-size:13px;font-weight:700;white-space:nowrap}
+.ctbl tbody tr:last-child td,.ptbl tbody tr:last-child td{border-bottom:none}
+.ptbl th.num,.ptbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ptbl td.num b{font-size:14.5px}
+.ptbl tr.grp td{background:var(--soft);font-weight:700;font-size:13.5px;color:var(--ink);padding:7px 11px}
+.ptbl .code{display:block;font-size:12px;color:var(--muted);font-family:Consolas,"Cascadia Mono",monospace}
+.ptbl .subv{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
+.ptbl .hi{color:var(--tw)}
+.ptbl .ok{color:var(--ok)}
+.ptbl .bad{color:var(--bad)}
+
+.chain{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.chain li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;box-shadow:var(--shadow)}
+.chain li .step{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.chain li .num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;flex-shrink:0}
+.chain li.now-step{border:2px solid var(--tw);background:var(--tw-bg)}
+.chain li.now-step .num{background:var(--tw)}
+.chain li b{display:block;font-size:15px;line-height:1.4;margin-bottom:4px}
+.chain li .src{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:12px;color:var(--muted)}
+
+.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.gloss div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.6}
+.gloss b{display:block;font-size:14.5px;margin-bottom:2px}
+
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.fc{padding:12px 14px;border-top:4px solid var(--c)}
+.fc h3{font-size:15px;color:var(--c);line-height:1.35}
+.fc p{font-size:13.5px;line-height:1.6;margin-top:5px}
+.fc .eq{margin-top:6px;background:var(--soft);border-radius:8px;padding:6px 9px;font-size:13px;font-weight:700}
+.f-now{--c:var(--s-old)} .f-prop{--c:var(--tw)} .f-alt{--c:var(--bad)}
+
+.assume{margin-top:14px;background:var(--mid-bg);border:1px dashed var(--mid);border-radius:12px;padding:11px 15px;font-size:14px;line-height:1.65}
+.assume b{color:var(--ink)}
+
+.pchart{margin-top:16px;padding:14px 16px;display:grid;gap:14px}
+.pr{display:grid;grid-template-columns:168px minmax(0,1fr);gap:12px;align-items:center}
+.pr .pn{font-size:14px;font-weight:700;line-height:1.4}
+.pr .pn small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.pr .bars{display:grid;gap:5px}
+.pr .br{display:grid;grid-template-columns:56px minmax(0,1fr) 48px;gap:8px;align-items:center;font-size:12.5px}
+.pr .br .lb{color:var(--muted);text-align:right;white-space:nowrap}
+.pr .br .tr{height:16px;background:var(--soft);border-radius:5px;overflow:hidden;position:relative}
+.pr .br .tr i{display:block;height:100%;border-radius:5px}
+.pr .br .tr i.c-now{background:var(--s-old)}
+.pr .br .tr i.c-prop{background:var(--s-new)}
+.pr .br .tr i.c-alt{background:var(--bad)}
+.pr .br .tr i.c-zero{background:var(--ok);min-width:4px}
+.pr .br .val{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll-hint{font-size:12.5px;color:var(--muted);margin-top:12px}
+
+@media (max-width:900px){
+  .ladder{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}
+  .g3,.cnt,.bg-cards,.chain,.f3{grid-template-columns:minmax(0,1fr)}
+  .cl,.gloss{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .ladder{grid-template-columns:minmax(0,1fr);row-gap:14px}
+  .ladder li.now{margin-top:6px}
+  .rr{grid-template-columns:64px minmax(0,1fr) 96px;gap:8px}
+  .rr .nm{font-size:13.5px}
+  .rr .v{font-size:13px}
+  .sr{grid-template-columns:minmax(0,1fr) 52px;row-gap:4px}
+  .sr .nm{grid-column:1 / -1}
+  .pr{grid-template-columns:minmax(0,1fr);gap:6px}
+  .pr .br{grid-template-columns:50px minmax(0,1fr) 46px;gap:6px}
+  .tl::before{left:7px}
+  .tl li{grid-template-columns:minmax(0,1fr);gap:2px;padding:6px 0 6px 28px}
+  .tl li::before{left:2px}
+  .tl li.big::before{left:0}
+  .tl .d{text-align:left}
+  .vr{grid-template-columns:minmax(0,1fr)}
+  .nr{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+/* ===== 共用追加樣式（301 那篇沒有、之後每篇都用）。init_template.py 會把這個檔併進 template\head.html ===== */
+
+/* 長引文自己一行 */
+.qline{display:block;margin-top:6px;font-family:Consolas,"Cascadia Mono",monospace;font-size:12.5px;line-height:1.6;color:var(--muted);quotes:"\201c" "\201d"}
+
+/* --- v2 結構：首屏四問、跳轉按鈕、收合的來源等級／名詞速查／原文 --- */
+.four{margin-top:14px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.four h2{font-size:17px}
+.four dl{margin:8px 0 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 12px}
+.four dt{font-size:13.5px;font-weight:800;color:var(--acc);padding-top:1px}
+.four dd{margin:0;font-size:15.5px;line-height:1.65}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.jump a{flex:1 1 220px;display:block;text-decoration:none;font-size:14.5px;font-weight:700;color:var(--acc);background:var(--acc-bg);border:1px solid var(--acc);border-radius:10px;padding:9px 12px}
+.legend-pop,.gloss-pop{margin-top:12px;font-size:13.5px}
+.legend-pop summary,.gloss-pop summary{cursor:pointer;color:var(--acc);font-weight:700}
+.legend-pop>div,.legend-pop>ul,.gloss-pop>dl{margin:8px 0 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.legend-pop>div,.legend-pop>ul{display:grid;gap:6px;list-style:none}
+.gloss-pop dl{display:grid;gap:6px}
+.gloss-pop dt{font-weight:700}
+.gloss-pop dd{margin:0 0 4px;color:var(--muted)}
+.oq{margin:6px 0 2px;font-size:13px}
+.oq summary{cursor:pointer;color:var(--muted);font-weight:600}
+.oq q{display:block;margin-top:6px;padding:8px 12px;background:var(--soft);border-left:3px solid var(--acc);border-radius:6px;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.6;color:var(--ink);quotes:"\201c" "\201d"}
+
+/* --- v3 圖像元件（2026-12-01）。顏色語意固定：綠＝准或已確認、黃＝附條件或延後、紅＝駁回或沒准、灰＝不在權限或媒體說法、藍＝中性數字 --- */
+
+/* 1 首屏：三個大數字＋進度條 */
+.hero3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.hero3 div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow)}
+.hero3 b{display:block;font-size:clamp(19px,5.6vw,28px);line-height:1.2}
+.hero3 span{display:block;font-size:12.5px;color:var(--muted);line-height:1.45}
+.hero3 .ok b{color:var(--ok)} .hero3 .mid b{color:var(--mid)} .hero3 .bad b{color:var(--bad)} .hero3 .num b{color:var(--acc)}
+.steps{display:flex;gap:4px;margin:10px 0 0;padding:0;list-style:none}
+.steps li{flex:1 1 0;min-width:0;font-size:11.5px;line-height:1.35;text-align:center;padding:6px 3px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.steps li b{display:block;font-size:12.5px}
+.steps li.done{background:var(--ok-bg);color:var(--ok)}
+.steps li.now{background:var(--tw);color:var(--card)}
+
+/* 2 範圍帶：把一段範圍（高度、金額、稅率區間）照比例切成幾段 */
+.band{margin-top:14px;padding:16px 16px 14px}
+.band .rowlab{font-size:13px;font-weight:700;margin:10px 0 4px}
+.band .rowlab:first-child{margin-top:0}
+.band .track{position:relative;display:flex;height:30px;border-radius:7px;overflow:hidden;background:var(--soft)}
+.band .seg{height:100%}
+.seg.ok{background:var(--ok)} .seg.mid{background:var(--mid)} .seg.bad{background:var(--bad)} .seg.ask{background:var(--b-add)} .seg.num{background:var(--b-net)}
+.seg.no{background:repeating-linear-gradient(45deg,var(--b-oth) 0 6px,transparent 6px 12px)}
+.band .ticks{position:relative;height:34px;font-size:11.5px;color:var(--muted)}
+.band .ticks span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
+.band .ticks span.low{top:17px}
+.band .ticks span:first-child{transform:none}
+.band .ticks span:last-child{transform:translateX(-100%)}
+.keyl{display:grid;gap:5px;margin-top:10px;font-size:13.5px}
+.keyl span{display:flex;gap:8px;align-items:baseline}
+.keyl i{flex:0 0 14px;height:12px;border-radius:3px;display:inline-block;transform:translateY(1px)}
+
+/* 3 單位圖：一格代表固定數量，量級差很多時用（橫條會細到看不見） */
+.units{margin-top:14px;padding:14px 16px;display:grid;gap:12px}
+.urow{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:start}
+.urow .nm{font-size:13.5px;font-weight:700;line-height:1.4}
+.urow .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:2px;max-width:560px}
+.cells i{aspect-ratio:1;border-radius:2px;background:var(--b-net)}
+.cells.plan i{background:var(--b-add)}
+.cells.real i{background:var(--b-oth)}
+.cells i.half{background:linear-gradient(90deg,var(--b-net) 50%,var(--soft) 50%)}
+.cells.plan i.half{background:linear-gradient(90deg,var(--b-add) 50%,var(--soft) 50%)}
+.cells.real i.half{background:linear-gradient(90deg,var(--b-oth) 50%,var(--soft) 50%)}
+
+/* 4 階梯圖＋時間尺：幾個期限各要做到多少、彼此隔多久 */
+.ms{margin-top:14px;padding:16px}
+.ms .bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;align-items:end;height:150px;border-bottom:2px solid var(--line)}
+.ms .bars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.ms .bars b{font-size:14px;margin-bottom:3px}
+.ms .bars i{display:block;background:var(--b-net);border-radius:6px 6px 0 0;min-height:4px}
+.ms .lab{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;text-align:center;font-size:12.5px;margin-top:6px}
+.ms .lab small{display:block;color:var(--muted);font-size:11.5px}
+.ruler{display:flex;margin-top:14px;font-size:11.5px;color:var(--muted);text-align:center}
+.ruler span{border-top:4px solid var(--b-add);padding-top:4px;min-width:0}
+.ruler span.wait{border-top-color:var(--mid)}
+
+/* 5 裁決列：一列一個爭點，中間的色塊是結果 */
+.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)} .chip.mid{background:var(--mid-bg);color:var(--mid)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)} .chip.out{background:var(--soft);color:var(--muted)}
+.rul{display:grid;gap:8px;margin-top:14px}
+.rul .r{display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(0,1.6fr);gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.rul .r .chip{justify-self:start}
+.rul .issue{font-size:14.5px;font-weight:700;line-height:1.4}
+.rul .issue small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.rul .why{font-size:13.5px;line-height:1.5;color:var(--muted)}
+
+/* 6 來源強度條：這篇有多少靠官方原文 */
+.srcbar{margin-top:14px;padding:14px 16px}
+.srcbar .track{display:flex;height:26px;border-radius:7px;overflow:hidden}
+.srcbar .track i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:var(--card);min-width:0;white-space:nowrap;overflow:hidden}
+.srcbar .track i.a{background:var(--ok)} .srcbar .track i.b{background:var(--acc)} .srcbar .track i.u{background:var(--tw)} .srcbar .track i.c{background:var(--mid)}
+
+@media (max-width:640px){
+  .four dl{grid-template-columns:minmax(0,1fr);gap:2px}
+  .four dd{margin-bottom:8px}
+  .hero3{grid-template-columns:minmax(0,1fr)}
+  .hero3 div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center}
+  .hero3 b{font-size:20px;line-height:1.25}
+  .steps li{font-size:10.5px}
+  .steps li b{font-size:11.5px}
+  .urow{grid-template-columns:minmax(0,1fr);gap:4px}
+  .rul .r{grid-template-columns:minmax(0,1fr);gap:4px}
+}
+
+/* 相關議題（2026-12-06）：文末延伸問題，像 Perplexity；related.md 由 assemble_page.py 放進第 6 節最後 */
+.related{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 4px;box-shadow:var(--shadow)}
+.related h3{font-size:15.5px;margin:0}
+.related h3 small{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:2px}
+.related ol{list-style:none;margin:8px 0 0;padding:0}
+.related li{position:relative;border-top:1px solid var(--line);padding:9px 56px 9px 0}
+.related li::after{content:"\5F85\89E3\6790";position:absolute;right:0;top:11px;font-size:11.5px;line-height:1.4;padding:1px 6px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.related li.done::after{content:"\2192";background:none;font-size:16px;top:8px;font-weight:700;color:var(--tw)}
+.related .rq{display:block;font-weight:600;line-height:1.5}
+.related .rw{display:block;font-size:13px;line-height:1.5;color:var(--muted);margin-top:2px}
+.related li.done a{display:block;color:inherit;text-decoration:none}
+.related li.done .rq{color:var(--tw)}
+/* 本篇追加 */
+/* 使用既有共用樣式，無需新增樣式。 */
+.backlink{margin:0 0 8px;font-size:14px}.backlink a{color:var(--acc);text-decoration:none}.backlink a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="backlink"><a href="../../category.html?cat=news-analysis">← 新聞解析</a></p>
+  <p class="kicker">新聞解析｜資料截至 2026-12-12 10:20（台灣時間）</p>
+  <h1>記憶體現貨降價、合約按產品分流，惠普保量與中國供應來源仍待核實</h1>
+  <div class="hero3" role="img" aria-label="三個不同口徑的數字：512Gb TLC 晶圓現貨截至12月7日週跌20.46%，12月9日發布；DDR4 8Gb 3200於12月11日18:10均價40.321美元；台灣11月DRAM出口54.38億美元">
+    <div class="num"><b>−20.46%</b><span>512Gb TLC wafer 現貨週變動<br>12/7 觀察、12/9 發布</span></div>
+    <div class="num"><b>40.321</b><span>美元｜DDR4 8Gb 3200 晶片現貨<br>12/11 18:10（台灣時間）</span></div>
+    <div class="num"><b>54.38 億</b><span>美元｜台灣 11 月 DRAM 出口<br>原值 5,438 百萬美元</span></div>
+  </div>
+  <p class="note">三格分別是週跌幅、晶片報價與出口金額，各自閱讀，不共用比例尺；出口值由百萬美元換成億美元。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a></sup></p>
+  <ol class="steps" role="img" aria-label="證據公開進程：12月9日現貨週報、12月10日惠普採購採訪、12月11日原始日表是目前位置；正式採購揭露日期未公布，並非已排定簽約程序">
+    <li class="done"><b>週報發布</b>12/9<sup><a href="#fn1">1</a></sup></li>
+    <li class="done"><b>採訪刊出</b>12/10<sup><a href="#fn4">4</a></sup></li>
+    <li class="now"><b>原始日表</b>12/11・現在<sup><a href="#fn2">2</a></sup></li>
+    <li><b>採購揭露</b>日期未公布<sup><a href="#fn4">4</a><a href="#fn15">15</a></sup></li>
+  </ol>
+  <p class="note">等寬格只表示不同證據陸續公開，不代表時間長度或完成比例；末格是驗證缺口，也不能據此前後次序認定跌價造成惠普調整採購。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn4">4</a></sup></p>
+  <div class="four">
+    <h2>先看結論</h2>
+    <dl>
+      <dt>之前已經知道的</dt><dd>12/9 週報已揭露特定 NAND 晶圓現貨跌兩成；本站 12/9 已整理循環與終端需求、12/10 已整理記憶體法律調查，本篇只補新的報價與採購條件。<sup><a href="#fn1">1</a></sup></dd>
+      <dt>這次新增的</dt><dd>12/10～11 原始 DRAM 數字可互核；惠普採購消息可追到 12/10 採訪報導，仍屬主管經媒體轉述。<sup><a href="#fn2">2</a><a href="#fn4">4</a><a href="#fn5">5</a></sup></dd>
+      <dt>還沒定的</dt><dd>11 月合約細項美元價未取得；惠普新供應商、驗證、適用市場、合約年限與數量也未確認。<sup><a href="#fn4">4</a><a href="#fn6">6</a><a href="#fn7">7</a></sup></dd>
+      <dt>下一個驗證點</dt><dd>新合約公開數字與正式採購揭露日期未定；已排定的是 2027/1/8 16:00 財政部貿易統計。<sup><a href="#fn9">9</a><a href="#fn4">4</a><a href="#fn22">22</a></sup></dd>
+    </dl>
+  </div>
+  <nav class="jump"><a href="#s1">看現貨與合約如何分流 ↓</a><a href="#s4">看惠普保量與評估條件 ↓</a><a href="#s5">看台灣出口規模 ↓</a></nav>
+  <nav class="toc"><a href="#s1">原文與市場</a><a href="#s2">標題落差</a><a href="#s3">數字與時間線</a><a href="#s4">各方說法</a><a href="#s5">台灣出口</a><a href="#s6">後續檢核</a></nav>
+  <details class="legend-pop"><summary>ⓘ 來源等級說明</summary><ul>
+    <li><span class="lv lvA">A</span>當事機關、公司或報價機構原文；代表來源原始性，前景判斷仍只是說法。</li>
+    <li><span class="lv lvB">B</span>兩個以上獨立來源一致；同一報導的多次轉述不算。</li>
+    <li><span class="lv lvC">C</span>單一媒體或二次整理；追蹤網站不升為原始報價。</li>
+    <li><span class="lv lvU">單方說法</span>機構成因解讀、當事人的主張或預測。</li>
+    <li><span class="rj">研究者推算</span>本文所作的單位換算、差額或圖寬計算。</li>
+  </ul></details>
+</header>
+
+<section id="s1">
+  <h2 class="sec">1　特定現貨已降價，合約市場仍按產品分流</h2>
+  <p class="take">先認清買的是什麼：DRAM 晶片現貨、NAND 晶圓現貨與合約，是不同交易市場。最新 11 月月報顯示，NAND 晶圓合約轉跌，PC DRAM 合約仍小漲，高密度 SLC NAND 也仍漲，不能合寫成整體記憶體供給過剩或零售全面降價。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn6">6</a><a href="#fn7">7</a><a href="#fn8">8</a></sup></p>
+  <div class="tbl-wrap"><table class="ctbl"><caption>三種市場，先分品項與日期</caption><thead><tr><th>市場與完整品項</th><th>可核實的價格／方向</th><th>觀察期與公開時間</th><th>適用界線</th></tr></thead><tbody>
+    <tr><td>DRAM 晶片現貨：DDR4 8Gb（1Gx8）3200</td><td>均價 40.321 美元；當次 −0.70%<sup><a href="#fn2">2</a></sup></td><td>12/11 18:10，台灣時間</td><td>8Gb 晶片，不是 8GB 模組</td></tr>
+    <tr><td>DRAM 晶片現貨：DDR5 16Gb（2Gx8）4800/5600</td><td>均價 54.833 美元；當次 −1.79%<sup><a href="#fn2">2</a></sup></td><td>12/11 18:10，台灣時間</td><td>容量與世代均異於前列</td></tr>
+    <tr><td>DRAM 晶片現貨：DDR4 16Gb（2Gx8）3200</td><td>均價 70.625 美元；當次 −1.40%<sup><a href="#fn2">2</a></sup></td><td>12/11 18:10，台灣時間</td><td>不能併成 DDR4 8Gb 同一品項</td></tr>
+    <tr><td>NAND wafer（晶圓）現貨：512Gb TLC</td><td>均價 10.069 美元；週變 −20.46%<sup><a href="#fn1">1</a></sup></td><td>12/7 觀察，12/9 週報發布；未載時刻</td><td>不是所有 NAND，也不是 SSD 售價</td></tr>
+    <tr><td>合約市場</td><td>11 月依產品有跌有漲<sup><a href="#fn6">6</a><a href="#fn7">7</a><a href="#fn8">8</a></sup></td><td>最新月報 11/30；公開價目仍為 10 月下旬</td><td>方向與實際美元價須分開讀</td></tr>
+  </tbody></table></div>
+  <p class="note">DRAM 表的百分比欄名是 Session Change，本文稱「當次變動」；NAND 的 −20.46% 則是週變動，不能排成同一張跌幅排名。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></p>
+  <details class="oq"><summary>原文：12/9 現貨週報，NAND Flash Spot Price 段末句</summary><q>Spot prices of 512Gb TLC wafers dropped by 20.46% this week (Dec. 7), with average quotations arriving at US$10.069.</q><sup><a href="#fn1">1</a></sup></details>
+  <details class="oq"><summary>原始數字列：12/11 18:10 DRAM 現貨表，三個品項</summary>
+    <q>DDR4 8Gb (1Gx8) 3200 70.00 24.00 70.00 24.00 40.321 ▼ -0.70 %</q>
+    <q>DDR5 16Gb (2Gx8) 4800/5600 68.00 38.00 68.00 38.00 54.833 ▼ -1.79 %</q>
+    <q>DDR4 16Gb (2Gx8) 3200 100.00 40.00 100.00 40.00 70.625 ▼ -1.40 %</q>
+    <p class="note">品項後依序為日高、日低、當次高、當次低、當次均價、當次變動；各列完整保留，不是散文引句。<sup><a href="#fn2">2</a></sup></p>
+  </details>
+  <h3 class="subh">最新月報：11 月方向已公開，細價未公開</h3>
+  <div class="tbl-wrap"><table class="ctbl"><thead><tr><th>產品線</th><th>11 月公開摘要方向</th><th>美元價與變動率</th><th>文件更新日</th></tr></thead><tbody>
+    <tr><td>NAND Flash wafer</td><td>該報告各產品線首次全面轉跌<sup><a href="#fn6">6</a></sup></td><td>未公開</td><td>2026-11-30</td></tr>
+    <tr><td>PC DRAM</td><td>合約價小漲，漲勢動能轉弱<sup><a href="#fn7">7</a></sup></td><td>未公開</td><td>2026-11-30</td></tr>
+    <tr><td>利基 NAND：高密度 SLC</td><td>價格續漲<sup><a href="#fn8">8</a></sup></td><td>未公開</td><td>2026-11-30</td></tr>
+  </tbody></table></div>
+  <p class="note">「全面轉跌」的範圍是該 NAND 晶圓報告的產品線，不含所有記憶體；利基摘要同時記載 SLC 與 MLC 分流。這是機構對各產品線的整理，不是惠普已簽的交易條件。<sup><a href="#fn6">6</a><a href="#fn8">8</a></sup></p>
+  <details class="oq"><summary>原文：11 月 NAND 晶圓合約月報，公開摘要首句</summary><q>In November 2026, NAND Flash wafer contract prices ended the sharp rally and high-level plateau that had lasted since late 2025, turning lower across the board for the first time.</q><sup><a href="#fn6">6</a></sup></details>
+  <details class="oq"><summary>原文：11 月 DRAM 合約月報，公開摘要首句</summary><q>PC DRAM contract prices edged up in late 2026, but momentum is fading.</q><sup><a href="#fn7">7</a></sup></details>
+  <h3 class="subh">最新取得的公開數表：仍是 10 月下旬，不能冒充 11 月價目</h3>
+  <div class="tbl-wrap"><table class="ptbl"><thead><tr><th>合約品項</th><th class="num">均價（美元）</th><th class="num">該期均價變動</th><th>期別／用途</th></tr></thead><tbody>
+    <tr><td>DDR5 8GB SO-DIMM</td><td class="num">165.00</td><td class="num">+24.06%</td><td>10 月下旬／PC 模組<sup><a href="#fn9">9</a></sup></td></tr>
+    <tr><td>DDR4 16GB SO-DIMM</td><td class="num">310.00</td><td class="num">+12.73%</td><td>10 月下旬／PC 模組<sup><a href="#fn9">9</a></sup></td></tr>
+    <tr><td>DDR4 8Gb 1Gx8</td><td class="num">27.50</td><td class="num">+5.77%</td><td>10 月下旬／晶片<sup><a href="#fn9">9</a></sup></td></tr>
+    <tr><td>NAND 128Gb 16Gx8 MLC</td><td class="num">30.608</td><td class="num">0.00%</td><td>10 月下旬／記憶卡、隨身碟<sup><a href="#fn10">10</a></sup></td></tr>
+  </tbody></table></div>
+  <p class="note">DRAM 公開表標示 10/30 15:00、NAND 公開表標示 10/30 10:00（均為台灣時間），頁面也另列 11/30 月報已更新。細價未公開不等於沒有新合約；不能把現貨跌幅套進空白，也不能拿不同月份、不同市場的值算套利價差。<sup><a href="#fn9">9</a><a href="#fn10">10</a></sup></p>
+  <details class="oq"><summary>原始數字列：10 月下旬公開合約表，四個品項</summary>
+    <q>DDR5 8GB SO-DIMM 175.00 160.00 165.00 ▲ 24.06 % ▲ 35.59 %</q>
+    <q>DDR4 16GB SO-DIMM 335.00 275.00 310.00 ▲ 12.73 % ▲ 7.84 %</q>
+    <q>DDR4 8Gb 1Gx8 36.00 25.00 27.50 ▲ 5.77 % ▲ 6.38 %</q>
+    <q>NAND 128Gb 16Gx8 MLC 30.80 30.30 30.608 — 0.00 % — 0.00 %</q>
+    <p class="note">品項後依序為高、低、均價、均價變動、低價變動；末列屬記憶卡／隨身碟用途，不能替代 TLC 晶圓合約。<sup><a href="#fn9">9</a><a href="#fn10">10</a></sup></p>
+  </details>
+  <details class="gloss-pop"><summary>名詞速查</summary><dl>
+    <dt>Gb／GB</dt><dd>小寫 b 是位元，大寫 B 是位元組；本文容量照原表保留。Gb 晶片與 GB 模組不是同一項商品。<sup><a href="#fn2">2</a><a href="#fn9">9</a></sup></dd>
+    <dt>wafer 報價</dt><dd>本文指原表以 512Gb TLC 標示的晶圓市場品項；材料未提供整片尺寸與計價換算條件，10.069 美元不能改寫成整片 300mm 晶圓售價。<sup><a href="#fn1">1</a><a href="#fn10">10</a></sup></dd>
+    <dt>現貨／合約／零售</dt><dd>分別看現貨表、供應合約與終端售價；原頁將晶片、模組及 SSD 終端價分表，不能互相替代。<sup><a href="#fn2">2</a><a href="#fn10">10</a></sup></dd>
+    <dt>LTA（長期供應協議）</dt><dd>這次惠普採訪的重點是預先確保供貨量，並無可核的保證低價條款。<sup><a href="#fn4">4</a></sup></dd>
+    <dt>TLC／MLC／SLC</dt><dd>本文保留原機構的 NAND 產品分類；不同分類、容量與用途分開列價，不以單一品項代表全部 NAND。<sup><a href="#fn6">6</a><a href="#fn8">8</a><a href="#fn10">10</a></sup></dd>
+  </dl></details>
+</section>
+
+<section id="s2">
+  <h2 class="sec">2　12/11 是轉述日期，不能一律當成新報價或簽約日</h2>
+  <p class="take">標題濃縮後，最容易消失的是觀察日期、統計期間與「仍在評估」。把這些限定補回來，才能判斷新聞究竟新增了哪一層證據。<sup><a href="#fn1">1</a><a href="#fn4">4</a><a href="#fn11">11</a><a href="#fn12">12</a><a href="#fn14">14</a></sup></p>
+  <div class="vs">
+    <div class="vr"><div class="h">「NAND Flash 現貨價格單週暴跌 20.46%」<small>鉅亨 12/11 11:01，標題節錄<sup><a href="#fn11">11</a></sup></small></div><div class="o">這則中文稿轉述舊週報；原始觀察日為 12/7、發布日為 12/9，限定 512Gb TLC wafer，並非 12/11 新跌幅。<sup><a href="#fn1">1</a></sup></div></div>
+    <div class="vr"><div class="h">「DDR4 連跌 8 周、DDR5 回落 6.6%」<small>鉅亨 12/11 06:50，標題節錄<sup><a href="#fn12">12</a></sup></small></div><div class="o">中文稿用 12/9 的 DDR5 56.17 美元與近 30 天 −6.6%；八週說法可追到 DDRWatcher，但原始八週序列與完整取樣未取得，不能當成 12/11 當次變動。<sup><a href="#fn12">12</a><a href="#fn13">13</a></sup></div></div>
+    <div class="vr"><div class="h">「NAND 合約全線下跌」<small>同一 NAND 中文稿的概括<sup><a href="#fn11">11</a></sup></small></div><div class="o">「全線」只對應 11 月 NAND 晶圓報告界定的產品線；同期高密度 SLC 仍漲，PC DRAM 合約也小漲，不能擴成全部記憶體。<sup><a href="#fn6">6</a><a href="#fn7">7</a><a href="#fn8">8</a></sup></div></div>
+    <div class="vr"><div class="h">「惠普擬導入中國記憶體供應鏈並轉向長期合約」<small>鉅亨 12/11 21:00，標題節錄<sup><a href="#fn14">14</a></sup></small></div><div class="o">原採訪標題為〈惠普轉向記憶體長期供應協議，也評估中國半導體採購〉（譯意）；主管經媒體轉述的仍是採購調整，品質與適用市場有條件，正式選商及簽約內容未確認。<sup><a href="#fn4">4</a></sup></div></div>
+    <div class="vr"><div class="h">特定中國供應商已獲選？</div><div class="o">後續轉述有提 CXMT，韓國原採訪未指名；不能把轉述補充升為已獲選名單。<sup><a href="#fn4">4</a><a href="#fn14">14</a></sup></div></div>
+  </div>
+  <h3 class="subh">原表、追蹤日值、週平均，三者不可接線</h3>
+  <div class="tbl-wrap"><table class="ctbl"><thead><tr><th>系列</th><th>12/11 原始日表（美元）</th><th>追蹤者最新日值（美元）</th><th>追蹤者週平均（美元）</th></tr></thead><tbody>
+    <tr><td>DDR4</td><td>40.321；8Gb（1Gx8）3200<sup><a href="#fn2">2</a></sup></td><td>40.89<sup><a href="#fn13">13</a></sup></td><td>41.78；週減 3.8%，稱連跌 8 週<sup><a href="#fn13">13</a></sup></td></tr>
+    <tr><td>DDR5</td><td>54.833；16Gb（2Gx8）4800/5600<sup><a href="#fn2">2</a></sup></td><td>54.89<sup><a href="#fn13">13</a></sup></td><td>56.15；週減 4.9%<sup><a href="#fn13">13</a></sup></td></tr>
+  </tbody></table></div>
+  <p class="note">原表與追蹤日值的差異無法只用四捨五入解釋；取樣、組合或截點如何不同，材料尚未釐清。DDRWatcher 週報是二次整理，列 C；其「未見合約重訂」也不能推成原機構沒有 11 月月報。<sup><a href="#fn2">2</a><a href="#fn6">6</a><a href="#fn7">7</a><a href="#fn13">13</a></sup></p>
+  <p class="note">採訪地點另有查證限制：惠普官方稿確認 12/9 西雅圖活動，韓國稿署名紐約，T3 則寫紐約私人活動；材料不足以確認採訪與大會的關係，不據此拼出行程。<sup><a href="#fn4">4</a><a href="#fn15">15</a><a href="#fn17">17</a></sup></p>
+</section>
+
+<section id="s3">
+  <h2 class="sec">3　同規格兩天價差很小，時間線才看得出消息新舊</h2>
+  <p class="take">12/10 日報與 12/11 傍晚原表，DDR4 8Gb（1Gx8）3200 分別為 40.607、40.321 美元；同規格可比，仍須保留不同公開截點的限制。<sup><a href="#fn2">2</a><a href="#fn5">5</a></sup></p>
+  <div class="card rates" role="img" aria-label="DDR4 8Gb 1Gx8 3200現貨均價，零起點：12月10日40.607美元為100%；12月11日18:10為40.321美元，圖寬約99.3%">
+    <div class="rr"><div class="nm">12/10</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>40.607 美元</b><small>日報摘要，未載時刻</small></div></div>
+    <div class="rr"><div class="nm">12/11</div><div class="tr"><i class="net" style="width:99.2957%"></i></div><div class="v"><b>40.321 美元</b><small>18:10，台灣時間</small></div></div>
+  </div>
+  <p class="note">圖尺由 0 至 40.607 美元；兩條寬度為 100% 與約 99.3%，不截斷起點放大跌幅。差額為 −0.286 美元，兩值比算約 −0.70%；原表當次欄為 −0.70%，不宣稱已重建逐筆成交。<span class="rj">研究者推算</span><sup><a href="#fn2">2</a><a href="#fn5">5</a></sup></p>
+  <p class="take">這張圖只回答這一顆 DDR4 晶片兩個日期的報價變化；不同容量的 DDR5 不併圖。至於 NAND 的兩成跌幅，較舊公開表只拿來核對分母，不向前延伸成循環走勢。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn10">10</a></sup></p>
+  <div class="tbl-wrap"><table class="ctbl"><thead><tr><th>512Gb TLC wafer 現貨</th><th>均價（美元）</th><th>這個值的用途</th></tr></thead><tbody>
+    <tr><td>11/30 14:40，台灣時間</td><td>12.659<sup><a href="#fn10">10</a></sup></td><td>較舊公開表前值，只作核算分母</td></tr>
+    <tr><td>12/7 觀察，12/9 發布</td><td>10.069<sup><a href="#fn1">1</a></sup></td><td>週報新值；週變 −20.46%</td></tr>
+  </tbody></table></div>
+  <p class="note">（10.069 ÷ 12.659 − 1）× 100 約為 −20.46%，四捨五入與週報一致；這是核算，沒有新增一筆 12/11 NAND 觀察值。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a><a href="#fn10">10</a></sup></p>
+  <h3 class="subh">把觀察、發布與轉述分開看</h3>
+  <ol class="tl" role="img" aria-label="時間線：11月24日惠普法說；11月30日合約月報；12月7日NAND觀察；12月8日DDR4週報觀察；12月9日週報發布；12月10日惠普報導及DRAM日報；12月11日中文轉述、研討會與18:10原始日表；2027年1月8日16:00貿易統計；採購揭露日期未定">
+    <li class="us"><div class="d">11/24<small>文件日期，未載時刻</small></div><div class="e">惠普法說留下較早供應商說法。<sup><a href="#fn16">16</a></sup></div></li>
+    <li class="us"><div class="d">11/30<small>文件更新日</small></div><div class="e">11 月合約月報更新；公開數表仍標 10 月下旬。<sup><a href="#fn6">6</a><a href="#fn7">7</a><a href="#fn9">9</a></sup></div></li>
+    <li class="us"><div class="d">12/7<small>觀察日，未載時刻</small></div><div class="e">NAND 512Gb TLC wafer 週報觀察值為 10.069 美元。<sup><a href="#fn1">1</a></sup></div></li>
+    <li class="us"><div class="d">12/8<small>另一品項的觀察日</small></div><div class="e">同份週報的 DDR4 1Gx8 3200MT/s 為 40.80 美元，較 12/2 的 41.57 美元週跌 1.85%。<sup><a href="#fn1">1</a></sup></div></li>
+    <li class="us"><div class="d">12/9<small>週報發布日</small></div><div class="e">兩個品項各有觀察日，直到這天一起刊出；不能把發布日當報價日。<sup><a href="#fn1">1</a></sup></div></li>
+    <li class="us"><div class="d">12/10 02:45<small>台灣時間，原為韓國 03:45</small></div><div class="e">惠普採購採訪報導刊出，確切受訪日期未載。時間減 1 小時。<span class="rj">研究者推算</span><sup><a href="#fn4">4</a></sup></div></li>
+    <li class="us"><div class="d">12/10<small>日報未載時刻</small></div><div class="e">原始日報摘要記錄 DDR4 8Gb 3200 為 40.607 美元。<sup><a href="#fn5">5</a></sup></div></li>
+    <li class="tw"><div class="d">12/11 上午<small>台灣時間</small></div><div class="e">06:50 的 DDR 稿與 11:01 的 NAND 稿，分別轉述追蹤值與較早週報。<sup><a href="#fn11">11</a><a href="#fn12">12</a></sup></div></li>
+    <li class="us"><div class="d">12/11 14:00～16:30<small>台灣時間</small></div><div class="e">韓國銀行研討會原訂時段；由韓國 15:00～17:30 換算，僅能證明安排，不能代替發言原稿。<span class="rj">研究者推算</span><sup><a href="#fn19">19</a></sup></div></li>
+    <li class="big"><div class="d">12/11 18:10<small>台灣時間・本次原始新值</small></div><div class="e">DRAM 現貨表更新，DDR4 8Gb 3200 為 40.321 美元，DDR5 16Gb 4800/5600 為 54.833 美元。<sup><a href="#fn2">2</a></sup></div></li>
+    <li class="tw"><div class="d">12/11 21:00<small>台灣時間</small></div><div class="e">中文惠普稿刊出；這是轉述時間，不是簽約時間。<sup><a href="#fn14">14</a></sup></div></li>
+    <li class="fut"><div class="d">2027/1/8 16:00<small>台灣時間・已排定</small></div><div class="e">財政部下一次海關進出口統計發布，尚無結果。<sup><a href="#fn22">22</a></sup></div></li>
+    <li class="fut"><div class="d">日期未公布</div><div class="e">惠普正式採購揭露與新合約公開數字，仍待文件補足。<sup><a href="#fn4">4</a><a href="#fn9">9</a><a href="#fn15">15</a></sup></div></li>
+  </ol>
+  <p class="note">時間線等距排列，沒有按天數縮放；未載時刻的海外文件保留原日期。12/11 是星期五、資料截止日 12/12 是星期六，以上「當日新值」均指前者。<span class="rj">研究者推算</span><sup><a href="#fn2">2</a><a href="#fn19">19</a></sup></p>
+  <p class="take">因此，同份週報裡 NAND 看 12/7、DDR4 看 12/8；12/9 才是發布，12/11 是中文再轉述。惠普同樣須分開刊出與受訪日期，不能把消息排在一起就當成同日發生的一次產業轉折。<sup><a href="#fn1">1</a><a href="#fn4">4</a><a href="#fn11">11</a><a href="#fn14">14</a></sup></p>
+</section>
+
+<section id="s4">
+  <h2 class="sec">4　採購談的是保量，需求前景仍是各方說法</h2>
+  <p class="take">現貨報價回答某個品項現在值多少，保量協議回答之後能拿到多少貨。兩件事可以並存；材料未公開惠普長約價格、年限或數量，無從判定已鎖住低價。<sup><a href="#fn2">2</a><a href="#fn4">4</a></sup></p>
+  <div class="cl">
+    <div class="card cc"><div class="top"><b>TrendForce：報價與成因分開</b><span class="lv lvA">A</span><span class="lv lvU">單方解讀</span></div><p>12/11 日報將買方觀望、成交不佳列為市場現象；12/9 週報則以消費需求偏弱、清理庫存解釋現貨走勢。<sup><a href="#fn1">1</a><a href="#fn5">5</a></sup></p><p class="chk">核對：數值可回價格表，成因仍是機構調查解讀，不能推成所有產品的供需結論；產品差異見<a href="#s1">第 1 節</a>。<sup><a href="#fn2">2</a><a href="#fn6">6</a><a href="#fn7">7</a></sup></p></div>
+    <div class="card cc"><div class="top"><b>惠普主管 Gagan Singh 經採訪轉述</b><span class="lv lvC">C</span><span class="lv lvU">單方說法</span></div><p>《電子新聞》12/10 採購報導的核心是長約優先保量、中國來源須符合自家品質，且內需或外銷 PC 的適用市場仍待評估。<sup><a href="#fn4">4</a></sup></p><p class="chk">核對：這是具名主管經媒體轉述，未取得正式合約、選商名單或驗證結果；不能把「評估」改成「已導入」。<sup><a href="#fn4">4</a><a href="#fn15">15</a></sup></p></div>
+    <div class="card cc"><div class="top"><b>惠普 11/24 官方法說</b><span class="lv lvA">A</span><span class="lv lvU">當時說法</span></div><p>財務長 Karen Parkhill 當時表示，目前不預期供應商有重大變化。<sup><a href="#fn16">16</a></sup></p><details class="oq"><summary>原文：第四季法說逐字稿第 17 頁，財務長答覆</summary><q>We don't expect any material changes in our suppliers right now.</q><sup><a href="#fn16">16</a></sup></details><p class="chk">核對：較早日期、不同主管的回答，不能當成 12 月否認；分析師問題提到的中國來源，也不等於公司確認。<sup><a href="#fn16">16</a></sup></p></div>
+    <div class="card cc"><div class="top"><b>崔泰源的需求判斷</b><span class="lv lvC">C</span><span class="lv lvU">單方說法</span></div><p>新浪 12/11〈SK 集團會長崔泰源：AI 智慧代理和人形機器人將帶動記憶體需求成長〉短訊，轉述他對新應用需求的看法。<sup><a href="#fn18">18</a></sup></p><p class="chk">核對：未取得官方發言原稿；韓國銀行公告只確認研討會安排，不能把需求判斷當成當週 NAND／DDR4 新訂單。<sup><a href="#fn18">18</a><a href="#fn19">19</a></sup></p></div>
+  </div>
+  <p class="note">T3 12/9 的 Singh 長約與品質訪談同樣談供貨保障、強調品質，《電子新聞》另提品質等級多元化評估；語氣尚無共同逐字稿可釐清，兩篇也不是兩份獨立採購文件。<sup><a href="#fn4">4</a><a href="#fn17">17</a></sup></p>
+  <p class="note">新浪〈日本 Rapidus 展示整合 8 組 HBM 的晶粒原型〉是技術展示短訊，所述 2 顆邏輯晶片與 8 組 HBM 原型也不能當成當週消費型現貨訂單。<sup><a href="#fn20">20</a></sup></p>
+</section>
+
+<section id="s5">
+  <h2 class="sec">5　台灣可核實的是出口類別，還不是惠普訂單轉移量</h2>
+  <p class="take">財政部最新 11 月表列出 DRAM、電腦之零附件與儲存媒體的出口金額；三類各有不同範圍。材料未提供惠普對台灣採購轉移量，不能由類別出口值推算新增或流失訂單。<sup><a href="#fn3">3</a><a href="#fn4">4</a><a href="#fn21">21</a></sup></p>
+  <div class="card rates" role="img" aria-label="台灣2026年11月出口，單位億美元、零起點：DRAM 54.38，圖寬100%；電腦之零附件39.40，圖寬72.4531%；儲存媒體31.71，圖寬58.3119%">
+    <div class="rr"><div class="nm">DRAM</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>54.38 億美元</b><small>含不同產品，非純 DDR4</small></div></div>
+    <div class="rr"><div class="nm">電腦之<br>零附件</div><div class="tr"><i class="net" style="width:72.4531%"></i></div><div class="v"><b>39.40 億美元</b><small>非全數記憶體模組</small></div></div>
+    <div class="rr"><div class="nm">儲存媒體</div><div class="tr"><i class="net" style="width:58.3119%"></i></div><div class="v"><b>31.71 億美元</b><small>非純 SSD</small></div></div>
+  </div>
+  <p class="note">圖尺由 0 至 54.38 億美元；原值為 5,438／3,940／3,171 百萬美元，各除以 100 換成億美元，再除以最大值 54.38 計算圖寬。這是海關出口金額，不是晶片報價或實物數量。<span class="rj">研究者推算</span><sup><a href="#fn3">3</a></sup></p>
+  <div class="tbl-wrap"><table class="ptbl"><thead><tr><th>官方出口類別</th><th class="num">11 月（億美元）</th><th class="num">1～11 月（億美元）</th><th>分類限制</th></tr></thead><tbody>
+    <tr><td>DRAM</td><td class="num">54.38</td><td class="num">431.17</td><td>含 HBM，不能當純 DDR4<sup><a href="#fn3">3</a><a href="#fn21">21</a></sup></td></tr>
+    <tr><td>電腦之零附件</td><td class="num">39.40</td><td class="num">290.73</td><td>含模組及其他零附件，不能全算模組<sup><a href="#fn3">3</a><a href="#fn21">21</a></sup></td></tr>
+    <tr><td>儲存媒體</td><td class="num">31.71</td><td class="num">229.46</td><td>廣類金額，不能直接標成 SSD 或 NAND 晶片<sup><a href="#fn3">3</a></sup></td></tr>
+  </tbody></table></div>
+  <p class="note">全表金額皆由原百萬美元除以 100 換算；累計原值依序為 43,117、29,073、22,946 百萬美元。單月與累計不可互換，也不把三類相加稱作純記憶體總產值。<span class="rj">研究者推算</span><sup><a href="#fn3">3</a></sup></p>
+  <p class="take">分類邊界參考財政部 2025 年說明：DRAM 包含 HBM，電腦零附件還含主機板與機殼；固態非揮發性儲存裝置則包括 SSD、隨身碟與 SD 卡。這份舊說明只協助辨認範圍，最新金額一律使用 2026 年 11 月統計，沒有把舊細項金額搬進來。<sup><a href="#fn3">3</a><a href="#fn21">21</a></sup></p>
+  <details class="oq"><summary>原始數字列：11 月海關統計表 4，第 14、15 頁的 11 月列</summary>
+    <q>11月 32,036 56.6 5,438 118.2 601 26.7 94 0.7 366 31.2 30,662 33.8 3,940 131.6 2,158 101.1</q>
+    <q>3,171 208.9 337 -20.9 192 16.6 850 41.0 178 -16.8 1,382 47.3 822 44.5 209 64.6</q>
+    <p class="note">第 14 頁每兩欄為金額（百萬美元）、年增率（%），依序為積體電路、DRAM、電容器及電阻器、發光二極體、印刷電路、電腦及其附屬單元、電腦之零附件、交換器及路由器；第 15 頁續列首組 3,171／208.9 為儲存媒體。其餘欄保留以維持完整原列，不用來擴充本文產品範圍。<sup><a href="#fn3">3</a></sup></p>
+  </details>
+  <p class="note">出口金額無法單獨拆出價格與出貨量的貢獻，更無法隔離純 DDR4 或純 SSD 的數量；本次未取得可作這種拆分的官方數據。<sup><a href="#fn3">3</a><a href="#fn21">21</a></sup></p>
+</section>
+
+<section id="s6">
+  <h2 class="sec">6　已排定的是貿易統計，採購與新價目都沒有核實日期</h2>
+  <p class="take">能改變判斷的，是同規格新報價、較新合約細價與正式採購文件。只有貿易統計已有明確發布時間，不能從日報或週報慣例猜下一次調價、簽約或會議日期。<sup><a href="#fn4">4</a><a href="#fn5">5</a><a href="#fn9">9</a><a href="#fn22">22</a></sup></p>
+  <div class="nx">
+    <div class="nr"><div class="d">2027/1/8 16:00<br>台灣時間</div><div class="t"><b>財政部 12 月與全年海關統計。</b>用新的分項出口值更新台灣規模；若類別方向不同，就修正產業描述，仍不能由金額獨推實物量。<sup><a href="#fn22">22</a><a href="#fn3">3</a></sup></div></div>
+    <div class="nr"><div class="d u">固定日期未公布</div><div class="t"><b>下一份現貨日表與週報。</b>核對相同容量、速度、均價欄及截點；若止跌或續跌，只更新該品項市場判斷。<sup><a href="#fn2">2</a><a href="#fn5">5</a><a href="#fn1">1</a></sup></div></div>
+    <div class="nr"><div class="d u">固定日期未公布</div><div class="t"><b>新合約公開表與月報。</b>取得 11 月及之後的實際美元價和期別，才替換 10 月數表；晶圓、利基 NAND 與 PC DRAM 分開核對。<sup><a href="#fn6">6</a><a href="#fn7">7</a><a href="#fn8">8</a><a href="#fn9">9</a><a href="#fn10">10</a></sup></div></div>
+    <div class="nr"><div class="d u">日期未公布</div><div class="t"><b>惠普正式採購聲明或供應商揭露。</b>看到具名供應商、驗證結果、適用市場及已簽年限、數量，才有依據把「評估」升級為「導入」。<sup><a href="#fn4">4</a><a href="#fn15">15</a></sup></div></div>
+  </div>
+  <div class="miss"><h3>這篇沒涵蓋的</h3><ul>
+    <li>11 月合約的各規格美元價與跌漲幅：目前僅有公開方向，缺值不填 0。<sup><a href="#fn6">6</a><a href="#fn7">7</a><a href="#fn8">8</a></sup></li>
+    <li>DDR4 八週原始序列、完整取樣組合，以及追蹤者與原始表的數值差異。<sup><a href="#fn2">2</a><a href="#fn13">13</a></sup></li>
+    <li>惠普正式新供應商名單、合約、品質驗證、適用市場，以及兩篇採訪與官方活動之間的關係。<sup><a href="#fn4">4</a><a href="#fn15">15</a><a href="#fn17">17</a></sup></li>
+    <li>崔泰源需求發言的官方原稿；活動公告不能代替發言證據。<sup><a href="#fn18">18</a><a href="#fn19">19</a></sup></li>
+    <li>純 DDR4、純 SSD 的官方出口數量，以及惠普對台灣採購移轉量。<sup><a href="#fn3">3</a><a href="#fn4">4</a><a href="#fn21">21</a></sup></li>
+  </ul></div>
+
+  <div class="related">
+    <h3>相關議題<small>這篇沒展開、值得再追的問題；之後做成解析會在這裡加連結</small></h3>
+    <ol>
+      <li><span class="rq">11 月 NAND 晶圓與利基記憶體合約價為何分流？</span><span class="rw">可釐清哪些產品已轉跌，避免把單一晶圓當成全市場。</span></li>
+      <li><span class="rq">台灣 DRAM 與儲存媒體出口成長，集中在哪些月份？</span><span class="rw">可確認年底價格變化前，出口增長是否已集中出現。</span></li>
+      <li><span class="rq">DDR4 連跌八週的追蹤序列，與原始報價差在哪裡？</span><span class="rw">可確認八週跌勢的品項與截點，解釋兩組報價落差。</span></li>
+      <li><span class="rq">惠普法說與採訪，供應來源和品質說法有何不同？</span><span class="rw">可檢查時點與產品範圍，避免混用不同主管的說法。</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="sources">
+  <h2 class="sec">來源與核對</h2>
+  <p class="trial"><b>這篇怎麼寫的：</b>本文以原始報價、月報公開摘要、公司文件與官方出口表核對數字，將觀察日、發布日與媒體轉述日分開。媒體僅列標題與必要短述；採購評估、機構解讀與前景說法均保留來源及未確認條件。</p>
+  <div class="card srcbar" role="img" aria-label="本文實際註腳22則：A級原始文件14則，占63.6364%；C級媒體或二次整理8則，占36.3636%；無B級，沒有把同鏈轉述算成獨立證據">
+    <div class="track"><i class="a" style="width:63.6364%">原始文件 14</i><i class="c" style="width:36.3636%">媒體／整理 8</i></div>
+    <div class="keyl"><span><i style="background:var(--ok)"></i>A：14 則原始文件</span><span><i style="background:var(--mid)"></i>C：8 則媒體或二次整理</span></div>
+  </div>
+  <p class="note">寬度按實際註腳 22 則計算，14 ÷ 22 與 8 ÷ 22；這是引證構成，不是消息可信度機率，也不代表 22 個互相獨立的提供者。公司原文中的主張另標單方說法，沒有重複計數。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a><a href="#fn22">22</a></sup></p>
+  <div class="stats"><div class="stat"><b>13／13</b><span>完整引文單位已核對，含原始數字列</span></div><div class="stat"><b>22 則</b><span>實際註腳；A 14、C 8</span></div><div class="stat"><b>6 張</b><span>有數字或日期及文字替代說明的圖</span></div></div>
+  <div class="card fn"><ol>
+    <li id="fn1"><span class="lv lvA">A</span>TrendForce，〈512Gb TLC NAND 晶圓現貨週報〉，2026-12-09；NAND 觀察日 12/7、DRAM 觀察日 12/8。<a href="https://www.trendforce.com/news/2026/12/09/insights-memory-spot-price-update-512gb-tlc-nand-wafer-spot-prices-tumble-20-46-amid-inventory-sell-offs/">原始週報</a>。機構自家數字摘要，News 頁註明與研究團隊分開運作，並非 12/11 新新聞稿。</li>
+    <li id="fn2"><span class="lv lvA">A</span>TrendForce，DRAM Spot Price，更新 2026-12-11 18:10（GMT+8）。<a href="https://www.trendforce.com/price/dram/dram_spot">原始現貨表</a>。</li>
+    <li id="fn3"><span class="lv lvA">A</span>財政部，〈115 年 11 月海關進出口貿易初步統計〉本文及附表，2026-12-09，表 4、PDF 第 14～15 頁。<a href="https://service.mof.gov.tw/public/Data/statistic/trade/news/11511/11511_%E4%B8%AD%E6%96%87%E6%96%B0%E8%81%9E%E7%A8%BF(%E6%9C%AC%E6%96%87%E5%8F%8A%E9%99%84%E8%A1%A8).pdf">官方統計附表</a>。原單位百萬美元；本文億美元為換算。</li>
+    <li id="fn4"><span class="lv lvC">C</span>韓國《電子新聞》，〈惠普轉向記憶體長期供應協議，也評估中國半導體採購〉（標題譯意），2026-12-10 03:45 韓國時間。<a href="https://www.etnews.com/20261209000303">原採訪報導</a>。具名主管經媒體轉述，非正式採購合約。</li>
+    <li id="fn5"><span class="lv lvA">A</span>TrendForce，Daily Express Dec.10／Dec.11, 2026 Spot Market Today，2026-12-10、12-11。<a href="https://www.trendforce.com/presscenter/analysis?page=1">原始日報公開摘要</a>。本文引用摘要能見的數字與敘述，未當作日報全文。</li>
+    <li id="fn6"><span class="lv lvA">A</span>TrendForce，NAND Flash Wafer Contract Price Nov. 2026，更新 2026-11-30。<a href="https://www.trendforce.com/research/download/RP261130ZI">11 月晶圓合約公開摘要</a>。未取得各規格美元價與跌幅。</li>
+    <li id="fn7"><span class="lv lvA">A</span>TrendForce，DRAM Contract Price Nov. 2026，更新 2026-11-30。<a href="https://www.trendforce.com/research/download/RP261130EV">11 月 DRAM 合約公開摘要</a>。</li>
+    <li id="fn8"><span class="lv lvA">A</span>TrendForce，NAND Flash Contract Price Nov. 2026，更新 2026-11-30。<a href="https://www.trendforce.com/research/download/RP261130GI">11 月利基 NAND 合約公開摘要</a>。</li>
+    <li id="fn9"><span class="lv lvA">A</span>TrendForce，DRAM Contract Price（2H Oct），公開數字更新 2026-10-30 15:00（GMT+8）。<a href="https://www.trendforce.com/price/dram/dram_contract">DRAM 公開合約表</a>。與註 2 為同一整合報價頁的不同市場，並非獨立機構。</li>
+    <li id="fn10"><span class="lv lvA">A</span>TrendForce，NAND Flash Contract Price in Memory Card/UFD（2H Oct），2026-10-30 10:00；同頁 Wafer Spot Price 為 2026-11-30 14:40（GMT+8）。<a href="https://www.trendforce.com/price/flash/flash_contract">NAND 公開合約及晶圓現貨表</a>。</li>
+    <li id="fn11"><span class="lv lvC">C</span>鉅亨，〈記憶體市場供需格局生變！TrendForce：NAND Flash 現貨價格單週暴跌 20.46%〉，2026-12-11 11:01。<a href="https://news.cnyes.com/news/id/6690270">中文標題對照</a>。</li>
+    <li id="fn12"><span class="lv lvC">C</span>鉅亨，〈記憶體漲價潮鬆動！DDR4 連跌 8 周、DDR5 回落 6.6% 零售價格仍近歷史高檔〉，2026-12-11 06:50。<a href="https://news.cnyes.com/news/id/6689629">中文標題對照</a>。本文不採其零售價作原始報價。</li>
+    <li id="fn13"><span class="lv lvC">C</span>DDRWatcher，〈DDR5 現貨跌勢加深、模組價格變動有限〉（標題譯意），第 50 週摘要，更新 2026-12-11 10:12 UTC。<a href="https://ddrwatcher.com/br&#105;efs/week-2026-50">追蹤者週報</a>。數字轉自 DRAMeXchange，包含週平均與最新日值；不能計為另一家原始報價機構。</li>
+    <li id="fn14"><span class="lv lvC">C</span>鉅亨，〈因應全球記憶體暴漲 惠普擬導入中國記憶體供應鏈並轉向長期合約〉，2026-12-11 21:00。<a href="https://m.cnyes.com/news/id/6691041">中文採購標題對照</a>。與註 4 同一轉述鏈，不構成獨立採購確認。</li>
+    <li id="fn15"><span class="lv lvA">A</span>惠普，Amplify 官方活動稿，2026-12-09。<a href="https://www.hp.com/us-en/newsroom/press-releases/2026/hp-amplify-2026-hp-puts-ai-to-work-across-the-intelligent-workplace.html">活動官方原文</a>。確認西雅圖活動，未載記憶體 LTA 或新中國供應商名單。</li>
+    <li id="fn16"><span class="lv lvA">A</span>惠普，Q4 2026 Earnings Call 逐字稿，2026-11-24，PDF 第 17 頁。<a href="https://s203.q4cdn.com/918857832/files/content_files/Q4-2026_HP-Inc_Earnings-Transcript.pdf">公司法說原文</a>。引用財務長當時回答，不採分析師提問作公司承認。</li>
+    <li id="fn17"><span class="lv lvC">C</span>T3，〈惠普談記憶體危機與採購方式〉（標題節譯），2026-12-09。<a href="https://www.t3.com/tech/laptops/hp-on-ramageddon-crisis-the-way-were-doing-business-in-2027-will-see-price-fluctuations-go-away-but-high-prices-are-the-new-normal">Singh 訪談</a>。只用於核對長約、品質語氣及採訪關係限制。</li>
+    <li id="fn18"><span class="lv lvC">C</span>新浪，〈SK 集團會長崔泰源：AI 智慧代理和人形機器人將帶動記憶體需求成長〉（繁體譯寫），2026-12-11 18:10。<a href="https://finance.sina.cn/7x24/2026-12-11/detail-inkcufxp6302534.d.html">需求說法短訊</a>。非官方發言逐字稿。</li>
+    <li id="fn19"><span class="lv lvA">A</span>韓國銀行，第 5 屆 BOK–KCCI 研討會活動公告，排定 2026-12-11 15:00～17:30 韓國時間。<a href="https://www.bok.or.kr/portal/pgm/master/view.do?menuNo=201076&amp;pageIndex=1&amp;progrmSn=303">官方活動安排</a>。只證明安排，不替註 18 的發言內容背書。</li>
+    <li id="fn20"><span class="lv lvC">C</span>新浪，〈日本 Rapidus 展示整合 8 組 HBM 的晶粒原型〉（繁體譯寫），2026-12-11 09:44。<a href="https://finance.sina.cn/7x24/2026-12-11/detail-inkctkts6022418.d.html">原型展示短訊</a>。未取得公司原型技術公告。</li>
+    <li id="fn21"><span class="lv lvA">A</span>財政部，財政統計通報第 20 號，2025-10-30，第 1 頁分類說明。<a href="https://service.mof.gov.tw/public/Data/statistic/bulletin/114/%E7%AC%AC20%E8%99%9F-%E8%A8%98%E6%86%B6%E9%AB%94%E5%87%BA%E9%80%B2%E5%8F%A3.pdf">官方分類說明</a>。只作範圍輔助，未引用舊金額為最新數據。</li>
+    <li id="fn22"><span class="lv lvA">A</span>財政部，〈115 年 11 月海關進出口貿易初步統計〉，2026-12-09，明列下次發布 2027/1/8 下午 4 時。<a href="https://www.mof.gov.tw/%20/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=718d8f98a9444e04a7bdf995b5f44169">官方發布排程</a>。</li>
+  </ol></div>
+  <p class="foot">價格、出口與公司文件各有適用日期及範圍；未公開的細價、供應商與採購量保留為缺口。這頁是資訊整理，不是投資建議。</p>
+</section>
+
+</div>
+</body>
+</html>

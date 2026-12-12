@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>中國模型改用國產晶片</title>
+<style>
+:root{
+  --bg:#f5f6f8; --card:#ffffff; --ink:#1b2230; --muted:#5a6577; --line:#dfe3ea; --soft:#eef1f5;
+  --acc:#1a5fd0; --acc-bg:#e1ecfd;
+  --tw:#c2410c; --tw-bg:#fdecdb;
+  --ok:#14804a; --ok-bg:#dcf3e6;
+  --mid:#a86b00; --mid-bg:#fbefd4;
+  --bad:#c0392b; --bad-bg:#fbe3df;
+  --b-net:#1a5fd0; --b-add:#8fb3ef; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#1a5fd0; --s-new:#c2410c;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+    --acc:#86b4ff; --acc-bg:#172a4b;
+    --tw:#ffa06b; --tw-bg:#3e2815;
+    --ok:#4cc586; --ok-bg:#12341f;
+    --mid:#e8ab3c; --mid-bg:#3a2c0c;
+    --bad:#ff7b6e; --bad-bg:#3d1a16;
+    --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+    --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+  --acc:#86b4ff; --acc-bg:#172a4b;
+  --tw:#ffa06b; --tw-bg:#3e2815;
+  --ok:#4cc586; --ok-bg:#12341f;
+  --mid:#e8ab3c; --mid-bg:#3a2c0c;
+  --bad:#ff7b6e; --bad-bg:#3d1a16;
+  --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;overflow-wrap:anywhere}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 64px}
+h1,h2,h3,h4,p{margin:0}
+sup{font-size:.7em;line-height:0}
+sup a{color:var(--acc);text-decoration:none;padding:0 1px}
+sup a + a::before{content:",";color:var(--muted);padding-right:1px}
+.kicker{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.03em}
+h1{font-size:clamp(23px,3.3vw,33px);line-height:1.32;margin-top:4px}
+.trial{margin-top:12px;font-size:14px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
+.trial b{color:var(--ink)}
+.three{margin-top:16px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.three h2{font-size:17px}
+.three ol{margin:8px 0 0;padding-left:1.4em;display:grid;gap:8px;font-size:16px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:14px;align-items:center;font-size:13px;color:var(--muted)}
+.lv{display:inline-flex;align-items:center;font-size:12px;font-weight:700;border-radius:6px;padding:0 7px;line-height:1.7;white-space:nowrap}
+.lvA{color:var(--ok);background:var(--ok-bg)}
+.lvB{color:var(--acc);background:var(--acc-bg)}
+.lvC{color:var(--mid);background:var(--mid-bg)}
+.lvU{color:var(--tw);background:var(--tw-bg)}
+.rj{background:var(--mid-bg);border-radius:4px;padding:0 4px;font-size:.92em;white-space:nowrap}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.toc a{font-size:13.5px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:3px 11px}
+
+section{margin-top:42px}
+h2.sec{font-size:clamp(20px,2.4vw,24px);line-height:1.35}
+.take{margin-top:8px;font-size:16px;max-width:54em}
+.note{margin-top:10px;font-size:13.5px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+
+/* 進度 */
+.ladder{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.ladder li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 10px 12px;font-size:13px;line-height:1.5}
+.ladder li b{display:block;font-size:14.5px;line-height:1.35;margin-bottom:3px}
+.ladder li span{color:var(--muted)}
+.ladder li.done{border-top:5px solid var(--ok)}
+.ladder li.now{border:2px solid var(--tw);border-top-width:5px;background:var(--tw-bg)}
+.ladder li.now::before{content:"現在在這";position:absolute;top:-13px;left:8px;background:var(--tw);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:0 8px;line-height:1.8}
+.ladder li.next{border-top:5px dashed var(--line)}
+
+/* 稅率比較 */
+.rates{margin-top:16px;padding:14px 16px}
+.rr{display:grid;grid-template-columns:92px minmax(0,1fr) 128px;gap:10px;align-items:center;padding:4px 0}
+.rr .nm{font-size:14.5px;font-weight:700;text-align:right}
+.rr.tw .nm{color:var(--tw)}
+.rr .tr{position:relative;height:24px;background:var(--soft);border-radius:6px;overflow:hidden}
+.rr .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.rr .tr i.net{background:var(--b-net)}
+.rr .tr i.add{background:var(--b-add)}
+.rr .tr i.oth{background:var(--b-oth)}
+.rr.tw .tr{outline:2px solid var(--tw);outline-offset:1px}
+.rr .v{font-size:14px;line-height:1.35}
+.rr .v b{font-size:15.5px}
+.rr .v small{display:block;color:var(--muted);font-size:12px}
+.rkey{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13.5px}
+.rkey span{display:inline-flex;align-items:center;gap:6px}
+.rkey i{width:14px;height:12px;border-radius:3px;display:inline-block}
+
+/* 不疊加的算法 */
+.stk{margin-top:16px;padding:14px 16px;display:grid;gap:10px}
+.sr{display:grid;grid-template-columns:150px minmax(0,1fr) 58px;gap:10px;align-items:center}
+.sr .nm{font-size:14px;line-height:1.4;font-weight:700}
+.sr .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.sr .bar{display:flex;height:30px;border-radius:6px;overflow:hidden;background:var(--soft)}
+.sr .bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;min-width:0}
+.sr .bar .mfn{background:var(--s-mfn)}
+.sr .bar .old{background:var(--s-old)}
+.sr .bar .new{background:var(--s-new)}
+.sr .tot{font-size:18px;font-weight:800;text-align:right}
+
+/* 時間線 */
+.tl{list-style:none;margin:16px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:131px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl li{position:relative;display:grid;grid-template-columns:118px minmax(0,1fr);gap:28px;padding:6px 0}
+.tl li::before{content:"";position:absolute;left:126px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--muted)}
+.tl li.us::before{border-color:var(--acc);background:var(--acc)}
+.tl li.tw::before{border-color:var(--tw);background:var(--tw)}
+.tl li.fut::before{border-style:dashed;background:var(--card)}
+.tl li.big::before{width:16px;height:16px;left:124px;top:12px;border-color:var(--tw);background:var(--tw);box-shadow:0 0 0 4px var(--tw-bg)}
+.tl .d{font-size:14px;font-weight:700;text-align:right;line-height:1.5;padding-top:4px}
+.tl .d small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.tl .e{font-size:15px;line-height:1.6;padding-top:3px}
+.tl .e .lv{margin-left:6px;vertical-align:1px}
+
+/* 豁免三欄 */
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.gc{padding:14px 16px;border-top:5px solid var(--c)}
+.gc h3{font-size:16px;color:var(--c);line-height:1.4}
+.gc p.sub{font-size:13px;color:var(--muted);margin-top:2px}
+.gc ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.gc li{font-size:14px;line-height:1.55;padding-left:12px;border-left:3px solid var(--line)}
+.gc li small{color:var(--muted)}
+.gok{--c:var(--ok)} .g232{--c:var(--acc)} .gno{--c:var(--bad)}
+.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.cnt div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.cnt b{display:block;font-size:22px;line-height:1.2}
+.cnt span{font-size:13px;color:var(--muted)}
+
+/* 標題對原文 */
+.vs{display:grid;gap:10px;margin-top:16px}
+.vr{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+.vr .h{background:var(--soft);padding:12px 14px;font-size:15px;font-weight:700;line-height:1.5}
+.vr .h small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.vr .o{padding:12px 16px;font-size:14.5px;line-height:1.65}
+.vr .o small{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+.vr .o q{font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;color:var(--muted);quotes:"“" "”"}
+
+/* 官方說法 */
+.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.cc{padding:12px 16px}
+.cc .top{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.cc p{font-size:14.5px;line-height:1.65}
+.cc p.chk{font-size:13px;color:var(--muted);margin-top:6px}
+
+/* 接下來 */
+.nx{display:grid;gap:8px;margin-top:16px}
+.nr{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.nr .d{font-weight:700;font-size:14.5px}
+.nr .d.u{color:var(--muted)}
+.nr .t{font-size:14.5px;line-height:1.6}
+.miss{margin-top:16px;background:var(--soft);border:1px dashed var(--muted);border-radius:12px;padding:12px 16px}
+.miss h3{font-size:15.5px}
+.miss ul{margin:6px 0 0;padding-left:1.2em;font-size:14.5px;display:grid;gap:4px}
+
+/* 來源 */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.stat b{display:block;font-size:clamp(19px,5vw,23px);line-height:1.25;white-space:nowrap}
+.stat span{display:block;font-size:13px;color:var(--muted)}
+.fn{margin-top:16px;padding:12px 16px}
+.fn ol{margin:0;padding-left:1.8em;display:grid;gap:7px;font-size:13.5px;line-height:1.6}
+.fn li .lv{margin-right:4px}
+.fn a{color:var(--acc);word-break:break-all}
+.foot{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.7}
+
+/* 新增：先搞懂背景與 17 項產品舉例 */
+.subh{margin-top:22px;font-size:16.5px;line-height:1.4}
+.bg-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.bgc{padding:14px 16px;display:grid;gap:8px;align-content:start}
+.bgc h3{font-size:16px;line-height:1.4}
+.bgc p{font-size:14.5px;line-height:1.65}
+.bgc ul{margin:0;padding-left:1.2em;display:grid;gap:5px;font-size:14px;line-height:1.55}
+.myth{margin-top:14px;background:var(--tw-bg);border:1px solid var(--tw);border-radius:12px;padding:12px 16px;font-size:14.5px;line-height:1.65}
+.myth h3{font-size:15.5px;color:var(--tw);margin-bottom:4px}
+.myth ul{margin:4px 0 0;padding-left:1.25em;display:grid;gap:5px}
+
+.tbl-wrap{margin-top:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.ctbl,.ptbl{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.55}
+.ctbl{min-width:540px}
+.ptbl{min-width:760px}
+.ctbl th,.ctbl td,.ptbl th,.ptbl td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ctbl thead th,.ptbl thead th{background:var(--soft);font-size:13px;font-weight:700;white-space:nowrap}
+.ctbl tbody tr:last-child td,.ptbl tbody tr:last-child td{border-bottom:none}
+.ptbl th.num,.ptbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ptbl td.num b{font-size:14.5px}
+.ptbl tr.grp td{background:var(--soft);font-weight:700;font-size:13.5px;color:var(--ink);padding:7px 11px}
+.ptbl .code{display:block;font-size:12px;color:var(--muted);font-family:Consolas,"Cascadia Mono",monospace}
+.ptbl .subv{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
+.ptbl .hi{color:var(--tw)}
+.ptbl .ok{color:var(--ok)}
+.ptbl .bad{color:var(--bad)}
+
+.chain{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.chain li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;box-shadow:var(--shadow)}
+.chain li .step{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.chain li .num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;flex-shrink:0}
+.chain li.now-step{border:2px solid var(--tw);background:var(--tw-bg)}
+.chain li.now-step .num{background:var(--tw)}
+.chain li b{display:block;font-size:15px;line-height:1.4;margin-bottom:4px}
+.chain li .src{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:12px;color:var(--muted)}
+
+.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.gloss div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.6}
+.gloss b{display:block;font-size:14.5px;margin-bottom:2px}
+
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.fc{padding:12px 14px;border-top:4px solid var(--c)}
+.fc h3{font-size:15px;color:var(--c);line-height:1.35}
+.fc p{font-size:13.5px;line-height:1.6;margin-top:5px}
+.fc .eq{margin-top:6px;background:var(--soft);border-radius:8px;padding:6px 9px;font-size:13px;font-weight:700}
+.f-now{--c:var(--s-old)} .f-prop{--c:var(--tw)} .f-alt{--c:var(--bad)}
+
+.assume{margin-top:14px;background:var(--mid-bg);border:1px dashed var(--mid);border-radius:12px;padding:11px 15px;font-size:14px;line-height:1.65}
+.assume b{color:var(--ink)}
+
+.pchart{margin-top:16px;padding:14px 16px;display:grid;gap:14px}
+.pr{display:grid;grid-template-columns:168px minmax(0,1fr);gap:12px;align-items:center}
+.pr .pn{font-size:14px;font-weight:700;line-height:1.4}
+.pr .pn small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.pr .bars{display:grid;gap:5px}
+.pr .br{display:grid;grid-template-columns:56px minmax(0,1fr) 48px;gap:8px;align-items:center;font-size:12.5px}
+.pr .br .lb{color:var(--muted);text-align:right;white-space:nowrap}
+.pr .br .tr{height:16px;background:var(--soft);border-radius:5px;overflow:hidden;position:relative}
+.pr .br .tr i{display:block;height:100%;border-radius:5px}
+.pr .br .tr i.c-now{background:var(--s-old)}
+.pr .br .tr i.c-prop{background:var(--s-new)}
+.pr .br .tr i.c-alt{background:var(--bad)}
+.pr .br .tr i.c-zero{background:var(--ok);min-width:4px}
+.pr .br .val{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll-hint{font-size:12.5px;color:var(--muted);margin-top:12px}
+
+@media (max-width:900px){
+  .ladder{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}
+  .g3,.cnt,.bg-cards,.chain,.f3{grid-template-columns:minmax(0,1fr)}
+  .cl,.gloss{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .ladder{grid-template-columns:minmax(0,1fr);row-gap:14px}
+  .ladder li.now{margin-top:6px}
+  .rr{grid-template-columns:64px minmax(0,1fr) 96px;gap:8px}
+  .rr .nm{font-size:13.5px}
+  .rr .v{font-size:13px}
+  .sr{grid-template-columns:minmax(0,1fr) 52px;row-gap:4px}
+  .sr .nm{grid-column:1 / -1}
+  .pr{grid-template-columns:minmax(0,1fr);gap:6px}
+  .pr .br{grid-template-columns:50px minmax(0,1fr) 46px;gap:6px}
+  .tl::before{left:7px}
+  .tl li{grid-template-columns:minmax(0,1fr);gap:2px;padding:6px 0 6px 28px}
+  .tl li::before{left:2px}
+  .tl li.big::before{left:0}
+  .tl .d{text-align:left}
+  .vr{grid-template-columns:minmax(0,1fr)}
+  .nr{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+/* ===== 共用追加樣式（301 那篇沒有、之後每篇都用）。init_template.py 會把這個檔併進 template\head.html ===== */
+
+/* 長引文自己一行 */
+.qline{display:block;margin-top:6px;font-family:Consolas,"Cascadia Mono",monospace;font-size:12.5px;line-height:1.6;color:var(--muted);quotes:"\201c" "\201d"}
+
+/* --- v2 結構：首屏四問、跳轉按鈕、收合的來源等級／名詞速查／原文 --- */
+.four{margin-top:14px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.four h2{font-size:17px}
+.four dl{margin:8px 0 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 12px}
+.four dt{font-size:13.5px;font-weight:800;color:var(--acc);padding-top:1px}
+.four dd{margin:0;font-size:15.5px;line-height:1.65}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.jump a{flex:1 1 220px;display:block;text-decoration:none;font-size:14.5px;font-weight:700;color:var(--acc);background:var(--acc-bg);border:1px solid var(--acc);border-radius:10px;padding:9px 12px}
+.legend-pop,.gloss-pop{margin-top:12px;font-size:13.5px}
+.legend-pop summary,.gloss-pop summary{cursor:pointer;color:var(--acc);font-weight:700}
+.legend-pop>div,.legend-pop>ul,.gloss-pop>dl{margin:8px 0 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.legend-pop>div,.legend-pop>ul{display:grid;gap:6px;list-style:none}
+.gloss-pop dl{display:grid;gap:6px}
+.gloss-pop dt{font-weight:700}
+.gloss-pop dd{margin:0 0 4px;color:var(--muted)}
+.oq{margin:6px 0 2px;font-size:13px}
+.oq summary{cursor:pointer;color:var(--muted);font-weight:600}
+.oq q{display:block;margin-top:6px;padding:8px 12px;background:var(--soft);border-left:3px solid var(--acc);border-radius:6px;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.6;color:var(--ink);quotes:"\201c" "\201d"}
+
+/* --- v3 圖像元件（2026-12-01）。顏色語意固定：綠＝准或已確認、黃＝附條件或延後、紅＝駁回或沒准、灰＝不在權限或媒體說法、藍＝中性數字 --- */
+
+/* 1 首屏：三個大數字＋進度條 */
+.hero3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.hero3 div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow)}
+.hero3 b{display:block;font-size:clamp(19px,5.6vw,28px);line-height:1.2}
+.hero3 span{display:block;font-size:12.5px;color:var(--muted);line-height:1.45}
+.hero3 .ok b{color:var(--ok)} .hero3 .mid b{color:var(--mid)} .hero3 .bad b{color:var(--bad)} .hero3 .num b{color:var(--acc)}
+.steps{display:flex;gap:4px;margin:10px 0 0;padding:0;list-style:none}
+.steps li{flex:1 1 0;min-width:0;font-size:11.5px;line-height:1.35;text-align:center;padding:6px 3px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.steps li b{display:block;font-size:12.5px}
+.steps li.done{background:var(--ok-bg);color:var(--ok)}
+.steps li.now{background:var(--tw);color:var(--card)}
+
+/* 2 範圍帶：把一段範圍（高度、金額、稅率區間）照比例切成幾段 */
+.band{margin-top:14px;padding:16px 16px 14px}
+.band .rowlab{font-size:13px;font-weight:700;margin:10px 0 4px}
+.band .rowlab:first-child{margin-top:0}
+.band .track{position:relative;display:flex;height:30px;border-radius:7px;overflow:hidden;background:var(--soft)}
+.band .seg{height:100%}
+.seg.ok{background:var(--ok)} .seg.mid{background:var(--mid)} .seg.bad{background:var(--bad)} .seg.ask{background:var(--b-add)} .seg.num{background:var(--b-net)}
+.seg.no{background:repeating-linear-gradient(45deg,var(--b-oth) 0 6px,transparent 6px 12px)}
+.band .ticks{position:relative;height:34px;font-size:11.5px;color:var(--muted)}
+.band .ticks span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
+.band .ticks span.low{top:17px}
+.band .ticks span:first-child{transform:none}
+.band .ticks span:last-child{transform:translateX(-100%)}
+.keyl{display:grid;gap:5px;margin-top:10px;font-size:13.5px}
+.keyl span{display:flex;gap:8px;align-items:baseline}
+.keyl i{flex:0 0 14px;height:12px;border-radius:3px;display:inline-block;transform:translateY(1px)}
+
+/* 3 單位圖：一格代表固定數量，量級差很多時用（橫條會細到看不見） */
+.units{margin-top:14px;padding:14px 16px;display:grid;gap:12px}
+.urow{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:start}
+.urow .nm{font-size:13.5px;font-weight:700;line-height:1.4}
+.urow .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:2px;max-width:560px}
+.cells i{aspect-ratio:1;border-radius:2px;background:var(--b-net)}
+.cells.plan i{background:var(--b-add)}
+.cells.real i{background:var(--b-oth)}
+.cells i.half{background:linear-gradient(90deg,var(--b-net) 50%,var(--soft) 50%)}
+.cells.plan i.half{background:linear-gradient(90deg,var(--b-add) 50%,var(--soft) 50%)}
+.cells.real i.half{background:linear-gradient(90deg,var(--b-oth) 50%,var(--soft) 50%)}
+
+/* 4 階梯圖＋時間尺：幾個期限各要做到多少、彼此隔多久 */
+.ms{margin-top:14px;padding:16px}
+.ms .bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;align-items:end;height:150px;border-bottom:2px solid var(--line)}
+.ms .bars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.ms .bars b{font-size:14px;margin-bottom:3px}
+.ms .bars i{display:block;background:var(--b-net);border-radius:6px 6px 0 0;min-height:4px}
+.ms .lab{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;text-align:center;font-size:12.5px;margin-top:6px}
+.ms .lab small{display:block;color:var(--muted);font-size:11.5px}
+.ruler{display:flex;margin-top:14px;font-size:11.5px;color:var(--muted);text-align:center}
+.ruler span{border-top:4px solid var(--b-add);padding-top:4px;min-width:0}
+.ruler span.wait{border-top-color:var(--mid)}
+
+/* 5 裁決列：一列一個爭點，中間的色塊是結果 */
+.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)} .chip.mid{background:var(--mid-bg);color:var(--mid)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)} .chip.out{background:var(--soft);color:var(--muted)}
+.rul{display:grid;gap:8px;margin-top:14px}
+.rul .r{display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(0,1.6fr);gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.rul .r .chip{justify-self:start}
+.rul .issue{font-size:14.5px;font-weight:700;line-height:1.4}
+.rul .issue small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.rul .why{font-size:13.5px;line-height:1.5;color:var(--muted)}
+
+/* 6 來源強度條：這篇有多少靠官方原文 */
+.srcbar{margin-top:14px;padding:14px 16px}
+.srcbar .track{display:flex;height:26px;border-radius:7px;overflow:hidden}
+.srcbar .track i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:var(--card);min-width:0;white-space:nowrap;overflow:hidden}
+.srcbar .track i.a{background:var(--ok)} .srcbar .track i.b{background:var(--acc)} .srcbar .track i.u{background:var(--tw)} .srcbar .track i.c{background:var(--mid)}
+
+@media (max-width:640px){
+  .four dl{grid-template-columns:minmax(0,1fr);gap:2px}
+  .four dd{margin-bottom:8px}
+  .hero3{grid-template-columns:minmax(0,1fr)}
+  .hero3 div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center}
+  .hero3 b{font-size:20px;line-height:1.25}
+  .steps li{font-size:10.5px}
+  .steps li b{font-size:11.5px}
+  .urow{grid-template-columns:minmax(0,1fr);gap:4px}
+  .rul .r{grid-template-columns:minmax(0,1fr);gap:4px}
+}
+
+/* 相關議題（2026-12-06）：文末延伸問題，像 Perplexity；related.md 由 assemble_page.py 放進第 6 節最後 */
+.related{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 4px;box-shadow:var(--shadow)}
+.related h3{font-size:15.5px;margin:0}
+.related h3 small{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:2px}
+.related ol{list-style:none;margin:8px 0 0;padding:0}
+.related li{position:relative;border-top:1px solid var(--line);padding:9px 56px 9px 0}
+.related li::after{content:"\5F85\89E3\6790";position:absolute;right:0;top:11px;font-size:11.5px;line-height:1.4;padding:1px 6px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.related li.done::after{content:"\2192";background:none;font-size:16px;top:8px;font-weight:700;color:var(--tw)}
+.related .rq{display:block;font-weight:600;line-height:1.5}
+.related .rw{display:block;font-size:13px;line-height:1.5;color:var(--muted);margin-top:2px}
+.related li.done a{display:block;color:inherit;text-decoration:none}
+.related li.done .rq{color:var(--tw)}
+/* 本篇追加 */
+/* 使用共用元件，無新增樣式。 */
+.backlink{margin:0 0 8px;font-size:14px}.backlink a{color:var(--acc);text-decoration:none}.backlink a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="backlink"><a href="../../category.html?cat=news-analysis">← 新聞解析</a></p>
+  <p class="kicker">新聞解析｜資料截至 2026-12-12 10:24（台灣時間）</p>
+  <h1>M4跑上國產晶片，為什麼值得注意？協同優化有實測，市場替代仍缺數字</h1>
+  <div class="hero3" role="img" aria-label="M4總參數2.74兆；公司自測在每人每秒100詞元時，每顆晶片每秒吞吐1,589詞元；M4 Max現行能力指數47分，非世界總排名">
+    <div class="num"><b>2.74兆</b><span>M4總參數<br>每詞元啟動660億<sup><a href="#fn1">1</a></sup></span></div>
+    <div class="num"><b>1,589</b><span>詞元／秒／顆；公司自測<br>條件：每人100詞元／秒<sup><a href="#fn2">2</a></sup></span></div>
+    <div class="num"><b>47分</b><span>M4 Max現行能力指數<br>限特定評比與設定<sup><a href="#fn3">3</a></sup></span></div>
+  </div>
+  <ol class="steps" aria-label="M4證據進度：12月3日模型發布，報告實測已公布，目前確認線上服務；權重公開日期未定，外部完整重現未確認">
+    <li class="done"><b>模型發布</b>12/3</li>
+    <li class="done"><b>報告實測</b>已公布</li>
+    <li class="now"><b>線上服務</b>本次確認</li>
+    <li><b>權重公開</b>日期未定</li>
+    <li><b>外部重現</b>未確認</li>
+  </ol>
+  <div class="four">
+    <h2>先看結論</h2>
+    <dl>
+      <dt>之前已經知道的</dt><dd>2025年已有舊代昇騰推理協作；2026年8/20阿里巴巴已說M890超節點對外提供模型服務。<sup><a href="#fn10">10</a><a href="#fn11">11</a></sup></dd>
+      <dt>這次新增的</dt><dd>M4的950DT實測與DeepInfer部署說明，讓模型、軟體、硬體共同優化有了工程證據；五家開發商的部分版本進度仍不同。<sup><a href="#fn2">2</a><a href="#fn5">5</a><a href="#fn6">6</a><a href="#fn7">7</a><a href="#fn8">8</a><a href="#fn9">9</a></sup></dd>
+      <dt>還沒定的</dt><dd>M4權重未公開；DeepSeek所稱每日155兆詞元未拆晶片占比，還不能據此宣告CUDA在中國推理市場的優勢消失。<sup><a href="#fn4">4</a><a href="#fn6">6</a><a href="#fn19">19</a></sup></dd>
+      <dt>下一個驗證點</dt><dd>看權重與授權、950DT穩定版回歸測試、按硬體拆分的流量，以及同任務費用；相關更新日期未定。<sup><a href="#fn4">4</a><a href="#fn7">7</a><a href="#fn6">6</a><a href="#fn3">3</a></sup></dd>
+    </dl>
+    <p class="note">上方進度只整理M4已取得的證據，未確認項目不代表已有排程，也不代表五家公司必經同一程序。<span class="rj">研究者整理</span><sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn4">4</a><a href="#fn3">3</a></sup></p>
+  </div>
+  <nav class="jump" aria-label="重點跳轉"><a href="#s1">看五家各做到哪裡 ↓</a><a href="#s4">看支持與限制 ↓</a><a href="#s6">看後續驗證指標 ↓</a></nav>
+  <nav class="toc" aria-label="文章目錄"><a href="#s1">原文證據</a><a href="#s2">數字口徑</a><a href="#s3">前例與規模</a><a href="#s4">正反說法</a><a href="#s5">台灣意義</a><a href="#s6">後續檢核</a></nav>
+  <details class="legend-pop"><summary>ⓘ 來源等級說明</summary><ul>
+    <li><span class="lv lvA">A</span> 當事公司或評測者原文；原廠效能數字仍須辨識是否經外部驗證。</li>
+    <li><span class="lv lvB">B</span> 兩個以上獨立來源一致。</li>
+    <li><span class="lv lvC">C</span> 單一媒體或事務所；轉述不升為原始證據。</li>
+    <li><span class="lv lvU">單方說法</span> 當事人自述的效能、規模或分析判讀。</li>
+    <li><span class="rj">研究者推算／整理</span> 本文計算或對照，算法見圖下說明。</li>
+  </ul></details>
+</header>
+
+<section id="s1">
+  <h2 class="sec">能在國產晶片跑，已經有原文證據</h2>
+  <p class="take">這裡的「跑」是推理，也就是用已訓練的模型處理輸入、產生回答。M4公布950DT測試操作點，DeepInfer列出硬體配置與服務架構，證據已比單純宣布適配更具體；它們仍不足以證明整個市場已完成替代。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn5">5</a><a href="#fn6">6</a></sup></p>
+  <div class="card band" role="img" aria-label="M4總參數2,740十億，每詞元啟動66十億，約占2.4%；兩條帶使用相同尺度，啟動參數是總參數的一部分">
+    <div class="rowlab">模型總參數：2.74兆</div>
+    <div class="track"><div class="seg num" style="width:100%"></div></div>
+    <div class="rowlab">每詞元啟動：660億，約2.4%</div>
+    <div class="track"><div class="seg num" style="width:2.4088%"></div><div class="seg ask" style="width:97.5912%"></div></div>
+    <div class="ticks"><span style="left:0%">0</span><span class="low" style="left:2.4088%">660億</span><span style="left:100%">2.74兆</span></div>
+    <div class="keyl"><span><i style="background:var(--b-net)"></i>深藍：總量，或下條帶中的啟動部分</span><span><i style="background:var(--b-add)"></i>淺藍：下條帶中其餘參數</span></div>
+  </div>
+  <p class="note">兩條帶都以2,740十億參數為100%；啟動份額＝66÷2,740×100≈2.41%，顯示為2.4%。這是參數份額，不是成本或耗電降幅，660億也不能再加到2.74兆上。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a></sup></p>
+  <h3 class="subh">模型很大，但公開的吞吐量有特定條件</h3>
+  <p class="take">MiniMax說M4支援100萬詞元上下文，並使用昇騰950DT與真武M890超節點。技術報告第1頁圖1記載：在每位使用者每秒100詞元的條件下，每顆950DT每秒吞吐1,589詞元；這是公司自測的模型與系統組合，沒有給出商用服務的總裝機數。<span class="lv lvU">單方說法</span><sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></p>
+  <details class="oq"><summary>原文：M4技術報告第1頁，圖1圖說</summary><q>With 0.50× GB300’s HBM capacity/bandwidth and 0.13× its FP4 peak computation (inset), M4 reaches 1,589 tps/chip at 100 tps/user, matching GB300 peers and beating all GB200 baselines2.</q><sup><a href="#fn2">2</a></sup></details>
+  <p class="take">DeepInfer的昇騰基準配置則是8顆處理提示、64顆逐字生成；SM100對應為4顆與64顆。提示處理是先讀輸入，逐字生成是接著產出詞元；兩階段配置不同，這些數字不能當成正式服務叢集的總卡數。<sup><a href="#fn5">5</a></sup></p>
+  <h3 class="subh">五家有證據，成熟度與開放範圍要逐家看</h3>
+  <p class="note">以下按不同開發商計為五家，不按版本數計數；「支援」也不等於所有功能、所有版本均已正式商用。權重是模型學到的數值，與推理程式能否公開是兩件事。<span class="rj">研究者整理</span><sup><a href="#fn4">4</a><a href="#fn5">5</a><a href="#fn7">7</a><a href="#fn8">8</a><a href="#fn9">9</a></sup></p>
+  <div class="tbl-wrap"><table class="ctbl">
+    <thead><tr><th scope="col">開發商／版本</th><th scope="col">已確認做到哪裡</th><th scope="col">權重與公開程式範圍</th><th scope="col">目前界線</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">DeepSeek<br>V4.1-Flash</th><td>有DeepInfer推理程式、正式服務自述與昇騰測試配置。<sup><a href="#fn5">5</a><a href="#fn6">6</a></sup></td><td>README列權重下載路徑；公開版是離線推理核心，非完整服務。<sup><a href="#fn5">5</a></sup></td><td>快取管理與負載平衡未完整開放；流量未拆晶片。<sup><a href="#fn6">6</a></sup></td></tr>
+      <tr><th scope="row">MiniMax<br>M4</th><td>有950DT原廠實測、技術報告與線上服務。<sup><a href="#fn2">2</a><a href="#fn3">3</a></sup></td><td>權重尚未公開；報告與說明不能替代可部署的完整模型。<sup><a href="#fn4">4</a></sup></td><td>權重取決於安全評估，日期未定；實測仍為單方數字。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></td></tr>
+      <tr><th scope="row">月之暗面<br>Kimi K3.1 Pro</th><td>12/3的v0.34.0rc1列950DT支援；矩陣標Supported。<sup><a href="#fn7">7</a><a href="#fn9">9</a></sup></td><td>已公開適配程式與部署說明；本次未逐項核對權重授權。<sup><a href="#fn7">7</a></sup></td><td>新版隨候選版發布，限特定量化與部署組合，非全部功能承諾。<sup><a href="#fn7">7</a></sup></td></tr>
+      <tr><th scope="row">阿里巴巴<br>Qwen4-35B-A3B／Qwen3.8-Flash-Next</th><td>Qwen4是當日實驗性適配；Qwen3.8版本列Supported。<sup><a href="#fn8">8</a><a href="#fn9">9</a></sup></td><td>有權重名稱、取得入口與專用部署映像說明；本次未逐項核對授權。<sup><a href="#fn8">8</a></sup></td><td>新版文件明說用於評估驗證，並非正式環境支援承諾。<sup><a href="#fn8">8</a></sup></td></tr>
+      <tr><th scope="row">智譜<br>GLM-5.1／5.3／5.3-Flash</th><td>特定版本列在950DT支援矩陣，標Supported。<sup><a href="#fn9">9</a></sup></td><td>此處證據為公開支援矩陣；權重授權與完整服務開放範圍未逐項核對。<sup><a href="#fn9">9</a></sup></td><td>不能外推至全系列；本次未確認GLM-5.4的950DT部署。<sup><a href="#fn9">9</a></sup></td></tr>
+    </tbody>
+  </table></div>
+  <details class="oq"><summary>原文：Qwen4部署指南，第1節Introduction</summary><q>Qwen4-35B-A3B is currently provided as an initial 0-day experimental adaptation for evaluation and validation rather than a production support commitment.</q><sup><a href="#fn8">8</a></sup></details>
+  <details class="gloss-pop"><summary>名詞速查</summary><dl>
+    <dt>推理</dt><dd>用已訓練模型處理新輸入、產生結果；不等於重新訓練模型。<sup><a href="#fn5">5</a></sup></dd>
+    <dt>提示處理／逐字生成</dt><dd>前者先處理輸入內容，後者逐步產出詞元；詞元是模型切分文字的單位，不一定等於一個中文字。<sup><a href="#fn5">5</a><a href="#fn6">6</a></sup></dd>
+    <dt>超節點</dt><dd>以高速互連讓多顆加速器協同運作的硬體組合，不能直接拿產品上限當實際安裝數。<sup><a href="#fn10">10</a><a href="#fn12">12</a></sup></dd>
+    <dt>KV快取</dt><dd>保留先前計算出的鍵值資料，供後續生成或重用輸入時使用。<sup><a href="#fn6">6</a></sup></dd>
+    <dt>HBM／SSD</dt><dd>HBM是高頻寬記憶體，SSD是固態硬碟；本文談的是如何分配快取資料。<sup><a href="#fn1">1</a></sup></dd>
+    <dt>開放權重</dt><dd>模型學到的數值可供取得，實際商用仍須看授權；公布論文、開放推理程式都不自動等於開放權重。<sup><a href="#fn4">4</a><a href="#fn3">3</a></sup></dd>
+    <dt>CUDA／推理框架</dt><dd>本文涉及NVIDIA與昇騰不同軟體路徑；DeepInfer在NVIDIA端要求CUDA，在昇騰端要求CANN，框架負責組織模型執行。<sup><a href="#fn5">5</a></sup></dd>
+  </dl></details>
+</section>
+
+<section id="s2">
+  <h2 class="sec">三倍、五家與前十，各有口徑</h2>
+  <p class="take">把限定條件補回去，才能知道新聞證明了什麼。尤其「3倍」不是同模型的晶片效能比較，「前十」也不是不分日期、設定與視圖的世界總排名。<sup><a href="#fn1">1</a><a href="#fn13">13</a><a href="#fn15">15</a></sup></p>
+  <div class="vs">
+    <div class="vr"><div class="h">3倍吞吐、單顆1,589詞元<small>鉅亨12/4技術報導</small></div><div class="o"><b>100看個人速度，1,589看每顆吞吐。</b>MiniMax所稱3倍，是M4／950DT對上Kimi K3.1／GB300，對照數據引自SemiAnalysis；模型與硬體都換了，不能稱950DT的純效能快3倍。<span class="lv lvU">單方說法</span><sup><a href="#fn21">21</a><a href="#fn1">1</a><a href="#fn2">2</a></sup></div></div>
+    <div class="vr"><div class="h">五家完成950DT適配<small>鉅亨12/6技術命題</small></div><div class="o">可核的是<a href="#s1">五家開發商的部分版本</a>；候選版、實驗性適配、支援矩陣與正式服務說明，證據層次不同，不能改寫成五款最新模型全數商用。<sup><a href="#fn20">20</a><a href="#fn7">7</a><a href="#fn8">8</a><a href="#fn9">9</a></sup></div></div>
+    <div class="vr"><div class="h">CUDA推理護城河消失<small>鉅亨12/6轉述Bernstein</small></div><div class="o">這是媒體轉述分析師判讀，完整原報告本次未取得。DeepInfer能走兩種硬體路徑，不等於中國整體市場的遷移成本、商用占比已經有統計結論。<span class="lv lvC">C</span><sup><a href="#fn19">19</a><a href="#fn5">5</a><a href="#fn6">6</a></sup></div></div>
+    <div class="vr"><div class="h">中國模型落出前十<small>CNBC 12/10歷史觀察</small></div><div class="o">評測者是Artificial Analysis，榮鼎是分析者；12/10媒體寫M4第11，本次12/12主表計數在第12列。要保留日期、評比版本與設定差異，不能泛稱所有能力都落後。<span class="rj">研究者整理</span><sup><a href="#fn15">15</a><a href="#fn13">13</a><a href="#fn3">3</a><a href="#fn18">18</a></sup></div></div>
+    <div class="vr"><div class="h">第二個AI超級節點<small>鉅亨12/7地域報導</small></div><div class="o">報導談的是中衛新增可用區；阿里雲現況列有烏蘭察布與中衛。可用區不是硬體座數，「第二個」不能解讀成只裝了兩座；M890P每實例64卡也是規格，非總裝機量。<sup><a href="#fn22">22</a><a href="#fn12">12</a></sup></div></div>
+    <div class="vr"><div class="h">SSD替代HBM<small>鉅亨12/9快取報導</small></div><div class="o">MiniMax原文明說：大部分KV快取移往SSD，熱資料與索引仍留在HBM。它降低的是特定資料的HBM需求，不能寫成整機完全不用HBM；本文不採未完整核對假設的成本降幅。<sup><a href="#fn23">23</a><a href="#fn1">1</a></sup></div></div>
+  </div>
+</section>
+
+<section id="s3">
+  <h2 class="sec">新增的是旗艦模型協同設計，國產推理早有前例</h2>
+  <p class="take">轉折在於公開證據更深入模型設計與執行細節。M4報告寫出國產超節點上的運算與記憶體傳輸優化，DeepInfer也公布950DT優化紀錄；這與「第一次用國產晶片推理」是不同判斷。<sup><a href="#fn2">2</a><a href="#fn5">5</a><a href="#fn10">10</a><a href="#fn11">11</a></sup></p>
+  <ol class="tl" role="img" aria-label="時間線：2025年1至4月910B與910C推理協作；2025年9月18日950DT路線圖；2026年8月20日M890商用自述；11月28日DeepInfer優化；12月3日M4發布與候選版；12月12日核對現況">
+    <li class="us"><div class="d">2025年1～4月</div><div class="e">華為後來在9/18演說回顧：曾協作改進910B、910C推理，舊代已有工程前例。<span class="lv lvU">單方說法</span><sup><a href="#fn10">10</a></sup></div></li>
+    <li class="us"><div class="d">2025-09-18</div><div class="e">華為公布950DT路線圖，Atlas 950的8,192顆是當時規劃上限，不能當本次交付數。<sup><a href="#fn10">10</a></sup></div></li>
+    <li class="us"><div class="d">2026-08-20</div><div class="e">阿里巴巴電話會議稱M890超節點已規模化銷售，Kimi K3與Qwen3.8-Max已透過它對外提供模型服務。<span class="lv lvU">單方說法</span><sup><a href="#fn11">11</a></sup></div></li>
+    <li class="us"><div class="d">2026-11-28</div><div class="e">DeepInfer更新紀錄列出950DT效能與功能優化，並提供8顆提示處理、64顆逐字生成的基準配置。<sup><a href="#fn5">5</a></sup></div></li>
+    <li class="us"><div class="d">2026-12-03</div><div class="e">M4發布，報告提供國產晶片實測；vLLM Ascend v0.34.0rc1列Kimi新版支援。<sup><a href="#fn3">3</a><a href="#fn2">2</a><a href="#fn7">7</a></sup></div></li>
+    <li class="us"><div class="d">2026-12-12<small>本次核對</small></div><div class="e">M4可透過服務使用，權重仍未公開；阿里雲產品表列M890P每實例64卡、每卡144 GB，合計9,216 GB，這仍是產品規格。<sup><a href="#fn3">3</a><a href="#fn4">4</a><a href="#fn12">12</a></sup></div></li>
+  </ol>
+  <p class="note">這是事件先後圖，節點距離不代表相隔日數。2025年協作日期來自事後演說；11/28紀錄未列時區；12/3只有日期；12/12是台灣時間查核日。<sup><a href="#fn10">10</a><a href="#fn5">5</a><a href="#fn3">3</a><a href="#fn7">7</a></sup></p>
+  <h3 class="subh">硬體能跑與能力領先，要分開驗證</h3>
+  <div class="card rates" role="img" aria-label="12月12日同次能力快照：美國領先模型／Anthropic 65分，M4 Max 47分，Kimi K3.1 Pro 47分，Qwen4 Max 43分，GLM-5.4 Max 42分；橫條以65分為100%">
+    <div class="rr"><div class="nm">美國領先模型</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>65分</b><small>Anthropic</small></div></div>
+    <div class="rr"><div class="nm">M4 Max</div><div class="tr"><i class="net" style="width:72.3077%"></i></div><div class="v"><b>47分</b><small>Max設定</small></div></div>
+    <div class="rr"><div class="nm">Kimi K3.1 Pro</div><div class="tr"><i class="net" style="width:72.3077%"></i></div><div class="v"><b>47分</b><small>Pro版本</small></div></div>
+    <div class="rr"><div class="nm">Qwen4 Max</div><div class="tr"><i class="net" style="width:66.1538%"></i></div><div class="v"><b>43分</b><small>Max版本</small></div></div>
+    <div class="rr"><div class="nm">GLM-5.4 Max</div><div class="tr"><i class="net" style="width:64.6154%"></i></div><div class="v"><b>42分</b><small>Max設定</small></div></div>
+  </div>
+  <p class="note">寬度＝分數÷65×100%。領先列原頁設定為Max、Default Fallback；其餘保留表列版本。M4單模頁確認現行指數v5.0.2含9項評估；圖限本次頁面快照，47分不是全領域能力上限，也不是晶片效能分數。<span class="rj">研究者推算／整理</span><sup><a href="#fn13">13</a><a href="#fn3">3</a></sup></p>
+  <p class="take">模型與系統優化回答「這套組合能否有效執行」，能力評比回答「在指定任務上表現如何」。因此，國產硬體可用性的證據增加，同時能力分數仍落後領先者，兩件事可以並存；圖中的Qwen4 Max、GLM-5.4 Max，也不能直接當作第1節已確認適配的版本。<sup><a href="#fn2">2</a><a href="#fn13">13</a><a href="#fn8">8</a><a href="#fn9">9</a></sup></p>
+  <h3 class="subh">排名史只能分開看快照</h3>
+  <div class="tbl-wrap"><table class="ctbl">
+    <thead><tr><th scope="col">觀察時間／模型</th><th scope="col">當時名次或列序</th><th scope="col">分數／榜首</th><th scope="col">來源與限制</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">2026年7月<br>Kimi K3</th><td>第3</td><td>57／60</td><td>榮鼎12/2報告第6頁圖3；舊評比版本未與現版對齊。<sup><a href="#fn14">14</a></sup></td></tr>
+      <tr><th scope="row">2026年10月<br>Kimi K3.1 Pro</th><td>第9</td><td>46／59</td><td>同份歷史圖；媒體另述10月下旬指數改版，官方版本沿革未完整取得。<sup><a href="#fn14">14</a><a href="#fn15">15</a></sup></td></tr>
+      <tr><th scope="row">2026-12-10<br>M4</th><td>第11</td><td>未以本次分數回填</td><td>CNBC當時觀察，屬C級；當日官方榜快照未取得。<sup><a href="#fn15">15</a></sup></td></tr>
+      <tr><th scope="row">2026-12-12<br>M4 Max</th><td>主表第12列</td><td>47／65</td><td>本文逐列計數，不是所有變體的總排名。<span class="rj">研究者整理</span><sup><a href="#fn13">13</a></sup></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">同次M4單模頁另顯示46／111，與主表列序不同；本文保留視圖差異，採兩頁一致的47分，不把其中一個名次稱為唯一排名。跨月模型與方法都不同，名次不相減，也不能說同一模型的絕對能力一路下降。<sup><a href="#fn3">3</a><a href="#fn13">13</a><a href="#fn14">14</a><a href="#fn15">15</a></sup></p>
+  <h3 class="subh">平台有人用，仍不等於國產晶片吃下市場</h3>
+  <div class="card rates" role="img" aria-label="OpenRouter 2026年11月30日起完整週文字請求份額：DeepSeek 30.6%，OpenAI 21.4%，Google 17.6%，Z.ai 7.3%，Anthropic 6.5%，Qwen 4.6%，Mistral 2.1%，Tencent 1.4%，Nvidia 1.4%，其他作者7.2%；橫條以30.6%為最大值">
+    <div class="rr"><div class="nm">DeepSeek</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>30.6%</b></div></div>
+    <div class="rr"><div class="nm">OpenAI</div><div class="tr"><i class="net" style="width:69.9346%"></i></div><div class="v"><b>21.4%</b></div></div>
+    <div class="rr"><div class="nm">Google</div><div class="tr"><i class="net" style="width:57.5163%"></i></div><div class="v"><b>17.6%</b></div></div>
+    <div class="rr"><div class="nm">Z.ai</div><div class="tr"><i class="net" style="width:23.8562%"></i></div><div class="v"><b>7.3%</b></div></div>
+    <div class="rr"><div class="nm">Anthropic</div><div class="tr"><i class="net" style="width:21.2418%"></i></div><div class="v"><b>6.5%</b></div></div>
+    <div class="rr"><div class="nm">Qwen</div><div class="tr"><i class="net" style="width:15.0327%"></i></div><div class="v"><b>4.6%</b></div></div>
+    <div class="rr"><div class="nm">Mistral</div><div class="tr"><i class="net" style="width:6.8627%"></i></div><div class="v"><b>2.1%</b></div></div>
+    <div class="rr"><div class="nm">Tencent</div><div class="tr"><i class="net" style="width:4.5752%"></i></div><div class="v"><b>1.4%</b></div></div>
+    <div class="rr"><div class="nm">Nvidia</div><div class="tr"><i class="net" style="width:4.5752%"></i></div><div class="v"><b>1.4%</b></div></div>
+    <div class="rr"><div class="nm">其他作者</div><div class="tr"><i class="net" style="width:23.5294%"></i></div><div class="v"><b>7.2%</b><small>未分國籍</small></div></div>
+  </div>
+  <p class="note">寬度＝請求份額÷30.6%×100%；這是11/30起完整週的平台文字請求次數，不是截至12/11詞元榜的滾動週。十列合計100.1%，保留原頁四捨五入差異。<span class="rj">研究者推算</span><sup><a href="#fn17">17</a></sup></p>
+  <p class="take">表中明列四家中方合計43.9%，四家美方合計46.9%；它們只涵蓋這八家，不能泛稱中國對美國的總份額，也沒有全球市場分母或背後晶片分流資料。<span class="rj">研究者加總</span><sup><a href="#fn17">17</a></sup></p>
+  <p class="note">OpenRouter說明，用量名次不能證明品質較好、延遲或成本較低；詞元榜另排除私人活動，並限制長期大量自備金鑰的詞元計入。不同榜的單位與涵蓋範圍不能互換。<sup><a href="#fn17">17</a></sup></p>
+</section>
+
+<section id="s4">
+  <h2 class="sec">可行性改善，仍需面對重現與能力限制</h2>
+  <p class="take">支持轉折的證據已經具體，限制也同樣具體：跨模型比較、候選或實驗版本、未拆實際流量，以及未完整公開的服務元件。這些缺口使個別部署的成功，還不能外推成普遍替代。<sup><a href="#fn1">1</a><a href="#fn7">7</a><a href="#fn8">8</a><a href="#fn6">6</a></sup></p>
+  <div class="tbl-wrap"><table class="ctbl">
+    <thead><tr><th scope="col">問題</th><th scope="col">支持轉折的證據</th><th scope="col">限制或反證</th><th scope="col">目前能下的判斷</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">國產硬體能否有效推理</th><td>M4有每人100、每顆1,589詞元／秒的測試操作點。<sup><a href="#fn2">2</a></sup></td><td>3倍比較換模型、換晶片，對照另引第三方數據。<sup><a href="#fn1">1</a></sup></td><td>特定模型與系統組合有實測；不能概括所有晶片快3倍。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></td></tr>
+      <tr><th scope="row">正式服務有多大</th><td>DeepInfer有服務架構與每日155兆詞元自述。<sup><a href="#fn6">6</a></sup></td><td>流量未按硬體拆分；快取管理與負載平衡未完整公開。<sup><a href="#fn6">6</a></sup></td><td>有工程及服務證據，替代量與完整外部重現仍未知。<sup><a href="#fn5">5</a><a href="#fn6">6</a></sup></td></tr>
+      <tr><th scope="row">能否跨開發商普及</th><td>五家部分版本出現實測或支援紀錄。<sup><a href="#fn2">2</a><a href="#fn7">7</a><a href="#fn8">8</a><a href="#fn9">9</a></sup></td><td>Qwen4是實驗性，Kimi新版隨候選版；M4權重未出。<sup><a href="#fn8">8</a><a href="#fn7">7</a><a href="#fn4">4</a></sup></td><td>生態涵蓋面增加，不能一律視為成熟商用。<sup><a href="#fn7">7</a><a href="#fn8">8</a><a href="#fn9">9</a></sup></td></tr>
+      <tr><th scope="row">能跑是否等於最強</th><td>M4有國產超節點協同優化。<sup><a href="#fn2">2</a></sup></td><td>同次能力分數47、領先者65；原廠也承認能力差距。<sup><a href="#fn13">13</a><a href="#fn1">1</a></sup></td><td>硬體可用性與任務能力要分別衡量。<sup><a href="#fn2">2</a><a href="#fn3">3</a></sup></td></tr>
+      <tr><th scope="row">每次任務是否划算</th><td>M4 Max每評比任務平均1.74美元。<sup><a href="#fn3">3</a></sup></td><td>估計31.5分鐘；這是服務端到端口徑，非同硬體延遲測試。<sup><a href="#fn3">3</a><a href="#fn16">16</a></sup></td><td>能力、費用、時間須一起比較，不能只看每詞元報價。<sup><a href="#fn3">3</a><a href="#fn16">16</a></sup></td></tr>
+    </tbody>
+  </table></div>
+  <div class="cl">
+    <div class="card cc"><div class="top"><b>MiniMax：實測與自承差距並列</b><span class="lv lvU">單方說法</span></div><p>公司強調模型架構與系統共同設計，減少HBM快取需求；同時承認與最強海外模型仍有明顯差距。<sup><a href="#fn1">1</a></sup></p><p class="chk">報告另指出程式設計能力仍落後前沿封閉模型，基準測試強項也尚未穩定轉成高效率的實際電腦操作。<sup><a href="#fn2">2</a></sup></p><details class="oq"><summary>原文：M4發布說明，Open Source and What's Next</summary><q>Objectively, we identified many areas for significant improvement during development, and a substantial gap remains compared with the very best overseas models.</q><sup><a href="#fn1">1</a></sup></details></div>
+    <div class="card cc"><div class="top"><b>DeepSeek：服務規模與公開缺口並列</b><span class="lv lvU">單方說法</span></div><p>每日155兆詞元是單一叢集總量，未拆950DT占比；不能把全數歸給昇騰。<sup><a href="#fn6">6</a></sup></p><p class="chk">公開版缺部分服務元件；其昇騰路徑的Engram資料也尚不能卸載到主機記憶體。離峰每加速器小時收入是收入口徑，不能當成本或利潤。<sup><a href="#fn6">6</a></sup></p><details class="oq"><summary>原文：DeepInfer部署Q&amp;A，開頭公開範圍說明</summary><q>The KV cache management and load balancing components of the inference system are tightly coupled to our internal infrastructure, so that code is not yet fully open-sourced.</q><sup><a href="#fn6">6</a></sup></details></div>
+    <div class="card cc"><div class="top"><b>Artificial Analysis：獨立評比有任務口徑</b><span class="lv lvA">A</span></div><p>M4 Max為47分，每評比任務平均1.74美元、估計31.5分鐘；頁面所列可比模型時間中位數為12.2分鐘。費用與分鐘是不同單位，不能相加。<sup><a href="#fn3">3</a></sup></p><p class="chk">時間依每任務輸出詞元與速度估算，不是固定長度聊天延遲。其效能方法衡量客戶端到端體驗，不代表950DT的理論極限，也不能反推測試服務用了哪款晶片。<sup><a href="#fn3">3</a><a href="#fn16">16</a></sup></p></div>
+    <div class="card cc"><div class="top"><b>榮鼎：原報告談三項競爭條件</b><span class="lv lvU">單方說法</span></div><p>12/10原報告由Ciel Qi、Endeavour Tian撰寫，認為中國模型「開放、便宜、夠用」的優勢正在減弱。<sup><a href="#fn18">18</a></sup></p><p class="chk">原報告已取得，但這是分析者判讀，並非晶片市場普查；12/2報告是另一份，本文只用其圖3交代歷史排名，不混用作者與觀察期。<sup><a href="#fn18">18</a><a href="#fn14">14</a></sup></p></div>
+    <div class="card cc"><div class="top"><b>Bernstein：只有媒體轉述</b><span class="lv lvC">C</span></div><p>鉅亨12/6轉述其對CUDA推理優勢的判斷。<sup><a href="#fn19">19</a></sup></p><p class="chk">完整原報告未取得，本文不將其判讀升為已證實市場結論；可回原文核對的仍是DeepInfer的兩種硬體路徑。<sup><a href="#fn19">19</a><a href="#fn5">5</a></sup></p></div>
+  </div>
+</section>
+
+<section id="s5">
+  <h2 class="sec">台灣只能辨識工程類別，還沒有訂單數字</h2>
+  <p class="take">文件直接指向推理加速器、超節點互連、推理軟體、HBM與企業級SSD等類別；現有材料沒有台灣訂單、貿易或供應份額變動，無法據此判斷台灣產業已受惠或受損。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn6">6</a><a href="#fn12">12</a></sup></p>
+  <div class="tbl-wrap"><table class="ctbl">
+    <thead><tr><th scope="col">工程類別</th><th scope="col">原文指向的工作</th><th scope="col">台灣讀者可核對的指標</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">推理加速器與互連</th><td>M4使用國產超節點；M890P列每實例64卡規格。<sup><a href="#fn1">1</a><a href="#fn12">12</a></sup></td><td>實際交付卡數、持續可用實例與地域；產品上限不當出貨量。<sup><a href="#fn12">12</a></sup></td></tr>
+      <tr><th scope="row">推理軟體</th><td>DeepInfer涉及運算、通訊、排程與快取；部分元件未完整公開。<sup><a href="#fn6">6</a></sup></td><td>同模型同設定的穩定版、回歸與長時運作紀錄。<sup><a href="#fn7">7</a><a href="#fn9">9</a></sup></td></tr>
+      <tr><th scope="row">HBM與企業級SSD</th><td>M4分置熱資料與其他快取；DeepInfer另列SSD儲存伺服器需求。<sup><a href="#fn1">1</a><a href="#fn6">6</a></sup></td><td>在完整工作負載下的記憶體、儲存配置與每任務費用；不由快取搬移推算台灣出貨增減。<sup><a href="#fn1">1</a><a href="#fn3">3</a><a href="#fn6">6</a></sup></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">這些是由文件整理出的觀察項目；本文未取得可將上述工程需求連到台灣供應商、訂單或進出口變化的數字，也未核對新的對台政策公告。<span class="rj">研究者整理</span><sup><a href="#fn1">1</a><a href="#fn6">6</a><a href="#fn12">12</a></sup></p>
+</section>
+
+<section id="s6">
+  <h2 class="sec">看完整部署與每任務成本，不設假的倒數日</h2>
+  <p class="take">本文把「值得注意」限在工程證據擴大。以下文件與數據是修正判斷的依據；現有材料沒有排定下一次驗證日，不能把開放意向或產品路線圖寫成硬期限。<sup><a href="#fn1">1</a><a href="#fn4">4</a><a href="#fn7">7</a><a href="#fn6">6</a><a href="#fn12">12</a></sup></p>
+  <div class="nx">
+    <div class="nr"><div class="d u">日期未定</div><div class="t"><b>M4權重、授權與安全評估。</b>檢核官方程式庫與模型卡：權重可取得且授權清楚，是把「有報告與服務」改列「可外部部署完整模型」的條件；目前尚未達成。<sup><a href="#fn1">1</a><a href="#fn4">4</a></sup></div></div>
+    <div class="nr"><div class="d u">日期未定</div><div class="t"><b>穩定版與回歸。</b>檢核發布紀錄及支援矩陣，鎖定同款模型、量化方式與950DT配置；穩定發布與長時運作紀錄是提高成熟度判斷的依據，問題或撤版紀錄則須下修。<sup><a href="#fn7">7</a><a href="#fn9">9</a></sup></div></div>
+    <div class="nr"><div class="d u">日期未定</div><div class="t"><b>按硬體拆分的商用流量。</b>檢核DeepInfer部署Q&amp;A及正式營運數據：950DT卡數、分流比例、使用率、連續運作時間與故障率，是估算替代規模所缺的分母；叢集總詞元量不能替代。<sup><a href="#fn6">6</a></sup></div></div>
+    <div class="nr"><div class="d u">日期未定</div><div class="t"><b>固定方法的能力、費用與時間。</b>檢核Artificial Analysis單模頁與方法，固定版本、任務及推理設定；在可比能力下的每任務費用與時間，才是評估經濟性的依據，單次名次不當趨勢。<sup><a href="#fn3">3</a><a href="#fn16">16</a></sup></div></div>
+    <div class="nr"><div class="d u">資料截至12/11<br>下一更新未定</div><div class="t"><b>OpenRouter同一完整週。</b>檢核詞元與請求兩種統計，區分免費、付費及模型家族；連續可比週資料是觀察採用延續性的依據，頁面可刷新不代表新資料已到。<sup><a href="#fn17">17</a></sup></div></div>
+    <div class="nr"><div class="d u">日期未定</div><div class="t"><b>雲端實際地域與規格。</b>檢核阿里雲產品區域表、實際可購實例與交付量；可購與交付紀錄才是把規格上限改列實際供給的依據，新增可用區不能換算總裝機數。<sup><a href="#fn12">12</a></sup></div></div>
+  </div>
+  <div class="miss"><h3>這篇沒涵蓋的</h3><ul>
+    <li>Bernstein完整原報告，以及12/10 Artificial Analysis官方歷史榜快照；前者只有轉述，後者只有媒體當時觀察。<sup><a href="#fn19">19</a><a href="#fn15">15</a></sup></li>
+    <li>信通院原始榜與評比方法、人民日報評論原發文：本次未取得，不以轉述補成官方結論。</li>
+    <li>實際國產晶片分流、總裝機數與完整外部重現：現有公開部署說明尚不足以回答。<sup><a href="#fn6">6</a><a href="#fn4">4</a></sup></li>
+    <li>台灣訂單與貿易數據：現有文件未提供可核對的變化量。<sup><a href="#fn1">1</a><a href="#fn6">6</a><a href="#fn12">12</a></sup></li>
+  </ul></div>
+
+  <div class="related">
+    <h3>相關議題<small>這篇沒展開、值得再追的問題；之後做成解析會在這裡加連結</small></h3>
+    <ol>
+      <li><span class="rq">同樣完成一項任務，國產模型的低詞元單價還便宜多少？</span><span class="rw">每任務費用與品質一起比較，才能檢驗成本優勢是否仍在。</span></li>
+      <li><span class="rq">把快取移到固態硬碟後，哪些記憶體需求仍留在加速器？</span><span class="rw">能分清儲存替代的範圍，避免把快取節省當成整機成本下降。</span></li>
+      <li><span class="rq">公開推理程式與完整商用服務之間，還缺哪些元件？</span><span class="rw">補上外部業者能否重現成果，以及遷移成本尚未量化的缺口。</span></li>
+      <li><span class="rq">詞元榜與請求榜不同，反映哪些使用工作負載？</span><span class="rw">能拆出長上下文與高頻短請求，修正用量領先等於全面領先的讀法。</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="sources">
+  <h2 class="sec">來源與核對</h2>
+  <p class="trial"><b>這篇怎麼寫的：</b>本文以已取得的公司文件、程式說明與評測者原頁逐項核對，原廠效能與部署量保留單方自述標示。歷史排名、當前分數與平台用量分開呈現；沒有按晶片拆分的實際流量，就不推算市場替代率。</p>
+  <div class="card srcbar" role="img" aria-label="實際採用註腳23則：A原始文件16則、單方分析判讀1則、C單一媒體6則；A級文件中的廠商效能與規模仍為單方自述">
+    <div class="track"><i class="a" style="width:69.5652%">A 原始文件16</i><i class="u" style="width:4.3478%">1</i><i class="c" style="width:26.0870%">C 媒體6</i></div>
+    <div class="keyl"><span><i style="background:var(--ok)"></i>A：16則，含公司與評測者原文</span><span><i style="background:var(--tw)"></i>單方說法：1則，榮鼎原作者分析判讀</span><span><i style="background:var(--mid)"></i>C：6則，僅短述媒體怎麼報</span></div>
+  </div>
+  <p class="note">寬度按文末23則註腳計算：16÷23、1÷23、6÷23，各乘100%；同一來源重複引用只計一次。A表示能回到原作者文件，不表示廠商測試已有獨立重現。<span class="rj">研究者推算</span></p>
+  <div class="stats"><div class="stat"><b>23則</b><span>實際引用來源</span></div><div class="stat"><b>16則</b><span>A級原始文件</span></div><div class="stat"><b>4／4</b><span>原文引句逐字核對</span></div><div class="stat"><b>6張</b><span>數字或日期圖</span></div></div>
+  <div class="card fn"><ol>
+    <li id="fn1"><span class="lv lvA">A</span>MiniMax，〈MiniMax M4: The Intelligence Frontier Under Compute Constraints〉，發布日期未標示，2026-12-12核對；參數、國產晶片、跨模型比較、快取與自承限制，<a href="https://www.minimax.io/blog/m4">發布說明</a>。效能與規模為公司自述。</li>
+    <li id="fn2"><span class="lv lvA">A</span>MiniMax，〈MiniMax-M4: Scaling Model Intelligence Under Compute Constraints〉，2026年，2026-12-12核對；第1頁圖1、第20頁3.3.1節及第64～65頁限制，<a href="https://raw.githubusercontent.com/MiniMax-AI/MiniMax-M4/main/docs/MiniMax_M4_Technical_Report.pdf">技術報告</a>。測試為公司自測。</li>
+    <li id="fn3"><span class="lv lvA">A</span>Artificial Analysis，M4單模分析頁，2026-12-12核對；Max設定、v5.0.2、47分、每任務費用及時間、權重狀態、12/3發布日，<a href="https://artificialanalysis.ai/models/minimax-m4">模型頁</a>。摘要名次46／111與主表列序不同。</li>
+    <li id="fn4"><span class="lv lvA">A</span>MiniMax，M4 README，更新日期未標示，2026-12-12核對；Release Status仍寫權重待發布，<a href="https://raw.githubusercontent.com/MiniMax-AI/MiniMax-M4/main/README.md">官方說明</a>。</li>
+    <li id="fn5"><span class="lv lvA">A</span>DeepSeek，DeepInfer README，含2026-11-28更新紀錄，2026-12-12核對；硬體路徑、離線核心、權重路徑與基準配置，<a href="https://raw.githubusercontent.com/deepseek-ai/DeepInfer/main/README.md">框架說明</a>。正式服務規模屬公司自述。</li>
+    <li id="fn6"><span class="lv lvA">A</span>DeepSeek，〈DeepSeek V4.1 Flash Inference Deployment Q&amp;A〉，日期未標示，2026-12-12核對；開頭服務量、公開缺口、Engram、儲存與架構，<a href="https://raw.githubusercontent.com/deepseek-ai/DeepInfer/main/doc/inference_deployment_qa.md">部署Q&amp;A</a>。流量與收入為公司自述，未拆950DT份額。</li>
+    <li id="fn7"><span class="lv lvA">A</span>vLLM Ascend，Release Notes，v0.34.0rc1日期2026-12-03，2026-12-12核對；版本與硬體組合、候選版性質及後續修正，<a href="https://docs.vllm.ai/projects/ascend/en/main/user_guide/release_notes.html">發布紀錄</a>。</li>
+    <li id="fn8"><span class="lv lvA">A</span>vLLM Ascend，Qwen4-35B-A3B指南，日期未標示，2026-12-12核對；第1節及4.1節，<a href="https://docs.vllm.ai/projects/ascend/en/latest/tutorials/models/Qwen4-35B-A3B.html">實驗性部署文件</a>。</li>
+    <li id="fn9"><span class="lv lvA">A</span>vLLM Ascend，Supported Models，日期未標示，2026-12-12核對；950DT Products各型號列及狀態定義，<a href="https://docs.vllm.ai/projects/ascend/en/main/user_guide/support_matrix/supported_models.html">模型支援矩陣</a>。</li>
+    <li id="fn10"><span class="lv lvA">A</span>華為，Huawei Connect官方演說，2025-09-18，2026-12-12核對；910B／910C協作回顧與950DT、Atlas 950路線圖，<a href="https://www.huawei.com/en/news/2025/9/hc-xu-keynote-speech">演說原文</a>。舊代進展為公司自述，8,192顆是當時上限規劃。</li>
+    <li id="fn11"><span class="lv lvA">A</span>阿里巴巴，2026年6月季度業績電話會議，2026-08-20，第4頁，<a href="https://data.alibabagroup.com/ecms-files/1567773279/6a298f57-826a-460c-a85b-fd9b11f2339d/CN%20Jun%202026%20Q%20-%20Alibaba%20Earnings%20Call.pdf">中文逐字稿</a>。M890銷售與模型服務為公司自述。</li>
+    <li id="fn12"><span class="lv lvA">A</span>阿里雲，靈駿超節點產品規格及開服地域，日期未標示，2026-12-12核對；M890P的64卡、144 GB、9,216 GB及地域，<a href="https://www.aliyun.com/product/lingjun-hypernode">產品頁</a>。規格不等於總裝機量。</li>
+    <li id="fn13"><span class="lv lvA">A</span>Artificial Analysis，模型排行榜，2026-12-12核對；主表分數及版本，<a href="https://artificialanalysis.ai/leaderboards/models">能力主表</a>。第12列是本文逐列計數，非網站所有變體的總排名。</li>
+    <li id="fn14"><span class="lv lvA">A</span>榮鼎，〈Recursive Self-Denial: US Tech Controls at a Crossroads〉，2026-12-02，第6頁圖3，<a href="https://rhg.com/wp-content/uploads/2026/12/Recursive-Self-Denial-US-Tech-Controls-at-a-Crossroads.pdf">歷史報告</a>。只取7月與10月各自快照，與現行評比不連成趨勢。</li>
+    <li id="fn15"><span class="lv lvC">C</span>CNBC，模型能力、費用與榮鼎報告相關報導，2026-12-10 02:24發布、20:35更新（美東時間），<a href="https://www.cnbc.com/2026/12/10/china-us-ai-race-costs.html">報導原頁</a>。第11名及10月下旬改版為歷史媒體觀察，官方當日榜快照與完整版本沿革未取得。</li>
+    <li id="fn16"><span class="lv lvA">A</span>Artificial Analysis，Methodology，日期未標示，2026-12-12核對；端到端服務效能口徑，<a href="https://artificialanalysis.ai/methodology">方法說明</a>。</li>
+    <li id="fn17"><span class="lv lvA">A</span>OpenRouter，Rankings，2026-12-12核對，頁面最新用量日期為12/11；文字請求表為11/30起完整週，<a href="https://openrouter.ai/rankings">平台排名與口徑</a>。請求、詞元與全球市場份額不互換。</li>
+    <li id="fn18"><span class="lv lvU">單方說法</span>榮鼎Ciel Qi、Endeavour Tian，〈Winter Is Coming: The Diminishing Edge of Chinese AI Models〉，2026-12-10，<a href="https://rhg.com/research/winter-is-coming-the-diminishing-edge-of-chinese-ai-models/">原作者報告</a>。全文已取得，本文只採當前競爭條件的分析判讀。</li>
+    <li id="fn19"><span class="lv lvC">C</span>鉅亨，Bernstein對CUDA推理優勢的轉述，2026-12-06 11:10（台灣時間），<a href="https://news.cnyes.com/news/id/6681635">報導原頁</a>。完整分析師報告未取得。</li>
+    <li id="fn20"><span class="lv lvC">C</span>鉅亨，五家模型開發商適配950DT相關報導，2026-12-06 12:10（台灣時間），<a href="https://news.cnyes.com/news/id/6681413">報導原頁</a>。成熟度依註腳7～9逐家核對。</li>
+    <li id="fn21"><span class="lv lvC">C</span>鉅亨，M4參數與單顆吞吐相關報導，2026-12-04 14:30（台灣時間），<a href="https://news.cnyes.com/news/id/6680256">報導原頁</a>。技術數字改以註腳1～2原文為依據。</li>
+    <li id="fn22"><span class="lv lvC">C</span>鉅亨，M890第二個可用區相關報導，2026-12-07 15:40（台灣時間），<a href="https://news.cnyes.com/news/id/6682692">報導原頁</a>。確切開服日僅媒體，現況依註腳12。</li>
+    <li id="fn23"><span class="lv lvC">C</span>鉅亨，MFlashKV快取轉移相關報導，2026-12-09 13:40（台灣時間），<a href="https://news.cnyes.com/news/id/6685866">報導原頁</a>。本文不採成本降幅，HBM分工依註腳1。</li>
+  </ol></div>
+  <p class="foot">動態頁面以2026-12-12取得的內容為準；歷史媒體觀察不以本次數字回填，公開規格與公司自測也不當成實際市場占比。這頁是資訊整理，不是投資建議。</p>
+</section>
+
+</div>
+</body>
+</html>

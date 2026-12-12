@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>核電再運轉進度</title>
+<style>
+:root{
+  --bg:#f5f6f8; --card:#ffffff; --ink:#1b2230; --muted:#5a6577; --line:#dfe3ea; --soft:#eef1f5;
+  --acc:#1a5fd0; --acc-bg:#e1ecfd;
+  --tw:#c2410c; --tw-bg:#fdecdb;
+  --ok:#14804a; --ok-bg:#dcf3e6;
+  --mid:#a86b00; --mid-bg:#fbefd4;
+  --bad:#c0392b; --bad-bg:#fbe3df;
+  --b-net:#1a5fd0; --b-add:#8fb3ef; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#1a5fd0; --s-new:#c2410c;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+    --acc:#86b4ff; --acc-bg:#172a4b;
+    --tw:#ffa06b; --tw-bg:#3e2815;
+    --ok:#4cc586; --ok-bg:#12341f;
+    --mid:#e8ab3c; --mid-bg:#3a2c0c;
+    --bad:#ff7b6e; --bad-bg:#3d1a16;
+    --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+    --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+  --acc:#86b4ff; --acc-bg:#172a4b;
+  --tw:#ffa06b; --tw-bg:#3e2815;
+  --ok:#4cc586; --ok-bg:#12341f;
+  --mid:#e8ab3c; --mid-bg:#3a2c0c;
+  --bad:#ff7b6e; --bad-bg:#3d1a16;
+  --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;overflow-wrap:anywhere}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 64px}
+h1,h2,h3,h4,p{margin:0}
+sup{font-size:.7em;line-height:0}
+sup a{color:var(--acc);text-decoration:none;padding:0 1px}
+sup a + a::before{content:",";color:var(--muted);padding-right:1px}
+.kicker{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.03em}
+h1{font-size:clamp(23px,3.3vw,33px);line-height:1.32;margin-top:4px}
+.trial{margin-top:12px;font-size:14px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
+.trial b{color:var(--ink)}
+.three{margin-top:16px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.three h2{font-size:17px}
+.three ol{margin:8px 0 0;padding-left:1.4em;display:grid;gap:8px;font-size:16px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:14px;align-items:center;font-size:13px;color:var(--muted)}
+.lv{display:inline-flex;align-items:center;font-size:12px;font-weight:700;border-radius:6px;padding:0 7px;line-height:1.7;white-space:nowrap}
+.lvA{color:var(--ok);background:var(--ok-bg)}
+.lvB{color:var(--acc);background:var(--acc-bg)}
+.lvC{color:var(--mid);background:var(--mid-bg)}
+.lvU{color:var(--tw);background:var(--tw-bg)}
+.rj{background:var(--mid-bg);border-radius:4px;padding:0 4px;font-size:.92em;white-space:nowrap}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.toc a{font-size:13.5px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:3px 11px}
+
+section{margin-top:42px}
+h2.sec{font-size:clamp(20px,2.4vw,24px);line-height:1.35}
+.take{margin-top:8px;font-size:16px;max-width:54em}
+.note{margin-top:10px;font-size:13.5px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+
+/* 進度 */
+.ladder{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.ladder li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 10px 12px;font-size:13px;line-height:1.5}
+.ladder li b{display:block;font-size:14.5px;line-height:1.35;margin-bottom:3px}
+.ladder li span{color:var(--muted)}
+.ladder li.done{border-top:5px solid var(--ok)}
+.ladder li.now{border:2px solid var(--tw);border-top-width:5px;background:var(--tw-bg)}
+.ladder li.now::before{content:"現在在這";position:absolute;top:-13px;left:8px;background:var(--tw);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:0 8px;line-height:1.8}
+.ladder li.next{border-top:5px dashed var(--line)}
+
+/* 稅率比較 */
+.rates{margin-top:16px;padding:14px 16px}
+.rr{display:grid;grid-template-columns:92px minmax(0,1fr) 128px;gap:10px;align-items:center;padding:4px 0}
+.rr .nm{font-size:14.5px;font-weight:700;text-align:right}
+.rr.tw .nm{color:var(--tw)}
+.rr .tr{position:relative;height:24px;background:var(--soft);border-radius:6px;overflow:hidden}
+.rr .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.rr .tr i.net{background:var(--b-net)}
+.rr .tr i.add{background:var(--b-add)}
+.rr .tr i.oth{background:var(--b-oth)}
+.rr.tw .tr{outline:2px solid var(--tw);outline-offset:1px}
+.rr .v{font-size:14px;line-height:1.35}
+.rr .v b{font-size:15.5px}
+.rr .v small{display:block;color:var(--muted);font-size:12px}
+.rkey{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13.5px}
+.rkey span{display:inline-flex;align-items:center;gap:6px}
+.rkey i{width:14px;height:12px;border-radius:3px;display:inline-block}
+
+/* 不疊加的算法 */
+.stk{margin-top:16px;padding:14px 16px;display:grid;gap:10px}
+.sr{display:grid;grid-template-columns:150px minmax(0,1fr) 58px;gap:10px;align-items:center}
+.sr .nm{font-size:14px;line-height:1.4;font-weight:700}
+.sr .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.sr .bar{display:flex;height:30px;border-radius:6px;overflow:hidden;background:var(--soft)}
+.sr .bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;min-width:0}
+.sr .bar .mfn{background:var(--s-mfn)}
+.sr .bar .old{background:var(--s-old)}
+.sr .bar .new{background:var(--s-new)}
+.sr .tot{font-size:18px;font-weight:800;text-align:right}
+
+/* 時間線 */
+.tl{list-style:none;margin:16px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:131px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl li{position:relative;display:grid;grid-template-columns:118px minmax(0,1fr);gap:28px;padding:6px 0}
+.tl li::before{content:"";position:absolute;left:126px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--muted)}
+.tl li.us::before{border-color:var(--acc);background:var(--acc)}
+.tl li.tw::before{border-color:var(--tw);background:var(--tw)}
+.tl li.fut::before{border-style:dashed;background:var(--card)}
+.tl li.big::before{width:16px;height:16px;left:124px;top:12px;border-color:var(--tw);background:var(--tw);box-shadow:0 0 0 4px var(--tw-bg)}
+.tl .d{font-size:14px;font-weight:700;text-align:right;line-height:1.5;padding-top:4px}
+.tl .d small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.tl .e{font-size:15px;line-height:1.6;padding-top:3px}
+.tl .e .lv{margin-left:6px;vertical-align:1px}
+
+/* 豁免三欄 */
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.gc{padding:14px 16px;border-top:5px solid var(--c)}
+.gc h3{font-size:16px;color:var(--c);line-height:1.4}
+.gc p.sub{font-size:13px;color:var(--muted);margin-top:2px}
+.gc ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.gc li{font-size:14px;line-height:1.55;padding-left:12px;border-left:3px solid var(--line)}
+.gc li small{color:var(--muted)}
+.gok{--c:var(--ok)} .g232{--c:var(--acc)} .gno{--c:var(--bad)}
+.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.cnt div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.cnt b{display:block;font-size:22px;line-height:1.2}
+.cnt span{font-size:13px;color:var(--muted)}
+
+/* 標題對原文 */
+.vs{display:grid;gap:10px;margin-top:16px}
+.vr{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+.vr .h{background:var(--soft);padding:12px 14px;font-size:15px;font-weight:700;line-height:1.5}
+.vr .h small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.vr .o{padding:12px 16px;font-size:14.5px;line-height:1.65}
+.vr .o small{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+.vr .o q{font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;color:var(--muted);quotes:"“" "”"}
+
+/* 官方說法 */
+.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.cc{padding:12px 16px}
+.cc .top{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.cc p{font-size:14.5px;line-height:1.65}
+.cc p.chk{font-size:13px;color:var(--muted);margin-top:6px}
+
+/* 接下來 */
+.nx{display:grid;gap:8px;margin-top:16px}
+.nr{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.nr .d{font-weight:700;font-size:14.5px}
+.nr .d.u{color:var(--muted)}
+.nr .t{font-size:14.5px;line-height:1.6}
+.miss{margin-top:16px;background:var(--soft);border:1px dashed var(--muted);border-radius:12px;padding:12px 16px}
+.miss h3{font-size:15.5px}
+.miss ul{margin:6px 0 0;padding-left:1.2em;font-size:14.5px;display:grid;gap:4px}
+
+/* 來源 */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.stat b{display:block;font-size:clamp(19px,5vw,23px);line-height:1.25;white-space:nowrap}
+.stat span{display:block;font-size:13px;color:var(--muted)}
+.fn{margin-top:16px;padding:12px 16px}
+.fn ol{margin:0;padding-left:1.8em;display:grid;gap:7px;font-size:13.5px;line-height:1.6}
+.fn li .lv{margin-right:4px}
+.fn a{color:var(--acc);word-break:break-all}
+.foot{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.7}
+
+/* 新增：先搞懂背景與 17 項產品舉例 */
+.subh{margin-top:22px;font-size:16.5px;line-height:1.4}
+.bg-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.bgc{padding:14px 16px;display:grid;gap:8px;align-content:start}
+.bgc h3{font-size:16px;line-height:1.4}
+.bgc p{font-size:14.5px;line-height:1.65}
+.bgc ul{margin:0;padding-left:1.2em;display:grid;gap:5px;font-size:14px;line-height:1.55}
+.myth{margin-top:14px;background:var(--tw-bg);border:1px solid var(--tw);border-radius:12px;padding:12px 16px;font-size:14.5px;line-height:1.65}
+.myth h3{font-size:15.5px;color:var(--tw);margin-bottom:4px}
+.myth ul{margin:4px 0 0;padding-left:1.25em;display:grid;gap:5px}
+
+.tbl-wrap{margin-top:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.ctbl,.ptbl{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.55}
+.ctbl{min-width:540px}
+.ptbl{min-width:760px}
+.ctbl th,.ctbl td,.ptbl th,.ptbl td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ctbl thead th,.ptbl thead th{background:var(--soft);font-size:13px;font-weight:700;white-space:nowrap}
+.ctbl tbody tr:last-child td,.ptbl tbody tr:last-child td{border-bottom:none}
+.ptbl th.num,.ptbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ptbl td.num b{font-size:14.5px}
+.ptbl tr.grp td{background:var(--soft);font-weight:700;font-size:13.5px;color:var(--ink);padding:7px 11px}
+.ptbl .code{display:block;font-size:12px;color:var(--muted);font-family:Consolas,"Cascadia Mono",monospace}
+.ptbl .subv{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
+.ptbl .hi{color:var(--tw)}
+.ptbl .ok{color:var(--ok)}
+.ptbl .bad{color:var(--bad)}
+
+.chain{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.chain li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;box-shadow:var(--shadow)}
+.chain li .step{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.chain li .num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;flex-shrink:0}
+.chain li.now-step{border:2px solid var(--tw);background:var(--tw-bg)}
+.chain li.now-step .num{background:var(--tw)}
+.chain li b{display:block;font-size:15px;line-height:1.4;margin-bottom:4px}
+.chain li .src{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:12px;color:var(--muted)}
+
+.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.gloss div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.6}
+.gloss b{display:block;font-size:14.5px;margin-bottom:2px}
+
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.fc{padding:12px 14px;border-top:4px solid var(--c)}
+.fc h3{font-size:15px;color:var(--c);line-height:1.35}
+.fc p{font-size:13.5px;line-height:1.6;margin-top:5px}
+.fc .eq{margin-top:6px;background:var(--soft);border-radius:8px;padding:6px 9px;font-size:13px;font-weight:700}
+.f-now{--c:var(--s-old)} .f-prop{--c:var(--tw)} .f-alt{--c:var(--bad)}
+
+.assume{margin-top:14px;background:var(--mid-bg);border:1px dashed var(--mid);border-radius:12px;padding:11px 15px;font-size:14px;line-height:1.65}
+.assume b{color:var(--ink)}
+
+.pchart{margin-top:16px;padding:14px 16px;display:grid;gap:14px}
+.pr{display:grid;grid-template-columns:168px minmax(0,1fr);gap:12px;align-items:center}
+.pr .pn{font-size:14px;font-weight:700;line-height:1.4}
+.pr .pn small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.pr .bars{display:grid;gap:5px}
+.pr .br{display:grid;grid-template-columns:56px minmax(0,1fr) 48px;gap:8px;align-items:center;font-size:12.5px}
+.pr .br .lb{color:var(--muted);text-align:right;white-space:nowrap}
+.pr .br .tr{height:16px;background:var(--soft);border-radius:5px;overflow:hidden;position:relative}
+.pr .br .tr i{display:block;height:100%;border-radius:5px}
+.pr .br .tr i.c-now{background:var(--s-old)}
+.pr .br .tr i.c-prop{background:var(--s-new)}
+.pr .br .tr i.c-alt{background:var(--bad)}
+.pr .br .tr i.c-zero{background:var(--ok);min-width:4px}
+.pr .br .val{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll-hint{font-size:12.5px;color:var(--muted);margin-top:12px}
+
+@media (max-width:900px){
+  .ladder{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}
+  .g3,.cnt,.bg-cards,.chain,.f3{grid-template-columns:minmax(0,1fr)}
+  .cl,.gloss{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .ladder{grid-template-columns:minmax(0,1fr);row-gap:14px}
+  .ladder li.now{margin-top:6px}
+  .rr{grid-template-columns:64px minmax(0,1fr) 96px;gap:8px}
+  .rr .nm{font-size:13.5px}
+  .rr .v{font-size:13px}
+  .sr{grid-template-columns:minmax(0,1fr) 52px;row-gap:4px}
+  .sr .nm{grid-column:1 / -1}
+  .pr{grid-template-columns:minmax(0,1fr);gap:6px}
+  .pr .br{grid-template-columns:50px minmax(0,1fr) 46px;gap:6px}
+  .tl::before{left:7px}
+  .tl li{grid-template-columns:minmax(0,1fr);gap:2px;padding:6px 0 6px 28px}
+  .tl li::before{left:2px}
+  .tl li.big::before{left:0}
+  .tl .d{text-align:left}
+  .vr{grid-template-columns:minmax(0,1fr)}
+  .nr{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+/* ===== 共用追加樣式（301 那篇沒有、之後每篇都用）。init_template.py 會把這個檔併進 template\head.html ===== */
+
+/* 長引文自己一行 */
+.qline{display:block;margin-top:6px;font-family:Consolas,"Cascadia Mono",monospace;font-size:12.5px;line-height:1.6;color:var(--muted);quotes:"\201c" "\201d"}
+
+/* --- v2 結構：首屏四問、跳轉按鈕、收合的來源等級／名詞速查／原文 --- */
+.four{margin-top:14px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.four h2{font-size:17px}
+.four dl{margin:8px 0 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 12px}
+.four dt{font-size:13.5px;font-weight:800;color:var(--acc);padding-top:1px}
+.four dd{margin:0;font-size:15.5px;line-height:1.65}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.jump a{flex:1 1 220px;display:block;text-decoration:none;font-size:14.5px;font-weight:700;color:var(--acc);background:var(--acc-bg);border:1px solid var(--acc);border-radius:10px;padding:9px 12px}
+.legend-pop,.gloss-pop{margin-top:12px;font-size:13.5px}
+.legend-pop summary,.gloss-pop summary{cursor:pointer;color:var(--acc);font-weight:700}
+.legend-pop>div,.legend-pop>ul,.gloss-pop>dl{margin:8px 0 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.legend-pop>div,.legend-pop>ul{display:grid;gap:6px;list-style:none}
+.gloss-pop dl{display:grid;gap:6px}
+.gloss-pop dt{font-weight:700}
+.gloss-pop dd{margin:0 0 4px;color:var(--muted)}
+.oq{margin:6px 0 2px;font-size:13px}
+.oq summary{cursor:pointer;color:var(--muted);font-weight:600}
+.oq q{display:block;margin-top:6px;padding:8px 12px;background:var(--soft);border-left:3px solid var(--acc);border-radius:6px;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.6;color:var(--ink);quotes:"\201c" "\201d"}
+
+/* --- v3 圖像元件（2026-12-01）。顏色語意固定：綠＝准或已確認、黃＝附條件或延後、紅＝駁回或沒准、灰＝不在權限或媒體說法、藍＝中性數字 --- */
+
+/* 1 首屏：三個大數字＋進度條 */
+.hero3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.hero3 div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow)}
+.hero3 b{display:block;font-size:clamp(19px,5.6vw,28px);line-height:1.2}
+.hero3 span{display:block;font-size:12.5px;color:var(--muted);line-height:1.45}
+.hero3 .ok b{color:var(--ok)} .hero3 .mid b{color:var(--mid)} .hero3 .bad b{color:var(--bad)} .hero3 .num b{color:var(--acc)}
+.steps{display:flex;gap:4px;margin:10px 0 0;padding:0;list-style:none}
+.steps li{flex:1 1 0;min-width:0;font-size:11.5px;line-height:1.35;text-align:center;padding:6px 3px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.steps li b{display:block;font-size:12.5px}
+.steps li.done{background:var(--ok-bg);color:var(--ok)}
+.steps li.now{background:var(--tw);color:var(--card)}
+
+/* 2 範圍帶：把一段範圍（高度、金額、稅率區間）照比例切成幾段 */
+.band{margin-top:14px;padding:16px 16px 14px}
+.band .rowlab{font-size:13px;font-weight:700;margin:10px 0 4px}
+.band .rowlab:first-child{margin-top:0}
+.band .track{position:relative;display:flex;height:30px;border-radius:7px;overflow:hidden;background:var(--soft)}
+.band .seg{height:100%}
+.seg.ok{background:var(--ok)} .seg.mid{background:var(--mid)} .seg.bad{background:var(--bad)} .seg.ask{background:var(--b-add)} .seg.num{background:var(--b-net)}
+.seg.no{background:repeating-linear-gradient(45deg,var(--b-oth) 0 6px,transparent 6px 12px)}
+.band .ticks{position:relative;height:34px;font-size:11.5px;color:var(--muted)}
+.band .ticks span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
+.band .ticks span.low{top:17px}
+.band .ticks span:first-child{transform:none}
+.band .ticks span:last-child{transform:translateX(-100%)}
+.keyl{display:grid;gap:5px;margin-top:10px;font-size:13.5px}
+.keyl span{display:flex;gap:8px;align-items:baseline}
+.keyl i{flex:0 0 14px;height:12px;border-radius:3px;display:inline-block;transform:translateY(1px)}
+
+/* 3 單位圖：一格代表固定數量，量級差很多時用（橫條會細到看不見） */
+.units{margin-top:14px;padding:14px 16px;display:grid;gap:12px}
+.urow{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:start}
+.urow .nm{font-size:13.5px;font-weight:700;line-height:1.4}
+.urow .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:2px;max-width:560px}
+.cells i{aspect-ratio:1;border-radius:2px;background:var(--b-net)}
+.cells.plan i{background:var(--b-add)}
+.cells.real i{background:var(--b-oth)}
+.cells i.half{background:linear-gradient(90deg,var(--b-net) 50%,var(--soft) 50%)}
+.cells.plan i.half{background:linear-gradient(90deg,var(--b-add) 50%,var(--soft) 50%)}
+.cells.real i.half{background:linear-gradient(90deg,var(--b-oth) 50%,var(--soft) 50%)}
+
+/* 4 階梯圖＋時間尺：幾個期限各要做到多少、彼此隔多久 */
+.ms{margin-top:14px;padding:16px}
+.ms .bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;align-items:end;height:150px;border-bottom:2px solid var(--line)}
+.ms .bars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.ms .bars b{font-size:14px;margin-bottom:3px}
+.ms .bars i{display:block;background:var(--b-net);border-radius:6px 6px 0 0;min-height:4px}
+.ms .lab{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;text-align:center;font-size:12.5px;margin-top:6px}
+.ms .lab small{display:block;color:var(--muted);font-size:11.5px}
+.ruler{display:flex;margin-top:14px;font-size:11.5px;color:var(--muted);text-align:center}
+.ruler span{border-top:4px solid var(--b-add);padding-top:4px;min-width:0}
+.ruler span.wait{border-top-color:var(--mid)}
+
+/* 5 裁決列：一列一個爭點，中間的色塊是結果 */
+.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)} .chip.mid{background:var(--mid-bg);color:var(--mid)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)} .chip.out{background:var(--soft);color:var(--muted)}
+.rul{display:grid;gap:8px;margin-top:14px}
+.rul .r{display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(0,1.6fr);gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.rul .r .chip{justify-self:start}
+.rul .issue{font-size:14.5px;font-weight:700;line-height:1.4}
+.rul .issue small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.rul .why{font-size:13.5px;line-height:1.5;color:var(--muted)}
+
+/* 6 來源強度條：這篇有多少靠官方原文 */
+.srcbar{margin-top:14px;padding:14px 16px}
+.srcbar .track{display:flex;height:26px;border-radius:7px;overflow:hidden}
+.srcbar .track i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:var(--card);min-width:0;white-space:nowrap;overflow:hidden}
+.srcbar .track i.a{background:var(--ok)} .srcbar .track i.b{background:var(--acc)} .srcbar .track i.u{background:var(--tw)} .srcbar .track i.c{background:var(--mid)}
+
+@media (max-width:640px){
+  .four dl{grid-template-columns:minmax(0,1fr);gap:2px}
+  .four dd{margin-bottom:8px}
+  .hero3{grid-template-columns:minmax(0,1fr)}
+  .hero3 div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center}
+  .hero3 b{font-size:20px;line-height:1.25}
+  .steps li{font-size:10.5px}
+  .steps li b{font-size:11.5px}
+  .urow{grid-template-columns:minmax(0,1fr);gap:4px}
+  .rul .r{grid-template-columns:minmax(0,1fr);gap:4px}
+}
+
+/* 相關議題（2026-12-06）：文末延伸問題，像 Perplexity；related.md 由 assemble_page.py 放進第 6 節最後 */
+.related{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 4px;box-shadow:var(--shadow)}
+.related h3{font-size:15.5px;margin:0}
+.related h3 small{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:2px}
+.related ol{list-style:none;margin:8px 0 0;padding:0}
+.related li{position:relative;border-top:1px solid var(--line);padding:9px 56px 9px 0}
+.related li::after{content:"\5F85\89E3\6790";position:absolute;right:0;top:11px;font-size:11.5px;line-height:1.4;padding:1px 6px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.related li.done::after{content:"\2192";background:none;font-size:16px;top:8px;font-weight:700;color:var(--tw)}
+.related .rq{display:block;font-weight:600;line-height:1.5}
+.related .rw{display:block;font-size:13px;line-height:1.5;color:var(--muted);margin-top:2px}
+.related li.done a{display:block;color:inherit;text-decoration:none}
+.related li.done .rq{color:var(--tw)}
+/* 本篇追加 */
+/* 沿用共用元件，無新增樣式。 */
+.backlink{margin:0 0 8px;font-size:14px}.backlink a{color:var(--acc);text-decoration:none}.backlink a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="backlink"><a href="../../category.html?cat=news-analysis">← 新聞解析</a></p>
+  <p class="kicker">新聞解析｜資料截至 2026-12-12 10:17（台灣時間）</p>
+  <h1>核電再運轉：政院草案待立院，核三計畫核定後仍須安檢、換照</h1>
+  <div class="hero3" role="img" aria-label="三個重點：2026年12月10日行政院通過2項修法草案，待立法院審議；2026年9月24日核三再運轉計畫核定；2027年第2季只是台電預估第一階段結果報告提送時間，不是發電日">
+    <div class="mid"><b>2項草案</b><span>12/10院會通過，待立院<br><span class="lv lvA">A 院會原文</span><sup><a href="#fn1">1</a></sup></span></div>
+    <div class="ok"><b>9/24</b><span>核三再運轉計畫核定日<br><span class="lv lvA">A 核安會公告</span><sup><a href="#fn10">10</a></sup></span></div>
+    <div class="mid"><b>2027 Q2</b><span>第一階段報告預計提送，非發電日<br><span class="lv lvA">A 台電計畫</span>／業者預估<sup><a href="#fn12">12</a></sup></span></div>
+  </div>
+  <ol class="steps" role="img" aria-label="核三進度：2026年3月27日送件，9月24日計畫核定，12月10日官方確認自主安檢及準備中；結果與安全文件審核、換發執照日期未定；裝填燃料及後續運轉須符合條件">
+    <li class="done"><b>送件</b>2026/3/27</li>
+    <li class="done"><b>計畫核定</b>9/24</li>
+    <li class="now"><b>安檢執行中</b>12/10現況</li>
+    <li><b>結果及安全</b>審核日未定</li>
+    <li><b>換發執照</b>日期未定</li>
+    <li><b>裝填運轉</b>符合條件後</li>
+  </ol>
+  <p class="note">進度條只表示核三的文件與作業位置，各格不代表相同工期或完成比例；後續審查可涉及並行工作。<sup><a href="#fn3">3</a><a href="#fn6">6</a><a href="#fn9">9</a><a href="#fn10">10</a><a href="#fn11">11</a></sup></p>
+  <div class="four">
+    <h2>先看結論</h2>
+    <dl>
+      <dt>之前已經知道的</dt><dd>2025年已公布核管法修正、發布換照子法；核三再運轉計畫在2026/9/24核定。<sup><a href="#fn4">4</a><a href="#fn6">6</a><a href="#fn10">10</a></sup></dd>
+      <dt>這次新增的</dt><dd>12/11（週五）是龔明鑫受訪重申12/10（週四）院會草案與兩廠進度；本文未取得當天新核准原件，受訪核電內容列媒體轉述、C級。<sup><a href="#fn1">1</a><a href="#fn20">20</a></sup></dd>
+      <dt>還沒定的</dt><dd>2項院版草案的立院階段尚未確認，兩廠換照及重啟日也未有本文可核實的定案原件；計畫核定不等於已獲運轉許可。<sup><a href="#fn1">1</a><a href="#fn6">6</a><a href="#fn10">10</a></sup></dd>
+      <dt>下一個驗證點</dt><dd>核二看乾貯正式執照或有效送件公告；核三看台電預估2027年第2季的第一階段結果報告及收件資料，這個時點不是重啟日。<sup><a href="#fn3">3</a><a href="#fn12">12</a><a href="#fn21">21</a></sup></dd>
+    </dl>
+  </div>
+  <nav class="jump" aria-label="重點導覽"><a href="#s1">看草案與換照差在哪 ↓</a><a href="#s3">看四機組、燃料與日期 ↓</a><a href="#s6">看下一份關鍵文件 ↓</a></nav>
+  <nav class="toc" aria-label="章節導覽"><a href="#s1">原文寫了什麼</a><a href="#s2">標題與原文</a><a href="#s3">規模與時間線</a><a href="#s4">各方說法</a><a href="#s5">對台灣的影響</a><a href="#s6">接下來看什麼</a></nav>
+  <details class="legend-pop"><summary>ⓘ 來源等級說明</summary><ul>
+    <li><span class="lv lvA">A</span>當事機關或台電原文，代表可核對出處；計畫中的預估仍須另看。</li>
+    <li><span class="lv lvB">B</span>2個以上獨立來源一致；本文沒有採用此級註腳。</li>
+    <li><span class="lv lvC">C</span>單一媒體報導，受訪轉述保留這個等級。</li>
+    <li><span class="lv lvU">單方說法</span>當事人的主張或預測；本文在台電預估時程旁加註。</li>
+    <li><span class="rj">研究者推算</span>本文依原件數字計算的比例、差額或來源分布。</li>
+  </ul></details>
+</header>
+
+<section id="s1">
+  <h2 class="sec">原文寫了什麼：草案改政策目標，機組仍須走安全與換照程序</h2>
+  <p class="take">12/10院會通過的是2項法律修正草案，仍待立法院審議；屆期後申請換照的法律與子法，早在2025年就已公布、發布。<sup><a href="#fn1">1</a><a href="#fn4">4</a><a href="#fn6">6</a></sup>核三通過的是恢復機組狀態的規劃，還須執行、交結果及安全文件，經核定並換照後，才可裝填燃料、繼續運轉。<sup><a href="#fn6">6</a><a href="#fn10">10</a></sup></p>
+  <div class="g3">
+    <div class="card gc gok"><h3>院會已通過草案</h3><ul><li>《環境基本法》第23條擬改為能源多元化、提升效率與淨零目標，並增列核安、核廢處理、民眾理解共識條件。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></li><li>《氣候變遷因應法》第2、5、8條擬調整能源政策文字、再生能源計畫及機關名稱；尚非修正法律生效。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></li></ul></div>
+    <div class="card gc g232"><h3>既有制度已可申請</h3><ul><li>現行《核子反應器設施管制法》（下稱核管法）第6條，允許執照屆期後申請換照。<sup><a href="#fn5">5</a></sup></li><li>須確認無安全顧慮並審核同意；換發執照自生效日起最長20年，不是自動延長20年。<sup><a href="#fn5">5</a></sup></li></ul></div>
+    <div class="card gc g232"><h3>安全與環境要求仍在</h3><ul><li>執行結果還須併同老化、輻射、耐震等文件審查，計畫通過不代表機組已通過所有安全要求。<sup><a href="#fn9">9</a></sup></li><li>是否需環評，由台電洽環境部確認；確認結果須在核安會作出審查結論前提出。<sup><a href="#fn9">9</a></sup></li></ul></div>
+  </div>
+  <p class="note">12/11（週五）上午沙崙動土活動有總統府紀錄；龔明鑫談核電的內容，本文取得的是媒體受訪記錄，未取得官方逐字稿，因此不能把活動原件當成核電發言的直接證據。<span class="lv lvC">C 受訪轉述</span><sup><a href="#fn18">18</a><a href="#fn20">20</a></sup></p>
+  <details class="oq"><summary>原文：行政院12/10院會新聞稿，正文首段</summary><q>行政院會今（10）日通過環境部擬具之「環境基本法」第23條修正草案及「氣候變遷因應法」第2條、第5條、第8條修正草案，將函請立法院審議。</q><sup><a href="#fn1">1</a></sup></details>
+
+  <h3 class="subh">法律、子法、導則：5項文件分屬不同層級</h3>
+  <div class="tbl-wrap"><table class="ctbl"><caption>法規層級與可確認進度</caption><thead><tr><th scope="col">法規／條文</th><th scope="col">目前走到哪</th><th scope="col">層級與日期</th><th scope="col">改了什麼、界線在哪</th></tr></thead><tbody>
+    <tr><th scope="row">環境基本法<br>第23條</th><td>院會通過，待立院審議。<sup><a href="#fn1">1</a></sup></td><td>法律修正草案<br>2026/12/10</td><td>擬將非核家園目標改為淨零方向，增訂核安、核廢及民眾共識條件；不是個案許可。<sup><a href="#fn2">2</a></sup></td></tr>
+    <tr><th scope="row">氣候變遷因應法<br>第2、5、8條</th><td>院會通過，待立院審議。<sup><a href="#fn1">1</a></sup></td><td>法律修正草案<br>2026/12/10</td><td>第5條擬改淨零目標與再生能源中長期計畫；第2、8條配合機關名稱調整。<sup><a href="#fn2">2</a></sup></td></tr>
+    <tr><th scope="row">核管法<br>第6條</th><td>已修正公布，現行法可依法申請。<sup><a href="#fn4">4</a><a href="#fn5">5</a></sup></td><td>法律<br>2025/5/23公布</td><td>容許屆期後申請，安全審查及換照同意仍為必要條件。<sup><a href="#fn5">5</a></sup></td></tr>
+    <tr><th scope="row">核子反應器設施運轉執照申請審核辦法<br>第16、16之1、16之2條</th><td>已發布施行。<sup><a href="#fn6">6</a></sup></td><td>法規命令（子法）<br>2025/10/8修正發布</td><td>刪除原本屆滿前5至15年的申請期限文字，增訂屆期後的計畫、文件與結果報告程序。<sup><a href="#fn6">6</a><a href="#fn7">7</a></sup></td></tr>
+    <tr><th scope="row">核子反應器設施再運轉計畫執行結果報告審查導則</th><td>已訂定並即日生效。<sup><a href="#fn8">8</a></sup></td><td>技術審查導則<br>2026/10/21</td><td>審查工作及改善結果、品質查證與稽查；導則生效不代表任何機組換照。<sup><a href="#fn8">8</a></sup></td></tr>
+  </tbody></table></div>
+  <p class="note">院版草案的立院收文、案號、付委與排審日期，本文尚未確認；其他提案版本的進度不能代替這2項院版草案。院會原文明確留下的程序是「將函請立法院審議」。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></p>
+
+  <h3 class="subh">申請、計畫核定、換照各代表什麼？</h3>
+  <p class="note">下表依規定歸納為6類工作，方便辨認文件；部分工作可並行，並非官方固定「六關」，也不能換算完成率。<sup><a href="#fn6">6</a><a href="#fn9">9</a></sup></p>
+  <div class="tbl-wrap"><table class="ctbl"><caption>工作分類與核准範圍對照</caption><thead><tr><th scope="col">工作分類</th><th scope="col">目前可確認的進度</th><th scope="col">這一步還不代表什麼</th></tr></thead><tbody>
+    <tr><th scope="row">申請與程序審查</th><td>核三3/27提送；核二本文未取得有效送件或受理公告。<sup><a href="#fn11">11</a><a href="#fn21">21</a></sup></td><td>送件不等於受理或實質核准；需要補正時，逾期未補或不符規定，機關不受理。<sup><a href="#fn6">6</a></sup></td></tr>
+    <tr><th scope="row">再運轉計畫審查</th><td>核三9/24核定，確認現階段恢復作業規劃符合要求。<sup><a href="#fn10">10</a></sup></td><td>計畫核定不等於各項工作已完成，更不是機組執照。<sup><a href="#fn6">6</a><a href="#fn10">10</a></sup></td></tr>
+    <tr><th scope="row">設備、人員、文件恢復及自主安檢</th><td>核三12/10仍在執行；核二先處理乾貯正式執照與燃料移出等反應爐安檢條件。<sup><a href="#fn3">3</a><a href="#fn17">17</a></sup></td><td>業者完成工作，仍須提出可供審查的結果；現場視察不能取代整體審查。<sup><a href="#fn6">6</a><a href="#fn9">9</a></sup></td></tr>
+    <tr><th scope="row">執行結果與安全文件審核</th><td>核三第一階段報告計畫預估2027 Q2提送，第二階段未定。<sup><a href="#fn12">12</a></sup></td><td>結果報告與老化、輻射、耐震等安全評估各有審查要求；第一階段提送不等於整體核定。<sup><a href="#fn9">9</a><a href="#fn12">12</a></sup></td></tr>
+    <tr><th scope="row">環境法令與經營能力等要求</th><td>須符合環保、生態與技術、管理、財務等法定條件；環評必要性須洽環境部確認。<sup><a href="#fn5">5</a><a href="#fn9">9</a></sup></td><td>不能由業者或本文先宣告免環評，政策草案也不能取代確認結果。<sup><a href="#fn2">2</a><a href="#fn9">9</a></sup></td></tr>
+    <tr><th scope="row">同意換照及後續裝填</th><td>本文未取得兩廠新換照核發原件；依法須核定結果與相關文件並換照，才可裝填、繼續運轉。<sup><a href="#fn6">6</a><a href="#fn9">9</a></sup></td><td>乾貯設施執照不等於機組運轉執照，不能相互替代。<sup><a href="#fn3">3</a><a href="#fn6">6</a></sup></td></tr>
+  </tbody></table></div>
+  <details class="oq"><summary>原文：申請審核辦法第16之2條第2項，換照與裝填條件</summary><q>再運轉計畫執行完成，經營者應提出執行結果報告，經主管機關併同前條第一項申請檢附之文件予以核定，並換發運轉執照後，始得裝填核子燃料，繼續運轉。</q><sup><a href="#fn6">6</a></sup></details>
+  <details class="oq"><summary>原文：核安會問答8，第2段，執行結果通過的界線</summary><q>核安會審查通過再運轉計畫執行結果報告，僅確認台電公司依核定計畫完成相關作業，並將機組恢復到運轉期間可營運狀態。</q><sup><a href="#fn9">9</a></sup></details>
+  <details class="gloss-pop"><summary>名詞速查</summary><dl>
+    <dt>乾貯（乾式貯存）</dt><dd>用過燃料先在水池冷卻，再移至乾式設施繼續貯存；屬中期管理，與最終處置不同。<sup><a href="#fn14">14</a></sup></dd>
+    <dt>再運轉計畫</dt><dd>交代如何把屆期機組的人員、設備及運轉文件恢復到可營運狀態的規劃。<sup><a href="#fn9">9</a></sup></dd>
+    <dt>執行結果報告</dt><dd>交代依核定計畫做了什麼、改善了什麼，以及品質查證、稽查結果。<sup><a href="#fn6">6</a></sup></dd>
+    <dt>安全文件</dt><dd>本文用來統稱老化評估、輻射議題查核、耐震等換照應備文件，須證明繼續運轉期間的安全。<sup><a href="#fn9">9</a></sup></dd>
+    <dt>換照</dt><dd>主管機關審核同意換發機組運轉執照；它與收件、計畫核定各有不同法律意義。<sup><a href="#fn5">5</a><a href="#fn6">6</a></sup></dd>
+  </dl></details>
+</section>
+
+<section id="s2">
+  <h2 class="sec">標題與原文差在哪：少了「草案」或文件名稱，進度就會讀錯</h2>
+  <p class="take">12/11（週五）的報導談到前一天院會與既有核電作業；應分開看12/10（週四）的草案、9/24的計畫核定，以及12/10官方更新的兩廠現況。<sup><a href="#fn1">1</a><a href="#fn3">3</a><a href="#fn10">10</a><a href="#fn19">19</a></sup></p>
+  <div class="vs">
+    <div class="vr"><div class="h">政院「已修法」<small>鉅亨12/11標題短引，C級<sup><a href="#fn19">19</a></sup></small></div><div class="o"><b>原文：通過修正草案，待立院。</b>行政院首段就寫將函請立法院審議；不能由院會通過直接推成修正法律已生效。<sup><a href="#fn1">1</a></sup></div></div>
+    <div class="vr"><div class="h">再運轉「計畫通過」<small>鉅亨12/11內文重點，C級<sup><a href="#fn19">19</a></sup></small></div><div class="o"><b>原文：核三9/24核定的是計畫。</b>核安會仍要求依計畫辦理後續工作、送執行結果及安檢報告；換照是另一個核准層次。<sup><a href="#fn6">6</a><a href="#fn10">10</a></sup></div></div>
+    <div class="vr"><div class="h">核二乾貯「趕工興建」<small>鉅亨12/11內文短引，C級<sup><a href="#fn19">19</a></sup></small></div><div class="o"><b>12/10官方：已完成試運轉，待正式執照。</b>核安會9月檢查報告也記載8月底各項工程已完成施作、9/3同意熱測試；本文採具日期的官方進度，保留報導與原件的落差。<sup><a href="#fn3">3</a><a href="#fn15">15</a></sup></div></div>
+    <div class="vr"><div class="h">核二「年底前送計畫」<small>太報12/9、壹蘋12/11轉述官員目標，C級<sup><a href="#fn20">20</a><a href="#fn21">21</a></sup></small></div><div class="o"><b>目標尚需送件文件驗證。</b>本文未取得可用送件函或受理公告，不能改寫為已提送、已受理，也不能當成法定期限。</div></div>
+  </div>
+  <p class="note">核電受訪逐字稿缺口，與沙崙活動本身有官方紀錄，是兩件事；當天未取得新的核准原件，也不等於可以斷言當天絕無其他行政作業。<sup><a href="#fn18">18</a><a href="#fn20">20</a></sup></p>
+</section>
+
+<section id="s3">
+  <h2 class="sec">規模與時間線：四機組的燃料條件不同，沒有共同的重啟倒數</h2>
+  <p class="take">核二與核三的4部機組原執照均已屆期、進入除役期間；這個法律狀態不能直接讀成設備全部拆除。<sup><a href="#fn12">12</a><a href="#fn13">13</a></sup>核二仍涉及乾貯正式執照及爐心燃料移出，核三則依已核定計畫進行安檢與恢復準備。<sup><a href="#fn3">3</a></sup></p>
+
+  <h3 class="subh">先看四機組：執照屆期日與當前工作位置</h3>
+  <div class="cl" role="img" aria-label="四機組對照：核二1號機原執照2021年12月27日屆期，2號機2023年3月14日屆期，12月10日全廠乾貯完成試運轉待正式執照；核三1號機2024年7月27日屆期，2號機2025年5月17日屆期，2026年9月24日計畫核定，12月10日安檢準備中">
+    <div class="card cc"><div class="top"><b>核二1號機</b><span class="chip mid">燃料前置作業</span></div><p>原執照屆期：2021/12/27<br>12/10：同廠乾貯試運轉完成、待正式執照</p></div>
+    <div class="card cc"><div class="top"><b>核二2號機</b><span class="chip mid">燃料前置作業</span></div><p>原執照屆期：2023/3/14<br>共用同廠室外乾貯，非另一個乾貯案</p></div>
+    <div class="card cc"><div class="top"><b>核三1號機</b><span class="chip mid">安檢及準備中</span></div><p>原執照屆期：2024/7/27<br>9/24：再運轉計畫核定</p></div>
+    <div class="card cc"><div class="top"><b>核三2號機</b><span class="chip mid">安檢及準備中</span></div><p>原執照屆期：2025/5/17<br>12/10：仍依計畫執行作業</p></div>
+  </div>
+  <p class="note">日期為原執照屆期日，不是拆除完成日或已取得除役許可的證明；最新工作位置採12/10經濟部說明。各機組燃料資料的時點另列於下表。<sup><a href="#fn3">3</a><a href="#fn12">12</a><a href="#fn13">13</a></sup></p>
+  <div class="tbl-wrap"><table class="ctbl"><caption>核二：燃料數是2025年7月底歷史基準</caption><thead><tr><th scope="col">機組</th><th scope="col">燃料與時點</th><th scope="col">執照與除役狀態</th><th scope="col">乾貯及尚待確認</th></tr></thead><tbody>
+    <tr><th scope="row">核二1號機</th><td>2025年7月底：爐心624束、池中4,808束；燃料池容量4,838束。非12/12盤點。<sup><a href="#fn14">14</a></sup></td><td>2021/12/27屆期，次日進入除役期間；2026年12月仍有除役定期視察報告。<sup><a href="#fn13">13</a></sup></td><td>12/10乾貯已完成試運轉、待正式執照；最新移出束數與有效受理公告未取得。<sup><a href="#fn3">3</a><a href="#fn21">21</a></sup></td></tr>
+    <tr><th scope="row">核二2號機</th><td>2025年7月底：爐心624束、池中4,812束；燃料池容量4,838束。非最新盤點。<sup><a href="#fn14">14</a></sup></td><td>2023/3/14屆期，次日進入除役期間；同受除役準備安全查核。<sup><a href="#fn13">13</a></sup></td><td>共用同廠室外乾貯；最新爐心移出／淨空及機組換照申請進度仍待文件。<sup><a href="#fn3">3</a><a href="#fn20">20</a></sup></td></tr>
+  </tbody></table></div>
+  <p class="note">熱測試包含實際用過燃料裝載作業；「做過熱測試」「取得乾貯正式執照」「爐心已淨空」因此須各自核對，不能相互代換。<sup><a href="#fn3">3</a><a href="#fn15">15</a></sup></p>
+  <div class="tbl-wrap"><table class="ctbl"><caption>核三：燃料及乾貯描述採2026年8月公開版計畫</caption><thead><tr><th scope="col">機組</th><th scope="col">燃料與時點</th><th scope="col">執照與除役狀態</th><th scope="col">進度及尚待確認</th></tr></thead><tbody>
+    <tr><th scope="row">核三1號機</th><td>用過燃料已全數退出爐心，池中1,879束；同版計畫記載尚無乾貯設施、仍在規劃。<sup><a href="#fn12">12</a></sup></td><td>2024/7/27屆期後進入除役期間，計畫安排設備恢復作業。<sup><a href="#fn12">12</a></sup></td><td>9/24計畫核定、12/10安檢及準備中；結果、安全及環境文件與換照仍須確認。<sup><a href="#fn3">3</a><a href="#fn6">6</a><a href="#fn9">9</a><a href="#fn10">10</a></sup></td></tr>
+    <tr><th scope="row">核三2號機</th><td>用過燃料已全數退出爐心，池中1,906束；乾貯規劃同採2026年8月版本，非12/12工程盤點。<sup><a href="#fn12">12</a></sup></td><td>2025/5/17屆期後進入除役期間，計畫安排設備恢復作業。<sup><a href="#fn12">12</a></sup></td><td>同依核定計畫執行；第一階段報告預計提送不等於兩機組已可運轉。<sup><a href="#fn3">3</a><a href="#fn6">6</a><a href="#fn12">12</a></sup></td></tr>
+  </tbody></table></div>
+
+  <h3 class="subh">核三燃料池：同以每池2,160束設計容量作比較</h3>
+  <div class="card band" role="img" aria-label="2026年8月公開版核三計畫：1號機燃料池設計容量2160束，已存1879束，占86.99%，算術差額281束，占13.01%；2號機容量2160束，已存1906束，占88.24%，差額254束，占11.76%；差額不是核准可使用容量">
+    <div class="rowlab">1號機｜已存1,879束（86.99%）｜算術差額281束</div>
+    <div class="track"><div class="seg" style="width:86.99%;background:var(--b-oth)"></div><div class="seg no" style="width:13.01%"></div></div>
+    <div class="ticks"><span style="left:0%">0</span><span style="left:86.99%">1,879</span><span class="low" style="left:100%">2,160束</span></div>
+    <div class="rowlab">2號機｜已存1,906束（88.24%）｜算術差額254束</div>
+    <div class="track"><div class="seg" style="width:88.24%;background:var(--b-oth)"></div><div class="seg no" style="width:11.76%"></div></div>
+    <div class="ticks"><span style="left:0%">0</span><span style="left:88.24%">1,906</span><span class="low" style="left:100%">2,160束</span></div>
+    <div class="keyl"><span><i style="background:var(--b-oth)"></i>灰色實心：該版計畫列示的已存束數</span><span><i style="background:var(--soft)"></i>斜線：設計容量減存量的算術差額，非核准可使用容量</span></div>
+  </div>
+  <p class="note">數值出自2026年8月公開版計畫第13頁；比例為1,879÷2,160與1,906÷2,160，差額為2,160減去各池存量，百分比四捨五入至小數點後2位。圖不是12/12即時盤點，也不代表可直接再裝填多少新燃料。<span class="rj">研究者推算</span><sup><a href="#fn12">12</a></sup></p>
+  <div class="tbl-wrap"><table class="ptbl"><caption>燃料池完整數字與計算結果（單位：束）</caption><thead><tr><th scope="col">燃料池</th><th scope="col">已存／設計容量</th><th scope="col">已存比例</th><th scope="col">算術差額／比例</th></tr></thead><tbody>
+    <tr><th scope="row">核三1號機</th><td class="num">1,879／2,160</td><td class="num">86.99%</td><td class="num">281／13.01%</td></tr>
+    <tr><th scope="row">核三2號機</th><td class="num">1,906／2,160</td><td class="num">88.24%</td><td class="num">254／11.76%</td></tr>
+  </tbody></table></div>
+  <p class="note">表中比例及差額均為本文計算；已存量與設計容量取自同一版計畫，不能與核二不同時點的數字合成「可用燃料空間」。<span class="rj">研究者推算</span><sup><a href="#fn12">12</a><a href="#fn14">14</a></sup></p>
+
+  <h3 class="subh">法律與個案雙線時間線：實心是已發生，虛線是預估或未定</h3>
+  <ol class="tl" role="img" aria-label="法律與個案日期線：核二執照2021年12月27日、2023年3月14日屆期；核三2024年7月27日、2025年5月17日屆期。法律2025年5月23日公布，10月8日子法發布；11月27日現況評估核定。核三2026年3月27日送件；核二9月3日同意熱測試；核三9月24日計畫核定；10月21日結果審查導則生效；核三11月9至13日、核二11月16至20日視察；12月10日院會草案及18時10分兩廠現況，12月11日受訪；核二年底送件僅媒體轉述目標，核三2027年第2季報告僅台電預估，第二階段、安全審核及換照日期未定">
+    <li class="tw"><div class="d">2021/12/27</div><div class="e"><b>核二｜</b>1號機原執照屆期，次日進入除役期間。<sup><a href="#fn13">13</a></sup></div></li>
+    <li class="tw"><div class="d">2023/3/14</div><div class="e"><b>核二｜</b>2號機原執照屆期，次日進入除役期間。<sup><a href="#fn13">13</a></sup></div></li>
+    <li class="tw"><div class="d">2024/7/27</div><div class="e"><b>核三｜</b>1號機原執照屆期，隨後進入除役期間。<sup><a href="#fn12">12</a></sup></div></li>
+    <li class="tw"><div class="d">2025/5/17</div><div class="e"><b>核三｜</b>2號機原執照屆期，隨後進入除役期間。<sup><a href="#fn12">12</a></sup></div></li>
+    <li class="us"><div class="d">2025/5/23</div><div class="e"><b>法律｜</b>核管法第6條修正公布，屆期後可依法申請換照。<sup><a href="#fn4">4</a><a href="#fn5">5</a></sup></div></li>
+    <li class="us"><div class="d">2025/10/8</div><div class="e"><b>法律｜</b>申請審核辦法修正發布施行，規定計畫及結果報告等程序。<sup><a href="#fn6">6</a></sup></div></li>
+    <li class="tw"><div class="d">2025/11/27</div><div class="e"><b>核二／核三｜</b>經濟部核定現況評估報告，11/28公開說明；可行性評估與核安會安全核准不同。<sup><a href="#fn17">17</a></sup></div></li>
+    <li class="tw"><div class="d">2026/3/27<small>13:00新聞稿</small></div><div class="e"><b>核三｜</b>台電公告當天提送再運轉計畫；13:00是發布時間，非送件精確時分。<sup><a href="#fn11">11</a></sup></div></li>
+    <li class="tw"><div class="d">2026/9/3</div><div class="e"><b>核二｜</b>核安會完成乾貯整體功能驗證報告審查，同意熱測試。<sup><a href="#fn15">15</a></sup></div></li>
+    <li class="tw"><div class="d">2026/9/24</div><div class="e"><b>核三｜</b>再運轉計畫核定，後續仍須執行及送結果。<sup><a href="#fn10">10</a></sup></div></li>
+    <li class="us"><div class="d">2026/10/21</div><div class="e"><b>法律｜</b>執行結果報告審查導則訂定生效，屬技術審查依據。<sup><a href="#fn8">8</a></sup></div></li>
+    <li class="tw"><div class="d">2026/11/9～13</div><div class="e"><b>核三｜</b>執行第4季再運轉計畫定期視察暨核安總體檢視察。<sup><a href="#fn16">16</a></sup></div></li>
+    <li class="tw"><div class="d">2026/11/16～20</div><div class="e"><b>核二｜</b>除役定期視察；柴油發電機相關發現須改善追蹤，並非重啟核准。<sup><a href="#fn13">13</a></sup></div></li>
+    <li class="us big"><div class="d">2026/12/10<small>週四</small></div><div class="e"><b>法律｜</b>院會通過2項法律修正草案，待立院審議。<sup><a href="#fn1">1</a></sup></div></li>
+    <li class="tw"><div class="d">2026/12/10<small>18:10</small></div><div class="e"><b>核二／核三｜</b>經濟部更新乾貯試運轉完成待正式執照，以及核三安檢準備中的現況。<sup><a href="#fn3">3</a></sup></div></li>
+    <li class="tw big"><div class="d">2026/12/11<small>週五上午</small></div><div class="e"><b>法律／核二／核三｜</b>沙崙活動有官方紀錄；核電受訪內容由媒體記錄，11:34、11:38刊出。<span class="lv lvC">C 受訪轉述</span><sup><a href="#fn18">18</a><a href="#fn19">19</a><a href="#fn20">20</a></sup></div></li>
+    <li class="fut"><div class="d">2026年底<small>僅媒體轉述目標</small></div><div class="e"><b>核二｜</b>官員爭取提出再運轉計畫，非已排定期限。<span class="lv lvC">C</span><sup><a href="#fn20">20</a><a href="#fn21">21</a></sup></div></li>
+    <li class="fut"><div class="d">2027 Q2<small>台電計畫預估</small></div><div class="e"><b>核三｜</b>第一階段執行結果報告預計提送；不是完整結果已核定或發電日。<span class="lv lvU">單方說法</span><sup><a href="#fn12">12</a></sup></div></li>
+    <li class="fut"><div class="d">日期未定</div><div class="e"><b>核三｜</b>第二階段結果依安檢進度擇時提報，包含換照後特定條件工項的管制清單。<sup><a href="#fn12">12</a></sup></div></li>
+    <li class="fut"><div class="d">日期未定</div><div class="e"><b>核二／核三｜</b>安全文件審核、環境要求、換照與後續裝填運轉，須依個案條件辦理。<sup><a href="#fn6">6</a><a href="#fn9">9</a></sup></div></li>
+  </ol>
+  <p class="note">藍點為法律及規範，橘點為個案作業；未來項目以虛線點標示。日期依文件排序，間距不按工期比例，也不由已經過的月份推算剩餘時間。<sup><a href="#fn6">6</a><a href="#fn9">9</a><a href="#fn12">12</a></sup></p>
+
+  <h3 class="subh">3種時間口徑，不能接成發電期限</h3>
+  <div class="tbl-wrap"><table class="ctbl"><caption>工期、提送規劃與媒體目標對照</caption><thead><tr><th scope="col">時間說法</th><th scope="col">實際指的是</th><th scope="col">完成後還要什麼</th></tr></thead><tbody>
+    <tr><th scope="row">18～24個月</th><td>台電3/27對核三自主安檢的工期估計；未有一致可靠的起算完成日，不自行加日曆。<span class="lv lvU">單方說法</span><sup><a href="#fn11">11</a></sup></td><td>安檢報告仍須送核安會審查，實際期程取決於機組、更新工作、文件與回覆狀況。<sup><a href="#fn9">9</a><a href="#fn11">11</a></sup></td></tr>
+    <tr><th scope="row">2027年第2季</th><td>台電公開計畫第30頁預估的第一階段結果報告提送時間；第二階段依安檢進度擇時。<span class="lv lvU">單方說法</span><sup><a href="#fn12">12</a></sup></td><td>仍有第二階段及安全文件審查；計畫另列換照後具特定溫度、壓力條件才可執行的工項，不是到此即全部完成。<sup><a href="#fn9">9</a><a href="#fn12">12</a></sup></td></tr>
+    <tr><th scope="row">核二2026年底送件</th><td>媒體轉述官員爭取的目標，原始詢答或受訪逐字稿未取得；非排定期限。<span class="lv lvC">C</span><sup><a href="#fn20">20</a><a href="#fn21">21</a></sup></td><td>須先以可讀送件函、程序審查或受理公告確認階段；即使送件，也還有個案審查。<sup><a href="#fn6">6</a></sup></td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="s4">
+  <h2 class="sec">各方說法：政策機關、管制機關與台電談的是不同責任</h2>
+  <p class="take">行政院提出政策文字，經濟部說明能源規劃與作業現況，核安會判斷安全及換照要求，台電提出執行計畫與工期估計；這些文件不能互相代替。<sup><a href="#fn1">1</a><a href="#fn3">3</a><a href="#fn9">9</a><a href="#fn11">11</a></sup></p>
+  <div class="cl">
+    <div class="card cc"><div class="top"><b>行政院｜提案機關</b><span class="lv lvA">A</span></div><p>12/10說明草案將能源政策目標調整為淨零方向，並將核能安全、核廢妥善處理及民眾理解共識列入擬修條文。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></p><p class="chk">核對：院會通過草案可確認，立院審議完成及法律生效尚不能據此確認。<sup><a href="#fn1">1</a></sup></p></div>
+    <div class="card cc"><div class="top"><b>經濟部｜能源政策主管機關</b><span class="lv lvA">A</span></div><p>12/10說核三自主安檢及再運轉準備中；核二乾貯完成試運轉，待正式執照，再依規定運貯及移出燃料。<sup><a href="#fn3">3</a></sup></p><p class="chk">核對：這是兩廠作業現況；經濟部另寫待核安結果明確後，才將核電納入供需規劃滾動檢討。<sup><a href="#fn3">3</a></sup></p></div>
+    <div class="card cc"><div class="top"><b>核安會｜核安管制機關</b><span class="lv lvA">A</span></div><p>9/24只核定核三再運轉計畫；結果、安全評估與現場查證仍須辦理，實際期程依個案條件決定。<sup><a href="#fn9">9</a><a href="#fn10">10</a></sup></p><p class="chk">核對：11月的定期視察證明管制作業持續進行，不能代替完整安檢結果或換照。<sup><a href="#fn6">6</a><a href="#fn16">16</a></sup></p></div>
+    <div class="card cc"><div class="top"><b>台電｜經營者</b><span class="lv lvA">A 原文</span><span class="lv lvU">工期屬單方說法</span></div><p>3/27估自主安檢18～24個月；2026年8月公開計畫列第一階段報告預計2027 Q2提送、第二階段未定。<sup><a href="#fn11">11</a><a href="#fn12">12</a></sup></p><p class="chk">核對：原文可確認規劃內容，不能保證工期已達成；計畫也保留依現場檢修及資源調度彈性調整。<sup><a href="#fn12">12</a></sup></p></div>
+  </div>
+  <p class="note"><b>龔明鑫12/11受訪另列C級：</b>壹蘋記錄其談到院會及兩廠核電進度，本文未取得官方逐字稿，僅作媒體轉述；活動紀錄及已確認背景分別回到總統府、行政院與經濟部原文核對。<span class="lv lvC">C</span><sup><a href="#fn1">1</a><a href="#fn3">3</a><a href="#fn18">18</a><a href="#fn20">20</a></sup></p>
+</section>
+
+<section id="s5">
+  <h2 class="sec">對台灣的影響：政策方向改寫，供需規劃仍等核安結果</h2>
+  <p class="take">本次可確認的是政策草案與既有作業進度；經濟部把核電納入電力供需規劃的條件，放在核安審查結果明確之後。<sup><a href="#fn1">1</a><a href="#fn3">3</a></sup>因此，這次院會通過草案本身，尚不足以認列新增多少可用電力。<sup><a href="#fn3">3</a><a href="#fn6">6</a></sup></p>
+  <div class="cl">
+    <div class="card cc"><div class="top"><b>政策目標｜看最後通過條文</b></div><p>草案將非核家園文字調整為淨零方向，同時擬明列核安、核廢與民眾共識條件；實際法律內容仍須看立院審議及公布版本。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></p></div>
+    <div class="card cc"><div class="top"><b>核安程序｜看結果與安全證據</b></div><p>恢復人員、設備及運轉文件，與證明繼續運轉期間安全，分別有文件及審查要求；機組不會因政策目標改寫而自動取得運轉資格。<sup><a href="#fn6">6</a><a href="#fn9">9</a></sup></p></div>
+    <div class="card cc"><div class="top"><b>用過燃料｜中期貯存與最終處置分開看</b></div><p>核二的乾貯及爐心燃料移出牽涉反應爐相關安檢條件；中期乾貯也不等於最終處置完成。<sup><a href="#fn14">14</a><a href="#fn17">17</a></sup>經濟部僅說已成立最終處置選址專案辦公室、蒐集法規及比對提案，不能據此認定場址已確定。<sup><a href="#fn3">3</a></sup></p></div>
+    <div class="card cc"><div class="top"><b>供需規劃｜看滾動檢討何時納入</b></div><p>經濟部仍以能源多元化與效率提升推動低碳轉型，核電配比待核安結果明確後檢討；原件沒有給出本次程序對電價、成本或個別產業效益的可驗證改變，本文不作量化。<sup><a href="#fn3">3</a></sup></p></div>
+  </div>
+</section>
+
+<section id="s6">
+  <h2 class="sec">接下來看什麼：先等能證明階段改變的文件</h2>
+  <p class="take">有明確季度的，是台電預估2027年第2季提送核三第一階段報告；核二年底送件只有媒體轉述目標。<sup><a href="#fn12">12</a><a href="#fn20">20</a><a href="#fn21">21</a></sup>其餘核准日期未定，應以收件、審查及正式許可文件更新判斷。<sup><a href="#fn6">6</a><a href="#fn9">9</a></sup></p>
+  <div class="nx">
+    <div class="nr"><div class="d u">日期未定</div><div class="t"><b>院版草案的立院議案、委員會報告、三讀條文與總統公布。</b>取得院版收文、付委或表決原件，才能更新法律階段，不能把委員版進度移接過來。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></div></div>
+    <div class="nr"><div class="d u">2026年底<br>僅媒體轉述目標</div><div class="t"><b>核二再運轉計畫送件函、程序審查或受理公告。</b>文件須可讀並有明確日期、函號，才改寫已送件或已受理；這不是排定期限。<span class="lv lvC">C</span><sup><a href="#fn20">20</a><a href="#fn21">21</a></sup></div></div>
+    <div class="nr"><div class="d u">日期未定</div><div class="t"><b>核二乾貯正式運轉執照，以及各機組燃料移出、爐心淨空紀錄。</b>有正式核照及可核對的移出紀錄，才能更新「待執照」與反應爐相關安檢前置條件。<sup><a href="#fn3">3</a><a href="#fn17">17</a></sup></div></div>
+    <div class="nr"><div class="d">2027 Q2<br>台電計畫預估</div><div class="t"><b>核三第一階段執行結果報告與核安會收件資料。</b>報告及收件日出現，才能改寫第一階段已提送；仍不能改成整體結果已核定。<span class="lv lvU">單方說法</span><sup><a href="#fn12">12</a></sup></div></div>
+    <div class="nr"><div class="d u">日期未定</div><div class="t"><b>核三第二階段結果、老化／輻射／耐震等安全文件及審查報告。</b>看文件是否齊備、改善與現場查證結果，再更新審查狀態；換照後特定條件工項也須持續列管。<sup><a href="#fn9">9</a><a href="#fn12">12</a></sup></div></div>
+    <div class="nr"><div class="d u">審查結論前<br>日期未定</div><div class="t"><b>環境部確認環評必要性的結果及環境法令符合性文件。</b>取得確認原件，才能判斷需要哪些環境程序，不能先認定免環評。<sup><a href="#fn9">9</a></sup></div></div>
+    <div class="nr"><div class="d u">核准日期未定</div><div class="t"><b>各機組換發運轉執照，以及後續裝填、再起動管制文件。</b>取得正式許可後，才能分別更新換照、裝填及運轉進度，不由安檢工期倒推。<sup><a href="#fn5">5</a><a href="#fn6">6</a><a href="#fn9">9</a></sup></div></div>
+  </div>
+  <div class="miss"><h3>這篇沒涵蓋的</h3><ul>
+    <li>未取得12/11核電受訪官方逐字稿、2項院版草案的立院收文與排審原件，以及兩廠新換照或重啟日期定案原件。</li>
+    <li>未取得核二乾貯正式執照核發原件、可用換照申請受理公告、最新燃料移出束數及各機組爐心淨空紀錄。</li>
+    <li>未取得2025年現況評估報告完整本及兩廠完整自主安檢結果報告，未進行老化、耐震、輻射與地震風險模型的獨立技術判讀。</li>
+    <li>本文不估重啟日期、機率、電價與成本效益、供電缺口，也未評估最終處置場址選擇。</li>
+  </ul></div>
+
+  <div class="related">
+    <h3>相關議題<small>這篇沒展開、值得再追的問題；之後做成解析會在這裡加連結</small></h3>
+    <ol>
+      <li><span class="rq">核二與核三的燃料池餘量，如何改變乾貯作業的先後順序？</span><span class="rw">補上兩廠安檢前置條件不同的數量依據。</span></li>
+      <li><span class="rq">核三再運轉計畫的分階段報告，各自留下哪些待驗證工項？</span><span class="rw">釐清部分報告完成與整體安全確認的距離。</span></li>
+      <li><span class="rq">核廢料中期貯存與最終處置，目前公開進度相差在哪裡？</span><span class="rw">補上乾貯完成仍不能代表最終處置完成的證據。</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="sources">
+  <h2 class="sec">來源與核對</h2>
+  <p class="trial"><b>這篇怎麼寫的：</b>本文把院會草案、現行法規、核安會個案文件及台電計畫分開核對，3段可展開原文依文字逐字比對，燃料比例另列算式。媒體只用於標題差異與受訪轉述；未取得的文件維持未知，預估時間不改寫成核准日期。</p>
+  <div class="card srcbar" role="img" aria-label="本文實際註腳21則：A級原文18則，占85.71%；C級媒體3則，占14.29%；B級及獨立列為單方說法的註腳均為0則；台電時程仍在內文標明業者預估">
+    <div class="track"><i class="a" style="width:85.71%">A 原文18</i><i class="c" style="width:14.29%">3</i></div>
+    <div class="keyl"><span><i style="background:var(--ok)"></i>A 當事機關及台電原文：18則</span><span><i style="background:var(--mid)"></i>C 媒體：3則</span></div>
+  </div>
+  <p class="note">分母是下列21則實際引用註腳；18÷21＝85.71%、3÷21＝14.29%。B及獨立列為單方說法的註腳均為0則；台電計畫及送件新聞稿屬A級原文，其中工期與提送時點仍在內文標「單方說法／業者預估」，A級不代表預估已達成。<span class="rj">研究者推算</span></p>
+  <div class="stats"><div class="stat"><b>21則</b><span>實際引用來源</span></div><div class="stat"><b>18 A／3 C</b><span>依文末註腳分級</span></div><div class="stat"><b>3／3段</b><span>可展開引文逐字核對</span></div><div class="stat"><b>0次</b><span>額外網路搜尋</span></div></div>
+  <div class="card fn"><ol>
+    <li id="fn1"><span class="lv lvA">A</span>行政院，〈政院通過「環境基本法」第23條及「氣候變遷因應法」第2條、第5條、第8條修正 穩健達成淨零轉型目標〉，2026-12-10；首段及修正要點。<a href="https://www.ey.gov.tw/Page/9277F759E41CCD91/edf71138-8084-44b0-b4f0-d78183a64505">院會新聞稿</a>。</li>
+    <li id="fn2"><span class="lv lvA">A</span>行政院第4033次會議，討論事項（一）及2項草案總說明、條文對照表，2026-12-10；PDF第1～2、4、6～10頁。<a href="https://www.ey.gov.tw/File/6A3C26E6052248ED?A=C">院會提案與草案全文</a>。</li>
+    <li id="fn3"><span class="lv lvA">A</span>經濟部能源署，〈經濟部支持核電三原則入法 將持續秉持能源多元化穩健推動低碳轉型〉，2026-12-10 18:10；兩廠現況、最終處置與供需規劃段落。<a href="https://www.moea.gov.tw/mns/Populace/news/News.aspx?kind=1&amp;menu_id=40&amp;news_id=124811">經濟部說明</a>。</li>
+    <li id="fn4"><span class="lv lvA">A</span>總統令，華總一義字第11400050431號，2025-05-23，修正公布核管法第6條。<a href="https://gazette.nat.gov.tw/EG_FileManager/eguploadpub/eg031096/ch09/type10/gov80/num60/Eg.htm">總統令原文</a>。</li>
+    <li id="fn5"><span class="lv lvA">A</span>全國法規資料庫，《核子反應器設施管制法》，2025-05-23修正；本文用第5、6條，2026-12-12核對。<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0160019">現行法律</a>。</li>
+    <li id="fn6"><span class="lv lvA">A</span>核安會，《核子反應器設施運轉執照申請審核辦法》，2025-10-08修正發布；第16、16之1、16之2、18、19、23條，2026-12-12核對。<a href="https://erss.nusc.gov.tw/law/LawContent.aspx?id=FL032670">現行辦法</a>。</li>
+    <li id="fn7"><span class="lv lvA">A</span>核安會，〈核子反應器設施運轉執照申請審核辦法部分條文修正總說明〉，配合2025-10-08修正；第1頁第2、3點。<a href="https://erss.nusc.gov.tw/law/Download.ashx?FileID=42356&amp;id=FL032670&amp;type=LAW">子法修正總說明</a>。</li>
+    <li id="fn8"><span class="lv lvA">A</span>核安會令，《核子反應器設施再運轉計畫執行結果報告審查導則》，2026-10-21訂定並即日生效；總則與各章審查要項。<a href="https://gazette.nat.gov.tw/egFront/eguploadpubWrapper?file=%2FEG_FileManager%2Feguploadpub%2Feg032195%2Fch07%2Ftype2%2Fgov61%2Fnum18%2FEg.htm&amp;metaid=169025">導則全文</a>。</li>
+    <li id="fn9"><span class="lv lvA">A</span>核安會，核電廠再運轉審查管制〈問答集〉，頁面標示2026-12-12更新；問答4～8、10，含實際期程、環評確認與換照要求。<a href="https://www.nusc.gov.tw/restart/faq">核安會問答</a>。</li>
+    <li id="fn10"><span class="lv lvA">A</span>核安會，〈核安會完成核三廠再運轉計畫審查作業，持續執行現場查證，確認台電公司依計畫執行〉，2026-09-24。<a href="https://www.nusc.gov.tw/newsdetail/headline/7675.html">計畫核定公告</a>。</li>
+    <li id="fn11"><span class="lv lvA">A</span>台電，〈核三廠再運轉計畫今送核安會審查 台電依法進行相關整備作業〉，刊於經濟部網站，2026-03-27 13:00；18～24個月屬台電預估。<a href="https://www.moea.gov.tw/mns/populace/news/News.aspx?kind=1&amp;menu_id=40&amp;news_id=122231">台電送件說明</a>。</li>
+    <li id="fn12"><span class="lv lvA">A</span>台電，《第三核能發電廠再運轉計畫（公開版）》，封面2026年8月，核安會公開；前言、第13、15、29～30頁（PDF第7、19、21、35～36頁）。燃料數綁定該版，時程為業者預估。<a href="https://www.nusc.gov.tw/share/file/regulation/FdiDgV~NHtPdAzDj87QhZA__.pdf?v=2026040509">公開版計畫</a>。</li>
+    <li id="fn13"><span class="lv lvA">A</span>核安會，《115年度第4季核二廠除役定期視察報告》，2026年12月；內文第1～5頁，視察2026-11-16～20。屬除役準備安全查核，非重啟核准。<a href="https://www.nusc.gov.tw/webpage/UploadFiles/report_file/20263420913401829.pdf">核二視察報告</a>。</li>
+    <li id="fn14"><span class="lv lvA">A</span>立法院預算中心，《核能安全委員會及所屬115年度單位預算評估報告》第6節，2025年10月；第（二）1點及表1燃料數為2025年7月底，管理策略見第（一）1點。<a href="https://www.ly.gov.tw/Pages/Detail.aspx?nodeid=56152&amp;pid=256380">燃料與乾貯歷史資料</a>。</li>
+    <li id="fn15"><span class="lv lvA">A</span>核安會，《核二廠室外乾式貯存設施興建品質專案檢查115年第3季檢查報告》，2026年9月；內文第7頁（PDF第11頁），記載9/3同意熱測試。<a href="https://www.nusc.gov.tw/share/file/fcma/Okh3-9aYk83t57F8LGiB0w__.pdf?v=2026091621">乾貯檢查報告</a>。</li>
+    <li id="fn16"><span class="lv lvA">A</span>核安會，《115年11月核能三廠運轉執照換發管制資訊》，2026年11月；內文第1頁，11/9～13視察事項。<a href="https://www.nusc.gov.tw/share/file/regulation/sePx~L--nndJkph9HsarGg__.pdf?v=2026120207">核三11月管制資訊</a>。</li>
+    <li id="fn17"><span class="lv lvA">A</span>經濟部，〈經濟部核定台電核電廠現況評估報告 核二核三依法正式啟動自主安全檢查〉，2025-11-28 12:50；核定日11/27，核二爐心清空為反應爐相關安檢條件。文中舊規劃不視為今日已達成。<a href="https://www.moea.gov.tw/MNS/populace/news/News.aspx?kind=1&amp;menu_id=40&amp;news_id=121210">現況評估核定說明</a>。</li>
+    <li id="fn18"><span class="lv lvA">A</span>總統府，〈總統宣布推出「臺灣智慧國家行動方案」 厚植算力與研發基礎 讓臺灣成為全球創新應用的重要樞紐〉，2026-12-11；證明沙崙活動及出席情境，未提供龔明鑫核電受訪逐字內容。<a href="https://www.president.gov.tw/News/40523">活動紀錄</a>。</li>
+    <li id="fn19"><span class="lv lvC">C</span>鉅亨，〈核電重啟有譜！龔明鑫證實政院已修法 親揭核電再運轉最新進度表〉，2026-12-11 11:38；只用於標題及進度措辭對照。<a href="https://news.cnyes.com/news/id/6690330">媒體報導</a>。</li>
+    <li id="fn20"><span class="lv lvC">C</span>壹蘋，〈今年底4部新機組上線 經長掛保證未來10年不缺電〉，2026-12-11 11:34；本文僅採受訪情境及核電程序轉述，未採其他供電主張。<a href="https://news.nextapple.com/finance/20261211/DF0D96C06C0325F3DC0E4A7A06BC298D">受訪報導</a>。</li>
+    <li id="fn21"><span class="lv lvC">C</span>太報，〈經長龔明鑫鬆口：爭取今年底提出核二再運轉計畫〉，2026-12-09 13:41；僅為送件目標，原始詢答未取得。<a href="https://www.taisounds.com/news/content/79/314305">目標時程報導</a>。</li>
+  </ol></div>
+  <p class="foot">日期與時分均為台灣時間；燃料數、計畫預估與主管機關核准依各自文件時點解讀。本文未取得的原件不作完成判斷。這頁是資訊整理，不是投資建議。</p>
+</section>
+
+</div>
+</body>
+</html>

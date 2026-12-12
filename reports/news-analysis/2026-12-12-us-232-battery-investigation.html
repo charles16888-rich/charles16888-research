@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>電池 232 調查</title>
+<style>
+:root{
+  --bg:#f5f6f8; --card:#ffffff; --ink:#1b2230; --muted:#5a6577; --line:#dfe3ea; --soft:#eef1f5;
+  --acc:#1a5fd0; --acc-bg:#e1ecfd;
+  --tw:#c2410c; --tw-bg:#fdecdb;
+  --ok:#14804a; --ok-bg:#dcf3e6;
+  --mid:#a86b00; --mid-bg:#fbefd4;
+  --bad:#c0392b; --bad-bg:#fbe3df;
+  --b-net:#1a5fd0; --b-add:#8fb3ef; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#1a5fd0; --s-new:#c2410c;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+    --acc:#86b4ff; --acc-bg:#172a4b;
+    --tw:#ffa06b; --tw-bg:#3e2815;
+    --ok:#4cc586; --ok-bg:#12341f;
+    --mid:#e8ab3c; --mid-bg:#3a2c0c;
+    --bad:#ff7b6e; --bad-bg:#3d1a16;
+    --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+    --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+  --acc:#86b4ff; --acc-bg:#172a4b;
+  --tw:#ffa06b; --tw-bg:#3e2815;
+  --ok:#4cc586; --ok-bg:#12341f;
+  --mid:#e8ab3c; --mid-bg:#3a2c0c;
+  --bad:#ff7b6e; --bad-bg:#3d1a16;
+  --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;overflow-wrap:anywhere}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 64px}
+h1,h2,h3,h4,p{margin:0}
+sup{font-size:.7em;line-height:0}
+sup a{color:var(--acc);text-decoration:none;padding:0 1px}
+sup a + a::before{content:",";color:var(--muted);padding-right:1px}
+.kicker{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.03em}
+h1{font-size:clamp(23px,3.3vw,33px);line-height:1.32;margin-top:4px}
+.trial{margin-top:12px;font-size:14px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
+.trial b{color:var(--ink)}
+.three{margin-top:16px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.three h2{font-size:17px}
+.three ol{margin:8px 0 0;padding-left:1.4em;display:grid;gap:8px;font-size:16px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:14px;align-items:center;font-size:13px;color:var(--muted)}
+.lv{display:inline-flex;align-items:center;font-size:12px;font-weight:700;border-radius:6px;padding:0 7px;line-height:1.7;white-space:nowrap}
+.lvA{color:var(--ok);background:var(--ok-bg)}
+.lvB{color:var(--acc);background:var(--acc-bg)}
+.lvC{color:var(--mid);background:var(--mid-bg)}
+.lvU{color:var(--tw);background:var(--tw-bg)}
+.rj{background:var(--mid-bg);border-radius:4px;padding:0 4px;font-size:.92em;white-space:nowrap}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.toc a{font-size:13.5px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:3px 11px}
+
+section{margin-top:42px}
+h2.sec{font-size:clamp(20px,2.4vw,24px);line-height:1.35}
+.take{margin-top:8px;font-size:16px;max-width:54em}
+.note{margin-top:10px;font-size:13.5px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+
+/* 進度 */
+.ladder{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.ladder li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 10px 12px;font-size:13px;line-height:1.5}
+.ladder li b{display:block;font-size:14.5px;line-height:1.35;margin-bottom:3px}
+.ladder li span{color:var(--muted)}
+.ladder li.done{border-top:5px solid var(--ok)}
+.ladder li.now{border:2px solid var(--tw);border-top-width:5px;background:var(--tw-bg)}
+.ladder li.now::before{content:"現在在這";position:absolute;top:-13px;left:8px;background:var(--tw);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:0 8px;line-height:1.8}
+.ladder li.next{border-top:5px dashed var(--line)}
+
+/* 稅率比較 */
+.rates{margin-top:16px;padding:14px 16px}
+.rr{display:grid;grid-template-columns:92px minmax(0,1fr) 128px;gap:10px;align-items:center;padding:4px 0}
+.rr .nm{font-size:14.5px;font-weight:700;text-align:right}
+.rr.tw .nm{color:var(--tw)}
+.rr .tr{position:relative;height:24px;background:var(--soft);border-radius:6px;overflow:hidden}
+.rr .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.rr .tr i.net{background:var(--b-net)}
+.rr .tr i.add{background:var(--b-add)}
+.rr .tr i.oth{background:var(--b-oth)}
+.rr.tw .tr{outline:2px solid var(--tw);outline-offset:1px}
+.rr .v{font-size:14px;line-height:1.35}
+.rr .v b{font-size:15.5px}
+.rr .v small{display:block;color:var(--muted);font-size:12px}
+.rkey{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13.5px}
+.rkey span{display:inline-flex;align-items:center;gap:6px}
+.rkey i{width:14px;height:12px;border-radius:3px;display:inline-block}
+
+/* 不疊加的算法 */
+.stk{margin-top:16px;padding:14px 16px;display:grid;gap:10px}
+.sr{display:grid;grid-template-columns:150px minmax(0,1fr) 58px;gap:10px;align-items:center}
+.sr .nm{font-size:14px;line-height:1.4;font-weight:700}
+.sr .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.sr .bar{display:flex;height:30px;border-radius:6px;overflow:hidden;background:var(--soft)}
+.sr .bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;min-width:0}
+.sr .bar .mfn{background:var(--s-mfn)}
+.sr .bar .old{background:var(--s-old)}
+.sr .bar .new{background:var(--s-new)}
+.sr .tot{font-size:18px;font-weight:800;text-align:right}
+
+/* 時間線 */
+.tl{list-style:none;margin:16px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:131px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl li{position:relative;display:grid;grid-template-columns:118px minmax(0,1fr);gap:28px;padding:6px 0}
+.tl li::before{content:"";position:absolute;left:126px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--muted)}
+.tl li.us::before{border-color:var(--acc);background:var(--acc)}
+.tl li.tw::before{border-color:var(--tw);background:var(--tw)}
+.tl li.fut::before{border-style:dashed;background:var(--card)}
+.tl li.big::before{width:16px;height:16px;left:124px;top:12px;border-color:var(--tw);background:var(--tw);box-shadow:0 0 0 4px var(--tw-bg)}
+.tl .d{font-size:14px;font-weight:700;text-align:right;line-height:1.5;padding-top:4px}
+.tl .d small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.tl .e{font-size:15px;line-height:1.6;padding-top:3px}
+.tl .e .lv{margin-left:6px;vertical-align:1px}
+
+/* 豁免三欄 */
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.gc{padding:14px 16px;border-top:5px solid var(--c)}
+.gc h3{font-size:16px;color:var(--c);line-height:1.4}
+.gc p.sub{font-size:13px;color:var(--muted);margin-top:2px}
+.gc ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.gc li{font-size:14px;line-height:1.55;padding-left:12px;border-left:3px solid var(--line)}
+.gc li small{color:var(--muted)}
+.gok{--c:var(--ok)} .g232{--c:var(--acc)} .gno{--c:var(--bad)}
+.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.cnt div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.cnt b{display:block;font-size:22px;line-height:1.2}
+.cnt span{font-size:13px;color:var(--muted)}
+
+/* 標題對原文 */
+.vs{display:grid;gap:10px;margin-top:16px}
+.vr{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+.vr .h{background:var(--soft);padding:12px 14px;font-size:15px;font-weight:700;line-height:1.5}
+.vr .h small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.vr .o{padding:12px 16px;font-size:14.5px;line-height:1.65}
+.vr .o small{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+.vr .o q{font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;color:var(--muted);quotes:"“" "”"}
+
+/* 官方說法 */
+.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.cc{padding:12px 16px}
+.cc .top{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.cc p{font-size:14.5px;line-height:1.65}
+.cc p.chk{font-size:13px;color:var(--muted);margin-top:6px}
+
+/* 接下來 */
+.nx{display:grid;gap:8px;margin-top:16px}
+.nr{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.nr .d{font-weight:700;font-size:14.5px}
+.nr .d.u{color:var(--muted)}
+.nr .t{font-size:14.5px;line-height:1.6}
+.miss{margin-top:16px;background:var(--soft);border:1px dashed var(--muted);border-radius:12px;padding:12px 16px}
+.miss h3{font-size:15.5px}
+.miss ul{margin:6px 0 0;padding-left:1.2em;font-size:14.5px;display:grid;gap:4px}
+
+/* 來源 */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.stat b{display:block;font-size:clamp(19px,5vw,23px);line-height:1.25;white-space:nowrap}
+.stat span{display:block;font-size:13px;color:var(--muted)}
+.fn{margin-top:16px;padding:12px 16px}
+.fn ol{margin:0;padding-left:1.8em;display:grid;gap:7px;font-size:13.5px;line-height:1.6}
+.fn li .lv{margin-right:4px}
+.fn a{color:var(--acc);word-break:break-all}
+.foot{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.7}
+
+/* 新增：先搞懂背景與 17 項產品舉例 */
+.subh{margin-top:22px;font-size:16.5px;line-height:1.4}
+.bg-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.bgc{padding:14px 16px;display:grid;gap:8px;align-content:start}
+.bgc h3{font-size:16px;line-height:1.4}
+.bgc p{font-size:14.5px;line-height:1.65}
+.bgc ul{margin:0;padding-left:1.2em;display:grid;gap:5px;font-size:14px;line-height:1.55}
+.myth{margin-top:14px;background:var(--tw-bg);border:1px solid var(--tw);border-radius:12px;padding:12px 16px;font-size:14.5px;line-height:1.65}
+.myth h3{font-size:15.5px;color:var(--tw);margin-bottom:4px}
+.myth ul{margin:4px 0 0;padding-left:1.25em;display:grid;gap:5px}
+
+.tbl-wrap{margin-top:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.ctbl,.ptbl{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.55}
+.ctbl{min-width:540px}
+.ptbl{min-width:760px}
+.ctbl th,.ctbl td,.ptbl th,.ptbl td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ctbl thead th,.ptbl thead th{background:var(--soft);font-size:13px;font-weight:700;white-space:nowrap}
+.ctbl tbody tr:last-child td,.ptbl tbody tr:last-child td{border-bottom:none}
+.ptbl th.num,.ptbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ptbl td.num b{font-size:14.5px}
+.ptbl tr.grp td{background:var(--soft);font-weight:700;font-size:13.5px;color:var(--ink);padding:7px 11px}
+.ptbl .code{display:block;font-size:12px;color:var(--muted);font-family:Consolas,"Cascadia Mono",monospace}
+.ptbl .subv{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
+.ptbl .hi{color:var(--tw)}
+.ptbl .ok{color:var(--ok)}
+.ptbl .bad{color:var(--bad)}
+
+.chain{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.chain li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;box-shadow:var(--shadow)}
+.chain li .step{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.chain li .num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;flex-shrink:0}
+.chain li.now-step{border:2px solid var(--tw);background:var(--tw-bg)}
+.chain li.now-step .num{background:var(--tw)}
+.chain li b{display:block;font-size:15px;line-height:1.4;margin-bottom:4px}
+.chain li .src{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:12px;color:var(--muted)}
+
+.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.gloss div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.6}
+.gloss b{display:block;font-size:14.5px;margin-bottom:2px}
+
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.fc{padding:12px 14px;border-top:4px solid var(--c)}
+.fc h3{font-size:15px;color:var(--c);line-height:1.35}
+.fc p{font-size:13.5px;line-height:1.6;margin-top:5px}
+.fc .eq{margin-top:6px;background:var(--soft);border-radius:8px;padding:6px 9px;font-size:13px;font-weight:700}
+.f-now{--c:var(--s-old)} .f-prop{--c:var(--tw)} .f-alt{--c:var(--bad)}
+
+.assume{margin-top:14px;background:var(--mid-bg);border:1px dashed var(--mid);border-radius:12px;padding:11px 15px;font-size:14px;line-height:1.65}
+.assume b{color:var(--ink)}
+
+.pchart{margin-top:16px;padding:14px 16px;display:grid;gap:14px}
+.pr{display:grid;grid-template-columns:168px minmax(0,1fr);gap:12px;align-items:center}
+.pr .pn{font-size:14px;font-weight:700;line-height:1.4}
+.pr .pn small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.pr .bars{display:grid;gap:5px}
+.pr .br{display:grid;grid-template-columns:56px minmax(0,1fr) 48px;gap:8px;align-items:center;font-size:12.5px}
+.pr .br .lb{color:var(--muted);text-align:right;white-space:nowrap}
+.pr .br .tr{height:16px;background:var(--soft);border-radius:5px;overflow:hidden;position:relative}
+.pr .br .tr i{display:block;height:100%;border-radius:5px}
+.pr .br .tr i.c-now{background:var(--s-old)}
+.pr .br .tr i.c-prop{background:var(--s-new)}
+.pr .br .tr i.c-alt{background:var(--bad)}
+.pr .br .tr i.c-zero{background:var(--ok);min-width:4px}
+.pr .br .val{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll-hint{font-size:12.5px;color:var(--muted);margin-top:12px}
+
+@media (max-width:900px){
+  .ladder{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}
+  .g3,.cnt,.bg-cards,.chain,.f3{grid-template-columns:minmax(0,1fr)}
+  .cl,.gloss{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .ladder{grid-template-columns:minmax(0,1fr);row-gap:14px}
+  .ladder li.now{margin-top:6px}
+  .rr{grid-template-columns:64px minmax(0,1fr) 96px;gap:8px}
+  .rr .nm{font-size:13.5px}
+  .rr .v{font-size:13px}
+  .sr{grid-template-columns:minmax(0,1fr) 52px;row-gap:4px}
+  .sr .nm{grid-column:1 / -1}
+  .pr{grid-template-columns:minmax(0,1fr);gap:6px}
+  .pr .br{grid-template-columns:50px minmax(0,1fr) 46px;gap:6px}
+  .tl::before{left:7px}
+  .tl li{grid-template-columns:minmax(0,1fr);gap:2px;padding:6px 0 6px 28px}
+  .tl li::before{left:2px}
+  .tl li.big::before{left:0}
+  .tl .d{text-align:left}
+  .vr{grid-template-columns:minmax(0,1fr)}
+  .nr{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+/* ===== 共用追加樣式（301 那篇沒有、之後每篇都用）。init_template.py 會把這個檔併進 template\head.html ===== */
+
+/* 長引文自己一行 */
+.qline{display:block;margin-top:6px;font-family:Consolas,"Cascadia Mono",monospace;font-size:12.5px;line-height:1.6;color:var(--muted);quotes:"\201c" "\201d"}
+
+/* --- v2 結構：首屏四問、跳轉按鈕、收合的來源等級／名詞速查／原文 --- */
+.four{margin-top:14px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.four h2{font-size:17px}
+.four dl{margin:8px 0 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 12px}
+.four dt{font-size:13.5px;font-weight:800;color:var(--acc);padding-top:1px}
+.four dd{margin:0;font-size:15.5px;line-height:1.65}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.jump a{flex:1 1 220px;display:block;text-decoration:none;font-size:14.5px;font-weight:700;color:var(--acc);background:var(--acc-bg);border:1px solid var(--acc);border-radius:10px;padding:9px 12px}
+.legend-pop,.gloss-pop{margin-top:12px;font-size:13.5px}
+.legend-pop summary,.gloss-pop summary{cursor:pointer;color:var(--acc);font-weight:700}
+.legend-pop>div,.legend-pop>ul,.gloss-pop>dl{margin:8px 0 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.legend-pop>div,.legend-pop>ul{display:grid;gap:6px;list-style:none}
+.gloss-pop dl{display:grid;gap:6px}
+.gloss-pop dt{font-weight:700}
+.gloss-pop dd{margin:0 0 4px;color:var(--muted)}
+.oq{margin:6px 0 2px;font-size:13px}
+.oq summary{cursor:pointer;color:var(--muted);font-weight:600}
+.oq q{display:block;margin-top:6px;padding:8px 12px;background:var(--soft);border-left:3px solid var(--acc);border-radius:6px;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.6;color:var(--ink);quotes:"\201c" "\201d"}
+
+/* --- v3 圖像元件（2026-12-01）。顏色語意固定：綠＝准或已確認、黃＝附條件或延後、紅＝駁回或沒准、灰＝不在權限或媒體說法、藍＝中性數字 --- */
+
+/* 1 首屏：三個大數字＋進度條 */
+.hero3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.hero3 div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow)}
+.hero3 b{display:block;font-size:clamp(19px,5.6vw,28px);line-height:1.2}
+.hero3 span{display:block;font-size:12.5px;color:var(--muted);line-height:1.45}
+.hero3 .ok b{color:var(--ok)} .hero3 .mid b{color:var(--mid)} .hero3 .bad b{color:var(--bad)} .hero3 .num b{color:var(--acc)}
+.steps{display:flex;gap:4px;margin:10px 0 0;padding:0;list-style:none}
+.steps li{flex:1 1 0;min-width:0;font-size:11.5px;line-height:1.35;text-align:center;padding:6px 3px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.steps li b{display:block;font-size:12.5px}
+.steps li.done{background:var(--ok-bg);color:var(--ok)}
+.steps li.now{background:var(--tw);color:var(--card)}
+
+/* 2 範圍帶：把一段範圍（高度、金額、稅率區間）照比例切成幾段 */
+.band{margin-top:14px;padding:16px 16px 14px}
+.band .rowlab{font-size:13px;font-weight:700;margin:10px 0 4px}
+.band .rowlab:first-child{margin-top:0}
+.band .track{position:relative;display:flex;height:30px;border-radius:7px;overflow:hidden;background:var(--soft)}
+.band .seg{height:100%}
+.seg.ok{background:var(--ok)} .seg.mid{background:var(--mid)} .seg.bad{background:var(--bad)} .seg.ask{background:var(--b-add)} .seg.num{background:var(--b-net)}
+.seg.no{background:repeating-linear-gradient(45deg,var(--b-oth) 0 6px,transparent 6px 12px)}
+.band .ticks{position:relative;height:34px;font-size:11.5px;color:var(--muted)}
+.band .ticks span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
+.band .ticks span.low{top:17px}
+.band .ticks span:first-child{transform:none}
+.band .ticks span:last-child{transform:translateX(-100%)}
+.keyl{display:grid;gap:5px;margin-top:10px;font-size:13.5px}
+.keyl span{display:flex;gap:8px;align-items:baseline}
+.keyl i{flex:0 0 14px;height:12px;border-radius:3px;display:inline-block;transform:translateY(1px)}
+
+/* 3 單位圖：一格代表固定數量，量級差很多時用（橫條會細到看不見） */
+.units{margin-top:14px;padding:14px 16px;display:grid;gap:12px}
+.urow{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:start}
+.urow .nm{font-size:13.5px;font-weight:700;line-height:1.4}
+.urow .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:2px;max-width:560px}
+.cells i{aspect-ratio:1;border-radius:2px;background:var(--b-net)}
+.cells.plan i{background:var(--b-add)}
+.cells.real i{background:var(--b-oth)}
+.cells i.half{background:linear-gradient(90deg,var(--b-net) 50%,var(--soft) 50%)}
+.cells.plan i.half{background:linear-gradient(90deg,var(--b-add) 50%,var(--soft) 50%)}
+.cells.real i.half{background:linear-gradient(90deg,var(--b-oth) 50%,var(--soft) 50%)}
+
+/* 4 階梯圖＋時間尺：幾個期限各要做到多少、彼此隔多久 */
+.ms{margin-top:14px;padding:16px}
+.ms .bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;align-items:end;height:150px;border-bottom:2px solid var(--line)}
+.ms .bars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.ms .bars b{font-size:14px;margin-bottom:3px}
+.ms .bars i{display:block;background:var(--b-net);border-radius:6px 6px 0 0;min-height:4px}
+.ms .lab{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;text-align:center;font-size:12.5px;margin-top:6px}
+.ms .lab small{display:block;color:var(--muted);font-size:11.5px}
+.ruler{display:flex;margin-top:14px;font-size:11.5px;color:var(--muted);text-align:center}
+.ruler span{border-top:4px solid var(--b-add);padding-top:4px;min-width:0}
+.ruler span.wait{border-top-color:var(--mid)}
+
+/* 5 裁決列：一列一個爭點，中間的色塊是結果 */
+.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)} .chip.mid{background:var(--mid-bg);color:var(--mid)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)} .chip.out{background:var(--soft);color:var(--muted)}
+.rul{display:grid;gap:8px;margin-top:14px}
+.rul .r{display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(0,1.6fr);gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.rul .r .chip{justify-self:start}
+.rul .issue{font-size:14.5px;font-weight:700;line-height:1.4}
+.rul .issue small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.rul .why{font-size:13.5px;line-height:1.5;color:var(--muted)}
+
+/* 6 來源強度條：這篇有多少靠官方原文 */
+.srcbar{margin-top:14px;padding:14px 16px}
+.srcbar .track{display:flex;height:26px;border-radius:7px;overflow:hidden}
+.srcbar .track i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:var(--card);min-width:0;white-space:nowrap;overflow:hidden}
+.srcbar .track i.a{background:var(--ok)} .srcbar .track i.b{background:var(--acc)} .srcbar .track i.u{background:var(--tw)} .srcbar .track i.c{background:var(--mid)}
+
+@media (max-width:640px){
+  .four dl{grid-template-columns:minmax(0,1fr);gap:2px}
+  .four dd{margin-bottom:8px}
+  .hero3{grid-template-columns:minmax(0,1fr)}
+  .hero3 div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center}
+  .hero3 b{font-size:20px;line-height:1.25}
+  .steps li{font-size:10.5px}
+  .steps li b{font-size:11.5px}
+  .urow{grid-template-columns:minmax(0,1fr);gap:4px}
+  .rul .r{grid-template-columns:minmax(0,1fr);gap:4px}
+}
+
+/* 相關議題（2026-12-06）：文末延伸問題，像 Perplexity；related.md 由 assemble_page.py 放進第 6 節最後 */
+.related{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 4px;box-shadow:var(--shadow)}
+.related h3{font-size:15.5px;margin:0}
+.related h3 small{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:2px}
+.related ol{list-style:none;margin:8px 0 0;padding:0}
+.related li{position:relative;border-top:1px solid var(--line);padding:9px 56px 9px 0}
+.related li::after{content:"\5F85\89E3\6790";position:absolute;right:0;top:11px;font-size:11.5px;line-height:1.4;padding:1px 6px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.related li.done::after{content:"\2192";background:none;font-size:16px;top:8px;font-weight:700;color:var(--tw)}
+.related .rq{display:block;font-weight:600;line-height:1.5}
+.related .rw{display:block;font-size:13px;line-height:1.5;color:var(--muted);margin-top:2px}
+.related li.done a{display:block;color:inherit;text-decoration:none}
+.related li.done .rq{color:var(--tw)}
+/* 本篇追加 */
+/* 沿用既有共用樣式，無新增樣式。 */
+.backlink{margin:0 0 8px;font-size:14px}.backlink a{color:var(--acc);text-decoration:none}.backlink a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="backlink"><a href="../../category.html?cat=news-analysis">← 新聞解析</a></p>
+  <p class="kicker">新聞解析｜資料截至 2026-12-12 10:15（台灣時間）</p>
+  <h1>美國電池 232 調查公開範圍：從材料查到儲能併網，新增稅率仍未定</h1>
+  <div class="hero3" role="img" aria-label="2026年11月3日已啟動調查；美東12月11日預公開通知；啟動後270天內須向總統提交報告">
+    <div class="ok"><b>11/3</b><span>調查已啟動<br>2026 年，美國日期<sup><a href="#fn1">1</a></sup></span></div>
+    <div class="num"><b>12/11</b><span>通知預公開<br>2026 年，美東日期<sup><a href="#fn1">1</a></sup></span></div>
+    <div class="mid"><b>270 天</b><span>法定交報告上限<br>從啟動日算，非課稅日<sup><a href="#fn3">3</a></sup></span></div>
+  </div>
+  <ol class="steps" aria-label="2026年11月3日啟動已完成，12月11日預公開為目前進度，排定12月16日刊登，其後21天意見期限待確認，啟動後270天內交報告">
+    <li class="done"><b>啟動</b>11/3</li>
+    <li class="now"><b>預公開</b>12/11</li>
+    <li><b>排定刊登</b>12/16</li>
+    <li><b>意見截止</b>刊登後21天<br>日期待確認</li>
+    <li><b>調查報告</b>啟動後<br>270天內</li>
+  </ol>
+  <div class="four">
+    <h2>先看結論</h2>
+    <dl>
+      <dt>之前已經知道的</dt><dd>通知回溯交代，商務部長早在 11/3 啟動調查；這次公開才看見這個啟動日，不能把它寫成當天已有另一份公開新聞稿。<sup><a href="#fn1">1</a></sup></dd>
+      <dt>這次新增的</dt><dd>美東 12/11 預公開徵詢通知，揭露材料、電池芯、儲能及控制／併網設備範圍；換算台灣已是 12/12。<sup><a href="#fn1">1</a></sup></dd>
+      <dt>還沒定的</dt><dd>12/11 版本沒有決定新增稅率、國別例外；意見截止只寫刊登後 21 天，正式日期仍待填。<sup><a href="#fn1">1</a></sup></dd>
+      <dt>下一個驗證點</dt><dd>文件排定 12/16 正式刊登。先核對正式版的範圍與截止日，再看後續調查結論。<sup><a href="#fn2">2</a></sup></dd>
+    </dl>
+  </div>
+  <nav class="jump" aria-label="重點跳轉"><a href="#s1">看調查涵蓋哪些產品 ↓</a><a href="#s3">看期限與中國產量口徑 ↓</a><a href="#s5">看台灣歷史數字與缺口 ↓</a></nav>
+  <nav class="toc" aria-label="文章目錄"><a href="#s1">原文寫了什麼</a><a href="#s2">標題與原文</a><a href="#s3">規模與時間線</a><a href="#s4">各方說法</a><a href="#s5">對台灣的影響</a><a href="#s6">接下來看什麼</a></nav>
+  <details class="legend-pop"><summary>ⓘ 來源等級說明</summary><ul>
+    <li><span class="lv lvA">A</span>當事機關或公司原始文件；程序與數字依原文限定。</li>
+    <li><span class="lv lvB">B</span>兩個以上獨立來源一致；同一報導的轉載不重複計算。</li>
+    <li><span class="lv lvC">C</span>單一媒體、事務所或智庫分析；不等於主管機關認定。</li>
+    <li><span class="lv lvU">單方說法</span>當事人自己的主張或預測。</li>
+    <li><span class="rj">研究者推算</span>依引註資料換算時間、比例或圖形寬度。</li>
+  </ul></details>
+</header>
+
+<section id="s1">
+  <h2 class="sec">一、查到儲能控制與併網設備，但還沒有課稅清單</h2>
+  <p class="take">這是針對進口電池及衍生產品國安影響的 232 調查。通知從電池材料一路列到儲能系統與相關軟體，並未附海關可逐項套用的 HS 稅則清單。<sup><a href="#fn1">1</a></sup></p>
+  <div class="tbl-wrap"><table class="ctbl">
+    <thead><tr><th scope="col">產品層次</th><th scope="col">通知明列什麼</th><th scope="col">不能直接擴寫什麼</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">材料與電極</th><td>負極、正極、電解液<sup><a href="#fn1">1</a></sup></td><td>不能據此納入全部鋰礦或全部化學品。</td></tr>
+      <tr><th scope="row">電池芯與相關組件</th><td>電池芯、相關次級零組件、零組件與技術<sup><a href="#fn1">1</a></sup></td><td>模組未逐字點名，仍缺具體稅則對照。</td></tr>
+      <tr><th scope="row">電池儲能系統</th><td>電池儲能系統及其零組件<sup><a href="#fn1">1</a></sup></td><td>電動車是用途之一，不能改寫成所有整車都納入。</td></tr>
+      <tr><th scope="row">併網與控制設備</th><td>逆變器、其他電力轉換系統、電容器、電池管理系統及相關軟體<sup><a href="#fn1">1</a></sup></td><td>原文有電池及儲能用途語境，不能擴成所有逆變器。</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">四層是按通知整理的文字對照，不是產品占比；各層均未提供 HS 清單。<sup><a href="#fn1">1</a></sup></p>
+  <h3 class="subh">材料、芯、系統，怎麼接在一起？</h3>
+  <p class="take">材料端明列正負極與電解液；電池端明列電池芯，也以概括文字納入相關組件與技術。用途包括電網級、商業與工業儲能、電網、電動車及國防系統，而且不是封閉列舉。原文沒有把範圍限為鋰離子電池。<sup><a href="#fn1">1</a></sup></p>
+  <p class="take">系統端則包含電池儲能系統（BESS，把電池整合成可儲存、管理及調度電能的設備）及其零組件。通知特別說明，逆變器等電力轉換設備、電容器、電池管理系統與軟體，用來連接終端用電系統或電網。這使調查超出單顆電池芯的範圍。<sup><a href="#fn1">1</a></sup></p>
+  <details class="oq"><summary>原文：BIS 預公開通知第 3 頁，Background 完整段落</summary>
+    <q>On November 3, 2026, the Secretary of Commerce initiated an investigation to determine the effects on the national security of imports of batteries and their derivatives. For the purpose of this investigation, batteries include high-performance energy storage systems, including battery energy storage systems, and their components for uses such as, but not limited to, electric grid-scale and commercial and industrial energy storage, the electric grid, electric vehicles, and defense systems. This investigation includes anodes, cathodes, electrolytes, battery cells, and other associated subcomponents, components, and technologies that comprise such batteries. This investigation also includes their derivatives, including battery energy storage systems, and the parts and components of battery energy storage systems such as inverters or other power conversion systems, capacitors, and battery management systems and associated software. These items connect batteries and battery energy storage systems to end-use electrical systems or the electrical grid to store, manage, and dispatch electrical energy.</q><sup><a href="#fn1">1</a></sup>
+  </details>
+  <h3 class="subh">範圍已公開，適用邊界仍待細目</h3>
+  <p class="take">模組並非通知逐字明列的項目。概括的 parts/components（零件／組件）可能與模組相關，但還不能據此宣稱模組已有專項稅則或確定課稅待遇。通知也沒有國別名單、新增稅率或生效日，未點名中國或台灣。<sup><a href="#fn1">1</a></sup></p>
+  <p class="take">公眾可提交書面意見、資料與分析；案件識別碼為 BIS-2026-0199。預公開稿把接收期限保留為「正式刊登後 21 天」的待填欄位，目前不能把某個推算日當成正式截止日。<sup><a href="#fn1">1</a></sup></p>
+  <details class="gloss-pop"><summary>名詞速查</summary><dl>
+    <dt>232</dt><dd>《1962 年貿易擴張法》第 232 條，用來調查進口對美國國安的影響，再依調查結果走後續程序。<sup><a href="#fn1">1</a><a href="#fn3">3</a></sup></dd>
+    <dt>電池芯</dt><dd>本文指通知明列的 battery cells，與整套儲能設備分層閱讀。<sup><a href="#fn1">1</a></sup></dd>
+    <dt>CAM／AAM</dt><dd>正極／負極活性材料；本文 IEA 數字指電動車電池用途的產量。<sup><a href="#fn4">4</a></sup></dd>
+    <dt>BESS</dt><dd>電池儲能系統，通知也涵蓋相關電力轉換、管理設備及軟體。<sup><a href="#fn1">1</a></sup></dd>
+  </dl></details>
+</section>
+
+<section id="s2">
+  <h2 class="sec">二、「八成」是產業背景，不能讀成只查中國或已加稅</h2>
+  <p class="take">鉅亨 12/12 的標題為「中國電池市占高達8成成箭靶！美國啟動232調查 關稅戰再擴大」；內文已有交代 11/3 啟動。閱讀時仍須把產量口徑、公開日期與課稅決定分開。<sup><a href="#fn9">9</a><a href="#fn1">1</a></sup></p>
+  <div class="vs">
+    <div class="vr"><div class="h">「市占高達8成」<small>鉅亨標題用語<sup><a href="#fn9">9</a></sup></small></div><div class="o"><small>原始資料的分母不同</small>卡內基 8/18 問答概述中國企業生產全球約 80% 電池，原句沒交代統計年度及完整品類分母；IEA 另有 2025 年中國境內電池芯產量逾 80% 的數字。兩者都不能直接改寫為 2026 年銷售市占，詳見<a href="#china-chart">產量圖</a>。<sup><a href="#fn10">10</a><a href="#fn4">4</a></sup></div></div>
+    <div class="vr"><div class="h">「美國啟動232調查」<small>標題未展開兩個程序日<sup><a href="#fn9">9</a></sup></small></div><div class="o"><small>11/3 啟動，12/11 預公開</small>通知回溯記載 11/3 已啟動；12/11 是徵詢通知對外預公開。鉅亨內文有寫啟動日，不能說其內文漏寫。台灣看到這次公開時，日期已是 12/12。<sup><a href="#fn1">1</a><a href="#fn9">9</a></sup></div></div>
+    <div class="vr"><div class="h">「關稅戰再擴大」<small>鉅亨標題用語<sup><a href="#fn9">9</a></sup></small></div><div class="o"><small>調查不等於加稅</small>通知第 ix 項徵詢是否需要關稅或配額等額外措施，尚未決定新增電池稅率。這也不能反推所有電池目前免稅；本文沒有整理各稅種現行合計稅負。<sup><a href="#fn1">1</a></sup></div></div>
+    <div class="vr"><div class="h">「中國成箭靶」<small>標題的解讀<sup><a href="#fn9">9</a></sup></small></div><div class="o"><small>通知沒有國別限定</small>供應集中與外國控制是徵詢問題，通知沒有以「中國約八成」作出國安威脅認定，也未把調查限定為中國貨。<sup><a href="#fn1">1</a></sup></div></div>
+  </div>
+</section>
+
+<section id="s3">
+  <h2 class="sec">三、270 天要交報告；產量集中度另看 2025 年口徑</h2>
+  <p class="take">法定程序告訴讀者何時須交報告與決定，產業數字則交代生產集中程度。兩者都不足以推出「時間一到必加稅」。<sup><a href="#fn3">3</a><a href="#fn4">4</a></sup></p>
+  <h3 class="subh">三段期間各有起算點</h3>
+  <div class="card rates" role="img" aria-label="法定期間：自2026年11月3日啟動後270天內交報告；總統收到認定國安威脅報告後90天內決定；決定採取進口調整後15天內實施。各段獨立起算">
+    <div class="rr"><div class="nm">調查報告</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>270 天內</b><small>從11/3啟動起算</small></div></div>
+    <div class="rr"><div class="nm">總統決定</div><div class="tr"><i class="net" style="width:33.33%"></i></div><div class="v"><b>90 天內</b><small>收到特定報告起算</small></div></div>
+    <div class="rr"><div class="nm">實施措施</div><div class="tr"><i class="net" style="width:5.56%"></i></div><div class="v"><b>15 天內</b><small>決定採措施起算</small></div></div>
+  </div>
+  <p class="note">寬度按天數 ÷ 270 × 100%，只比期間長短，不代表累積進度；三列不是已排定日期，也不能相加成確定 375 天後課稅。<span class="rj">研究者推算</span><sup><a href="#fn3">3</a></sup></p>
+  <p class="take">商務部長最遲在啟動後 270 天向總統提交結果，並建議採取或不採取措施。總統收到「認定進口威脅國安」的報告後，才進入 90 天內決定是否同意認定、以及同意時行動性質與期間的程序；若決定調整進口，須在決定後 15 天內實施。<sup><a href="#fn3">3</a></sup></p>
+  <p class="take">BIS 另說明，總統可以同意或不同意部長建議，也可採非貿易行動。因此，270 天是交報告上限，不是新增關稅生效日。<sup><a href="#fn5">5</a><a href="#fn3">3</a></sup></p>
+  <div class="tbl-wrap"><table class="ctbl">
+    <thead><tr><th scope="col">排程／期間</th><th scope="col">目前能確認的狀態</th><th scope="col">起算點與文件</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">2026-12-16</th><td>排定正式刊登，尚未發生。<sup><a href="#fn2">2</a></sup></td><td>聯邦公報文件 2026-25552。</td></tr>
+      <tr><th scope="row">21 天</th><td>意見截止日期尚待正式版填妥。<sup><a href="#fn1">1</a></sup></td><td>從正式刊登日算。</td></tr>
+      <tr><th scope="row">270 天內</th><td>法定交報告上限，非排定公開日。<sup><a href="#fn3">3</a></sup></td><td>從 11/3 啟動算；19 U.S.C. 1862(b)(3)(A)。</td></tr>
+      <tr><th scope="row">90 天內</th><td>總統決定的有條件期間，沒有固定年月日。<sup><a href="#fn3">3</a></sup></td><td>收到認定國安威脅報告後；(c)(1)(A)。</td></tr>
+      <tr><th scope="row">15 天內</th><td>實施進口調整的有條件期間，措施未定。<sup><a href="#fn3">3</a></sup></td><td>總統決定採措施後；(c)(1)(B)。</td></tr>
+    </tbody>
+  </table></div>
+  <h3 class="subh">從其他案件背景，到本次預公開</h3>
+  <ol class="tl" role="img" aria-label="時間線：2025年3月10日銅、4月1日半導體、4月22日卡車啟動調查；2026年11月3日電池案啟動；美東12月11日17時05分通知預公開，台灣12月12日06時05分；12月16日排定刊登，其後21天意見期限待定，啟動後270天內須交報告">
+    <li class="us"><div class="d">2025-03-10<small>美國日期</small></div><div class="e">BIS 清單記載銅調查啟動。<sup><a href="#fn5">5</a></sup></div></li>
+    <li class="us"><div class="d">2025-04-01<small>美國日期</small></div><div class="e">半導體與半導體製造設備調查啟動。<sup><a href="#fn5">5</a></sup></div></li>
+    <li class="us"><div class="d">2025-04-22<small>美國日期</small></div><div class="e">中重型卡車與相關零件調查啟動。<sup><a href="#fn5">5</a></sup></div></li>
+    <li class="us"><div class="d">2026-11-03<small>美國日期</small></div><div class="e">商務部長啟動本次電池及衍生產品調查。<sup><a href="#fn1">1</a></sup></div></li>
+    <li class="us big"><div class="d">2026-12-11<small>17:05 美東時間</small></div><div class="e"><b>徵詢通知預公開</b>，揭露調查範圍及徵詢題目。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></div></li>
+    <li class="tw"><div class="d">2026-12-12<small>06:05 台灣時間</small></div><div class="e">同一個預公開時刻，美東時間加 13 小時；是美東週五的「昨天」、台灣週六的「今天」。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a></sup></div></li>
+    <li class="fut"><div class="d">2026-12-16<small>美國日期，排定</small></div><div class="e">正式刊登排程；仍須核對當日正式版。<sup><a href="#fn2">2</a></sup></div></li>
+    <li class="fut"><div class="d">刊登後 21 天<small>具體日期待確認</small></div><div class="e">預公開稿所列意見接收期限公式。<sup><a href="#fn1">1</a></sup></div></li>
+    <li class="fut"><div class="d">啟動後 270 天內<small>法定上限，非排程</small></div><div class="e">商務部向總統交報告；後續 90／15 天分別依報告內容與總統決定觸發。<sup><a href="#fn3">3</a></sup></div></li>
+  </ol>
+  <p class="note">時間線按事件先後排列，節點間距不代表實際日數；台灣時刻由美東時刻加 13 小時換算。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a></sup></p>
+  <h3 class="subh" id="china-chart">中國生產集中度：IEA 的 2025 年產量資料</h3>
+  <div class="card rates" role="img" aria-label="IEA的2025年中國產量占全球比重：電池芯逾80%，電動車電池正極活性材料約85%，負極活性材料逾90%。電池芯與負極橫條僅以80和90作下限示意，滿尺100%">
+    <div class="rr"><div class="nm">電池芯</div><div class="tr"><i class="net" style="width:80%"></i></div><div class="v"><b>逾 80%</b><small>全球電池芯產量</small></div></div>
+    <div class="rr"><div class="nm">正極材料<br>CAM</div><div class="tr"><i class="net" style="width:85%"></i></div><div class="v"><b>約 85%</b><small>電動車電池用途</small></div></div>
+    <div class="rr"><div class="nm">負極材料<br>AAM</div><div class="tr"><i class="net" style="width:90%"></i></div><div class="v"><b>逾 90%</b><small>電動車電池用途</small></div></div>
+  </div>
+  <p class="note">分母分別是各品項全球產量，按生產地計，不是中國籍企業銷售市占。滿尺為 100%；80、90 是下限示意，85 是約數，寬度各以標示數 ÷ 100 × 100% 換算。底色只是尺底，不能讀成精確他國占比；各列不相減、不平均。<span class="rj">研究者推算</span><sup><a href="#fn4">4</a></sup></p>
+  <p class="take">IEA《Global EV Outlook 2026》記載，2025 年中國占全球電池芯產量逾 80%，電動車電池用正極活性材料約 85%、負極活性材料逾 90%。同頁對電池產量的註解以當年部署使用的電池計，排除囤貨；產量不能換成工廠產能。<sup><a href="#fn4">4</a></sup></p>
+  <p class="take">卡內基 8/18 問答的「中國企業約生產全球八成電池」是另一口徑，原句未交代統計年度與完整底表。本文因此不把它混進圖中，也不拿 IEA 的 2025 年補作卡內基的年份。<sup><a href="#fn10">10</a></sup></p>
+  <h3 class="subh">其他 232 案件：官方歷史清單列了什麼</h3>
+  <p class="take">BIS 的啟動紀錄見上方時間線；下表另列國會研究處（CRS）10/8 發布、截至 9/30 的措施快照。這是歷史背景，並非 12/12 即時完整稅表，表內稅率都不能套用到電池案。<sup><a href="#fn5">5</a><a href="#fn6">6</a></sup></p>
+  <div class="tbl-wrap"><table class="ctbl">
+    <thead><tr><th scope="col">產品</th><th scope="col">CRS 截至 9/30 快照：狀態／摘要</th><th scope="col">所列文件與刊登日</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">半導體、製造設備與衍生品</th><td>CRS 截至 9/30 快照：某些半導體與衍生品 25%，非全部半導體。<sup><a href="#fn6">6</a></sup></td><td>91 FR 2443；2026-01-20</td></tr>
+      <tr><th scope="row">銅</th><td>CRS 截至 9/30 快照：半成品及高銅含量衍生品 10%～50%，依產品不同。<sup><a href="#fn6">6</a></sup></td><td>90 FR 37727；2025-08-05</td></tr>
+      <tr><th scope="row">中重型車與零件、巴士</th><td>CRS 截至 9/30 快照：巴士 10%，卡車與卡車零件 25%；部分美墨加協定（USMCA）例外。<sup><a href="#fn6">6</a></sup></td><td>90 FR 48451；2025-10-22</td></tr>
+    </tbody>
+  </table></div>
+  <details class="oq"><summary>其餘 13 類：與上表合列 CRS 截至 9/30 快照的 16 類 232 項目</summary>
+    <div class="tbl-wrap"><table class="ctbl"><thead><tr><th scope="col">產品</th><th scope="col">CRS 截至 9/30 快照：狀態／摘要</th><th scope="col">所列文件與刊登日</th></tr></thead><tbody>
+      <tr><th scope="row">鋁</th><td>CRS 截至 9/30 快照：10%～50%，依產品與國別不同。<sup><a href="#fn6">6</a></sup></td><td>90 FR 24199；2025-06-09</td></tr>
+      <tr><th scope="row">無煙煤</th><td>調查；2026 年 6 月啟動。<sup><a href="#fn6">6</a></sup></td><td>91 FR 41619；2026-07-07</td></tr>
+      <tr><th scope="row">汽車與零件</th><td>CRS 截至 9/30 快照：15%～25%，依產品與國別不同；部分 USMCA 例外。<sup><a href="#fn6">6</a></sup></td><td>90 FR 14705；2025-04-03</td></tr>
+      <tr><th scope="row">商用飛機、噴射引擎與零件</th><td>總統指示商務部與美國貿易代表署談判。<sup><a href="#fn6">6</a></sup></td><td>91 FR 43507；2026-07-15</td></tr>
+      <tr><th scope="row">個人防護、醫療耗材及設備</th><td>調查；2025 年 9 月啟動。<sup><a href="#fn6">6</a></sup></td><td>90 FR 46383；2025-09-26</td></tr>
+      <tr><th scope="row">藥品與原料</th><td>CRS 截至 9/30 快照：專利藥與原料 10%～100%，依國別不同。<sup><a href="#fn6">6</a></sup></td><td>91 FR 18183；2026-04-09</td></tr>
+      <tr><th scope="row">多晶矽與衍生品</th><td>CRS 截至 9/30 快照：10%～15%，依國別不同，另設最低進口價；文件排定 12/4 生效，本文未核對該日執行結果。<sup><a href="#fn6">6</a></sup></td><td>91 FR 51975；2026-08-11</td></tr>
+      <tr><th scope="row">加工關鍵礦物與衍生品</th><td>總統指示商務部與美國貿易代表署談判。<sup><a href="#fn6">6</a></sup></td><td>91 FR 2439；2026-01-20</td></tr>
+      <tr><th scope="row">機器人與工業機械</th><td>調查；2025 年 9 月啟動。<sup><a href="#fn6">6</a></sup></td><td>90 FR 46382；2025-09-26</td></tr>
+      <tr><th scope="row">鋼</th><td>CRS 截至 9/30 快照：10%～50%，依產品與國別不同。<sup><a href="#fn6">6</a></sup></td><td>90 FR 24199；2025-06-09</td></tr>
+      <tr><th scope="row">木材與衍生品</th><td>CRS 截至 9/30 快照：10%～25%，依產品與國別不同；部分產品另排定 2027/1/1 加稅。<sup><a href="#fn6">6</a></sup></td><td>90 FR 48127；2025-10-06</td></tr>
+      <tr><th scope="row">無人機與零件</th><td>CRS 截至 9/30 快照：起飛重量逾 25 公斤者 10%～100%，25 公斤以下者 10%～25%，依產品與國別不同；某些零件 10%～25% 排定 2027/2/9 生效。<sup><a href="#fn6">6</a></sup></td><td>91 FR 53699；2026-08-19</td></tr>
+      <tr><th scope="row">風機與零件</th><td>調查；2025 年 8 月啟動。<sup><a href="#fn6">6</a></sup></td><td>90 FR 41380；2025-08-25</td></tr>
+    </tbody></table></div>
+  </details>
+</section>
+
+<section id="s4">
+  <h2 class="sec">四、BIS 提的是調查問題，智庫與 IEA 各有不同用途</h2>
+  <p class="take">主管機關要釐清供應與控制風險，智庫提出產業分析，IEA 提供年度產量統計。通知尚未對徵詢事項作逐項裁決，不能把三者拼成已成立的國安指控。<sup><a href="#fn1">1</a><a href="#fn10">10</a><a href="#fn4">4</a></sup></p>
+  <div class="cl">
+    <div class="card cc"><div class="top"><span class="lv lvA">A 主管機關原文</span><b>美國商務部／BIS</b></div><p>通知徵詢美國進口是否集中於少數供應商或國家、外國出口限制與供應控制風險、外國對供應鏈的控制，以及是否需要關稅或配額。<sup><a href="#fn1">1</a></sup></p><p class="chk">核對：出處是第 4～5 頁徵詢事項 iv、vii、ix、x；都是待回答的問題，沒有把補貼、壓價或供應武器化認定成立。<sup><a href="#fn1">1</a></sup></p></div>
+    <div class="card cc"><div class="top"><span class="lv lvC">C 智庫分析</span><b>卡內基／Milo McBride</b></div><p>8/18 問答以中國企業約生產全球八成電池，描述產業集中背景。<sup><a href="#fn10">10</a></sup></p><p class="chk">核對：直接出處已確認；原句未標統計年度、化學體系與完整品類分母，可用來理解分析觀點，不能充作 BIS 的國安結論。<sup><a href="#fn10">10</a><a href="#fn1">1</a></sup></p></div>
+    <div class="card cc"><div class="top"><span class="lv lvA">A 統計原文</span><b>國際能源署 IEA</b></div><p>2026 年報告提供 2025 年的電池芯與電動車電池活性材料產量占比，數值見<a href="#china-chart">前圖</a>。<sup><a href="#fn4">4</a></sup></p><p class="chk">核對：資料按中國生產地與產量計，不能換成中國企業銷售、產能或電動車裝車占比，也不能替卡內基概述補年份。<sup><a href="#fn4">4</a><a href="#fn10">10</a></sup></p></div>
+  </div>
+  <p class="note">路透報導稱，中國駐美大使館當時未立即回覆置評請求；這只是報導當時的聯繫狀態，本文未取得中方針對本通知的官方回應。<span class="lv lvC">C</span><sup><a href="#fn11">11</a></sup></p>
+</section>
+
+<section id="s5">
+  <h2 class="sec">五、台灣用途有交集，但尚無現行輸美曝險總額</h2>
+  <p class="take"><b>本文未取得 2025／2026 年鋰電池貨品國別金額，也未取得可辨認電池用途的正負極、電解液輸美金額，不能計出台灣現行曝險總額。</b>以下圖表只交代歷史背景；本次通知未點名台灣，也未提供台灣的豁免或適用待遇。<sup><a href="#fn1">1</a></sup></p>
+  <h3 class="subh">2019～2021 歷史資料：台灣鋰電池輸美金額</h3>
+  <div class="card rates" role="img" aria-label="歷史資料，非2026年曝險：台灣出口口徑HS850760輸美金額，2019年66.6、2020年55.3、2021年78.3百萬美元；橫條按78.3百萬美元為最大值">
+    <div class="rr"><div class="nm">2019 全年</div><div class="tr"><i class="net" style="width:85.06%"></i></div><div class="v"><b>66.6</b><small>百萬美元</small></div></div>
+    <div class="rr"><div class="nm">2020 全年</div><div class="tr"><i class="net" style="width:70.63%"></i></div><div class="v"><b>55.3</b><small>百萬美元</small></div></div>
+    <div class="rr"><div class="nm">2021 全年</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>78.3</b><small>百萬美元</small></div></div>
+  </div>
+  <p class="note"><b>這張舊圖不能代表 2026 年規模。</b>來源為經濟部 2022-06-29 報告表 1，台灣出口口徑、HS 850760；寬度＝各年金額 ÷ 78.3 × 100%，取小數點後 2 位。<span class="rj">研究者推算</span><sup><a href="#fn7">7</a></sup></p>
+  <p class="take">報告列出的輸美金額，2019 年為 66.6、2020 年為 55.3、2021 年為 78.3 百萬美元，占當年台灣該類全球出口比重依序為 21.2%、17.4%、18.5%。這些是鋰離子蓄電池類別出口值，不能涵蓋本次通知所有材料、管理軟體與併網設備。<sup><a href="#fn7">7</a><a href="#fn1">1</a></sup></p>
+  <div class="tbl-wrap"><table class="ctbl"><thead><tr><th scope="col">另列的歷史期間／口徑</th><th scope="col">輸美金額</th><th scope="col">限制</th></tr></thead><tbody>
+    <tr><th scope="row">2022 年 1～5 月，台灣出口</th><td>58.8 百萬美元，占該類全球出口 21.4%。<sup><a href="#fn7">7</a></sup></td><td>只有 5 個月，不與全年連成趨勢、不年化。</td></tr>
+    <tr><th scope="row">2021 年，美國自台灣進口</th><td>同報告表 2 另列 169.4 百萬美元。<sup><a href="#fn7">7</a></sup></td><td>與表 1 台灣出口 78.3 不同，差異尚未釐清，不混入主圖、不相加。</td></tr>
+  </tbody></table></div>
+  <h3 class="subh">用途能對照，金額與待遇仍待補</h3>
+  <p class="take">經濟部當年說，輸美鋰電池主要用於儲能、備援系統及電動車。這與新通知的儲能、電動車用途有交集，可作產品比對的起點；但這不是 2026 年用途結構，也不能據此判定所有台灣鋰電池都已被加稅。<sup><a href="#fn7">7</a><a href="#fn1">1</a></sup></p>
+  <div class="tbl-wrap"><table class="ctbl"><thead><tr><th scope="col">要核對的產品</th><th scope="col">2025／2026 輸美金額</th><th scope="col">目前缺少什麼</th></tr></thead><tbody>
+    <tr><th scope="row">鋰電池、電池芯與模組</th><td>未取得</td><td>最新貨品國別結果；模組及具體稅則適用。<sup><a href="#fn1">1</a></sup></td></tr>
+    <tr><th scope="row">正極、負極、電解液</th><td>未取得</td><td>能辨別電池用途的分類，不能將多用途化學品全額計入。<sup><a href="#fn1">1</a></sup></td></tr>
+    <tr><th scope="row">儲能、控制與併網設備</th><td>未取得</td><td>用途與稅則對照，不能用 HS 850760 包辦。<sup><a href="#fn1">1</a><a href="#fn7">7</a></sup></td></tr>
+  </tbody></table></div>
+  <p class="note">貿易署資料說明頁顯示可查期間已到 2026 年 11 月，其中 10、11 月仍為初步值；這不代表本文已取得那些月份的電池輸美結果。該頁並說明其美元加總方法與財政部略有不同，官方數據仍以財政部公布為準。這項方法差異不能拿來解釋上表未釐清的鏡像統計差額。<sup><a href="#fn8">8</a><a href="#fn7">7</a></sup></p>
+</section>
+
+<section id="s6">
+  <h2 class="sec">六、先核對 12/16 正式版，再等能改變適用判斷的文件</h2>
+  <p class="take">下一個已排定的文件是正式刊登版。其後，必須看到調查認定、總統決定與具體執行條件，才能分別更新「是否有國安威脅結論」及「哪些貨品要採取措施」的判斷。<sup><a href="#fn2">2</a><a href="#fn3">3</a></sup></p>
+  <div class="nx">
+    <div class="nr"><div class="d">排定 2026-12-16</div><div class="t"><b>聯邦公報正式版：</b>核對文件 2026-25552 的刊登日期、範圍與案件碼；若文字改變，範圍表與時間線就須更新。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></div></div>
+    <div class="nr"><div class="d u">刊登後 21 天<br>正式日期待確認</div><div class="t"><b>DATES 欄與公開意見：</b>以正式版填妥日期為準；BIS-2026-0199 的提交意見須標為提交者主張，不能當成主管機關裁決。<sup><a href="#fn1">1</a></sup></div></div>
+    <div class="nr"><div class="d u">11/3 啟動後<br>270 天內</div><div class="t"><b>商務部交總統的報告：</b>出現調查認定與措施建議，才可從「調查中」改成「已有結論」；法律要求非機密、非專有資訊部分刊登聯邦公報，交報告與公開不應當成同一排定日期。<sup><a href="#fn3">3</a></sup></div></div>
+    <div class="nr"><div class="d u">收到特定報告後<br>90 天內</div><div class="t"><b>總統決定：</b>先確認報告認定國安威脅，再看總統是否同意，以及行動性質與期間；此時仍不能預設一定加稅。<sup><a href="#fn3">3</a></sup></div></div>
+    <div class="nr"><div class="d u">決定採措施後<br>15 天內</div><div class="t"><b>公告與執行細則：</b>若決定調整進口，看到具體措施、貨品、國別及生效條件後，才能更新適用判斷；若是關稅，再核對稅率與稅則。<sup><a href="#fn3">3</a></sup></div></div>
+    <div class="nr"><div class="d u">日期未定</div><div class="t"><b>台灣最新貨品國別統計與待遇文件：</b>取得同期間、同口徑數字後才補現行規模；有明確台灣待遇文字後才判斷豁免或條件。現有歷史統計與新通知不足以完成這兩件事。<sup><a href="#fn7">7</a><a href="#fn8">8</a><a href="#fn1">1</a></sup></div></div>
+  </div>
+  <div class="miss"><h3>這篇沒涵蓋的</h3><ul>
+    <li>卡內基約八成說法的統計底表、年度及完整品類分母。</li>
+    <li>台灣 2025／2026 最新鋰電池貨品國別金額，以及正負極、電解液等電池用途材料輸美金額。</li>
+    <li>模組、材料與系統的詳細稅則對照，以及原產地與國別待遇。</li>
+    <li>中國與台灣政府針對本通知的官方回應；路透的未即時回覆不等於正式立場。</li>
+    <li>其他 232 案件截至 12/12 的即時完整稅表；本文只列 CRS 截至 9/30 快照。</li>
+  </ul></div>
+
+  <div class="related">
+    <h3>相關議題<small>這篇沒展開、值得再追的問題；之後做成解析會在這裡加連結</small></h3>
+    <ol>
+      <li><span class="rq">台灣鋰電池輸美規模與出口市場分布，近年改變多少？</span><span class="rw">補上當前輸美曝險，避免用舊年度數字描述現況。</span></li>
+      <li><span class="rq">同年同品類的台灣出口額與美國進口額，差距在哪？</span><span class="rw">兩國鏡像統計不同，直接替換會改變曝險規模。</span></li>
+      <li><span class="rq">卡內基八成說法與IEA數字，哪些統計口徑不同？</span><span class="rw">釐清年度與分母的缺口，避免把不同統計當同一數字。</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="sources">
+  <h2 class="sec">來源與核對</h2>
+  <p class="trial"><b>這篇怎麼寫的：</b>本文以已取得的主管機關原始通知為核心；截至消息截止，通知仍屬預公開，尚未正式刊登。所附核對紀錄顯示 32 條原文比對均通過；這是引文核對數，不是獨立來源數。媒體只用標題與短述，歷史統計均標明期間。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></p>
+  <div class="card srcbar" role="img" aria-label="截至2026年12月12日10時15分，本文註腳11則：A級原始文件8則，C級媒體或智庫3則；按註腳則數計為72.73%與27.27%，不是32個來源">
+    <div class="track"><i class="a" style="width:72.73%">A 原始文件 8</i><i class="c" style="width:27.27%">C 媒體／智庫 3</i></div>
+    <div class="keyl"><span><i style="background:var(--ok)"></i>A：8 則原始文件</span><span><i style="background:var(--mid)"></i>C：3 則媒體／智庫來源</span></div>
+  </div>
+  <p class="note">來源條按文末實際引用文件計數：8 ÷ 11 與 3 ÷ 11，分別為 72.73%、27.27%；不是機關家數或事實句數。路透不同網站轉載只算同一來源，本頁只列一個版本；沒有 B 級或單方說法註腳段。<span class="rj">研究者推算</span></p>
+  <div class="stats"><div class="stat"><b>32／32</b><span>提供的原文比對紀錄通過數</span></div><div class="stat"><b>11 則</b><span>實際引用文件／媒體來源</span></div><div class="stat"><b>8 A／3 C</b><span>依註腳等級計數</span></div><div class="stat"><b>截至 12/12</b><span>消息截止 10:15，非統計年度</span></div></div>
+  <p class="note">來源限制：未取得同主題的新浪標題，因此未列入對照；台灣查詢表單及要求金鑰的回應均無可用統計結果，未當成數字來源。主圖採經濟部表 1 台灣出口值，同報告表 2 的美國進口值另列，差額未自行解釋。</p>
+  <div class="card fn"><ol>
+    <li id="fn1"><span class="lv lvA">A</span>美國商務部 BIS，<cite>Notice of Request for Public Comments on Section 232 National Security Investigation of Imports of Batteries and their Derivatives</cite>，文件 2026-25552，2026-12-11 預公開、排定 12/16 刊登，<a href="https://public-inspection.federalregister.gov/2026-25552.pdf">5 頁通知原文</a>。第 1、3 頁：啟動與範圍；第 4～5 頁：徵詢事項；第 5 頁：歸檔時間。</li>
+    <li id="fn2"><span class="lv lvA">A</span>聯邦公報，<cite>Section 232 National Security Investigation of Imports of Batteries and their Derivatives</cite> 預公開狀態頁，2026-12-12 核對、排定 12/16 刊登，<a href="https://www.federalregister.gov/documents/2026/12/16/2026-25552/notice-of-request-for-public-comments-on-section-232-national-security-investigation-of-imports-of">文件狀態與刊登排程</a>。</li>
+    <li id="fn3"><span class="lv lvA">A</span>美國政府出版局，<cite>19 U.S.C. 1862 — Safeguarding national security</cite>，2024 年版法典，<a href="https://www.govinfo.gov/content/pkg/USCODE-2024-title19/html/USCODE-2024-title19-chap7-subchapII-partIV-sec1862.htm">法條原文</a>。本文引 (b)(3)(A) 的 270 天、(b)(3)(B) 的公開要求、(c)(1)(A) 的 90 天、(c)(1)(B) 的 15 天。</li>
+    <li id="fn4"><span class="lv lvA">A</span>國際能源署 IEA，<cite>Global EV Outlook 2026 — Manufacturing and trade</cite>，2026 年報告、統計年度 2025，<a href="https://www.iea.org/reports/global-ev-outlook-2026/manufacturing-and-trade">產量口徑與原始敘述</a>。資料授權 CC BY 4.0；本文以橫條重繪，保留「逾」「約」限定詞，不沿用預測情境。</li>
+    <li id="fn5"><span class="lv lvA">A</span>BIS，<cite>Section 232 Investigations: The Effect of Imports on the National Security</cite>，頁面未標更新日，2026-12-12 核對，<a href="https://www.bis.gov/about-bis/bis-leadership-and-offices/sies/section-232-investigations">調查名單與程序說明</a>。本文引用其他案件啟動日及總統可採行動說明，不將名單當即時稅表。</li>
+    <li id="fn6"><span class="lv lvA">A</span>美國國會研究處 CRS，<cite>Active Presidential Tariff Actions in 2026: Fact Sheet</cite>，R49481，2026-10-08 發布，<a href="https://www.congress.gov/crs_external_products/R/HTML/R49481.html">表 1：截至 2026-09-30 快照</a>。本文列其 16 類 232 項目，沒有更新為 12/12 現行稅表。</li>
+    <li id="fn7"><span class="lv lvA">A</span>經濟部，〈2022 年 1-5 月我國鋰電池出口大幅成長 86.1%〉，2022-06-29，<a href="https://www.moea.gov.tw/MNS/populace/news/wHandNews_File.ashx?file_id=96127">3 頁貿易報告</a>。第 1 頁：歷史用途；第 2 頁表 1：台灣出口；第 3 頁表 2：美國進口。本文不引用該報告的未來展望。</li>
+    <li id="fn8"><span class="lv lvA">A</span>經濟部國際貿易署，〈資料說明〉，資料頁最近轉檔日 2026-12-10、本文 12/12 核對，<a href="https://publicinfo.trade.gov.tw/cuswebo/FSC3000F/FSC3000">正式值、初步值與統計方法</a>。這是口徑說明，不是電池貨品國別查詢結果。</li>
+    <li id="fn9"><span class="lv lvC">C</span>鉅亨，〈中國電池市占高達8成成箭靶！美國啟動232調查 關稅戰再擴大〉，2026-12-12 09:40（台灣時間），<a href="https://news.cnyes.com/news/id/6691478">標題與報導</a>。只取標題及啟動日短述，不使用行情資訊。</li>
+    <li id="fn10"><span class="lv lvC">C</span>卡內基／Milo McBride，<cite>Inside the Global Race to Erode a Battery Manufacturing Monopoly</cite>，2026-08-18，<a href="https://easi.ceip.org/emissary/2026/08/china-battery-dominance-geopolitics">問答原文</a>。中國企業約占全球電池產量八成的概述，原句未標統計年度與完整分母；列為智庫分析。</li>
+    <li id="fn11"><span class="lv lvC">C</span>路透，<cite>US opens tariff probes into imported batteries, storage systems</cite>，2026-12-11 美東報導，WHTC 轉載，<a href="https://whtc.com/2026/12/11/us-opens-tariff-probes-into-imported-batteries-storage-systems/">報導全文</a>。本文僅短述中國駐美大使館當時未立即回覆，沒有當作中方正式回應。</li>
+  </ol></div>
+  <p class="foot">消息截止與統計期間分開標示；未取得的數值不以零代替，排定文件不當成已發生結果。這頁是資訊整理，不是投資建議。</p>
+</section>
+
+</div>
+</body>
+</html>

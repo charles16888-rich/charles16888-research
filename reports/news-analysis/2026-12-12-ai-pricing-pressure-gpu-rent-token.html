@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>AI 算力降價</title>
+<style>
+:root{
+  --bg:#f5f6f8; --card:#ffffff; --ink:#1b2230; --muted:#5a6577; --line:#dfe3ea; --soft:#eef1f5;
+  --acc:#1a5fd0; --acc-bg:#e1ecfd;
+  --tw:#c2410c; --tw-bg:#fdecdb;
+  --ok:#14804a; --ok-bg:#dcf3e6;
+  --mid:#a86b00; --mid-bg:#fbefd4;
+  --bad:#c0392b; --bad-bg:#fbe3df;
+  --b-net:#1a5fd0; --b-add:#8fb3ef; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#1a5fd0; --s-new:#c2410c;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+    --acc:#86b4ff; --acc-bg:#172a4b;
+    --tw:#ffa06b; --tw-bg:#3e2815;
+    --ok:#4cc586; --ok-bg:#12341f;
+    --mid:#e8ab3c; --mid-bg:#3a2c0c;
+    --bad:#ff7b6e; --bad-bg:#3d1a16;
+    --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+    --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+  --acc:#86b4ff; --acc-bg:#172a4b;
+  --tw:#ffa06b; --tw-bg:#3e2815;
+  --ok:#4cc586; --ok-bg:#12341f;
+  --mid:#e8ab3c; --mid-bg:#3a2c0c;
+  --bad:#ff7b6e; --bad-bg:#3d1a16;
+  --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;overflow-wrap:anywhere}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 64px}
+h1,h2,h3,h4,p{margin:0}
+sup{font-size:.7em;line-height:0}
+sup a{color:var(--acc);text-decoration:none;padding:0 1px}
+sup a + a::before{content:",";color:var(--muted);padding-right:1px}
+.kicker{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.03em}
+h1{font-size:clamp(23px,3.3vw,33px);line-height:1.32;margin-top:4px}
+.trial{margin-top:12px;font-size:14px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
+.trial b{color:var(--ink)}
+.three{margin-top:16px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.three h2{font-size:17px}
+.three ol{margin:8px 0 0;padding-left:1.4em;display:grid;gap:8px;font-size:16px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:14px;align-items:center;font-size:13px;color:var(--muted)}
+.lv{display:inline-flex;align-items:center;font-size:12px;font-weight:700;border-radius:6px;padding:0 7px;line-height:1.7;white-space:nowrap}
+.lvA{color:var(--ok);background:var(--ok-bg)}
+.lvB{color:var(--acc);background:var(--acc-bg)}
+.lvC{color:var(--mid);background:var(--mid-bg)}
+.lvU{color:var(--tw);background:var(--tw-bg)}
+.rj{background:var(--mid-bg);border-radius:4px;padding:0 4px;font-size:.92em;white-space:nowrap}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.toc a{font-size:13.5px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:3px 11px}
+
+section{margin-top:42px}
+h2.sec{font-size:clamp(20px,2.4vw,24px);line-height:1.35}
+.take{margin-top:8px;font-size:16px;max-width:54em}
+.note{margin-top:10px;font-size:13.5px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+
+/* 進度 */
+.ladder{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.ladder li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 10px 12px;font-size:13px;line-height:1.5}
+.ladder li b{display:block;font-size:14.5px;line-height:1.35;margin-bottom:3px}
+.ladder li span{color:var(--muted)}
+.ladder li.done{border-top:5px solid var(--ok)}
+.ladder li.now{border:2px solid var(--tw);border-top-width:5px;background:var(--tw-bg)}
+.ladder li.now::before{content:"現在在這";position:absolute;top:-13px;left:8px;background:var(--tw);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:0 8px;line-height:1.8}
+.ladder li.next{border-top:5px dashed var(--line)}
+
+/* 稅率比較 */
+.rates{margin-top:16px;padding:14px 16px}
+.rr{display:grid;grid-template-columns:92px minmax(0,1fr) 128px;gap:10px;align-items:center;padding:4px 0}
+.rr .nm{font-size:14.5px;font-weight:700;text-align:right}
+.rr.tw .nm{color:var(--tw)}
+.rr .tr{position:relative;height:24px;background:var(--soft);border-radius:6px;overflow:hidden}
+.rr .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.rr .tr i.net{background:var(--b-net)}
+.rr .tr i.add{background:var(--b-add)}
+.rr .tr i.oth{background:var(--b-oth)}
+.rr.tw .tr{outline:2px solid var(--tw);outline-offset:1px}
+.rr .v{font-size:14px;line-height:1.35}
+.rr .v b{font-size:15.5px}
+.rr .v small{display:block;color:var(--muted);font-size:12px}
+.rkey{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13.5px}
+.rkey span{display:inline-flex;align-items:center;gap:6px}
+.rkey i{width:14px;height:12px;border-radius:3px;display:inline-block}
+
+/* 不疊加的算法 */
+.stk{margin-top:16px;padding:14px 16px;display:grid;gap:10px}
+.sr{display:grid;grid-template-columns:150px minmax(0,1fr) 58px;gap:10px;align-items:center}
+.sr .nm{font-size:14px;line-height:1.4;font-weight:700}
+.sr .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.sr .bar{display:flex;height:30px;border-radius:6px;overflow:hidden;background:var(--soft)}
+.sr .bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;min-width:0}
+.sr .bar .mfn{background:var(--s-mfn)}
+.sr .bar .old{background:var(--s-old)}
+.sr .bar .new{background:var(--s-new)}
+.sr .tot{font-size:18px;font-weight:800;text-align:right}
+
+/* 時間線 */
+.tl{list-style:none;margin:16px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:131px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl li{position:relative;display:grid;grid-template-columns:118px minmax(0,1fr);gap:28px;padding:6px 0}
+.tl li::before{content:"";position:absolute;left:126px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--muted)}
+.tl li.us::before{border-color:var(--acc);background:var(--acc)}
+.tl li.tw::before{border-color:var(--tw);background:var(--tw)}
+.tl li.fut::before{border-style:dashed;background:var(--card)}
+.tl li.big::before{width:16px;height:16px;left:124px;top:12px;border-color:var(--tw);background:var(--tw);box-shadow:0 0 0 4px var(--tw-bg)}
+.tl .d{font-size:14px;font-weight:700;text-align:right;line-height:1.5;padding-top:4px}
+.tl .d small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.tl .e{font-size:15px;line-height:1.6;padding-top:3px}
+.tl .e .lv{margin-left:6px;vertical-align:1px}
+
+/* 豁免三欄 */
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.gc{padding:14px 16px;border-top:5px solid var(--c)}
+.gc h3{font-size:16px;color:var(--c);line-height:1.4}
+.gc p.sub{font-size:13px;color:var(--muted);margin-top:2px}
+.gc ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.gc li{font-size:14px;line-height:1.55;padding-left:12px;border-left:3px solid var(--line)}
+.gc li small{color:var(--muted)}
+.gok{--c:var(--ok)} .g232{--c:var(--acc)} .gno{--c:var(--bad)}
+.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.cnt div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.cnt b{display:block;font-size:22px;line-height:1.2}
+.cnt span{font-size:13px;color:var(--muted)}
+
+/* 標題對原文 */
+.vs{display:grid;gap:10px;margin-top:16px}
+.vr{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+.vr .h{background:var(--soft);padding:12px 14px;font-size:15px;font-weight:700;line-height:1.5}
+.vr .h small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.vr .o{padding:12px 16px;font-size:14.5px;line-height:1.65}
+.vr .o small{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+.vr .o q{font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;color:var(--muted);quotes:"“" "”"}
+
+/* 官方說法 */
+.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.cc{padding:12px 16px}
+.cc .top{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.cc p{font-size:14.5px;line-height:1.65}
+.cc p.chk{font-size:13px;color:var(--muted);margin-top:6px}
+
+/* 接下來 */
+.nx{display:grid;gap:8px;margin-top:16px}
+.nr{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.nr .d{font-weight:700;font-size:14.5px}
+.nr .d.u{color:var(--muted)}
+.nr .t{font-size:14.5px;line-height:1.6}
+.miss{margin-top:16px;background:var(--soft);border:1px dashed var(--muted);border-radius:12px;padding:12px 16px}
+.miss h3{font-size:15.5px}
+.miss ul{margin:6px 0 0;padding-left:1.2em;font-size:14.5px;display:grid;gap:4px}
+
+/* 來源 */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.stat b{display:block;font-size:clamp(19px,5vw,23px);line-height:1.25;white-space:nowrap}
+.stat span{display:block;font-size:13px;color:var(--muted)}
+.fn{margin-top:16px;padding:12px 16px}
+.fn ol{margin:0;padding-left:1.8em;display:grid;gap:7px;font-size:13.5px;line-height:1.6}
+.fn li .lv{margin-right:4px}
+.fn a{color:var(--acc);word-break:break-all}
+.foot{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.7}
+
+/* 新增：先搞懂背景與 17 項產品舉例 */
+.subh{margin-top:22px;font-size:16.5px;line-height:1.4}
+.bg-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.bgc{padding:14px 16px;display:grid;gap:8px;align-content:start}
+.bgc h3{font-size:16px;line-height:1.4}
+.bgc p{font-size:14.5px;line-height:1.65}
+.bgc ul{margin:0;padding-left:1.2em;display:grid;gap:5px;font-size:14px;line-height:1.55}
+.myth{margin-top:14px;background:var(--tw-bg);border:1px solid var(--tw);border-radius:12px;padding:12px 16px;font-size:14.5px;line-height:1.65}
+.myth h3{font-size:15.5px;color:var(--tw);margin-bottom:4px}
+.myth ul{margin:4px 0 0;padding-left:1.25em;display:grid;gap:5px}
+
+.tbl-wrap{margin-top:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.ctbl,.ptbl{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.55}
+.ctbl{min-width:540px}
+.ptbl{min-width:760px}
+.ctbl th,.ctbl td,.ptbl th,.ptbl td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ctbl thead th,.ptbl thead th{background:var(--soft);font-size:13px;font-weight:700;white-space:nowrap}
+.ctbl tbody tr:last-child td,.ptbl tbody tr:last-child td{border-bottom:none}
+.ptbl th.num,.ptbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ptbl td.num b{font-size:14.5px}
+.ptbl tr.grp td{background:var(--soft);font-weight:700;font-size:13.5px;color:var(--ink);padding:7px 11px}
+.ptbl .code{display:block;font-size:12px;color:var(--muted);font-family:Consolas,"Cascadia Mono",monospace}
+.ptbl .subv{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
+.ptbl .hi{color:var(--tw)}
+.ptbl .ok{color:var(--ok)}
+.ptbl .bad{color:var(--bad)}
+
+.chain{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.chain li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;box-shadow:var(--shadow)}
+.chain li .step{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.chain li .num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;flex-shrink:0}
+.chain li.now-step{border:2px solid var(--tw);background:var(--tw-bg)}
+.chain li.now-step .num{background:var(--tw)}
+.chain li b{display:block;font-size:15px;line-height:1.4;margin-bottom:4px}
+.chain li .src{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:12px;color:var(--muted)}
+
+.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.gloss div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.6}
+.gloss b{display:block;font-size:14.5px;margin-bottom:2px}
+
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.fc{padding:12px 14px;border-top:4px solid var(--c)}
+.fc h3{font-size:15px;color:var(--c);line-height:1.35}
+.fc p{font-size:13.5px;line-height:1.6;margin-top:5px}
+.fc .eq{margin-top:6px;background:var(--soft);border-radius:8px;padding:6px 9px;font-size:13px;font-weight:700}
+.f-now{--c:var(--s-old)} .f-prop{--c:var(--tw)} .f-alt{--c:var(--bad)}
+
+.assume{margin-top:14px;background:var(--mid-bg);border:1px dashed var(--mid);border-radius:12px;padding:11px 15px;font-size:14px;line-height:1.65}
+.assume b{color:var(--ink)}
+
+.pchart{margin-top:16px;padding:14px 16px;display:grid;gap:14px}
+.pr{display:grid;grid-template-columns:168px minmax(0,1fr);gap:12px;align-items:center}
+.pr .pn{font-size:14px;font-weight:700;line-height:1.4}
+.pr .pn small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.pr .bars{display:grid;gap:5px}
+.pr .br{display:grid;grid-template-columns:56px minmax(0,1fr) 48px;gap:8px;align-items:center;font-size:12.5px}
+.pr .br .lb{color:var(--muted);text-align:right;white-space:nowrap}
+.pr .br .tr{height:16px;background:var(--soft);border-radius:5px;overflow:hidden;position:relative}
+.pr .br .tr i{display:block;height:100%;border-radius:5px}
+.pr .br .tr i.c-now{background:var(--s-old)}
+.pr .br .tr i.c-prop{background:var(--s-new)}
+.pr .br .tr i.c-alt{background:var(--bad)}
+.pr .br .tr i.c-zero{background:var(--ok);min-width:4px}
+.pr .br .val{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll-hint{font-size:12.5px;color:var(--muted);margin-top:12px}
+
+@media (max-width:900px){
+  .ladder{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}
+  .g3,.cnt,.bg-cards,.chain,.f3{grid-template-columns:minmax(0,1fr)}
+  .cl,.gloss{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .ladder{grid-template-columns:minmax(0,1fr);row-gap:14px}
+  .ladder li.now{margin-top:6px}
+  .rr{grid-template-columns:64px minmax(0,1fr) 96px;gap:8px}
+  .rr .nm{font-size:13.5px}
+  .rr .v{font-size:13px}
+  .sr{grid-template-columns:minmax(0,1fr) 52px;row-gap:4px}
+  .sr .nm{grid-column:1 / -1}
+  .pr{grid-template-columns:minmax(0,1fr);gap:6px}
+  .pr .br{grid-template-columns:50px minmax(0,1fr) 46px;gap:6px}
+  .tl::before{left:7px}
+  .tl li{grid-template-columns:minmax(0,1fr);gap:2px;padding:6px 0 6px 28px}
+  .tl li::before{left:2px}
+  .tl li.big::before{left:0}
+  .tl .d{text-align:left}
+  .vr{grid-template-columns:minmax(0,1fr)}
+  .nr{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+/* ===== 共用追加樣式（301 那篇沒有、之後每篇都用）。init_template.py 會把這個檔併進 template\head.html ===== */
+
+/* 長引文自己一行 */
+.qline{display:block;margin-top:6px;font-family:Consolas,"Cascadia Mono",monospace;font-size:12.5px;line-height:1.6;color:var(--muted);quotes:"\201c" "\201d"}
+
+/* --- v2 結構：首屏四問、跳轉按鈕、收合的來源等級／名詞速查／原文 --- */
+.four{margin-top:14px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.four h2{font-size:17px}
+.four dl{margin:8px 0 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 12px}
+.four dt{font-size:13.5px;font-weight:800;color:var(--acc);padding-top:1px}
+.four dd{margin:0;font-size:15.5px;line-height:1.65}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.jump a{flex:1 1 220px;display:block;text-decoration:none;font-size:14.5px;font-weight:700;color:var(--acc);background:var(--acc-bg);border:1px solid var(--acc);border-radius:10px;padding:9px 12px}
+.legend-pop,.gloss-pop{margin-top:12px;font-size:13.5px}
+.legend-pop summary,.gloss-pop summary{cursor:pointer;color:var(--acc);font-weight:700}
+.legend-pop>div,.legend-pop>ul,.gloss-pop>dl{margin:8px 0 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.legend-pop>div,.legend-pop>ul{display:grid;gap:6px;list-style:none}
+.gloss-pop dl{display:grid;gap:6px}
+.gloss-pop dt{font-weight:700}
+.gloss-pop dd{margin:0 0 4px;color:var(--muted)}
+.oq{margin:6px 0 2px;font-size:13px}
+.oq summary{cursor:pointer;color:var(--muted);font-weight:600}
+.oq q{display:block;margin-top:6px;padding:8px 12px;background:var(--soft);border-left:3px solid var(--acc);border-radius:6px;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.6;color:var(--ink);quotes:"\201c" "\201d"}
+
+/* --- v3 圖像元件（2026-12-01）。顏色語意固定：綠＝准或已確認、黃＝附條件或延後、紅＝駁回或沒准、灰＝不在權限或媒體說法、藍＝中性數字 --- */
+
+/* 1 首屏：三個大數字＋進度條 */
+.hero3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.hero3 div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow)}
+.hero3 b{display:block;font-size:clamp(19px,5.6vw,28px);line-height:1.2}
+.hero3 span{display:block;font-size:12.5px;color:var(--muted);line-height:1.45}
+.hero3 .ok b{color:var(--ok)} .hero3 .mid b{color:var(--mid)} .hero3 .bad b{color:var(--bad)} .hero3 .num b{color:var(--acc)}
+.steps{display:flex;gap:4px;margin:10px 0 0;padding:0;list-style:none}
+.steps li{flex:1 1 0;min-width:0;font-size:11.5px;line-height:1.35;text-align:center;padding:6px 3px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.steps li b{display:block;font-size:12.5px}
+.steps li.done{background:var(--ok-bg);color:var(--ok)}
+.steps li.now{background:var(--tw);color:var(--card)}
+
+/* 2 範圍帶：把一段範圍（高度、金額、稅率區間）照比例切成幾段 */
+.band{margin-top:14px;padding:16px 16px 14px}
+.band .rowlab{font-size:13px;font-weight:700;margin:10px 0 4px}
+.band .rowlab:first-child{margin-top:0}
+.band .track{position:relative;display:flex;height:30px;border-radius:7px;overflow:hidden;background:var(--soft)}
+.band .seg{height:100%}
+.seg.ok{background:var(--ok)} .seg.mid{background:var(--mid)} .seg.bad{background:var(--bad)} .seg.ask{background:var(--b-add)} .seg.num{background:var(--b-net)}
+.seg.no{background:repeating-linear-gradient(45deg,var(--b-oth) 0 6px,transparent 6px 12px)}
+.band .ticks{position:relative;height:34px;font-size:11.5px;color:var(--muted)}
+.band .ticks span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
+.band .ticks span.low{top:17px}
+.band .ticks span:first-child{transform:none}
+.band .ticks span:last-child{transform:translateX(-100%)}
+.keyl{display:grid;gap:5px;margin-top:10px;font-size:13.5px}
+.keyl span{display:flex;gap:8px;align-items:baseline}
+.keyl i{flex:0 0 14px;height:12px;border-radius:3px;display:inline-block;transform:translateY(1px)}
+
+/* 3 單位圖：一格代表固定數量，量級差很多時用（橫條會細到看不見） */
+.units{margin-top:14px;padding:14px 16px;display:grid;gap:12px}
+.urow{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:start}
+.urow .nm{font-size:13.5px;font-weight:700;line-height:1.4}
+.urow .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:2px;max-width:560px}
+.cells i{aspect-ratio:1;border-radius:2px;background:var(--b-net)}
+.cells.plan i{background:var(--b-add)}
+.cells.real i{background:var(--b-oth)}
+.cells i.half{background:linear-gradient(90deg,var(--b-net) 50%,var(--soft) 50%)}
+.cells.plan i.half{background:linear-gradient(90deg,var(--b-add) 50%,var(--soft) 50%)}
+.cells.real i.half{background:linear-gradient(90deg,var(--b-oth) 50%,var(--soft) 50%)}
+
+/* 4 階梯圖＋時間尺：幾個期限各要做到多少、彼此隔多久 */
+.ms{margin-top:14px;padding:16px}
+.ms .bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;align-items:end;height:150px;border-bottom:2px solid var(--line)}
+.ms .bars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.ms .bars b{font-size:14px;margin-bottom:3px}
+.ms .bars i{display:block;background:var(--b-net);border-radius:6px 6px 0 0;min-height:4px}
+.ms .lab{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;text-align:center;font-size:12.5px;margin-top:6px}
+.ms .lab small{display:block;color:var(--muted);font-size:11.5px}
+.ruler{display:flex;margin-top:14px;font-size:11.5px;color:var(--muted);text-align:center}
+.ruler span{border-top:4px solid var(--b-add);padding-top:4px;min-width:0}
+.ruler span.wait{border-top-color:var(--mid)}
+
+/* 5 裁決列：一列一個爭點，中間的色塊是結果 */
+.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)} .chip.mid{background:var(--mid-bg);color:var(--mid)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)} .chip.out{background:var(--soft);color:var(--muted)}
+.rul{display:grid;gap:8px;margin-top:14px}
+.rul .r{display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(0,1.6fr);gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.rul .r .chip{justify-self:start}
+.rul .issue{font-size:14.5px;font-weight:700;line-height:1.4}
+.rul .issue small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.rul .why{font-size:13.5px;line-height:1.5;color:var(--muted)}
+
+/* 6 來源強度條：這篇有多少靠官方原文 */
+.srcbar{margin-top:14px;padding:14px 16px}
+.srcbar .track{display:flex;height:26px;border-radius:7px;overflow:hidden}
+.srcbar .track i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:var(--card);min-width:0;white-space:nowrap;overflow:hidden}
+.srcbar .track i.a{background:var(--ok)} .srcbar .track i.b{background:var(--acc)} .srcbar .track i.u{background:var(--tw)} .srcbar .track i.c{background:var(--mid)}
+
+@media (max-width:640px){
+  .four dl{grid-template-columns:minmax(0,1fr);gap:2px}
+  .four dd{margin-bottom:8px}
+  .hero3{grid-template-columns:minmax(0,1fr)}
+  .hero3 div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center}
+  .hero3 b{font-size:20px;line-height:1.25}
+  .steps li{font-size:10.5px}
+  .steps li b{font-size:11.5px}
+  .urow{grid-template-columns:minmax(0,1fr);gap:4px}
+  .rul .r{grid-template-columns:minmax(0,1fr);gap:4px}
+}
+
+/* 相關議題（2026-12-06）：文末延伸問題，像 Perplexity；related.md 由 assemble_page.py 放進第 6 節最後 */
+.related{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 4px;box-shadow:var(--shadow)}
+.related h3{font-size:15.5px;margin:0}
+.related h3 small{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:2px}
+.related ol{list-style:none;margin:8px 0 0;padding:0}
+.related li{position:relative;border-top:1px solid var(--line);padding:9px 56px 9px 0}
+.related li::after{content:"\5F85\89E3\6790";position:absolute;right:0;top:11px;font-size:11.5px;line-height:1.4;padding:1px 6px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.related li.done::after{content:"\2192";background:none;font-size:16px;top:8px;font-weight:700;color:var(--tw)}
+.related .rq{display:block;font-weight:600;line-height:1.5}
+.related .rw{display:block;font-size:13px;line-height:1.5;color:var(--muted);margin-top:2px}
+.related li.done a{display:block;color:inherit;text-decoration:none}
+.related li.done .rq{color:var(--tw)}
+/* 本篇追加 */
+/* 本文使用既有元件，無新增樣式。 */
+.backlink{margin:0 0 8px;font-size:14px}.backlink a{color:var(--acc);text-decoration:none}.backlink a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="backlink"><a href="../../category.html?cat=news-analysis">← 新聞解析</a></p>
+  <p class="kicker">新聞解析｜資料截至 2026-12-12 10:24（台灣時間）</p>
+  <h1>AI 局部價格鬆動為何值得注意：用量增加，支出卻跟不上</h1>
+  <div class="hero3" role="img" aria-label="三項不同口徑的觀察：Ornn B300 即時租用指數，11 月月底比減 12.2%；Ramp 兩家供應商混合 token 單價，12/4 對 11/6 完整週減 10.0%；Ramp 11 月所有模型供應商支出合計月增 0.6%。">
+    <div class="num"><b>−12.2%</b><span>Ornn B300 即時租用<br>11 月月底比<sup><a href="#fn1">1</a></sup></span></div>
+    <div class="num"><b>−10.0%</b><span>Ramp 兩家混合 token 單價<br>12/4 對 11/6 完整週<sup><a href="#fn6">6</a></sup></span></div>
+    <div class="num"><b>+0.6%</b><span>Ramp 所有模型供應商支出合計<br>11 月月增率<sup><a href="#fn7">7</a></sup></span></div>
+  </div>
+  <ol class="steps" aria-label="2026 年證據累積：4/2 公開方法、11/30 月底觀測、12/9 月報發布、12/10 最新日值為目前觀測終點，後續驗證日期未定。">
+    <li class="done"><b>公開方法</b>4/2</li>
+    <li class="done"><b>月底觀測</b>11/30</li>
+    <li class="done"><b>月報發布</b>12/9</li>
+    <li class="now"><b>最新日值</b>12/10・現在</li>
+    <li><b>再驗證</b>日期未定</li>
+  </ol>
+  <p class="note">進度條呈現資料累積；截至本文時間，最新 B300 日值仍停在 12/10。三個大數字的期間與單位不同，不能相加。<sup><a href="#fn2">2</a><a href="#fn4">4</a><a href="#fn7">7</a></sup></p>
+  <div class="four">
+    <h2>先看結論</h2>
+    <dl>
+      <dt>之前已經知道的</dt><dd>4/2 已有 H100 一年約漲價與合約調查方法；這是較早、不同型號的背景。<sup><a href="#fn4">4</a></sup></dd>
+      <dt>這次新增的</dt><dd>B300 11 月下跌，加上 Ramp 的量增快於支出，讓「用得更多就等比例多付錢」的假設需要重查。<sup><a href="#fn1">1</a><a href="#fn6">6</a></sup></dd>
+      <dt>還沒定的</dt><dd>89%／47% 聯合研究的樣本與終點仍缺；B300 到 12/10 已部分回升，尚不能確認全面、持續降價。<sup><a href="#fn11">11</a><a href="#fn1">1</a></sup></dd>
+      <dt>下一個驗證點</dt><dd>看同一 B300 數列後續完整月，以及 Ramp 同期量、價、支出更新；下一發布日期未公告，<a href="#s6">改判條件見第 6 節</a>。<sup><a href="#fn1">1</a><a href="#fn6">6</a></sup></dd>
+    </dl>
+  </div>
+  <nav class="jump"><a href="#s3">看租金與量價數字 ↓</a><a href="#s4">看哪些證據仍有保留 ↓</a><a href="#s6">看後續驗證條件 ↓</a></nav>
+  <nav class="toc"><a href="#s1">原文範圍</a><a href="#s2">標題差異</a><a href="#s3">規模與時間線</a><a href="#s4">各方說法</a><a href="#s5">台灣成本口徑</a><a href="#s6">接下來看什麼</a></nav>
+  <details class="legend-pop"><summary>ⓘ 來源等級說明</summary><div>
+    <span><span class="lv lvA">A</span>當事平台或機構原文；不等於政府統計、全市場代表性或因果已證實。</span>
+    <span><span class="lv lvB">B</span>兩個以上獨立來源一致；同源轉載不另算。</span>
+    <span><span class="lv lvC">C</span>單一媒體轉述，原件未取得者保留界線。</span>
+    <span><span class="lv lvU">單方說法</span>當事人的解釋、主張或預測。</span>
+    <span><span class="rj">研究者推算</span>本文由原始數字換算，與平台直接公布的數字區分。</span>
+  </div></details>
+</header>
+
+<section id="s1">
+  <h2 class="sec">1　已有局部價格鬆動，統計範圍比標題窄</h2>
+  <p class="take">目前能直接核對的，是 Ornn 的 B300 即時租用指數與 Ramp 的企業支付資料。兩者支持部分價格承壓，卻沒有提供「全球 AI 需求反轉」所需的共同樣本與因果分解。<sup><a href="#fn1">1</a><a href="#fn3">3</a><a href="#fn6">6</a></sup></p>
+  <div class="tbl-wrap"><table class="ctbl">
+    <thead><tr><th>觀察對象</th><th>這次看見什麼</th><th>衡量範圍</th></tr></thead>
+    <tbody>
+      <tr><td>GPU 租用</td><td>B300 每 GPU 小時租金下降。<sup><a href="#fn1">1</a></sup></td><td>租用一顆 GPU 一小時的運算服務；Ornn 只計即時租用，不含預留容量、長約與遠期合約。<sup><a href="#fn3">3</a></sup></td></tr>
+      <tr><td>模型有效單價</td><td>兩家供應商每百萬 token 混合單價下降。<sup><a href="#fn6">6</a></sup></td><td>token 是模型用量的計量單位；此處是實際用量與費用混合後的價格，未固定同一模型與任務品質。<sup><a href="#fn6">6</a></sup></td></tr>
+      <tr><td>企業支出</td><td>11 月各模型供應商合計僅小增。<sup><a href="#fn7">7</a></sup></td><td>平台觀察到的企業付款；不能直接當成全球模型商營收。<sup><a href="#fn6">6</a><a href="#fn7">7</a></sup></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">租金與 token 單價是不同單位；兩者都不是硬體出廠價，也未衡量完成一項同品質任務的成本。<sup><a href="#fn3">3</a><a href="#fn6">6</a></sup></p>
+  <p class="take">Ornn 以各型 GPU 一小時窗口內的已付交易，按 GPU 數量加權，並把極端價格壓回設定界線，稱為「縮尾」。這套方法能看成交價格，涵蓋範圍仍受貢獻資料的供應商限制。<sup><a href="#fn3">3</a></sup></p>
+  <details class="oq"><summary>原文：Ornn 方法第 2 節，租用範圍</summary><q>OCPI measures on-demand rentals only.</q><sup><a href="#fn3">3</a></sup></details>
+  <p class="take">另一套 SemiAnalysis 合約調查每月訪查逾 100 名市場參與者，估計第 25～75 百分位區間；公開表的 3 個月以上合約採 25% 預付款口徑。它與即時租用並不相同，而且公開表不足以重建媒體所述 B300／GB300 的 11 月合約跌幅，該說法仍列 C 級。<sup><a href="#fn4">4</a><a href="#fn5">5</a><a href="#fn10">10</a></sup></p>
+  <details class="oq"><summary>原文：SemiAnalysis 公開租金表，表尾價格註記</summary><q>Pricing reflects 25th-75th percentile pricing ranges for GPU rental. Pricing reflects 25% prepay for 3m and beyond.</q><sup><a href="#fn5">5</a></sup></details>
+  <details class="gloss-pop"><summary>名詞速查</summary><dl>
+    <dt>GPU 小時</dt><dd>以單顆 GPU、單小時表示運算服務租金，方便同規格比較。<sup><a href="#fn3">3</a></sup></dd>
+    <dt>混合有效價格</dt><dd>觀察實際使用組合所付的單位費用；不等於固定模型的公開牌價。<sup><a href="#fn6">6</a></sup></dd>
+    <dt>月底比、月均比</dt><dd>前者比較兩個月底時點，後者比較兩個月每日結算值的算術平均；本文分開計算。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></dd>
+    <dt>採用年齡</dt><dd>企業開始付費使用 AI 後經過的階段；不同階段比較不等於連續曆月變化。<sup><a href="#fn7">7</a></sup></dd>
+  </dl></details>
+</section>
+
+<section id="s2">
+  <h2 class="sec">2　三個「下降」不能寫成同一件事</h2>
+  <p class="take">租金下降、混合單價下降、未來算力預測下修，各自回答不同問題。尤其媒體所述聯合研究尚缺原件，不能接成「用量增加、營收停滯、機房已過剩」的已證實因果鏈。<sup><a href="#fn10">10</a><a href="#fn11">11</a><a href="#fn13">13</a></sup></p>
+  <div class="vs">
+    <div class="vr"><div class="h">「B300／GB300 首度月減」<small>鉅亨 12/7 租金報導</small></div><div class="o">報導轉述 SemiAnalysis 稱，11 月合約價月減 10%，是「多數合約」首次月減；租期分布與成交樣本未取得，不能擴為全市場首次降價。<span class="lv lvC">C</span><sup><a href="#fn10">10</a></sup></div></div>
+    <div class="vr"><div class="h">「量增 89%，單價降 47%」<small>鉅亨 12/10 轉述彭博</small></div><div class="o">報導指城堡證券與 Ramp 研究自 7 月底起觀察到上述變化，終點未明、原研究未取得。<span class="lv lvC">C</span><sup><a href="#fn11">11</a></sup><br>若量與價屬同一樣本，1.89×0.53≈1.00，只說明兩個四捨五入變動率在算式上可對應支出近乎持平，不能重建官方營收。<span class="rj">研究者推算</span><sup><a href="#fn11">11</a></sup></div></div>
+    <div class="vr"><div class="h">「同營收只需兩成電力」<small>鉅亨 12/8 電力報導</small></div><div class="o">前提是每 MW 電力容量帶來的營收變成原估 5 倍，則同營收所需容量為 1÷5＝20%；這是條件算式，原研究未取得，並非實測耗電已減少。<span class="lv lvC">C</span><span class="rj">研究者推算</span><sup><a href="#fn12">12</a></sup></div></div>
+    <div class="vr"><div class="h">「2028 年算力部署下修」<small>鉅亨 12/9 預測報導</small></div><div class="o">報導所述中國以外新增部署由 50.5 GW 調至 38 GW，是研究預測修訂，原研究未取得；不是已發生的訂單或需求減少。<span class="lv lvC">C</span><sup><a href="#fn13">13</a></sup></div></div>
+  </div>
+  <p class="note">中國黑市每台 B300 伺服器 270 萬美元僅是媒體轉述賣方報價，未確認成交，不能與每 GPU 小時租金互證。<span class="lv lvC">C</span><sup><a href="#fn14">14</a></sup></p>
+</section>
+
+<section id="s3">
+  <h2 class="sec">3　同一 B300 指數 11 月跌，12 月已有部分回升</h2>
+  <p class="take">同一 Ornn 數列從 10 月月底比 +0.3%，轉為 11 月 −12.2%；截至 12/10，相對 11 月底則為 +1.6%。方向確實變過，尚未形成每天一路下跌的軌跡。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></p>
+  <h3 class="subh">B300 六個觀測時點：美元／GPU 小時</h3>
+  <div class="card rates" role="img" aria-label="Ornn B300 即時租用日結算，選取六個時點，單位美元每 GPU 小時：9/30 為 12.27，10/31 為 12.31，11/6 為 13.16，11/11 為 9.70，11/30 為 10.81，12/10 為 10.98。不是完整每日走勢。">
+    <div class="rr"><div class="nm">9/30</div><div class="tr"><i class="net" style="width:93.24%"></i></div><div class="v"><b>12.27</b><small>9 月底</small></div></div>
+    <div class="rr"><div class="nm">10/31</div><div class="tr"><i class="net" style="width:93.54%"></i></div><div class="v"><b>12.31</b><small>10 月底</small></div></div>
+    <div class="rr"><div class="nm">11/6</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>13.16</b><small>11 月高點</small></div></div>
+    <div class="rr"><div class="nm">11/11</div><div class="tr"><i class="net" style="width:73.71%"></i></div><div class="v"><b>9.70</b><small>11 月低點</small></div></div>
+    <div class="rr"><div class="nm">11/30</div><div class="tr"><i class="net" style="width:82.14%"></i></div><div class="v"><b>10.81</b><small>11 月底</small></div></div>
+    <div class="rr"><div class="nm">12/10</div><div class="tr"><i class="net" style="width:83.43%"></i></div><div class="v"><b>10.98</b><small>最新已取得日值</small></div></div>
+  </div>
+  <p class="note">橫條寬度＝數值÷所選時點最大值 13.16×100%，由零起算。這是從 9/12～12/10 共 90 筆日值挑選的時點，未把型號或租期接成一條線；圖中日期依原始結算日。<span class="rj">研究者推算</span><sup><a href="#fn2">2</a></sup></p>
+  <div class="tbl-wrap"><table class="ctbl">
+    <thead><tr><th>比較方式</th><th>11 月結果</th><th>比較基礎</th></tr></thead>
+    <tbody>
+      <tr><td>月底比</td><td>−12.2%</td><td>10/31 的 12.31 → 11/30 的 10.81 美元／GPU 小時。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></td></tr>
+      <tr><td>日結算月均比</td><td>約 −6.8% <span class="rj">研究者推算</span></td><td>10 月均 12.29 → 11 月均 11.46 美元／GPU 小時；兩者都是完整月。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></td></tr>
+      <tr><td>12 月迄今</td><td>較 11 月底 +1.6%</td><td>只到 12/10，不能稱為「12 月月增／月減」。<sup><a href="#fn1">1</a></sup></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">月均是每日結算值的算術平均，未重新按整月交易量加權。較早的 H100 一年約代表價格，曾由 2025 年 10 月 1.70 升至 2026 年 3 月 2.35 美元／GPU 小時；此處僅作背景，不與 B300 連線。<sup><a href="#fn2">2</a><a href="#fn4">4</a></sup></p>
+
+  <h3 class="subh">Ramp 同期量與支出：各自前月同週＝100</h3>
+  <div class="card rates" role="img" aria-label="Ramp token 子樣本，截至 12/4 的完整週對照前月同週。用量與支出各自基期為 100；最新用量指數 117.2，支出指數 102.5。">
+    <div class="rr"><div class="nm">各自基期</div><div class="tr"><i class="oth" style="width:85.32%"></i></div><div class="v"><b>100</b><small>前月同週</small></div></div>
+    <div class="rr"><div class="nm">用量</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>117.2</b><small>原始增幅 +17.2%</small></div></div>
+    <div class="rr"><div class="nm">支出</div><div class="tr"><i class="net" style="width:87.46%"></i></div><div class="v"><b>102.5</b><small>原始增幅 +2.5%</small></div></div>
+  </div>
+  <p class="note">指數＝100×（1＋原始增幅）；寬度＝指數÷117.2×100%。兩條是各自重設基期的變動比較，不是把 token 數與美元相除，也不是週增率或 11 月整月變化。<span class="rj">研究者推算</span><sup><a href="#fn6">6</a></sup></p>
+  <div class="tbl-wrap"><table class="ctbl">
+    <thead><tr><th>混合單價對象</th><th>平台列變動</th><th>每百萬 token 美元</th></tr></thead>
+    <tbody><tr><td>OpenAI 與 Anthropic</td><td>−10.0%</td><td>截至 11/6 完整週 0.48 → 截至 12/4 完整週 0.43。<sup><a href="#fn6">6</a></sup></td></tr></tbody>
+  </table></div>
+  <p class="take">這才是「用得更多、付款增加較慢」的可核對近期例子：量與支出都成長，增幅卻不同。旁表的混合價格只含兩家供應商，涵蓋範圍較窄，不能當作全樣本量與支出的精確除數。<sup><a href="#fn6">6</a></sup></p>
+  <p class="note">0.48 與 0.43 是四捨五入顯示值，跌幅採平台所列 −10.0%。混合價格也可能受模型組合、輸入輸出、快取及量價條件影響；欠缺固定品質分解，不能改寫成同一模型牌價全面調降。<sup><a href="#fn6">6</a></sup></p>
+
+  <h3 class="subh">公開事件與觀測時點分開看</h3>
+  <ol class="tl">
+    <li class="us"><div class="d">2026-04-02</div><div class="e">SemiAnalysis 公開 H100 合約調查方法及較早漲價背景。<sup><a href="#fn4">4</a></sup></div></li>
+    <li class="us"><div class="d">2026-09-12<small>台灣 12:00</small></div><div class="e">此次 B300 公開日資料第一筆；不代表指數首發日。<sup><a href="#fn2">2</a></sup></div></li>
+    <li class="us"><div class="d">2026-10-31<small>台灣 12:00</small></div><div class="e">同一 B300 指數的 10 月底結算。<sup><a href="#fn2">2</a></sup></div></li>
+    <li class="us big"><div class="d">2026-11-30<small>台灣 13:00</small></div><div class="e">B300 11 月底觀測完成，月底比轉負。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></div></li>
+    <li class="us"><div class="d">2026-12-04</div><div class="e">Ramp 最新完整週的截止日；是觀測期間終點，並非發布日。<sup><a href="#fn6">6</a></sup></div></li>
+    <li class="us"><div class="d">2026-12-07<small>台灣 07:10</small></div><div class="e">鉅亨刊出 B300／GB300 合約租金報導。<sup><a href="#fn10">10</a></sup></div></li>
+    <li class="us"><div class="d">2026-12-09</div><div class="e">Ramp 發布 11 月支出月報；頁面未標時刻。<sup><a href="#fn7">7</a></sup></div></li>
+    <li class="us"><div class="d">2026-12-10<small>台灣 04:22／13:00</small></div><div class="e">先有聯合研究的媒體報導；13:00 為本文取得的最新 B300 結算時點。<sup><a href="#fn11">11</a><a href="#fn2">2</a></sup></div></li>
+    <li class="fut"><div class="d">日期未定</div><div class="e">後續完整月、平台修訂與研究原件；<a href="#s6">依同口徑條件再驗證</a>。<sup><a href="#fn1">1</a><a href="#fn6">6</a><a href="#fn11">11</a></sup></div></li>
+  </ol>
+</section>
+
+<section id="s4">
+  <h2 class="sec">4　假期、租期和客戶組合，都讓趨勢判斷仍有保留</h2>
+  <p class="take">反對「已全面、持續降價」的資料就在同一批來源裡：B300 最新回升，11 月兩家模型供應商支出方向相反，拉長期間的 token 支出仍增長。這些足以限制結論，尚不能證明價格壓力全由假期或樣本變化造成。<sup><a href="#fn1">1</a><a href="#fn7">7</a><a href="#fn9">9</a></sup></p>
+  <h3 class="subh">11 月支出分歧：每組自己的 10 月＝100</h3>
+  <div class="card rates" role="img" aria-label="Ramp 11 月模型供應商支出，各組自己的 10 月為 100。OpenAI 指數 93.8、月減 6.2%；Anthropic 指數 105.5、月增 5.5%；所有模型供應商合計指數 100.6、月增 0.6%。">
+    <div class="rr"><div class="nm">OpenAI</div><div class="tr"><i class="net" style="width:88.91%"></i></div><div class="v"><b>93.8</b><small>月增率 −6.2%</small></div></div>
+    <div class="rr"><div class="nm">Anthropic</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>105.5</b><small>月增率 +5.5%</small></div></div>
+    <div class="rr"><div class="nm">所有供應商</div><div class="tr"><i class="net" style="width:95.36%"></i></div><div class="v"><b>100.6</b><small>月增率 +0.6%</small></div></div>
+  </div>
+  <p class="note">指數＝100×（1＋各組月增率）；寬度＝指數÷105.5×100%。合計包含所有模型供應商，各組原始金額與權重不同，+0.6% 不是把兩個分項百分比相加。<span class="rj">研究者推算</span><sup><a href="#fn7">7</a></sup></p>
+  <div class="cl">
+    <div class="card cc"><div class="top"><b>Ramp：價格與假期並存</b><span class="lv lvU">單方說法</span></div><p>平台經濟學家認為價格壓力跨越尖端與輕量模型，並指出美國感恩節拖慢支出。<sup><a href="#fn7">7</a></sup></p><p class="chk">核對：月報有上述解釋，卻未提供本次波動的完整因果分解；不能認定節日已解釋全部變化。<sup><a href="#fn7">7</a></sup></p></div>
+    <div class="card cc"><div class="top"><b>Ornn：回升與樣本限制</b><span class="lv lvA">A</span></div><p>12/10 的短期回升已見於原始數列；方法不公開供應商身分，也承認關聯算力業務帶來結構性利益衝突。<sup><a href="#fn1">1</a><a href="#fn3">3</a></sup></p><p class="chk">核對：A 級代表取得機構原文，不能據此當作全市場普查或獨立審計認證。<sup><a href="#fn3">3</a></sup></p></div>
+    <div class="card cc"><div class="top"><b>馬斯克：集群規格有別</b><span class="lv lvC">C</span></div><p>鉅亨轉述其業務觀察：大型高速互聯集群仍漲，約少於 5,000 顆 GPU、網路要求較低者下跌。<sup><a href="#fn10">10</a></sup></p><p class="chk">核對：原貼文及可比較成交樣本未取得；此說法提示規格分歧，不能反過來證明 Ornn 的跌幅全由小集群造成。<sup><a href="#fn10">10</a><a href="#fn3">3</a></sup></p></div>
+    <div class="card cc"><div class="top"><b>Ramp：拉長期間仍有成長</b><span class="lv lvA">A</span></div><p>冬季公開摘要只確認 token 支出連兩個月幾乎無成長；年度比較則顯示，2025 年 10 月至 2026 年 10 月，用量約增至 10.7 倍、支出約增至 5 倍。<sup><a href="#fn8">8</a><a href="#fn9">9</a></sup></p><p class="chk">核對：量增快於支出可與支出長期增加同時成立，短期持平不能概括全年。<sup><a href="#fn9">9</a></sup></p></div>
+  </div>
+  <details class="oq"><summary>原文：Ramp 12/9 月報，11 月支出段落</summary><q>AI spend continues to slow and was further dragged down by holiday slowdowns over American Thanksgiving.</q><sup><a href="#fn7">7</a></sup></details>
+  <h3 class="subh">採用越久，支出仍增、增速較慢</h3>
+  <div class="card rates" role="img" aria-label="Ramp 不同 AI 採用階段比較：典型企業第一年平均月支出成長率 23.6%；採用第 18 個月為 6.8%。這是採用年齡比較，不是全體企業連續曆月走勢。">
+    <div class="rr"><div class="nm">第一年平均</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>23.6%</b><small>平均月成長率</small></div></div>
+    <div class="rr"><div class="nm">第 18 個月</div><div class="tr"><i class="net" style="width:28.81%"></i></div><div class="v"><b>6.8%</b><small>月成長率仍為正</small></div></div>
+  </div>
+  <p class="note">寬度＝成長率÷23.6×100%；比較的是不同採用階段，不是所有企業支出已減少。<span class="rj">研究者推算</span><sup><a href="#fn7">7</a></sup></p>
+  <p class="take">樣本也要分清楚：Ramp 的逾 8.5 萬家是企業卡與帳單支付母體，token 資料僅涵蓋使用 AI 支出管理產品的子樣本，家數未公開；新增連接供應商時會回補歷史支出、修訂舊估值。比較前後數字時，需要同一期間、同一樣本及同一資料版本。<sup><a href="#fn6">6</a></sup></p>
+  <details class="oq"><summary>原文：Ramp AI Index，Sources and Definitions 的 token 資料定義</summary><q>When a business connects a new provider, we import historical spend and revise past estimates. As a result, our historical estimates are subject to revision.</q><sup><a href="#fn6">6</a></sup></details>
+</section>
+
+<section id="s5">
+  <h2 class="sec">5　台灣目前能對照的是成本口徑，還沒有訂單反轉資料</h2>
+  <p class="take">前文談建案融資與硬體擴建，這次追的是終端支付及租金。本文所用資料沒有台灣分項、接單或貿易數字，不能由租金下跌推算台灣設備訂單已下修。<sup><a href="#fn3">3</a><a href="#fn6">6</a></sup></p>
+  <div class="tbl-wrap"><table class="ctbl">
+    <thead><tr><th>產業類別</th><th>現在能對照的口徑</th><th>仍缺什麼</th></tr></thead>
+    <tbody>
+      <tr><td>伺服器、機櫃與互聯</td><td>同型號、租期、網路及預付條件的服務租金。</td><td>台灣交貨、接單與取消紀錄；租金不能代替硬體出廠價。<sup><a href="#fn3">3</a><a href="#fn4">4</a></sup></td></tr>
+      <tr><td>雲端與軟體服務</td><td>相同模型及工作負載的實付帳單。</td><td>台灣使用樣本與固定品質成本，無法直接套用美國平台混合跌幅。<sup><a href="#fn6">6</a></sup></td></tr>
+      <tr><td>電力與冷卻</td><td>把每 MW 營收假設與實際用電分開檢查。</td><td>台灣機房已實現的用電與設備採購資料；條件式兩成容量不能代替實測。<sup><a href="#fn12">12</a></sup></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="s6">
+  <h2 class="sec">6　等同口徑的後續完整資料，才知道是否成趨勢</h2>
+  <p class="take">下一步要驗證的是價格壓力能否延續，以及在固定樣本後還剩多少。下列更新的確切發布日期均未公告；完整月是比較條件，不是已排定的公告期限。<sup><a href="#fn1">1</a><a href="#fn4">4</a><a href="#fn6">6</a><a href="#fn11">11</a></sup></p>
+  <div class="nx">
+    <div class="nr"><div class="d u">日期未定<br>後續完整月</div><div class="t"><b>Ornn B300 日資料與方法更新：</b>比較同一數列的月底值與日結算月均。若另一完整月仍下降，延續證據增加；若回升持續，就縮小「持續降價」判斷。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a></sup></div></div>
+    <div class="nr"><div class="d u">日期未定<br>下次月度評論</div><div class="t"><b>SemiAnalysis 合約指數與原始觀察：</b>取得同 GPU、租期、網路、預付及起租期的報價與成交樣本。若樣本穩定且連續下降，才擴大結論；若主要是合約組成改變，就維持局部觀察。<sup><a href="#fn4">4</a><a href="#fn10">10</a></sup></div></div>
+    <div class="nr"><div class="d u">日期未定<br>下次公開更新</div><div class="t"><b>Ramp 同期量、價、支出及修訂紀錄：</b>檢查固定群體的支出增幅是否仍落後用量，並排查假期與組合變化。若支出追上用量，或回補後差距改變，就重寫壓力的期間與強度。<sup><a href="#fn6">6</a><a href="#fn7">7</a></sup></div></div>
+    <div class="nr"><div class="d u">日期未定<br>原研究公開時</div><div class="t"><b>城堡證券與 Ramp 聯合研究：</b>核對觀察終點、樣本數、權重、模型組合及資料版本。能重建 89%／47% 後，才從媒體轉述改列原始研究依據。<sup><a href="#fn11">11</a></sup></div></div>
+  </div>
+  <div class="miss"><h3>這篇沒涵蓋的</h3><ul>
+    <li>尚缺聯合研究原件與可重建的 GB300 合約時序；兩者都未以其他型號或另一平台補空。<sup><a href="#fn10">10</a><a href="#fn11">11</a></sup></li>
+    <li>尚缺固定模型、固定客戶與固定任務品質的價格分解，無法量出混合價格下跌各因素的占比。<sup><a href="#fn6">6</a></sup></li>
+    <li>模型發布數與 MySQL 資料庫定價不列為本文 AI 降價證據；本文聚焦租用價格與模型支付。</li>
+  </ul></div>
+
+  <div class="related">
+    <h3>相關議題<small>這篇沒展開、值得再追的問題；之後做成解析會在這裡加連結</small></h3>
+    <ol>
+      <li><span class="rq">同一型 GPU，按需租用與一年約的價差有多大？</span><span class="rw">租期差異可能改變算力全面降價的判斷。</span></li>
+      <li><span class="rq">企業採用更久後，買更強模型的比重增加多少？</span><span class="rw">可拆開能力升級與混合單價下降的影響。</span></li>
+      <li><span class="rq">AI 支出放慢，主要出現在重度使用企業嗎？</span><span class="rw">可檢查少數大客戶是否主導支出訊號。</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="sources">
+  <h2 class="sec">來源與核對</h2>
+  <p class="trial"><b>這篇怎麼寫的：</b>以公開原始數列、平台方法與已提供的公開節錄核對；媒體線索只作有歸屬的短述，原件未取得即保留缺口。月底比、月均、重設基期及條件算式分開處理，沒有把不同租期與平台串成全球降價指數。</p>
+  <div class="card srcbar" role="img" aria-label="本文註腳共 14 則：A 級當事平台或機構原文 9 則，占 64.29%；C 級媒體來源 5 則，占 35.71%。依註腳來源計數，不代表市場涵蓋率。">
+    <div class="track"><i class="a" style="width:64.29%">A 原文 9</i><i class="c" style="width:35.71%">C 媒體 5</i></div>
+    <div class="keyl"><span><i style="background:var(--ok)"></i>A 當事平台或機構原文：9 則</span><span><i style="background:var(--mid)"></i>C 媒體來源：5 則</span></div>
+  </div>
+  <p class="note">來源條寬度＝各等級註腳數÷14×100%，不是依引用次數或市場規模加權。同一篇原文內的因果解釋另標單方說法；鏡像未列為獨立證據。<span class="rj">研究者推算</span></p>
+  <div class="stats"><div class="stat"><b>9／14</b><span>A 級原文來源</span></div><div class="stat"><b>5／14</b><span>C 級媒體來源</span></div><div class="stat"><b>90 筆</b><span>B300 原始日值已核對<sup><a href="#fn2">2</a></sup></span></div></div>
+  <div class="card fn"><ol>
+    <li id="fn1"><span class="lv lvA">A</span>Ornn，B300 Price · Rental Price Index（OCPI-B300），結算至 2026-12-10；月表、近期漲跌與每日結算說明。<a href="https://data.ornn.com/markets/b300">B300 公開價格頁</a>。</li>
+    <li id="fn2"><span class="lv lvA">A</span>Ornn，B300 公開 API 日結算數列，2026-09-12～12-10；共 90 筆，月均與比例由本文計算。<a href="https://data.ornn.com/api/public-index/gpu/B300/index-history">B300 原始日資料</a>。</li>
+    <li id="fn3"><span class="lv lvA">A</span>Ornn，Ornn Compute Price Indices (OCPI): Methodology，未標發布日，2026-12-12 核對；第 2 節範圍與供應商、第 3 節加權縮尾、第 5.2 節利益衝突。<a href="https://data.ornn.com/methodology">OCPI 方法</a>。</li>
+    <li id="fn4"><span class="lv lvA">A</span>SemiAnalysis，H100 一年期合約價格與調查方法公開節錄，2026-04-02；僅使用公開逐字節錄的 H100 漲價與合約調查方法，非全文。<a href="https://newsletter.semianalysis.com/p/the-great-gpu-shortage-rental-capacity">H100 合約方法文章</a>。</li>
+    <li id="fn5"><span class="lv lvA">A</span>SemiAnalysis，GPU Rental Pricing Trends 與公開方法，未標整頁發布日，2026-12-12 核對；靜態 H100 一年約區間至 2026 年 4 月，未提供可重建 11 月 B300／GB300 的合約樣本。<a href="https://gpu-index.semianalysis.com/">公開租金表</a>。</li>
+    <li id="fn6"><span class="lv lvA">A</span>Ramp，AI Index、Tokenomics 與 Sources and Definitions，token 完整週截至 2026-12-04，對照截至 11/6 完整週，2026-12-12 核對；使用公開逐字節錄的完整週表及方法，非全文。<a href="https://ramp.com/data/ai-index/">Ramp AI Index</a>。</li>
+    <li id="fn7"><span class="lv lvA">A</span>Ramp，Ara Kharazian，Busting myths on business AI spend，2026-12-09；11 月供應商支出、感恩節與採用年齡分析，因果解釋另作單方說法。<a href="https://ramp.com/data/ai-index-dec-2026">12 月月報</a>。</li>
+    <li id="fn8"><span class="lv lvA">A</span>Ramp，Winter 2026 Business Spending Report (PE)，公開摘要，未標發布日，2026-12-12 核對；未取得需填信箱的完整報告，摘要未給 89% 數字。<a href="https://ramp.com/reports/2026-winter-business-spending-report-pe">冬季報告摘要</a>。</li>
+    <li id="fn9"><span class="lv lvA">A</span>Ramp，AI token cost for businesses，2026-12-01；只使用公開逐字節錄的 2025 年 10 月～2026 年 10 月量與支出比較，非全文。<a href="https://ramp.com/blog/ai-token-cost-for-businesses">年度量與支出比較</a>。</li>
+    <li id="fn10"><span class="lv lvC">C</span>鉅亨，〈輝達B300、GB300租金首度月減！馬斯克揭AI算力市場兩極化〉，2026-12-07 07:10（台灣時間）；合約觀察及馬斯克原貼文未取得。<a href="https://m.cnyes.com/news/id/6681861">租金報導原刊</a>。</li>
+    <li id="fn11"><span class="lv lvC">C</span>鉅亨，〈AI用量暴增89% 支出卻持平 Citadel Securities：模型商定價能力承壓〉，2026-12-10 04:22（台灣時間），轉述彭博；聯合研究原件、完整方法與確切觀察終點未取得。<a href="https://news.cnyes.com/news/id/6687481">聯合研究報導原刊</a>。</li>
+    <li id="fn12"><span class="lv lvC">C</span>鉅亨，〈創造同樣營收只需原估2成電力就夠？SemiAnalysis示警：AI資料中心恐蓋過頭〉，2026-12-08 07:30（台灣時間）；研究原件未取得，僅用條件算式。<a href="https://m.cnyes.com/news/id/6683692">電力報導原刊</a>。</li>
+    <li id="fn13"><span class="lv lvC">C</span>鉅亨，〈AI資本支出會在2028年轉向嗎？SemiAnalysis下修2028年預測、小摩揭資料中心最大瓶頸〉，2026-12-09 17:10（台灣時間）；原研究未取得，數字為預測修訂。<a href="https://news.cnyes.com/news/id/6685397">部署預測報導原刊</a>。</li>
+    <li id="fn14"><span class="lv lvC">C</span>鉅亨，〈愈禁愈貴！輝達B300中國黑市價漲三成 單台喊270萬美元〉，2026-12-10 21:44（台灣時間），轉述彭博；未取得報價訊息及成交證明。<a href="https://news.cnyes.com/news/id/6689455">伺服器報價原刊</a>。</li>
+  </ol></div>
+  <p class="foot">價格與方法以原始來源為準；未取得的研究不由轉載補成原件，部分月份不當成完整月。這頁是資訊整理，不是投資建議。</p>
+</section>
+
+</div>
+</body>
+</html>
