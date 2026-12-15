@@ -1,0 +1,960 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>歐盟輔助駕駛投票</title>
+<style>
+:root{
+  --bg:#f5f6f8; --card:#ffffff; --ink:#1b2230; --muted:#5a6577; --line:#dfe3ea; --soft:#eef1f5;
+  --acc:#1a5fd0; --acc-bg:#e1ecfd;
+  --tw:#c2410c; --tw-bg:#fdecdb;
+  --ok:#14804a; --ok-bg:#dcf3e6;
+  --mid:#a86b00; --mid-bg:#fbefd4;
+  --bad:#c0392b; --bad-bg:#fbe3df;
+  --b-net:#1a5fd0; --b-add:#8fb3ef; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#1a5fd0; --s-new:#c2410c;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+    --acc:#86b4ff; --acc-bg:#172a4b;
+    --tw:#ffa06b; --tw-bg:#3e2815;
+    --ok:#4cc586; --ok-bg:#12341f;
+    --mid:#e8ab3c; --mid-bg:#3a2c0c;
+    --bad:#ff7b6e; --bad-bg:#3d1a16;
+    --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+    --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+  --acc:#86b4ff; --acc-bg:#172a4b;
+  --tw:#ffa06b; --tw-bg:#3e2815;
+  --ok:#4cc586; --ok-bg:#12341f;
+  --mid:#e8ab3c; --mid-bg:#3a2c0c;
+  --bad:#ff7b6e; --bad-bg:#3d1a16;
+  --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;overflow-wrap:anywhere}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 64px}
+h1,h2,h3,h4,p{margin:0}
+sup{font-size:.7em;line-height:0}
+sup a{color:var(--acc);text-decoration:none;padding:0 1px}
+sup a + a::before{content:",";color:var(--muted);padding-right:1px}
+.kicker{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.03em}
+h1{font-size:clamp(23px,3.3vw,33px);line-height:1.32;margin-top:4px}
+.trial{margin-top:12px;font-size:14px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
+.trial b{color:var(--ink)}
+.three{margin-top:16px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.three h2{font-size:17px}
+.three ol{margin:8px 0 0;padding-left:1.4em;display:grid;gap:8px;font-size:16px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:14px;align-items:center;font-size:13px;color:var(--muted)}
+.lv{display:inline-flex;align-items:center;font-size:12px;font-weight:700;border-radius:6px;padding:0 7px;line-height:1.7;white-space:nowrap}
+.lvA{color:var(--ok);background:var(--ok-bg)}
+.lvB{color:var(--acc);background:var(--acc-bg)}
+.lvC{color:var(--mid);background:var(--mid-bg)}
+.lvU{color:var(--tw);background:var(--tw-bg)}
+.rj{background:var(--mid-bg);border-radius:4px;padding:0 4px;font-size:.92em;white-space:nowrap}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.toc a{font-size:13.5px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:3px 11px}
+
+section{margin-top:42px}
+h2.sec{font-size:clamp(20px,2.4vw,24px);line-height:1.35}
+.take{margin-top:8px;font-size:16px;max-width:54em}
+.note{margin-top:10px;font-size:13.5px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+
+/* 進度 */
+.ladder{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.ladder li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 10px 12px;font-size:13px;line-height:1.5}
+.ladder li b{display:block;font-size:14.5px;line-height:1.35;margin-bottom:3px}
+.ladder li span{color:var(--muted)}
+.ladder li.done{border-top:5px solid var(--ok)}
+.ladder li.now{border:2px solid var(--tw);border-top-width:5px;background:var(--tw-bg)}
+.ladder li.now::before{content:"現在在這";position:absolute;top:-13px;left:8px;background:var(--tw);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:0 8px;line-height:1.8}
+.ladder li.next{border-top:5px dashed var(--line)}
+
+/* 稅率比較 */
+.rates{margin-top:16px;padding:14px 16px}
+.rr{display:grid;grid-template-columns:92px minmax(0,1fr) 128px;gap:10px;align-items:center;padding:4px 0}
+.rr .nm{font-size:14.5px;font-weight:700;text-align:right}
+.rr.tw .nm{color:var(--tw)}
+.rr .tr{position:relative;height:24px;background:var(--soft);border-radius:6px;overflow:hidden}
+.rr .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.rr .tr i.net{background:var(--b-net)}
+.rr .tr i.add{background:var(--b-add)}
+.rr .tr i.oth{background:var(--b-oth)}
+.rr.tw .tr{outline:2px solid var(--tw);outline-offset:1px}
+.rr .v{font-size:14px;line-height:1.35}
+.rr .v b{font-size:15.5px}
+.rr .v small{display:block;color:var(--muted);font-size:12px}
+.rkey{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13.5px}
+.rkey span{display:inline-flex;align-items:center;gap:6px}
+.rkey i{width:14px;height:12px;border-radius:3px;display:inline-block}
+
+/* 不疊加的算法 */
+.stk{margin-top:16px;padding:14px 16px;display:grid;gap:10px}
+.sr{display:grid;grid-template-columns:150px minmax(0,1fr) 58px;gap:10px;align-items:center}
+.sr .nm{font-size:14px;line-height:1.4;font-weight:700}
+.sr .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.sr .bar{display:flex;height:30px;border-radius:6px;overflow:hidden;background:var(--soft)}
+.sr .bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;min-width:0}
+.sr .bar .mfn{background:var(--s-mfn)}
+.sr .bar .old{background:var(--s-old)}
+.sr .bar .new{background:var(--s-new)}
+.sr .tot{font-size:18px;font-weight:800;text-align:right}
+
+/* 時間線 */
+.tl{list-style:none;margin:16px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:131px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl li{position:relative;display:grid;grid-template-columns:118px minmax(0,1fr);gap:28px;padding:6px 0}
+.tl li::before{content:"";position:absolute;left:126px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--muted)}
+.tl li.us::before{border-color:var(--acc);background:var(--acc)}
+.tl li.tw::before{border-color:var(--tw);background:var(--tw)}
+.tl li.fut::before{border-style:dashed;background:var(--card)}
+.tl li.big::before{width:16px;height:16px;left:124px;top:12px;border-color:var(--tw);background:var(--tw);box-shadow:0 0 0 4px var(--tw-bg)}
+.tl .d{font-size:14px;font-weight:700;text-align:right;line-height:1.5;padding-top:4px}
+.tl .d small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.tl .e{font-size:15px;line-height:1.6;padding-top:3px}
+.tl .e .lv{margin-left:6px;vertical-align:1px}
+
+/* 豁免三欄 */
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.gc{padding:14px 16px;border-top:5px solid var(--c)}
+.gc h3{font-size:16px;color:var(--c);line-height:1.4}
+.gc p.sub{font-size:13px;color:var(--muted);margin-top:2px}
+.gc ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.gc li{font-size:14px;line-height:1.55;padding-left:12px;border-left:3px solid var(--line)}
+.gc li small{color:var(--muted)}
+.gok{--c:var(--ok)} .g232{--c:var(--acc)} .gno{--c:var(--bad)}
+.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.cnt div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.cnt b{display:block;font-size:22px;line-height:1.2}
+.cnt span{font-size:13px;color:var(--muted)}
+
+/* 標題對原文 */
+.vs{display:grid;gap:10px;margin-top:16px}
+.vr{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+.vr .h{background:var(--soft);padding:12px 14px;font-size:15px;font-weight:700;line-height:1.5}
+.vr .h small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.vr .o{padding:12px 16px;font-size:14.5px;line-height:1.65}
+.vr .o small{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+.vr .o q{font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;color:var(--muted);quotes:"“" "”"}
+
+/* 官方說法 */
+.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.cc{padding:12px 16px}
+.cc .top{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.cc p{font-size:14.5px;line-height:1.65}
+.cc p.chk{font-size:13px;color:var(--muted);margin-top:6px}
+
+/* 接下來 */
+.nx{display:grid;gap:8px;margin-top:16px}
+.nr{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.nr .d{font-weight:700;font-size:14.5px}
+.nr .d.u{color:var(--muted)}
+.nr .t{font-size:14.5px;line-height:1.6}
+.miss{margin-top:16px;background:var(--soft);border:1px dashed var(--muted);border-radius:12px;padding:12px 16px}
+.miss h3{font-size:15.5px}
+.miss ul{margin:6px 0 0;padding-left:1.2em;font-size:14.5px;display:grid;gap:4px}
+
+/* 來源 */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.stat b{display:block;font-size:clamp(19px,5vw,23px);line-height:1.25;white-space:nowrap}
+.stat span{display:block;font-size:13px;color:var(--muted)}
+.fn{margin-top:16px;padding:12px 16px}
+.fn ol{margin:0;padding-left:1.8em;display:grid;gap:7px;font-size:13.5px;line-height:1.6}
+.fn li .lv{margin-right:4px}
+.fn a{color:var(--acc);word-break:break-all}
+.foot{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.7}
+
+/* 新增：先搞懂背景與 17 項產品舉例 */
+.subh{margin-top:22px;font-size:16.5px;line-height:1.4}
+.bg-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.bgc{padding:14px 16px;display:grid;gap:8px;align-content:start}
+.bgc h3{font-size:16px;line-height:1.4}
+.bgc p{font-size:14.5px;line-height:1.65}
+.bgc ul{margin:0;padding-left:1.2em;display:grid;gap:5px;font-size:14px;line-height:1.55}
+.myth{margin-top:14px;background:var(--tw-bg);border:1px solid var(--tw);border-radius:12px;padding:12px 16px;font-size:14.5px;line-height:1.65}
+.myth h3{font-size:15.5px;color:var(--tw);margin-bottom:4px}
+.myth ul{margin:4px 0 0;padding-left:1.25em;display:grid;gap:5px}
+
+.tbl-wrap{margin-top:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.ctbl,.ptbl{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.55}
+.ctbl{min-width:540px}
+.ptbl{min-width:760px}
+.ctbl th,.ctbl td,.ptbl th,.ptbl td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ctbl thead th,.ptbl thead th{background:var(--soft);font-size:13px;font-weight:700;white-space:nowrap}
+.ctbl tbody tr:last-child td,.ptbl tbody tr:last-child td{border-bottom:none}
+.ptbl th.num,.ptbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ptbl td.num b{font-size:14.5px}
+.ptbl tr.grp td{background:var(--soft);font-weight:700;font-size:13.5px;color:var(--ink);padding:7px 11px}
+.ptbl .code{display:block;font-size:12px;color:var(--muted);font-family:Consolas,"Cascadia Mono",monospace}
+.ptbl .subv{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
+.ptbl .hi{color:var(--tw)}
+.ptbl .ok{color:var(--ok)}
+.ptbl .bad{color:var(--bad)}
+
+.chain{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.chain li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;box-shadow:var(--shadow)}
+.chain li .step{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.chain li .num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;flex-shrink:0}
+.chain li.now-step{border:2px solid var(--tw);background:var(--tw-bg)}
+.chain li.now-step .num{background:var(--tw)}
+.chain li b{display:block;font-size:15px;line-height:1.4;margin-bottom:4px}
+.chain li .src{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:12px;color:var(--muted)}
+
+.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.gloss div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.6}
+.gloss b{display:block;font-size:14.5px;margin-bottom:2px}
+
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.fc{padding:12px 14px;border-top:4px solid var(--c)}
+.fc h3{font-size:15px;color:var(--c);line-height:1.35}
+.fc p{font-size:13.5px;line-height:1.6;margin-top:5px}
+.fc .eq{margin-top:6px;background:var(--soft);border-radius:8px;padding:6px 9px;font-size:13px;font-weight:700}
+.f-now{--c:var(--s-old)} .f-prop{--c:var(--tw)} .f-alt{--c:var(--bad)}
+
+.assume{margin-top:14px;background:var(--mid-bg);border:1px dashed var(--mid);border-radius:12px;padding:11px 15px;font-size:14px;line-height:1.65}
+.assume b{color:var(--ink)}
+
+.pchart{margin-top:16px;padding:14px 16px;display:grid;gap:14px}
+.pr{display:grid;grid-template-columns:168px minmax(0,1fr);gap:12px;align-items:center}
+.pr .pn{font-size:14px;font-weight:700;line-height:1.4}
+.pr .pn small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.pr .bars{display:grid;gap:5px}
+.pr .br{display:grid;grid-template-columns:56px minmax(0,1fr) 48px;gap:8px;align-items:center;font-size:12.5px}
+.pr .br .lb{color:var(--muted);text-align:right;white-space:nowrap}
+.pr .br .tr{height:16px;background:var(--soft);border-radius:5px;overflow:hidden;position:relative}
+.pr .br .tr i{display:block;height:100%;border-radius:5px}
+.pr .br .tr i.c-now{background:var(--s-old)}
+.pr .br .tr i.c-prop{background:var(--s-new)}
+.pr .br .tr i.c-alt{background:var(--bad)}
+.pr .br .tr i.c-zero{background:var(--ok);min-width:4px}
+.pr .br .val{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll-hint{font-size:12.5px;color:var(--muted);margin-top:12px}
+
+@media (max-width:900px){
+  .ladder{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}
+  .g3,.cnt,.bg-cards,.chain,.f3{grid-template-columns:minmax(0,1fr)}
+  .cl,.gloss{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .ladder{grid-template-columns:minmax(0,1fr);row-gap:14px}
+  .ladder li.now{margin-top:6px}
+  .rr{grid-template-columns:64px minmax(0,1fr) 96px;gap:8px}
+  .rr .nm{font-size:13.5px}
+  .rr .v{font-size:13px}
+  .sr{grid-template-columns:minmax(0,1fr) 52px;row-gap:4px}
+  .sr .nm{grid-column:1 / -1}
+  .pr{grid-template-columns:minmax(0,1fr);gap:6px}
+  .pr .br{grid-template-columns:50px minmax(0,1fr) 46px;gap:6px}
+  .tl::before{left:7px}
+  .tl li{grid-template-columns:minmax(0,1fr);gap:2px;padding:6px 0 6px 28px}
+  .tl li::before{left:2px}
+  .tl li.big::before{left:0}
+  .tl .d{text-align:left}
+  .vr{grid-template-columns:minmax(0,1fr)}
+  .nr{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+/* ===== 共用追加樣式（301 那篇沒有、之後每篇都用）。init_template.py 會把這個檔併進 template\head.html ===== */
+
+/* 長引文自己一行 */
+.qline{display:block;margin-top:6px;font-family:Consolas,"Cascadia Mono",monospace;font-size:12.5px;line-height:1.6;color:var(--muted);quotes:"\201c" "\201d"}
+
+/* --- v2 結構：首屏四問、跳轉按鈕、收合的來源等級／名詞速查／原文 --- */
+.four{margin-top:14px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.four h2{font-size:17px}
+.four dl{margin:8px 0 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 12px}
+.four dt{font-size:13.5px;font-weight:800;color:var(--acc);padding-top:1px}
+.four dd{margin:0;font-size:15.5px;line-height:1.65}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.jump a{flex:1 1 220px;display:block;text-decoration:none;font-size:14.5px;font-weight:700;color:var(--acc);background:var(--acc-bg);border:1px solid var(--acc);border-radius:10px;padding:9px 12px}
+.legend-pop,.gloss-pop{margin-top:12px;font-size:13.5px}
+.legend-pop summary,.gloss-pop summary{cursor:pointer;color:var(--acc);font-weight:700}
+.legend-pop>div,.legend-pop>ul,.gloss-pop>dl{margin:8px 0 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.legend-pop>div,.legend-pop>ul{display:grid;gap:6px;list-style:none}
+.gloss-pop dl{display:grid;gap:6px}
+.gloss-pop dt{font-weight:700}
+.gloss-pop dd{margin:0 0 4px;color:var(--muted)}
+.oq{margin:6px 0 2px;font-size:13px}
+.oq summary{cursor:pointer;color:var(--muted);font-weight:600}
+.oq q{display:block;margin-top:6px;padding:8px 12px;background:var(--soft);border-left:3px solid var(--acc);border-radius:6px;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.6;color:var(--ink);quotes:"\201c" "\201d"}
+
+/* --- v3 圖像元件（2026-12-01）。顏色語意固定：綠＝准或已確認、黃＝附條件或延後、紅＝駁回或沒准、灰＝不在權限或媒體說法、藍＝中性數字 --- */
+
+/* 1 首屏：三個大數字＋進度條 */
+.hero3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.hero3 div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow)}
+.hero3 b{display:block;font-size:clamp(19px,5.6vw,28px);line-height:1.2}
+.hero3 span{display:block;font-size:12.5px;color:var(--muted);line-height:1.45}
+.hero3 .ok b{color:var(--ok)} .hero3 .mid b{color:var(--mid)} .hero3 .bad b{color:var(--bad)} .hero3 .num b{color:var(--acc)}
+.steps{display:flex;gap:4px;margin:10px 0 0;padding:0;list-style:none}
+.steps li{flex:1 1 0;min-width:0;font-size:11.5px;line-height:1.35;text-align:center;padding:6px 3px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.steps li b{display:block;font-size:12.5px}
+.steps li.done{background:var(--ok-bg);color:var(--ok)}
+.steps li.now{background:var(--tw);color:var(--card)}
+
+/* 2 範圍帶：把一段範圍（高度、金額、稅率區間）照比例切成幾段 */
+.band{margin-top:14px;padding:16px 16px 14px}
+.band .rowlab{font-size:13px;font-weight:700;margin:10px 0 4px}
+.band .rowlab:first-child{margin-top:0}
+.band .track{position:relative;display:flex;height:30px;border-radius:7px;overflow:hidden;background:var(--soft)}
+.band .seg{height:100%}
+.seg.ok{background:var(--ok)} .seg.mid{background:var(--mid)} .seg.bad{background:var(--bad)} .seg.ask{background:var(--b-add)} .seg.num{background:var(--b-net)}
+.seg.no{background:repeating-linear-gradient(45deg,var(--b-oth) 0 6px,transparent 6px 12px)}
+.band .ticks{position:relative;height:34px;font-size:11.5px;color:var(--muted)}
+.band .ticks span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
+.band .ticks span.low{top:17px}
+.band .ticks span:first-child{transform:none}
+.band .ticks span:last-child{transform:translateX(-100%)}
+.keyl{display:grid;gap:5px;margin-top:10px;font-size:13.5px}
+.keyl span{display:flex;gap:8px;align-items:baseline}
+.keyl i{flex:0 0 14px;height:12px;border-radius:3px;display:inline-block;transform:translateY(1px)}
+
+/* 3 單位圖：一格代表固定數量，量級差很多時用（橫條會細到看不見） */
+.units{margin-top:14px;padding:14px 16px;display:grid;gap:12px}
+.urow{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:start}
+.urow .nm{font-size:13.5px;font-weight:700;line-height:1.4}
+.urow .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:2px;max-width:560px}
+.cells i{aspect-ratio:1;border-radius:2px;background:var(--b-net)}
+.cells.plan i{background:var(--b-add)}
+.cells.real i{background:var(--b-oth)}
+.cells i.half{background:linear-gradient(90deg,var(--b-net) 50%,var(--soft) 50%)}
+.cells.plan i.half{background:linear-gradient(90deg,var(--b-add) 50%,var(--soft) 50%)}
+.cells.real i.half{background:linear-gradient(90deg,var(--b-oth) 50%,var(--soft) 50%)}
+
+/* 4 階梯圖＋時間尺：幾個期限各要做到多少、彼此隔多久 */
+.ms{margin-top:14px;padding:16px}
+.ms .bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;align-items:end;height:150px;border-bottom:2px solid var(--line)}
+.ms .bars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.ms .bars b{font-size:14px;margin-bottom:3px}
+.ms .bars i{display:block;background:var(--b-net);border-radius:6px 6px 0 0;min-height:4px}
+.ms .lab{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;text-align:center;font-size:12.5px;margin-top:6px}
+.ms .lab small{display:block;color:var(--muted);font-size:11.5px}
+.ruler{display:flex;margin-top:14px;font-size:11.5px;color:var(--muted);text-align:center}
+.ruler span{border-top:4px solid var(--b-add);padding-top:4px;min-width:0}
+.ruler span.wait{border-top-color:var(--mid)}
+
+/* 5 裁決列：一列一個爭點，中間的色塊是結果 */
+.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)} .chip.mid{background:var(--mid-bg);color:var(--mid)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)} .chip.out{background:var(--soft);color:var(--muted)}
+.rul{display:grid;gap:8px;margin-top:14px}
+.rul .r{display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(0,1.6fr);gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.rul .r .chip{justify-self:start}
+.rul .issue{font-size:14.5px;font-weight:700;line-height:1.4}
+.rul .issue small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.rul .why{font-size:13.5px;line-height:1.5;color:var(--muted)}
+
+/* 6 來源強度條：這篇有多少靠官方原文 */
+.srcbar{margin-top:14px;padding:14px 16px}
+.srcbar .track{display:flex;height:26px;border-radius:7px;overflow:hidden}
+.srcbar .track i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:var(--card);min-width:0;white-space:nowrap;overflow:hidden}
+.srcbar .track i.a{background:var(--ok)} .srcbar .track i.b{background:var(--acc)} .srcbar .track i.u{background:var(--tw)} .srcbar .track i.c{background:var(--mid)}
+
+@media (max-width:640px){
+  .four dl{grid-template-columns:minmax(0,1fr);gap:2px}
+  .four dd{margin-bottom:8px}
+  .hero3{grid-template-columns:minmax(0,1fr)}
+  .hero3 div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center}
+  .hero3 b{font-size:20px;line-height:1.25}
+  .steps li{font-size:10.5px}
+  .steps li b{font-size:11.5px}
+  .urow{grid-template-columns:minmax(0,1fr);gap:4px}
+  .rul .r{grid-template-columns:minmax(0,1fr);gap:4px}
+}
+
+/* 相關議題（2026-12-06）：文末延伸問題，像 Perplexity；related.md 由 assemble_page.py 放進第 6 節最後 */
+.related{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 4px;box-shadow:var(--shadow)}
+.related h3{font-size:15.5px;margin:0}
+.related h3 small{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:2px}
+.related ol{list-style:none;margin:8px 0 0;padding:0}
+.related li{position:relative;border-top:1px solid var(--line);padding:9px 56px 9px 0}
+.related li::after{content:"\5F85\89E3\6790";position:absolute;right:0;top:11px;font-size:11.5px;line-height:1.4;padding:1px 6px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.related li.done::after{content:"\2192";background:none;font-size:16px;top:8px;font-weight:700;color:var(--tw)}
+.related .rq{display:block;font-weight:600;line-height:1.5}
+.related .rw{display:block;font-size:13px;line-height:1.5;color:var(--muted);margin-top:2px}
+.related li.done a{display:block;color:inherit;text-decoration:none}
+.related li.done .rq{color:var(--tw)}
+/* 本篇追加 */
+/* 現有元件夠用，這篇不新增樣式。 */
+.backlink{margin:0 0 8px;font-size:14px}.backlink a{color:var(--acc);text-decoration:none}.backlink a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="backlink"><a href="../../category.html?cat=news-analysis">← 新聞解析</a></p>
+  <p class="kicker">新聞解析｜資料截至 2026-12-15 23:17（台灣時間）</p>
+  <h1>荷蘭監理機關說特斯拉輔助駕駛即日起全歐有效，正式決定和軟體推送還沒有日期</h1>
+  <div class="hero3" role="img" aria-label="三個重點：速度餘裕上限加 10%，原來是加 50%，單位是百分點；車速超過 130 km/h 要雙手扶方向盤；另外 10 個會員國接受過荷蘭的暫時核准">
+    <div class="mid"><b>+10%</b><span>速度餘裕上限<br>原來 +50%，單位是百分點</span></div>
+    <div class="mid"><b>130</b><span>km/h 以上要雙手扶盤<br>另外一條規則</span></div>
+    <div class="num"><b>10</b><span>另外接受暫時核准的會員國<br>不含發證的荷蘭</span></div>
+  </div>
+  <ol class="steps" aria-label="進度：2026-04-10 荷蘭暫時核准已完成；至 2026-11-16 十國接受已完成；2026-12-15 會員國委員會表決，荷蘭車輛管理局與發言人說已過、登記冊沒有表決表，標現在；執委會簽署、翻譯、官報無日期；荷蘭車輛管理局行政修改既有核准是下一步；對 HW4 或 AI4 推送軟體無日期">
+    <li class="done"><b>荷蘭暫准</b>2026-04-10</li>
+    <li class="done"><b>十國接受</b>至 2026-11-16</li>
+    <li class="now"><b>會員國表決</b>2026-12-15</li>
+    <li><b>簽署官報</b>無日期</li>
+    <li><b>行政改證</b>下一步</li>
+    <li><b>軟體推送</b>無日期</li>
+  </ol>
+  <div class="four">
+    <h2>先看結論</h2>
+    <dl>
+      <dt>之前已經知道的</dt>
+      <dd>2026-04-10 起，荷蘭的暫時型式核准只在荷蘭。到 2026-11-16，荷蘭車輛管理局點名另外十國接受。2026-11-03 起，速度餘裕上限是 +10%，每次發動預設 0%。</dd>
+      <dt>這次新增的</dt>
+      <dd>2026-12-15，荷蘭車輛管理局寫：會員國投票後，執委會已授權，型式核准自當天起在所有會員國有效。執委會發言人則經媒體說，正式授權預期在 2027 年 1 月。約 23:04 的執委會登記冊仍是沒有填日期的草案，表決表是空的。</dd>
+      <dt>還沒定的</dt>
+      <dd>官報、行政改證、軟體推送都沒有日期。歐盟這次文件沒有填 SAE 等級。駕駛人仍要看路，車也不是自動駕駛。</dd>
+      <dt>下一個驗證點</dt>
+      <dd>看登記冊有沒有補上表決結果，以及官報有沒有登出實施決定。登出來，「還沒有正式文件」就要改。2027 年 1 月過完仍沒有，代表發言人的預期落空。</dd>
+    </dl>
+  </div>
+  <nav class="jump">
+    <a href="#s1">看原文准了什麼、沒准什麼 ↓</a>
+    <a href="#s2">看標題和原文差在哪 ↓</a>
+    <a href="#s6">看哪一份文件會改判斷 ↓</a>
+  </nav>
+  <nav class="toc">
+    <a href="#s1">原文寫了什麼</a>
+    <a href="#s2">標題與原文</a>
+    <a href="#s3">規模與時間線</a>
+    <a href="#s4">各方說法</a>
+    <a href="#s5">對台灣的影響</a>
+    <a href="#s6">接下來看什麼</a>
+  </nav>
+  <details class="legend-pop">
+    <summary>ⓘ 來源等級說明</summary>
+    <div>
+      <span><span class="lv lvA">A</span> 當事機關、法規或登記冊原文</span>
+      <span><span class="lv lvB">B</span> 材料標成兩個來源層級的媒體轉述；本篇這一則沒有執委會新聞稿</span>
+      <span><span class="lv lvC">C</span> 單一媒體或快訊</span>
+      <span><span class="lv lvU">單方說法</span> 當事人自己的主張；主管機關原文這篇用 A</span>
+      <span><span class="rj">研究者推算</span> 用原文規則乘出來或把日期相減，不是文件裡的另一個數字</span>
+    </div>
+  </details>
+</header>
+
+<section id="s1">
+  <h2 class="sec">荷蘭車輛管理局寫「全歐有效」，執委會登記冊上仍是草案</h2>
+  <p class="take">荷蘭車輛管理局（RDW，這次負責核准的主管機關）寫得很明確：會員國在機動車技術委員會（TCMV）投票後，執委會已授權，型式核准自 2026-12-15 起在所有會員國有效。執委會自己的文件還沒跟上：登記冊上的實施決定仍是沒有填日期的草案，發言人經媒體說正式授權預期在 2027 年 1 月。車主要等到簽署、刊登、荷蘭修改證書之後，由特斯拉推送軟體才用得到，這幾步都沒有日期。<sup><a href="#fn1">1</a><a href="#fn6">6</a><a href="#fn17">17</a></sup></p>
+
+  <div class="card band" role="img" aria-label="速度餘裕上限的尺是 0 到正 50 個百分點。舊上限正 50% 佔滿整條。新上限正 10% 佔 20%，其餘 80% 不再是允許的上限。這不是車速從 50 公里改成 10 公里">
+    <div class="rowlab">舊上限（2026-11-03 之前）</div>
+    <div class="track"><div class="seg mid" style="width:100%"></div></div>
+    <div class="rowlab">新上限（2026-11-03 起）</div>
+    <div class="track"><div class="seg ok" style="width:20%"></div><div class="seg no" style="width:80%"></div></div>
+    <div class="ticks"><span style="left:0">0%（發動時預設）</span><span style="left:20%">+10</span><span style="left:100%">+50 個百分點</span></div>
+    <div class="keyl">
+      <span><i style="background:var(--mid)"></i>舊上限 +50 個百分點</span>
+      <span><i style="background:var(--ok)"></i>新上限 +10 個百分點，仍在允許範圍</span>
+      <span><i style="background:var(--b-oth)"></i>超過 +10、到舊的 +50：不再是上限</span>
+    </div>
+  </div>
+  <p class="note">同一把尺的終點是舊上限 50 個百分點。新上限 10÷50×100%＝20%，其餘 40 個百分點佔 80%。<span class="rj">研究者推算</span> 這張圖量的是速度餘裕的百分點，不是速限從 50 公里改成 10 公里。各速限乘出來的公里數在第三節。<sup><a href="#fn3">3</a></sup></p>
+
+  <div class="g3">
+    <article class="card gc g232">
+      <h3>已寫出的說法</h3>
+      <p class="sub">投票與授權，出自 RDW 與發言人</p>
+      <ul>
+        <li>RDW 2026-12-15：自當天起，特斯拉輔助駕駛（TAD，先前叫 FSD Supervised）獲准在整個歐盟使用，並寫這跟著執委會的一項決定。<sup><a href="#fn1">1</a></sup></li>
+        <li>同一頁：投票之後執委會已授權；動詞是 publishes（公布）。自 2026-12-15 起，型式核准在所有會員國有效。<sup><a href="#fn1">1</a></sup></li>
+        <li>發言人經 Euronews：歐盟國家以合格多數投票允許，正式授權預期在 2027 年 1 月。沒有點名發言人。<sup><a href="#fn17">17</a></sup></li>
+        <li>會議時間戳是 2026-12-14T23:00:00Z，等於台灣時間 2026-12-15 07:00、歐洲中部時間當日 00:00。開始與結束是同一個戳，沒有表決結果。<sup><a href="#fn5">5</a></sup></li>
+      </ul>
+    </article>
+    <article class="card gc gno">
+      <h3>文件上還沒有的</h3>
+      <p class="sub">約 23:04 的登記冊，以及還沒出現的官報</p>
+      <ul>
+        <li>文件 120043 第 1 版標題仍是沒有填日期的實施決定草案，授權荷蘭去發證。<sup><a href="#fn6">6</a></sup></li>
+        <li>表決表是空的。沒有國別、票數、人口比重，也沒有執委會新聞稿。<sup><a href="#fn6">6</a><a href="#fn17">17</a></sup></li>
+        <li>簽署後的下一步仍包括：譯成全部官方語文、刊登歐盟官報、RDW 以行政程序修改既有型式核准、特斯拉推送軟體。沒有推送日。<sup><a href="#fn1">1</a></sup></li>
+        <li>歐盟這次文件沒有填 SAE 等級。至少 36 個月是法規文字，這張決定還沒有官報，不能當成已經起算。<sup><a href="#fn1">1</a><a href="#fn7">7</a><a href="#fn8">8</a></sup></li>
+      </ul>
+    </article>
+    <article class="card gc gok">
+      <h3>駕駛人條件</h3>
+      <p class="sub">RDW 已公布的使用方式</p>
+      <ul>
+        <li>裝了 TAD 的車不是自動駕駛。駕駛人仍負責，要看路，要能立刻接管。<sup><a href="#fn1">1</a></sup></li>
+        <li>速度餘裕上限 +10%（原來 +50%）。每次發動，預設偏離 0%。<sup><a href="#fn3">3</a></sup></li>
+        <li>車速高於 130 km/h，雙手要放在方向盤上。<sup><a href="#fn4">4</a></sup></li>
+        <li>硬體是 4.0 版（HW4/AI4）或更新。製造商要繼續監測、通報事件、交定期報告。<sup><a href="#fn1">1</a></sup></li>
+      </ul>
+    </article>
+  </div>
+
+  <h3 class="subh">批的是第 39 條的例外，不是一份已經填好日期的證書</h3>
+  <p>新技術不一定裝得進現行歐盟技術法規。RDW 寫，因此有例外程序，規定在法規 (EU) 2018/858 第 39 條。2026-11-16 的更新另寫，TAD 的核准不是一般型式核准。<sup><a href="#fn1">1</a><a href="#fn4">4</a></sup></p>
+  <details class="oq"><summary>原文：RDW 2026-12-15 說明，「How was the European type approval obtained?」段</summary><q>This procedure is set out in Article 39 of Regulation (EU) 2018/858.</q></details>
+  <p>第 39 條第 3 項：執委會應制定實施法案，決定是否給予授權；實施法案依第 83 條第 2 項的審查程序通過。第 4 項：實施法案還沒通過之前，核准機關可以發暫時的歐盟型式核准，效力只在該核准機關所屬會員國。第 5 項：其他會員國可以在自己境內接受，但要書面通知原核准機關。<sup><a href="#fn7">7</a></sup></p>
+  <details class="oq"><summary>原文：法規 (EU) 2018/858 原始官報第 39 條第 3 項，2018-06-14</summary><q>The Commission shall adopt implementing acts to decide whether to grant the authorisation referred to in the first subparagraph of this paragraph. Those implementing acts shall be adopted in accordance with the examination procedure referred to in Article 83(2).</q></details>
+  <details class="oq"><summary>原文：同條第 4 項</summary><q>Pending adoption of implementing acts referred to in paragraph 3, the approval authority may grant a provisional EU type-approval, valid only in the territory of the Member State of that approval authority, in respect of a type of vehicle covered by the exemption sought.</q></details>
+  <details class="oq"><summary>原文：同條第 5 項。換行後 “type-” 與 approval 之間留有空格</summary><q>Approval authorities of other Member States may accept the provisional EU type-approval referred to in paragraph 4 within their territory, provided they inform the approval authority that granted the provisional EU type- approval of their acceptance in writing.</q></details>
+  <p>2026-04-10，RDW 寫這份型式核准當時 <q>valid only in the Netherlands</q>。全歐盟還要申請，會員國投票；那頁用的字是 <q>a majority of votes</q>，不是 qualified majority。2026-12-15 發言人經 Euronews 才說合格多數。兩句不要併成同一種門檻。<sup><a href="#fn2">2</a><a href="#fn17">17</a></sup></p>
+  <p>第 6 項寫，歐盟型式核准在任何情況下至少 <q>at least 36 months</q>。實施法案可以加限制，包括車輛數量上限。草案本文沒有公開，上限有沒有寫，這次看不到。36 個月是法規句子，不是這次證書已經開始起算。<sup><a href="#fn7">7</a><a href="#fn6">6</a></sup></p>
+  <p>第 83 條把審查程序交給 TCMV，並寫：委員會沒有送出意見時，執委會不得通過該實施法案草案。法規 (EU) No 182/2011 第 5 條第 2 項則寫：委員會送出正面意見時，執委會應通過草案。登記冊沒有寫這次是正面意見、負面意見，還是沒有意見。有正面意見就應通過，不能倒推成這次一定已經通過。<sup><a href="#fn7">7</a><a href="#fn9">9</a><a href="#fn6">6</a></sup></p>
+  <details class="oq"><summary>原文：2018/858 第 83 條第 2 項後段</summary><q>Where the committee delivers no opinion, the Commission shall not adopt the draft implementing act and the third subparagraph of Article 5(4) of Regulation (EU) No 182/2011 shall apply.</q></details>
+  <details class="oq"><summary>原文：182/2011 第 5 條第 2 項，英文官報</summary><q>Where the committee delivers a positive opinion, the Commission shall adopt the draft implementing act.</q></details>
+  <p>同一份 182/2011 官報的歐洲議會、理事會與執委會共同聲明說，非常例外時，投票後若出現新情況，執委會可以在通知委員會與立法者之後決定不通過。這次沒有看到執委會引用這段。本文不用它預測會不會反悔。<sup><a href="#fn9">9</a></sup></p>
+  <details class="oq"><summary>原文：182/2011 英文官報文末，三方聲明</summary><q>Article 5(2) of this Regulation requires the Commission to adopt a draft implementing act where the committee delivers a positive opinion. This provision does not preclude that Commission may, as is the current practice, in very exceptional cases, take into consideration new circumstances that have arisen after the vote and decide not to adopt a draft implementing act, after having duly informed the committee and the legislator.</q></details>
+  <p>第 40 條寫，執委會一旦依第 39 條授權，應立刻採取必要步驟，修改相關法規以跟上技術發展。那是授權之後的立法工作，不是車主哪一天能開。<sup><a href="#fn7">7</a></sup></p>
+
+  <h3 class="subh">登記冊上的標題，授權的是荷蘭去發證</h3>
+  <p>文件 120043 第 1 版的標題，是一份還沒填日期的實施決定草案：授權荷蘭王國發給 “Tesla Assisted Driving” 的歐盟型式核准。抓取時間約台灣時間 2026-12-15 23:04（約歐洲中部時間 16:04）。最後更新是台灣時間 2026-12-10 18:19，比表決早五天。文件類型寫的是實施決定草案，狀態是已送出，不等於已經刊登；附件沒有公開，表決表是空的。<sup><a href="#fn6">6</a></sup></p>
+  <details class="oq"><summary>原文：執委會委員會登記冊文件 120043 第 1 版標題</summary><q>COMMISSION IMPLEMENTING DECISION of XXX on authorising the Kingdom of the Netherlands to grant EU type-approval for the ‘Tesla Assisted Driving’ system</q></details>
+  <p>RDW 同一天寫，自 2026-12-15 起 TAD 獲准在整個歐盟使用，這跟著執委會的一項決定；也寫執委會現已授權在全歐盟使用。過去數月另有十個會員國接受這份核准，十國的國名不在這句裡。兩份材料並列：RDW 寫已經全歐有效，登記冊仍是草案。<sup><a href="#fn1">1</a><a href="#fn6">6</a></sup></p>
+  <details class="oq"><summary>原文：RDW 2026-12-15 說明首段</summary><q>From 15 December 2026, the Tesla Assisted Driving (TAD) driver assistance system, formerly known as FSD Supervised, is approved for use throughout the European Union. This follows a decision by the European Commission.</q></details>
+  <details class="oq"><summary>原文：同頁「What does the European approval mean?」</summary><q>Since 10 April 2026, the Tesla Assisted Driving (TAD) driver assistance system has been approved for use in the Netherlands. Over the past months, ten other EU Member States have accepted this approval. The European Commission has now authorised the use of TAD throughout the EU.</q></details>
+  <details class="oq"><summary>原文：同頁程序段。publishes 是公布，這句沒有寫已刊登於官報</summary><q>Following the vote in the committee, the European Commission authorised the rollout throughout the EU. The European Commission publishes the implementing act. From 15 December 2026, the type approval is valid in all EU Member States.</q></details>
+  <p>會議英文標題是 “Meeting of the Technical Committee on Motor Vehicles on 15.12.2026”，代碼 CMTD(2026)1974。這個時間戳沒有寫幾點幾分表決，也沒有寫結果。約台灣時間 23:03 抓取時，時間戳已過，紀錄仍不是表決結果。<sup><a href="#fn5">5</a></sup></p>
+  <details class="oq"><summary>原文：會議 JSON 的 startDate。endDate 是同一個時間戳</summary><q>"startDate" : "2026-12-14T23:00:00Z"</q></details>
+
+  <h3 class="subh">合格多數的條約門檻，沒有寫這次過了沒有</h3>
+  <p>這次收錄到的條約文字是歐盟條約第 16 條第 4 項匈牙利文官報，不是英文版。自 2014-11-01 起，合格多數需要理事會成員至少 55% 的贊成，至少 15 名成員投下，而且這些成員代表的人口至少占歐盟人口 65%。條約沒有寫這次 TCMV 投票的國別，也沒有寫過了沒有。英文條文這次沒有取得。媒體寫的「15 國、65%」不能代替這段條約，也不能當成這次的開票結果。<sup><a href="#fn10">10</a></sup></p>
+  <details class="oq"><summary>原文：歐盟條約第 16 條第 4 項，匈牙利文官報</summary><q>2014. november 1-jétől a minősített többséghez a Tanács tagjai legalább 55%-ának – legalább tizenöt tag által leadott, egyben az Unió népességének legalább 65%-át kitevő tagállamokat képviselő – szavazata szükséges.</q></details>
+
+  <h3 class="subh">這是要人監督的輔助；SAE 第 2 級是法規對一整類系統的寫法</h3>
+  <p>RDW 寫，裝了 TAD 的車不是自動駕駛。駕駛人仍對駕駛負責，必須繼續看路，並且隨時準備立刻接管。2026-04-10 對當時仍稱 FSD Supervised 的系統寫：手不必放在方向盤上，但必要時必須能立刻接管；不可以拿來讀報紙。2026-11-16 加上另一條：車速高於 130 km/h，雙手必須放在方向盤上。兩條一起看，不是「手永遠可以不扶」，也不是「手永遠要扶」。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn4">4</a></sup></p>
+  <details class="oq"><summary>原文：RDW 2026-12-15，「Who is driving and who is responsible?」</summary><q>A vehicle equipped with TAD is not self-driving. The driver remains responsible for driving, must continue to pay attention to the road and must always be ready to take over immediately.</q></details>
+  <details class="oq"><summary>原文：RDW 2026-04-10，手與方向盤</summary><q>Hands therefore do not have to be on the steering wheel, but must be able to take over immediately if necessary.</q></details>
+  <details class="oq"><summary>原文：RDW 2026-04-10，舉例</summary><q>It is therefore not permitted or possible, for example, to read a newspaper while driving.</q></details>
+  <details class="oq"><summary>原文：RDW 2026-11-16</summary><q>At speeds above 130 km/h, the driver must keep their hands on the steering wheel.</q></details>
+  <p>TAD 開啟時，感測器監測駕駛人是否注意、是否能立刻接管方向盤。不夠注意就警告；反覆不注意，系統可以暫時不能用。RDW 這段沒有寫把車完全停住。UN R171（DCAS，駕駛人操作的車輛控制輔助系統；2024-09-22 生效）寫的是另一套：警告之後駕駛人沒有回應、也沒有採取必要控制，系統應把車完全停住。兩段並列，不要併成同一種機制。<sup><a href="#fn1">1</a><a href="#fn8">8</a></sup></p>
+  <details class="oq"><summary>原文：RDW 2026-12-15，注意義務與暫時不能用</summary><q>When TAD is enabled, sensors monitor whether the driver is paying attention and can take over steering immediately. If the system detects that the driver is not sufficiently attentive, it issues warnings. If the driver repeatedly fails to pay sufficient attention, the system may become temporarily unavailable.</q></details>
+  <details class="oq"><summary>原文：UN R171，駕駛人未回應警告時</summary><q>It will further bring the vehicle to a complete stop, if the driver had not responded to the system’s warnings and had not taken necessary control actions.</q></details>
+  <p>同一份 UN R171 把 DCAS 這一整類寫成 SAE J3016 的第 2 級（部分自動化）：系統只做車輛動態控制的一部分，駕駛人要做其餘控制，並監督系統與車輛環境。這是法規對 DCAS 這個類別的寫法。歐盟這次文件沒有把特斯拉這次核准填成第 2 級。美國兩封函裡也沒有 SAE 等級這幾個字。<sup><a href="#fn8">8</a><a href="#fn13">13</a><a href="#fn14">14</a></sup></p>
+  <details class="oq"><summary>原文：UN R171 對 DCAS 類別的 SAE 寫法</summary><q>According to the standard SAE J3016 (Taxonomy and Definitions for Terms Related to Driving Automation Systems for On-Road Motor Vehicles), DCAS are treated as ‘SAE level 2 according to SAE J3016’ (partial automation), systems that are only capable of performing parts of the vehicle dynamic control, and thus require a driver to perform the remainder of dynamic control, as well as to supervise the system operation and vehicle environment (1).</q></details>
+  <p>速度餘裕是駕駛人可設的百分比，讓系統在安全與車流需要時偏離適用速限。這個餘裕原來是 +50%，2026-11-03 起上限改為 +10%。每次發動，預設是偏離 0%，其他與速度有關的功能也預設關閉。UN R171 另寫，系統不得讓駕駛人設定一個預設偏移，使當前最高速度應當超過系統判定的道路速限。兩段文字並列。RDW 沒有寫豁免的是哪一條，草案本文也未公開，本文不寫成「+10% 違反 R171」，也不寫成「這次豁免的就是這一條」。<sup><a href="#fn3">3</a><a href="#fn8">8</a><a href="#fn6">6</a></sup></p>
+  <details class="oq"><summary>原文：RDW 2026-11-03，速度餘裕</summary><q>The driver can set a speed margin: a percentage by which the system may deviate from the applicable speed limit if necessary for safety and traffic flow. This margin was +50% and is now being limited to a maximum of +10%.</q></details>
+  <details class="oq"><summary>原文：同頁，發動時的預設</summary><q>When the car is started, the speed margin setting defaults to a 0% deviation. Other speed-related functions are also disabled by default.</q></details>
+  <details class="oq"><summary>原文：UN R171，預設超速偏移</summary><q>The system shall not enable the driver to set a default offset by which the current maximum speed is supposed to exceed the system-determined road speed limit.</q></details>
+  <p>核准不是監督的終點。RDW 寫，製造商必須繼續監測系統、通報事件、提交定期報告；RDW 以型式核准機關的身分監督這些義務。這是 RDW 的句子，不是第 39 條條文裡的句子。RDW 並寫，這套系統已評估與測試超過 <q>more than 18 months</q>，包含試驗場與公共道路。<sup><a href="#fn1">1</a></sup></p>
+  <details class="oq"><summary>原文：RDW 2026-12-15，「How does the RDW monitor the system?」</summary><q>Granting approval does not mark the end of the RDW's oversight of a manufacturer. Manufacturers are required to continue monitoring their systems, report incidents and submit periodic reports. The RDW oversees compliance with these obligations as part of its responsibilities as a type approval authority.</q></details>
+  <p>軟體由特斯拉以更新提供，適用車型的硬體是 HW4/AI4 或更新。這句沒有推送日期，也沒有寫已經推完。硬體版本與何時更新，RDW 寫請洽特斯拉。<sup><a href="#fn1">1</a></sup></p>
+  <details class="oq"><summary>原文：RDW 2026-12-15，簽署後的下一步</summary><q>Following the signing of the legislative act, the next steps are:</q><q>Translation of the legislative act into all official EU languages.</q><q>Publication in the Official Journal of the European Union.</q><q>Amendment of the existing type approval by the RDW. This is an administrative process.</q><q>Rollout of the software update by Tesla. Tesla Assisted Driving (TAD) will be made available to Tesla drivers through a software update. TAD is available for Tesla models equipped with hardware version 4.0 (HW4/AI4) or later.</q></details>
+
+  <h3 class="subh">4 月的暫時核准、12 月 15 日的說法、登記冊，三欄對一下</h3>
+  <div class="tbl-wrap">
+    <table class="ctbl">
+      <thead>
+        <tr><th>項目</th><th>今天看得到的狀態</th><th>RDW 怎麼寫</th><th>另一份文件</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>效力範圍</td><td>說法與草案並存</td><td>2026-04-10：只在荷蘭。2026-12-15：自當天起所有會員國有效</td><td>登記冊標題是授權荷蘭去發歐盟型式核准</td></tr>
+        <tr><td>會員國這一關</td><td>有人說投過，沒有表決表</td><td>4 月寫還要投票，用字是 a majority。12 月 15 日寫投票後執委會已授權</td><td>登記冊的表決表是空的。發言人經媒體說合格多數，正式授權預期 2027 年 1 月</td></tr>
+        <tr><td>啟用</td><td>沒有推送日</td><td>簽署後還有翻譯、官報、行政改證，再由特斯拉推送。硬體 HW4/AI4 或更新</td><td>特斯拉經媒體說：執委會公布批准就推，軟體已準備好</td></tr>
+        <tr><td>駕駛人</td><td>輔助，要人看路</td><td>不是自動駕駛。超過 130 km/h 雙手扶盤。餘裕上限 +10%，發動時預設 0%</td><td>UN R171 把 DCAS 這個類別寫成 SAE 第 2 級；這次文件沒有填等級</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">左表第二欄是讀者最需要的狀態。各格的句子分別來自主管機關頁面、登記冊與 Euronews，出處見上文註腳。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a><a href="#fn4">4</a><a href="#fn6">6</a><a href="#fn8">8</a><a href="#fn17">17</a></sup></p>
+
+  <details class="gloss-pop">
+    <summary>名詞速查</summary>
+    <dl>
+      <dt>TAD／FSD Supervised</dt>
+      <dd>Tesla Assisted Driving，特斯拉輔助駕駛。RDW 寫先前叫 FSD Supervised。RDW 寫裝了它的車不是自動駕駛。</dd>
+      <dt>RDW</dt>
+      <dd>荷蘭車輛管理局，這次的型式核准機關。</dd>
+      <dt>型式核准</dt>
+      <dd>車輛或系統上路前，由核准機關依技術法規核發的許可。這次走的是例外程序，不是 RDW 所說的一般型式核准。</dd>
+      <dt>第 39 條</dt>
+      <dd>法規 (EU) 2018/858 的新技術例外。實施法案通過前，可發只在核發國有效的暫時核准；其他國家要書面接受，才在自己境內有效。</dd>
+      <dt>TCMV</dt>
+      <dd>機動車技術委員會。2018/858 第 83 條把它定為審查程序的委員會。會議代碼 CMTD(2026)1974。</dd>
+      <dt>實施決定／官報</dt>
+      <dd>執委會的實施法案。RDW 把翻譯後刊登歐盟官報列在簽署之後。這次還沒看到官報文本。</dd>
+      <dt>合格多數</dt>
+      <dd>這次只有匈牙利文條約第 16 條第 4 項：至少 55% 的理事會成員、至少 15 名、且代表至少 65% 人口。它沒有寫這次投票結果。</dd>
+      <dt>DCAS／UN R171</dt>
+      <dd>駕駛人操作、持續協助縱向與橫向控制的一類系統。UN R171 把這個類別寫成 SAE 第 2 級。責任留在駕駛人。</dd>
+      <dt>SAE 第 2 級</dt>
+      <dd>SAE J3016 的部分自動化。這裡只出現在 UN R171 對 DCAS 類別的句子，不是這次核准書上的欄位。</dd>
+      <dt>HW4／AI4</dt>
+      <dd>RDW 寫的硬體 4.0 版或更新。沒有寫哪一天推送。</dd>
+      <dt>速度餘裕</dt>
+      <dd>駕駛人可設的百分比，讓系統在安全與車流需要時偏離表定速限。上限現為 +10%，發動時預設 0%。</dd>
+    </dl>
+  </details>
+</section>
+
+<section id="s2">
+  <h2 class="sec">標題說的方向沒錯，但車主今天還用不到</h2>
+  <p class="take">「獲准擴到全歐盟」對得上 RDW 當天的說明；「合格多數」和「公布批准才推出」也對得上 Euronews 的引文。要打折的有三點：官報還沒刊登、軟體還沒推送，所以不是今天就能開；義大利不在 RDW 的名單；「最遲 1 月底全面推行」只有匿名快訊。新浪三則快訊頁幾乎只有標題那一句，本文不把它們擴寫成一篇報導的細節。<sup><a href="#fn17">17</a><a href="#fn18">18</a><a href="#fn19">19</a><a href="#fn20">20</a><a href="#fn21">21</a></sup></p>
+  <div class="vs">
+    <div class="vr">
+      <div class="h">新浪 18:46<small>頁面標 12.15 18:46，幾乎只有這一句</small><q>欧盟委员会表示，欧盟国家以合格多数投票批准特斯拉在欧洲大陆的辅助驾驶功能。</q></div>
+      <div class="o"><span class="chip mid">部分成立</span>發言人經 Euronews 有合格多數這句，正式授權預期在 2027 年 1 月。登記冊沒有表決表，也沒有執委會新聞稿。投票這件事是媒體轉述加上 RDW 的敘述，不是已刊登的實施決定。<sup><a href="#fn17">17</a><a href="#fn18">18</a><a href="#fn6">6</a><a href="#fn1">1</a></sup></div>
+    </div>
+    <div class="vr">
+      <div class="h">新浪 18:28<small>頁面標 12.15 18:28，幾乎只有這一句</small><q>特斯拉表示，一旦欧盟委员会公布批准，软件已准备就绪，将开始推出。</q></div>
+      <div class="o"><span class="chip ok">說法相符</span>Euronews 引特斯拉在 X 的句子是：執委會公布批准就開始推出，軟體已經準備好。相符的是「他們這樣說」。這句沒有寫 2026-12-15 已經推到車上。特斯拉自己的貼文這次沒有取得。<sup><a href="#fn17">17</a><a href="#fn19">19</a></sup>
+        <details class="oq"><summary>原文：Euronews 引特斯拉在 X 的句子</summary><q>The carmaker said on X: "Rollout will begin once the European Commission publishes approval – the software is ready to go."</q></details>
+      </div>
+    </div>
+    <div class="vr">
+      <div class="h">新浪 21:33<small>頁面標 12.15 21:33，幾乎只有這一句</small><q>欧盟官员：最迟在1月底，荷兰将在全欧盟范围内获得批准，并且可以全面推行。</q></div>
+      <div class="o"><span class="chip bad">不是期限</span>只有匿名快訊，沒有官員姓名，沒有文件編號。「最遲 1 月底」與「全面推行」不當成已排定的程序。Euronews 的發言人句子是 expected to follow in January 2027，沒有寫到 1 月底，也沒有寫全面推行。<sup><a href="#fn20">20</a><a href="#fn17">17</a></sup></div>
+    </div>
+    <div class="vr">
+      <div class="h">鉅亨標題與 Euronews 標題<small>鉅亨頁面標 2026-12-15 19:32。標題裡的價格句子本文不引</small>鉅亨寫 <q>特斯拉輔助駕駛將擴至27國</q>。Euronews 標題是 <q>Tesla gets green light for assisted driving in all 27 EU countries</q>。</div>
+      <div class="o"><span class="chip mid">部分成立</span>RDW 寫自當天起在所有會員國有效，所以「擴至全歐盟」有主管機關的依據，只是 RDW 沒有寫 27 這個數字。要補的一句是：軟體還沒推送，車主今天還不能用。12 月 15 日之前，RDW 點名的是另外十國加上發證的荷蘭。鉅亨內文另寫已在比利時、芬蘭等 12 國推出，和 RDW 的十國加荷蘭對不上，本文不採用 12。鉅亨寫據路透；路透原文沒有取得，這句不能升成路透原文。<sup><a href="#fn21">21</a><a href="#fn17">17</a><a href="#fn1">1</a><a href="#fn4">4</a></sup></div>
+    </div>
+    <div class="vr">
+      <div class="h">Euronews 內文的義大利<small>標題之外的國家名單</small>4 月荷蘭核准之後，內文接著寫義大利等國。</div>
+      <div class="o"><span class="chip bad">名單沒有</span>RDW 2026-11-03 與 2026-11-16 的公開名單都沒有義大利。12 月 15 日的 RDW 頁只說另外十個，沒有補國名。本文不把義大利寫成官方已接受。<sup><a href="#fn17">17</a><a href="#fn3">3</a><a href="#fn4">4</a><a href="#fn1">1</a></sup>
+        <details class="oq"><summary>原文：Euronews 內文的國家順序</summary><q>In April, the Netherlands was the first EU country to approve the technology, followed by Italy, Estonia, Belgium, Lithuania, Slovakia, Denmark and Finland, among others.</q></details>
+      </div>
+    </div>
+  </div>
+  <p class="note">綠色只表示媒體那句和 Euronews 引的特斯拉句子對得上，不表示軟體已經推完。黃色是只對上一半。紅色是不能當成 RDW 的名單或已排定的期限。人口比例的媒體演算法本文不用，也不把它當成這次投票結果。</p>
+</section>
+
+<section id="s3">
+  <h2 class="sec">點名接受的是十國；啟用日沒有寫出來</h2>
+  <p class="take">A 級材料沒有車主啟用日。特斯拉經媒體說，執委會公布批准就推，軟體已準備好。發言人經 Euronews 說正式授權預期在 2027 年 1 月，那是預期，不是截止日。新浪的「最遲 1 月底」不放進下面的期限。12 月 15 日之前，RDW 點名的是另外十國；27 這個數字沒有出現在 RDW 或登記冊。<sup><a href="#fn1">1</a><a href="#fn17">17</a><a href="#fn4">4</a><a href="#fn6">6</a></sup></p>
+
+  <div class="card ms" role="img" aria-label="期限階梯：2026-04-10 與 2026-11-16 已完成，2026-12-15 當日兩說並列，這三格畫滿。官報、改證與推送、2027 年 1 月預期這三格畫短。短格不是票數。2027 年 1 月標發言人預期，不是截止日。4 月 10 日到 11 月 16 日相隔 220 天，11 月 16 日到 12 月 15 日相隔 29 天">
+    <div class="bars">
+      <div><b>已完成</b><i style="height:100%"></i></div>
+      <div><b>已完成</b><i style="height:100%"></i></div>
+      <div><b>兩說並列</b><i style="height:100%"></i></div>
+      <div><b>未排定</b><i style="height:22%"></i></div>
+      <div><b>未排定</b><i style="height:22%"></i></div>
+      <div><b>不是截止日</b><i style="height:22%"></i></div>
+    </div>
+    <div class="lab">
+      <div>2026-04-10<small>荷蘭暫時核准</small></div>
+      <div>2026-11-16<small>點名十國</small></div>
+      <div>2026-12-15<small>委員會當日</small></div>
+      <div>未排定<small>翻譯與官報</small></div>
+      <div>未排定<small>改證與推送</small></div>
+      <div>2027-01<small>發言人預期，不是截止日</small></div>
+    </div>
+    <div class="ruler" aria-hidden="true">
+      <span style="flex:220">4/10 到 11/16<br>220 天</span>
+      <span style="flex:29">到 12/15<br>29 天</span>
+      <span class="wait" style="flex:40">之後沒有排定的天數<br>1 月只是預期</span>
+    </div>
+  </div>
+  <p class="note">直條只有滿格與短格。滿格表示那個日期已經到了，短格表示文件沒有把該步排成截止日。短格不是得票率，也不是完成百分比。220 天是 2026-04-10 到 2026-11-16，29 天是 2026-11-16 到 2026-12-15。<span class="rj">研究者推算</span> 最後一段的長度只為了放得下文字，不是 40 天期限。新浪「最遲 1 月底」沒有畫進來。<sup><a href="#fn2">2</a><a href="#fn4">4</a><a href="#fn1">1</a><a href="#fn17">17</a></sup></p>
+
+  <div class="tbl-wrap">
+    <table class="ctbl">
+      <thead>
+        <tr><th>日期</th><th>狀態</th><th>事件</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>2018-06-14</td><td>已生效</td><td>法規 (EU) 2018/858 第 39 條例外、第 83 條 TCMV 審查程序。用的是 2018-06-14 原始官報。<sup><a href="#fn7">7</a></sup></td></tr>
+        <tr><td>2024-09-22</td><td>已生效</td><td>UN R171。文件把 DCAS 這個類別寫成 SAE 第 2 級。<sup><a href="#fn8">8</a></sup></td></tr>
+        <tr><td>2025-01-01</td><td>已生效</td><td>台灣新技術駕駛系統審查報告規定開始適用。另一套制度。<sup><a href="#fn16">16</a></sup></td></tr>
+        <tr><td>2025-02-28</td><td>已發布</td><td>中國工信部聯通裝〔2025〕45 號。另一套制度。<sup><a href="#fn12">12</a></sup></td></tr>
+        <tr><td>2025-12-03</td><td>函已發出；無結案文件</td><td>美國 NHTSA 開啟 PE25012。另一套制度。<sup><a href="#fn13">13</a></sup></td></tr>
+        <tr><td>2026-04-10</td><td>已完成</td><td>荷蘭暫時型式核准，當時只在荷蘭有效。<sup><a href="#fn2">2</a></sup></td></tr>
+        <tr><td>2026-07-02</td><td>函與新聞已發布</td><td>NHTSA 升級為 EA26002。同一天，中國宣布 GB 47955—2026 擬於 2027-01-01 實施。兩套都不是這次歐盟投票。<sup><a href="#fn14">14</a><a href="#fn11">11</a></sup></td></tr>
+        <tr><td>2026-07-09</td><td>頁面至此未再更新</td><td>台灣車安中心：目前進度是提出道路測試計畫。2026-12-15 再看，更新日期仍是這天 09:16:06。<sup><a href="#fn15">15</a></sup></td></tr>
+        <tr><td>2026-11-03</td><td>已完成</td><td>改名 TAD。速度餘裕上限改 +10%。通知九國。九是把該句國名數一遍。<span class="rj">研究者推算</span><sup><a href="#fn3">3</a></sup></td></tr>
+        <tr><td>2026-11-16</td><td>已完成</td><td>超過 130 km/h 須雙手扶盤。通知十國，含芬蘭、不含義大利。<sup><a href="#fn4">4</a></sup></td></tr>
+        <tr><td>2026-12-10</td><td>官方草案</td><td>登記冊文件 120043 第 1 版仍為草案，表決表是空的。約台灣時間 18:19 更新。<sup><a href="#fn6">6</a></sup></td></tr>
+        <tr><td>2026-12-15</td><td>兩說並列</td><td>TCMV 會議日。RDW 說已投票且執委會已授權。登記冊沒有表決表。<sup><a href="#fn1">1</a><a href="#fn5">5</a><a href="#fn6">6</a></sup></td></tr>
+        <tr><td>未排定</td><td>尚未看到文本</td><td>翻譯成全部官方語文，並刊登歐盟官報。RDW 稱為簽署後的下一步。<sup><a href="#fn1">1</a></sup></td></tr>
+        <tr><td>未排定</td><td>尚未看到完成公告</td><td>RDW 以行政程序修改既有型式核准。<sup><a href="#fn1">1</a></sup></td></tr>
+        <tr><td>未排定</td><td>無日期</td><td>對 HW4/AI4 或更新推送軟體。特斯拉說公布批准後就推。<sup><a href="#fn1">1</a><a href="#fn17">17</a></sup></td></tr>
+        <tr><td>2027-01</td><td>不是排定日期</td><td>發言人經 Euronews：正式授權「預期」在 2027 年 1 月。<sup><a href="#fn17">17</a></sup></td></tr>
+        <tr><td>2027-01-01</td><td>已公告尚未到實施日</td><td>中國 GB 47955—2026 擬實施。不是歐盟豁免的生效日。<sup><a href="#fn11">11</a></sup></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">「不是排定日期」與「未排定」都不是截止日。2027-01-01 是中國標準的擬實施日，和歐盟這次決定的官報無關。</p>
+
+  <h3 class="subh">速度餘裕乘出來的是算術，不是 RDW 公布的車速</h3>
+  <div class="card rates" role="img" aria-label="表定速限 30、50、80、100、120、130 km/h 的新上限分別是 33、55、88、110、132、143 km/h。橫條以 195 為尺。130 那一列是重點。143 與 195 不是 RDW 公布的車速">
+    <div class="rr"><div class="nm">30</div><div class="tr"><i class="net" style="width:16.9%"></i></div><div class="v"><b>33</b><small>舊算術 45</small></div></div>
+    <div class="rr"><div class="nm">50</div><div class="tr"><i class="net" style="width:28.2%"></i></div><div class="v"><b>55</b><small>舊算術 75</small></div></div>
+    <div class="rr"><div class="nm">80</div><div class="tr"><i class="net" style="width:45.1%"></i></div><div class="v"><b>88</b><small>舊算術 120</small></div></div>
+    <div class="rr"><div class="nm">100</div><div class="tr"><i class="net" style="width:56.4%"></i></div><div class="v"><b>110</b><small>舊算術 150</small></div></div>
+    <div class="rr"><div class="nm">120</div><div class="tr"><i class="net" style="width:67.7%"></i></div><div class="v"><b>132</b><small>舊算術 180</small></div></div>
+    <div class="rr tw"><div class="nm">130</div><div class="tr"><i class="net" style="width:73.3%"></i></div><div class="v"><b>143</b><small>舊算術 195</small></div></div>
+    <div class="rkey">
+      <span><i class="net"></i>藍條與粗體：新上限，速限×1.1</span>
+      <span>小字：舊餘裕算術，速限×1.5</span>
+    </div>
+  </div>
+  <p class="note">左欄是表定速限，單位 km/h。上限＝表定速限×1.5（舊餘裕 +50%）或×1.1（新上限 +10%）。橫條長度＝新上限÷195×100%。195＝130×1.5，用來當這張圖的尺。<span class="rj">研究者推算</span> 130 那一列另有獨立規則：超過 130 km/h 要雙手扶方向盤。143 與 195 不是 RDW 公布的車速，不表示車輛會開到這個速度。<sup><a href="#fn3">3</a><a href="#fn4">4</a></sup></p>
+  <div class="assume"><b>這張表的算法。</b>假設餘裕用在表定速限上，並且取到上限。RDW 沒有公布這張車速表，也沒有寫系統一定會開到上限。數字取整數，與來源表一致。</div>
+  <div class="tbl-wrap">
+    <table class="ptbl">
+      <thead>
+        <tr><th>表定速限（km/h）</th><th class="num">新上限 ×1.1</th><th class="num">舊算術 ×1.5</th><th>性質</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>30</td><td class="num">33</td><td class="num">45</td><td>研究者推算</td></tr>
+        <tr><td>50</td><td class="num">55</td><td class="num">75</td><td>研究者推算</td></tr>
+        <tr><td>80</td><td class="num">88</td><td class="num">120</td><td>研究者推算</td></tr>
+        <tr><td>100</td><td class="num">110</td><td class="num">150</td><td>研究者推算</td></tr>
+        <tr><td>120</td><td class="num">132</td><td class="num">180</td><td>研究者推算</td></tr>
+        <tr class="hi"><td>130</td><td class="num">143</td><td class="num">195</td><td>研究者推算。超過 130 km/h 另須雙手扶盤</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">六列都是同一套乘法。130×1.1＝143，130×1.5＝195。<span class="rj">研究者推算</span></p>
+
+  <h3 class="subh">國家是名單，不是 27 國的覆蓋率</h3>
+  <p>2026-11-03，RDW 寫已接受型式核准、並已被告知改名與速度變更的會員國，句子裡的國名數一遍是 9 個：比利時、克羅埃西亞、捷克、丹麥、愛沙尼亞、拉脫維亞、立陶宛、斯洛伐克、斯洛維尼亞。沒有芬蘭，也沒有義大利。<span class="rj">研究者推算</span> 2026-11-16 的句子列出 10 個國家，芬蘭入列，義大利仍不在。<span class="rj">研究者推算</span> 這和 12 月 15 日頁寫的 ten other 對得上。加上發證的荷蘭是 11 個。<span class="rj">研究者推算</span> 捷克在 11 月 3 日寫 Czechia，11 月 16 日寫 the Czech Republic，本文視為同一國。分母 27 沒有 A 級來源，本文不把 10 或 11 除以 27。<sup><a href="#fn3">3</a><a href="#fn4">4</a><a href="#fn1">1</a><a href="#fn2">2</a></sup></p>
+  <div class="tbl-wrap">
+    <table class="ctbl">
+      <thead>
+        <tr><th>國家</th><th>2026-11-16</th><th>2026-11-03</th><th>說明</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>荷蘭</td><td>發證國</td><td>發證國</td><td>2026-04-10 暫時核准當時只在荷蘭</td></tr>
+        <tr><td>比利時</td><td>有</td><td>有</td><td>接受荷蘭暫時核准</td></tr>
+        <tr><td>克羅埃西亞</td><td>有</td><td>有</td><td>接受荷蘭暫時核准</td></tr>
+        <tr><td>捷克</td><td>有</td><td>有</td><td>11 月 3 日寫 Czechia，11 月 16 日寫 the Czech Republic</td></tr>
+        <tr><td>丹麥</td><td>有</td><td>有</td><td>接受荷蘭暫時核准</td></tr>
+        <tr><td>愛沙尼亞</td><td>有</td><td>有</td><td>接受荷蘭暫時核准</td></tr>
+        <tr><td>拉脫維亞</td><td>有</td><td>有</td><td>接受荷蘭暫時核准</td></tr>
+        <tr><td>立陶宛</td><td>有</td><td>有</td><td>接受荷蘭暫時核准</td></tr>
+        <tr><td>斯洛伐克</td><td>有</td><td>有</td><td>接受荷蘭暫時核准</td></tr>
+        <tr><td>斯洛維尼亞</td><td>有</td><td>有</td><td>接受荷蘭暫時核准</td></tr>
+        <tr><td>芬蘭</td><td>有</td><td>無</td><td>11 月 16 日名單才出現</td></tr>
+        <tr><td>義大利</td><td>無</td><td>無</td><td>不在這兩份名單。Euronews 內文有寫義大利</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">「有」表示出現在 RDW 該日的句子裡。「無」表示該句沒有這個國名。表上沒有把其餘會員國畫成「已否決」。11 月 3 日頁另寫，TCMV 裡的討論保密，RDW 不評論其實質。<sup><a href="#fn3">3</a><a href="#fn4">4</a></sup></p>
+  <details class="oq"><summary>原文：RDW 2026-11-03 的九國句子</summary><q>The Member States that have accepted the type approval (Belgium, Croatia, Czechia, Denmark, Estonia, Latvia, Lithuania, Slovakia and Slovenia) have been informed of these changes by the RDW.</q></details>
+  <details class="oq"><summary>原文：RDW 2026-11-16 的十國句子</summary><q>The RDW has informed the EU countries that have adopted the type approval: Belgium, Denmark, Estonia, Finland, Croatia, Latvia, Lithuania, Slovenia, Slovakia and the Czech Republic.</q></details>
+
+  <h3 class="subh">四套規則並排：歐盟這次、美國兩封函、中國標準、台灣審查</h3>
+  <p>下面兩張表用的是同一組對照。第一欄是地區，第二欄是 2026-12-15 這天看得到的狀態。美國、中國、台灣都不是這次 TCMV 投票的結果。細節在第五節。<sup><a href="#fn1">1</a><a href="#fn6">6</a><a href="#fn13">13</a><a href="#fn14">14</a><a href="#fn11">11</a><a href="#fn12">12</a><a href="#fn15">15</a><a href="#fn16">16</a></sup></p>
+  <div class="tbl-wrap">
+    <table class="ctbl">
+      <thead>
+        <tr><th>地區</th><th>2026-12-15 的狀態</th><th>文件怎麼定位</th><th>範圍或限制</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>歐盟 TAD</td><td>RDW 說全歐有效；登記冊仍是草案、表決表是空的；官報與推送仍是下一步</td><td>第 39 條例外下的輔助。RDW 寫不是自動駕駛。歐盟文本未填 SAE 等級</td><td>HW4/AI4 或更新。速度餘裕上限 +10%，發動時預設 0%</td></tr>
+        <tr><td>美國 FSD 調查</td><td>兩封函已發出。沒有 2026-12-15 的結案文件</td><td>PE25012 查交通違規操作。EA26002 查能見度降低時是否及時提醒</td><td>信函沒有車輛母體數。RDW 寫美歐軟體不能一對一比</td></tr>
+        <tr><td>中國組合駕駛輔助</td><td>標準已公告，實施日未到</td><td>GB 47955—2026 擬 2027-01-01 實施。2025 年通知管准入、召回與 OTA</td><td>標準全文未取得。定位是輔助</td></tr>
+        <tr><td>台灣新技術駕駛系統</td><td>車安中心頁面停在道路測試計畫。歐盟投票不是台灣的使用許可</td><td>2025-01-01 起要先有審查報告。第 39 條的歐盟文件是佐證之一</td><td>還要國內道路適用性與安全驗證</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tbl-wrap">
+    <table class="ctbl">
+      <thead>
+        <tr><th>地區</th><th>駕駛人這側</th><th>製造商這側</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>歐盟 TAD</td><td>駕駛人負責、看路、隨時接管。高於 130 km/h 雙手扶盤</td><td>持續監測、通報事件、定期報告</td></tr>
+        <tr><td>美國 FSD 調查</td><td>函中要求駕駛人能監督，並在必要時介入</td><td>函是向製造商要資料</td></tr>
+        <tr><td>中國組合駕駛輔助</td><td>標準定位是輔助駕駛</td><td>明定系統邊界與安全回應、告知使用者。事件要報告。規範營銷</td></tr>
+        <tr><td>台灣新技術駕駛系統</td><td>審查完成並核發審驗合格證後，才依核定內容提供車主使用</td><td>要交國內道路適用性宣告與安全驗證報告</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">兩張表的第一欄都是地區。歐盟欄的使用條件在第一節有原文。這裡只留對照。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn13">13</a><a href="#fn14">14</a><a href="#fn11">11</a><a href="#fn12">12</a><a href="#fn15">15</a><a href="#fn16">16</a></sup></p>
+
+  <h3 class="subh">時間線：歐盟這條從 2026-04-10 看起，其他制度標開</h3>
+  <ol class="tl">
+    <li class="tw"><div class="d">2025-01-01<small>台灣</small></div><div class="e">新技術駕駛系統審查報告規定對 M、N、L 類開始適用。另一套制度。<sup><a href="#fn16">16</a></sup></div></li>
+    <li class="us"><div class="d">2025-02-28<small>中國</small></div><div class="e">工信部聯通裝〔2025〕45 號發布。系統邊界、告知、營銷。另一套制度。<sup><a href="#fn12">12</a></sup></div></li>
+    <li class="us"><div class="d">2025-12-03<small>美國</small></div><div class="e">NHTSA 致特斯拉函，開啟 PE25012。62 件申訴。沒有結案文件。另一套制度。<sup><a href="#fn13">13</a></sup></div></li>
+    <li class="us"><div class="d">2026-04-10<small>荷蘭</small></div><div class="e">RDW 發給暫時型式核准，當時只在荷蘭有效。用字是 a majority，不是合格多數。<sup><a href="#fn2">2</a></sup></div></li>
+    <li class="us"><div class="d">2026-07-02<small>美、中同一天</small></div><div class="e">NHTSA 把 PE24031 升級為 EA26002，函中寫九起碰撞。中國政府網轉新華社：GB 47955—2026 擬於 2027-01-01 實施。都不是這次歐盟投票。<sup><a href="#fn14">14</a><a href="#fn11">11</a></sup></div></li>
+    <li class="tw"><div class="d">2026-07-09<small>台灣 09:16:06</small></div><div class="e">車安中心頁面：目前進度是業者提出道路測試計畫。2026-12-15 再抓，這句還在。<sup><a href="#fn15">15</a></sup></div></li>
+    <li class="us"><div class="d">2026-11-03<small>荷蘭</small></div><div class="e">同意改名 TAD。速度餘裕上限改 +10%，發動時預設 0%。通知名單上的九國。<sup><a href="#fn3">3</a></sup></div></li>
+    <li class="us"><div class="d">2026-11-16<small>荷蘭</small></div><div class="e">超過 130 km/h 須雙手扶盤。通知十國，含芬蘭，不含義大利。<sup><a href="#fn4">4</a></sup></div></li>
+    <li class="us"><div class="d">2026-12-10<small>約台灣 18:19</small></div><div class="e">登記冊文件 120043 第 1 版仍是草案，表決表是空的，未對公眾披露。<sup><a href="#fn6">6</a></sup></div></li>
+    <li class="big"><div class="d">2026-12-15<small>會議戳 00:00 CET</small></div><div class="e">RDW 寫投票後已授權，型式核准自當天起在所有會員國有效，同時把官報與推送列為下一步。登記冊仍是草案。發言人經媒體說合格多數，預期 2027 年 1 月。<sup><a href="#fn1">1</a><a href="#fn5">5</a><a href="#fn6">6</a><a href="#fn17">17</a></sup></div></li>
+    <li class="fut"><div class="d">未排定<small>簽署之後</small></div><div class="e">翻譯、刊登歐盟官報、RDW 行政修改既有核准、特斯拉對 HW4/AI4 或更新推送。沒有日期。<sup><a href="#fn1">1</a></sup></div></li>
+    <li class="fut"><div class="d">2027-01<small>不是截止日</small></div><div class="e">發言人經 Euronews 的預期。若 1 月過完仍沒有官報，把這句標成沒有發生，不另編新日期。<sup><a href="#fn17">17</a></sup></div></li>
+    <li class="fut"><div class="d">2027-01-01<small>中國，另一套</small></div><div class="e">GB 47955—2026 擬實施。到那天要看的是中國標準，不是歐盟這次豁免。<sup><a href="#fn11">11</a></sup></div></li>
+  </ol>
+</section>
+
+<section id="s4">
+  <h2 class="sec">同一天，RDW 說已經全歐有效，登記冊仍是草案</h2>
+  <p class="take">RDW 2026-12-15 的頁面同時寫兩件事：型式核准自當天起在所有會員國有效，以及簽署之後還有翻譯、官報、行政改證與軟體推送。登記冊到約 23:04 沒有表決表。另一組不要併在一起的句子是：RDW 寫反覆不注意可以暫時不能用；UN R171 寫不回應警告應把車完全停住。這些爭點還沒有一份已刊登的決定逐項裁決，所以這裡不用裁決列。<sup><a href="#fn1">1</a><a href="#fn6">6</a><a href="#fn8">8</a></sup></p>
+  <div class="cl">
+    <article class="card cc">
+      <div class="top"><span class="lv lvA">A</span></div>
+      <p>RDW，2026-12-15。自當天起 TAD 在整個歐盟獲准使用，跟著執委會的一項決定。投票後執委會已授權，並「公布」實施法案。自當天起型式核准在所有會員國有效。駕駛人仍負責。製造商要監測、通報、定期報告。下一步仍有翻譯、官報、行政改證、軟體推送。硬體 HW4/AI4 或更新，沒有推送日。測試超過 18 個月。</p>
+      <p class="chk">核對：這是 RDW 網頁，不是官報。同一頁把「已經全歐有效」和「簽署之後還有下一步」寫在一起。動詞 publishes 沒有寫成已刊登於官報。<sup><a href="#fn1">1</a></sup></p>
+    </article>
+    <article class="card cc">
+      <div class="top"><span class="lv lvA">A</span></div>
+      <p>RDW，2026-04-10 至 2026-11-16。當時核准只在荷蘭。手可不放，但要能立刻接管，不可以讀報紙。美歐軟體不能一對一比較。11 月 3 日改名 TAD，餘裕上限 +10%，發動時預設 0%，並寫 TCMV 討論保密。11 月 16 日：不是一般型式核准；超過 130 km/h 雙手扶盤；不注意會有 full strike。名單見第三節，沒有義大利。</p>
+      <p class="chk">核對：4 月那頁的投票用字是 a majority。12 月 15 日的「合格多數」不是這頁的字。full strike 是 RDW 的用詞，本文不另解成把車停住。<sup><a href="#fn2">2</a><a href="#fn3">3</a><a href="#fn4">4</a></sup></p>
+      <details class="oq"><summary>原文：RDW 2026-04-10，美歐軟體</summary><q>The software versions and functionalities of US and European cars are therefore not comparable one-to-one. This means that the FSD Supervised version in the US is NOT comparable to the FSD Supervised version in the EU.</q></details>
+    </article>
+    <article class="card cc">
+      <div class="top"><span class="lv lvA">A</span></div>
+      <p>執委會委員會登記冊，文件 120043 第 1 版，以及會議 CMTD(2026)1974。會議排在 2026-12-15。文件仍是沒有填日期的草案，未對公眾披露，表決表是空的，附件未公開，狀態是已送出。最後更新約台灣時間 2026-12-10 18:19。約 23:04 再抓，仍是這份。</p>
+      <p class="chk">核對：登記冊沒有發言人那句，也沒有寫委員會送出的是哪一種意見。和 RDW「已經全歐有效」並列，不抹平。<sup><a href="#fn5">5</a><a href="#fn6">6</a></sup></p>
+    </article>
+    <article class="card cc">
+      <div class="top"><span class="lv lvB">B</span></div>
+      <p>執委會發言人，經 Euronews，頁面標 2026-12-15 14:25 GMT+1 刊登、15:12 更新（約台灣時間 21:25 與 22:12）。合格多數的歐盟國家已投票允許，為正式授權清出道路，正式授權預期在 2027 年 1 月接著發生。沒有點名發言人。</p>
+      <p class="chk">核對：這是媒體轉述，不是執委會新聞稿，也沒有點名發言人。「預期 1 月」不是排定日期。<sup><a href="#fn17">17</a></sup></p>
+      <details class="oq"><summary>原文：Euronews 轉述執委會發言人</summary><q>A Commission spokesperson said a qualified majority of EU nations had voted to allow the system, clearing the way for formal authorisation by the EU executive, which was expected to follow in January 2027.</q></details>
+    </article>
+    <article class="card cc">
+      <div class="top"><span class="lv lvB">B</span></div>
+      <p>特斯拉，經 Euronews 引 X：一旦歐盟執委會公布批准，就開始推出，軟體已經準備好。新浪 18:28 的中文標題是同一件事，沒有多出日期。</p>
+      <p class="chk">核對：貼文原頁沒有取得。句子的條件是「公布批准之後」，不是「2026-12-15 已經在車上」。<sup><a href="#fn17">17</a><a href="#fn19">19</a></sup></p>
+    </article>
+    <article class="card cc">
+      <div class="top"><span class="lv lvC">C</span></div>
+      <p>新浪 21:33 的「歐盟官員」：最遲 1 月底，荷蘭將在全歐盟範圍獲得批准，並且可以全面推行。沒有姓名，沒有文件編號。</p>
+      <p class="chk">核對：和發言人經 Euronews 的「預期 2027 年 1 月」不是同一句。材料把這則放在更弱的一檔；頁面等級沒有更弱的一檔，這裡標 C。不當成期限，也不拿來改寫 1 月的預期。<sup><a href="#fn20">20</a></sup></p>
+    </article>
+    <article class="card cc">
+      <div class="top"><span class="lv lvA">A</span></div>
+      <p>UN R171。DCAS 是駕駛人操作的輔助，責任留在駕駛人；文件把這一類寫成 SAE 第 2 級。系統不得讓駕駛人設定預設超速偏移。駕駛人未回應警告時，應把車完全停住。</p>
+      <p class="chk">核對：第 2 級是對 DCAS 類別的寫法。RDW 的注意機制停在警告與暫時不能用，沒有寫把車停住。+10% 與「不得設預設偏移」並列，不寫符合或違反。<sup><a href="#fn8">8</a><a href="#fn1">1</a><a href="#fn3">3</a></sup></p>
+    </article>
+  </div>
+  <p class="note">美國兩封函沒有評論這次歐盟投票，中國標準與台灣審查也不是這次決定的附件。三套都放在下一節，避免和上面的歐洲說法卡混在一起。</p>
+</section>
+
+<section id="s5">
+  <h2 class="sec">歐盟這次投票不是台灣的使用許可</h2>
+  <p class="take">車安中心網頁在 2026-07-09 09:16:06 更新，2026-12-15 再次查看，目前進度仍是「業者提出道路測試計畫」。補充作業規定自 2025-01-01 起適用。依第 39 條取得的歐盟型式認證文件，是應檢附的佐證之一，還要國內道路適用性與安全驗證、技術審議、交通部核定。歐盟投票不能代替這些步驟。<sup><a href="#fn15">15</a><a href="#fn16">16</a></sup></p>
+
+  <h3 class="subh">台灣：停在道路測試計畫，歐盟文件只是佐證</h3>
+  <p>車安中心頁面寫，台灣特斯拉依「申請新技術駕駛系統審查報告補充作業規定」，要提交國內道路環境適用性宣告及相關安全驗證測試報告。頁面列出的程序是：業者提出道路測試計畫（目前進度）；審查完成並報請交通部核定，業者依核定的測試計畫展開測試；業者完成道路測試，提出安全驗證測試報告進行審查；審查完成報請交通部核定，並經審驗完成核發型式安全審驗合格證後，業者才依核定內容提供車主使用。頁面並寫，將召開技術審議會議，優先檢視道路測試計畫。網頁沒有寫測試計畫已在 11 月通過技術審議。整體期程視業者測試進度與會議辦理情形而定。<sup><a href="#fn15">15</a></sup></p>
+  <details class="oq"><summary>原文：車輛安全審驗中心網頁，程序第 1 點。頁面更新日期 2026-07-09 09:16:06</summary><q>1. 業者提出道路測試計畫(目前進度)。</q></details>
+  <p>補充作業規定文件編號 113-04/MR14-04。配備新技術駕駛系統的 M、N、L 類車輛及其底盤車，各型式自中華民國一百十四年一月一日（2025-01-01）起，要先取得新技術駕駛系統審查報告，才辦型式安全審驗或底盤車型式登錄。新技術駕駛系統，在這份規定裡指可主動介入驅動、煞車或轉向，並持續控制側向與縱向，而且不在車輛型式安全審驗管理辦法第十四條附表裡的系統。<sup><a href="#fn16">16</a></sup></p>
+  <p>同一份規定寫：不適用聯合國歐洲經濟委員會或歐盟車輛安全法規、但依歐盟 (EU) 2018/858 第 39 條取得該功能型式認證者，應提出型式認證相關佐證文件。另外要提交國內道路環境適用性宣告及相關安全驗證測試報告。審驗機構召開技術審議會議同意後，出具審查報告並載明限制條件（例如配置該系統的車輛數），報請交通部核定。歐盟核准可以當佐證，不是免試，也不是交通部的使用許可。<sup><a href="#fn16">16</a></sup></p>
+  <details class="oq"><summary>原文：補充作業規定。抽文字在「車／輛」「功／能」之間留有空白，這裡照留</summary><q>不適用聯合國歐洲經濟委員會(UNECE)或歐盟發布之車 輛安全法規，但依據歐盟(EU)2018/858 Article 39取得該功 能型式認證者，應提出型式認證相關佐證文件。</q></details>
+  <details class="oq"><summary>原文：同份規定的適用日起點。換行處的空白照留</summary><q>配備新技術駕駛系統之M、N及L類車輛及其底盤車，各型式自中華民 國一百十四年一月一日起，申請車輛型式安全審驗或底盤車型式登錄， 除應符合「車輛型式安全審驗管理辦法」相關規定外，應依本補充作業 規定辦理取得新技術駕駛系統審查報告後，始得辦理車輛型式安全審驗 或底盤車型式登錄作業。</q></details>
+  <p>對產品條件只看到這裡：進口或在國內銷售若要開這類持續控制橫向與縱向的輔助，走的是審查報告加上在地測試，不是跟著歐盟投票同一天生效。歐盟這次若之後出現官報，對台灣審查最多是多一份外國型式認證佐證可以檢附。它不取代在地道路測試。本文不點名台灣上市櫃公司。<sup><a href="#fn16">16</a><a href="#fn15">15</a></sup></p>
+
+  <h3 class="subh">美國：兩封函的日期與內容；沒有結案文件</h3>
+  <p>NHTSA（美國國家公路交通安全管理局）缺陷調查室 2025-12-03 致特斯拉的函（PE25012-01）寫：已開啟初步評估 PE25012，調查特斯拉車輛在 FSD 啟動時做出可能構成交通安全違規的駕駛操作。該室收到 62 件申訴，並找到 4 則媒體報導、14 件依 Standing General Order 2021-01 提交的報告。函裡提到的情況包括闖紅燈、進入對向車道、路口車道使用不當。函裡沒有寫涉及車輛數，也沒有 SAE 等級這幾個字。這次沒有這案的結案文件，所以不把 2026-12-15 寫成仍在調查，也不寫成已經結案。<sup><a href="#fn13">13</a></sup></p>
+  <details class="oq"><summary>原文：NHTSA 2025-12-03 函 PE25012-01 開場</summary><q>This letter is to inform you that the Office of Defects Investigation (“ODI”) of the National Highway Traffic Safety Administration (“NHTSA”) has opened a Preliminary Evaluation (PE25012) to investigate allegations that vehicles, manufactured by Tesla, Inc. (“Tesla”) and operating with Full Self-Driving (“FSD”) engaged, executed driving maneuvers that may constitute traffic safety violations, and to request certain information.</q></details>
+  <details class="oq"><summary>原文：同函，申訴與報告件數</summary><q>This office has received 62 complaints and has identified 4 media reports and 14 reports submitted under Standing General Order 2021-01 (the “SGO”) that may relate to the alleged defect.</q></details>
+  <p>另一封函的日期行是 July 2, 2026，文號 EA26002-01。開場寫已把 PE24031 升級為工程分析 EA26002，並向特斯拉再要資料，議題是能見度降低時有沒有以及時提醒駕駛人。函中寫，九起當時正在調查的碰撞顯示，駕駛人可能不知道車輛遇到了削弱 FSD 偵測與反應能力的狀況，也不知道要由自己介入避開危險。函裡沒有車輛母體數字。這句「正在調查」屬於 2026-07-02 的信。這次沒有 2026-12-15 的結案文件，不把信上的時態延伸成今天的結案狀態。<sup><a href="#fn14">14</a></sup></p>
+  <details class="oq"><summary>原文：NHTSA 2026-07-02 函，九起碰撞</summary><q>Circumstances reported in the nine crashes indicate that the drivers may have been unaware that the vehicles they were operating had encountered conditions that inhibited FSD’s ability to detect and respond to potential hazards or that they were responsible for intervention to avert those hazards.</q></details>
+  <p>RDW 在 2026-04-10 寫，歐洲車輛用的軟體版本和美國不同，功能不能一對一比較，美國的 FSD Supervised 不能拿來和歐盟版本相比。上面兩封函談的是美國產品，不自動等於這次歐洲核准的軟體。兩封函也沒有評論 2026-12-15 的歐盟投票。<sup><a href="#fn2">2</a><a href="#fn13">13</a><a href="#fn14">14</a></sup></p>
+
+  <h3 class="subh">中國：標準擬於 2027-01-01 實施，和這次投票各算各的</h3>
+  <p>新華社 2026-07-02 電，中國政府網刊出：強制性國家標準《智能網聯汽車 組合駕駛輔助系統安全要求》（GB 47955—2026）已由市場監管總局、國家標準化管理委員會批准發布，擬於 2027-01-01 起實施。同頁寫標準分基礎單車道、基礎多車道、領航駕駛輔助三類，核心定位是輔助駕駛，並寫到人機互動、使用說明、用戶培訓。標準全文這次沒有取得。頁面上方時間是 2026-07-02 18:47。這是中國規則，不是歐盟第 39 條豁免的複本。<sup><a href="#fn11">11</a></sup></p>
+  <details class="oq"><summary>原文：中國政府網轉新華社，2026-07-02 電</summary><q>新华社北京7月2日电（记者 唐诗凝）记者2日从工业和信息化部获悉，《智能网联汽车 组合驾驶辅助系统安全要求》（GB 47955—2026）强制性国家标准日前由国家市场监督管理总局、国家标准化管理委员会批准发布，拟于2027年1月1日起正式实施。</q></details>
+  <p>同一篇報導另有一句，只描述該文所說的中國新車市場，不和歐盟的國家數相加，也不換成歐盟的使用範圍。<sup><a href="#fn11">11</a></sup></p>
+  <details class="oq"><summary>原文：同一篇報導的滲透率句子，整句照引</summary><q>记者了解到，2026年以来，我国搭载组合驾驶辅助功能的乘用车新车市场渗透率达到70%，其中，配备领航驾驶辅助功能（NOA）的车型渗透率超过30%。</q></details>
+  <p>工信部與市場監管總局通知，發文字號工信部聯通裝〔2025〕45 號，成文 2025-02-25、發布 2025-02-28。企業要對組合駕駛輔助與 OTA 做充分測試驗證，明定系統邊界與安全回應，履行告知義務。通知後段另寫，企業要規範營銷宣傳。這是中國的准入、召回與 OTA 管理，不是這次歐洲草案的條文。<sup><a href="#fn12">12</a></sup></p>
+  <details class="oq"><summary>原文：工信部聯通裝〔2025〕45 號，系統邊界與告知</summary><q>企业要对智能网联汽车产品及OTA升级活动开展充分的测试验证，明确系统边界和安全响应措施，确保控制策略合理，严格履行告知义务，确保在开发、生产、运行等阶段进行有效的安全管理，不断提升产品功能、性能和质量安全水平。</q></details>
+</section>
+
+<section id="s6">
+  <h2 class="sec">看到官報或推送日，今天的判斷才要改</h2>
+  <p class="take">還沒發生的程序都沒有排定日期。登記冊若補上表決結果，或官報登出實施決定，「還沒有正式文件」就要改寫。RDW 若公告改證完成，或特斯拉公告 HW4/AI4 的推送日，才有啟用日。2027 年 1 月若沒有官報，把「預期 1 月」標成沒有發生，不另編一個新日期。車安中心同一頁若把「目前進度」從道路測試計畫改到下一階，台灣段才更新。<sup><a href="#fn6">6</a><a href="#fn1">1</a><a href="#fn17">17</a><a href="#fn15">15</a></sup></p>
+  <div class="nx">
+    <div class="nr"><div class="d u">未排定</div><div class="t">看登記冊文件 120043 的表決表。若補上表決結果，或文件離開草案、出現已簽署文本，「表決表是空的」就要改。沒有排定的下次公布日；會議日就是 2026-12-15。<sup><a href="#fn6">6</a><a href="#fn5">5</a></sup></div></div>
+    <div class="nr"><div class="d u">未排定</div><div class="t">看歐盟官報有沒有這份實施決定。RDW 把翻譯與刊登列在簽署之後。看到官報上的實施決定，第二步才算有文本。若官報是拒絕授權，第 39 條第 7 項的暫時核准撤銷規則才用得上；現在沒有拒絕文本，不提前寫撤銷。官報若寫上 SAE 等級、點名豁免哪一條、限制車輛數，或把國家放進附件，本篇這幾項空白就要改。<sup><a href="#fn1">1</a><a href="#fn7">7</a></sup></div></div>
+    <div class="nr"><div class="d u">未排定</div><div class="t">看 RDW 有沒有公告已用行政程序修改既有型式核准。看到完成公告，改證這一步才有日期。<sup><a href="#fn1">1</a></sup></div></div>
+    <div class="nr"><div class="d u">未排定</div><div class="t">看特斯拉有沒有說明 HW4/AI4 或更新的推送開始日。看到這則，才有啟用日。A 級材料目前沒有這個日期。特斯拉經媒體說的是「公布批准之後就推」。<sup><a href="#fn1">1</a><a href="#fn17">17</a></sup></div></div>
+    <div class="nr"><div class="d">2027-01</div><div class="t">這格只是發言人經 Euronews 的預期，不是期限。若 2027 年 1 月過完仍沒有官報，把「預期 1 月」標成沒有發生，不要改成另一個預測日期。新浪「最遲 1 月底」沒有官員姓名，不用來設定期限。<sup><a href="#fn17">17</a><a href="#fn20">20</a></sup></div></div>
+    <div class="nr"><div class="d">2027-01-01</div><div class="t">中國 GB 47955—2026 擬實施。到那天看標準是否如新華社所寫生效。那是中國規則，不是歐盟這次豁免的結果。<sup><a href="#fn11">11</a></sup></div></div>
+  </div>
+  <div class="miss">
+    <h3>這篇沒涵蓋的</h3>
+    <ul>
+      <li>表決國別與票數</li>
+      <li>草案 docx 本文，因此也不知道豁免的條號與有沒有車輛數上限</li>
+      <li>法規 (EU) 2018/858 的彙編版。本文用的是 2018-06-14 原始官報</li>
+      <li>歐盟條約第 16 條的英文版。這次只有匈牙利文</li>
+      <li>路透原文（robots 拒絕）。鉅亨寫據路透，不能代替路透原文</li>
+      <li>特斯拉自己的貼文。現有的是 Euronews 的引文</li>
+      <li>義大利主管機關原文。RDW 兩份名單沒有義大利</li>
+      <li>NHTSA PE25012 與 EA26002 的結案文件</li>
+      <li>GB 47955 全文。現有的是中國政府網的新聞稿</li>
+      <li>法國部長發言的原文。這次沒有該機關文本，沒有採用</li>
+    </ul>
+  </div>
+
+  <div class="related">
+    <h3>相關議題<small>這篇沒展開、值得再追的問題；之後做成解析會在這裡加連結</small></h3>
+    <ol>
+      <li><span class="rq">荷蘭點名的十個接受國，為什麼媒體名單裡會有義大利？</span><span class="rw">若義大利不在官方名單，就不能寫成二十七國都已能用。</span></li>
+      <li><span class="rq">官報刊登之後，荷蘭要改的是哪一份既有型式核准？</span><span class="rw">投票通過還不等於車主能用，中間還有改證與軟體推送。</span></li>
+      <li><span class="rq">美國兩封缺陷調查函，有沒有把歐洲這套軟體排除在外？</span><span class="rw">荷蘭說美歐軟體不能對照，調查函自己有沒有畫這條線要另看。</span></li>
+      <li><span class="rq">中國組合駕駛輔助的強制標準，和這次歐盟豁免差在哪一條義務？</span><span class="rw">兩邊都寫輔助，一個是強制標準，一個是現行法規裝不下的例外。</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="sources">
+  <h2 class="sec">來源與核對</h2>
+  <p class="trial"><b>這篇怎麼寫的：</b>程序以荷蘭車輛管理局 2026-12-15 的英文說明，和同一天仍標成草案的執委會登記冊並列，法規原文用來核對第 39 條、審查程序與駕駛人條件。媒體只拿來對標題和一句引文。速度圖的公里數是用公布的百分比乘表定速限，不是上路實測。</p>
+  <div class="card srcbar" role="img" aria-label="註腳 21 則：官方原文 16 則、B 級 1 則、單一媒體 4 則">
+    <div class="track">
+      <i class="a" style="width:76.2%">官方原文 16</i><i class="b" style="width:4.8%">1</i><i class="c" style="width:19%">媒體 4</i>
+    </div>
+    <div class="keyl">
+      <span><i style="background:var(--ok)"></i>A 官方原文：16 則</span>
+      <span><i style="background:var(--acc)"></i>B 媒體轉述：1 則。沒有執委會新聞稿，不把另一篇報導再算一次</span>
+      <span><i style="background:var(--mid)"></i>C 單一媒體或快訊：4 則。沒有算進 A</span>
+    </div>
+  </div>
+  <p class="note">寬度＝該等級註腳數÷21×100%，四捨五入到小數一位：16÷21＝76.2%，1÷21＝4.8%，4÷21＝19%。不到 18% 的那一段只寫數字。<span class="rj">研究者推算</span></p>
+  <div class="stats">
+    <div class="stat"><b>21</b><span>則文末註腳</span></div>
+    <div class="stat"><b>16</b><span>則是官方原文（A）</span></div>
+    <div class="stat"><b>6</b><span>列速度餘裕算術，標研究者推算</span></div>
+    <div class="stat"><b>0</b><span>則把媒體快訊算進 A</span></div>
+  </div>
+  <div class="card fn">
+    <ol>
+      <li id="fn1"><span class="lv lvA">A</span>荷蘭車輛管理局 RDW，RDW explanation of European type approval for Tesla Assisted Driving (TAD)，2026-12-15，<a href="https://www.rdw.nl/en/news/2026/rdw-explanation-of-european-type-approval-for-tesla-assisted-driving">rdw.nl／2026-12-15 說明</a>。</li>
+      <li id="fn2"><span class="lv lvA">A</span>RDW，暫時型式核准說明（當時只在荷蘭），2026-04-10，<a href="https://www.rdw.nl/en/news/2026/rdw-explanation-of-european-type-approval-tesla-with-provisional-validity-in-the-netherlands">rdw.nl／2026-04-10 說明</a>。</li>
+      <li id="fn3"><span class="lv lvA">A</span>RDW，改名 TAD 與速度餘裕上限，2026-11-03，<a href="https://www.rdw.nl/en/news/2026/rdw-approves-changes-to-tesla-driver-assistance-system">rdw.nl／2026-11-03 說明</a>。</li>
+      <li id="fn4"><span class="lv lvA">A</span>RDW，130 km/h 與十國名單，2026-11-16，<a href="https://www.rdw.nl/en/news/2026/tesla-driver-assistance-system-receives-update">rdw.nl／2026-11-16 說明</a>。</li>
+      <li id="fn5"><span class="lv lvA">A</span>歐盟執委會委員會登記冊，機動車技術委員會會議 CMTD(2026)1974 的會議資料，時間戳 2026-12-14T23:00:00Z，<a href="https://ec.europa.eu/transparency/comitology-register/core/api/front/meetings/CMTD%282026%291974">comitology-register／會議 CMTD(2026)1974</a>。同址的網頁空殼沒有引用。</li>
+      <li id="fn6"><span class="lv lvA">A</span>歐盟執委會委員會登記冊，文件 120043 第 1 版，最後更新 2026-12-10T10:19:17Z；本文所用抓取約台灣時間 2026-12-15 23:04，<a href="https://ec.europa.eu/transparency/comitology-register/core/api/front/documents/120043/1">comitology-register／文件 120043／1</a>。</li>
+      <li id="fn7"><span class="lv lvA">A</span>歐盟官報，法規 (EU) 2018/858 原始文本，2018-06-14，第 39、40、83 條，<a href="http://publications.europa.eu/resource/cellar/d828c80f-6f9d-11e8-9483-01aa75ed71a1.0006.01/DOC_1">publications.europa.eu／2018/858 原始官報</a>。不是後來的彙編版。</li>
+      <li id="fn8"><span class="lv lvA">A</span>歐盟官報，UN Regulation No 171（DCAS），生效日 2024-09-22，<a href="http://publications.europa.eu/resource/cellar/4104d2aa-9a54-11ef-a130-01aa75ed71a1.0006.03/DOC_1">publications.europa.eu／UN R171</a>。</li>
+      <li id="fn9"><span class="lv lvA">A</span>歐盟官報，法規 (EU) No 182/2011 英文文本，第 5 條與文末三方聲明，<a href="http://publications.europa.eu/resource/cellar/cccf5222-feb3-4dc3-a4ca-9a5ec75e49af.0014.02/DOC_1">publications.europa.eu／182/2011 英文</a>。</li>
+      <li id="fn10"><span class="lv lvA">A</span>歐盟條約第 16 條第 4 項，匈牙利文官報，<a href="http://publications.europa.eu/resource/cellar/961510fd-6d3f-41d5-a9ea-95c42e8a3483.0006.01/DOC_1">publications.europa.eu／條約第 16 條匈牙利文</a>。英文條文這次沒有取得。</li>
+      <li id="fn11"><span class="lv lvA">A</span>中國政府網轉新華社，〈組合駕駛輔助系統安全國家標準發布〉，2026-07-02，<a href="https://www.gov.cn/lianbo/202607/content_7074120.htm">gov.cn／GB 47955—2026 新聞</a>。滲透率是這篇報導的句子。標準全文沒有取得。</li>
+      <li id="fn12"><span class="lv lvA">A</span>中國工業和信息化部、市場監管總局，工信部聯通裝〔2025〕45 號，成文 2025-02-25、發布 2025-02-28，<a href="https://www.miit.gov.cn/jgsj/zbys/wjfb/art/2025/art_fa604619ed45484386f37422d01f5527.html">miit.gov.cn／聯通裝〔2025〕45 號</a>。</li>
+      <li id="fn13"><span class="lv lvA">A</span>美國 NHTSA，致 Tesla, Inc. 函，Information Request ID PE25012-01，2025-12-03，<a href="https://static.nhtsa.gov/odi/inv/2025/INIM-PE25012-30897.pdf">nhtsa.gov／PE25012-01</a>。</li>
+      <li id="fn14"><span class="lv lvA">A</span>美國 NHTSA，致 Tesla, Inc. 函，Information Request ID EA26002-01，日期行 July 2, 2026，<a href="https://static.nhtsa.gov/odi/inv/2026/INIM-EA26002-14414.pdf">nhtsa.gov／EA26002-01</a>。</li>
+      <li id="fn15"><span class="lv lvA">A</span>台灣車輛安全審驗中心，〈有關台灣特斯拉公司申請FSD(Supervised)審查辦理情形〉，頁面更新日期 2026-07-09 09:16:06；2026-12-15 再次查看仍是這則，<a href="https://www.vscc.org.tw/Home/Content/4562">vscc.org.tw／Content/4562</a>。</li>
+      <li id="fn16"><span class="lv lvA">A</span>交通部核定，申請新技術駕駛系統審查報告補充作業規定，文件編號 113-04/MR14-04，<a href="https://www.vscc.org.tw/File/Download/3c18fc7f-54c7-4dcb-862a-a24e708ba288?FileName=%E7%94%B3%E8%AB%8B%E6%96%B0%E6%8A%80%E8%A1%93%E9%A7%95%E9%A7%9B%E7%B3%BB%E7%B5%B1%E5%AF%A9%E6%9F%A5%E5%A0%B1%E5%91%8A%E8%A3%9C%E5%85%85%E4%BD%9C%E6%A5%AD%E8%A6%8F%E5%AE%9A%28%E4%B8%AD%E6%96%87%E6%A0%B8%E5%AE%9A%29.pdf">vscc.org.tw／補充作業規定 PDF</a>。</li>
+      <li id="fn17"><span class="lv lvB">B</span>Euronews，Tesla gets green light for assisted driving in all 27 EU countries，2026-12-15 14:25 GMT+1 刊登、15:12 更新，<a href="https://www.euronews.com/2026/12/15/tesla-gets-green-light-for-assisted-driving-in-all-27-eu-countries">euronews.com／2026-12-15</a>。發言人與特斯拉的句子都出自這篇。沒有執委會新聞稿，特斯拉貼文沒有另外取得。另一篇報導不重算成第二個來源。</li>
+      <li id="fn18"><span class="lv lvC">C</span>新浪財經快訊，頁面標 12.15 18:46，<a href="https://finance.sina.cn/7x24/2026-12-15/detail-inkefhip9676773.d.html">finance.sina.cn／18:46</a>。頁面幾乎只有這一句。</li>
+      <li id="fn19"><span class="lv lvC">C</span>新浪財經快訊，頁面標 12.15 18:28，<a href="https://finance.sina.cn/7x24/2026-12-15/detail-inkefhii4437695.d.html">finance.sina.cn／18:28</a>。頁面幾乎只有這一句。</li>
+      <li id="fn20"><span class="lv lvC">C</span>新浪財經快訊，頁面標 12.15 21:33，<a href="https://finance.sina.cn/7x24/2026-12-15/detail-inkefsxi9523367.d.html">finance.sina.cn／21:33</a>。匿名快訊。頁面等級沒有更弱的一檔，本文標 C，不當成期限。</li>
+      <li id="fn21"><span class="lv lvC">C</span>鉅亨網，頁面標 2026-12-15 19:32，<a href="https://news.cnyes.com/news/id/6694551">cnyes.com／6694551</a>。只使用 27 國標題與 12 國這句。價格句子不用。文中「據路透」沒有路透原文可對。</li>
+    </ol>
+  </div>
+  <p class="foot">官方文件以原文為準。媒體只核對標題和一句話。速度公里數是百分比乘表定速限，不是實車測速。本文不討論個股與價格，也不點名台灣上市櫃公司。這頁是資訊整理，不是投資建議。</p>
+</section>
+
+</div>
+</body>
+</html>
