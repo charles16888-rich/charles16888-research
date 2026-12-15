@@ -1,0 +1,872 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>美國 11 月 PPI</title>
+<style>
+:root{
+  --bg:#f5f6f8; --card:#ffffff; --ink:#1b2230; --muted:#5a6577; --line:#dfe3ea; --soft:#eef1f5;
+  --acc:#1a5fd0; --acc-bg:#e1ecfd;
+  --tw:#c2410c; --tw-bg:#fdecdb;
+  --ok:#14804a; --ok-bg:#dcf3e6;
+  --mid:#a86b00; --mid-bg:#fbefd4;
+  --bad:#c0392b; --bad-bg:#fbe3df;
+  --b-net:#1a5fd0; --b-add:#8fb3ef; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#1a5fd0; --s-new:#c2410c;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+    --acc:#86b4ff; --acc-bg:#172a4b;
+    --tw:#ffa06b; --tw-bg:#3e2815;
+    --ok:#4cc586; --ok-bg:#12341f;
+    --mid:#e8ab3c; --mid-bg:#3a2c0c;
+    --bad:#ff7b6e; --bad-bg:#3d1a16;
+    --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+    --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+  --acc:#86b4ff; --acc-bg:#172a4b;
+  --tw:#ffa06b; --tw-bg:#3e2815;
+  --ok:#4cc586; --ok-bg:#12341f;
+  --mid:#e8ab3c; --mid-bg:#3a2c0c;
+  --bad:#ff7b6e; --bad-bg:#3d1a16;
+  --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;overflow-wrap:anywhere}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 64px}
+h1,h2,h3,h4,p{margin:0}
+sup{font-size:.7em;line-height:0}
+sup a{color:var(--acc);text-decoration:none;padding:0 1px}
+sup a + a::before{content:",";color:var(--muted);padding-right:1px}
+.kicker{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.03em}
+h1{font-size:clamp(23px,3.3vw,33px);line-height:1.32;margin-top:4px}
+.trial{margin-top:12px;font-size:14px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
+.trial b{color:var(--ink)}
+.three{margin-top:16px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.three h2{font-size:17px}
+.three ol{margin:8px 0 0;padding-left:1.4em;display:grid;gap:8px;font-size:16px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:14px;align-items:center;font-size:13px;color:var(--muted)}
+.lv{display:inline-flex;align-items:center;font-size:12px;font-weight:700;border-radius:6px;padding:0 7px;line-height:1.7;white-space:nowrap}
+.lvA{color:var(--ok);background:var(--ok-bg)}
+.lvB{color:var(--acc);background:var(--acc-bg)}
+.lvC{color:var(--mid);background:var(--mid-bg)}
+.lvU{color:var(--tw);background:var(--tw-bg)}
+.rj{background:var(--mid-bg);border-radius:4px;padding:0 4px;font-size:.92em;white-space:nowrap}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.toc a{font-size:13.5px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:3px 11px}
+
+section{margin-top:42px}
+h2.sec{font-size:clamp(20px,2.4vw,24px);line-height:1.35}
+.take{margin-top:8px;font-size:16px;max-width:54em}
+.note{margin-top:10px;font-size:13.5px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+
+/* 進度 */
+.ladder{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.ladder li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 10px 12px;font-size:13px;line-height:1.5}
+.ladder li b{display:block;font-size:14.5px;line-height:1.35;margin-bottom:3px}
+.ladder li span{color:var(--muted)}
+.ladder li.done{border-top:5px solid var(--ok)}
+.ladder li.now{border:2px solid var(--tw);border-top-width:5px;background:var(--tw-bg)}
+.ladder li.now::before{content:"現在在這";position:absolute;top:-13px;left:8px;background:var(--tw);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:0 8px;line-height:1.8}
+.ladder li.next{border-top:5px dashed var(--line)}
+
+/* 稅率比較 */
+.rates{margin-top:16px;padding:14px 16px}
+.rr{display:grid;grid-template-columns:92px minmax(0,1fr) 128px;gap:10px;align-items:center;padding:4px 0}
+.rr .nm{font-size:14.5px;font-weight:700;text-align:right}
+.rr.tw .nm{color:var(--tw)}
+.rr .tr{position:relative;height:24px;background:var(--soft);border-radius:6px;overflow:hidden}
+.rr .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.rr .tr i.net{background:var(--b-net)}
+.rr .tr i.add{background:var(--b-add)}
+.rr .tr i.oth{background:var(--b-oth)}
+.rr.tw .tr{outline:2px solid var(--tw);outline-offset:1px}
+.rr .v{font-size:14px;line-height:1.35}
+.rr .v b{font-size:15.5px}
+.rr .v small{display:block;color:var(--muted);font-size:12px}
+.rkey{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13.5px}
+.rkey span{display:inline-flex;align-items:center;gap:6px}
+.rkey i{width:14px;height:12px;border-radius:3px;display:inline-block}
+
+/* 不疊加的算法 */
+.stk{margin-top:16px;padding:14px 16px;display:grid;gap:10px}
+.sr{display:grid;grid-template-columns:150px minmax(0,1fr) 58px;gap:10px;align-items:center}
+.sr .nm{font-size:14px;line-height:1.4;font-weight:700}
+.sr .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.sr .bar{display:flex;height:30px;border-radius:6px;overflow:hidden;background:var(--soft)}
+.sr .bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;min-width:0}
+.sr .bar .mfn{background:var(--s-mfn)}
+.sr .bar .old{background:var(--s-old)}
+.sr .bar .new{background:var(--s-new)}
+.sr .tot{font-size:18px;font-weight:800;text-align:right}
+
+/* 時間線 */
+.tl{list-style:none;margin:16px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:131px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl li{position:relative;display:grid;grid-template-columns:118px minmax(0,1fr);gap:28px;padding:6px 0}
+.tl li::before{content:"";position:absolute;left:126px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--muted)}
+.tl li.us::before{border-color:var(--acc);background:var(--acc)}
+.tl li.tw::before{border-color:var(--tw);background:var(--tw)}
+.tl li.fut::before{border-style:dashed;background:var(--card)}
+.tl li.big::before{width:16px;height:16px;left:124px;top:12px;border-color:var(--tw);background:var(--tw);box-shadow:0 0 0 4px var(--tw-bg)}
+.tl .d{font-size:14px;font-weight:700;text-align:right;line-height:1.5;padding-top:4px}
+.tl .d small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.tl .e{font-size:15px;line-height:1.6;padding-top:3px}
+.tl .e .lv{margin-left:6px;vertical-align:1px}
+
+/* 豁免三欄 */
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.gc{padding:14px 16px;border-top:5px solid var(--c)}
+.gc h3{font-size:16px;color:var(--c);line-height:1.4}
+.gc p.sub{font-size:13px;color:var(--muted);margin-top:2px}
+.gc ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.gc li{font-size:14px;line-height:1.55;padding-left:12px;border-left:3px solid var(--line)}
+.gc li small{color:var(--muted)}
+.gok{--c:var(--ok)} .g232{--c:var(--acc)} .gno{--c:var(--bad)}
+.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.cnt div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.cnt b{display:block;font-size:22px;line-height:1.2}
+.cnt span{font-size:13px;color:var(--muted)}
+
+/* 標題對原文 */
+.vs{display:grid;gap:10px;margin-top:16px}
+.vr{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+.vr .h{background:var(--soft);padding:12px 14px;font-size:15px;font-weight:700;line-height:1.5}
+.vr .h small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.vr .o{padding:12px 16px;font-size:14.5px;line-height:1.65}
+.vr .o small{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+.vr .o q{font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;color:var(--muted);quotes:"“" "”"}
+
+/* 官方說法 */
+.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.cc{padding:12px 16px}
+.cc .top{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.cc p{font-size:14.5px;line-height:1.65}
+.cc p.chk{font-size:13px;color:var(--muted);margin-top:6px}
+
+/* 接下來 */
+.nx{display:grid;gap:8px;margin-top:16px}
+.nr{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.nr .d{font-weight:700;font-size:14.5px}
+.nr .d.u{color:var(--muted)}
+.nr .t{font-size:14.5px;line-height:1.6}
+.miss{margin-top:16px;background:var(--soft);border:1px dashed var(--muted);border-radius:12px;padding:12px 16px}
+.miss h3{font-size:15.5px}
+.miss ul{margin:6px 0 0;padding-left:1.2em;font-size:14.5px;display:grid;gap:4px}
+
+/* 來源 */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.stat b{display:block;font-size:clamp(19px,5vw,23px);line-height:1.25;white-space:nowrap}
+.stat span{display:block;font-size:13px;color:var(--muted)}
+.fn{margin-top:16px;padding:12px 16px}
+.fn ol{margin:0;padding-left:1.8em;display:grid;gap:7px;font-size:13.5px;line-height:1.6}
+.fn li .lv{margin-right:4px}
+.fn a{color:var(--acc);word-break:break-all}
+.foot{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.7}
+
+/* 新增：先搞懂背景與 17 項產品舉例 */
+.subh{margin-top:22px;font-size:16.5px;line-height:1.4}
+.bg-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.bgc{padding:14px 16px;display:grid;gap:8px;align-content:start}
+.bgc h3{font-size:16px;line-height:1.4}
+.bgc p{font-size:14.5px;line-height:1.65}
+.bgc ul{margin:0;padding-left:1.2em;display:grid;gap:5px;font-size:14px;line-height:1.55}
+.myth{margin-top:14px;background:var(--tw-bg);border:1px solid var(--tw);border-radius:12px;padding:12px 16px;font-size:14.5px;line-height:1.65}
+.myth h3{font-size:15.5px;color:var(--tw);margin-bottom:4px}
+.myth ul{margin:4px 0 0;padding-left:1.25em;display:grid;gap:5px}
+
+.tbl-wrap{margin-top:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.ctbl,.ptbl{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.55}
+.ctbl{min-width:540px}
+.ptbl{min-width:760px}
+.ctbl th,.ctbl td,.ptbl th,.ptbl td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ctbl thead th,.ptbl thead th{background:var(--soft);font-size:13px;font-weight:700;white-space:nowrap}
+.ctbl tbody tr:last-child td,.ptbl tbody tr:last-child td{border-bottom:none}
+.ptbl th.num,.ptbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ptbl td.num b{font-size:14.5px}
+.ptbl tr.grp td{background:var(--soft);font-weight:700;font-size:13.5px;color:var(--ink);padding:7px 11px}
+.ptbl .code{display:block;font-size:12px;color:var(--muted);font-family:Consolas,"Cascadia Mono",monospace}
+.ptbl .subv{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
+.ptbl .hi{color:var(--tw)}
+.ptbl .ok{color:var(--ok)}
+.ptbl .bad{color:var(--bad)}
+
+.chain{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.chain li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;box-shadow:var(--shadow)}
+.chain li .step{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.chain li .num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;flex-shrink:0}
+.chain li.now-step{border:2px solid var(--tw);background:var(--tw-bg)}
+.chain li.now-step .num{background:var(--tw)}
+.chain li b{display:block;font-size:15px;line-height:1.4;margin-bottom:4px}
+.chain li .src{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:12px;color:var(--muted)}
+
+.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.gloss div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.6}
+.gloss b{display:block;font-size:14.5px;margin-bottom:2px}
+
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.fc{padding:12px 14px;border-top:4px solid var(--c)}
+.fc h3{font-size:15px;color:var(--c);line-height:1.35}
+.fc p{font-size:13.5px;line-height:1.6;margin-top:5px}
+.fc .eq{margin-top:6px;background:var(--soft);border-radius:8px;padding:6px 9px;font-size:13px;font-weight:700}
+.f-now{--c:var(--s-old)} .f-prop{--c:var(--tw)} .f-alt{--c:var(--bad)}
+
+.assume{margin-top:14px;background:var(--mid-bg);border:1px dashed var(--mid);border-radius:12px;padding:11px 15px;font-size:14px;line-height:1.65}
+.assume b{color:var(--ink)}
+
+.pchart{margin-top:16px;padding:14px 16px;display:grid;gap:14px}
+.pr{display:grid;grid-template-columns:168px minmax(0,1fr);gap:12px;align-items:center}
+.pr .pn{font-size:14px;font-weight:700;line-height:1.4}
+.pr .pn small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.pr .bars{display:grid;gap:5px}
+.pr .br{display:grid;grid-template-columns:56px minmax(0,1fr) 48px;gap:8px;align-items:center;font-size:12.5px}
+.pr .br .lb{color:var(--muted);text-align:right;white-space:nowrap}
+.pr .br .tr{height:16px;background:var(--soft);border-radius:5px;overflow:hidden;position:relative}
+.pr .br .tr i{display:block;height:100%;border-radius:5px}
+.pr .br .tr i.c-now{background:var(--s-old)}
+.pr .br .tr i.c-prop{background:var(--s-new)}
+.pr .br .tr i.c-alt{background:var(--bad)}
+.pr .br .tr i.c-zero{background:var(--ok);min-width:4px}
+.pr .br .val{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll-hint{font-size:12.5px;color:var(--muted);margin-top:12px}
+
+@media (max-width:900px){
+  .ladder{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}
+  .g3,.cnt,.bg-cards,.chain,.f3{grid-template-columns:minmax(0,1fr)}
+  .cl,.gloss{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .ladder{grid-template-columns:minmax(0,1fr);row-gap:14px}
+  .ladder li.now{margin-top:6px}
+  .rr{grid-template-columns:64px minmax(0,1fr) 96px;gap:8px}
+  .rr .nm{font-size:13.5px}
+  .rr .v{font-size:13px}
+  .sr{grid-template-columns:minmax(0,1fr) 52px;row-gap:4px}
+  .sr .nm{grid-column:1 / -1}
+  .pr{grid-template-columns:minmax(0,1fr);gap:6px}
+  .pr .br{grid-template-columns:50px minmax(0,1fr) 46px;gap:6px}
+  .tl::before{left:7px}
+  .tl li{grid-template-columns:minmax(0,1fr);gap:2px;padding:6px 0 6px 28px}
+  .tl li::before{left:2px}
+  .tl li.big::before{left:0}
+  .tl .d{text-align:left}
+  .vr{grid-template-columns:minmax(0,1fr)}
+  .nr{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+/* ===== 共用追加樣式（301 那篇沒有、之後每篇都用）。init_template.py 會把這個檔併進 template\head.html ===== */
+
+/* 長引文自己一行 */
+.qline{display:block;margin-top:6px;font-family:Consolas,"Cascadia Mono",monospace;font-size:12.5px;line-height:1.6;color:var(--muted);quotes:"\201c" "\201d"}
+
+/* --- v2 結構：首屏四問、跳轉按鈕、收合的來源等級／名詞速查／原文 --- */
+.four{margin-top:14px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.four h2{font-size:17px}
+.four dl{margin:8px 0 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 12px}
+.four dt{font-size:13.5px;font-weight:800;color:var(--acc);padding-top:1px}
+.four dd{margin:0;font-size:15.5px;line-height:1.65}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.jump a{flex:1 1 220px;display:block;text-decoration:none;font-size:14.5px;font-weight:700;color:var(--acc);background:var(--acc-bg);border:1px solid var(--acc);border-radius:10px;padding:9px 12px}
+.legend-pop,.gloss-pop{margin-top:12px;font-size:13.5px}
+.legend-pop summary,.gloss-pop summary{cursor:pointer;color:var(--acc);font-weight:700}
+.legend-pop>div,.legend-pop>ul,.gloss-pop>dl{margin:8px 0 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.legend-pop>div,.legend-pop>ul{display:grid;gap:6px;list-style:none}
+.gloss-pop dl{display:grid;gap:6px}
+.gloss-pop dt{font-weight:700}
+.gloss-pop dd{margin:0 0 4px;color:var(--muted)}
+.oq{margin:6px 0 2px;font-size:13px}
+.oq summary{cursor:pointer;color:var(--muted);font-weight:600}
+.oq q{display:block;margin-top:6px;padding:8px 12px;background:var(--soft);border-left:3px solid var(--acc);border-radius:6px;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.6;color:var(--ink);quotes:"\201c" "\201d"}
+
+/* --- v3 圖像元件（2026-12-01）。顏色語意固定：綠＝准或已確認、黃＝附條件或延後、紅＝駁回或沒准、灰＝不在權限或媒體說法、藍＝中性數字 --- */
+
+/* 1 首屏：三個大數字＋進度條 */
+.hero3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.hero3 div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow)}
+.hero3 b{display:block;font-size:clamp(19px,5.6vw,28px);line-height:1.2}
+.hero3 span{display:block;font-size:12.5px;color:var(--muted);line-height:1.45}
+.hero3 .ok b{color:var(--ok)} .hero3 .mid b{color:var(--mid)} .hero3 .bad b{color:var(--bad)} .hero3 .num b{color:var(--acc)}
+.steps{display:flex;gap:4px;margin:10px 0 0;padding:0;list-style:none}
+.steps li{flex:1 1 0;min-width:0;font-size:11.5px;line-height:1.35;text-align:center;padding:6px 3px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.steps li b{display:block;font-size:12.5px}
+.steps li.done{background:var(--ok-bg);color:var(--ok)}
+.steps li.now{background:var(--tw);color:var(--card)}
+
+/* 2 範圍帶：把一段範圍（高度、金額、稅率區間）照比例切成幾段 */
+.band{margin-top:14px;padding:16px 16px 14px}
+.band .rowlab{font-size:13px;font-weight:700;margin:10px 0 4px}
+.band .rowlab:first-child{margin-top:0}
+.band .track{position:relative;display:flex;height:30px;border-radius:7px;overflow:hidden;background:var(--soft)}
+.band .seg{height:100%}
+.seg.ok{background:var(--ok)} .seg.mid{background:var(--mid)} .seg.bad{background:var(--bad)} .seg.ask{background:var(--b-add)} .seg.num{background:var(--b-net)}
+.seg.no{background:repeating-linear-gradient(45deg,var(--b-oth) 0 6px,transparent 6px 12px)}
+.band .ticks{position:relative;height:34px;font-size:11.5px;color:var(--muted)}
+.band .ticks span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
+.band .ticks span.low{top:17px}
+.band .ticks span:first-child{transform:none}
+.band .ticks span:last-child{transform:translateX(-100%)}
+.keyl{display:grid;gap:5px;margin-top:10px;font-size:13.5px}
+.keyl span{display:flex;gap:8px;align-items:baseline}
+.keyl i{flex:0 0 14px;height:12px;border-radius:3px;display:inline-block;transform:translateY(1px)}
+
+/* 3 單位圖：一格代表固定數量，量級差很多時用（橫條會細到看不見） */
+.units{margin-top:14px;padding:14px 16px;display:grid;gap:12px}
+.urow{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:start}
+.urow .nm{font-size:13.5px;font-weight:700;line-height:1.4}
+.urow .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:2px;max-width:560px}
+.cells i{aspect-ratio:1;border-radius:2px;background:var(--b-net)}
+.cells.plan i{background:var(--b-add)}
+.cells.real i{background:var(--b-oth)}
+.cells i.half{background:linear-gradient(90deg,var(--b-net) 50%,var(--soft) 50%)}
+.cells.plan i.half{background:linear-gradient(90deg,var(--b-add) 50%,var(--soft) 50%)}
+.cells.real i.half{background:linear-gradient(90deg,var(--b-oth) 50%,var(--soft) 50%)}
+
+/* 4 階梯圖＋時間尺：幾個期限各要做到多少、彼此隔多久 */
+.ms{margin-top:14px;padding:16px}
+.ms .bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;align-items:end;height:150px;border-bottom:2px solid var(--line)}
+.ms .bars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.ms .bars b{font-size:14px;margin-bottom:3px}
+.ms .bars i{display:block;background:var(--b-net);border-radius:6px 6px 0 0;min-height:4px}
+.ms .lab{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;text-align:center;font-size:12.5px;margin-top:6px}
+.ms .lab small{display:block;color:var(--muted);font-size:11.5px}
+.ruler{display:flex;margin-top:14px;font-size:11.5px;color:var(--muted);text-align:center}
+.ruler span{border-top:4px solid var(--b-add);padding-top:4px;min-width:0}
+.ruler span.wait{border-top-color:var(--mid)}
+
+/* 5 裁決列：一列一個爭點，中間的色塊是結果 */
+.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)} .chip.mid{background:var(--mid-bg);color:var(--mid)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)} .chip.out{background:var(--soft);color:var(--muted)}
+.rul{display:grid;gap:8px;margin-top:14px}
+.rul .r{display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(0,1.6fr);gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.rul .r .chip{justify-self:start}
+.rul .issue{font-size:14.5px;font-weight:700;line-height:1.4}
+.rul .issue small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.rul .why{font-size:13.5px;line-height:1.5;color:var(--muted)}
+
+/* 6 來源強度條：這篇有多少靠官方原文 */
+.srcbar{margin-top:14px;padding:14px 16px}
+.srcbar .track{display:flex;height:26px;border-radius:7px;overflow:hidden}
+.srcbar .track i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:var(--card);min-width:0;white-space:nowrap;overflow:hidden}
+.srcbar .track i.a{background:var(--ok)} .srcbar .track i.b{background:var(--acc)} .srcbar .track i.u{background:var(--tw)} .srcbar .track i.c{background:var(--mid)}
+
+@media (max-width:640px){
+  .four dl{grid-template-columns:minmax(0,1fr);gap:2px}
+  .four dd{margin-bottom:8px}
+  .hero3{grid-template-columns:minmax(0,1fr)}
+  .hero3 div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center}
+  .hero3 b{font-size:20px;line-height:1.25}
+  .steps li{font-size:10.5px}
+  .steps li b{font-size:11.5px}
+  .urow{grid-template-columns:minmax(0,1fr);gap:4px}
+  .rul .r{grid-template-columns:minmax(0,1fr);gap:4px}
+}
+
+/* 相關議題（2026-12-06）：文末延伸問題，像 Perplexity；related.md 由 assemble_page.py 放進第 6 節最後 */
+.related{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 4px;box-shadow:var(--shadow)}
+.related h3{font-size:15.5px;margin:0}
+.related h3 small{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:2px}
+.related ol{list-style:none;margin:8px 0 0;padding:0}
+.related li{position:relative;border-top:1px solid var(--line);padding:9px 56px 9px 0}
+.related li::after{content:"\5F85\89E3\6790";position:absolute;right:0;top:11px;font-size:11.5px;line-height:1.4;padding:1px 6px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.related li.done::after{content:"\2192";background:none;font-size:16px;top:8px;font-weight:700;color:var(--tw)}
+.related .rq{display:block;font-weight:600;line-height:1.5}
+.related .rw{display:block;font-size:13px;line-height:1.5;color:var(--muted);margin-top:2px}
+.related li.done a{display:block;color:inherit;text-decoration:none}
+.related li.done .rq{color:var(--tw)}
+/* 本篇追加 */
+/* 漲跌分色、未公布的步驟、第三欄、方向翻轉列、再扣貿易的年增條、推算日期的柱 */
+.rr .tr i.dn{background:var(--bad)}
+.steps li.wait{background:var(--mid-bg);color:var(--mid)}
+.ghold{--c:var(--mid)}
+.ptbl tr.flip td{background:var(--mid-bg)}
+.pr .br .tr i.c-core{background:var(--b-add)}
+.ms .bars i.wait{background:var(--mid)}
+.pr.now{outline:2px solid var(--tw);border-radius:8px;padding:2px 4px}
+.backlink{margin:0 0 8px;font-size:14px}.backlink a{color:var(--acc);text-decoration:none}.backlink a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="backlink"><a href="../../category.html?cat=news-analysis">← 新聞解析</a></p>
+  <p class="kicker">新聞解析｜資料截至 2026-12-15 23:47（台灣時間）</p>
+  <h1>美國 11 月生產者物價月減 0.1%，主因是汽油大跌，服務價格仍漲 0.5%</h1>
+  <div class="hero3" role="img" aria-label="三個官方數字，都來自 12 月 15 日新聞稿：11 月最終需求未季調年增 5.7%；季調月增 −0.1%；扣除食品、能源與貿易服務的未季調年增 4.9%">
+    <div class="num"><b>5.7%</b><span>未季調年增<br>最終需求，11 月</span></div>
+    <div class="num"><b>−0.1%</b><span>季調月增<br>最終需求，11 月</span></div>
+    <div class="num"><b>4.9%</b><span>未季調年增<br>再扣食品、能源、貿易</span></div>
+  </div>
+  <ol class="steps" aria-label="進度：11 月 13 日公布 10 月初值、12 月 9 日已升息、12 月 15 日公布 11 月並修正 10 月（現在）、12 月 23 日才公布 11 月個人消費支出物價、1 月 14 日公布 12 月生產者物價、1 月 26 至 27 日下次例會尚未舉行">
+    <li class="done"><b>10月初值</b>11/13</li>
+    <li class="done"><b>已升息</b>12/9</li>
+    <li class="now"><b>11月公布</b>12/15</li>
+    <li class="wait"><b>消費支出</b>12/23</li>
+    <li class="wait"><b>12月稿</b>1/14</li>
+    <li class="wait"><b>下次例會</b>1/26–27</li>
+  </ol>
+  <div class="four">
+    <h2>先看結論</h2>
+    <dl>
+      <dt>之前已經知道的</dt>
+      <dd>11 月 13 日公布的 10 月初值，是最終需求季調月增 0.3%、未季調年增 6.5%。<sup><a href="#fn2">2</a></sup> 12 月 9 日聯邦準備已把聯邦基金利率目標區間升到 4% 至 4.25%，表決 12 比 0。<sup><a href="#fn5">5</a></sup> 10 月個人消費支出物價年增 3.8%，扣除食品與能源是 3.3%。<sup><a href="#fn4">4</a></sup></dd>
+      <dt>這次新增的</dt>
+      <dd>12 月 15 日美東上午 8:30（台灣 21:30，<span class="rj">研究者推算</span>）公布 11 月季調月減 0.1%、未季調年增 5.7%，並把 10 月改成月增 0.1%、年增 6.3%。<sup><a href="#fn1">1</a></sup> 再扣食品、能源與貿易服務，11 月月增 0.4%、年增 4.9%。<sup><a href="#fn1">1</a></sup></dd>
+      <dt>還沒定的</dt>
+      <dd>11 月個人消費支出物價要到 12 月 23 日美東上午 8:30 才公布。<sup><a href="#fn4">4</a></sup> 2027 年 1 月 26 日至 27 日的例會，行事曆仍寫確認前為暫定。<sup><a href="#fn6">6</a></sup> 這份生產者物價沒有做利率決定。<sup><a href="#fn1">1</a></sup></dd>
+      <dt>下一個驗證點</dt>
+      <dd>2026-12-23，經濟分析局公布 11 月個人所得與支出。<sup><a href="#fn4">4</a></sup> 若機票、醫療的個人消費支出價格和首頁那幾條方向不同，就不能再用 2.7%、0.1%、0.2% 代表它們。<sup><a href="#fn3">3</a></sup><sup><a href="#fn8">8</a></sup></dd>
+    </dl>
+  </div>
+  <nav class="jump">
+    <a href="#s1">看年增、月增，以及 10 月改了什麼 ↓</a>
+    <a href="#s2">三份調查各自比的是哪一個數 ↓</a>
+    <a href="#pce">機票、醫療、投資組合管理 ↓</a>
+  </nav>
+  <nav class="toc" aria-label="各節">
+    <a href="#s1">1 原文寫了什麼</a>
+    <a href="#s2">2 標題與原文差在哪</a>
+    <a href="#s3">3 規模與時間線</a>
+    <a href="#s4">4 各方說法</a>
+    <a href="#s5">5 對台灣的影響</a>
+    <a href="#s6">6 接下來看什麼</a>
+  </nav>
+  <details class="legend-pop">
+    <summary>ⓘ 來源等級說明</summary>
+    <ul>
+      <li><span class="lv lvA">A</span> 當事機關原文：勞工統計局、經濟分析局、聯邦準備、台灣央行的文件。</li>
+      <li><span class="lv lvB">B</span> 兩個以上獨立來源一致。這篇沒有把媒體轉述升成 B。</li>
+      <li><span class="lv lvC">C</span> 單一媒體或單一調查網站。三份調查都標這一級。</li>
+      <li><span class="lv lvU">單方說法</span> 當事人自己的主張或預測。這篇的調查數字標 C，不另標這一級。</li>
+      <li><span class="rj">研究者推算</span> 用文件裡的數字相減、換時區或換算民國，原文沒有直接寫出的結果。</li>
+    </ul>
+  </details>
+</header>
+
+<section id="s1">
+  <h2 class="sec">11 月年增是未季調的 5.7%，月增是季調後的 −0.1%；10 月年增從 6.5% 改成 6.3%</h2>
+  <p class="take">美國勞工統計局 2026-12-15 美東上午 8:30 解禁這份稿，編號 USDL 26-1858。台灣時間是同日 21:30。<span class="rj">研究者推算</span> 8:30 加 13 小時。<sup><a href="#fn1">1</a></sup> 最終需求季調後月減 0.1%；稿裡採用的 10 月月增是 0.1%、9 月是 1.4%。未季調的 12 個月變動是 5.7%。<sup><a href="#fn1">1</a></sup> 同一張表上，修正後的 10 月年增是 6.3%。11 月 13 日的初值是年增 6.5%、月增 0.3%。<sup><a href="#fn1">1</a></sup><sup><a href="#fn2">2</a></sup> 本文把 6.3 減 5.7，差 0.6 個百分點。新聞稿沒有自己寫「下降 0.6」。<span class="rj">研究者推算</span></p>
+  <div class="g3">
+    <article class="card gc gno">
+      <h3>下降的</h3>
+      <p class="sub">新聞稿寫 11 月在降的項目</p>
+      <ul>
+        <li>最終需求季調月減 0.1%。<sup><a href="#fn1">1</a></sup></li>
+        <li>商品月減 1.4%，是 6 月以來最大；6 月是月減 1.5%。<sup><a href="#fn1">1</a></sup></li>
+        <li>能源月減 6.8%，食品月減 0.8%。汽油月減 15.6%，占商品跌幅八成以上。<sup><a href="#fn1">1</a></sup></li>
+        <li>新鮮與乾製蔬菜、柴油、牛肉與小牛肉、家用燃油、油籽也下降。這句沒有百分比。<sup><a href="#fn1">1</a></sup></li>
+        <li>機械與設備批發毛利月減 2.0%。客房租金與家具零售也下降，這句沒有百分比。<sup><a href="#fn1">1</a></sup></li>
+      </ul>
+    </article>
+    <article class="card gc g232">
+      <h3>還在漲的</h3>
+      <p class="sub">同一份稿寫仍上漲的項目</p>
+      <ul>
+        <li>服務月增 0.5%。稿裡寫 10 月是月減 0.2%，那是修正後的數字。<sup><a href="#fn1">1</a></sup></li>
+        <li>貿易服務毛利月增 0.8%。正文寫服務漲幅將近一半來自這裡。運輸與倉儲月增 0.9%，其他服務月增 0.3%。<sup><a href="#fn1">1</a></sup></li>
+        <li>商品扣除食品與能源月增 0.4%。<sup><a href="#fn1">1</a></sup></li>
+        <li>扣除食品、能源與貿易服務，月增 0.4%，與 10 月相同；12 個月增 4.9%。<sup><a href="#fn1">1</a></sup></li>
+        <li>燃料與潤滑油零售毛利月增 27.4%，占服務漲幅四成以上。<sup><a href="#fn1">1</a></sup></li>
+        <li>印刷電路組件、電路板、模組與數據機月增 31.2%。新鮮水果與瓜類、非電子菸也上漲，這句沒有百分比。<sup><a href="#fn1">1</a></sup></li>
+      </ul>
+    </article>
+    <article class="card gc ghold">
+      <h3>這份稿沒有做的事</h3>
+      <p class="sub">讀者可能以為有，正文沒有寫</p>
+      <ul>
+        <li>沒有寫低於預期，也沒有任何調查機構的數字。<sup><a href="#fn1">1</a></sup></li>
+        <li>沒有公布 11 月個人消費支出物價。10 月年增 3.8%、扣除食品與能源 3.3%，是另一份已公布的文件；11 月排在 12 月 23 日。<sup><a href="#fn4">4</a></sup></li>
+        <li>沒有做利率決定。12 月 9 日已經升到 4% 至 4.25%。這份指數不是那次決定的理由，也不是 1 月例會的決定。<sup><a href="#fn5">5</a></sup><sup><a href="#fn6">6</a></sup></li>
+      </ul>
+    </article>
+  </div>
+  <h3 class="subh">關鍵原文</h3>
+  <p>年增與月增是兩種口徑。月增那句寫季調，年增那句寫未季調。兩個百分比不能相減。<sup><a href="#fn1">1</a></sup></p>
+  <details class="oq"><summary>原文：11 月新聞稿首段</summary><q>The Producer Price Index for final demand fell 0.1 percent in November, seasonally adjusted, the U.S. Bureau of Labor Statistics reported today. Final demand prices advanced 0.1 percent in October and 1.4 percent in September. (See table A.) On an unadjusted basis, the index for final demand increased 5.7 percent for the 12 months ended in November.</q></details>
+  <details class="oq"><summary>原文：11 月新聞稿，再扣食品、能源與貿易服務那一段</summary><q>The index for final demand less foods, energy, and trade services rose 0.4 percent in November, the same as in October. For the 12 months ended in November, prices for final demand less foods, energy, and trade services advanced 4.9 percent.</q></details>
+  <details class="oq"><summary>原文：11 月新聞稿，最終需求商品段</summary><q>The index for final demand goods moved down 1.4 percent in November, the largest decline since falling 1.5 percent in June. Leading the November decrease, prices for final demand energy dropped 6.8 percent. The index for final demand foods declined 0.8 percent. Conversely, prices for final demand goods less foods and energy increased 0.4 percent.</q></details>
+  <details class="oq"><summary>原文：11 月新聞稿，商品細項</summary><q>Over 80 percent of the November decrease in the index for final demand goods can be traced to prices for gasoline, which fell 15.6 percent. The indexes for fresh and dry vegetables, diesel fuel, beef and veal, home heating oil, and oilseeds also moved lower. In contrast, prices for printed circuit assemblies, boards, modules, and modems rose 31.2 percent.</q></details>
+  <details class="oq"><summary>原文：11 月新聞稿，最終需求服務段</summary><q>The index for final demand services rose 0.5 percent in November after declining 0.2 percent in October.</q></details>
+  <details class="oq"><summary>原文：11 月新聞稿，服務細項</summary><q>Over 40 percent of the November increase in prices for final demand services can be traced to margins for fuels and lubricants retailing, which rose 27.4 percent.</q></details>
+  <p>7 月至 10 月的數字，已因遲報與受訪者更正而修正。Table A 的 10 月列標了這個註。<sup><a href="#fn1">1</a></sup> 12 格的初值對照在<a href="#s3">第 3 節</a>。方向翻轉的是 10 月能源（初值 −0.1%，修正後 0.4%）和 10 月服務（初值 0.2%，修正後 −0.2%）。<sup><a href="#fn1">1</a></sup><sup><a href="#fn2">2</a></sup> 差額是修正後減初值，和上面的 0.6 個百分點不是同一個算式。<span class="rj">研究者推算</span></p>
+  <details class="oq"><summary>原文：11 月新聞稿 Table A 註腳</summary><q>Some of the figures shown above and elsewhere in this release may differ from those previously reported because data for July through October have been revised to reflect the availability of late reports and corrections by respondents.</q></details>
+  <details class="oq"><summary>原文：11 月 13 日新聞稿首段（10 月初值）</summary><q>The Producer Price Index for final demand rose 0.3 percent in October, seasonally adjusted, the U.S. Bureau of Labor Statistics reported today.</q></details>
+  <details class="oq"><summary>原文：11 月 13 日新聞稿，10 月未季調年增</summary><q>On an unadjusted basis, the index for final demand increased 6.5 percent for the 12 months ended in October, the largest 12-month rise since moving up 7.4 percent in November 2022.</q></details>
+  <details class="gloss-pop">
+    <summary>名詞速查</summary>
+    <dl>
+      <dt>生產者物價指數</dt>
+      <dd>勞工統計局寫：衡量國內生產者賣出產品時收到的價格，隨時間的平均變動。價格取自許多產品與部分服務的第一筆商業交易。<sup><a href="#fn3">3</a></sup></dd>
+      <dt>最終需求</dt>
+      <dd>這份新聞稿把最終需求分成商品與服務，並另算一條扣除食品、能源與貿易服務的指數。首頁的 Latest Numbers 另有一欄建設。本文不另補教科書定義。<sup><a href="#fn1">1</a></sup><sup><a href="#fn3">3</a></sup></dd>
+      <dt>季調與未季調</dt>
+      <dd>11 月月增那句寫 seasonally adjusted，是去掉一年裡固定季節起伏後的單月變化。年增那句寫 unadjusted，是沒有做這道調整的 12 個月變動。Table A 的月增是季調、年增是未季調。<sup><a href="#fn1">1</a></sup></dd>
+      <dt>兩種核心</dt>
+      <dd>勞工統計局主打的是「扣除食品、能源與貿易服務」。媒體另寫一條「只扣食品與能源」。已對過的 Table A 有前一條的年增，沒有後一條的年增。兩條的 11 月月增都是 0.4%，但 10 月的修正不一樣。見<a href="#s2">第 2 節</a>。<sup><a href="#fn1">1</a></sup></dd>
+      <dt>貿易服務</dt>
+      <dd>新聞稿用 margins（毛利、進銷價差）來寫，例子是燃料與潤滑油零售毛利。這裡不是進出口總額。鉅亨把再扣這一條寫成排除批發與零售。<sup><a href="#fn1">1</a></sup><sup><a href="#fn12">12</a></sup></dd>
+      <dt>個人消費支出物價</dt>
+      <dd>聯邦準備長期目標寫的 2%，衡量方式是這個指數的年變動，不是生產者物價。10 月已公布年增 3.8%。11 月尚未公布。<sup><a href="#fn7">7</a></sup><sup><a href="#fn4">4</a></sup></dd>
+    </dl>
+  </details>
+</section>
+
+<section id="s2">
+  <h2 class="sec">「低於預期」只對得上年增，而且三份調查不是同一個數</h2>
+  <p class="take">年增 5.7% 低於三個不同的預期：Econoday 共識 5.8%、新浪快訊寫的 5.9%（沒寫調查名稱）、鉅亨轉述的道瓊 6%。<sup><a href="#fn11">11</a></sup><sup><a href="#fn13">13</a></sup><sup><a href="#fn12">12</a></sup> 月減 0.1% 不是低於預期。Econoday 寫跌幅小於該調查預期的 0.2 個百分點；鉅亨寫符合道瓊；新浪寫符合預期，但沒寫預期的月增是多少。<sup><a href="#fn11">11</a></sup><sup><a href="#fn12">12</a></sup><sup><a href="#fn13">13</a></sup> 只扣食品與能源的月增，三家都寫實際 0.4%、預期 0.2%。再扣貿易那一條，Econoday 共識是 0.3%，實際 0.4%，不能把「預期的兩倍」套上去。<sup><a href="#fn11">11</a></sup></p>
+  <div class="vs">
+    <div class="vr">
+      <div class="h">年升 5.7% 低於預期<small>讀者常見的講法。這句不是鉅亨這則稿的主標</small></div>
+      <div class="o"><small>原文怎麼寫</small>年增 5.7% 與新聞稿一致，而且低於下面三列的三個預期。<span class="chip mid">只限年增</span> 整份報告低於預期不成立：月減 0.1% 與再扣貿易的月增 0.4% 都不是這個方向。<sup><a href="#fn1">1</a></sup><sup><a href="#fn11">11</a></sup></div>
+    </div>
+    <div class="vr">
+      <div class="h">核心月增達預期兩倍<small>鉅亨主標，段智恆，2026-12-15 21:36</small></div>
+      <div class="o"><small>原文怎麼寫</small>只扣食品與能源：實際月增 0.4%，三家都寫預期 0.2%，這一句對得上。<span class="chip mid">不能套用</span> 勞工統計局主打的是再扣貿易。Econoday 這一條的共識是 0.3%（區間 0.1% 到 0.3%），實際 0.4%，不是 0.2% 的兩倍。<sup><a href="#fn12">12</a></sup><sup><a href="#fn11">11</a></sup><sup><a href="#fn1">1</a></sup></div>
+    </div>
+    <div class="vr">
+      <div class="h">Econoday 年增共識 5.8%<small>該站自己的調查，2026-12-15 美東 8:30</small></div>
+      <div class="o"><small>原文怎麼寫</small>實際 5.7%，低於共識 5.8%。區間 5.7% 到 6.5%，實際落在下緣。前值 6.5%，修正 6.3%，與兩份官方稿的年增一致。<span class="lv lvC">C</span><sup><a href="#fn11">11</a></sup><sup><a href="#fn1">1</a></sup><sup><a href="#fn2">2</a></sup></div>
+    </div>
+    <div class="vr">
+      <div class="h">新浪：年增預期 5.9%<small>快訊，頁面時間 12 月 15 日 21:30，沒寫調查名稱</small></div>
+      <div class="o"><small>原文怎麼寫</small>同比增長 5.7%，預期增長 5.9%，前值由 6.5% 修正為 6.3%。5.9 這個預期不能改寫成 Econoday 的 5.8，也不能改寫成道瓊的 6。<span class="lv lvC">C</span><sup><a href="#fn13">13</a></sup></div>
+    </div>
+    <div class="vr">
+      <div class="h">鉅亨轉述道瓊：年增預期 6%<small>道瓊原表這篇沒有</small></div>
+      <div class="o"><small>原文怎麼寫</small>正文寫年增由修正後的 6.3% 降至 5.7%，低於道瓊調查預估的 6%。「降至」是這則稿的用字，勞工統計局沒有寫下降多少。<span class="lv lvC">C</span><sup><a href="#fn12">12</a></sup><sup><a href="#fn1">1</a></sup></div>
+    </div>
+    <div class="vr">
+      <div class="h">10 月核心由 0.3% 改為持平<small>鉅亨、新浪、Econoday 都這樣寫只扣食品與能源</small></div>
+      <div class="o"><small>原文怎麼寫</small>這句對得上「只扣食品與能源」的月增：Econoday 前值 0.3%、修正 0.0%。<span class="chip mid">對錯兩條</span> 對不上再扣貿易：Table A 的 10 月是 0.5 改成 0.4。也不是 11 月 13 日稿首段那個整體月增 0.3%。<sup><a href="#fn11">11</a></sup><sup><a href="#fn1">1</a></sup><sup><a href="#fn2">2</a></sup></div>
+    </div>
+    <div class="vr">
+      <div class="h">核心年增前值：新浪 4.7%，Econoday 5.1%<small>兩說方向相反</small></div>
+      <div class="o"><small>原文怎麼寫</small>新浪寫核心年增前值由 5% 修正為 4.7%，實際 4.9%，預期 5%。Econoday 的「只扣食品與能源」年增是前值 5.0%、修正 5.1%、實際 4.9%，共識那一格是空的，區間 5.0% 到 5.3%。<span class="chip mid">兩說並列</span> 勞工統計局已對過的正文沒有這一條年增。本文不選邊。<sup><a href="#fn13">13</a></sup><sup><a href="#fn11">11</a></sup><sup><a href="#fn1">1</a></sup></div>
+    </div>
+    <div class="vr">
+      <div class="h">首頁仍顯示 +0.3% 與 +6.5%<small>Latest Numbers，10 月</small></div>
+      <div class="o"><small>原文怎麼寫</small>首頁寫 <q>SA +0.3%(p) in Oct 2026</q>、<q>NSA +6.5%(p) since Oct 2025</q>。這是 11 月 13 日的初值。<span class="chip bad">舊初值</span> 拿來當 11 月，或當修正後的 10 月，都對不上。修正後是季調月增 0.1%、未季調年增 6.3%。同區還有一格未季調單月 <q>NSA +0.4%(p) in Oct 2026</q>，也不是這兩個數。<sup><a href="#fn3">3</a></sup><sup><a href="#fn2">2</a></sup><sup><a href="#fn1">1</a></sup></div>
+    </div>
+  </div>
+  <p class="note">Econoday 把「只扣食品與能源」的年增實際也寫成 4.9%，鉅亨在扣除食品與能源那段同樣寫年增 4.9%。勞工統計局正文裡的 4.9% 是再扣貿易那一條。三個 4.9 數字相同，修正過程不同，不能併成「官方已確認只扣食品與能源的年增是 4.9%」。<sup><a href="#fn11">11</a></sup><sup><a href="#fn12">12</a></sup><sup><a href="#fn1">1</a></sup></p>
+  <details class="oq"><summary>原文：Econoday 導言，月增與年增</summary><q>U.S. wholesale prices edged down 0.1 percent in November, slightly less than the 0.2 percent decline expected by forecasters in an Econoday survey, but still confirming an easing trend seen in October, when prices rose 0.1 percent after 1.4 percent in September.</q></details>
+  <details class="oq"><summary>原文：Econoday 導言，年增共識</summary><q>Producer price inflation also slowed on a 12-month basis to 5.7 percent, below the 5.8 percent consensus, from 6.3 percent in October.</q></details>
+  <details class="oq"><summary>原文：Econoday 導言，再扣貿易</summary><q>When also excluding trade services, the index rose at a steady pace of 0.4 percent on the month but accelerated to 4.9 percent from 4.8 percent year-over-year, reflecting a stubborn underlying inflation despite the headline index slowdown.</q></details>
+  <details class="oq"><summary>原文：鉅亨正文，年增與道瓊 6%</summary><q>整體PPI年增率由10月修正後的6.3%降至5.7%，低於道瓊調查預估的6%。</q></details>
+  <details class="oq"><summary>原文：鉅亨正文，10 月核心改為持平</summary><q>核心PPI的月增率則從10月的持平回升至0.4%，其中10月數字原先公布為上漲0.3%。即使進一步排除批發與零售業的貿易服務，11月物價仍月增0.4%。</q></details>
+  <details class="oq"><summary>原文：新浪快訊，年增與核心年增</summary><q>美国11月PPI同比增长5.7%，预期增长5.9%，前值由增长6.5%修正为增长6.3%。美国11月核心PPI同比增长4.9%，预期增长5%，前值由增长5%修正为增长4.7%。</q></details>
+  <details class="oq"><summary>原文：新浪快訊，環比</summary><q>美国11月PPI环比下降0.1%，符合预期，前值由增长0.3%修正为增长0.1%；核心PPI环比增长0.4%，增幅高于预期值0.2%，前值由增长0.3%修正为增长0%。</q></details>
+</section>
+
+<section id="s3">
+  <h2 class="sec">汽油把商品拉到 6 月以來最大單月跌幅；5.7% 不是這 13 個月年增的低點</h2>
+  <p class="take">Table A 這 13 個月，最終需求未季調年增最低是 3.1%，出現在 2025-11、2025-12、2026-01。4 月也是 5.7%，7 月是 4.9%。所以 11 月的 5.7% 不是這段的低點。<sup><a href="#fn1">1</a></sup> 7 月至 10 月的柱用的是 12 月 15 日修正後的數。商品、服務、食品、能源各自的年增，這張表沒有。<sup><a href="#fn1">1</a></sup></p>
+  <div class="card pchart" role="img" aria-label="13 個月未季調年增。最終需求依序 3.1、3.1、3.1、3.4、4.3、5.7、5.9、5.6、4.9、5.5、6.3、6.3、5.7。扣除食品、能源與貿易服務依序 3.6、3.4、3.5、3.5、3.6、4.4、5.0、5.1、4.9、4.8、5.1、4.8、4.9。單位是百分比，2025 年 11 月至 2026 年 11 月。尺的最大值是 6.3。">
+    <div class="pr"><div class="pn">2025-11</div><div class="bars"><div class="br"><span class="lb">年增</span><span class="tr"><i class="c-now" style="width:49.2%"></i></span><span class="val">3.1</span></div><div class="br"><span class="lb">再扣</span><span class="tr"><i class="c-core" style="width:57.1%"></i></span><span class="val">3.6</span></div></div></div>
+    <div class="pr"><div class="pn">2025-12</div><div class="bars"><div class="br"><span class="lb">年增</span><span class="tr"><i class="c-now" style="width:49.2%"></i></span><span class="val">3.1</span></div><div class="br"><span class="lb">再扣</span><span class="tr"><i class="c-core" style="width:54.0%"></i></span><span class="val">3.4</span></div></div></div>
+    <div class="pr"><div class="pn">2026-01</div><div class="bars"><div class="br"><span class="lb">年增</span><span class="tr"><i class="c-now" style="width:49.2%"></i></span><span class="val">3.1</span></div><div class="br"><span class="lb">再扣</span><span class="tr"><i class="c-core" style="width:55.6%"></i></span><span class="val">3.5</span></div></div></div>
+    <div class="pr"><div class="pn">2026-02</div><div class="bars"><div class="br"><span class="lb">年增</span><span class="tr"><i class="c-now" style="width:54.0%"></i></span><span class="val">3.4</span></div><div class="br"><span class="lb">再扣</span><span class="tr"><i class="c-core" style="width:55.6%"></i></span><span class="val">3.5</span></div></div></div>
+    <div class="pr"><div class="pn">2026-03</div><div class="bars"><div class="br"><span class="lb">年增</span><span class="tr"><i class="c-now" style="width:68.3%"></i></span><span class="val">4.3</span></div><div class="br"><span class="lb">再扣</span><span class="tr"><i class="c-core" style="width:57.1%"></i></span><span class="val">3.6</span></div></div></div>
+    <div class="pr"><div class="pn">2026-04<small>年增也是 5.7</small></div><div class="bars"><div class="br"><span class="lb">年增</span><span class="tr"><i class="c-now" style="width:90.5%"></i></span><span class="val">5.7</span></div><div class="br"><span class="lb">再扣</span><span class="tr"><i class="c-core" style="width:69.8%"></i></span><span class="val">4.4</span></div></div></div>
+    <div class="pr"><div class="pn">2026-05</div><div class="bars"><div class="br"><span class="lb">年增</span><span class="tr"><i class="c-now" style="width:93.7%"></i></span><span class="val">5.9</span></div><div class="br"><span class="lb">再扣</span><span class="tr"><i class="c-core" style="width:79.4%"></i></span><span class="val">5.0</span></div></div></div>
+    <div class="pr"><div class="pn">2026-06</div><div class="bars"><div class="br"><span class="lb">年增</span><span class="tr"><i class="c-now" style="width:88.9%"></i></span><span class="val">5.6</span></div><div class="br"><span class="lb">再扣</span><span class="tr"><i class="c-core" style="width:81.0%"></i></span><span class="val">5.1</span></div></div></div>
+    <div class="pr"><div class="pn">2026-07※<small>最終需求年增 4.9</small></div><div class="bars"><div class="br"><span class="lb">年增</span><span class="tr"><i class="c-now" style="width:77.8%"></i></span><span class="val">4.9</span></div><div class="br"><span class="lb">再扣</span><span class="tr"><i class="c-core" style="width:77.8%"></i></span><span class="val">4.9</span></div></div></div>
+    <div class="pr"><div class="pn">2026-08※</div><div class="bars"><div class="br"><span class="lb">年增</span><span class="tr"><i class="c-now" style="width:87.3%"></i></span><span class="val">5.5</span></div><div class="br"><span class="lb">再扣</span><span class="tr"><i class="c-core" style="width:76.2%"></i></span><span class="val">4.8</span></div></div></div>
+    <div class="pr"><div class="pn">2026-09※</div><div class="bars"><div class="br"><span class="lb">年增</span><span class="tr"><i class="c-now" style="width:100%"></i></span><span class="val">6.3</span></div><div class="br"><span class="lb">再扣</span><span class="tr"><i class="c-core" style="width:81.0%"></i></span><span class="val">5.1</span></div></div></div>
+    <div class="pr"><div class="pn">2026-10※<small>修正後</small></div><div class="bars"><div class="br"><span class="lb">年增</span><span class="tr"><i class="c-now" style="width:100%"></i></span><span class="val">6.3</span></div><div class="br"><span class="lb">再扣</span><span class="tr"><i class="c-core" style="width:76.2%"></i></span><span class="val">4.8</span></div></div></div>
+    <div class="pr now"><div class="pn">2026-11<small>這次初值</small></div><div class="bars"><div class="br"><span class="lb">年增</span><span class="tr"><i class="c-now" style="width:90.5%"></i></span><span class="val">5.7</span></div><div class="br"><span class="lb">再扣</span><span class="tr"><i class="c-core" style="width:77.8%"></i></span><span class="val">4.9</span></div></div></div>
+  </div>
+  <p class="note">深色條是最終需求年增，淺色條是扣除食品、能源與貿易服務的年增，都是未季調，單位是百分比。條寬＝該月數字÷6.3×100%，四捨五入到小數一位。6.3 是這 13 個月最終需求年增的最大值。<span class="rj">研究者推算</span> ※ 是 7 月至 10 月，圖上用修正後的數。11 月再扣貿易年增 4.9，表上 10 月修正後是 4.8，相差 0.1 個百分點，新聞稿沒有寫這個差額。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a></sup></p>
+
+  <h3 class="subh">10 月：12 格裡 10 格改了，能源和服務連方向都反了</h3>
+  <p>和 11 月 13 日稿逐格相減，差額定義是修正後減初值。有非零差額的月份只有 2026 年 7 月至 10 月；2025 年 11 月至 2026 年 6 月的重疊格子差額是 0。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a></sup><sup><a href="#fn2">2</a></sup> 7 月至 9 月沒有方向翻轉。例如 7 月最終需求月增由 0.1 改為 0.2，年增仍是 4.9，再扣貿易的年增由 4.8 改為 4.9；8 月能源由 4.2 改為 4.3；9 月只有再扣貿易的年增由 5.0 改為 5.1，最終需求年增仍是 6.3。<span class="rj">研究者推算</span> 10 月 12 格裡，食品月增 1.3 與商品扣除食品與能源月增 0.5 沒變，其餘 10 格有變。<span class="rj">研究者推算</span></p>
+  <div class="tbl-wrap">
+    <table class="ptbl">
+      <thead>
+        <tr><th>10 月項目</th><th class="num">12/15 修正後</th><th class="num">11/13 初值</th><th class="num">差額</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>最終需求月增</td><td class="num">0.1%</td><td class="num">0.3%</td><td class="num">−0.2</td></tr>
+        <tr><td>再扣食品、能源、貿易，月增</td><td class="num">0.4%</td><td class="num">0.5%</td><td class="num">−0.1</td></tr>
+        <tr><td>商品月增</td><td class="num">0.6%</td><td class="num">0.5%</td><td class="num">+0.1</td></tr>
+        <tr><td>食品月增</td><td class="num">1.3%</td><td class="num">1.3%</td><td class="num">0</td></tr>
+        <tr class="flip"><td>能源月增<small>方向翻轉</small></td><td class="num">0.4%</td><td class="num">−0.1%</td><td class="num">+0.5</td></tr>
+        <tr><td>商品扣除食品與能源，月增</td><td class="num">0.5%</td><td class="num">0.5%</td><td class="num">0</td></tr>
+        <tr class="flip"><td>服務月增<small>方向翻轉</small></td><td class="num">−0.2%</td><td class="num">0.2%</td><td class="num">−0.4</td></tr>
+        <tr><td>貿易月增</td><td class="num">−1.3%</td><td class="num">−0.2%</td><td class="num">−1.1</td></tr>
+        <tr><td>運輸與倉儲月增</td><td class="num">1.3%</td><td class="num">2.0%</td><td class="num">−0.7</td></tr>
+        <tr><td>其他服務月增</td><td class="num">0.1%</td><td class="num">0.2%</td><td class="num">−0.1</td></tr>
+        <tr><td>最終需求年增</td><td class="num">6.3%</td><td class="num">6.5%</td><td class="num">−0.2</td></tr>
+        <tr><td>再扣食品、能源、貿易，年增</td><td class="num">4.8%</td><td class="num">4.9%</td><td class="num">−0.1</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">差額＝12 月 15 日的數減 11 月 13 日的數，單位是百分點。<span class="rj">研究者推算</span> 黃底兩列是方向翻轉。年增欄的 −0.2（6.5 改成 6.3）不是「6.3 減 5.7 等於 0.6」。首頁 Latest Numbers 的 10 月能源仍是 −0.1%(p)、服務仍是 +0.2%(p)，與初值同向，不是修正後的 +0.4% 與 −0.2%。<sup><a href="#fn1">1</a></sup><sup><a href="#fn2">2</a></sup><sup><a href="#fn3">3</a></sup></p>
+  <details class="oq"><summary>原文：11 月 13 日新聞稿，10 月能源與服務的方向</summary><q>Prices for final demand services moved up 0.2 percent.</q></details>
+  <details class="oq"><summary>原文：11 月 13 日新聞稿，10 月能源</summary><q>In contrast, prices for final demand energy edged down 0.1 percent.</q></details>
+
+  <h3 class="subh">11 月哪些在降、哪些還在漲</h3>
+  <p>下面兩張橫條都是 11 月的單月百分比。第一張是 Table A 的季調月增，尺用能源的 6.8。第二張是新聞稿點名的大項，尺用 31.2。正負分色，不把「逾八成」「四成以上」「六成」畫成 80、40、60。<sup><a href="#fn1">1</a></sup></p>
+  <div class="card rates" role="img" aria-label="11 月季調月增，尺是 6.8：最終需求 −0.1，商品 −1.4，食品 −0.8，能源 −6.8，商品扣除食品與能源 0.4，服務 0.5，貿易 0.8，運輸與倉儲 0.9，其他服務 0.3，再扣食品能源與貿易 0.4。單位是百分比。">
+    <div class="rr tw"><div class="nm">最終需求</div><div class="tr"><i class="dn" style="width:1.5%"></i></div><div class="v"><b>−0.1%</b><small>季調</small></div></div>
+    <div class="rr"><div class="nm">商品</div><div class="tr"><i class="dn" style="width:20.6%"></i></div><div class="v"><b>−1.4%</b><small>季調</small></div></div>
+    <div class="rr"><div class="nm">食品</div><div class="tr"><i class="dn" style="width:11.8%"></i></div><div class="v"><b>−0.8%</b><small>季調</small></div></div>
+    <div class="rr"><div class="nm">能源</div><div class="tr"><i class="dn" style="width:100%"></i></div><div class="v"><b>−6.8%</b><small>季調</small></div></div>
+    <div class="rr"><div class="nm">商品扣兩項</div><div class="tr"><i class="net" style="width:5.9%"></i></div><div class="v"><b>0.4%</b><small>季調</small></div></div>
+    <div class="rr"><div class="nm">服務</div><div class="tr"><i class="net" style="width:7.4%"></i></div><div class="v"><b>0.5%</b><small>季調</small></div></div>
+    <div class="rr"><div class="nm">貿易</div><div class="tr"><i class="net" style="width:11.8%"></i></div><div class="v"><b>0.8%</b><small>季調</small></div></div>
+    <div class="rr"><div class="nm">運輸倉儲</div><div class="tr"><i class="net" style="width:13.2%"></i></div><div class="v"><b>0.9%</b><small>季調</small></div></div>
+    <div class="rr"><div class="nm">其他服務</div><div class="tr"><i class="net" style="width:4.4%"></i></div><div class="v"><b>0.3%</b><small>季調</small></div></div>
+    <div class="rr"><div class="nm">再扣貿易</div><div class="tr"><i class="net" style="width:5.9%"></i></div><div class="v"><b>0.4%</b><small>季調</small></div></div>
+    <div class="rkey"><span><i style="background:var(--b-net)"></i>上漲</span><span><i style="background:var(--bad)"></i>下跌</span></div>
+  </div>
+  <p class="note">條寬＝絕對值÷6.8×100%，四捨五入到小數一位。6.8 是這張圖裡絕對值最大的能源月減。<span class="rj">研究者推算</span> 藍是上漲、紅是下跌，都是官方百分比。「商品扣兩項」是商品扣除食品與能源。「再扣貿易」是最終需求扣除食品、能源與貿易服務。<sup><a href="#fn1">1</a></sup></p>
+  <div class="card rates" role="img" aria-label="11 月點名的大項，尺是 31.2：汽油 −15.6，印刷電路組件 31.2，燃料與潤滑油零售毛利 27.4，原油 −13.0，中間需求未加工品 −6.2。單位是百分比。">
+    <div class="rr tw"><div class="nm">汽油</div><div class="tr"><i class="dn" style="width:50%"></i></div><div class="v"><b>−15.6%</b><small>商品細項</small></div></div>
+    <div class="rr tw"><div class="nm">印刷電路</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>31.2%</b><small>商品細項</small></div></div>
+    <div class="rr"><div class="nm">燃油毛利</div><div class="tr"><i class="net" style="width:87.8%"></i></div><div class="v"><b>27.4%</b><small>服務細項</small></div></div>
+    <div class="rr"><div class="nm">原油</div><div class="tr"><i class="dn" style="width:41.7%"></i></div><div class="v"><b>−13.0%</b><small>中間需求</small></div></div>
+    <div class="rr"><div class="nm">未加工品</div><div class="tr"><i class="dn" style="width:19.9%"></i></div><div class="v"><b>−6.2%</b><small>季調</small></div></div>
+    <div class="rkey"><span><i style="background:var(--b-net)"></i>上漲</span><span><i style="background:var(--bad)"></i>下跌</span></div>
+  </div>
+  <p class="note">條寬＝絕對值÷31.2×100%，四捨五入到小數一位。<span class="rj">研究者推算</span> 汽油、印刷電路、燃料與潤滑油零售毛利，新聞稿沒有在該句寫是否季調。原油月減 13.0% 也沒有在該句寫季調。未加工品 −6.2% 是季調。中間需求服務月增 1.0% 不畫在這張尺上，數字寫在下一段。<sup><a href="#fn1">1</a></sup></p>
+  <p>中間需求同一份稿：加工品價格 <q>was unchanged</q>（持平，本文不改寫成 0），未加工品月減 6.2%，服務月增 1.0%。未加工品這次跌幅是 6 月以來最大，6 月是月減 6.6%。加工品 12 個月增 14.1%，未加工品 12 個月增 11.2%。服務 12 個月增 7.5%，是 2022 年 5 月增 7.9% 以來最大。<sup><a href="#fn1">1</a></sup> 原油月減 13.0%。正文寫這占未加工品跌幅的 <q>Sixty percent</q>，本文不把它畫成正好 60。未加工能源材料月減 10.8%，正文寫幾乎占未加工品跌幅的三分之二，也不畫成正好的比例。<sup><a href="#fn1">1</a></sup></p>
+  <details class="oq"><summary>原文：11 月新聞稿，中間需求總段</summary><q>Within intermediate demand in November, the index for processed goods was unchanged, prices for unprocessed goods fell 6.2 percent, and the index for services advanced 1.0 percent.</q></details>
+  <details class="oq"><summary>原文：11 月新聞稿，未加工品與原油</summary><q>Prices for unprocessed goods for intermediate demand moved down 6.2 percent in November, the largest decrease since dropping 6.6 percent in June.</q></details>
+  <details class="oq"><summary>原文：11 月新聞稿，原油占未加工品跌幅</summary><q>Sixty percent of the November decline in prices for unprocessed goods for intermediate demand can be traced to the index for crude petroleum, which fell 13.0 percent.</q></details>
+  <details class="oq"><summary>原文：11 月新聞稿，中間需求服務的 12 個月</summary><q>For the 12 months ended in November, prices for services for intermediate demand rose 7.5 percent, the largest 12-month increase since jumping 7.9 percent in May 2022.</q></details>
+  <p class="note">11 月 13 日稿寫過 10 月商品的 12 個月增 10.2%，並寫那是 2022 年 10 月增 10.5% 以來最大。11 月這份稿的 Table A 沒有商品、服務、食品、能源的年增。Econoday 寫的商品年增 7.9%、服務年增 4.8%、能源年增由 37.9% 降到 24.1%，不在已對過的勞工統計局表格裡，本文不把它們畫進上面的年增圖。<sup><a href="#fn2">2</a></sup><sup><a href="#fn11">11</a></sup></p>
+
+  <h3 class="subh">三個年增預期放在同一把尺上，不接進官方年增</h3>
+  <div class="card band" role="img" aria-label="Econoday 最終需求年增區間 5.7% 到 6.5%，實際 5.7% 在下緣。Econoday 共識 5.8%，新浪寫 5.9%，鉅亨轉述道瓊 6%。這三個預期不是同一份調查，也不是官方年增。">
+    <div class="rowlab">Econoday 寫的年增區間（C 級）</div>
+    <div class="track"><div class="seg mid" style="width:100%"></div></div>
+    <div class="ticks"><span style="left:0">5.7</span><span style="left:12.5%">5.8</span><span style="left:25%">5.9</span><span style="left:37.5%">6</span><span style="left:100%">6.5</span></div>
+    <div class="keyl">
+      <span><i style="background:var(--mid)"></i>黃帶只有 Econoday 的區間 5.7% 到 6.5%。左端 5.7 同時是實際年增和區間下緣。</span>
+      <span><i style="background:var(--mid)"></i>5.8 是 Econoday 共識。5.9 是新浪快訊，沒寫調查名。6 是鉅亨轉述的道瓊。三個數只是放在同一把尺上。</span>
+    </div>
+  </div>
+  <p class="note">尺從 5.7 到 6.5，全長 0.8 個百分點。5.8 的位置＝(5.8−5.7)÷0.8＝12.5%，5.9 是 25%，6 是 37.5%。<span class="rj">研究者推算</span> 這張圖不和上面的官方年增條接成一條線。<sup><a href="#fn11">11</a></sup><sup><a href="#fn12">12</a></sup><sup><a href="#fn13">13</a></sup></p>
+  <div class="tbl-wrap">
+    <table class="ctbl">
+      <thead><tr><th>調查</th><th>年增預期</th><th>月增那一句</th><th>只扣食品與能源的月增</th></tr></thead>
+      <tbody>
+        <tr><td>Econoday</td><td>共識 5.8%，區間 5.7% 到 6.5%</td><td>跌幅小於預期的 0.2 個百分點</td><td>預期 0.2%，實際 0.4%；10 月由 0.3% 改為 0.0%</td></tr>
+        <tr><td>新浪快訊</td><td>5.9%，沒寫調查名</td><td>寫符合預期，沒寫預期月增是多少</td><td>預期 0.2%，實際 0.4%；10 月由 0.3% 改為 0</td></tr>
+        <tr><td>鉅亨轉述道瓊</td><td>6%；道瓊原表這篇沒有</td><td>寫月減 0.1% 符合道瓊</td><td>寫成預估 0.2% 的兩倍；10 月由 0.3% 改為持平</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">再扣貿易的月增，Econoday 共識是 0.3%，不是 0.2%；實際 0.4%。這一條的年增，Econoday 寫前值 4.9%、修正 4.8%、實際 4.9%，與 Table A 一致，而且這一列沒有共識。<sup><a href="#fn11">11</a></sup><sup><a href="#fn1">1</a></sup> 三家都標 <span class="lv lvC">C</span>。</p>
+
+  <h3 class="subh" id="pce">機票、醫療、投資組合管理：名稱對得上的，這次沒有 11 月數字</h3>
+  <p>個人消費支出手冊指定的價格，和首頁 11 月圖上的名稱不是同一串字。對不上的，不能畫成「已經進個人消費支出的漲跌」。<sup><a href="#fn8">8</a></sup><sup><a href="#fn3">3</a></sup> 10 月個人消費支出物價年增 3.8%，扣除食品與能源 3.3%；同一份稿的月增，總指數與扣除食品與能源都是 0.3%。那是 10 月，不是 11 月。<sup><a href="#fn4">4</a></sup></p>
+  <div class="tbl-wrap">
+    <table class="ctbl">
+      <thead><tr><th>項目</th><th>這次的數字</th><th>手冊指定的價格</th><th>能否當成同一條</th></tr></thead>
+      <tbody>
+        <tr><td>航空</td><td>首頁「Airline passenger services」2.7%。該列沒有未季調註記</td><td>國內定期航空客運 PPI</td><td>名稱不同，不能視為同一條</td></tr>
+        <tr><td>門診</td><td>Outpatient care (partial) 0.1%。該列沒有未季調註記</td><td>醫師事務所 PPI。這條沒有 11 月數字</td><td>否</td></tr>
+        <tr><td>住院</td><td>Inpatient care 0.2%。該列沒有未季調註記</td><td>醫院 PPI。這條沒有 11 月數字</td><td>未核到是同一條</td></tr>
+        <tr><td>投資組合管理</td><td>−0.1%，列名帶 (1)，註記是未季調</td><td>名目除以連鎖實質的隱含價格</td><td>否。手冊這一項不用這條 PPI</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">首頁圖的標題是 2026 年 11 月最終需求分項的一個月百分比變化。<sup><a href="#fn3">3</a></sup> (1) 的原文是 <q>(1) Not seasonally adjusted.</q> 航空、門診、住院三列沒有這個註記。<sup><a href="#fn3">3</a></sup></p>
+  <details class="oq"><summary>原文：手冊第 5 章表 5.B，國內定期航空客運</summary><q>PPI for domestic scheduled passenger air transportation.</q></details>
+  <details class="oq"><summary>原文：手冊第 5 章表 5.B，醫師服務</summary><q>PPI for offices of physicians.</q></details>
+  <details class="oq"><summary>原文：手冊第 5 章表 5.B，醫院</summary><q>PPI for hospitals.</q></details>
+  <details class="oq"><summary>原文：手冊第 5 章第 56 頁，投資組合管理的價格</summary><q>Price measures are implicitly derived as ratios of the current-dollar to the chained-dollar estimates.</q></details>
+  <div class="assume"><b>口徑不要混在一起。</b>年增 5.7% 是未季調的 12 個月變動，月增 −0.1% 是季調後的單月變動，兩者不能相減。6.3 減 5.7 只用在兩個月的年增之間。投資組合管理的 −0.1% 不是個人消費支出裡的管理費漲跌。首頁 2.7%、0.1%、0.2% 也不是手冊上那三條專名已經公布。<sup><a href="#fn1">1</a></sup><sup><a href="#fn8">8</a></sup><sup><a href="#fn3">3</a></sup></div>
+
+  <h3 class="subh">接下來幾道日期，隔多久</h3>
+  <div class="card ms" role="img" aria-label="距 2026-12-15 的天數：12 月 17 日 2 天、12 月 23 日 8 天、12 月 30 日 15 天（這個日期是推算）、1 月 14 日 30 天、1 月 26 日 42 天、2 月 12 日 59 天。相鄰間隔是 2、6、7、15、12、17 天。">
+    <div class="bars">
+      <div><b>2天</b><i style="height:3.4%"></i></div>
+      <div><b>8天</b><i style="height:13.6%"></i></div>
+      <div><b>15天</b><i class="wait" style="height:25.4%"></i></div>
+      <div><b>30天</b><i style="height:50.8%"></i></div>
+      <div><b>42天</b><i style="height:71.2%"></i></div>
+      <div><b>59天</b><i style="height:100%"></i></div>
+    </div>
+    <div class="lab">
+      <div>12/17<small>央行會議</small></div>
+      <div>12/23<small>個人消費支出</small></div>
+      <div>12/30<small>紀要，日期推算</small></div>
+      <div>1/14<small>12 月生產者物價</small></div>
+      <div>1/26<small>例會，仍暫定</small></div>
+      <div>2/12<small>季節因子重算</small></div>
+    </div>
+    <div class="ruler" aria-hidden="true">
+      <span class="wait" style="flex:2">2天</span><span style="flex:6">6天</span><span style="flex:7">7天</span><span style="flex:15">15天</span><span style="flex:12">12天</span><span style="flex:17">17天</span>
+    </div>
+  </div>
+  <p class="note">柱高＝該日距 2026-12-15 的天數÷59×100%，四捨五入到小數一位。時間尺是相鄰兩日的間隔，2+6+7+15+12+17＝59。<span class="rj">研究者推算</span> 黃柱是 12 月 30 日：行事曆只寫政策決定日之後三週，沒有印這個日期，算式是 2026-12-09 加 21 天。柱高不是門檻，只表示還要等幾天。3 月 16–17 日不在這六格裡。<sup><a href="#fn6">6</a></sup><sup><a href="#fn4">4</a></sup><sup><a href="#fn9">9</a></sup><sup><a href="#fn3">3</a></sup><sup><a href="#fn1">1</a></sup></p>
+  <ol class="tl">
+    <li class="us"><div class="d">2026-11-13<small>美東 8:30</small></div><div class="e">10 月初值：最終需求季調月增 0.3%，未季調年增 6.5%。編號 USDL 26-1687。<span class="lv lvA">A</span><sup><a href="#fn2">2</a></sup></div></li>
+    <li class="us"><div class="d">2026-12-09<small>美東下午 2:00</small></div><div class="e">聯邦公開市場委員會以 12 比 0，把聯邦基金利率目標區間升 1/4 個百分點，到 4% 至 4.25%。聲明寫通膨仍高。行事曆頁面同一天更新。<span class="lv lvA">A</span><sup><a href="#fn5">5</a></sup><sup><a href="#fn6">6</a></sup></div></li>
+    <li class="us big"><div class="d">2026-12-15<small>美東 8:30<br>台灣 21:30</small></div><div class="e">公布 11 月最終需求月減 0.1%、年增 5.7%，並修正 7 月至 10 月。台灣時間是 8:30 加 13 小時。<span class="rj">研究者推算</span><span class="lv lvA">A</span><sup><a href="#fn1">1</a></sup></div></li>
+    <li class="tw fut"><div class="d">2026-12-17<small>會後記者會</small></div><div class="e">台灣央行理監事聯席會議。頁面寫的是 115 年 12 月 17 日。民國換算見<a href="#s5">第 5 節</a>。結果還沒發生。<span class="lv lvA">A</span><sup><a href="#fn9">9</a></sup></div></li>
+    <li class="us fut"><div class="d">2026-12-23<small>美東 8:30<br>台灣 21:30</small></div><div class="e">經濟分析局公布 11 月個人所得與支出，含個人消費支出物價。數字還沒公布。台灣時間是加 13 小時。<span class="rj">研究者推算</span><span class="lv lvA">A</span><sup><a href="#fn4">4</a></sup></div></li>
+    <li class="us fut"><div class="d">2026-12-30<small>日期未印在行事曆</small></div><div class="e">12 月 9 日決策的會議紀要。只知道是政策決定日之後三週。12 月 30 日是 12 月 9 日加 21 天。<span class="rj">研究者推算</span><span class="lv lvA">A</span><sup><a href="#fn6">6</a></sup></div></li>
+    <li class="us fut"><div class="d">2027-01-14<small>美東 8:30<br>週四</small></div><div class="e">12 月生產者物價。新聞稿寫週四上午 8:30（美東）。台灣 21:30 是加 13 小時。<span class="rj">研究者推算</span><span class="lv lvA">A</span><sup><a href="#fn1">1</a></sup><sup><a href="#fn3">3</a></sup></div></li>
+    <li class="us fut"><div class="d">2027-01-26<small>至 01-27</small></div><div class="e">2027 年第一場例會。頁面仍寫每個日期在前一次會議確認前都是暫定。這場沒有星號。本文不預測決定。<span class="lv lvA">A</span><sup><a href="#fn6">6</a></sup></div></li>
+    <li class="us fut"><div class="d">2027-02-12<small>美東 8:30</small></div><div class="e">與 1 月生產者物價同一天，重算相對重要性與季節因子。說明沒有寫未季調的 5.7% 會改。<span class="lv lvA">A</span><sup><a href="#fn1">1</a></sup></div></li>
+  </ol>
+  <details class="oq"><summary>原文：11 月新聞稿文末，12 月指數的日期</summary><q>The Producer Price Index news release for December 2026 is scheduled to be published on Thursday, January 14, 2027, at 8:30 a.m. (ET).</q></details>
+  <details class="oq"><summary>原文：11 月新聞稿文末，季節因子</summary><q>Each year with the release of Producer Price Index (PPI) data for January, relative importance figures and seasonal adjustment factors are recalculated to reflect price movements from the just-completed calendar year.</q></details>
+  <details class="oq"><summary>原文：11 月新聞稿文末，2 月 12 日的時刻</summary><q>The following information will be released on February 12, 2027, at 8:30 AM eastern time, in conjunction with the release of PPI data for January 2027, and will be available on the Bureau of Labor Statistics (BLS) website at www.bls.gov/ppi/tables/.</q></details>
+</section>
+
+<section id="s4">
+  <h2 class="sec">勞工統計局沒有寫預期；三家對月增和「核心」的句子並不一致</h2>
+  <p class="take">勞工統計局這份稿只描述指數，沒有預期，也沒有政策建議。<sup><a href="#fn1">1</a></sup> Econoday、鉅亨、新浪是三份 C 級說法，月增一句話各說各的。聯邦準備 12 月 9 日的聲明是上一場會議的文件。這篇沒有查到官員對這份 11 月指數的談話。<sup><a href="#fn5">5</a></sup> 逐條對照見<a href="#s2">第 2 節</a>。</p>
+  <div class="cl">
+    <article class="card cc">
+      <div class="top"><span class="lv lvA">A</span></div>
+      <p><b>美國勞工統計局。</b>最終需求月減 0.1%，未季調年增 5.7%。商品月減 1.4%，服務月增 0.5%。沒有「低於預期」這四個字，也沒有提到個人消費支出物價或聯邦準備。<sup><a href="#fn1">1</a></sup></p>
+      <p class="chk">核對：稿內沒有預期、沒有政策建議。中間需求加工品的原文是 <q>was unchanged</q>，本文寫持平，不改寫成 0。<sup><a href="#fn1">1</a></sup></p>
+    </article>
+    <article class="card cc">
+      <div class="top"><span class="lv lvC">C</span></div>
+      <p><b>Econoday，該站自己的調查。</b>年增 5.7% 低於共識 5.8%。月減 0.1% 的跌幅，小於預期的 0.2 個百分點。只扣食品與能源的月增 0.4%，高於共識 0.2%。再扣貿易的月增共識是 0.3%，實際 0.4%。<sup><a href="#fn11">11</a></sup></p>
+      <p class="chk">核對：年增低於這一份共識；月減不是低於預期。商品年增實際 7.9%、服務年增實際 4.8%、能源年增由 10 月 37.9% 到 11 月 24.1%，不在已對過的 Table A。10 月商品年增 10.2% 才與 11 月 13 日正文一致。<sup><a href="#fn11">11</a></sup><sup><a href="#fn2">2</a></sup></p>
+    </article>
+    <article class="card cc">
+      <div class="top"><span class="lv lvC">C</span></div>
+      <p><b>鉅亨，段智恆，2026-12-15 21:36。</b>主標寫核心月增達到預期兩倍。正文寫年增由修正後的 6.3% 降到 5.7%，低於其所稱道瓊的 6%；月減 0.1% 符合道瓊。<sup><a href="#fn12">12</a></sup></p>
+      <p class="chk">核對：「兩倍」只對得上只扣食品與能源的 0.4% 對 0.2%。再扣貿易的共識不是 0.2%。道瓊原表這篇沒有。導言另把服務上漲寫進對往後利率的解讀，那不是勞工統計局的句子；行情數字本文不寫。電子零組件與電腦設備的漲幅，這次對過的新聞稿摘要沒有對上的格子，本文不寫那些數字。<sup><a href="#fn12">12</a></sup><sup><a href="#fn11">11</a></sup><sup><a href="#fn1">1</a></sup></p>
+    </article>
+    <article class="card cc">
+      <div class="top"><span class="lv lvC">C</span></div>
+      <p><b>新浪財經快訊，12 月 15 日 21:30。</b>年增預期 5.9%，沒寫調查機構。環比下降 0.1% 寫成符合預期。核心環比 0.4% 高於 0.2%。核心年增前值寫成由 5% 修正為 4.7%。<sup><a href="#fn13">13</a></sup></p>
+      <p class="chk">核對：年增 5.7%、前值 6.5% 改 6.3%，與官方年增一致。核心年增的修正 4.7% 與 Econoday 的 5.1% 相反，官方正文沒有這一欄。快訊最後寫通膨壓力仍在發酵，那是快訊的解讀，不是勞工統計局的句子。<sup><a href="#fn13">13</a></sup><sup><a href="#fn11">11</a></sup><sup><a href="#fn1">1</a></sup></p>
+    </article>
+    <article class="card cc">
+      <div class="top"><span class="lv lvA">A</span></div>
+      <p><b>聯邦準備，12 月 9 日聲明。</b>美東下午 2:00 發布。委員會以 12 比 0，把聯邦基金利率目標區間升 1/4 個百分點，到 <q>4 to 4-1/4 percent</q>。聲明寫通膨仍高，要回到 2% 目標。聲明沒有寫 1 月會怎麼決定，也沒有在這頁定義 2% 用哪一個物價指數。<sup><a href="#fn5">5</a></sup></p>
+      <p class="chk">核對：這是 12 月 9 日的決定，不是對 12 月 15 日這份指數的回應。這篇沒有查到官員對這份指數的談話。2% 的定義在長期目標文件：以個人消費支出物價指數的年變動衡量。2026 年 1 月 28 日的重申新聞稿沒有那一句，PDF 寫自 2026 年 1 月 27 日起再次確認生效。<sup><a href="#fn7">7</a></sup><sup><a href="#fn10">10</a></sup></p>
+    </article>
+    <article class="card cc">
+      <div class="top"><span class="lv lvA">A</span></div>
+      <p><b>聯邦準備行事曆，頁面最後更新 2026-12-09。</b>2027 年第一場是 1 月 26–27 日，下一場是 3 月 16–17 日並標星號。星號的意思是：3 月、6 月、9 月、11 月這幾場與經濟預測摘要有關，除非委員會另作決定。10 月 26–27 日寫的是貨幣政策策略會議。<sup><a href="#fn6">6</a></sup></p>
+      <p class="chk">核對：頁面仍寫每個會議日期在前一次會議確認前都是暫定。1 月這場沒有星號，不要把它說成會附經濟預測摘要。本文不預測升息或暫停。紀要是政策決定日之後三週公布，行事曆沒有印 12 月 30 日。<sup><a href="#fn6">6</a></sup></p>
+    </article>
+  </div>
+  <details class="oq"><summary>原文：12 月 9 日聲明，升息那一句</summary><q>The Federal Open Market Committee approved the following statement for release by a 12-0 vote: The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent, in support of the Federal Reserve's dual mandate.</q></details>
+  <details class="oq"><summary>原文：長期目標 PDF 第 1 頁，2% 的衡量方式</summary><q>The Committee reaffirms its judgment that inflation at the rate of 2 percent, as measured by the annual change in the price index for personal consumption expenditures, is most consistent over the longer run with the Federal Reserve’s statutory maximum employment and price stability mandates.</q></details>
+  <details class="oq"><summary>原文：行事曆，日期仍為暫定</summary><q>Each meeting date is tentative until confirmed at the meeting immediately preceding it.</q></details>
+  <details class="oq"><summary>原文：行事曆，星號會議</summary><q>* The March, June, September, and November meetings are associated with a Summary of Economic Projections unless otherwise decided by the Committee.</q></details>
+  <details class="oq"><summary>原文：行事曆，紀要的三週</summary><q>The minutes of regularly scheduled meetings are released three weeks after the date of the policy decision.</q></details>
+  <details class="oq"><summary>原文：新浪快訊最後一句（快訊自己的解讀）</summary><q>该报告表明，尽管能源价格下降，通胀压力上月仍在持续发酵。</q></details>
+</section>
+
+<section id="s5">
+  <h2 class="sec">這份新聞稿沒有提到台灣</h2>
+  <p class="take">美國 11 月生產者物價新聞稿沒有提到台灣，也沒有台灣進口價格。<sup><a href="#fn1">1</a></sup> 文件裡看得到的，是幾類產品的價格方向，以及台灣央行已經排定的一場會議日期。本文不點名公司，不寫股價，也不預測央行利率。</p>
+  <p>能源相關價格在降：汽油月減 15.6%。<sup><a href="#fn1">1</a></sup> 柴油與家用燃油在商品細項那句是「也下降」，沒有百分比。<sup><a href="#fn1">1</a></sup> 中間需求的原油月減 13.0%。<sup><a href="#fn1">1</a></sup> 這些是美國生產者收到的價格，不是台灣的進口報價。</p>
+  <p>印刷電路組件、電路板、模組與數據機月增 31.2%。<sup><a href="#fn1">1</a></sup> 這同樣是美國生產者收到的價格。新聞稿沒有寫這些產品在哪裡製造，也沒有寫台灣出口報價。</p>
+  <p>央行 114 年 12 月 18 日的新聞稿，預定 115 年理監事聯席會議日期，其中一場是 115 年 12 月 17 日，並寫會後舉行新聞記者會。頁面發布日期寫 2025-12-18。<sup><a href="#fn9">9</a></sup> 民國 115 年換西元是 1911+115＝2026，所以是 2026-12-17。<span class="rj">研究者推算</span> 資料截至 12 月 15 日，這場會還沒開。不要把今天的美國生產者物價寫成這場會議的理由。<sup><a href="#fn1">1</a></sup><sup><a href="#fn9">9</a></sup></p>
+  <details class="oq"><summary>原文：央行新聞稿，115 年 12 月 17 日與會後記者會</summary><q>115年12月17日</q></details>
+  <details class="oq"><summary>原文：央行新聞稿，會後記者會</summary><q>並將於會後舉行新聞記者會。</q></details>
+</section>
+
+<section id="s6">
+  <h2 class="sec">下一份會改讀法的官方物價，是 12 月 23 日的個人消費支出</h2>
+  <p class="take">12 月 15 日的生產者物價已經公布，年增、月增、兩種核心的讀法以這份為準。<sup><a href="#fn1">1</a></sup> 它不是 11 月的個人消費支出物價，也不是 1 月例會的決定。下面每一列寫：哪一天、看哪一份文件、看到什麼就要改這篇的判斷。</p>
+  <div class="nx">
+    <div class="nr"><div class="d">2026-12-17</div><div class="t">台灣央行理監事會與會後記者會。<sup><a href="#fn9">9</a></sup> 若理事會自己把美國生產者物價寫進說明，再引用那段。現在的美國稿沒有這條線。不預測決定。</div></div>
+    <div class="nr"><div class="d">2026-12-23</div><div class="t">美東上午 8:30（台灣 21:30，<span class="rj">研究者推算</span>），經濟分析局公布 11 月個人所得與支出。<sup><a href="#fn4">4</a></sup> 這才是 2% 目標定義裡的物價。<sup><a href="#fn7">7</a></sup> 若機票、醫療的個人消費支出價格和首頁 2.7%、0.1%、0.2% 方向不同，就不要再用那三個數代表它們。不預測 11 月年增會是多少。10 月已公布的是年增 3.8%、扣除食品與能源 3.3%。</div></div>
+    <div class="nr"><div class="d u">2026-12-30</div><div class="t">12 月 9 日決策的紀要。行事曆只寫三週，沒有印這一天。<span class="rj">研究者推算</span> 2026-12-09 加 21 天。<sup><a href="#fn6">6</a></sup> 若實際發布日不同，改日期，不改這條三週規則。紀要若討論生產者物價，是會後文件，不是 12 月 15 日的決定。</div></div>
+    <div class="nr"><div class="d">2027-01-14</div><div class="t">美東上午 8:30（台灣 21:30，<span class="rj">研究者推算</span>），12 月生產者物價。<sup><a href="#fn3">3</a></sup><sup><a href="#fn1">1</a></sup> 若商品不再下跌，或服務轉為下降，11 月「汽油單月拉低、服務仍漲」就不能往 12 月外推。</div></div>
+    <div class="nr"><div class="d">2027-01-26 至 27</div><div class="t">2027 年第一場聯邦公開市場委員會。頁面 2026-12-09 更新，句子仍寫確認前為暫定。<sup><a href="#fn6">6</a></sup> 這篇不預測升息或暫停。若日期改了，下一場就不是這兩天。這場沒有星號。附經濟預測摘要的下一場是 3 月 16–17 日，除非委員會另作決定。</div></div>
+    <div class="nr"><div class="d">2027-02-12</div><div class="t">美東上午 8:30，相對重要性與季節因子重算，和 1 月指數同一天。<sup><a href="#fn1">1</a></sup> 季調後的月增路徑可能重寫。說明沒有寫未季調的 5.7% 會改。</div></div>
+    <div class="nr"><div class="d">2027-03-16 至 17</div><div class="t">行事曆上的星號會議。<sup><a href="#fn6">6</a></sup> 不要把 1 月會議說成會附經濟預測摘要。星號代表與經濟預測摘要有關，除非委員會另作決定。日期同樣仍標暫定。</div></div>
+    <div class="nr"><div class="d">2027-10-26 至 27</div><div class="t">行事曆寫貨幣政策策略會議，不是一般的利率決策場次。<sup><a href="#fn6">6</a></sup> 不要把它排進升息或降息的場次。日期仍標暫定。</div></div>
+  </div>
+  <div class="miss">
+    <h3>這篇沒涵蓋的</h3>
+    <ul>
+      <li>Table 1 與 Table 2 在公布之後的格子。這次對過的新聞稿文末只有表題，沒有那兩張表的儲存格。<sup><a href="#fn1">1</a></sup></li>
+      <li>FRED 的序列。這篇沒有用它補年增。</li>
+      <li>商品、服務、食品、能源的官方年增。Table A 的年增只有最終需求，以及扣除食品、能源與貿易服務。11 月 13 日稿有 10 月商品年增 10.2%，沒有 11 月的對應格子。<sup><a href="#fn1">1</a></sup><sup><a href="#fn2">2</a></sup></li>
+      <li>醫師事務所、醫院、國內定期航空客運這三條專名的 11 月月增。<sup><a href="#fn8">8</a></sup></li>
+      <li>道瓊調查的原表。6% 與「月減符合預期」只到鉅亨的轉述。<sup><a href="#fn12">12</a></sup></li>
+      <li>新浪「喜憂參半」與國債快訊。這篇不寫殖利率，也不寫那句評語。</li>
+      <li>11 月消費者物價的官方稿。本文不採用媒體轉述的消費者物價數字。</li>
+      <li>經濟預測摘要的原文。1 月例會不是星號會議；本文不寫有多少人預期明年再升息。<sup><a href="#fn6">6</a></sup></li>
+      <li>首頁 Latest Numbers 為什麼還停在 10 月初值。本文只核對它顯示的是舊的 +0.3% 與 +6.5%，沒有查到原因。<sup><a href="#fn3">3</a></sup></li>
+      <li>首頁分項圖還有新鮮與乾製蔬菜、2 號柴油、家用燃油與餾分油的月增百分比。名稱和新聞稿「也下降」那一句不完全相同，本文沒有把它們當成那一句的百分比。<sup><a href="#fn3">3</a></sup><sup><a href="#fn1">1</a></sup></li>
+    </ul>
+  </div>
+
+  <div class="related">
+    <h3>相關議題<small>這篇沒展開、值得再追的問題；之後做成解析會在這裡加連結</small></h3>
+    <ol>
+      <li><span class="rq">11月商品、服務、食品、能源的年增各是多少？</span><span class="rw">官方年增只有兩條，這四條會改寫跌與漲能不能用年增來說。</span></li>
+      <li><span class="rq">國內定期客運的月增，是不是首頁那條2.7%？</span><span class="rw">手冊的序列名稱較窄，對不上就不能當成機票進PCE的價格。</span></li>
+      <li><span class="rq">醫師事務所與醫院的PPI，11月各變動多少？</span><span class="rw">手冊用這兩條做醫療價格，首頁的門診與住院不是同一條。</span></li>
+      <li><span class="rq">只扣食品與能源的核心年增，10月修正後是5.1%還是4.7%？</span><span class="rw">兩家媒體的修正方向相反，會改掉核心年增幾乎沒降的讀法。</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="sources">
+  <h2 class="sec">來源與核對</h2>
+  <p class="trial"><b>這篇怎麼寫的：</b>年增、月增與 10 月修正以勞工統計局 12 月 15 日新聞稿的正文和 Table A 為準，初值回對 11 月 13 日的稿。三份調查分開寫，不合成一個預期。個人消費支出只寫 10 月已公布的數字，以及手冊指定的價格來源；這份生產者物價沒有被寫成利率決定。</p>
+  <div class="card srcbar" role="img" aria-label="註腳 13 則：官方原文 10 則、單一媒體 3 則">
+    <div class="track">
+      <i class="a" style="width:76.9%">官方原文 10</i><i class="c" style="width:23.1%">媒體 3</i>
+    </div>
+    <div class="keyl">
+      <span><i style="background:var(--ok)"></i>A 當事機關原文：10 則</span>
+      <span><i style="background:var(--mid)"></i>C 單一媒體或調查網站：3 則</span>
+    </div>
+  </div>
+  <p class="note">寬度＝該等級則數÷13×100%，四捨五入到小數一位。10÷13＝76.9%，3÷13＝23.1%。<span class="rj">研究者推算</span> 這篇沒有 B 級。三份調查標 C，不另標單方說法。</p>
+  <div class="stats">
+    <div class="stat"><b>5.7%</b><span>11 月未季調年增</span></div>
+    <div class="stat"><b>−0.1%</b><span>11 月季調月增</span></div>
+    <div class="stat"><b>4.9%</b><span>再扣貿易的年增</span></div>
+    <div class="stat"><b>10 則</b><span>A 級註腳</span></div>
+  </div>
+  <div class="card fn">
+    <ol>
+      <li id="fn1"><span class="lv lvA">A</span>美國勞工統計局，Producer Price Indexes — November 2026 新聞稿（USDL 26-1858），2026-12-15 美東上午 8:30，<a href="https://www.bls.gov/news.release/ppi.nr0.htm">bls.gov/news.release/ppi.nr0.htm</a>。本文核對的頁面文字：<a href="https://web.archive.org/web/20261215133123id_/https://www.bls.gov/news.release/ppi.nr0.htm">web.archive.org，2026-12-15 13:31:23 UTC</a>。Table A、正文細項、中間需求、1 月 14 日與 2 月 12 日的日期都在這份。</li>
+      <li id="fn2"><span class="lv lvA">A</span>美國勞工統計局，Producer Price Indexes — October 2026 新聞稿（USDL 26-1687），2026-11-13 美東上午 8:30，同一則發布頁。本文核對的頁面文字：<a href="https://web.archive.org/web/20261214090051id_/https://www.bls.gov/news.release/ppi.nr0.htm">web.archive.org，2026-12-14 09:00:51 UTC</a>。10 月初值與 10 月商品年增 10.2%。</li>
+      <li id="fn3"><span class="lv lvA">A</span>美國勞工統計局，Producer Price Indexes 首頁，<a href="https://www.bls.gov/ppi/">bls.gov/ppi</a>。本文核對的頁面文字：<a href="https://web.archive.org/web/20261215133116id_/https://www.bls.gov/ppi/">web.archive.org，2026-12-15 13:31:16 UTC</a>。11 月分項圖、Latest Numbers、12 月指數預定 2027-01-14 上午 8:30（美東）。</li>
+      <li id="fn4"><span class="lv lvA">A</span>美國經濟分析局，Personal Income and Outlays, October 2026，<a href="https://www.bea.gov/sites/default/files/2026-11/pi1026.pdf">bea.gov，pi1026.pdf</a>。10 月個人消費支出物價年增 3.8%、扣除食品與能源 3.3%；下一份是 2026-12-23 上午 8:30（美東）。</li>
+      <li id="fn5"><span class="lv lvA">A</span>聯邦準備，Federal Reserve issues FOMC statement，2026-12-09 下午 2:00（美東），<a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm">federalreserve.gov，2026-12-09 聲明</a>。12 比 0，升 1/4 個百分點，目標區間 4% 至 4.25%。</li>
+      <li id="fn6"><span class="lv lvA">A</span>聯邦準備，FOMC calendars，頁面最後更新 2026-12-09，<a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm">federalreserve.gov/monetarypolicy/fomccalendars.htm</a>。2027 年會議、星號、三週紀要、日期仍為暫定。</li>
+      <li id="fn7"><span class="lv lvA">A</span>聯邦準備，Statement on Longer-Run Goals and Monetary Policy Strategy，PDF 寫自 2026-01-27 起再次確認生效，<a href="https://www.federalreserve.gov/monetarypolicy/files/FOMC_LongerRunGoals.pdf">federalreserve.gov，FOMC_LongerRunGoals.pdf</a>。2% 以個人消費支出物價指數的年變動衡量。</li>
+      <li id="fn8"><span class="lv lvA">A</span>美國經濟分析局，NIPA Handbook 第 5 章（2026 年 12 月），Personal Consumption Expenditures，<a href="https://www.bea.gov/resources/methodologies/nipa-handbook/pdf/chapter-05.pdf">bea.gov，chapter-05.pdf</a>。表 5.B 的醫師事務所、醫院、國內定期航空客運；第 56 頁投資組合管理的隱含價格。</li>
+      <li id="fn9"><span class="lv lvA">A</span>中央銀行，115 年中央銀行理監事聯席會議預定日期，新聞稿標 114 年 12 月 18 日，頁面發布日期 2025-12-18，<a href="https://www.cbc.gov.tw/tw/cp-357-189514-82841-1.html">cbc.gov.tw，115 年會議日期</a>。</li>
+      <li id="fn10"><span class="lv lvA">A</span>聯邦準備，Federal Open Market Committee reaffirms its Statement on Longer-Run Goals and Monetary Policy Strategy，2026-01-28，<a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20260128b.htm">federalreserve.gov，2026-01-28 新聞稿</a>。這頁沒有 2% 定義那一句。</li>
+      <li id="fn11"><span class="lv lvC">C</span>Econoday，PPI-Final Demand，Released On 12/15/2026 8:30:00 AM，資料月份 Nov 2026，<a href="https://us.econoday.com/byevent?fid=667176&amp;cust=fidelity&amp;lid=0&amp;year=2026">us.econoday.com，PPI-Final Demand</a>。該站自己的調查。</li>
+      <li id="fn12"><span class="lv lvC">C</span>鉅亨，段智恆，2026-12-15 21:36，<a href="https://news.cnyes.com/news/id/6694688">news.cnyes.com/news/id/6694688</a>。主標與正文。道瓊原表不在這則稿之外另有一頁。</li>
+      <li id="fn13"><span class="lv lvC">C</span>新浪財經快訊，頁面時間 12 月 15 日 21:30，標題「美国11月PPI」，<a href="https://finance.sina.cn/7x24/2026-12-15/detail-inkefsxf2028349.d.html">finance.sina.cn，2026-12-15 快訊</a>。沒有寫調查機構。</li>
+    </ol>
+  </div>
+  <p class="foot">官方文件以原文為準。媒體只引用標題與短句，不把三份調查合成一個預期。跨時區、民國換算與數字相減都標了研究者推算。這頁是資訊整理，不是投資建議。</p>
+</section>
+
+</div>
+</body>
+</html>
