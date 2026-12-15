@@ -1,0 +1,1026 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>全球非銀行金融資產</title>
+<style>
+:root{
+  --bg:#f5f6f8; --card:#ffffff; --ink:#1b2230; --muted:#5a6577; --line:#dfe3ea; --soft:#eef1f5;
+  --acc:#1a5fd0; --acc-bg:#e1ecfd;
+  --tw:#c2410c; --tw-bg:#fdecdb;
+  --ok:#14804a; --ok-bg:#dcf3e6;
+  --mid:#a86b00; --mid-bg:#fbefd4;
+  --bad:#c0392b; --bad-bg:#fbe3df;
+  --b-net:#1a5fd0; --b-add:#8fb3ef; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#1a5fd0; --s-new:#c2410c;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+    --acc:#86b4ff; --acc-bg:#172a4b;
+    --tw:#ffa06b; --tw-bg:#3e2815;
+    --ok:#4cc586; --ok-bg:#12341f;
+    --mid:#e8ab3c; --mid-bg:#3a2c0c;
+    --bad:#ff7b6e; --bad-bg:#3d1a16;
+    --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+    --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+  --acc:#86b4ff; --acc-bg:#172a4b;
+  --tw:#ffa06b; --tw-bg:#3e2815;
+  --ok:#4cc586; --ok-bg:#12341f;
+  --mid:#e8ab3c; --mid-bg:#3a2c0c;
+  --bad:#ff7b6e; --bad-bg:#3d1a16;
+  --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;overflow-wrap:anywhere}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 64px}
+h1,h2,h3,h4,p{margin:0}
+sup{font-size:.7em;line-height:0}
+sup a{color:var(--acc);text-decoration:none;padding:0 1px}
+sup a + a::before{content:",";color:var(--muted);padding-right:1px}
+.kicker{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.03em}
+h1{font-size:clamp(23px,3.3vw,33px);line-height:1.32;margin-top:4px}
+.trial{margin-top:12px;font-size:14px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
+.trial b{color:var(--ink)}
+.three{margin-top:16px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.three h2{font-size:17px}
+.three ol{margin:8px 0 0;padding-left:1.4em;display:grid;gap:8px;font-size:16px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:14px;align-items:center;font-size:13px;color:var(--muted)}
+.lv{display:inline-flex;align-items:center;font-size:12px;font-weight:700;border-radius:6px;padding:0 7px;line-height:1.7;white-space:nowrap}
+.lvA{color:var(--ok);background:var(--ok-bg)}
+.lvB{color:var(--acc);background:var(--acc-bg)}
+.lvC{color:var(--mid);background:var(--mid-bg)}
+.lvU{color:var(--tw);background:var(--tw-bg)}
+.rj{background:var(--mid-bg);border-radius:4px;padding:0 4px;font-size:.92em;white-space:nowrap}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.toc a{font-size:13.5px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:3px 11px}
+
+section{margin-top:42px}
+h2.sec{font-size:clamp(20px,2.4vw,24px);line-height:1.35}
+.take{margin-top:8px;font-size:16px;max-width:54em}
+.note{margin-top:10px;font-size:13.5px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+
+/* 進度 */
+.ladder{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.ladder li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 10px 12px;font-size:13px;line-height:1.5}
+.ladder li b{display:block;font-size:14.5px;line-height:1.35;margin-bottom:3px}
+.ladder li span{color:var(--muted)}
+.ladder li.done{border-top:5px solid var(--ok)}
+.ladder li.now{border:2px solid var(--tw);border-top-width:5px;background:var(--tw-bg)}
+.ladder li.now::before{content:"現在在這";position:absolute;top:-13px;left:8px;background:var(--tw);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:0 8px;line-height:1.8}
+.ladder li.next{border-top:5px dashed var(--line)}
+
+/* 稅率比較 */
+.rates{margin-top:16px;padding:14px 16px}
+.rr{display:grid;grid-template-columns:92px minmax(0,1fr) 128px;gap:10px;align-items:center;padding:4px 0}
+.rr .nm{font-size:14.5px;font-weight:700;text-align:right}
+.rr.tw .nm{color:var(--tw)}
+.rr .tr{position:relative;height:24px;background:var(--soft);border-radius:6px;overflow:hidden}
+.rr .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.rr .tr i.net{background:var(--b-net)}
+.rr .tr i.add{background:var(--b-add)}
+.rr .tr i.oth{background:var(--b-oth)}
+.rr.tw .tr{outline:2px solid var(--tw);outline-offset:1px}
+.rr .v{font-size:14px;line-height:1.35}
+.rr .v b{font-size:15.5px}
+.rr .v small{display:block;color:var(--muted);font-size:12px}
+.rkey{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13.5px}
+.rkey span{display:inline-flex;align-items:center;gap:6px}
+.rkey i{width:14px;height:12px;border-radius:3px;display:inline-block}
+
+/* 不疊加的算法 */
+.stk{margin-top:16px;padding:14px 16px;display:grid;gap:10px}
+.sr{display:grid;grid-template-columns:150px minmax(0,1fr) 58px;gap:10px;align-items:center}
+.sr .nm{font-size:14px;line-height:1.4;font-weight:700}
+.sr .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.sr .bar{display:flex;height:30px;border-radius:6px;overflow:hidden;background:var(--soft)}
+.sr .bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;min-width:0}
+.sr .bar .mfn{background:var(--s-mfn)}
+.sr .bar .old{background:var(--s-old)}
+.sr .bar .new{background:var(--s-new)}
+.sr .tot{font-size:18px;font-weight:800;text-align:right}
+
+/* 時間線 */
+.tl{list-style:none;margin:16px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:131px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl li{position:relative;display:grid;grid-template-columns:118px minmax(0,1fr);gap:28px;padding:6px 0}
+.tl li::before{content:"";position:absolute;left:126px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--muted)}
+.tl li.us::before{border-color:var(--acc);background:var(--acc)}
+.tl li.tw::before{border-color:var(--tw);background:var(--tw)}
+.tl li.fut::before{border-style:dashed;background:var(--card)}
+.tl li.big::before{width:16px;height:16px;left:124px;top:12px;border-color:var(--tw);background:var(--tw);box-shadow:0 0 0 4px var(--tw-bg)}
+.tl .d{font-size:14px;font-weight:700;text-align:right;line-height:1.5;padding-top:4px}
+.tl .d small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.tl .e{font-size:15px;line-height:1.6;padding-top:3px}
+.tl .e .lv{margin-left:6px;vertical-align:1px}
+
+/* 豁免三欄 */
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.gc{padding:14px 16px;border-top:5px solid var(--c)}
+.gc h3{font-size:16px;color:var(--c);line-height:1.4}
+.gc p.sub{font-size:13px;color:var(--muted);margin-top:2px}
+.gc ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.gc li{font-size:14px;line-height:1.55;padding-left:12px;border-left:3px solid var(--line)}
+.gc li small{color:var(--muted)}
+.gok{--c:var(--ok)} .g232{--c:var(--acc)} .gno{--c:var(--bad)}
+.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.cnt div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.cnt b{display:block;font-size:22px;line-height:1.2}
+.cnt span{font-size:13px;color:var(--muted)}
+
+/* 標題對原文 */
+.vs{display:grid;gap:10px;margin-top:16px}
+.vr{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+.vr .h{background:var(--soft);padding:12px 14px;font-size:15px;font-weight:700;line-height:1.5}
+.vr .h small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.vr .o{padding:12px 16px;font-size:14.5px;line-height:1.65}
+.vr .o small{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+.vr .o q{font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;color:var(--muted);quotes:"“" "”"}
+
+/* 官方說法 */
+.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.cc{padding:12px 16px}
+.cc .top{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.cc p{font-size:14.5px;line-height:1.65}
+.cc p.chk{font-size:13px;color:var(--muted);margin-top:6px}
+
+/* 接下來 */
+.nx{display:grid;gap:8px;margin-top:16px}
+.nr{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.nr .d{font-weight:700;font-size:14.5px}
+.nr .d.u{color:var(--muted)}
+.nr .t{font-size:14.5px;line-height:1.6}
+.miss{margin-top:16px;background:var(--soft);border:1px dashed var(--muted);border-radius:12px;padding:12px 16px}
+.miss h3{font-size:15.5px}
+.miss ul{margin:6px 0 0;padding-left:1.2em;font-size:14.5px;display:grid;gap:4px}
+
+/* 來源 */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.stat b{display:block;font-size:clamp(19px,5vw,23px);line-height:1.25;white-space:nowrap}
+.stat span{display:block;font-size:13px;color:var(--muted)}
+.fn{margin-top:16px;padding:12px 16px}
+.fn ol{margin:0;padding-left:1.8em;display:grid;gap:7px;font-size:13.5px;line-height:1.6}
+.fn li .lv{margin-right:4px}
+.fn a{color:var(--acc);word-break:break-all}
+.foot{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.7}
+
+/* 新增：先搞懂背景與 17 項產品舉例 */
+.subh{margin-top:22px;font-size:16.5px;line-height:1.4}
+.bg-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.bgc{padding:14px 16px;display:grid;gap:8px;align-content:start}
+.bgc h3{font-size:16px;line-height:1.4}
+.bgc p{font-size:14.5px;line-height:1.65}
+.bgc ul{margin:0;padding-left:1.2em;display:grid;gap:5px;font-size:14px;line-height:1.55}
+.myth{margin-top:14px;background:var(--tw-bg);border:1px solid var(--tw);border-radius:12px;padding:12px 16px;font-size:14.5px;line-height:1.65}
+.myth h3{font-size:15.5px;color:var(--tw);margin-bottom:4px}
+.myth ul{margin:4px 0 0;padding-left:1.25em;display:grid;gap:5px}
+
+.tbl-wrap{margin-top:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.ctbl,.ptbl{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.55}
+.ctbl{min-width:540px}
+.ptbl{min-width:760px}
+.ctbl th,.ctbl td,.ptbl th,.ptbl td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ctbl thead th,.ptbl thead th{background:var(--soft);font-size:13px;font-weight:700;white-space:nowrap}
+.ctbl tbody tr:last-child td,.ptbl tbody tr:last-child td{border-bottom:none}
+.ptbl th.num,.ptbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ptbl td.num b{font-size:14.5px}
+.ptbl tr.grp td{background:var(--soft);font-weight:700;font-size:13.5px;color:var(--ink);padding:7px 11px}
+.ptbl .code{display:block;font-size:12px;color:var(--muted);font-family:Consolas,"Cascadia Mono",monospace}
+.ptbl .subv{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
+.ptbl .hi{color:var(--tw)}
+.ptbl .ok{color:var(--ok)}
+.ptbl .bad{color:var(--bad)}
+
+.chain{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.chain li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;box-shadow:var(--shadow)}
+.chain li .step{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.chain li .num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;flex-shrink:0}
+.chain li.now-step{border:2px solid var(--tw);background:var(--tw-bg)}
+.chain li.now-step .num{background:var(--tw)}
+.chain li b{display:block;font-size:15px;line-height:1.4;margin-bottom:4px}
+.chain li .src{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:12px;color:var(--muted)}
+
+.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.gloss div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.6}
+.gloss b{display:block;font-size:14.5px;margin-bottom:2px}
+
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.fc{padding:12px 14px;border-top:4px solid var(--c)}
+.fc h3{font-size:15px;color:var(--c);line-height:1.35}
+.fc p{font-size:13.5px;line-height:1.6;margin-top:5px}
+.fc .eq{margin-top:6px;background:var(--soft);border-radius:8px;padding:6px 9px;font-size:13px;font-weight:700}
+.f-now{--c:var(--s-old)} .f-prop{--c:var(--tw)} .f-alt{--c:var(--bad)}
+
+.assume{margin-top:14px;background:var(--mid-bg);border:1px dashed var(--mid);border-radius:12px;padding:11px 15px;font-size:14px;line-height:1.65}
+.assume b{color:var(--ink)}
+
+.pchart{margin-top:16px;padding:14px 16px;display:grid;gap:14px}
+.pr{display:grid;grid-template-columns:168px minmax(0,1fr);gap:12px;align-items:center}
+.pr .pn{font-size:14px;font-weight:700;line-height:1.4}
+.pr .pn small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.pr .bars{display:grid;gap:5px}
+.pr .br{display:grid;grid-template-columns:56px minmax(0,1fr) 48px;gap:8px;align-items:center;font-size:12.5px}
+.pr .br .lb{color:var(--muted);text-align:right;white-space:nowrap}
+.pr .br .tr{height:16px;background:var(--soft);border-radius:5px;overflow:hidden;position:relative}
+.pr .br .tr i{display:block;height:100%;border-radius:5px}
+.pr .br .tr i.c-now{background:var(--s-old)}
+.pr .br .tr i.c-prop{background:var(--s-new)}
+.pr .br .tr i.c-alt{background:var(--bad)}
+.pr .br .tr i.c-zero{background:var(--ok);min-width:4px}
+.pr .br .val{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll-hint{font-size:12.5px;color:var(--muted);margin-top:12px}
+
+@media (max-width:900px){
+  .ladder{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}
+  .g3,.cnt,.bg-cards,.chain,.f3{grid-template-columns:minmax(0,1fr)}
+  .cl,.gloss{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .ladder{grid-template-columns:minmax(0,1fr);row-gap:14px}
+  .ladder li.now{margin-top:6px}
+  .rr{grid-template-columns:64px minmax(0,1fr) 96px;gap:8px}
+  .rr .nm{font-size:13.5px}
+  .rr .v{font-size:13px}
+  .sr{grid-template-columns:minmax(0,1fr) 52px;row-gap:4px}
+  .sr .nm{grid-column:1 / -1}
+  .pr{grid-template-columns:minmax(0,1fr);gap:6px}
+  .pr .br{grid-template-columns:50px minmax(0,1fr) 46px;gap:6px}
+  .tl::before{left:7px}
+  .tl li{grid-template-columns:minmax(0,1fr);gap:2px;padding:6px 0 6px 28px}
+  .tl li::before{left:2px}
+  .tl li.big::before{left:0}
+  .tl .d{text-align:left}
+  .vr{grid-template-columns:minmax(0,1fr)}
+  .nr{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+/* ===== 共用追加樣式（301 那篇沒有、之後每篇都用）。init_template.py 會把這個檔併進 template\head.html ===== */
+
+/* 長引文自己一行 */
+.qline{display:block;margin-top:6px;font-family:Consolas,"Cascadia Mono",monospace;font-size:12.5px;line-height:1.6;color:var(--muted);quotes:"\201c" "\201d"}
+
+/* --- v2 結構：首屏四問、跳轉按鈕、收合的來源等級／名詞速查／原文 --- */
+.four{margin-top:14px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.four h2{font-size:17px}
+.four dl{margin:8px 0 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 12px}
+.four dt{font-size:13.5px;font-weight:800;color:var(--acc);padding-top:1px}
+.four dd{margin:0;font-size:15.5px;line-height:1.65}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.jump a{flex:1 1 220px;display:block;text-decoration:none;font-size:14.5px;font-weight:700;color:var(--acc);background:var(--acc-bg);border:1px solid var(--acc);border-radius:10px;padding:9px 12px}
+.legend-pop,.gloss-pop{margin-top:12px;font-size:13.5px}
+.legend-pop summary,.gloss-pop summary{cursor:pointer;color:var(--acc);font-weight:700}
+.legend-pop>div,.legend-pop>ul,.gloss-pop>dl{margin:8px 0 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.legend-pop>div,.legend-pop>ul{display:grid;gap:6px;list-style:none}
+.gloss-pop dl{display:grid;gap:6px}
+.gloss-pop dt{font-weight:700}
+.gloss-pop dd{margin:0 0 4px;color:var(--muted)}
+.oq{margin:6px 0 2px;font-size:13px}
+.oq summary{cursor:pointer;color:var(--muted);font-weight:600}
+.oq q{display:block;margin-top:6px;padding:8px 12px;background:var(--soft);border-left:3px solid var(--acc);border-radius:6px;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.6;color:var(--ink);quotes:"\201c" "\201d"}
+
+/* --- v3 圖像元件（2026-12-01）。顏色語意固定：綠＝准或已確認、黃＝附條件或延後、紅＝駁回或沒准、灰＝不在權限或媒體說法、藍＝中性數字 --- */
+
+/* 1 首屏：三個大數字＋進度條 */
+.hero3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.hero3 div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow)}
+.hero3 b{display:block;font-size:clamp(19px,5.6vw,28px);line-height:1.2}
+.hero3 span{display:block;font-size:12.5px;color:var(--muted);line-height:1.45}
+.hero3 .ok b{color:var(--ok)} .hero3 .mid b{color:var(--mid)} .hero3 .bad b{color:var(--bad)} .hero3 .num b{color:var(--acc)}
+.steps{display:flex;gap:4px;margin:10px 0 0;padding:0;list-style:none}
+.steps li{flex:1 1 0;min-width:0;font-size:11.5px;line-height:1.35;text-align:center;padding:6px 3px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.steps li b{display:block;font-size:12.5px}
+.steps li.done{background:var(--ok-bg);color:var(--ok)}
+.steps li.now{background:var(--tw);color:var(--card)}
+
+/* 2 範圍帶：把一段範圍（高度、金額、稅率區間）照比例切成幾段 */
+.band{margin-top:14px;padding:16px 16px 14px}
+.band .rowlab{font-size:13px;font-weight:700;margin:10px 0 4px}
+.band .rowlab:first-child{margin-top:0}
+.band .track{position:relative;display:flex;height:30px;border-radius:7px;overflow:hidden;background:var(--soft)}
+.band .seg{height:100%}
+.seg.ok{background:var(--ok)} .seg.mid{background:var(--mid)} .seg.bad{background:var(--bad)} .seg.ask{background:var(--b-add)} .seg.num{background:var(--b-net)}
+.seg.no{background:repeating-linear-gradient(45deg,var(--b-oth) 0 6px,transparent 6px 12px)}
+.band .ticks{position:relative;height:34px;font-size:11.5px;color:var(--muted)}
+.band .ticks span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
+.band .ticks span.low{top:17px}
+.band .ticks span:first-child{transform:none}
+.band .ticks span:last-child{transform:translateX(-100%)}
+.keyl{display:grid;gap:5px;margin-top:10px;font-size:13.5px}
+.keyl span{display:flex;gap:8px;align-items:baseline}
+.keyl i{flex:0 0 14px;height:12px;border-radius:3px;display:inline-block;transform:translateY(1px)}
+
+/* 3 單位圖：一格代表固定數量，量級差很多時用（橫條會細到看不見） */
+.units{margin-top:14px;padding:14px 16px;display:grid;gap:12px}
+.urow{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:start}
+.urow .nm{font-size:13.5px;font-weight:700;line-height:1.4}
+.urow .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:2px;max-width:560px}
+.cells i{aspect-ratio:1;border-radius:2px;background:var(--b-net)}
+.cells.plan i{background:var(--b-add)}
+.cells.real i{background:var(--b-oth)}
+.cells i.half{background:linear-gradient(90deg,var(--b-net) 50%,var(--soft) 50%)}
+.cells.plan i.half{background:linear-gradient(90deg,var(--b-add) 50%,var(--soft) 50%)}
+.cells.real i.half{background:linear-gradient(90deg,var(--b-oth) 50%,var(--soft) 50%)}
+
+/* 4 階梯圖＋時間尺：幾個期限各要做到多少、彼此隔多久 */
+.ms{margin-top:14px;padding:16px}
+.ms .bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;align-items:end;height:150px;border-bottom:2px solid var(--line)}
+.ms .bars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.ms .bars b{font-size:14px;margin-bottom:3px}
+.ms .bars i{display:block;background:var(--b-net);border-radius:6px 6px 0 0;min-height:4px}
+.ms .lab{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;text-align:center;font-size:12.5px;margin-top:6px}
+.ms .lab small{display:block;color:var(--muted);font-size:11.5px}
+.ruler{display:flex;margin-top:14px;font-size:11.5px;color:var(--muted);text-align:center}
+.ruler span{border-top:4px solid var(--b-add);padding-top:4px;min-width:0}
+.ruler span.wait{border-top-color:var(--mid)}
+
+/* 5 裁決列：一列一個爭點，中間的色塊是結果 */
+.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)} .chip.mid{background:var(--mid-bg);color:var(--mid)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)} .chip.out{background:var(--soft);color:var(--muted)}
+.rul{display:grid;gap:8px;margin-top:14px}
+.rul .r{display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(0,1.6fr);gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.rul .r .chip{justify-self:start}
+.rul .issue{font-size:14.5px;font-weight:700;line-height:1.4}
+.rul .issue small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.rul .why{font-size:13.5px;line-height:1.5;color:var(--muted)}
+
+/* 6 來源強度條：這篇有多少靠官方原文 */
+.srcbar{margin-top:14px;padding:14px 16px}
+.srcbar .track{display:flex;height:26px;border-radius:7px;overflow:hidden}
+.srcbar .track i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:var(--card);min-width:0;white-space:nowrap;overflow:hidden}
+.srcbar .track i.a{background:var(--ok)} .srcbar .track i.b{background:var(--acc)} .srcbar .track i.u{background:var(--tw)} .srcbar .track i.c{background:var(--mid)}
+
+@media (max-width:640px){
+  .four dl{grid-template-columns:minmax(0,1fr);gap:2px}
+  .four dd{margin-bottom:8px}
+  .hero3{grid-template-columns:minmax(0,1fr)}
+  .hero3 div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center}
+  .hero3 b{font-size:20px;line-height:1.25}
+  .steps li{font-size:10.5px}
+  .steps li b{font-size:11.5px}
+  .urow{grid-template-columns:minmax(0,1fr);gap:4px}
+  .rul .r{grid-template-columns:minmax(0,1fr);gap:4px}
+}
+
+/* 相關議題（2026-12-06）：文末延伸問題，像 Perplexity；related.md 由 assemble_page.py 放進第 6 節最後 */
+.related{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 4px;box-shadow:var(--shadow)}
+.related h3{font-size:15.5px;margin:0}
+.related h3 small{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:2px}
+.related ol{list-style:none;margin:8px 0 0;padding:0}
+.related li{position:relative;border-top:1px solid var(--line);padding:9px 56px 9px 0}
+.related li::after{content:"\5F85\89E3\6790";position:absolute;right:0;top:11px;font-size:11.5px;line-height:1.4;padding:1px 6px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.related li.done::after{content:"\2192";background:none;font-size:16px;top:8px;font-weight:700;color:var(--tw)}
+.related .rq{display:block;font-weight:600;line-height:1.5}
+.related .rw{display:block;font-size:13px;line-height:1.5;color:var(--muted);margin-top:2px}
+.related li.done a{display:block;color:inherit;text-decoration:none}
+.related li.done .rq{color:var(--tw)}
+/* 本篇追加 */
+/* 歷年占比：軌道滿格＝100%（占全部金融資產）。正中黃線是 50%，不改既有橫條樣式。 */
+.share50 .tr::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:0;
+  bottom:0;
+  width:2px;
+  margin-left:-1px;
+  background:var(--mid);
+  z-index:1;
+}
+.backlink{margin:0 0 8px;font-size:14px}.backlink a{color:var(--acc);text-decoration:none}.backlink a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="backlink"><a href="../../category.html?cat=news-analysis">← 新聞解析</a></p>
+  <p class="kicker">新聞解析｜資料截至 2026-12-15 23:19（台灣時間）</p>
+  <h1>全球金融資產有 52.5% 在銀行以外，去年多出來的主要來自股票估值上升</h1>
+  <div class="hero3" role="img" aria-label="三個重點：廣義非銀行占全球金融資產 52.5%，附表 21+EA 為 52.53%；新聞稿寫 298.1 兆美元，附表為 298.098；窄口徑 81.3 兆美元，不是 52.5% 的那一塊">
+    <div class="num"><b>52.5%</b><span>廣義非銀行占全球金融資產<br>附表 21+EA 為 52.53</span></div>
+    <div class="num"><b>298.1 兆</b><span>美元，新聞稿<br>附表 298.098</span></div>
+    <div class="num"><b>81.3 兆</b><span>窄口徑，美元<br>不是 52.5% 那一塊</span></div>
+  </div>
+  <ol class="steps" aria-label="進度：2010 首爾要求建立監測；2025-12-16 上一份報告；2026-11-16 至 17 巴塞爾全體會；2026-12-14 諮詢指標；2026-12-15 這份報告與儀表板，現在在這；2027-02-19 意見截止，尚未到期；2027 完整版沒有月日，尚未到期">
+    <li class="done"><b>首爾要求</b>2010</li>
+    <li class="done"><b>上一份</b>2025-12-16</li>
+    <li class="done"><b>巴塞爾會</b>11/16–17</li>
+    <li class="done"><b>指標諮詢</b>12/14</li>
+    <li class="now"><b>這份報告</b>12/15</li>
+    <li><b>意見截止</b>2027-02-19</li>
+    <li><b>完整版</b>2027 無月日</li>
+  </ol>
+  <div class="four">
+    <h2>先看結論</h2>
+    <dl>
+      <dt>之前已經知道的</dt>
+      <dd>2010 年首爾 G20 領袖峰會要求建立這套監測，新聞稿沒有寫峰會的月日。上一份是 2025-12-16 公布的：2024 年非銀行 256.8 兆美元、占 51%，銀行增 4.7%；當時寫 29 個司法管轄區、超過全球 GDP 的 90%。<sup><a href="#fn1">1</a><a href="#fn5">5</a></sup></dd>
+      <dt>這次新增的</dt>
+      <dd>2026-12-15 公布第 16 次監測，資料截止 2025-12-31，並上線互動儀表板。新聞稿寫非銀行 298.1 兆美元、占全球金融資產 52.5%，增速是銀行的兩倍（9.7% 對 4.8%）。這是簡版；較完整的報告改為兩年一次。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></dd>
+      <dt>還沒定的</dt>
+      <dd>52.5% 不是窄口徑。窄口徑 2025 年是 81.3 兆美元，而且依定義排除股票型基金。私募信貸沒有共同定義。中國的結構型融資載具今年沒申報。主權債槓桿指標仍在諮詢。<sup><a href="#fn2">2</a><a href="#fn3">3</a></sup></dd>
+      <dt>下一個驗證點</dt>
+      <dd>2027-02-19 是諮詢意見截止，網頁沒寫時區。2027 年初才公布定稿工作計畫。較完整的監測報告寫在 2027 年，沒有月日。<sup><a href="#fn7">7</a><a href="#fn9">9</a></sup></dd>
+    </dl>
+  </div>
+  <nav class="jump">
+    <a href="#s1">看 52.5% 對上哪一套口徑 ↓</a>
+    <a href="#s3">看多出來的是股價還是搬錢 ↓</a>
+    <a href="#s5">看台灣的 32.91% 能不能比 ↓</a>
+  </nav>
+  <nav class="toc">
+    <a href="#s1">原文寫了什麼</a>
+    <a href="#s2">標題和原文差在哪</a>
+    <a href="#s3">規模與時間線</a>
+    <a href="#s4">各方說法</a>
+    <a href="#s5">對台灣的影響</a>
+    <a href="#s6">接下來看什麼</a>
+  </nav>
+  <details class="legend-pop">
+    <summary>ⓘ 來源等級說明</summary>
+    <div>
+      <span><span class="lv lvA">A</span> 當事機關原文：新聞稿、報告、方法論、儀表板試算表、保險局統計</span>
+      <span><span class="lv lvB">B</span> 兩個以上獨立來源一致。這篇沒有用到</span>
+      <span><span class="lv lvC">C</span> 單一媒體。這篇只有新浪當天一則快訊</span>
+      <span><span class="lv lvU">單方說法</span> 當事人自己的主張或預測。這篇沒有用到</span>
+      <span><span class="rj">研究者推算</span> 用材料裡的數字相減、相除或點算，算式見各圖下方說明</span>
+    </div>
+  </details>
+</header>
+
+<section id="s1">
+  <h2 class="sec">今天公布的 52.5%，是廣義非銀行，不是窄口徑</h2>
+  <p class="take">2026-12-15，金融穩定理事會公布 2026 年全球非銀行金融中介監測，資料是截至 2025-12-31 的一年，第 16 次。新聞稿的 52.5% 與 298.1 兆美元，對得上附表「21+EA」那一套；同一則稿又寫「29 個司法管轄區」。兩套樣本不能相加，也不能拿這套的分子配那套的分母。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn4">4</a></sup></p>
+
+  <div class="g3">
+    <div class="card gc gok">
+      <h3>這次已經寫出來的</h3>
+      <p class="sub">正式公布，不是提案</p>
+      <ul>
+        <li>簡版報告、方法論、互動儀表板同一天推出。完整版改為 2027、2029 這類交替年再出，報告沒寫月日。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></li>
+        <li>非銀行增 9.7%，銀行增 4.8%。銀行資產仍在增加。<sup><a href="#fn2">2</a></sup></li>
+        <li>其他金融中介增 11.4%、到 200.8 兆美元；保險增 7.6%，退休基金增 5.5%。<sup><a href="#fn1">1</a></sup></li>
+        <li>窄口徑增 10.8%，到 81.3 兆美元。報告寫大約是非銀行的 25%。<sup><a href="#fn2">2</a></sup></li>
+      </ul>
+    </div>
+    <div class="card gc g232">
+      <h3>附帶的口徑</h3>
+      <p class="sub">不看這幾條，數字會對錯表</p>
+      <ul>
+        <li>廣義非銀行＝央行、銀行、公共金融機構以外的全部：保險、退休基金、其他金融中介、金融輔助機構。<sup><a href="#fn3">3</a></sup></li>
+        <li>21+EA 範圍較廣：21 個非歐元區司法管轄區，加上 20 個歐元區成員的整區。29 國樣本只有其中 8 個歐元區國家，但非銀行拆得較細。<sup><a href="#fn3">3</a></sup></li>
+        <li>成長率含資產價格，並用 2025 年底的固定匯率把各年換算成美元。方法論寫明不能與舊報告嚴格比較。<sup><a href="#fn3">3</a></sup></li>
+        <li>這裡的「銀行」除非另有說明，指收受存款的機構，不限某一種銀行牌照。<sup><a href="#fn3">3</a></sup></li>
+      </ul>
+    </div>
+    <div class="card gc gno">
+      <h3>這份沒有寫定的</h3>
+      <p class="sub">看不到，就不把缺口補上</p>
+      <ul>
+        <li>窄口徑只有 29 國樣本，沒有 21+EA 的對應數。股票型基金在窄口徑之外。<sup><a href="#fn3">3</a></sup></li>
+        <li>分類是「減緩工具還沒用上」：假設政策措施與風險管理工具都還沒動。<sup><a href="#fn3">3</a></sup></li>
+        <li>私募信貸沒有標準定義，報告沒有單獨列入。中國結構型融資載具今年沒申報。<sup><a href="#fn3">3</a></sup></li>
+        <li>這次報告不含俄羅斯資料。歐元區整區截至 2025 年底不含保加利亞，2027 年那次才納入。<sup><a href="#fn3">3</a></sup></li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 class="subh">52.5%、298.1 兆、81.3 兆各是哪一格</h3>
+  <div class="tbl-wrap">
+    <table class="ctbl">
+      <thead>
+        <tr><th>名稱</th><th>2025 年底金額</th><th>占什麼</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>廣義非銀行，新聞稿</b></td>
+          <td>298.1 兆美元</td>
+          <td>全球金融資產 52.5%。對得上 21+EA 附表 298.098 兆、占比 52.53<sup><a href="#fn1">1</a><a href="#fn4">4</a></sup></td>
+        </tr>
+        <tr>
+          <td><b>廣義非銀行，29 國樣本</b></td>
+          <td>294.642 兆美元</td>
+          <td>該套金融資產的 52.77%。不是新聞稿的 52.5%，也不能與上一列相加<sup><a href="#fn4">4</a></sup></td>
+        </tr>
+        <tr>
+          <td><b>窄口徑</b></td>
+          <td>81.3 兆美元</td>
+          <td>只有 29 國。報告寫大約是非銀行的 25%。信用中介等指標大致持平<sup><a href="#fn2">2</a><a href="#fn3">3</a></sup></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">21+EA 的 2025 年底全球金融資產合計，附表是 567.479 兆美元。新聞稿的 9.7% 與 4.8%，對應該套非銀行年增 9.726、銀行年增 4.823。<sup><a href="#fn4">4</a></sup> 29 國非銀行的全額是 294.642 兆美元。<sup><a href="#fn4">4</a></sup></p>
+
+  <p>新聞稿把「29 個司法管轄區、約全球 GDP 的 85%」和 298.1 兆美元放在同一次發布。報告摘要的原句是涵蓋 29 個司法管轄區、幾乎全球 GDP 的 85%。金額對得上的那一格，卻是 21+EA，不是 29 國樣本的 294.642 兆。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn4">4</a></sup> 會員是 24 個國家與司法管轄區的主管機關，另透過六個區域諮詢組接觸約 70 個其他司法管轄區。監測樣本的 29 個，不等於這 24 個會員。<sup><a href="#fn1">1</a></sup></p>
+  <details class="oq"><summary>原文：新聞稿首段，2026-12-15</summary><q>The nonbank financial intermediation (NBFI) sector grew at twice the pace of the banking sector in 2025, to US$298.1 trillion, reaching a record share of 52.5% of global financial assets.</q></details>
+  <details class="oq"><summary>原文：簡版報告第 5 頁，執行摘要首段</summary><q>This report assesses global trends in the nonbank financial intermediation (NBFI) sector for the year ending 31 December 2025. It presents the results of the 16th annual FSB Global Monitoring Exercise (GME), covering 29 jurisdictions that account for almost 85% of global GDP.</q></details>
+  <details class="oq"><summary>原文：方法論第 4 頁，兩套樣本</summary><q>The first sample, denoted as 29-Group, comprises 29 individual jurisdictions and includes more granular information for nonbank financial sectors. The second sample, denoted as 21+EA-Group, is a more comprehensive sample because it not only comprises 21 individual non-euro area jurisdictions, but also includes the 20-member euro area as a whole, as opposed to only eight individual euro area jurisdictions in the 29-Group sample.</q></details>
+  <details class="oq"><summary>原文：方法論第 4 頁，窄口徑只有 29 國</summary><q>As the Narrow Measure (see section 3 below) covers participating jurisdictions only, by default it is 29-Group data and there is no 21+EA-Group equivalent.</q></details>
+
+  <h3 class="subh">廣義、窄口徑、股票型基金，三個圈不要套在一起</h3>
+  <p>廣義非銀行是一個大圈：不是央行、不是銀行、不是公共金融機構的金融機構，都算。裡面有保險公司、退休基金、其他金融中介、金融輔助機構。<sup><a href="#fn3">3</a></sup> 其他金融中介再往下拆，才是貨幣市場基金、避險基金、其他投資基金、專屬金融機構、集中對手方、券商、融資公司、信託公司、結構型融資載具。<sup><a href="#fn3">3</a></sup></p>
+  <details class="oq"><summary>原文：方法論第 5 頁，廣義定義</summary><q>The NBFI sector is a broad measure of all nonbank financial entities, composed of all financial institutions that are not central banks, banks, or public financial institutions (PFIs). It therefore comprises insurance corporations (ICs), pension funds (PFs), other financial intermediaries (OFIs) and financial auxiliaries (FAs).</q></details>
+
+  <p>窄口徑是主管機關從這個大圈裡挑出來、認為從事信用中介，而且可能有銀行式的脆弱性，或有監理套利的那一塊。脆弱性指的是期限或流動性轉換、槓桿、不完整的信用風險移轉。分類依經濟功能，不是依機構招牌。<sup><a href="#fn3">3</a></sup> 2025 年這一塊增 10.8%，到 81.3 兆美元。報告寫信用中介、期限轉換、流動性轉換、槓桿等指標，按經濟功能看大致持平。經濟功能 1（容易發生擠兌的集體投資工具）占窄口徑 74.8%。<sup><a href="#fn2">2</a></sup></p>
+  <details class="oq"><summary>原文：簡版報告第 6 頁，窄口徑金額</summary><q>The narrow measure grew at a similar pace to the nonbank sector as a whole (10.8%) in 2025 to reach $81.3 trillion, approximately 25% of the NBFI sector.</q></details>
+  <details class="oq"><summary>原文：方法論第 11 頁，窄口徑定義</summary><q>The narrow measure of NBFI is composed of NBFI entities that authorities have assessed as being involved in credit intermediation activities that may pose bank-like financial stability risks (i.e. credit intermediation that involves maturity/liquidity transformation, leverage or imperfect credit risk transfer) and/or regulatory arbitrage on the basis of their economic functions (or activities), according to the methodology and classification guidance used in the FSB’s annual NBFI GME.</q></details>
+
+  <p>股票型基金原則上不做信用中介。持股權指數、信用相關資產不超過管理資產 20% 的股票型基金與 ETF，排除在窄口徑之外。<sup><a href="#fn3">3</a></sup> 這次把廣義占比推上去的，報告寫的是股票型基金的估值，尤其人工智慧相關股票。窄口徑依定義不含這一塊。<sup><a href="#fn2">2</a><a href="#fn3">3</a></sup></p>
+  <details class="oq"><summary>原文：方法論第 16 頁，股票型基金排除</summary><q>Equity funds and ETFs referencing equity indices that do not hold more than 20% of their AUM in credit-related assets are excluded from the narrow measure.</q></details>
+
+  <p>窄口徑還有一層假設：主管機關依「減緩前」分類，也就是假設政策措施還沒採用、風險管理工具還沒動用。分類本身不是在判斷那些措施無效。<sup><a href="#fn3">3</a></sup> 同一段的後句說，窄口徑可能高估「減緩之後」仍然存在的金融穩定風險，因為現有政策、風險管理工具或結構安排，可能已經把風險壓低或處理掉。這句在文字抽取裡被換頁切開，本文不放進引號。</p>
+  <details class="oq"><summary>原文：方法論第 11 頁，減緩前分類（完整句）</summary><q>Authorities classify entities on a pre-mitigant basis – that is, authorities assume a scenario in which policy measures have not been adopted or risk management tools are not exercised.</q></details>
+
+  <p>報告寫窄口徑大約是非銀行的 25%。用報告四捨五入後的 81.3 兆去除附表非銀行規模，29 國是 27.59%，21+EA 是 27.27%。<span class="rj">研究者推算</span> 81.3 不是逐項加總後再四捨五入的原值。寫 27% 時只能當成這個除法，不能改寫報告的「大約 25%」。<sup><a href="#fn2">2</a><a href="#fn4">4</a></sup></p>
+
+  <details class="gloss-pop">
+    <summary>名詞速查</summary>
+    <dl>
+      <dt>非銀行金融中介</dt>
+      <dd>英文縮寫 NBFI。央行、銀行、公共金融機構以外的金融機構，含保險、退休基金、其他金融中介、金融輔助機構。新聞稿的 52.5% 是這一圈。</dd>
+      <dt>其他金融中介</dt>
+      <dd>廣義非銀行再扣掉保險、退休基金、金融輔助機構。裡面有投資基金、貨幣市場基金、避險基金、券商、專屬金融機構、信託公司、結構型融資載具等。</dd>
+      <dt>窄口徑</dt>
+      <dd>主管機關認定可能有銀行式脆弱性的那一塊信用中介。2025 年 81.3 兆美元。股票型基金原則上不在裡面。只有 29 國樣本。</dd>
+      <dt>21+EA</dt>
+      <dd>21 個非歐元區司法管轄區，加上歐元區 20 個成員的整區合計。298.1 兆與 52.5% 對這套。歐元區整區的資料由歐洲央行提供。截至 2025 年底不含保加利亞。<sup><a href="#fn3">3</a><a href="#fn4">4</a></sup></dd>
+      <dt>29 國樣本</dt>
+      <dd>29 個司法管轄區各自申報，非銀行拆得較細。2025 年占比 52.77%、金額 294.642 兆美元。窄口徑只有這套。</dd>
+      <dt>金融輔助機構</dt>
+      <dd>主要幫別人完成金融資產交易、自己不取得那些資產的機構。方法論寫，儀表板與報告不對這一類做分析。2025 年占 21+EA 全部金融資產 0.751%。<sup><a href="#fn3">3</a><a href="#fn4">4</a></sup></dd>
+      <dt>減緩前</dt>
+      <dd>窄口徑分類時，先假設政策與風險管理工具都還沒用上。所以這張表不是「措施生效之後還剩多少風險」。</dd>
+      <dt>管理資產的百分點</dt>
+      <dd>流量與估值表的單位。1.692 是該樣本管理資產的 1.692 個百分點，不是 1.692 兆美元。</dd>
+      <dt>結構型融資載具</dt>
+      <dd>把貸款或債權打包再出售的工具。中國這一類今年沒申報，時間序列很可能低估。</dd>
+    </dl>
+  </details>
+</section>
+
+<section id="s2">
+  <h2 class="sec">三個容易混在一起的講法，原文都對不上</h2>
+  <p class="take">新浪快訊把 52.5% 叫做影子銀行。金額單位換算沒有錯，錯在名稱。另外兩件事也不能併成同一句：銀行資產仍在增加，所以不是存款搬走；「第七次超過一半」報告有這句，附表嚴格大於 50 的年數對不上。<sup><a href="#fn2">2</a><a href="#fn4">4</a><a href="#fn11">11</a></sup></p>
+
+  <div class="vs">
+    <div class="vr">
+      <div class="h">影子銀行占全球金融資產 52.5%<small>新浪財經快訊標題與首句，頁面標 12.15 17:43，沒寫時區</small></div>
+      <div class="o">
+        <small>官方 52.5% 是廣義非銀行。窄口徑是另一個數。</small>
+        新聞稿與這次監測報告正文沒有把 52.5% 叫做影子銀行。窄口徑 2025 年是 81.3 兆美元，報告寫大約是非銀行的 25%。方法論註腳引用 2013 年一份文件，標題裡有 Shadow Banking 這幾個字。本次沒有「某一年正式改名」的句子，本文不補改名年份。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a></sup>
+        <details class="oq"><summary>原文：新浪快訊首句（單一媒體，簡體照錄）</summary><q>12月15日，金融稳定理事会（FSB）发布报告称，截至去年年底，规模庞大的影子银行业占全球金融资产的比重升至52.5%，创历史新高。</q></details>
+      </div>
+    </div>
+    <div class="vr">
+      <div class="h">錢搬去影子銀行<small>不是新浪的原句。新浪寫的是增速為銀行的兩倍，並寫股價上漲</small></div>
+      <div class="o">
+        <small>銀行資產仍增 4.8%。股票型基金是估值為主。</small>
+        占比上升，是因為非銀行增 9.7%、銀行增 4.8%，非銀行增得比較快。29 國樣本的股票型基金，估值貢獻 13.029 個百分點，流量 1.692。美國股票型基金流量是 -0.356。固定收益基金才是流入為主。<sup><a href="#fn2">2</a><a href="#fn4">4</a></sup>
+      </div>
+    </div>
+    <div class="vr">
+      <div class="h">第七次超過一半<small>報告正文有這句。不要把它寫成新浪標題，也不要改寫理事會的句子</small></div>
+      <div class="o">
+        <small>句子照引。附表 21+EA 嚴格大於 50 的是六年。</small>
+        2017 年 50.669、2018 年 50.031、2019 年 51.345、2021 年 50.764、2024 年 51.218、2025 年 52.53。2020 年是 49.981，沒有超過。2022 年 48.182、2023 年 49.784 也沒有。<span class="rj">研究者推算</span> 本文不另做一種數法去湊「第七次」。<sup><a href="#fn2">2</a><a href="#fn4">4</a></sup>
+        <details class="oq"><summary>原文：簡版報告第 7 頁</summary><q>This is the highest percentage share recorded and the seventh instance of the share exceeding 50% in the twenty years reported in this exercise.</q></details>
+      </div>
+    </div>
+  </div>
+  <p class="note">新浪寫 298.1 萬億美元。大陸用法的萬億是 10 的 12 次方，等於台灣說的兆。298.1 萬億美元就是 298.1 兆美元。單位沒有換錯。頁面時間 17:43 沒有寫時區，本文不補寫成台灣時間。<sup><a href="#fn11">11</a></sup> 標題原文是簡體：「金融稳定理事会：全球影子银行资产占比升至52.5%，创历史新高」。上面引號裡的快訊句子也照簡體原文，沒有改寫。</p>
+</section>
+
+<section id="s3">
+  <h2 class="sec">占比上升，是因為非銀行增得比較快，快的那段主要是股價</h2>
+  <p class="take">2025 年非銀行增 9.7%，銀行增 4.8%。銀行沒有縮小。報告把非銀行成長的主要驅動寫成全球股價上漲，尤其人工智慧相關股票，背景是政策利率下降，25 個申報司法管轄區的政策利率下降。投資基金資產增 16.7%，主要是股票型基金的估值。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></p>
+
+  <div class="card rates" role="img" aria-label="2025 年成長率，新聞稿四捨五入：其他金融中介 11.4%，非銀行 9.7%，保險 7.6%，退休基金 5.5%，銀行 4.8%。條寬以 11.4 為滿格">
+    <div class="rr"><div class="nm">其他中介</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>11.4%</b><small>到 200.8 兆美元</small></div></div>
+    <div class="rr"><div class="nm">非銀行</div><div class="tr"><i class="net" style="width:85.1%"></i></div><div class="v"><b>9.7%</b><small>新聞稿；附表 9.726</small></div></div>
+    <div class="rr"><div class="nm">保險</div><div class="tr"><i class="add" style="width:66.7%"></i></div><div class="v"><b>7.6%</b><small>新聞稿</small></div></div>
+    <div class="rr"><div class="nm">退休基金</div><div class="tr"><i class="add" style="width:48.2%"></i></div><div class="v"><b>5.5%</b><small>新聞稿</small></div></div>
+    <div class="rr"><div class="nm">銀行</div><div class="tr"><i class="oth" style="width:42.1%"></i></div><div class="v"><b>4.8%</b><small>仍在增加；附表 4.823</small></div></div>
+    <div class="rkey">
+      <span><i style="background:var(--b-net)"></i>非銀行與其最大子類</span>
+      <span><i style="background:var(--b-add)"></i>保險、退休基金</span>
+      <span><i style="background:var(--b-oth)"></i>銀行，資產仍增</span>
+    </div>
+  </div>
+  <p class="note">條寬＝成長率÷11.4×100%。<span class="rj">研究者推算</span> 圖上用新聞稿的 11.4、9.7、7.6、5.5、4.8。這五個成長率對得上 21+EA。附表的 9.726 與 4.823 是未四捨五入的年增。<sup><a href="#fn1">1</a><a href="#fn4">4</a></sup> 成長率沒有另行扣除股價漲跌，而且用 2025 年底固定匯率回推各年。方法論寫明，各國改歷史資料、統計改進、分類更細，所以不能與舊報告嚴格比較。<sup><a href="#fn3">3</a></sup></p>
+  <details class="oq"><summary>原文：簡版報告第 7 頁，增長原因（換行處多一個空格，照錄）</summary><q>The key drivers for NBFI growth in 2025 were rising global equity prices, and in particular AI- related equities, against a backdrop of lower policy rates (which decreased in twenty-five reporting jurisdictions).</q></details>
+  <details class="oq"><summary>原文：方法論第 5 頁，成長率與不可嚴格比較</summary><q>Growth rates have not been otherwise adjusted (e.g. for the appreciation or depreciation of asset prices). The results in the dashboard and report are not strictly comparable to those presented in previous reports because of jurisdictions’ revisions to historical data, improvements in national statistics and more granular reporting.</q></details>
+
+  <h3 class="subh">去年的 256.8 兆不能拿來減今年的 298.1</h3>
+  <p>2025-12-16 的新聞稿寫，2024 年非銀行增 9.4%、到 256.8 兆美元、占 51%，銀行增 4.7%，並寫超過全球 GDP 的 90%。去年報告網頁另寫 51.0% 是當時紀錄的第二高。<sup><a href="#fn5">5</a><a href="#fn6">6</a></sup> 今年附表把 2024 年底修成 271.674 兆、占比 51.218（21+EA）。今年與這個修訂數的差是 26.424 兆美元。<span class="rj">研究者推算</span> 所以不能拿 298.1 直接去減 256.8。<sup><a href="#fn4">4</a></sup></p>
+  <div class="tbl-wrap">
+    <table class="ctbl">
+      <thead>
+        <tr><th>哪一份、哪一年</th><th>非銀行金額與占比</th><th>樣本怎麼寫</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>去年新聞稿</b><small>2025-12-16，講 2024 年</small></td>
+          <td>256.8 兆美元、51%；銀行增 4.7%</td>
+          <td>29 個司法管轄區，超過全球 GDP 的 90%<sup><a href="#fn5">5</a></sup></td>
+        </tr>
+        <tr>
+          <td><b>今年附表裡的 2024</b><small>21+EA，修訂後</small></td>
+          <td>271.674 兆美元、51.218%</td>
+          <td>這是今年這張表的 2024 年底，不是去年對外公布的版本<sup><a href="#fn4">4</a></sup></td>
+        </tr>
+        <tr>
+          <td><b>今年新聞稿</b><small>2026-12-15，講 2025 年</small></td>
+          <td>298.1 兆美元、52.5%；增 9.7%，銀行增 4.8%</td>
+          <td>同一則寫 29 個司法管轄區、幾乎全球 GDP 的 85%<sup><a href="#fn1">1</a></sup></td>
+        </tr>
+        <tr>
+          <td><b>今年附表 2025，21+EA</b></td>
+          <td>298.098 兆美元、52.53%</td>
+          <td>新聞稿的 298.1 與 52.5 對這一套<sup><a href="#fn4">4</a></sup></td>
+        </tr>
+        <tr>
+          <td><b>今年附表 2025，29 國</b></td>
+          <td>294.642 兆美元、52.77%</td>
+          <td>窄口徑只有這套。不能與上一列相加或補洞<sup><a href="#fn3">3</a><a href="#fn4">4</a></sup></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">「幾乎 85%」與去年的「超過 90%」並列。官方沒有把這 5 個百分點拆成俄羅斯、匯率或樣本用字。附表沒有世界 GDP，本文不自算一個 85%。<sup><a href="#fn2">2</a><a href="#fn3">3</a><a href="#fn6">6</a></sup> 新聞稿其他金融中介 200.8 兆，附表 21+EA 是 201.081 兆，差 0.281 兆美元。<span class="rj">研究者推算</span> 兩數並列，不把 200.8 改成附表。<sup><a href="#fn1">1</a><a href="#fn4">4</a></sup></p>
+
+  <h3 class="subh">2006 到 2025：用 21+EA 這一條，50% 畫在正中間</h3>
+  <div class="card rates share50" role="img" aria-label="21+EA 非銀行占全部金融資產，2006 到 2025。2025 年 52.53%，2020 年 49.981% 沒有過 50。黃線在軌道正中，代表 50%">
+    <div class="rr"><div class="nm">2006</div><div class="tr"><i class="net" style="width:44.457%"></i></div><div class="v"><b>44.457%</b></div></div>
+    <div class="rr"><div class="nm">2007</div><div class="tr"><i class="net" style="width:43.888%"></i></div><div class="v"><b>43.888%</b></div></div>
+    <div class="rr"><div class="nm">2008</div><div class="tr"><i class="net" style="width:40.019%"></i></div><div class="v"><b>40.019%</b></div></div>
+    <div class="rr"><div class="nm">2009</div><div class="tr"><i class="net" style="width:42.451%"></i></div><div class="v"><b>42.451%</b></div></div>
+    <div class="rr"><div class="nm">2010</div><div class="tr"><i class="net" style="width:43.199%"></i></div><div class="v"><b>43.199%</b></div></div>
+    <div class="rr"><div class="nm">2011</div><div class="tr"><i class="net" style="width:41.758%"></i></div><div class="v"><b>41.758%</b></div></div>
+    <div class="rr"><div class="nm">2012</div><div class="tr"><i class="net" style="width:42.976%"></i></div><div class="v"><b>42.976%</b></div></div>
+    <div class="rr"><div class="nm">2013</div><div class="tr"><i class="net" style="width:47.807%"></i></div><div class="v"><b>47.807%</b></div></div>
+    <div class="rr"><div class="nm">2014</div><div class="tr"><i class="net" style="width:48.861%"></i></div><div class="v"><b>48.861%</b></div></div>
+    <div class="rr"><div class="nm">2015</div><div class="tr"><i class="net" style="width:49.313%"></i></div><div class="v"><b>49.313%</b></div></div>
+    <div class="rr"><div class="nm">2016</div><div class="tr"><i class="net" style="width:49.567%"></i></div><div class="v"><b>49.567%</b></div></div>
+    <div class="rr"><div class="nm">2017</div><div class="tr"><i class="net" style="width:50.669%"></i></div><div class="v"><b>50.669%</b><small>過 50</small></div></div>
+    <div class="rr"><div class="nm">2018</div><div class="tr"><i class="net" style="width:50.031%"></i></div><div class="v"><b>50.031%</b><small>過 50</small></div></div>
+    <div class="rr"><div class="nm">2019</div><div class="tr"><i class="net" style="width:51.345%"></i></div><div class="v"><b>51.345%</b><small>修訂後的前高</small></div></div>
+    <div class="rr"><div class="nm">2020</div><div class="tr"><i class="net" style="width:49.981%"></i></div><div class="v"><b>49.981%</b><small>沒有過 50</small></div></div>
+    <div class="rr"><div class="nm">2021</div><div class="tr"><i class="net" style="width:50.764%"></i></div><div class="v"><b>50.764%</b><small>過 50</small></div></div>
+    <div class="rr"><div class="nm">2022</div><div class="tr"><i class="net" style="width:48.182%"></i></div><div class="v"><b>48.182%</b></div></div>
+    <div class="rr"><div class="nm">2023</div><div class="tr"><i class="net" style="width:49.784%"></i></div><div class="v"><b>49.784%</b></div></div>
+    <div class="rr"><div class="nm">2024</div><div class="tr"><i class="net" style="width:51.218%"></i></div><div class="v"><b>51.218%</b><small>過 50</small></div></div>
+    <div class="rr"><div class="nm">2025</div><div class="tr"><i class="net" style="width:52.53%"></i></div><div class="v"><b>52.53%</b><small>新聞稿寫 52.5</small></div></div>
+    <div class="rkey">
+      <span><i style="background:var(--b-net)"></i>21+EA，占該套全部金融資產</span>
+      <span><i style="background:var(--mid)"></i>黃線＝50%。條超過黃線才是過半</span>
+    </div>
+  </div>
+  <p class="note">條寬＝占比本身，滿格是 100%。<span class="rj">研究者推算</span> 黃線在軌道的 50% 位置。2020 年 49.981，條停在黃線左邊。2025 年 52.53 高於 2019 年的 51.345。這張圖不畫 29 國那一條；29 國 2025 年是 52.77，不能與 52.53 接成同一條線。29 國超過 50% 的年份比較多，本文不另做一種數法去遷就「第七次」。<sup><a href="#fn2">2</a><a href="#fn4">4</a></sup></p>
+
+  <h3 class="subh">2025 年，錢在銀行、基金、退休金、保險的哪一層</h3>
+  <p>下面是占 21+EA 全部金融資產的官方占比，不是占非銀行內部的比重。其他金融中介 35.434% 已經比銀行 37.139% 略低一點。退休基金 8.552%、保險 7.794%、金融輔助機構 0.751%。央行 6.407%、公共金融機構 3.924% 一起畫上，七項才是這套分母的全部。<sup><a href="#fn4">4</a></sup></p>
+  <div class="card rates" role="img" aria-label="2025 年 21+EA 占全部金融資產：銀行 37.139%，其他金融中介 35.434%，退休基金 8.552%，保險 7.794%，央行 6.407%，公共金融機構 3.924%，金融輔助機構 0.751%">
+    <div class="rr"><div class="nm">銀行</div><div class="tr"><i class="oth" style="width:100%"></i></div><div class="v"><b>37.139%</b><small>210.757 兆美元</small></div></div>
+    <div class="rr"><div class="nm">其他中介</div><div class="tr"><i class="net" style="width:95.4%"></i></div><div class="v"><b>35.434%</b><small>201.081 兆美元</small></div></div>
+    <div class="rr"><div class="nm">退休基金</div><div class="tr"><i class="add" style="width:23.0%"></i></div><div class="v"><b>8.552%</b><small>48.529 兆美元</small></div></div>
+    <div class="rr"><div class="nm">保險</div><div class="tr"><i class="add" style="width:21.0%"></i></div><div class="v"><b>7.794%</b><small>44.229 兆美元</small></div></div>
+    <div class="rr"><div class="nm">央行</div><div class="tr"><i class="oth" style="width:17.3%"></i></div><div class="v"><b>6.407%</b><small>不算非銀行</small></div></div>
+    <div class="rr"><div class="nm">公共機構</div><div class="tr"><i class="oth" style="width:10.6%"></i></div><div class="v"><b>3.924%</b><small>不算非銀行</small></div></div>
+    <div class="rr"><div class="nm">輔助機構</div><div class="tr"><i class="net" style="width:2.0%"></i></div><div class="v"><b>0.751%</b><small>4.259 兆美元</small></div></div>
+    <div class="rkey">
+      <span><i style="background:var(--b-net)"></i>廣義非銀行的子類</span>
+      <span><i style="background:var(--b-add)"></i>退休基金、保險</span>
+      <span><i style="background:var(--b-oth)"></i>銀行、央行、公共金融機構</span>
+    </div>
+  </div>
+  <p class="note">條寬＝占比÷銀行的 37.139×100%。<span class="rj">研究者推算</span> 金額取附表四捨五入到小數三位：其他金融中介 201.081、退休基金 48.529、保險 44.229、金融輔助機構 4.259、銀行 210.757，單位都是兆美元。四項非銀行金額相加等於 298.098 兆。換成非銀行內部的比重：其他金融中介 67.45%、退休基金 16.28%、保險 14.84%、金融輔助機構 1.43%。<span class="rj">研究者推算</span> 這四個內部比重不是官方占比，不要和圖上的 35.434% 那一排混用。<sup><a href="#fn4">4</a></sup></p>
+
+  <h3 class="subh">其他金融中介再拆開：投資基金是最大塊，仍是 21+EA</h3>
+  <p>投資基金在「其他金融中介」裡面。下面用 21+EA、2025 年的金額，不用 29 國那套。報告說投資基金資產增 16.7%，對得上的是 29 國樣本的「其他投資基金」：（84.372÷72.313−1）×100＝16.677%。<span class="rj">研究者推算</span> 21+EA 的其他投資基金成長對不上 16.7%，所以這句 16.7% 不要改掛到下面這張圖的金額上。<sup><a href="#fn2">2</a><a href="#fn4">4</a></sup></p>
+  <div class="card rates" role="img" aria-label="2025 年 21+EA 其他金融中介細項，兆美元：其他投資基金 85.272，專屬金融機構 31.424，其他 15.422，券商 15.299，貨幣市場基金 14.013，避險基金 12.986，融資公司 7.529，結構型融資載具 7.401，信託公司 6.061，不動產投資信託與基金 4.880。集中對手方 0.793 不畫在條上">
+    <div class="rr"><div class="nm">投資基金</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>85.272</b><small>其他投資基金，兆美元</small></div></div>
+    <div class="rr"><div class="nm">專屬金融</div><div class="tr"><i class="add" style="width:36.9%"></i></div><div class="v"><b>31.424</b><small>含放款人</small></div></div>
+    <div class="rr"><div class="nm">其他</div><div class="tr"><i class="oth" style="width:18.1%"></i></div><div class="v"><b>15.422</b></div></div>
+    <div class="rr"><div class="nm">券商</div><div class="tr"><i class="add" style="width:17.9%"></i></div><div class="v"><b>15.299</b></div></div>
+    <div class="rr"><div class="nm">貨幣基金</div><div class="tr"><i class="add" style="width:16.4%"></i></div><div class="v"><b>14.013</b></div></div>
+    <div class="rr"><div class="nm">避險基金</div><div class="tr"><i class="add" style="width:15.2%"></i></div><div class="v"><b>12.986</b></div></div>
+    <div class="rr"><div class="nm">融資公司</div><div class="tr"><i class="oth" style="width:8.8%"></i></div><div class="v"><b>7.529</b></div></div>
+    <div class="rr"><div class="nm">結構融資</div><div class="tr"><i class="oth" style="width:8.7%"></i></div><div class="v"><b>7.401</b></div></div>
+    <div class="rr"><div class="nm">信託公司</div><div class="tr"><i class="oth" style="width:7.1%"></i></div><div class="v"><b>6.061</b></div></div>
+    <div class="rr"><div class="nm">不動產</div><div class="tr"><i class="oth" style="width:5.7%"></i></div><div class="v"><b>4.880</b><small>信託與基金</small></div></div>
+    <div class="rkey">
+      <span><i style="background:var(--b-net)"></i>其他投資基金，21+EA</span>
+      <span><i style="background:var(--b-add)"></i>金額次大的四類</span>
+      <span><i style="background:var(--b-oth)"></i>其餘有畫出來的類別</span>
+    </div>
+  </div>
+  <p class="note">條寬＝金額÷85.272×100%。<span class="rj">研究者推算</span> 集中對手方 0.793 兆美元不到投資基金的二十分之一，不放進橫條，避免最短的一條看不見；它仍算在其他金融中介合計裡。上面十項加集中對手方，四捨五入到小數三位後加總 201.080 兆，與 201.081 兆差 0.001 兆，是小數位。<span class="rj">研究者推算</span> 英國的專屬金融機構與金融輔助機構，2025 年數值是估計值。<sup><a href="#fn3">3</a><a href="#fn4">4</a></sup> 券商資產報告寫增 12.3%、五年平均 4.9%，主要來自美國增 19.1%。29 國兩年相除：（14.634÷13.031−1）×100＝12.305%，對得上 12.3%。<span class="rj">研究者推算</span> 貨幣市場基金增 12.2%，五年平均 12.3%。<sup><a href="#fn2">2</a><a href="#fn4">4</a></sup></p>
+  <details class="oq"><summary>原文：簡版報告第 7 頁，投資基金與估值</summary><q>Most of the increase in NBFI assets continued to be accounted for by the increase in investment fund assets (16.7%) (Graph 1.2 and 1.3). This increase was primarily due to valuation effects for equity funds as global equity prices, and in particular AI-related equities, increased in value given increasing optimism about the sector.</q></details>
+
+  <h3 class="subh">各國占的是當地金融資產，不是全球那 52.5% 的一塊</h3>
+  <p>下圖 28 個有資料的司法管轄區，條的長度是非銀行占當地金融資產的百分比。開曼 98.294%、盧森堡 94.13%、愛爾蘭 89.217% 最高，這三地是基金登記地。報告沒有說它們只是通道，也沒有最終投資人的穿透，本文不加這句。美國占當地 66.517%，金額 105.818 兆美元，是全球合計裡最大的一格。中國占當地 26.459%，金額 25.949 兆美元。台灣不在表上，不畫成 0。<sup><a href="#fn4">4</a></sup></p>
+  <div class="card rates" role="img" aria-label="2025 年非銀行占當地金融資產：開曼 98.294%，盧森堡 94.13%，愛爾蘭 89.217%，荷蘭 73.274%，美國 66.517%，加拿大 62.162%，智利 57.413%，瑞士 56.776%，南非 53.988%，韓國 53.232%，澳洲 52.678%，巴西 49.853%，英國 49.097%，墨西哥 48.394%，比利時 46.344%，德國 41.315%，義大利 38.009%，印度 37.608%，新加坡 35.117%，日本 34.834%，法國 32.843%，阿根廷 32.711%，西班牙 30.444%，中國 26.459%，香港 25.317%，土耳其 23.329%，沙烏地阿拉伯 22.134%，印尼 14.311%。沒有台灣">
+    <div class="rr"><div class="nm">開曼</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>98.294%</b><small>18.927 兆美元</small></div></div>
+    <div class="rr"><div class="nm">盧森堡</div><div class="tr"><i class="net" style="width:95.8%"></i></div><div class="v"><b>94.13%</b><small>23.346 兆美元</small></div></div>
+    <div class="rr"><div class="nm">愛爾蘭</div><div class="tr"><i class="net" style="width:90.8%"></i></div><div class="v"><b>89.217%</b><small>11.090 兆美元</small></div></div>
+    <div class="rr"><div class="nm">荷蘭</div><div class="tr"><i class="add" style="width:74.5%"></i></div><div class="v"><b>73.274%</b><small>10.548 兆美元</small></div></div>
+    <div class="rr"><div class="nm">美國</div><div class="tr"><i class="add" style="width:67.7%"></i></div><div class="v"><b>66.517%</b><small>105.818 兆美元</small></div></div>
+    <div class="rr"><div class="nm">加拿大</div><div class="tr"><i class="add" style="width:63.2%"></i></div><div class="v"><b>62.162%</b><small>11.310 兆美元</small></div></div>
+    <div class="rr"><div class="nm">智利</div><div class="tr"><i class="add" style="width:58.4%"></i></div><div class="v"><b>57.413%</b><small>0.575 兆美元</small></div></div>
+    <div class="rr"><div class="nm">瑞士</div><div class="tr"><i class="add" style="width:57.8%"></i></div><div class="v"><b>56.776%</b><small>6.135 兆美元</small></div></div>
+    <div class="rr"><div class="nm">南非</div><div class="tr"><i class="oth" style="width:54.9%"></i></div><div class="v"><b>53.988%</b><small>0.392 兆美元</small></div></div>
+    <div class="rr"><div class="nm">韓國</div><div class="tr"><i class="oth" style="width:54.2%"></i></div><div class="v"><b>53.232%</b><small>4.975 兆美元</small></div></div>
+    <div class="rr"><div class="nm">澳洲</div><div class="tr"><i class="oth" style="width:53.6%"></i></div><div class="v"><b>52.678%</b><small>5.421 兆美元</small></div></div>
+    <div class="rr"><div class="nm">巴西</div><div class="tr"><i class="oth" style="width:50.7%"></i></div><div class="v"><b>49.853%</b><small>4.006 兆美元</small></div></div>
+    <div class="rr"><div class="nm">英國</div><div class="tr"><i class="oth" style="width:49.9%"></i></div><div class="v"><b>49.097%</b><small>18.492 兆美元</small></div></div>
+    <div class="rr"><div class="nm">墨西哥</div><div class="tr"><i class="oth" style="width:49.2%"></i></div><div class="v"><b>48.394%</b><small>1.437 兆美元</small></div></div>
+    <div class="rr"><div class="nm">比利時</div><div class="tr"><i class="oth" style="width:47.1%"></i></div><div class="v"><b>46.344%</b><small>1.795 兆美元</small></div></div>
+    <div class="rr"><div class="nm">德國</div><div class="tr"><i class="oth" style="width:42.0%"></i></div><div class="v"><b>41.315%</b><small>10.914 兆美元</small></div></div>
+    <div class="rr"><div class="nm">義大利</div><div class="tr"><i class="oth" style="width:38.7%"></i></div><div class="v"><b>38.009%</b><small>3.589 兆美元</small></div></div>
+    <div class="rr"><div class="nm">印度</div><div class="tr"><i class="oth" style="width:38.3%"></i></div><div class="v"><b>37.608%</b><small>2.678 兆美元</small></div></div>
+    <div class="rr"><div class="nm">新加坡</div><div class="tr"><i class="oth" style="width:35.7%"></i></div><div class="v"><b>35.117%</b><small>2.019 兆美元</small></div></div>
+    <div class="rr"><div class="nm">日本</div><div class="tr"><i class="oth" style="width:35.4%"></i></div><div class="v"><b>34.834%</b><small>11.833 兆美元</small></div></div>
+    <div class="rr"><div class="nm">法國</div><div class="tr"><i class="oth" style="width:33.4%"></i></div><div class="v"><b>32.843%</b><small>8.517 兆美元</small></div></div>
+    <div class="rr"><div class="nm">阿根廷</div><div class="tr"><i class="oth" style="width:33.3%"></i></div><div class="v"><b>32.711%</b><small>0.163 兆美元</small></div></div>
+    <div class="rr"><div class="nm">西班牙</div><div class="tr"><i class="oth" style="width:31.0%"></i></div><div class="v"><b>30.444%</b><small>2.066 兆美元</small></div></div>
+    <div class="rr"><div class="nm">中國</div><div class="tr"><i class="add" style="width:26.9%"></i></div><div class="v"><b>26.459%</b><small>25.949 兆美元</small></div></div>
+    <div class="rr"><div class="nm">香港</div><div class="tr"><i class="oth" style="width:25.8%"></i></div><div class="v"><b>25.317%</b><small>1.526 兆美元</small></div></div>
+    <div class="rr"><div class="nm">土耳其</div><div class="tr"><i class="oth" style="width:23.7%"></i></div><div class="v"><b>23.329%</b><small>0.400 兆美元</small></div></div>
+    <div class="rr"><div class="nm">沙烏地</div><div class="tr"><i class="oth" style="width:22.5%"></i></div><div class="v"><b>22.134%</b><small>0.521 兆美元</small></div></div>
+    <div class="rr"><div class="nm">印尼</div><div class="tr"><i class="oth" style="width:14.6%"></i></div><div class="v"><b>14.311%</b><small>0.198 兆美元</small></div></div>
+    <div class="rkey">
+      <span><i style="background:var(--b-net)"></i>占當地最高的三個登記地</span>
+      <span><i style="background:var(--b-add)"></i>美國、中國，以及占比次高的一組</span>
+      <span><i style="background:var(--b-oth)"></i>其餘有資料的司法管轄區</span>
+    </div>
+  </div>
+  <p class="note">條寬＝占當地的百分比÷開曼 98.294×100%。<span class="rj">研究者推算</span> 旁邊的兆美元是該地非銀行資產，不是條的長度。美國金額最大，當地占比不是最高。美國占 21+EA 非銀行資產 35.50%（105.818÷298.098），中國 8.70%（25.949÷298.098）。<span class="rj">研究者推算</span> 這是表上的登記地資產，不是最終投資人國籍。方法論寫，阿根廷 2025 年通膨 31.5%、土耳其 34.9%，看這兩國的成長率要一起看；本圖是占比，不是成長率。<sup><a href="#fn3">3</a><a href="#fn4">4</a></sup></p>
+
+  <div class="card band" role="img" aria-label="樣本內非銀行占當地金融資產的範圍：最低印尼 14.311%，最高開曼 98.294%。中國 26.459%，50% 刻度，美國 66.517%。這不是台灣的位置">
+    <div class="rowlab">28 個有資料的司法管轄區，占當地金融資產</div>
+    <div class="track">
+      <div class="seg no" style="width:14.311%"></div>
+      <div class="seg num" style="width:83.983%"></div>
+    </div>
+    <div class="ticks">
+      <span style="left:0">0</span>
+      <span style="left:14.311%">印尼 14.311</span>
+      <span class="low" style="left:26.459%">中國 26.459</span>
+      <span style="left:50%">50</span>
+      <span style="left:66.517%">美國 66.517</span>
+      <span class="low" style="left:98.294%">開曼 98.294</span>
+      <span style="left:100%">100%</span>
+    </div>
+    <div class="keyl">
+      <span><i style="background:var(--b-oth)"></i>0 到 14.311%：這次樣本沒有更低的司法管轄區。斜線不是台灣的位置，台灣不在樣本裡</span>
+      <span><i style="background:var(--b-net)"></i>14.311% 到 98.294%：28 個有資料的司法管轄區都落在這一段，單位都是占當地金融資產</span>
+    </div>
+  </div>
+  <p class="note">尺是 0 到 100 個百分點。斜線寬 14.311%，藍色寬 98.294−14.311＝83.983%，右端剩下 1.706 個百分點沒有填色。<span class="rj">研究者推算</span> 開曼刻度與 100 太近，開曼改畫在下一行。這條帶是樣本內的高低，不能拿來找台灣。<sup><a href="#fn4">4</a></sup></p>
+
+  <h3 class="subh">股票型基金是估值，固定收益基金是流入</h3>
+  <p>有報資料的 24 個司法管轄區裡，只有 2 個股票型基金的估值效果為負。流入在 13 個司法管轄區增加。固定收益基金的管理資產增加主要來自資金流入，16 個司法管轄區流入為正。香港與印尼的流量效果分別占管理資產增加的 58.4% 與 34.2%，那是當地的效果，不跟下面 29 國合計畫在同一把尺。<sup><a href="#fn2">2</a></sup></p>
+  <div class="card rates" role="img" aria-label="占管理資產的百分點：29 國股票型基金流量 1.692、估值 13.029；29 國固定收益基金流量 9.049、估值 2.891；美國股票型基金流量 -0.356、估值 16.54。滿格是 16.54">
+    <div class="rr"><div class="nm">美股估值</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>16.54</b><small>美國股票型基金</small></div></div>
+    <div class="rr"><div class="nm">股票估值</div><div class="tr"><i class="net" style="width:78.8%"></i></div><div class="v"><b>13.029</b><small>29 國股票型基金</small></div></div>
+    <div class="rr"><div class="nm">債基流量</div><div class="tr"><i class="add" style="width:54.7%"></i></div><div class="v"><b>9.049</b><small>29 國固定收益基金</small></div></div>
+    <div class="rr"><div class="nm">債基估值</div><div class="tr"><i class="add" style="width:17.5%"></i></div><div class="v"><b>2.891</b><small>29 國固定收益基金</small></div></div>
+    <div class="rr"><div class="nm">股票流量</div><div class="tr"><i class="net" style="width:10.2%"></i></div><div class="v"><b>1.692</b><small>29 國股票型基金</small></div></div>
+    <div class="rr"><div class="nm">美股流量</div><div class="tr"><i class="oth" style="width:2.2%"></i></div><div class="v"><b>-0.356</b><small>負號是流出；條長用絕對值</small></div></div>
+    <div class="rkey">
+      <span><i style="background:var(--b-net)"></i>股票型基金</span>
+      <span><i style="background:var(--b-add)"></i>固定收益基金</span>
+      <span><i style="background:var(--b-oth)"></i>美國股票型基金流量為負</span>
+    </div>
+  </div>
+  <p class="note">單位是占該列管理資產的百分點，不是美元。條寬＝數值的絕對值÷16.54×100%。<span class="rj">研究者推算</span> 29 國那一列的分母，是 29 國該類基金的管理資產；美國那一列的分母是美國的。兩條不能看成同一筆錢的上下層。方法論寫，圖 1.5 的 29 國合計用有申報的司法管轄區計算；「其他」是流量和估值以外的變動，29 國股票型基金這一格是 0.062，固定收益基金是 0.137，圖上沒畫。<sup><a href="#fn3">3</a><a href="#fn4">4</a></sup> 儲存格裡香港固定收益基金流量是 58.448、印尼是 34.239，報告四捨五入成 58.4% 與 34.2%。<sup><a href="#fn2">2</a><a href="#fn4">4</a></sup></p>
+
+  <h3 class="subh">監理這張表看得到信用與批發融資，看不到私募信貸的單列</h3>
+  <p>非銀行持有全部信用資產的 38.7%，其中占全部放款 20.4%、占存放銀行體系的存款 26.3%、占全部債務證券 63.1%。非銀行在債券上的角色大於在放款上的角色。信用資產含放款、債務證券、存放的現金；衍生性商品不在這張信用資產裡。連結只算直接資產負債，不算間接連結，也不分有擔保與無擔保。<sup><a href="#fn2">2</a><a href="#fn3">3</a></sup></p>
+  <details class="oq"><summary>原文：簡版報告第 9 頁，信用資產</summary><q>The NBFI sector held 38.7% of all credit assets, accounting for 20.4% of all loans, 26.3% of deposits into the banking sector and 63.1% of all debt securities (Graph 2.1).</q></details>
+  <p>其他金融中介的批發融資占其資產 25.2%，高於銀行的 14.5%；其他金融中介較多用長期批發融資，銀行的短期批發融資與附買回占資產的比重較高。券商附買回負債 5.0 兆美元，淨部位降到報告所寫的 -0.9 兆美元。貨幣市場基金淨反向附買回 3.5 兆美元，略高於 2022 年的前高。<sup><a href="#fn2">2</a></sup> 其他金融中介借款增 6.5%，銀行增 4.1%。避險基金的借款增速大約是資產增速的兩倍。券商借款 9.3 兆美元、專屬金融機構 7.1 兆美元，這兩類是資產成長多於借款。<sup><a href="#fn2">2</a></sup></p>
+  <p>信託公司信用資產增 24.9%，主要來自中國；信託公司存放銀行的存款增 118.5%。118.5% 的基期金額，這份底稿抽取裡沒有對上的一列。<sup><a href="#fn2">2</a></sup> 十三個司法管轄區申報的金融科技放款合計 109.3 billion 美元，年增 35.5%。換成 1,093 億美元。<span class="rj">研究者推算</span> 這是申報子集，不放進上面的機構圖，避免看起來像非銀行的一小格。<sup><a href="#fn2">2</a></sup></p>
+  <p>澳洲、韓國、墨西哥的退休金提撥有結構改變，例如強制提撥率與個人退休金增加。報告寫這是輔助因素，不是主因。<sup><a href="#fn2">2</a></sup> 十四個司法管轄區申報貨幣市場基金的期限轉換，長天期資產靠短天期負債支應的第 90 百分位，從占資產 21.6% 升到 30.1%。本文不寫固定收益基金與不動產投資信託槓桿尾端的倍數，那一段文字抽取斷句不可靠。<sup><a href="#fn2">2</a></sup></p>
+  <details class="oq"><summary>原文：方法論第 9 頁，私募信貸沒有標準定義</summary><q>Private credit is not explicitly covered in the report. There was not a standard definition of private credit in the statistical and regulatory reporting of the jurisdictions participating in the GME at the time of this data collection.</q></details>
+  <details class="oq"><summary>原文：方法論第 17 頁，中國結構型融資載具</summary><q>Data for SFVs in China is not reported in the 2026 exercise, and therefore the time series of SFV assets is likely underestimated. China SFV data for 2004 to 2022 had been reported in the 2025 exercise.</q></details>
+
+  <h3 class="subh">從巴塞爾全體會到意見截止，中間還有一份沒有月日的完整版</h3>
+  <div class="card ms" role="img" aria-label="期限高度按距 2026-11-16 的天數：當天為 0；2026-12-14 為 28 天、柱高 29.5%；2026-12-15 為 29 天、柱高 30.5%；2027-02-19 為 95 天、柱高 100%。2027 完整版沒有月日，不在尺上">
+    <div class="bars">
+      <div><b>11/16</b><i style="height:0%"></i></div>
+      <div><b>12/14</b><i style="height:29.5%"></i></div>
+      <div><b>12/15</b><i style="height:30.5%"></i></div>
+      <div><b>02/19</b><i style="height:100%"></i></div>
+    </div>
+    <div class="lab">
+      <div>2026-11-16<small>巴塞爾全體會起</small></div>
+      <div>2026-12-14<small>諮詢指標公布</small></div>
+      <div>2026-12-15<small>這份報告</small></div>
+      <div>2027-02-19<small>意見截止，未寫時區</small></div>
+    </div>
+    <div class="ruler" aria-hidden="true">
+      <span style="flex:29">全體會到這份報告，29 天</span>
+      <span class="wait" style="flex:66">66 天，意見還沒截止</span>
+    </div>
+  </div>
+  <p class="note">柱高＝距 2026-11-16 的天數÷95×100%。11/16 到 12/14 是 28 天，28÷95＝29.5%；到 12/15 是 29 天，29÷95＝30.5%；到 2027-02-19 是 95 天。<span class="rj">研究者推算</span> 12/14 與 12/15 只隔 1 天，尺上若單獨一段會窄到沒有字，所以併進前一段的 29 天。2027 年的完整版與保加利亞納入都沒有月日，不排進這把尺。<sup><a href="#fn2">2</a><a href="#fn3">3</a><a href="#fn7">7</a><a href="#fn8">8</a><a href="#fn9">9</a></sup></p>
+
+  <div class="tbl-wrap">
+    <table class="ctbl">
+      <thead>
+        <tr><th>日期</th><th>文件或事件</th><th>狀態</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><b>2010</b></td><td>首爾 G20 要求建立非銀行監測。沒有月日<sup><a href="#fn1">1</a></sup></td><td>已發生</td></tr>
+        <tr><td><b>2025-07</b></td><td>公布非銀行槓桿的政策建議，並以主權債槓桿交易當第一個試案。沒有寫日<sup><a href="#fn8">8</a></sup></td><td>已發生</td></tr>
+        <tr><td><b>2025-12-16</b></td><td>上一份監測。當時公布 256.8 兆美元、51%<sup><a href="#fn5">5</a></sup></td><td>已發生</td></tr>
+        <tr><td><b>2026-02-28</b></td><td>金管會保險局出版《保險市場重要指標》114 年 12 月。這是台灣的統計日，不是理事會的程序<sup><a href="#fn10">10</a></sup></td><td>已發生</td></tr>
+        <tr><td><b>2026-11-16/17</b></td><td>全體會議在巴塞爾。歐洲中部時間，台灣時間晚 7 小時。新聞稿 11/17 公布<sup><a href="#fn7">7</a></sup></td><td>已發生</td></tr>
+        <tr><td><b>2026-12-14</b></td><td>主權債市場非銀行槓桿交易策略的監測指標諮詢。六項主要指標：曝險、槓桿、借款、展期風險、流動性、潛在損失<sup><a href="#fn8">8</a></sup></td><td>已發生</td></tr>
+        <tr><td><b>2026-12-15</b></td><td>第 16 次監測、簡版報告與儀表板<sup><a href="#fn1">1</a></sup></td><td>已發生，就是這篇</td></tr>
+        <tr><td><b>2027-02-19</b></td><td>上述諮詢意見，經網頁上的線上表單提交。沒寫時區<sup><a href="#fn9">9</a></sup></td><td>尚未到期</td></tr>
+        <tr><td><b>2027 年初</b></td><td>定稿工作計畫。優先項目寫明含人工智慧、全球穩定幣與非銀行。沒有月日<sup><a href="#fn7">7</a></sup></td><td>尚未到期</td></tr>
+        <tr><td><b>2027 年</b></td><td>較完整的監測報告，與儀表板一起。2029 年再出一次完整版。沒有月日<sup><a href="#fn2">2</a></sup></td><td>已排程，沒有日期</td></tr>
+        <tr><td><b>2027 年</b></td><td>歐元區資料納入保加利亞。單靠這一件不會改寫 2025 年的 52.5%<sup><a href="#fn3">3</a></sup></td><td>已排程，沒有日期</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <ol class="tl">
+    <li class="us"><div class="d">2010<small>沒有月日</small></div><div class="e">首爾 G20 領袖峰會要求建立非銀行監測。<sup><a href="#fn1">1</a></sup></div></li>
+    <li class="us"><div class="d">2025-07<small>沒有寫日</small></div><div class="e">理事會公布非銀行槓桿的政策建議，主權債槓桿交易是第一個試案。<sup><a href="#fn8">8</a></sup></div></li>
+    <li class="us"><div class="d">2025-12-16</div><div class="e">上一份報告：256.8 兆美元、占 51%，樣本寫成超過全球 GDP 的 90%。<sup><a href="#fn5">5</a><a href="#fn6">6</a></sup></div></li>
+    <li class="tw"><div class="d">2026-02-28</div><div class="e">保險局出版 114 年 12 月指標。出版日早於這次全球監測，不是對這份報告的回應。<sup><a href="#fn10">10</a></sup></div></li>
+    <li class="us"><div class="d">2026-11-16<small>至 11/17</small></div><div class="e">巴塞爾全體會。11/17 新聞稿把非銀行列進 2027 年優先項目，定稿工作計畫寫明 2027 年初公布。<sup><a href="#fn7">7</a></sup></div></li>
+    <li class="us"><div class="d">2026-12-14</div><div class="e">諮詢六項主要指標與六項較長期的補充指標。這份新聞稿沒有寫意見截止日。<sup><a href="#fn8">8</a></sup></div></li>
+    <li class="us big"><div class="d">2026-12-15</div><div class="e">第 16 次監測、簡版報告與儀表板。新聞稿 Ref: 20/2026。<sup><a href="#fn1">1</a></sup></div></li>
+    <li class="fut"><div class="d">2027-02-19<small>未寫時區</small></div><div class="e">諮詢意見截止。還沒到，不能寫成指標已經定案。<sup><a href="#fn9">9</a></sup></div></li>
+    <li class="fut"><div class="d">2027 年初<small>沒有月日</small></div><div class="e">定稿工作計畫。若非銀行不在裡面，優先項目那句就要改。<sup><a href="#fn7">7</a></sup></div></li>
+    <li class="fut"><div class="d">2027 年<small>沒有月日</small></div><div class="e">較完整的監測報告。保加利亞從這次起納入歐元區整區資料。<sup><a href="#fn2">2</a><a href="#fn3">3</a></sup></div></li>
+  </ol>
+</section>
+
+<section id="s4">
+  <h2 class="sec">理事會自己的三份文件，和一則快訊，不是同一句話</h2>
+  <p class="take">新聞稿、報告正文、方法論都是理事會 2026-12-15 的文件，等級相同，但樣本用詞不完全一樣。去年的 51% 與 256.8 兆是舊版公布值。新浪是單一媒體。這次沒有第二方的市場解讀可以核對，本文不補解讀。主席欄只介紹 Andrew Bailey 是英格蘭銀行總裁，這次新聞稿沒有引他的個人談話。<sup><a href="#fn1">1</a><a href="#fn11">11</a></sup></p>
+
+  <div class="cl">
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A</span> 理事會新聞稿，2026-12-15，Ref: 20/2026</div>
+      <p>非銀行增到 298.1 兆美元，占全球金融資產 52.5% 的紀錄新高，增速是銀行的兩倍。其他金融中介增 11.4%、到 200.8 兆美元。同一則寫，2025 年的趨勢涵蓋 29 個司法管轄區、幾乎全球 GDP 的 85%。成長的主要驅動是全球股價，尤其人工智慧相關股票。<sup><a href="#fn1">1</a></sup></p>
+      <p class="chk">核對：298.1 兆與 52.5% 對 21+EA 的 298.098 兆、52.53%。29 國樣本的金額是 294.642 兆、占比 52.77%。兩句都在這次發布裡，不能合成一個數。200.8 兆與附表 201.081 兆的差是 0.281 兆。<span class="rj">研究者推算</span> 全額算式在第 3 節，兩數並列。<sup><a href="#fn4">4</a></sup></p>
+    </div>
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A</span> 監測報告正文，簡版，P151226-1</div>
+      <p>非銀行增 9.7%、銀行增 4.8%，占全球金融資產超過一半（52.5%）。這是統計二十年來的最高占比，也是第七次超過 50%。投資基金增 16.7%，主要是股票型基金估值。窄口徑到 81.3 兆美元，大約是非銀行的 25%。<sup><a href="#fn2">2</a></sup></p>
+      <p class="chk">核對：9.7 與 4.8 對 21+EA 附表 9.726 與 4.823。16.7% 對 29 國其他投資基金的 16.677%，對不上 21+EA。第七次這句照引；21+EA 嚴格大於 50 的是六年，2020 年 49.981。<sup><a href="#fn4">4</a></sup></p>
+    </div>
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A</span> 方法論，P151226-2</div>
+      <p>兩套樣本並存。窄口徑只有 29 國。成長率含資產價格，用 2025 年底固定匯率回推，結果不能與舊報告嚴格比較。這次不含俄羅斯資料。股票型基金在所述條件下排除於窄口徑。私募信貸沒有標準定義。中國結構型融資載具今年沒申報。<sup><a href="#fn3">3</a></sup></p>
+      <p class="chk">核對：方法論解釋了為什麼新聞稿的「29 個司法管轄區」和 298.1 兆不是同一套格子。它沒有把 85% 與去年的 90% 拆開。<sup><a href="#fn3">3</a><a href="#fn6">6</a></sup></p>
+    </div>
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A</span> 去年的公布，2025-12-16</div>
+      <p>2024 年非銀行增 9.4%，是銀行 4.7% 的兩倍，占全球金融資產 51%（256.8 兆美元）。報告網頁寫 51.0% 是當時紀錄的第二高，樣本超過全球 GDP 的 90%。窄口徑當時增 12%，到 76.3 兆美元。<sup><a href="#fn5">5</a><a href="#fn6">6</a></sup></p>
+      <p class="chk">核對：這是當時的公布值。今年附表把 2024 年底修成約 271.674 兆、占比 51.218。不能用 298.1 減 256.8 當作 2025 年的增加。<sup><a href="#fn4">4</a></sup></p>
+    </div>
+    <div class="card cc">
+      <div class="top"><span class="lv lvC">C</span> 新浪財經快訊，頁面標 12.15 17:43</div>
+      <p>標題與首句把 52.5% 寫成影子銀行，創歷史新高。接著說這類機構稱為非銀行金融中介，資產增 9.7%、是銀行的兩倍，規模 298.1 萬億美元，並寫股價上漲、尤其人工智慧相關股票。<sup><a href="#fn11">11</a></sup></p>
+      <p class="chk">核對：9.7%、兩倍、298.1 兆對得上新聞稿。名稱對不上。52.5% 是廣義非銀行，窄口徑是 81.3 兆美元。沒有第二家媒體的對照稿，不寫成「媒體普遍稱影子銀行」。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></p>
+    </div>
+  </div>
+</section>
+
+<section id="s5">
+  <h2 class="sec">台灣不在這次樣本，本地 32.91% 是另一個分母</h2>
+  <p class="take">三件事就這些。台灣不在方法論的司法管轄區表，也不在附表各國列，這是對表的結果，不是報告裡的一句話。保險局表 2 的 2025 年底，保險業占該表「金融機構」32.91%，幾乎全是壽險，不能拿去對 52.5%。全球占比上升的主因是股票估值，銀行資產仍在增加，所以不能讀成台灣的存款搬走。<sup><a href="#fn3">3</a><a href="#fn4">4</a><a href="#fn10">10</a></sup></p>
+
+  <h3 class="subh">不在樣本</h3>
+  <p>本文對過方法論表 0-1 與附表有金額的各國列，沒有台灣。有金額的是 28 個司法管轄區。<span class="rj">研究者推算</span>方法論另寫這次報告不含俄羅斯資料。報告沒有一句「排除台灣」。不要寫成理事會點名台灣。<sup><a href="#fn3">3</a><a href="#fn4">4</a></sup></p>
+
+  <h3 class="subh">保險局表 2：32.91% 的分母不是全球金融資產</h3>
+  <p>可以對照的公開統計，是金管會保險局《保險市場重要指標》114 年 12 月，中華民國 115 年 2 月 28 日出版，也就是 2026-02-28。表 2 單位是新臺幣百萬元，來源註記中央銀行全球資訊網與保險事業發展中心。<sup><a href="#fn10">10</a></sup></p>
+  <div class="card rates share50" role="img" aria-label="保險業占保險局表 2 金融機構資產的比重，2016 到 2025：31.91、33.58、34.10、35.93、36.32、36.07、34.17、33.72、33.34、32.91。滿格是 100%，黃線是 50%。這不是全球非銀行占比">
+    <div class="rr"><div class="nm">2016</div><div class="tr"><i class="add" style="width:31.91%"></i></div><div class="v"><b>31.91%</b></div></div>
+    <div class="rr"><div class="nm">2017</div><div class="tr"><i class="add" style="width:33.58%"></i></div><div class="v"><b>33.58%</b></div></div>
+    <div class="rr"><div class="nm">2018</div><div class="tr"><i class="add" style="width:34.10%"></i></div><div class="v"><b>34.10%</b></div></div>
+    <div class="rr"><div class="nm">2019</div><div class="tr"><i class="add" style="width:35.93%"></i></div><div class="v"><b>35.93%</b></div></div>
+    <div class="rr"><div class="nm">2020</div><div class="tr"><i class="add" style="width:36.32%"></i></div><div class="v"><b>36.32%</b><small>這張表的十年高點</small></div></div>
+    <div class="rr"><div class="nm">2021</div><div class="tr"><i class="add" style="width:36.07%"></i></div><div class="v"><b>36.07%</b></div></div>
+    <div class="rr"><div class="nm">2022</div><div class="tr"><i class="add" style="width:34.17%"></i></div><div class="v"><b>34.17%</b></div></div>
+    <div class="rr"><div class="nm">2023</div><div class="tr"><i class="add" style="width:33.72%"></i></div><div class="v"><b>33.72%</b></div></div>
+    <div class="rr"><div class="nm">2024</div><div class="tr"><i class="add" style="width:33.34%"></i></div><div class="v"><b>33.34%</b></div></div>
+    <div class="rr tw"><div class="nm">2025</div><div class="tr"><i class="add" style="width:32.91%"></i></div><div class="v"><b>32.91%</b><small>壽險 32.41、產險 0.51</small></div></div>
+    <div class="rkey">
+      <span><i style="background:var(--b-add)"></i>保險業占該表「金融機構」</span>
+      <span><i style="background:var(--mid)"></i>黃線＝該表的 50%，不是全球那條 50%</span>
+    </div>
+  </div>
+  <p class="note">條寬＝表上的占比，滿格是這張表的 100%。<span class="rj">研究者推算</span> 2025 年底：金融機構資產總額 116,275,478 百萬元，保險業 38,269,148 百萬元（32.91%），產險 589,436（0.51%），壽險 37,679,712（32.41%）。589,436＋37,679,712＝38,269,148，與保險業合計一致。<span class="rj">研究者推算</span><sup><a href="#fn10">10</a></sup></p>
+  <p>這張表的欄位是金融機構資產總額、保險業、產險、壽險。表上沒有投資基金、證券商、退休基金的金額。分母不是理事會的全球金融資產。32.91% 對 52.5% 是兩個分母，不能相減去做出一個「台灣的銀行占比」。本文不點名台灣的保險公司或投信。<sup><a href="#fn10">10</a></sup></p>
+
+  <h3 class="subh">不能讀成存款搬走，2 月 19 日也不是國內期限</h3>
+  <p>全球占比上升的主因，是股票型基金的估值；銀行資產 2025 年仍增 4.8%。這份報告沒有寫台灣的存款從銀行搬到別處。<sup><a href="#fn2">2</a></sup> 2027-02-19 的意見截止，是對理事會這份主權債槓桿指標諮詢的利害關係人，網頁沒寫時區。材料裡沒有金管會公告的國內適用日。全球監理接下來要補的，是主權債槓桿交易的跨國指標，不是台灣法規已經定案。<sup><a href="#fn8">8</a><a href="#fn9">9</a></sup></p>
+</section>
+
+<section id="s6">
+  <h2 class="sec">會改寫這篇判斷的，是三份還沒到的文件</h2>
+  <p class="take">2027-02-19 若定稿拿掉槓桿或流動性，監理下一步要看的指標就變了。2027 年初的工作計畫若沒有非銀行，監測會做下去這句就要改。2027 年的完整版若補上私募信貸的定義，或把中國結構型融資載具補回，「看不到」的兩塊要改。完整版沒有月日，不寫成某一天。<sup><a href="#fn2">2</a><a href="#fn7">7</a><a href="#fn9">9</a></sup></p>
+  <div class="nx">
+    <div class="nr">
+      <div class="d">2027-02-19</div>
+      <div class="t">主權債槓桿指標的意見截止，經該頁線上表單，沒寫時區。諮詢稿的六項主要指標含槓桿、借款、展期風險、流動性、曝險、潛在損失。若定稿拿掉槓桿或流動性，上面「監理接下來要看這六個數」就要改。只看到意見、還沒有定稿，不要寫成已經採用。<sup><a href="#fn8">8</a><a href="#fn9">9</a></sup></div>
+    </div>
+    <div class="nr">
+      <div class="d u">2027 年初</div>
+      <div class="t">定稿工作計畫。2026-11-17 的新聞稿寫，優先項目包含人工智慧、全球穩定幣與非銀行，定稿於 2027 年初公布，沒有月日。若定稿裡沒有非銀行，這篇「監測會做下去」的說法要改。<sup><a href="#fn7">7</a></sup></div>
+    </div>
+    <div class="nr">
+      <div class="d u">2027 年，沒有月日</div>
+      <div class="t">較完整的監測報告，與儀表板一起；報告舉 2027、2029。若完整版給出私募信貸的共同定義，或把中國結構型融資載具補回，第 1 節與第 3 節「看不到」的兩塊要改。保加利亞從這次起納入歐元區整區，單靠這一件不會改寫 2025 年的 52.5%。<sup><a href="#fn2">2</a><a href="#fn3">3</a></sup></div>
+    </div>
+    <div class="nr">
+      <div class="d u">沒有新日期</div>
+      <div class="t">2025 年 7 月的槓桿建議仍由各會員執行。出現新的執行期限再補，本文不估一個月。另外三件目前都沒有：窄口徑開始納入股票型基金、附表把 52.5% 改掛到 29 國樣本、官方解釋「第七次」的數法。其中任一件出現，第 2 節的對照要改。<sup><a href="#fn7">7</a><a href="#fn8">8</a></sup></div>
+    </div>
+  </div>
+  <div class="miss">
+    <h3>這篇沒涵蓋的</h3>
+    <ul>
+      <li>私募信貸沒有單獨數字。方法論寫，蒐集資料時參加監測的司法管轄區沒有標準定義；報告正文另寫，私募融資（含私募信貸）不是可以單獨辨識的曝險。兩句意思一致，都還沒有一個可以畫進圖的金額。<sup><a href="#fn2">2</a><a href="#fn3">3</a></sup></li>
+      <li>中國結構型融資載具今年沒申報。2004 至 2022 年的中國數據曾出現在 2025 年那次監測。這條時間序列很可能低估。<sup><a href="#fn3">3</a></sup></li>
+      <li>信託公司存放銀行的存款增 118.5%。報告有這句。基期金額在這份底稿抽取裡沒有對上的一列，本文不補一個基期。<sup><a href="#fn2">2</a></sup></li>
+      <li>報告註腳指向國際清算銀行 2026 年 7 月年報。該年報這次沒有拿到，本文只說報告註腳如此寫，不補股價。美國金融穩定監督委員會的非銀行指定指引也沒有拿到，不寫成這次理事會發布的一部分。</li>
+    </ul>
+  </div>
+
+  <div class="related">
+    <h3>相關議題<small>這篇沒展開、值得再追的問題；之後做成解析會在這裡加連結</small></h3>
+    <ol>
+      <li><span class="rq">非銀行各類機構的信用資產與放款，2025年誰增得較快？</span><span class="rw">存量占比看不出今年是放款在增，還是其他信用資產在增。</span></li>
+      <li><span class="rq">銀行對券商、融資公司與避險基金，是借出還是借入？</span><span class="rw">若銀行是貸出方，非銀行變大就不是存款被搬走。</span></li>
+      <li><span class="rq">股票型基金流量為負的地區有哪些，估值各是多少？</span><span class="rw">合計流量為正，不代表主要市場沒有資金流出。</span></li>
+      <li><span class="rq">窄口徑五種經濟功能，2025年的資產各增多少？</span><span class="rw">總額大致持平，不代表每一種功能的增速一樣。</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="sources">
+  <h2 class="sec">來源與核對</h2>
+  <p class="trial"><b>這篇怎麼寫的：</b>金額與占比以 2026-12-15 的新聞稿、簡版報告、方法論和儀表板試算表為準；兩套樣本對不上的地方並列，不取其中一邊。新浪只核對當天一則快訊的標題和一句話。頁面上的差額與相除都標研究者推算。</p>
+  <div class="card srcbar" role="img" aria-label="註腳 11 則：官方原文 10 則、單一媒體 1 則">
+    <div class="track">
+      <i class="a" style="width:90.9%">官方原文 10</i><i class="c" style="width:9.1%">1</i>
+    </div>
+    <div class="keyl">
+      <span><i style="background:var(--ok)"></i>A 當事機關原文：10 則</span>
+      <span><i style="background:var(--mid)"></i>C 單一媒體：1 則</span>
+    </div>
+  </div>
+  <p class="note">寬度＝該等級註腳數÷11×100%。10÷11＝90.9%，1÷11＝9.1%。<span class="rj">研究者推算</span> 這篇沒有 B，也沒有單方說法。</p>
+  <div class="stats">
+    <div class="stat"><b>11</b><span>註腳則數</span></div>
+    <div class="stat"><b>10</b><span>官方原文（A）</span></div>
+    <div class="stat"><b>1</b><span>單一媒體（C）</span></div>
+    <div class="stat"><b>0</b><span>單方說法</span></div>
+  </div>
+  <div class="card fn">
+    <ol>
+      <li id="fn1"><span class="lv lvA">A</span>金融穩定理事會新聞稿，FSB reports rise in nonbank financial intermediation to $298.1 trillion in 2025，2026-12-15，Ref: 20/2026，<a href="https://www.fsb.org/2026/12/fsb-reports-rise-in-nonbank-financial-intermediation-to-298-1-trillion-in-2025/">fsb.org/2026/12/…298-1-trillion-in-2025</a></li>
+      <li id="fn2"><span class="lv lvA">A</span>金融穩定理事會，Global Monitoring Report on Nonbank Financial Intermediation 2026（簡版，P151226-1），2026-12-15，<a href="https://www.fsb.org/uploads/P151226-1.pdf">fsb.org/uploads/P151226-1.pdf</a></li>
+      <li id="fn3"><span class="lv lvA">A</span>金融穩定理事會，方法論說明（P151226-2），2026-12-15，<a href="https://www.fsb.org/uploads/P151226-2.pdf">fsb.org/uploads/P151226-2.pdf</a></li>
+      <li id="fn4"><span class="lv lvA">A</span>金融穩定理事會，2026 年儀表板底稿試算表，<a href="https://www.fsb.org/uploads/2026-Underlying-data-for-dashboard.xlsx">fsb.org/uploads/2026-Underlying-data-for-dashboard.xlsx</a></li>
+      <li id="fn5"><span class="lv lvA">A</span>金融穩定理事會新聞稿，FSB reports continued growth in nonbank financial intermediation in 2024 to $256.8 trillion，2025-12-16，Ref: 25/2025，<a href="https://www.fsb.org/2025/12/fsb-reports-continued-growth-in-nonbank-financial-intermediation-in-2024-to-256-8-trillion/">fsb.org/2025/12/…256-8-trillion</a></li>
+      <li id="fn6"><span class="lv lvA">A</span>金融穩定理事會，2025 年全球非銀行金融中介監測報告網頁，2025-12-16，<a href="https://www.fsb.org/2025/12/global-monitoring-report-on-nonbank-financial-intermediation-2025/">fsb.org/2025/12/global-monitoring-report…2025</a></li>
+      <li id="fn7"><span class="lv lvA">A</span>金融穩定理事會新聞稿，FSB sets out its priorities for 2027，2026-11-17，Ref: 17/2026，<a href="https://www.fsb.org/2026/11/fsb-sets-out-its-priorities-for-2027/">fsb.org/2026/11/fsb-sets-out-its-priorities-for-2027</a></li>
+      <li id="fn8"><span class="lv lvA">A</span>金融穩定理事會新聞稿，主權債市場非銀行槓桿監測指標諮詢，2026-12-14，Ref: 19/2026，<a href="https://www.fsb.org/2026/12/fsb-consults-on-metrics-for-a-common-global-approach-to-monitoring-nonbank-leverage-in-sovereign-bond-markets/">fsb.org/2026/12/fsb-consults-on-metrics…</a></li>
+      <li id="fn9"><span class="lv lvA">A</span>金融穩定理事會，諮詢報告網頁，意見截止 2027-02-19，未寫時區，<a href="https://www.fsb.org/2026/12/nonbank-leveraged-trading-strategies-in-sovereign-bond-markets-metrics-for-financial-stability-monitoring-consultation-report/">fsb.org/2026/12/nonbank-leveraged-trading-strategies…</a></li>
+      <li id="fn10"><span class="lv lvA">A</span>金管會保險局，《保險市場重要指標》114 年 12 月，115 年 2 月 28 日出版，<a href="https://www.ib.gov.tw/uploaddowndoc?file=statistics/202603261513210.pdf&amp;filedisplay=11412.pdf&amp;flag=doc">ib.gov.tw 11412.pdf</a></li>
+      <li id="fn11"><span class="lv lvC">C</span>新浪財經 7x24 快訊，頁面標 12.15 17:43，未寫時區，<a href="https://finance.sina.cn/7x24/2026-12-15/detail-inkefhim2102193.d.html">finance.sina.cn/7x24/2026-12-15/…</a></li>
+    </ol>
+  </div>
+  <p class="foot">官方文件以原文為準。媒體只引標題與一句話。兩套樣本的金額、占比、成長率不能加在一起。這頁是資訊整理，不是投資建議。</p>
+</section>
+
+</div>
+</body>
+</html>
