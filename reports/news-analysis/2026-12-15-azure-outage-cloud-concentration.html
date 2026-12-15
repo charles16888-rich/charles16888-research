@@ -1,0 +1,863 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>Azure 儲存故障 11 小時</title>
+<style>
+:root{
+  --bg:#f5f6f8; --card:#ffffff; --ink:#1b2230; --muted:#5a6577; --line:#dfe3ea; --soft:#eef1f5;
+  --acc:#1a5fd0; --acc-bg:#e1ecfd;
+  --tw:#c2410c; --tw-bg:#fdecdb;
+  --ok:#14804a; --ok-bg:#dcf3e6;
+  --mid:#a86b00; --mid-bg:#fbefd4;
+  --bad:#c0392b; --bad-bg:#fbe3df;
+  --b-net:#1a5fd0; --b-add:#8fb3ef; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#1a5fd0; --s-new:#c2410c;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+    --acc:#86b4ff; --acc-bg:#172a4b;
+    --tw:#ffa06b; --tw-bg:#3e2815;
+    --ok:#4cc586; --ok-bg:#12341f;
+    --mid:#e8ab3c; --mid-bg:#3a2c0c;
+    --bad:#ff7b6e; --bad-bg:#3d1a16;
+    --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+    --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+  --acc:#86b4ff; --acc-bg:#172a4b;
+  --tw:#ffa06b; --tw-bg:#3e2815;
+  --ok:#4cc586; --ok-bg:#12341f;
+  --mid:#e8ab3c; --mid-bg:#3a2c0c;
+  --bad:#ff7b6e; --bad-bg:#3d1a16;
+  --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;overflow-wrap:anywhere}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 64px}
+h1,h2,h3,h4,p{margin:0}
+sup{font-size:.7em;line-height:0}
+sup a{color:var(--acc);text-decoration:none;padding:0 1px}
+sup a + a::before{content:",";color:var(--muted);padding-right:1px}
+.kicker{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.03em}
+h1{font-size:clamp(23px,3.3vw,33px);line-height:1.32;margin-top:4px}
+.trial{margin-top:12px;font-size:14px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
+.trial b{color:var(--ink)}
+.three{margin-top:16px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.three h2{font-size:17px}
+.three ol{margin:8px 0 0;padding-left:1.4em;display:grid;gap:8px;font-size:16px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:14px;align-items:center;font-size:13px;color:var(--muted)}
+.lv{display:inline-flex;align-items:center;font-size:12px;font-weight:700;border-radius:6px;padding:0 7px;line-height:1.7;white-space:nowrap}
+.lvA{color:var(--ok);background:var(--ok-bg)}
+.lvB{color:var(--acc);background:var(--acc-bg)}
+.lvC{color:var(--mid);background:var(--mid-bg)}
+.lvU{color:var(--tw);background:var(--tw-bg)}
+.rj{background:var(--mid-bg);border-radius:4px;padding:0 4px;font-size:.92em;white-space:nowrap}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.toc a{font-size:13.5px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:3px 11px}
+
+section{margin-top:42px}
+h2.sec{font-size:clamp(20px,2.4vw,24px);line-height:1.35}
+.take{margin-top:8px;font-size:16px;max-width:54em}
+.note{margin-top:10px;font-size:13.5px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+
+/* 進度 */
+.ladder{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.ladder li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 10px 12px;font-size:13px;line-height:1.5}
+.ladder li b{display:block;font-size:14.5px;line-height:1.35;margin-bottom:3px}
+.ladder li span{color:var(--muted)}
+.ladder li.done{border-top:5px solid var(--ok)}
+.ladder li.now{border:2px solid var(--tw);border-top-width:5px;background:var(--tw-bg)}
+.ladder li.now::before{content:"現在在這";position:absolute;top:-13px;left:8px;background:var(--tw);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:0 8px;line-height:1.8}
+.ladder li.next{border-top:5px dashed var(--line)}
+
+/* 稅率比較 */
+.rates{margin-top:16px;padding:14px 16px}
+.rr{display:grid;grid-template-columns:92px minmax(0,1fr) 128px;gap:10px;align-items:center;padding:4px 0}
+.rr .nm{font-size:14.5px;font-weight:700;text-align:right}
+.rr.tw .nm{color:var(--tw)}
+.rr .tr{position:relative;height:24px;background:var(--soft);border-radius:6px;overflow:hidden}
+.rr .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.rr .tr i.net{background:var(--b-net)}
+.rr .tr i.add{background:var(--b-add)}
+.rr .tr i.oth{background:var(--b-oth)}
+.rr.tw .tr{outline:2px solid var(--tw);outline-offset:1px}
+.rr .v{font-size:14px;line-height:1.35}
+.rr .v b{font-size:15.5px}
+.rr .v small{display:block;color:var(--muted);font-size:12px}
+.rkey{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13.5px}
+.rkey span{display:inline-flex;align-items:center;gap:6px}
+.rkey i{width:14px;height:12px;border-radius:3px;display:inline-block}
+
+/* 不疊加的算法 */
+.stk{margin-top:16px;padding:14px 16px;display:grid;gap:10px}
+.sr{display:grid;grid-template-columns:150px minmax(0,1fr) 58px;gap:10px;align-items:center}
+.sr .nm{font-size:14px;line-height:1.4;font-weight:700}
+.sr .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.sr .bar{display:flex;height:30px;border-radius:6px;overflow:hidden;background:var(--soft)}
+.sr .bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;min-width:0}
+.sr .bar .mfn{background:var(--s-mfn)}
+.sr .bar .old{background:var(--s-old)}
+.sr .bar .new{background:var(--s-new)}
+.sr .tot{font-size:18px;font-weight:800;text-align:right}
+
+/* 時間線 */
+.tl{list-style:none;margin:16px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:131px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl li{position:relative;display:grid;grid-template-columns:118px minmax(0,1fr);gap:28px;padding:6px 0}
+.tl li::before{content:"";position:absolute;left:126px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--muted)}
+.tl li.us::before{border-color:var(--acc);background:var(--acc)}
+.tl li.tw::before{border-color:var(--tw);background:var(--tw)}
+.tl li.fut::before{border-style:dashed;background:var(--card)}
+.tl li.big::before{width:16px;height:16px;left:124px;top:12px;border-color:var(--tw);background:var(--tw);box-shadow:0 0 0 4px var(--tw-bg)}
+.tl .d{font-size:14px;font-weight:700;text-align:right;line-height:1.5;padding-top:4px}
+.tl .d small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.tl .e{font-size:15px;line-height:1.6;padding-top:3px}
+.tl .e .lv{margin-left:6px;vertical-align:1px}
+
+/* 豁免三欄 */
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.gc{padding:14px 16px;border-top:5px solid var(--c)}
+.gc h3{font-size:16px;color:var(--c);line-height:1.4}
+.gc p.sub{font-size:13px;color:var(--muted);margin-top:2px}
+.gc ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.gc li{font-size:14px;line-height:1.55;padding-left:12px;border-left:3px solid var(--line)}
+.gc li small{color:var(--muted)}
+.gok{--c:var(--ok)} .g232{--c:var(--acc)} .gno{--c:var(--bad)}
+.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.cnt div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.cnt b{display:block;font-size:22px;line-height:1.2}
+.cnt span{font-size:13px;color:var(--muted)}
+
+/* 標題對原文 */
+.vs{display:grid;gap:10px;margin-top:16px}
+.vr{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+.vr .h{background:var(--soft);padding:12px 14px;font-size:15px;font-weight:700;line-height:1.5}
+.vr .h small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.vr .o{padding:12px 16px;font-size:14.5px;line-height:1.65}
+.vr .o small{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+.vr .o q{font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;color:var(--muted);quotes:"“" "”"}
+
+/* 官方說法 */
+.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.cc{padding:12px 16px}
+.cc .top{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.cc p{font-size:14.5px;line-height:1.65}
+.cc p.chk{font-size:13px;color:var(--muted);margin-top:6px}
+
+/* 接下來 */
+.nx{display:grid;gap:8px;margin-top:16px}
+.nr{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.nr .d{font-weight:700;font-size:14.5px}
+.nr .d.u{color:var(--muted)}
+.nr .t{font-size:14.5px;line-height:1.6}
+.miss{margin-top:16px;background:var(--soft);border:1px dashed var(--muted);border-radius:12px;padding:12px 16px}
+.miss h3{font-size:15.5px}
+.miss ul{margin:6px 0 0;padding-left:1.2em;font-size:14.5px;display:grid;gap:4px}
+
+/* 來源 */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.stat b{display:block;font-size:clamp(19px,5vw,23px);line-height:1.25;white-space:nowrap}
+.stat span{display:block;font-size:13px;color:var(--muted)}
+.fn{margin-top:16px;padding:12px 16px}
+.fn ol{margin:0;padding-left:1.8em;display:grid;gap:7px;font-size:13.5px;line-height:1.6}
+.fn li .lv{margin-right:4px}
+.fn a{color:var(--acc);word-break:break-all}
+.foot{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.7}
+
+/* 新增：先搞懂背景與 17 項產品舉例 */
+.subh{margin-top:22px;font-size:16.5px;line-height:1.4}
+.bg-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.bgc{padding:14px 16px;display:grid;gap:8px;align-content:start}
+.bgc h3{font-size:16px;line-height:1.4}
+.bgc p{font-size:14.5px;line-height:1.65}
+.bgc ul{margin:0;padding-left:1.2em;display:grid;gap:5px;font-size:14px;line-height:1.55}
+.myth{margin-top:14px;background:var(--tw-bg);border:1px solid var(--tw);border-radius:12px;padding:12px 16px;font-size:14.5px;line-height:1.65}
+.myth h3{font-size:15.5px;color:var(--tw);margin-bottom:4px}
+.myth ul{margin:4px 0 0;padding-left:1.25em;display:grid;gap:5px}
+
+.tbl-wrap{margin-top:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.ctbl,.ptbl{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.55}
+.ctbl{min-width:540px}
+.ptbl{min-width:760px}
+.ctbl th,.ctbl td,.ptbl th,.ptbl td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ctbl thead th,.ptbl thead th{background:var(--soft);font-size:13px;font-weight:700;white-space:nowrap}
+.ctbl tbody tr:last-child td,.ptbl tbody tr:last-child td{border-bottom:none}
+.ptbl th.num,.ptbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ptbl td.num b{font-size:14.5px}
+.ptbl tr.grp td{background:var(--soft);font-weight:700;font-size:13.5px;color:var(--ink);padding:7px 11px}
+.ptbl .code{display:block;font-size:12px;color:var(--muted);font-family:Consolas,"Cascadia Mono",monospace}
+.ptbl .subv{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
+.ptbl .hi{color:var(--tw)}
+.ptbl .ok{color:var(--ok)}
+.ptbl .bad{color:var(--bad)}
+
+.chain{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.chain li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;box-shadow:var(--shadow)}
+.chain li .step{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.chain li .num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;flex-shrink:0}
+.chain li.now-step{border:2px solid var(--tw);background:var(--tw-bg)}
+.chain li.now-step .num{background:var(--tw)}
+.chain li b{display:block;font-size:15px;line-height:1.4;margin-bottom:4px}
+.chain li .src{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:12px;color:var(--muted)}
+
+.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.gloss div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.6}
+.gloss b{display:block;font-size:14.5px;margin-bottom:2px}
+
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.fc{padding:12px 14px;border-top:4px solid var(--c)}
+.fc h3{font-size:15px;color:var(--c);line-height:1.35}
+.fc p{font-size:13.5px;line-height:1.6;margin-top:5px}
+.fc .eq{margin-top:6px;background:var(--soft);border-radius:8px;padding:6px 9px;font-size:13px;font-weight:700}
+.f-now{--c:var(--s-old)} .f-prop{--c:var(--tw)} .f-alt{--c:var(--bad)}
+
+.assume{margin-top:14px;background:var(--mid-bg);border:1px dashed var(--mid);border-radius:12px;padding:11px 15px;font-size:14px;line-height:1.65}
+.assume b{color:var(--ink)}
+
+.pchart{margin-top:16px;padding:14px 16px;display:grid;gap:14px}
+.pr{display:grid;grid-template-columns:168px minmax(0,1fr);gap:12px;align-items:center}
+.pr .pn{font-size:14px;font-weight:700;line-height:1.4}
+.pr .pn small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.pr .bars{display:grid;gap:5px}
+.pr .br{display:grid;grid-template-columns:56px minmax(0,1fr) 48px;gap:8px;align-items:center;font-size:12.5px}
+.pr .br .lb{color:var(--muted);text-align:right;white-space:nowrap}
+.pr .br .tr{height:16px;background:var(--soft);border-radius:5px;overflow:hidden;position:relative}
+.pr .br .tr i{display:block;height:100%;border-radius:5px}
+.pr .br .tr i.c-now{background:var(--s-old)}
+.pr .br .tr i.c-prop{background:var(--s-new)}
+.pr .br .tr i.c-alt{background:var(--bad)}
+.pr .br .tr i.c-zero{background:var(--ok);min-width:4px}
+.pr .br .val{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll-hint{font-size:12.5px;color:var(--muted);margin-top:12px}
+
+@media (max-width:900px){
+  .ladder{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}
+  .g3,.cnt,.bg-cards,.chain,.f3{grid-template-columns:minmax(0,1fr)}
+  .cl,.gloss{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .ladder{grid-template-columns:minmax(0,1fr);row-gap:14px}
+  .ladder li.now{margin-top:6px}
+  .rr{grid-template-columns:64px minmax(0,1fr) 96px;gap:8px}
+  .rr .nm{font-size:13.5px}
+  .rr .v{font-size:13px}
+  .sr{grid-template-columns:minmax(0,1fr) 52px;row-gap:4px}
+  .sr .nm{grid-column:1 / -1}
+  .pr{grid-template-columns:minmax(0,1fr);gap:6px}
+  .pr .br{grid-template-columns:50px minmax(0,1fr) 46px;gap:6px}
+  .tl::before{left:7px}
+  .tl li{grid-template-columns:minmax(0,1fr);gap:2px;padding:6px 0 6px 28px}
+  .tl li::before{left:2px}
+  .tl li.big::before{left:0}
+  .tl .d{text-align:left}
+  .vr{grid-template-columns:minmax(0,1fr)}
+  .nr{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+/* ===== 共用追加樣式（301 那篇沒有、之後每篇都用）。init_template.py 會把這個檔併進 template\head.html ===== */
+
+/* 長引文自己一行 */
+.qline{display:block;margin-top:6px;font-family:Consolas,"Cascadia Mono",monospace;font-size:12.5px;line-height:1.6;color:var(--muted);quotes:"\201c" "\201d"}
+
+/* --- v2 結構：首屏四問、跳轉按鈕、收合的來源等級／名詞速查／原文 --- */
+.four{margin-top:14px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.four h2{font-size:17px}
+.four dl{margin:8px 0 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 12px}
+.four dt{font-size:13.5px;font-weight:800;color:var(--acc);padding-top:1px}
+.four dd{margin:0;font-size:15.5px;line-height:1.65}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.jump a{flex:1 1 220px;display:block;text-decoration:none;font-size:14.5px;font-weight:700;color:var(--acc);background:var(--acc-bg);border:1px solid var(--acc);border-radius:10px;padding:9px 12px}
+.legend-pop,.gloss-pop{margin-top:12px;font-size:13.5px}
+.legend-pop summary,.gloss-pop summary{cursor:pointer;color:var(--acc);font-weight:700}
+.legend-pop>div,.legend-pop>ul,.gloss-pop>dl{margin:8px 0 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.legend-pop>div,.legend-pop>ul{display:grid;gap:6px;list-style:none}
+.gloss-pop dl{display:grid;gap:6px}
+.gloss-pop dt{font-weight:700}
+.gloss-pop dd{margin:0 0 4px;color:var(--muted)}
+.oq{margin:6px 0 2px;font-size:13px}
+.oq summary{cursor:pointer;color:var(--muted);font-weight:600}
+.oq q{display:block;margin-top:6px;padding:8px 12px;background:var(--soft);border-left:3px solid var(--acc);border-radius:6px;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.6;color:var(--ink);quotes:"\201c" "\201d"}
+
+/* --- v3 圖像元件（2026-12-01）。顏色語意固定：綠＝准或已確認、黃＝附條件或延後、紅＝駁回或沒准、灰＝不在權限或媒體說法、藍＝中性數字 --- */
+
+/* 1 首屏：三個大數字＋進度條 */
+.hero3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.hero3 div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow)}
+.hero3 b{display:block;font-size:clamp(19px,5.6vw,28px);line-height:1.2}
+.hero3 span{display:block;font-size:12.5px;color:var(--muted);line-height:1.45}
+.hero3 .ok b{color:var(--ok)} .hero3 .mid b{color:var(--mid)} .hero3 .bad b{color:var(--bad)} .hero3 .num b{color:var(--acc)}
+.steps{display:flex;gap:4px;margin:10px 0 0;padding:0;list-style:none}
+.steps li{flex:1 1 0;min-width:0;font-size:11.5px;line-height:1.35;text-align:center;padding:6px 3px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.steps li b{display:block;font-size:12.5px}
+.steps li.done{background:var(--ok-bg);color:var(--ok)}
+.steps li.now{background:var(--tw);color:var(--card)}
+
+/* 2 範圍帶：把一段範圍（高度、金額、稅率區間）照比例切成幾段 */
+.band{margin-top:14px;padding:16px 16px 14px}
+.band .rowlab{font-size:13px;font-weight:700;margin:10px 0 4px}
+.band .rowlab:first-child{margin-top:0}
+.band .track{position:relative;display:flex;height:30px;border-radius:7px;overflow:hidden;background:var(--soft)}
+.band .seg{height:100%}
+.seg.ok{background:var(--ok)} .seg.mid{background:var(--mid)} .seg.bad{background:var(--bad)} .seg.ask{background:var(--b-add)} .seg.num{background:var(--b-net)}
+.seg.no{background:repeating-linear-gradient(45deg,var(--b-oth) 0 6px,transparent 6px 12px)}
+.band .ticks{position:relative;height:34px;font-size:11.5px;color:var(--muted)}
+.band .ticks span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
+.band .ticks span.low{top:17px}
+.band .ticks span:first-child{transform:none}
+.band .ticks span:last-child{transform:translateX(-100%)}
+.keyl{display:grid;gap:5px;margin-top:10px;font-size:13.5px}
+.keyl span{display:flex;gap:8px;align-items:baseline}
+.keyl i{flex:0 0 14px;height:12px;border-radius:3px;display:inline-block;transform:translateY(1px)}
+
+/* 3 單位圖：一格代表固定數量，量級差很多時用（橫條會細到看不見） */
+.units{margin-top:14px;padding:14px 16px;display:grid;gap:12px}
+.urow{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:start}
+.urow .nm{font-size:13.5px;font-weight:700;line-height:1.4}
+.urow .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:2px;max-width:560px}
+.cells i{aspect-ratio:1;border-radius:2px;background:var(--b-net)}
+.cells.plan i{background:var(--b-add)}
+.cells.real i{background:var(--b-oth)}
+.cells i.half{background:linear-gradient(90deg,var(--b-net) 50%,var(--soft) 50%)}
+.cells.plan i.half{background:linear-gradient(90deg,var(--b-add) 50%,var(--soft) 50%)}
+.cells.real i.half{background:linear-gradient(90deg,var(--b-oth) 50%,var(--soft) 50%)}
+
+/* 4 階梯圖＋時間尺：幾個期限各要做到多少、彼此隔多久 */
+.ms{margin-top:14px;padding:16px}
+.ms .bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;align-items:end;height:150px;border-bottom:2px solid var(--line)}
+.ms .bars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.ms .bars b{font-size:14px;margin-bottom:3px}
+.ms .bars i{display:block;background:var(--b-net);border-radius:6px 6px 0 0;min-height:4px}
+.ms .lab{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;text-align:center;font-size:12.5px;margin-top:6px}
+.ms .lab small{display:block;color:var(--muted);font-size:11.5px}
+.ruler{display:flex;margin-top:14px;font-size:11.5px;color:var(--muted);text-align:center}
+.ruler span{border-top:4px solid var(--b-add);padding-top:4px;min-width:0}
+.ruler span.wait{border-top-color:var(--mid)}
+
+/* 5 裁決列：一列一個爭點，中間的色塊是結果 */
+.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)} .chip.mid{background:var(--mid-bg);color:var(--mid)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)} .chip.out{background:var(--soft);color:var(--muted)}
+.rul{display:grid;gap:8px;margin-top:14px}
+.rul .r{display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(0,1.6fr);gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.rul .r .chip{justify-self:start}
+.rul .issue{font-size:14.5px;font-weight:700;line-height:1.4}
+.rul .issue small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.rul .why{font-size:13.5px;line-height:1.5;color:var(--muted)}
+
+/* 6 來源強度條：這篇有多少靠官方原文 */
+.srcbar{margin-top:14px;padding:14px 16px}
+.srcbar .track{display:flex;height:26px;border-radius:7px;overflow:hidden}
+.srcbar .track i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:var(--card);min-width:0;white-space:nowrap;overflow:hidden}
+.srcbar .track i.a{background:var(--ok)} .srcbar .track i.b{background:var(--acc)} .srcbar .track i.u{background:var(--tw)} .srcbar .track i.c{background:var(--mid)}
+
+@media (max-width:640px){
+  .four dl{grid-template-columns:minmax(0,1fr);gap:2px}
+  .four dd{margin-bottom:8px}
+  .hero3{grid-template-columns:minmax(0,1fr)}
+  .hero3 div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center}
+  .hero3 b{font-size:20px;line-height:1.25}
+  .steps li{font-size:10.5px}
+  .steps li b{font-size:11.5px}
+  .urow{grid-template-columns:minmax(0,1fr);gap:4px}
+  .rul .r{grid-template-columns:minmax(0,1fr);gap:4px}
+}
+
+/* 相關議題（2026-12-06）：文末延伸問題，像 Perplexity；related.md 由 assemble_page.py 放進第 6 節最後 */
+.related{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 4px;box-shadow:var(--shadow)}
+.related h3{font-size:15.5px;margin:0}
+.related h3 small{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:2px}
+.related ol{list-style:none;margin:8px 0 0;padding:0}
+.related li{position:relative;border-top:1px solid var(--line);padding:9px 56px 9px 0}
+.related li::after{content:"\5F85\89E3\6790";position:absolute;right:0;top:11px;font-size:11.5px;line-height:1.4;padding:1px 6px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.related li.done::after{content:"\2192";background:none;font-size:16px;top:8px;font-weight:700;color:var(--tw)}
+.related .rq{display:block;font-weight:600;line-height:1.5}
+.related .rw{display:block;font-size:13px;line-height:1.5;color:var(--muted);margin-top:2px}
+.related li.done a{display:block;color:inherit;text-decoration:none}
+.related li.done .rq{color:var(--tw)}
+/* 本篇追加 */
+/* 本篇沒有新增樣式：全部使用現有元件（.hero3、.steps、.rates、.units、.band、.rul、.vs、.cl、.g3、.tl、.ctbl、.nx、.miss、.srcbar）。 */
+.backlink{margin:0 0 8px;font-size:14px}.backlink a{color:var(--acc);text-decoration:none}.backlink a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="backlink"><a href="../../category.html?cat=news-analysis">← 新聞解析</a></p>
+  <p class="kicker">新聞解析｜資料截至 2026-12-15 09:48（台灣時間）</p>
+  <h1>Azure 儲存故障 11 小時：官方證實的範圍比「全球當機」窄，有背書的外溢只有三類，監理機關還沒出手</h1>
+
+  <div class="hero3" role="img" aria-label="三個重點：微軟官方事件窗口 11 小時 10 分，UTC 12/13 17:20 到 12/14 04:30，研究者推算；初步事後檢討時限 12/17，台灣 12:30、04:30 UTC，完全緩解後 72 小時推算，還沒出；歐盟 DORA 關鍵 ICT 第三方名單 19 家，2025-11-18 公布，含微軟愛爾蘭法人">
+    <div class="num"><b>11 小時 10 分</b><span>12/13 17:20～12/14 04:30（UTC）<br>整段事件窗口，推算</span></div>
+    <div class="mid"><b>12/17</b><span>台灣 12:30（04:30 UTC）前<br>完全緩解＋72 小時，推算；還沒出</span></div>
+    <div class="num"><b>19 家</b><span>歐盟 DORA 關鍵第三方，2025-11-18 名單<br>家數，含微軟愛爾蘭法人</span></div>
+  </div>
+  <ol class="steps" aria-label="儲存事故進度，台灣時間：影響開始 12/14 01:20（UTC 12/13 17:20）；暫停部署 03:20（19:20 UTC）；驗證修復 04:11（20:11 UTC）；並行復原 07:46（23:46 UTC），08:28 達 97.8%；完全緩解 12:30（04:30 UTC）；初步報告 12/17 12:30 前，現在在這一步，還沒出">
+    <li class="done"><b>影響開始</b>12/14 01:20<br>（17:20 UTC）</li>
+    <li class="done"><b>暫停部署</b>03:20<br>（19:20 UTC）</li>
+    <li class="done"><b>驗證修復</b>04:11<br>（20:11 UTC）</li>
+    <li class="done"><b>並行復原</b>07:46（23:46 UTC）<br>08:28 達 97.8%</li>
+    <li class="done"><b>完全緩解</b>12:30<br>（04:30 UTC）</li>
+    <li class="now"><b>初步報告</b>12/17 12:30 前<br>還沒出</li>
+  </ol>
+
+  <div class="four">
+    <h2>先看結論</h2>
+    <dl>
+      <dt>之前已經知道的</dt>
+      <dd>雲端集中風險早有制度在管：歐盟 DORA 2025-11-18 的名單 19 家、英國 2026-07-13 生效的 4 家，都把微軟愛爾蘭法人列為金融業的關鍵第三方；歐盟 12/08 又依競爭法把 Azure 與 AWS 指定為雲端守門人。<sup><a href="#fn26">26</a><a href="#fn27">27</a><a href="#fn28">28</a></sup></dd>
+      <dt>這次新增的</dt>
+      <dd>微軟官方只證實台灣 12/14 01:20～12:30「多個區域的一部分儲存叢集」失效，沒有區域名單，不是標題寫的全球當機。有官方或政府背書的外溢只有三類：Microsoft 365、靛藍航空（取消 287 班）、第三方資料平台（只有一家媒體轉述）；ASX、ANZ、日本郵便、Meta 四項查不到連結。<sup><a href="#fn1">1</a><a href="#fn4">4</a><a href="#fn6">6</a><a href="#fn13">13</a></sup></dd>
+      <dt>還沒定的</dt>
+      <dd>觸發記憶體損毀的「確切變更」、受影響區域與客戶數，微軟都還沒公布。歐盟、英國的監理機關在事故後沒查到任何表態；印度只有部長口頭說「可能本週內」召集業者。<sup><a href="#fn1">1</a><a href="#fn11">11</a></sup></dd>
+      <dt>下一個驗證點</dt>
+      <dd>台灣 12/17 12:30（04:30 UTC）前後的初步事後檢討（PIR）：看有沒有寫出確切變更、部署為什麼沒被擋下、區域與客戶規模。<sup><a href="#fn1">1</a></sup></dd>
+    </dl>
+  </div>
+
+  <nav class="jump">
+    <a href="#s1">看官方寫了什麼、標題差在哪 ↓</a>
+    <a href="#s2">靛藍、ASX、Meta 真的是 Azure 造成的嗎 ↓</a>
+    <a href="#s5">歐盟、英國、台灣有沒有人管 ↓</a>
+  </nav>
+  <nav class="toc">
+    <a href="#s1">官方寫了什麼</a><a href="#s2">外溢逐項核對</a><a href="#s3">同日另一起</a><a href="#s4">集中風險多大</a><a href="#s5">制度與台灣</a><a href="#s6">接下來看什麼</a><a href="#sources">來源與核對</a>
+  </nav>
+  <details class="legend-pop">
+    <summary>ⓘ 來源等級說明</summary>
+    <div>
+      <span><span class="lv lvA">A</span> 當事機關或公司的原文（微軟狀態頁、法規、官方公告）</span>
+      <span><span class="lv lvB">B</span> 官方原文經第三方轉貼，或兩個以上獨立來源一致</span>
+      <span><span class="lv lvC">C</span> 單一媒體，或多家媒體轉述同一份聲明（印度官方、靛藍、Meta、微軟發言人的說法都在這級）</span>
+      <span><span class="lv lvU">單方說法</span> 當事人自己的主張或預測</span>
+      <span><span class="rj">研究者推算</span> 本文依官方時間點或數字自行換算，算式另附</span>
+    </div>
+  </details>
+</header>
+
+<section id="s1">
+  <h2 class="sec">官方只證實「多個區域的一部分儲存叢集」失效 11 小時 10 分，原因只查到一半</h2>
+  <p class="take">微軟 Azure 狀態歷史頁（追蹤編號 YG6T-SK8）寫的是：台灣 12/14 01:20 到 12:30（UTC 12/13 17:20～12/14 04:30），多個 Azure 區域裡「一部分」儲存基礎設施失效，依賴它的虛擬機與資料庫服務一起受影響。這是整起事件的窗口，官方明說不代表每位客戶都斷了這麼久；受影響區域名單與客戶數沒有公布。<sup><a href="#fn1">1</a></sup></p>
+  <details class="oq"><summary>原文：Azure 狀態歷史頁 YG6T-SK8，「What happened?」第 1 段</summary><q>Between approximately 17:20 UTC on 13 December and 04:30 UTC on 14 December 2026, a subset of Azure Storage infrastructure across multiple Azure regions experienced failures that resulted in some storage resources becoming unavailable.</q></details>
+  <details class="oq"><summary>原文：同頁，頁末關於影響時間的說明</summary><q>The impact times above represent the full incident duration and are not specific to any individual customer.</q></details>
+
+  <h3 class="subh">11 小時 10 分怎麼走完：最後 2.2% 的節點拖了約 4 小時</h3>
+  <div class="card rates" role="img" aria-label="儲存事故五個階段的分鐘數，研究者推算：辨識原因 115 分；暫停部署與驗證復原程序 56 分；手動復原 215 分；並行復原 42 分；最後 2.2% 收尾 242 分；合計 670 分，即 11 小時 10 分">
+    <div class="rr"><div class="nm">辨識原因</div><div class="tr"><i class="net" style="width:47.5%"></i></div><div class="v"><b>115 分</b><small>台灣 01:20→03:15</small></div></div>
+    <div class="rr"><div class="nm">暫停與驗證</div><div class="tr"><i class="net" style="width:23.1%"></i></div><div class="v"><b>56 分</b><small>03:15→04:11</small></div></div>
+    <div class="rr"><div class="nm">手動復原</div><div class="tr"><i class="net" style="width:88.8%"></i></div><div class="v"><b>215 分</b><small>04:11→07:46</small></div></div>
+    <div class="rr"><div class="nm">並行復原</div><div class="tr"><i class="net" style="width:17.4%"></i></div><div class="v"><b>42 分</b><small>07:46→08:28</small></div></div>
+    <div class="rr tw"><div class="nm">最後 2.2%</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>242 分</b><small>08:28→12:30</small></div></div>
+  </div>
+  <p class="note">每一段＝相鄰兩個官方時間點相減（台灣時間；對應 UTC 依序是 12/13 17:20、19:15、20:11、23:46、12/14 00:28、04:30）。115＋56＋215＋42＋242＝670 分＝11 小時 10 分。橫條長度＝分鐘數÷242。<span class="rj">研究者推算</span> 第二段裡有一步：台灣 03:20（19:20 UTC）暫停標準部署系統的部署，官方說之後新的伺服器故障速率趨穩。手動階段拖長，官方的說法是復原工具與權限的初期障礙延後了自動化，這段期間只緩解了 7% 的受影響儲存規模單位。<sup><a href="#fn1">1</a></sup></p>
+  <details class="oq"><summary>原文：同頁「How did we respond?」20:11 UTC 那一條</summary><q>Initial challenges with recovery tooling and permissions delayed broader automation, while we continued restoring affected infrastructure manually.</q></details>
+
+  <div class="card units" role="img" aria-label="一格代表受影響儲存節點的 1%：台灣 12/14 08:28（00:28 UTC）已自動復原約 97.8%，約 97.8 格；剩下約 2.2%，2.2 格，拖到 12:30（04:30 UTC）才處理完，研究者推算約 4 小時 2 分">
+    <div class="urow"><div class="nm">08:28 已復原<small>約 97.8%｜約 97.8 格｜官方數字</small></div><div class="cells" data-n="97.8"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="half"></i></div></div>
+    <div class="urow"><div class="nm">剩下的節點<small>約 2.2%｜2.2 格｜拖到 12:30</small></div><div class="cells" data-n="2.2"><i></i><i></i></div></div>
+  </div>
+  <p class="note">一格＝受影響儲存節點的 1%。97.8% 是官方數字；2.2%＝100%－97.8%，最後這段約 4 小時 2 分（12:30－08:28）。<span class="rj">研究者推算</span> 官方沒有公布節點總數，所以只能畫比例、不能畫台數。手動階段那個「7%」的單位是儲存規模單位（storage scale units），和這裡的「節點」不同，不能相加。<sup><a href="#fn1">1</a></sup></p>
+  <details class="oq"><summary>原文：同頁「How did we respond?」00:28 UTC 那一條</summary><q>00:28 UTC on 14 December 2026 – We had restored approximately 97.8% of the affected storage nodes through automated recovery.</q></details>
+
+  <h3 class="subh">官方寫了的、只寫到初步的、沒寫的</h3>
+  <div class="g3">
+    <div class="card gc gok">
+      <h3>官方寫了</h3>
+      <p class="sub">Azure 狀態歷史頁，YG6T-SK8</p>
+      <ul>
+        <li>窗口約 17:20 到 04:30 UTC <small>（台灣 12/14 01:20～12:30）</small></li>
+        <li>範圍是多個區域裡「一部分」儲存叢集，不是那些區域的全部儲存</li>
+        <li>下游的虛擬機與資料庫服務一起受影響</li>
+        <li>故障元件是管理儲存底層伺服器的 Host Agent（RDAgent），它異常終止或無法啟動</li>
+        <li>agent 內有記憶體損毀跡象，「促成」了這些故障</li>
+        <li>暫停標準部署系統的部署後，新故障速率趨穩</li>
+      </ul>
+    </div>
+    <div class="card gc g232">
+      <h3>寫了，但只到初步</h3>
+      <p class="sub">都是初步說明的用語</p>
+      <ul>
+        <li>早期調查「沒有發現證據」顯示是資安事件 <small>（階段性說法，不是結案）</small></li>
+        <li>已停止「與觸發這些故障相關的活動」 <small>（沒說是什麼活動）</small></li>
+        <li>初步事後檢討在完全緩解後 72 小時內 <small>（約台灣 12/17 12:30，推算）</small></li>
+        <li>最終事後檢討會寫進一步分析與預防措施 <small>（沒有日期）</small></li>
+      </ul>
+    </div>
+    <div class="card gc gno">
+      <h3>官方沒寫</h3>
+      <p class="sub">截至台灣 12/15 09:40 重新讀取</p>
+      <ul>
+        <li>受影響區域的名單與數量</li>
+        <li>受影響客戶數</li>
+        <li>造成記憶體損毀的「確切變更」與機制 <small>（仍在調查）</small></li>
+        <li>媒體引用的「近期軟體或設定變更」字樣 <small>（現行頁面沒有）</small></li>
+        <li>初步事後檢討本身 <small>（還沒出；同時 Azure 目前狀態頁沒有使用中事件）</small></li>
+      </ul>
+    </div>
+  </div>
+  <p class="note">三欄內容逐項來自同一頁官方說明；「沒寫」一欄是本文比對台灣 12/15 00:26 與 09:40 兩次讀取的結果。<sup><a href="#fn1">1</a><a href="#fn3">3</a></sup></p>
+  <details class="oq"><summary>原文：同頁「What happened?」第 2 段（範圍）</summary><q>The incident affected a subset of storage clusters within impacted regions, rather than all Azure Storage resources in those regions.</q></details>
+  <details class="oq"><summary>原文：同頁「What we know so far?」第 1 段（故障元件）</summary><q>We identified failures involving the Host Agent (RDAgent), a software component responsible for managing the underlying servers supporting Azure Storage.</q></details>
+  <details class="oq"><summary>原文：同頁「What we know so far?」第 2 段（記憶體損毀與仍在調查）</summary><q>Our investigation later identified indications of memory corruption within the agent, which contributed to the observed failures. … However, our investigation into the precise change and underlying mechanism responsible for the memory corruption remains ongoing.</q></details>
+  <details class="oq"><summary>原文：同頁「What we know so far?」第 1 段（資安）</summary><q>During the early stages of our investigation, we found no evidence that this incident was caused by a cybersecurity event.</q></details>
+  <details class="oq"><summary>原文：同頁「What happens next?」第 1 段（事後檢討）</summary><q>A preliminary Post-Incident Review (PIR) will be shared within 72 hours of full mitigation, outlining the incident timeline, impact, mitigation actions, and initial findings.</q></details>
+
+  <h3 class="subh">標題與原文差在哪</h3>
+  <div class="vs">
+    <div class="vr"><div class="h">「微軟雲服務全球多地故障」「六大洲」「30 多或 37 個區域」<small>中文媒體標題、beinsure；區域數來自追蹤網站</small></div><div class="o"><small>官方原文</small>寫的是多個區域裡「一部分儲存叢集」，不是那些區域的全部儲存；沒有列出區域名單或數量。<br><q>a subset of storage clusters within impacted regions</q><sup><a href="#fn1">1</a></sup><br><b>落差：</b>「全球」與區域數是媒體或追蹤網站自己統計的，explainx 也寫這些數字彼此不同、它沒有核實。<sup><a href="#fn22">22</a><a href="#fn23">23</a><a href="#fn24">24</a></sup></div></div>
+    <div class="vr"><div class="h">「預計全面恢復至少需 3 小時」<small>中文媒體，12/14 早上</small></div><div class="o"><small>官方原文</small>完全緩解在 04:30 UTC（台灣 12:30），整段窗口研究者推算 11 小時 10 分。<sup><a href="#fn1">1</a></sup><br><b>落差：</b>「至少 3 小時」是微軟在台灣 12/14 清晨 06:23～06:37（22:23～22:37 UTC）前後給的初步估計，媒體轉述時就註明不是確認的恢復時間。<sup><a href="#fn22">22</a><a href="#fn23">23</a><a href="#fn24">24</a></sup>「至少 3 小時」「超過 8 小時」「11 小時 10 分」是三種不同口徑，不能拿來互比。</div></div>
+    <div class="vr"><div class="h">「故障超八小時」<small>中文媒體，12/14 10:28 報導</small></div><div class="o"><small>官方原文</small>完全緩解是 04:30 UTC，也就是台灣 12:30。<sup><a href="#fn1">1</a></sup><br><b>落差：</b>報導發出時離緩解還有約 2 小時，「超過 8 小時」是中途的累計，不是整段長度。<sup><a href="#fn24">24</a></sup></div></div>
+    <div class="vr"><div class="h">「疑與軟體變更有關」<small>CNBC、GeekWire 轉述微軟初步調查</small></div><div class="o"><small>官方原文</small>現行文字只寫 agent 內有記憶體損毀跡象、已停止觸發故障的相關活動，確切變更與機制仍在調查。<br><q>We stopped the activity associated with triggering these failures.</q><sup><a href="#fn1">1</a></sup><br><b>落差：</b>現行官方頁面沒有「近期軟體或設定變更」字樣；兩家媒體說是依據微軟的初步調查，較早版本的頁面有沒有這句，本文找不到可核對的版本。<sup><a href="#fn20">20</a><a href="#fn21">21</a></sup></div></div>
+    <div class="vr"><div class="h">「微軟：不是網路攻擊，客戶資料不會遺失」<small>微軟發言人聲明，媒體轉述</small></div><div class="o"><small>官方原文</small>狀態頁的用語是早期調查 <q>found no evidence</q>，是階段性說法、不是結案結論。<sup><a href="#fn1">1</a></sup>「客戶資料沒有遺失風險」只見於發言人聲明的媒體轉述，聲明原文本文沒找到。<sup><a href="#fn6">6</a></sup><br><b>落差：</b>同一天台灣 06:37（22:37 UTC）的狀態更新（Network World 轉述）另外提醒使用地理備援儲存的客戶：次要區域也受影響，「非計畫性容錯移轉」可能遺失資料，因為跨區複寫是非同步。<sup><a href="#fn13">13</a></sup>一句是發言人對事故的整體說法，一句是對客戶自行切換的操作警告，層次不同：兩句不矛盾，但也不能讀成「資料絕對安全」。</div></div>
+    <div class="vr"><div class="h">「靛藍航空受 Azure 影響」<small>多數標題</small></div><div class="o"><small>當事人說法</small>靛藍自己只說「全球 Microsoft 服務中斷」、正與「訂位系統供應商」處理，沒有寫 Azure；點名 Azure 的是印度民航部與部長。<sup><a href="#fn8">8</a><a href="#fn9">9</a><a href="#fn10">10</a></sup><br><b>落差：</b>因果由印度政府背書，但 Azure 到靛藍訂位系統之間的技術鏈（供應商是誰、用了哪項 Azure 服務）靛藍和微軟都沒有公開，見<a href="#s2">第 2 節</a>。</div></div>
+  </div>
+  <p class="note">開始時間有兩說：官方歷史頁寫「約 17:20 UTC」（台灣 01:20），部分媒體寫 17:30 UTC（台灣 01:30）。本文圖表用官方時間，兩說並列。<sup><a href="#fn1">1</a><a href="#fn22">22</a></sup></p>
+
+  <details class="gloss-pop">
+    <summary>名詞速查</summary>
+    <dl>
+      <dt>Azure Storage（Azure 儲存）</dt><dd>微軟雲端的資料存放服務；虛擬機的磁碟、資料庫等很多服務建在它上面，所以它出事會連帶拖累下游。</dd>
+      <dt>區域（region）、可用區（availability zone）</dt><dd>區域是雲端業者在某個地理位置的一群資料中心；可用區是同一區域內電力、網路各自獨立的幾組機房。</dd>
+      <dt>儲存叢集、節點、儲存規模單位</dt><dd>叢集是一群儲存伺服器，節點是其中一台，儲存規模單位是微軟內部的管理單位。官方用不同單位報進度，彼此不能換算。</dd>
+      <dt>Host Agent（RDAgent）</dt><dd>裝在 Azure 底層伺服器上、負責管理伺服器的軟體元件。它當掉，伺服器就無法回應儲存請求。</dd>
+      <dt>記憶體損毀（memory corruption）</dt><dd>程式使用的記憶體內容被意外改寫，造成程式異常。這次是什麼改寫了它，微軟還沒說。</dd>
+      <dt>追蹤編號（Tracking ID）</dt><dd>微軟給每起公開事故的編號，例如儲存事故 YG6T-SK8、西歐 DNS 事故 JR7S-M18。</dd>
+      <dt>已緩解（Mitigated）</dt><dd>客戶影響已排除，但原因調查還在進行；不等於已結案。</dd>
+      <dt>事後檢討（PIR，Post-Incident Review）</dt><dd>微軟在事故後公布的檢討報告，分初步與最終兩份。</dd>
+      <dt>地理備援儲存（GRS）、非計畫性容錯移轉</dt><dd>GRS 是把資料非同步複製到另一個區域的備份方式；主區域出事時客戶自己切到備援區，叫容錯移轉，最後一段還沒複製過去的資料可能遺失。</dd>
+      <dt>Azure DNS</dt><dd>微軟的網域名稱解析服務，把網址換成伺服器位址；解析失敗時，依賴它的服務會連不上。</dd>
+      <dt>Azure Front Door（AFD）</dt><dd>微軟的全球邊緣網路服務，負責把使用者流量導到後端服務。</dd>
+      <dt>Microsoft 365</dt><dd>微軟的辦公雲端服務（SharePoint、Teams、Outlook 等）；這次微軟自己的通知寫明它受 Azure 儲存拖累。</dd>
+      <dt>旅客服務系統（PSS）、離境管制系統（DCS）</dt><dd>航空公司賣票、訂位，以及機場報到、登機用的核心系統。</dd>
+      <dt>DORA（數位營運韌性法）</dt><dd>歐盟管金融業 IT 韌性的法規；被指定為「關鍵 ICT 第三方」的業者，受歐洲三大金融監理機關直接監督。</dd>
+      <dt>英國關鍵第三方（CTP）</dt><dd>英國財政部指定的服務提供者，理由是它們失效可能威脅英國金融體系的穩定或信心。</dd>
+      <dt>DMA（數位市場法）守門人</dt><dd>歐盟競爭法上的大型平台指定，管的是公平競爭、切換與鎖定，不是停機。</dd>
+      <dt>作業委外</dt><dd>金融機構把內部作業交給外部廠商處理；使用雲端服務也算在內。</dd>
+      <dt>Downdetector</dt><dd>讓使用者回報服務異常的網站；回報量增加只代表有人抱怨，不代表確認了原因。</dd>
+    </dl>
+  </details>
+</section>
+
+<section id="s2">
+  <h2 class="sec">被連到 Azure 的 9 件事：有官方或政府背書的只有三類，ASX、ANZ、日本郵便、Meta 查不到連結</h2>
+  <p class="take">本文把 12/14 前後被媒體或社群連到 Azure 的 9 件事，逐一回到當事人原文。Microsoft 365 是微軟自述受拖累；靛藍航空由印度民航部點名，靛藍自己只說 Microsoft；第三方資料平台只有一家媒體轉述各家狀態頁。另外四項的原文都沒提 Microsoft 或 Azure：時間重疊不等於因果，但本文能說的只是「查不到」，不是「確定無關」。</p>
+
+  <div class="rul">
+    <div class="r"><div class="issue">靛藍航空取消班次<small>印度民航部、部長點名 Azure</small></div><span class="chip mid">部分確認</span><div class="why">民航部與部長說是 Azure；靛藍只說「全球 Microsoft 服務中斷」與「訂位系統供應商」，中間的技術鏈沒有公開。<sup><a href="#fn8">8</a><a href="#fn9">9</a><a href="#fn10">10</a></sup></div></div>
+    <div class="r"><div class="issue">Microsoft 365 多項服務<small>微軟通知 MO1590653（轉貼）</small></div><span class="chip ok">確認</span><div class="why">通知自己寫根因是一部分 Azure 儲存基礎設施掉到可管理門檻以下。<sup><a href="#fn4">4</a></sup></div></div>
+    <div class="r"><div class="issue">第三方資料與商用軟體平台<small>Network World 轉述各家狀態頁</small></div><span class="chip mid">有被點名</span><div class="why">MongoDB、Snowflake、Elastic、ServiceTitan 各自公告受影響；各家原頁本文沒取得，只有一家媒體。<sup><a href="#fn13">13</a></sup></div></div>
+    <div class="r"><div class="issue">澳洲證交所 Austraclear 登入問題<small>ASX 公告（第三方彙整站轉貼）</small></div><span class="chip bad">查不到因果</span><div class="why">公告說原因是少數用戶的密碼重設，沒提 Microsoft；11 月微軟全球中斷時 ASX 公告有明寫 Microsoft，這次沒有。<sup><a href="#fn14">14</a></sup></div></div>
+    <div class="r"><div class="issue">澳新銀行 ANZ Fileactive 降級<small>ANZ 官方狀態頁</small></div><span class="chip bad">查不到因果</span><div class="why">沒寫原因，也沒提 Microsoft；解決時間比 Azure 完全緩解晚約 3 小時。<sup><a href="#fn15">15</a></sup></div></div>
+    <div class="r"><div class="issue">日本郵便航空郵件延遲<small>日本郵便 12/14 公告</small></div><span class="chip bad">時間對不上</span><div class="why">起因是 12/12（六）航空公司貨物系統不具合，早於 Azure 事故開始。<sup><a href="#fn16">16</a></sup></div></div>
+    <div class="r"><div class="issue">Meta 旗下服務中斷<small>Meta 公關主管說法（媒體轉述）</small></div><span class="chip bad">查不到連結</span><div class="why">Meta 說是內部系統的技術問題、不是網路攻擊，沒提 Microsoft 或 Azure；時間只和 Azure 事故最後約 1 小時重疊。<sup><a href="#fn18">18</a></sup></div></div>
+    <div class="r"><div class="issue">印度 UPI、銀行、電信的異常回報<small>Business Standard 引 Downdetector</small></div><span class="chip bad">未證實</span><div class="why">報導自己寫：沒有任何受影響公司的官方說明把這些異常連到 Azure。<sup><a href="#fn19">19</a></sup></div></div>
+    <div class="r"><div class="issue">西歐 Azure DNS 事故<small>Azure 狀態頁 JR7S-M18</small></div><span class="chip out">另一起</span><div class="why">不同時段、不同元件，官方沒有把它和儲存事故連在一起，見<a href="#s3">第 3 節</a>。<sup><a href="#fn2">2</a></sup></div></div>
+  </div>
+  <p class="note">顏色：綠＝當事人原文確認；黃＝部分確認或只被點名；紅＝查不到因果、時間對不上或未證實；灰＝另一起事件。</p>
+
+  <h3 class="subh">各方怎麼說：誰說的、原文、核對結果</h3>
+  <div class="cl">
+    <div class="card cc"><div class="top"><span class="lv lvB">B</span><span>Microsoft 365 通知 MO1590653</span></div><p>根因寫成「一部分 Azure 儲存基礎設施掉到可管理的服務表現門檻以下」；受影響的有 Viva Engage、Fabric 與 Power BI、SharePoint 與 OneDrive、Intune、Defender、Purview 等。</p><p class="chk">微軟通知原文，經賓州大學 IT 單位轉貼（微軟後台要登入，沒有公開網址）。起訖內文寫 UTC 12/13 18:30～12/14 06:30，系統紀錄的結束時間卻是 09:16，兩者對不上，本文兩個都列。<sup><a href="#fn4">4</a></sup></p></div>
+    <div class="card cc"><div class="top"><span class="lv lvC">C</span><span>微軟發言人（媒體轉述）</span></div><p>「這不是網路攻擊，客戶資料沒有遺失的風險；已找出原因、阻止擴散、正在恢復服務。」</p><p class="chk">多家媒體轉述同一份聲明，原文本文沒找到。官方狀態頁的用語是早期調查「沒有證據」，比發言人保守。<sup><a href="#fn6">6</a><a href="#fn1">1</a></sup></p></div>
+    <div class="card cc"><div class="top"><span class="lv lvC">C</span><span>靛藍航空</span></div><p>首則貼文（台灣 04:33，印度 02:03）：「全球 Microsoft 服務中斷」影響部分系統與線上服務，正與訂位系統供應商處理。下午的聲明說已立即切換替代系統，也取消部分班次以控制影響，並正與服務供應商找原因。</p><p class="chk">全程沒寫 Azure，也沒說供應商是誰；X 原文本文沒取得。Business Standard 兩篇報導對首則貼文時間寫法不同（印度 02:03 與 04:28）。<sup><a href="#fn8">8</a><a href="#fn9">9</a><a href="#fn7">7</a></sup></p></div>
+    <div class="card cc"><div class="top"><span class="lv lvC">C</span><span>印度民航部、部長 Naidu</span></div><p>民航部 X 貼文（台灣 06:25，印度 03:55）說「Microsoft Azure 服務中斷」影響靛藍系統；部長對記者說「從午夜開始，Microsoft Azure 伺服器當機，影響航空公司全國多處的值機系統」。</p><p class="chk">貼文與談話都是媒體轉述。本文查到的說法中，把靛藍停擺明確連到 Azure 的只有印度政府。<sup><a href="#fn8">8</a><a href="#fn10">10</a></sup></p></div>
+    <div class="card cc"><div class="top"><span class="lv lvC">C</span><span>印度民航局（DGCA）12/10 通告</span></div><p>近期第三方 IT 系統中斷，凸顯航空公司要加強對旅客服務系統（PSS）、離境管制系統（DCS）等關鍵系統中斷的準備；報到、登機、行李要有備援與人工作業程序。</p><p class="chk">通告原文本文沒取得，內容來自 PTI 轉述；有沒有罰則不知道。報導在 Azure 事故前就已刊出。<sup><a href="#fn12">12</a></sup></p></div>
+    <div class="card cc"><div class="top"><span class="lv lvC">C</span><span>澳洲證交所（ASX）</span></div><p>台灣 12/14 07:34（10:34 AEDT）首則公告說少數 Austraclear 用戶登入有問題；07:48（10:48 AEDT）更新說原因是少數用戶的「密碼重設」，不重設密碼的用戶可正常登入，修補排在當日服務結束後。</p><p class="chk">公告全文沒提 Microsoft 或 Azure；11 月中微軟全球中斷時，ASX 公告有明寫 Microsoft。資料來自第三方彙整站轉貼，ASX 官網原頁本文沒取得。<sup><a href="#fn14">14</a></sup></p></div>
+    <div class="card cc"><div class="top"><span class="lv lvA">A</span><span>澳新銀行（ANZ）狀態頁</span></div><p>Fileactive 檔案處理降級，可能延遲進出檔案與付款處理；台灣 08:00（11:00 AEDT）開始，15:27（18:27 AEDT）解決。</p><p class="chk">沒寫原因，也沒提 Microsoft 或 Azure；解決時間 07:27 UTC，比 Azure 完全緩解的 04:30 UTC 晚約 3 小時。<sup><a href="#fn15">15</a></sup></p><details class="oq"><summary>原文：ANZ 狀態頁，12/14 事件通知</summary><q>We are currently experiencing a degradation in the processing of files in ANZ Fileactive services.</q></details></div>
+    <div class="card cc"><div class="top"><span class="lv lvA">A</span><span>日本郵便、ANA Cargo</span></div><p>日本郵便說，國際郵件延遲起因是 12/12（六）航空公司貨物系統不具合，部分貨物停止受理。ANA Cargo 12/13 另有公告：國內貨物系統發現「不正存取的嘗試」，預防性停用。</p><p class="chk">兩份公告都沒提 Microsoft 或 Azure；12/12 早於 Azure 事故開始（UTC 12/13 17:20）。日本郵便沒點名航空公司，兩份公告之間也沒有來源連結，本文不把它們連起來，也不推測是哪一家。<sup><a href="#fn16">16</a><a href="#fn17">17</a></sup></p><details class="oq"><summary>原文：日本郵便 2026-12-14 公告第 1 段</summary><q>12月12日（土）に発生した航空会社の貨物システムの不具合により、一部貨物の受託が停止しております。</q></details><details class="oq"><summary>原文：ANA Cargo 2026-12-13 公告第 1 段</summary><q>システム不具合に関して、調査の結果、一部システムにおいて不正アクセスの試みが確認されました。</q></details></div>
+    <div class="card cc"><div class="top"><span class="lv lvC">C</span><span>Meta</span></div><p>公關主管 Andy Stone：稍早「內部系統的技術問題」造成部分服務中斷，「不是網路攻擊」。</p><p class="chk">沒提 Microsoft 或 Azure，也沒說是哪個系統。RTE 寫的異常回報窗口是台灣 11:30～15:00（03:30～07:00 GMT），和 Azure 事故最後約 1 小時重疊；RTE、CNBC、CBS 轉述同一則貼文，X 原文本文沒取得。<sup><a href="#fn18">18</a></sup></p></div>
+    <div class="card cc"><div class="top"><span class="lv lvC">C</span><span>第三方資料平台（Network World 轉述）</span></div><p>MongoDB 狀態頁說 Azure 上受影響的 Atlas 叢集「無法連線、可能持續重開機」；Snowflake、Elastic、ServiceTitan 也各自公告受影響。</p><p class="chk">只有一家媒體轉述，各家原頁本文沒取得，只算「有被點名」，不當成因果確認。<sup><a href="#fn13">13</a></sup></p></div>
+  </div>
+
+  <h3 class="subh">靛藍航空：取消 287 班、約一成二，當天數字一路在變</h3>
+  <p class="take">印度民航部 12/14 下午的聲明（媒體轉述）：當天排定 2,253 班，聲明時 458 班已起飛、287 班取消，「約 12%」。研究者推算 287÷2,253＝12.7%；Business Standard 寫 12.8%，The Federal 寫「逾 13%」，三種口徑並列。<sup><a href="#fn6">6</a><a href="#fn7">7</a></sup></p>
+  <div class="card band" role="img" aria-label="靛藍航空 12/14 全天排定 2,253 班，民航部聲明當時：取消 287 班佔 12.7%，已起飛 458 班佔 20.3%，其餘 1,508 班聲明沒有交代狀態佔 67.0%，比例為研究者推算">
+    <div class="rowlab">靛藍 12/14 全天排定 2,253 班（民航部聲明當時的狀態）</div>
+    <div class="track"><div class="seg num" style="width:12.7%"></div><div class="seg ask" style="width:20.3%"></div><div class="seg no" style="width:67%"></div></div>
+    <div class="ticks"><span style="left:0">0</span><span style="left:12.7%">287</span><span style="left:33.1%">745</span><span style="left:100%">2,253 班</span></div>
+    <div class="keyl">
+      <span><i style="background:var(--b-net)"></i>取消 287 班：12.7%（研究者推算）；民航部說「約 12%」，Business Standard 寫 12.8%，The Federal 寫「逾 13%」</span>
+      <span><i style="background:var(--b-add)"></i>聲明時已起飛 458 班：20.3%</span>
+      <span><i style="background:var(--b-oth)"></i>其餘 1,508 班：聲明沒有交代這些班次的狀態</span>
+    </div>
+  </div>
+  <p class="note">帶子照班次數等比例：287、458、1,508 班各佔 12.7%、20.3%、67.0%；1,508＝2,253－287－458，刻度 745＝287＋458。<span class="rj">研究者推算</span> 全部是民航部口徑，經媒體轉述。Cirium 的機場離境統計（例如德里）口徑不同，本文不和這組數字相加或並比。<sup><a href="#fn6">6</a><a href="#fn7">7</a></sup></p>
+
+  <div class="card units" role="img" aria-label="一格代表受影響旅客的 1%，共 51,264 人：已改搭其他班次 31,134 人，60.7%，約 60.7 格；選擇退費 3,497 人，6.8%，約 6.8 格；聲明沒交代去向 16,633 人，32.4%，約 32.4 格；後兩項比例與差額為研究者推算">
+    <div class="urow"><div class="nm">已改搭其他班次<small>31,134 人｜60.7%｜約 60.7 格</small></div><div class="cells" data-n="60.7"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="half"></i></div></div>
+    <div class="urow"><div class="nm">選擇退費<small>3,497 人｜6.8%｜約 6.8 格</small></div><div class="cells" data-n="6.8"><i></i><i></i><i></i><i></i><i></i><i></i><i class="half"></i></div></div>
+    <div class="urow"><div class="nm">聲明沒交代去向<small>16,633 人｜32.4%｜推算差額</small></div><div class="cells real" data-n="32.4"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  </div>
+  <p class="note">受影響旅客 51,264 人、改搭 31,134 人、退費 3,497 人是民航部口徑（媒體轉述）；16,633＝51,264－31,134－3,497，是聲明沒有交代去向的人數，不代表滯留或受困。一格＝51,264 人的 1%，三項百分比四捨五入後合計 99.9%。<span class="rj">研究者推算</span><sup><a href="#fn6">6</a><a href="#fn7">7</a></sup></p>
+
+  <div class="card rates" role="img" aria-label="12/14 各家報導的靛藍取消班數：CNBC 逾 250 班；GeekWire 逾 260 班；PTI 經 Business Standard 逾 270 班；Deccan Herald 標題 281 班；民航部聲明 287 班">
+    <div class="rr"><div class="nm">CNBC</div><div class="tr"><i class="oth" style="width:87.1%"></i></div><div class="v"><b>逾 250 班</b><small>引靛藍網站</small></div></div>
+    <div class="rr"><div class="nm">GeekWire</div><div class="tr"><i class="oth" style="width:90.6%"></i></div><div class="v"><b>逾 260 班</b><small>媒體自行統計</small></div></div>
+    <div class="rr"><div class="nm">PTI／BS</div><div class="tr"><i class="oth" style="width:94.1%"></i></div><div class="v"><b>逾 270 班</b><small>靛藍網站，印度 08:30</small></div></div>
+    <div class="rr"><div class="nm">Deccan Herald</div><div class="tr"><i class="oth" style="width:97.9%"></i></div><div class="v"><b>281 班</b><small>標題；內文寫至少 280</small></div></div>
+    <div class="rr tw"><div class="nm">民航部</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>287 班</b><small>下午聲明，2,253 班中</small></div></div>
+    <div class="rkey">
+      <span><i style="background:var(--b-oth)"></i>媒體數字</span>
+      <span><i style="background:var(--b-net)"></i>民航部聲明（媒體轉述）</span>
+    </div>
+  </div>
+  <p class="note">橫條長度＝班數÷287；「逾 250」等以 250 計。各家取數的時間與方法不同（有的看靛藍網站、有的自己統計），依數字大小排列，不是同一時刻的快照，也不是嚴格的時間順序。<sup><a href="#fn20">20</a><a href="#fn21">21</a><a href="#fn8">8</a><a href="#fn9">9</a><a href="#fn6">6</a></sup></p>
+
+  <ul class="note">
+    <li>民航部說，靛藍在台灣 12/14 03:00（印度 00:30）啟動備援值機，08:30（印度 06:00）系統恢復、09:00（印度 06:30）穩定。<sup><a href="#fn6">6</a><a href="#fn7">7</a></sup></li>
+    <li>民航部說，民航局 12/10 已通知所有航空公司建立 IT 故障時的備援系統，是靛藍事件前 4 天。PTI 轉述的通告內容：重大 IT 故障 2 小時內通報、24 小時內交初步報告、7 天內交含根因與改善措施的詳細報告。<sup><a href="#fn7">7</a><a href="#fn12">12</a></sup></li>
+    <li>部長 Naidu 12/14 說，民航部「可能本週內」召集航空公司與機場業者，檢視多少系統依賴境外伺服器、能不能本土化；沒有日期，也沒有規則草案。<sup><a href="#fn11">11</a></sup></li>
+  </ul>
+</section>
+
+<section id="s3">
+  <h2 class="sec">12/15 凌晨的「西歐 Azure Front Door」是另一起：西歐 Azure DNS 事故，官方沒有把它和儲存事故連起來</h2>
+  <p class="take">台灣 12/14 18:55 到 24:00（10:55～16:00 UTC），西歐的 Azure DNS 出現間歇性名稱解析失敗與逾時，追蹤編號 JR7S-M18，共 5 小時 5 分；這時儲存事故已經緩解 6 小時 25 分。<span class="rj">研究者推算</span> 12/15 凌晨流傳的「西歐 AFD 路由」是 Microsoft 365 通知的早期說法，最終版改成 Azure DNS 網路層問題。<sup><a href="#fn2">2</a><a href="#fn5">5</a></sup></p>
+  <div class="card rates" role="img" aria-label="12/13 到 12/14 微軟四筆紀錄的時長，研究者推算：Azure 儲存事故 YG6T-SK8 670 分；Microsoft 365 受拖累通知 MO1590653 依系統紀錄 886 分，依通知內文 720 分；西歐 Azure DNS 事故 JR7S-M18 305 分；Microsoft 365 西歐通知 MO1591835 295 分">
+    <div class="rr tw"><div class="nm">Azure 儲存</div><div class="tr"><i class="net" style="width:75.6%"></i></div><div class="v"><b>670 分</b><small>台灣 12/14 01:20→12:30</small></div></div>
+    <div class="rr"><div class="nm">M365 受拖累</div><div class="tr"><i class="add" style="width:100%"></i><i class="net" style="width:81.3%"></i></div><div class="v"><b>720～886 分</b><small>02:30→14:30 或 17:16</small></div></div>
+    <div class="rr"><div class="nm">西歐 DNS</div><div class="tr"><i class="oth" style="width:34.4%"></i></div><div class="v"><b>305 分</b><small>18:55→24:00</small></div></div>
+    <div class="rr"><div class="nm">M365 西歐</div><div class="tr"><i class="oth" style="width:33.3%"></i></div><div class="v"><b>295 分</b><small>19:05→24:00</small></div></div>
+    <div class="rkey">
+      <span><i style="background:var(--b-net)"></i>儲存事故與受它拖累的通知</span>
+      <span><i style="background:var(--b-add)"></i>只在系統紀錄裡的延長段</span>
+      <span><i style="background:var(--b-oth)"></i>另一起：西歐 DNS</span>
+    </div>
+  </div>
+  <p class="note">分鐘數＝結束減開始；橫條長度＝分鐘數÷886。<span class="rj">研究者推算</span> 對應 UTC：儲存事故 12/13 17:20～12/14 04:30（11 小時 10 分）；MO1590653 起於 12/13 18:30，結束時間通知內文寫 12/14 06:30（720 分，12 小時）、系統紀錄寫 09:16（886 分，14 小時 46 分），兩者對不上；JR7S-M18 12/14 10:55～16:00（5 小時 5 分）；MO1591835 最終版 11:05～16:00（4 小時 55 分），早期版本寫的開始時間是 13:20 UTC（台灣 21:20），兩說並列。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn4">4</a><a href="#fn5">5</a></sup></p>
+
+  <ul class="note">
+    <li><b>官方怎麼說西歐 DNS 事故：</b>服務西歐的 DNS 解析基礎設施中，一些後端節點達到營運門檻後變得不健康、間歇性不可用；微軟還在調查其他促成因素。受影響的服務包括 Azure DNS、Azure Databricks、Azure Front Door、Microsoft Entra ID、Microsoft Graph。事後檢討要等內部檢討完成，「通常 14 天內」。<sup><a href="#fn2">2</a></sup></li>
+    <li><b>Microsoft 365 通知怎麼改口：</b>MO1591835 在台灣 23:39（15:39 UTC）那一版寫的是西歐「Azure Front Door（AFD）網路路由層」問題；台灣 12/15 00:41（16:41 UTC）起根因改寫成「西歐的 Azure DNS 網路層問題」，01:34（17:34 UTC）最終版確認經長時間觀察已解決。<sup><a href="#fn5">5</a></sup></li>
+    <li><b>是不是同一件：</b>12/15 凌晨看到的「西歐 AFD 路由」說法，較可能是同一事件的早期描述：兩者結束時間都是 16:00 UTC，官方 JR7S-M18 也把 Azure Front Door 列為受影響服務。微軟沒有明說兩者是同一件。<span class="rj">研究者判讀</span><sup><a href="#fn2">2</a><a href="#fn5">5</a></sup></li>
+    <li><b>和儲存事故的關係：</b>官方沒有把 JR7S-M18 和儲存事故連在一起，也沒說同源；一個是 DNS 解析節點，一個是儲存伺服器上的 Host Agent，時段也沒有重疊。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></li>
+  </ul>
+  <details class="oq"><summary>原文：Azure 狀態歷史頁 JR7S-M18，「What happened?」第 1 段</summary><q>Between 10:55 and 16:00 UTC on 14 December 2026, a subset of customers using Azure DNS, including Azure Private DNS zones, experienced intermittent DNS resolution failures and timeouts, primarily in the West Europe region.</q></details>
+  <details class="oq"><summary>原文：同頁「What do we know so far?」</summary><q>We identified that some backend nodes had become unhealthy and intermittently unavailable for DNS resolver infrastructure serving West Europe after reaching operational thresholds.</q></details>
+  <details class="oq"><summary>原文：同頁「What happened?」第 2 段（受影響服務）</summary><q>Impacted services included, but were not limited to: Azure DNS, Azure Databricks, Azure Front Door, Managed identities for Azure resources, Microsoft Entra ID, and Microsoft Graph.</q></details>
+  <details class="oq"><summary>原文：同頁「What happens next?」</summary><q>Once that is completed, generally within 14 days, we will publish a Post Incident Review (PIR) to all impacted customers.</q></details>
+
+  <h3 class="subh">把兩起事故放回完整時間線</h3>
+  <ol class="tl">
+    <li class="us"><div class="d">2025-11-18</div><div class="e">歐洲三大金融監理機關公布 DORA 關鍵 ICT 第三方名單 19 家，含 Microsoft Ireland Operations Limited。<span class="lv lvA">A</span></div></li>
+    <li class="us"><div class="d">2026-07-13</div><div class="e">英國關鍵第三方指定規則生效，4 家含微軟愛爾蘭法人。<span class="lv lvA">A</span></div></li>
+    <li class="tw"><div class="d">2026-11-13</div><div class="e">金管會新聞稿：要求金融機構針對「雲端或供應商服務中斷」等情境辦理演練。<span class="lv lvA">A</span></div></li>
+    <li class="us"><div class="d">2026-12-08</div><div class="e">歐盟執委會依 DMA 指定 AWS 與 Azure 為雲端守門人（競爭法）。<span class="lv lvA">A</span></div></li>
+    <li class="us"><div class="d">2026-12-10<small>印度發出</small></div><div class="e">印度民航局通告航空公司建 IT 故障備援：2 小時通報、24 小時初報、7 天詳報（PTI 轉述）。<span class="lv lvC">C</span></div></li>
+    <li class="big"><div class="d">12/14 01:20<small>UTC 12/13 17:20</small></div><div class="e"><b>Azure 儲存事故開始</b>：多個區域一部分儲存節點失效。<span class="lv lvA">A</span></div></li>
+    <li class="us"><div class="d">12/14 12:30<small>04:30 UTC</small></div><div class="e">官方完全緩解，歷史頁列為「已緩解」。<span class="lv lvA">A</span></div></li>
+    <li class="us"><div class="d">12/14 18:55～24:00<small>10:55～16:00 UTC</small></div><div class="e">另一起：西歐 Azure DNS 事故（JR7S-M18）。<span class="lv lvA">A</span></div></li>
+    <li class="us"><div class="d">12/15 09:40<small>01:40 UTC</small></div><div class="e">重新讀取官方歷史頁，儲存事故仍沒有初步事後檢討；Azure 目前狀態頁沒有使用中事件。<span class="lv lvA">A</span></div></li>
+    <li class="fut"><div class="d">12/17 12:30<small>04:30 UTC，推算</small></div><div class="e">初步事後檢討的承諾時限（完全緩解後 72 小時）。<span class="lv lvA">A</span></div></li>
+    <li class="fut"><div class="d">約 2027-06-08<small>推算</small></div><div class="e">DMA 雲端守門人 6 個月遵循期屆滿。<span class="lv lvA">A</span></div></li>
+  </ol>
+  <p class="note">日期來源依序是：ESAs 新聞稿與名單、英國法規、金管會新聞稿、歐盟執委會新聞、Business Standard（PTI）、Azure 狀態歷史頁三則、Azure 目前狀態頁、Azure 狀態歷史頁、歐盟執委會新聞。兩個推算日期＝04:30 UTC＋72 小時、2026-12-08＋6 個月。<sup><a href="#fn25">25</a><a href="#fn26">26</a><a href="#fn27">27</a><a href="#fn34">34</a><a href="#fn28">28</a><a href="#fn12">12</a><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a></sup></p>
+</section>
+
+<section id="s4">
+  <h2 class="sec">集中風險有多大：時長落在 2025 年兩起之間；新的是同一個軟體元件跨區域失效，但目前只有一位分析師這樣講</h2>
+  <p class="take">用官方事後報告比整段事件時長：AWS us-east-1（2025-10）14 小時 32 分、本次 11 小時 10 分、Azure Front Door（2025-10）8 小時 24 分。<span class="rj">研究者推算</span> 三起的範圍不同（單一區域、多區域的部分叢集、全球邊緣節點），時數只說明「多久」，不說明「多大」。<sup><a href="#fn29">29</a><a href="#fn1">1</a><a href="#fn30">30</a></sup></p>
+  <div class="card rates" role="img" aria-label="三起雲端事故的整段事件時長，研究者推算：AWS us-east-1 2025-10-20 872 分，14 小時 32 分；本次 Azure 儲存 670 分，11 小時 10 分；Azure Front Door 2025-10-29 504 分，8 小時 24 分">
+    <div class="rr"><div class="nm">AWS 2025-10</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>872 分</b><small>14 小時 32 分，單一區域</small></div></div>
+    <div class="rr tw"><div class="nm">本次 Azure</div><div class="tr"><i class="net" style="width:76.8%"></i></div><div class="v"><b>670 分</b><small>11 小時 10 分，多區域部分叢集</small></div></div>
+    <div class="rr"><div class="nm">AFD 2025-10</div><div class="tr"><i class="net" style="width:57.8%"></i></div><div class="v"><b>504 分</b><small>8 小時 24 分，全球邊緣</small></div></div>
+  </div>
+  <p class="note">橫條長度＝分鐘數÷872。<span class="rj">研究者推算</span> AWS 事後摘要寫美西 10/19 23:48 到 10/20 14:20（台灣 10/20 14:48～10/21 05:20），期間分三段影響，觸發是 DynamoDB 自動化 DNS 管理系統的潛在缺陷；Azure Front Door 事後檢討寫 UTC 10/29 15:41 到 10/30 00:05（台灣 10/29 23:41～10/30 08:05），根因是兩個控制平面版本下的有效客戶設定產生不相容的中繼資料。三個數字都是「整段事件」，不是每位客戶的停機時間。<sup><a href="#fn29">29</a><a href="#fn30">30</a></sup></p>
+  <details class="oq"><summary>原文：AWS 事後摘要第 1 段</summary><q>While the event started at 11:48 PM PDT on October 19 and ended at 2:20 PM PDT on October 20, there were three distinct periods of impact to customer applications.</q></details>
+  <details class="oq"><summary>原文：Azure Front Door 事後檢討（YKYN-BWZ），「What happened?」</summary><q>Between 15:41 UTC on 29 October and 00:05 UTC on 30 October 2025, customers and Microsoft services leveraging Azure Front Door (AFD) and Azure Content Delivery Network (CDN) experienced connection timeout errors and Domain Name System (DNS) resolution issues.</q></details>
+  <p class="note"><b>為什麼 CrowdStrike 不放進這張圖：</b>2024-07 那次是資安軟體的內容更新有缺陷，不是雲端服務故障。有缺陷的更新在台灣 7/19 12:09～13:27（04:09～05:27 UTC）散布，共 78 分鐘（研究者推算），微軟估計影響 850 萬台 Windows 裝置、不到全部的 1%。78 分鐘是散布窗口，不是復原時間；微軟隔天的部落格仍在說明協助客戶修復，量級用的是「裝置數」，不能和上面的小時並比。<sup><a href="#fn31">31</a><a href="#fn32">32</a></sup></p>
+  <details class="oq"><summary>原文：微軟官方部落格 2024-07-20</summary><q>We currently estimate that CrowdStrike’s update affected 8.5 million Windows devices, or less than one percent of all Windows machines.</q></details>
+
+  <h3 class="subh">三層證據，強度不同</h3>
+  <div class="g3">
+    <div class="card gc gok">
+      <h3>業者層：同一家雲</h3>
+      <p class="sub">有官方事後報告可對照</p>
+      <ul>
+        <li>微軟 2025-10 Azure Front Door、2026-12 Azure 儲存，兩起都是跨區域影響 <small>（各有官方說明）</small></li>
+        <li>AWS 2025-10 是單一區域出事，依賴它的服務一併受影響</li>
+        <li>本次下游拖到 Microsoft 365，微軟通知自述</li>
+      </ul>
+    </div>
+    <div class="card gc g232">
+      <h3>軟體層：同一個元件</h3>
+      <p class="sub">這次的新點，但只有一位分析師的意見</p>
+      <ul>
+        <li>官方：失效的是同一個 Host Agent，出現在多個區域</li>
+        <li>官方更新（媒體轉述）：地理備援的次要區域也受影響</li>
+        <li>Gartner 分析師（Network World 引述）：可用區與地理備援是為斷電、光纖中斷、局部硬體故障設計的，跨區域共用的主機層軟體元件同時出問題時，「幾乎沒有保護力」 <small>（意見，單一媒體）</small></li>
+      </ul>
+    </div>
+    <div class="card gc gno">
+      <h3>制度層：三套規則</h3>
+      <p class="sub">事故後沒查到任何監理回應</p>
+      <ul>
+        <li>歐盟 DORA 19 家、英國 CTP 4 家都含微軟愛爾蘭法人</li>
+        <li>歐盟 DMA 2 家守門人是競爭法，不管停機</li>
+        <li>ESAs、英國財政部與監理機關、歐盟執委會：事故後都沒查到表態</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note">業者層見官方事後報告與微軟通知；軟體層見 Azure 狀態頁與 Network World；制度層見<a href="#s5">第 5 節</a>的對照表。<sup><a href="#fn30">30</a><a href="#fn29">29</a><a href="#fn4">4</a><a href="#fn1">1</a><a href="#fn13">13</a><a href="#fn26">26</a><a href="#fn27">27</a><a href="#fn28">28</a></sup></p>
+</section>
+
+<section id="s5">
+  <h2 class="sec">三套外國規則各管各的，事故後都沒動作；台灣有「適度分散」與演練要求，但沒有關鍵第三方指定</h2>
+  <p class="take">歐盟 DORA 和英國 CTP 管的是金融業的營運韌性，都已把微軟愛爾蘭法人列為關鍵第三方；歐盟 DMA 是競爭法，12/08 剛把 Azure 指定為守門人。台灣金融業的規則要求注意雲端業者的「適度分散」並演練，但沒有指定制度，也沒有公開的集中度統計。<sup><a href="#fn26">26</a><a href="#fn27">27</a><a href="#fn28">28</a><a href="#fn33">33</a></sup></p>
+  <div class="tbl-wrap">
+    <table class="ctbl">
+      <thead>
+        <tr><th>制度</th><th>管什麼</th><th>指定家數與微軟</th><th>這次事故後</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><b>歐盟 DORA 關鍵 ICT 第三方</b><br>ESAs（EBA、EIOPA、ESMA）</td><td>金融業營運韌性：直接監督提供金融機構關鍵 ICT 服務的第三方<sup><a href="#fn25">25</a></sup></td><td>2025-11-18 第一份名單 19 家，含 Microsoft Ireland Operations Limited，另有亞馬遜與 Google 的歐洲法人；名單列的是歐洲法人，不是母公司<sup><a href="#fn26">26</a></sup></td><td>沒查到回應</td></tr>
+        <tr><td><b>英國關鍵第三方（CTP）</b><br>財政部</td><td>金融體系穩定：規則寫明這些服務失效可能威脅英國金融體系的穩定或信心<sup><a href="#fn27">27</a></sup></td><td>2026-07-08 簽署、07-13 生效，4 家：AWS EMEA SARL、Google Cloud EMEA Limited、Microsoft Ireland Operations Limited、Oracle Corporation UK Limited<sup><a href="#fn27">27</a></sup></td><td>沒查到回應</td></tr>
+        <tr><td><b>歐盟 DMA 雲端守門人</b><br>歐盟執委會</td><td>競爭法：切換成本與鎖定，不是營運韌性<sup><a href="#fn28">28</a></sup></td><td>2026-12-08 指定 2 家：AWS、Azure；6 個月遵循期，約到 2027-06-08 <span class="rj">研究者推算</span><sup><a href="#fn28">28</a></sup></td><td>沒查到回應</td></tr>
+        <tr><td><b>印度民航局 IT 故障通告</b><br>DGCA</td><td>航空公司營運持續：備援與人工作業程序；2 小時通報、24 小時初報、7 天詳報<sup><a href="#fn12">12</a></sup></td><td>不點名雲端業者；2026-12-10 發出，內容為 PTI 轉述<sup><a href="#fn12">12</a></sup></td><td>部長口頭說「可能本週內」召集業者<sup><a href="#fn11">11</a></sup></td></tr>
+        <tr><td><b>台灣：金融機構作業委外辦法</b><br>金管會</td><td>第 19 條雲端：政策與原則、風險控管、「適度分散」、客戶資料加密、資料儲存地；第 8 條重大性委外：演練、緊急應變計畫、終止移轉機制<sup><a href="#fn33">33</a></sup></td><td>不點名業者；沒有關鍵第三方指定；最新修正 2026-04-13<sup><a href="#fn33">33</a></sup></td><td>事故前已有的規定</td></tr>
+        <tr><td><b>台灣：金管會資安長會議提醒</b><br>2026-11-13 新聞稿</td><td>針對「雲端或供應商服務中斷」等情境演練，驗證備援切換與復原；加強共同供應商與雲端服務的風險管理<sup><a href="#fn34">34</a></sup></td><td>不點名業者；政策提醒，不是新法規<sup><a href="#fn34">34</a></sup></td><td>事故前約一個月發布</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">「沒查到回應」指截至台灣 12/15 09:40，本文沒有查到該機關針對這起事故的公開表態或正式調查。DORA 與英國 CTP 管的是金融業依賴的關鍵服務商要不要受監督；DMA 管的是企業能不能方便換雲。三者目的不同，不要混在一起讀。</p>
+  <details class="oq"><summary>原文：ESAs 2025-11-18 新聞稿，第 6 段</summary><q>Through direct oversight engagement, the ESAs will assess whether CTPPs have appropriate risk management and governance frameworks in place to ensure the resilience of the services they deliver to financial entities.</q></details>
+  <details class="oq"><summary>原文：英國 SI 2026 No. 777，前言</summary><q>in the Treasury’s opinion, a failure in, or disruption to, the provision of services by the persons designated by these Regulations could threaten the stability of, or confidence in, the UK financial system.</q></details>
+  <details class="oq"><summary>原文：歐盟執委會 2026-12-08 新聞，Next steps</summary><q>Amazon and Microsoft have six months to ensure that AWS and Azure are compliant with the relevant obligations under the DMA, offering more choice and innovation opportunities to users of gatekeepers' services.</q></details>
+
+  <h3 class="subh">台灣：規則有，量化沒有</h3>
+  <ul class="note">
+    <li><b>已有的：</b>作業委外辦法第 19 條要求使用雲端服務要訂政策與原則、採取風險管控，並注意雲端業者的適度分散；傳到雲端的客戶資料要加密或代碼化，金融機構要保有指定資料處理與儲存地的權利。第 8 條要求具重大性的委外事項依風險情境定期或不定期演練，並訂緊急應變計畫與終止委託的移轉機制。第 18 條另要求，重大性消費金融資訊系統委託境外處理時，送審文件要分析業務持續性、替代性與集中性。<sup><a href="#fn33">33</a></sup></li>
+    <li><b>適用範圍：</b>本國銀行及其國外分行、外國銀行在臺分行、信用合作社、票券金融公司、信用卡業務機構。證券期貨與保險業另有規範，本文沒有逐一核對。<sup><a href="#fn33">33</a></sup></li>
+    <li><b>近期官方動作：</b>金管會 2026-11-12 召開資安長會議（銀行、證券期貨、保險業都有參加），11/13 新聞稿要求針對雲端或供應商服務中斷等情境演練，比這次事故早約一個月；沒有指定任何雲端業者。<sup><a href="#fn34">34</a></sup></li>
+    <li><b>沒有的：</b>沒有類似 DORA 或英國 CTP 的關鍵雲端業者指定與直接監督；「適度分散」沒有量化標準；沒有公開的業者集中度統計。</li>
+  </ul>
+  <details class="oq"><summary>原文：作業委外辦法第 19 條第 1 款</summary><q>應訂定使用雲端服務之政策及原則，採取適當風險管控措施，並應注意作業委託雲端服務業者之適度分散。</q></details>
+  <details class="oq"><summary>原文：作業委外辦法第 8 條第 2 款第 5 目、第 3 款</summary><q>辦理具重大性之委外事項依風險情境進行定期或不定期測試或演練。…訂定緊急應變計畫及終止委託之移轉機制。</q></details>
+  <details class="oq"><summary>原文：作業委外辦法第 18 條第 1 項第 4 款</summary><q>其中可靠性應包括對業務持續性、替代性及集中性之分析。</q></details>
+  <details class="oq"><summary>原文：作業委外辦法第 2 條第 2 項</summary><q>本辦法適用之金融機構，包括本國銀行及其國外分行、外國銀行在臺分行、信用合作社、票券金融公司及信用卡業務機構。</q></details>
+  <details class="oq"><summary>原文：金管會 2026-11-13 新聞稿，第五項重點措施</summary><q>完善營運持續及備援復原機制，針對AI攻擊、重要系統入侵、雲端或供應商服務中斷等情境辦理演練，驗證緊急處置、服務降級、備援切換及復原能力，確保關鍵金融服務持續運作。</q></details>
+  <div class="assume"><span class="rj">研究者判讀</span> <b>「多區域」不等於「分散」。</b>這次失效的是同一套軟體元件，出現在多個區域；多區域部署擋得住單一區域的斷電或機房故障，擋不住同一個元件的共同失效。所以檢視「適度分散」時，要分層看：是不是同一家業者、同一個區域、同一套底層軟體，不能只數用了幾個區域。官方文件沒有這樣寫，這是本文依微軟說明與現行條文的推論。<sup><a href="#fn1">1</a><a href="#fn33">33</a></sup></div>
+  <p class="note">這篇只談制度，不點名台灣公司，也不評估台灣個別機構是否受影響；文件裡沒有提到台灣機構或供應商。本文不討論個股與股價。</p>
+</section>
+
+<section id="s6">
+  <h2 class="sec">接下來看什麼：12/17 的初步事後檢討最關鍵</h2>
+  <p class="take">這起事故最大的未知是「確切變更」與受影響規模，答案要等微軟的初步事後檢討；制度層要看歐盟、英國有沒有正式表態，印度要看有沒有書面規則。</p>
+  <div class="nx">
+    <div class="nr"><div class="d">12/17 12:30 前後<br>（04:30 UTC，推算）</div><div class="t"><b>儲存事故初步事後檢討。</b>看三件事：有沒有寫出觸發記憶體損毀的確切變更；部署怎麼一路推到多個區域、為什麼沒在早期被擋下；受影響區域與客戶規模。寫出具體變更，「原因只查到一半」的判斷就要改；列出區域名單，第 1 節的範圍可以補上；過了時限仍沒出，本身就是要記下的事。最終檢討沒有日期。<sup><a href="#fn1">1</a></sup></div></div>
+    <div class="nr"><div class="d u">本週內（無日期）</div><div class="t"><b>印度民航部召集航空與機場業者。</b>部長只說「可能本週內」。看有沒有書面規則或草案；只有開會不算政策動作。<sup><a href="#fn11">11</a></sup></div></div>
+    <div class="nr"><div class="d">約 12/21（推估）</div><div class="t"><b>靛藍依 DGCA 通告應交的 7 天詳報</b>（12/14＋7 天；通告原文沒取得）。多半不公開；若公開，可以補上 Azure 到訂位系統的技術鏈與供應商，「部分確認」可能改成「確認」。<sup><a href="#fn12">12</a></sup></div></div>
+    <div class="nr"><div class="d">約 12/28 前（推估）</div><div class="t"><b>西歐 DNS 事故 JR7S-M18 的事後檢討</b>（內部檢討完成後「通常 14 天內」）。看「其他促成因素」是什麼、Azure Front Door 是連帶受影響還是另有問題；若寫明和儲存事故有關聯，第 3 節要改。<sup><a href="#fn2">2</a></sup></div></div>
+    <div class="nr"><div class="d u">日期未定</div><div class="t"><b>歐盟 ESAs、英國財政部與金融監理機關的表態。</b>看有沒有把這起事故放進關鍵第三方監督的討論；有正式文件才算制度層回應，目前沒查到。<sup><a href="#fn25">25</a><a href="#fn27">27</a></sup></div></div>
+    <div class="nr"><div class="d">約 2027-06-08（推算）</div><div class="t"><b>DMA 雲端守門人 6 個月遵循期屆滿。</b>看 AWS 與 Azure 的切換與互通措施；這是競爭面的義務，和停機韌性是兩回事，不要和 DORA 混在一起看。<sup><a href="#fn28">28</a></sup></div></div>
+  </div>
+  <div class="miss">
+    <h3>這篇沒涵蓋的</h3>
+    <ul>
+      <li>受影響區域名單與客戶數：官方沒公布。單一媒體列的亞太受影響地點有台灣，但官方沒有名單可核對。<sup><a href="#fn23">23</a></sup></li>
+      <li>Azure 到靛藍訂位系統的技術鏈：訂位系統供應商是誰、用了哪項 Azure 服務。</li>
+      <li>靛藍與印度民航部的 X 原文、DGCA 通告原文：本文只有媒體轉述。</li>
+      <li>ASX 官方狀態頁原頁：本文只有第三方彙整站的轉貼。</li>
+      <li>任何監理機關對這起事故的正式回應：歐盟、英國、澳洲都沒查到。</li>
+      <li>台灣金融業使用各雲端業者的官方集中度數字：沒有公開統計。</li>
+      <li>證券期貨、保險業的雲端規範，以及航空、物流、公共服務等非金融行業的雲端規範。</li>
+      <li>Meta 說的「內部系統」是哪一個。</li>
+      <li>台灣個別機構是否受影響：本文不評估。</li>
+    </ul>
+  </div>
+
+  <div class="related">
+    <h3>相關議題<small>這篇沒展開、值得再追的問題；之後做成解析會在這裡加連結</small></h3>
+    <ol>
+      <li><span class="rq">這次與 2025 年 10 月 AWS、Azure 兩起事故，根因各落在哪一層？</span><span class="rw">若都出在自動化管理或部署層，集中風險就不只是業者數量的問題。</span></li>
+      <li><span class="rq">歐盟 DORA 的事故通報時限，和印度民航局 2 小時、24 小時、7 天差多少？</span><span class="rw">補上各國對雲端中斷的通報要求誰較嚴，目前文中只有印度的數字。</span></li>
+      <li><span class="rq">雲端業者的服務水準協議，對這類事故最多賠多少？</span><span class="rw">賠償若遠低於客戶營運損失，風險實際留在客戶端，集中風險的成本才算得出來。</span></li>
+      <li><span class="rq">金管會的雲端中斷演練，到目前公開了哪些情境與結果？</span><span class="rw">補上台灣「適度分散」要做到什麼程度，目前只有條文，沒有實測。</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="sources">
+  <h2 class="sec">來源與核對</h2>
+  <p class="trial"><b>這篇怎麼寫的：</b>微軟、歐盟、英國、AWS、日本與台灣官方的說法都回到原文核對，文中 30 則原文引句逐字比對過。印度官方、靛藍、Meta 與微軟發言人的說法沒有取得原文，只能用媒體轉述，標 C；Microsoft 365 通知是微軟原文經大學 IT 單位轉貼，標 B。時長、比例與日期換算是本文依官方時間點推算。不談股價與個股。</p>
+  <div class="card srcbar" role="img" aria-label="註腳 34 則：A 官方原文 16 則、B 官方原文經轉貼 2 則、C 單一或同源媒體 16 則">
+    <div class="track">
+      <i class="a" style="width:47.06%">官方原文 16</i><i class="b" style="width:5.88%">2</i><i class="c" style="width:47.06%">媒體 16</i>
+    </div>
+    <div class="keyl">
+      <span><i style="background:var(--ok)"></i>A 當事機關或公司原文：16 則</span>
+      <span><i style="background:var(--acc)"></i>B 官方原文經第三方轉貼：2 則</span>
+      <span><i style="background:var(--mid)"></i>C 單一媒體或多家轉述同一聲明：16 則</span>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>30／30</b><span>文中原文引句，逐字核對過</span></div>
+    <div class="stat"><b>34 則</b><span>來源註腳；標 A 的是官方原文</span></div>
+    <div class="stat"><b>9 項</b><span>被連到 Azure 的事件，逐項核對</span></div>
+    <div class="stat"><b>2 次</b><span>讀取微軟狀態歷史頁（台灣 12/15 00:26、09:40）</span></div>
+  </div>
+  <div class="card fn">
+    <ol>
+      <li id="fn1"><span class="lv lvA">A</span>Microsoft Azure，Azure status history：Mitigated - Azure Storage experiencing issues across multiple regions（追蹤編號 YG6T-SK8），台灣 2026-12-15 00:26 與 09:40 兩次讀取，<a href="https://azure.status.microsoft/en-us/status/history/">azure.status.microsoft/en-us/status/history/</a>。官方初步說明，還不是事後檢討。</li>
+      <li id="fn2"><span class="lv lvA">A</span>Microsoft Azure，Azure status history：Mitigated - Azure DNS experiencing issues primarily in West Europe（追蹤編號 JR7S-M18），台灣 2026-12-15 09:40 讀取，<a href="https://azure.status.microsoft/en-us/status/history/">azure.status.microsoft/en-us/status/history/</a>。</li>
+      <li id="fn3"><span class="lv lvA">A</span>Microsoft Azure，Azure status（目前狀態頁），台灣 2026-12-15 09:40 讀取，頁面顯示沒有使用中事件，<a href="https://azure.status.microsoft/en-us/status/">azure.status.microsoft/en-us/status/</a>。</li>
+      <li id="fn4"><span class="lv lvB">B</span>Microsoft 365 事件通知 MO1590653（Users may see failures or delays while using features in multiple Microsoft 365 services），最後更新 UTC 2026-12-14 09:19。微軟後台需登入，本文依賓州大學 IT 單位的轉貼頁（台灣 12/15 00:36、09:40 讀取），<a href="https://mailservices.isc.upenn.edu/computing/email/penno365/alerts/ms-incidents.html">mailservices.isc.upenn.edu 轉貼頁</a>。</li>
+      <li id="fn5"><span class="lv lvB">B</span>Microsoft 365 事件通知 MO1591835（Some users may be unable to access multiple Microsoft 365 services），各版本 UTC 2026-12-14 13:29～17:34，同上轉貼頁，<a href="https://mailservices.isc.upenn.edu/computing/email/penno365/alerts/ms-incidents.html">mailservices.isc.upenn.edu 轉貼頁</a>。時段與官方 JR7S-M18 吻合。</li>
+      <li id="fn6"><span class="lv lvC">C</span>The Federal，IndiGo expects operations to normalise by evening after Microsoft Azure outage，2026-12-14，<a href="https://thefederal.com/category/business/flight-insight/indigo-expects-operations-to-normalise-by-evening-after-microsoft-azure-outage-266120">thefederal.com</a>。民航部聲明與微軟發言人聲明的轉述；多家媒體轉述同一份聲明。</li>
+      <li id="fn7"><span class="lv lvC">C</span>Business Standard，IndiGo cancels 287 flights after Microsoft outage, over 51,000 affected，2026-12-14，<a href="https://www.business-standard.com/industry/aviation/microsoft-azure-outage-disrupts-indigo-287-flights-cancelled-moca-126121400517_1.html">business-standard.com</a>。民航部聲明、靛藍下午聲明的轉述。</li>
+      <li id="fn8"><span class="lv lvC">C</span>Business Standard，IndiGo cancels over 270 flights amid Microsoft outage: All you need to know，2026-12-14，<a href="https://www.business-standard.com/industry/aviation/indigo-cancels-over-270-flights-amid-microsoft-outage-all-you-need-to-know-126121400202_1.html">business-standard.com</a>。PTI 數字、靛藍 02:03 貼文、民航部 03:55 貼文（印度時間）。</li>
+      <li id="fn9"><span class="lv lvC">C</span>Deccan Herald，IndiGo cancels over 280 flights amid global Microsoft outage, says services stabilising（網址標題為 281），2026-12-14，<a href="https://www.deccanherald.com/india/indigo-cancels-281-flights-amid-global-microsoft-outage-says-services-stabilising-4253179">deccanherald.com</a>。靛藍貼文原句的轉述。</li>
+      <li id="fn10"><span class="lv lvC">C</span>TRT World，Microsoft hit by another outage within 24 hours（引述部長談話），2026-12-14，<a href="https://www.trtworld.com/article/2ca774d1dffe">trtworld.com</a>。</li>
+      <li id="fn11"><span class="lv lvC">C</span>Deccan Herald（PTI），Aviation ministry, airlines to explore indigenous tech solutions: Rammohan Naidu amid IndiGo disruptions，2026-12-14，<a href="https://www.deccanherald.com/india/aviation-ministry-airlines-to-explore-indigenous-tech-solutions-rammohan-naidu-amid-indigo-disruptions-4253881">deccanherald.com</a>。</li>
+      <li id="fn12"><span class="lv lvC">C</span>Business Standard（PTI），DGCA asks airlines to strengthen preparedness for IT system outages，2026-12-13，<a href="https://www.business-standard.com/amp/industry/aviation/dgca-asks-airlines-to-strengthen-preparedness-for-it-system-outages-126121300401_1.html">business-standard.com</a>。轉述 12/10 通告內容；通告原文本文沒取得。</li>
+      <li id="fn13"><span class="lv lvC">C</span>Network World，Azure outage hits MongoDB, Snowflake, and others as cloud redundancy falls short，2026-12-14，<a href="https://www.networkworld.com/article/4260337/azure-outage-hits-mongodb-snowflake-and-others-as-cloud-redundancy-falls-short.html">networkworld.com</a>。轉述各家狀態頁、微軟 22:37 UTC 狀態更新與 Gartner 分析師意見。</li>
+      <li id="fn14"><span class="lv lvC">C</span>ASX System Status Monitor（第三方彙整站，轉貼 ASX 系統狀態公告），台灣 2026-12-15 00:33 擷取，<a href="https://ssalerts.al3x.au/">ssalerts.al3x.au</a>。ASX 官網原頁本文沒取得。</li>
+      <li id="fn15"><span class="lv lvA">A</span>ANZ Digital Services Status Page，ANZ Incident Notification - Fileactive - Slowness in processing of files，2026-12-14，<a href="https://status.online.anz.com/">status.online.anz.com</a>。</li>
+      <li id="fn16"><span class="lv lvA">A</span>日本郵便，航空会社の貨物システム不具合に伴う郵便物・ゆうパックなどのお届け遅延に関するお知らせ，2026-12-14，<a href="https://www.post.japanpost.jp/service/send/oversea/information/2026/1214_01.html">post.japanpost.jp</a>。</li>
+      <li id="fn17"><span class="lv lvA">A</span>ANA Cargo，【重要】不正アクセス検知に伴う予防的措置としての国内貨物サービスの一時利用停止について，2026-12-13，<a href="https://www.anacargo.jp/ja/news/ana_fly_cargo_227235.html">anacargo.jp</a>。</li>
+      <li id="fn18"><span class="lv lvC">C</span>RTE，Meta platform outages 'not a cyber attack', company says，2026-12-14，<a href="https://www.rte.ie/news/world/2026/1214/1602796-social-media-outages/">rte.ie</a>。CNBC、CBS 轉述同一則貼文。</li>
+      <li id="fn19"><span class="lv lvC">C</span>Business Standard，Microsoft Azure outage, Meta apps down: What happened, what's working now，2026-12-14，<a href="https://www.business-standard.com/technology/tech-news/microsoft-azure-outage-meta-apps-down-what-happened-what-s-working-now-126121400332_1.html">business-standard.com</a>。</li>
+      <li id="fn20"><span class="lv lvC">C</span>CNBC，靛藍航空航班取消報導，2026-12-14，<a href="https://www.cnbc.com/2026/12/14/india-indigo-flights-cancelled-microsoft-outage.html">cnbc.com</a>。「逾 250 班」與「可能與近期軟體或設定變更有關」的轉述。</li>
+      <li id="fn21"><span class="lv lvC">C</span>GeekWire，Microsoft restores Azure storage after outage disrupts flights, school software and business apps，2026-12-13（美西時間），<a href="https://www.geekwire.com/2026/microsoft-restores-azure-storage-after-outage-disrupts-flights-school-software-and-business-apps/">geekwire.com</a>。</li>
+      <li id="fn22"><span class="lv lvC">C</span>explainx，Azure Storage Outage Dec 13: RDAgent Host Agent Failures Hit a Dozen Services，2026-12-14，<a href="https://explainx.ai/blog/azure-storage-outage-rdagent-host-agent-12-services-december-13-2026">explainx.ai</a>。17:30 UTC 起算、「至少 3 小時」估計、區域數未核實的說明。</li>
+      <li id="fn23"><span class="lv lvC">C</span>beinsure，Microsoft Azure outage disrupts cloud services across six continents，2026-12-14，<a href="https://beinsure.com/news/microsoft-azure-outage-disrupts-cloud-services-across-six-continents/">beinsure.com</a>。</li>
+      <li id="fn24"><span class="lv lvC">C</span>中文媒體（新浪）2026-12-14 07:39 與 10:28 報導的標題用語；本文沒有取得網址，只引用字句。</li>
+      <li id="fn25"><span class="lv lvA">A</span>ESAs（EBA、EIOPA、ESMA），The European Supervisory Authorities designate critical ICT third-party providers under the Digital Operational Resilience Act，2025-11-18，<a href="https://www.esma.europa.eu/press-news/esma-news/european-supervisory-authorities-designate-critical-ict-third-party-providers">esma.europa.eu</a>。</li>
+      <li id="fn26"><span class="lv lvA">A</span>ESAs，List of designated critical ICT third-party service providers（DORA 第 31(9) 條），2025-11，<a href="https://www.esma.europa.eu/sites/default/files/2025-11/List_of_designated_CTPPs.pdf">esma.europa.eu/…/List_of_designated_CTPPs.pdf</a>。19 家為本文逐條計數。</li>
+      <li id="fn27"><span class="lv lvA">A</span>英國財政部，The Critical Third Parties (Designation) Regulations 2026（SI 2026 No. 777），2026-07-08 簽署、07-13 生效，<a href="https://www.legislation.gov.uk/uksi/2026/777/made">legislation.gov.uk</a>。</li>
+      <li id="fn28"><span class="lv lvA">A</span>歐盟執委會，Commission designates Amazon's and Microsoft's cloud services under the Digital Markets Act，2026-12-08，<a href="https://digital-markets-act.ec.europa.eu/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act-2026-12-08_en">digital-markets-act.ec.europa.eu</a>。</li>
+      <li id="fn29"><span class="lv lvA">A</span>AWS，Summary of the Amazon DynamoDB Service Disruption in the Northern Virginia (US-EAST-1) Region，2025-10，<a href="https://aws.amazon.com/message/101925/">aws.amazon.com/message/101925/</a>。</li>
+      <li id="fn30"><span class="lv lvA">A</span>Microsoft Azure，Azure status history：Azure Front Door 事後檢討（追蹤編號 YKYN-BWZ），事故日 2025-10-29，<a href="https://azure.status.microsoft/en-us/status/history/?trackingId=YKYN-BWZ">azure.status.microsoft/…?trackingId=YKYN-BWZ</a>。</li>
+      <li id="fn31"><span class="lv lvA">A</span>Microsoft 官方部落格，Helping our customers through the CrowdStrike outage，2024-07-20，<a href="https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-the-crowdstrike-outage/">blogs.microsoft.com</a>。</li>
+      <li id="fn32"><span class="lv lvA">A</span>CrowdStrike，Falcon Content Update Preliminary Post Incident Report，2024-07（2024-07-25 更新），<a href="https://www.crowdstrike.com/en-us/blog/falcon-content-update-preliminary-post-incident-report/">crowdstrike.com</a>。</li>
+      <li id="fn33"><span class="lv lvA">A</span>全國法規資料庫，金融機構作業委託他人處理內部作業制度及程序辦法（修正日期 2026-04-13），<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0380200">law.moj.gov.tw</a>。</li>
+      <li id="fn34"><span class="lv lvA">A</span>金管會新聞稿，〈金管會資安長會議聚焦AI攻擊與代理AI安全，籲金融業強化防禦及應變〉，2026-11-13，<a href="https://www.fsc.gov.tw/ch/home.jsp?id=2&amp;parentpath=0&amp;mcustomize=news_view.jsp&amp;dataserno=202611130001&amp;dtable=News">fsc.gov.tw</a>。</li>
+    </ol>
+  </div>
+  <p class="foot">微軟、各國機關與當事公司的文件以原文為準；媒體說法只做短述並附連結。這頁是資訊整理，不是投資建議。</p>
+</section>
+
+</div>
+</body>
+</html>
