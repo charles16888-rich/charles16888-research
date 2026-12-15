@@ -1,0 +1,1175 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>FDIC 穩定幣規則</title>
+<style>
+:root{
+  --bg:#f5f6f8; --card:#ffffff; --ink:#1b2230; --muted:#5a6577; --line:#dfe3ea; --soft:#eef1f5;
+  --acc:#1a5fd0; --acc-bg:#e1ecfd;
+  --tw:#c2410c; --tw-bg:#fdecdb;
+  --ok:#14804a; --ok-bg:#dcf3e6;
+  --mid:#a86b00; --mid-bg:#fbefd4;
+  --bad:#c0392b; --bad-bg:#fbe3df;
+  --b-net:#1a5fd0; --b-add:#8fb3ef; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#1a5fd0; --s-new:#c2410c;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+    --acc:#86b4ff; --acc-bg:#172a4b;
+    --tw:#ffa06b; --tw-bg:#3e2815;
+    --ok:#4cc586; --ok-bg:#12341f;
+    --mid:#e8ab3c; --mid-bg:#3a2c0c;
+    --bad:#ff7b6e; --bad-bg:#3d1a16;
+    --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+    --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+  --acc:#86b4ff; --acc-bg:#172a4b;
+  --tw:#ffa06b; --tw-bg:#3e2815;
+  --ok:#4cc586; --ok-bg:#12341f;
+  --mid:#e8ab3c; --mid-bg:#3a2c0c;
+  --bad:#ff7b6e; --bad-bg:#3d1a16;
+  --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;overflow-wrap:anywhere}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 64px}
+h1,h2,h3,h4,p{margin:0}
+sup{font-size:.7em;line-height:0}
+sup a{color:var(--acc);text-decoration:none;padding:0 1px}
+sup a + a::before{content:",";color:var(--muted);padding-right:1px}
+.kicker{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.03em}
+h1{font-size:clamp(23px,3.3vw,33px);line-height:1.32;margin-top:4px}
+.trial{margin-top:12px;font-size:14px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
+.trial b{color:var(--ink)}
+.three{margin-top:16px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.three h2{font-size:17px}
+.three ol{margin:8px 0 0;padding-left:1.4em;display:grid;gap:8px;font-size:16px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:14px;align-items:center;font-size:13px;color:var(--muted)}
+.lv{display:inline-flex;align-items:center;font-size:12px;font-weight:700;border-radius:6px;padding:0 7px;line-height:1.7;white-space:nowrap}
+.lvA{color:var(--ok);background:var(--ok-bg)}
+.lvB{color:var(--acc);background:var(--acc-bg)}
+.lvC{color:var(--mid);background:var(--mid-bg)}
+.lvU{color:var(--tw);background:var(--tw-bg)}
+.rj{background:var(--mid-bg);border-radius:4px;padding:0 4px;font-size:.92em;white-space:nowrap}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.toc a{font-size:13.5px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:3px 11px}
+
+section{margin-top:42px}
+h2.sec{font-size:clamp(20px,2.4vw,24px);line-height:1.35}
+.take{margin-top:8px;font-size:16px;max-width:54em}
+.note{margin-top:10px;font-size:13.5px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+
+/* 進度 */
+.ladder{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.ladder li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 10px 12px;font-size:13px;line-height:1.5}
+.ladder li b{display:block;font-size:14.5px;line-height:1.35;margin-bottom:3px}
+.ladder li span{color:var(--muted)}
+.ladder li.done{border-top:5px solid var(--ok)}
+.ladder li.now{border:2px solid var(--tw);border-top-width:5px;background:var(--tw-bg)}
+.ladder li.now::before{content:"現在在這";position:absolute;top:-13px;left:8px;background:var(--tw);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:0 8px;line-height:1.8}
+.ladder li.next{border-top:5px dashed var(--line)}
+
+/* 稅率比較 */
+.rates{margin-top:16px;padding:14px 16px}
+.rr{display:grid;grid-template-columns:92px minmax(0,1fr) 128px;gap:10px;align-items:center;padding:4px 0}
+.rr .nm{font-size:14.5px;font-weight:700;text-align:right}
+.rr.tw .nm{color:var(--tw)}
+.rr .tr{position:relative;height:24px;background:var(--soft);border-radius:6px;overflow:hidden}
+.rr .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.rr .tr i.net{background:var(--b-net)}
+.rr .tr i.add{background:var(--b-add)}
+.rr .tr i.oth{background:var(--b-oth)}
+.rr.tw .tr{outline:2px solid var(--tw);outline-offset:1px}
+.rr .v{font-size:14px;line-height:1.35}
+.rr .v b{font-size:15.5px}
+.rr .v small{display:block;color:var(--muted);font-size:12px}
+.rkey{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13.5px}
+.rkey span{display:inline-flex;align-items:center;gap:6px}
+.rkey i{width:14px;height:12px;border-radius:3px;display:inline-block}
+
+/* 不疊加的算法 */
+.stk{margin-top:16px;padding:14px 16px;display:grid;gap:10px}
+.sr{display:grid;grid-template-columns:150px minmax(0,1fr) 58px;gap:10px;align-items:center}
+.sr .nm{font-size:14px;line-height:1.4;font-weight:700}
+.sr .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.sr .bar{display:flex;height:30px;border-radius:6px;overflow:hidden;background:var(--soft)}
+.sr .bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;min-width:0}
+.sr .bar .mfn{background:var(--s-mfn)}
+.sr .bar .old{background:var(--s-old)}
+.sr .bar .new{background:var(--s-new)}
+.sr .tot{font-size:18px;font-weight:800;text-align:right}
+
+/* 時間線 */
+.tl{list-style:none;margin:16px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:131px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl li{position:relative;display:grid;grid-template-columns:118px minmax(0,1fr);gap:28px;padding:6px 0}
+.tl li::before{content:"";position:absolute;left:126px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--muted)}
+.tl li.us::before{border-color:var(--acc);background:var(--acc)}
+.tl li.tw::before{border-color:var(--tw);background:var(--tw)}
+.tl li.fut::before{border-style:dashed;background:var(--card)}
+.tl li.big::before{width:16px;height:16px;left:124px;top:12px;border-color:var(--tw);background:var(--tw);box-shadow:0 0 0 4px var(--tw-bg)}
+.tl .d{font-size:14px;font-weight:700;text-align:right;line-height:1.5;padding-top:4px}
+.tl .d small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.tl .e{font-size:15px;line-height:1.6;padding-top:3px}
+.tl .e .lv{margin-left:6px;vertical-align:1px}
+
+/* 豁免三欄 */
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.gc{padding:14px 16px;border-top:5px solid var(--c)}
+.gc h3{font-size:16px;color:var(--c);line-height:1.4}
+.gc p.sub{font-size:13px;color:var(--muted);margin-top:2px}
+.gc ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.gc li{font-size:14px;line-height:1.55;padding-left:12px;border-left:3px solid var(--line)}
+.gc li small{color:var(--muted)}
+.gok{--c:var(--ok)} .g232{--c:var(--acc)} .gno{--c:var(--bad)}
+.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.cnt div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.cnt b{display:block;font-size:22px;line-height:1.2}
+.cnt span{font-size:13px;color:var(--muted)}
+
+/* 標題對原文 */
+.vs{display:grid;gap:10px;margin-top:16px}
+.vr{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+.vr .h{background:var(--soft);padding:12px 14px;font-size:15px;font-weight:700;line-height:1.5}
+.vr .h small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.vr .o{padding:12px 16px;font-size:14.5px;line-height:1.65}
+.vr .o small{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+.vr .o q{font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;color:var(--muted);quotes:"“" "”"}
+
+/* 官方說法 */
+.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.cc{padding:12px 16px}
+.cc .top{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.cc p{font-size:14.5px;line-height:1.65}
+.cc p.chk{font-size:13px;color:var(--muted);margin-top:6px}
+
+/* 接下來 */
+.nx{display:grid;gap:8px;margin-top:16px}
+.nr{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.nr .d{font-weight:700;font-size:14.5px}
+.nr .d.u{color:var(--muted)}
+.nr .t{font-size:14.5px;line-height:1.6}
+.miss{margin-top:16px;background:var(--soft);border:1px dashed var(--muted);border-radius:12px;padding:12px 16px}
+.miss h3{font-size:15.5px}
+.miss ul{margin:6px 0 0;padding-left:1.2em;font-size:14.5px;display:grid;gap:4px}
+
+/* 來源 */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.stat b{display:block;font-size:clamp(19px,5vw,23px);line-height:1.25;white-space:nowrap}
+.stat span{display:block;font-size:13px;color:var(--muted)}
+.fn{margin-top:16px;padding:12px 16px}
+.fn ol{margin:0;padding-left:1.8em;display:grid;gap:7px;font-size:13.5px;line-height:1.6}
+.fn li .lv{margin-right:4px}
+.fn a{color:var(--acc);word-break:break-all}
+.foot{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.7}
+
+/* 新增：先搞懂背景與 17 項產品舉例 */
+.subh{margin-top:22px;font-size:16.5px;line-height:1.4}
+.bg-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.bgc{padding:14px 16px;display:grid;gap:8px;align-content:start}
+.bgc h3{font-size:16px;line-height:1.4}
+.bgc p{font-size:14.5px;line-height:1.65}
+.bgc ul{margin:0;padding-left:1.2em;display:grid;gap:5px;font-size:14px;line-height:1.55}
+.myth{margin-top:14px;background:var(--tw-bg);border:1px solid var(--tw);border-radius:12px;padding:12px 16px;font-size:14.5px;line-height:1.65}
+.myth h3{font-size:15.5px;color:var(--tw);margin-bottom:4px}
+.myth ul{margin:4px 0 0;padding-left:1.25em;display:grid;gap:5px}
+
+.tbl-wrap{margin-top:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.ctbl,.ptbl{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.55}
+.ctbl{min-width:540px}
+.ptbl{min-width:760px}
+.ctbl th,.ctbl td,.ptbl th,.ptbl td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ctbl thead th,.ptbl thead th{background:var(--soft);font-size:13px;font-weight:700;white-space:nowrap}
+.ctbl tbody tr:last-child td,.ptbl tbody tr:last-child td{border-bottom:none}
+.ptbl th.num,.ptbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ptbl td.num b{font-size:14.5px}
+.ptbl tr.grp td{background:var(--soft);font-weight:700;font-size:13.5px;color:var(--ink);padding:7px 11px}
+.ptbl .code{display:block;font-size:12px;color:var(--muted);font-family:Consolas,"Cascadia Mono",monospace}
+.ptbl .subv{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
+.ptbl .hi{color:var(--tw)}
+.ptbl .ok{color:var(--ok)}
+.ptbl .bad{color:var(--bad)}
+
+.chain{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.chain li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;box-shadow:var(--shadow)}
+.chain li .step{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.chain li .num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;flex-shrink:0}
+.chain li.now-step{border:2px solid var(--tw);background:var(--tw-bg)}
+.chain li.now-step .num{background:var(--tw)}
+.chain li b{display:block;font-size:15px;line-height:1.4;margin-bottom:4px}
+.chain li .src{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:12px;color:var(--muted)}
+
+.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.gloss div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.6}
+.gloss b{display:block;font-size:14.5px;margin-bottom:2px}
+
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.fc{padding:12px 14px;border-top:4px solid var(--c)}
+.fc h3{font-size:15px;color:var(--c);line-height:1.35}
+.fc p{font-size:13.5px;line-height:1.6;margin-top:5px}
+.fc .eq{margin-top:6px;background:var(--soft);border-radius:8px;padding:6px 9px;font-size:13px;font-weight:700}
+.f-now{--c:var(--s-old)} .f-prop{--c:var(--tw)} .f-alt{--c:var(--bad)}
+
+.assume{margin-top:14px;background:var(--mid-bg);border:1px dashed var(--mid);border-radius:12px;padding:11px 15px;font-size:14px;line-height:1.65}
+.assume b{color:var(--ink)}
+
+.pchart{margin-top:16px;padding:14px 16px;display:grid;gap:14px}
+.pr{display:grid;grid-template-columns:168px minmax(0,1fr);gap:12px;align-items:center}
+.pr .pn{font-size:14px;font-weight:700;line-height:1.4}
+.pr .pn small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.pr .bars{display:grid;gap:5px}
+.pr .br{display:grid;grid-template-columns:56px minmax(0,1fr) 48px;gap:8px;align-items:center;font-size:12.5px}
+.pr .br .lb{color:var(--muted);text-align:right;white-space:nowrap}
+.pr .br .tr{height:16px;background:var(--soft);border-radius:5px;overflow:hidden;position:relative}
+.pr .br .tr i{display:block;height:100%;border-radius:5px}
+.pr .br .tr i.c-now{background:var(--s-old)}
+.pr .br .tr i.c-prop{background:var(--s-new)}
+.pr .br .tr i.c-alt{background:var(--bad)}
+.pr .br .tr i.c-zero{background:var(--ok);min-width:4px}
+.pr .br .val{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll-hint{font-size:12.5px;color:var(--muted);margin-top:12px}
+
+@media (max-width:900px){
+  .ladder{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}
+  .g3,.cnt,.bg-cards,.chain,.f3{grid-template-columns:minmax(0,1fr)}
+  .cl,.gloss{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .ladder{grid-template-columns:minmax(0,1fr);row-gap:14px}
+  .ladder li.now{margin-top:6px}
+  .rr{grid-template-columns:64px minmax(0,1fr) 96px;gap:8px}
+  .rr .nm{font-size:13.5px}
+  .rr .v{font-size:13px}
+  .sr{grid-template-columns:minmax(0,1fr) 52px;row-gap:4px}
+  .sr .nm{grid-column:1 / -1}
+  .pr{grid-template-columns:minmax(0,1fr);gap:6px}
+  .pr .br{grid-template-columns:50px minmax(0,1fr) 46px;gap:6px}
+  .tl::before{left:7px}
+  .tl li{grid-template-columns:minmax(0,1fr);gap:2px;padding:6px 0 6px 28px}
+  .tl li::before{left:2px}
+  .tl li.big::before{left:0}
+  .tl .d{text-align:left}
+  .vr{grid-template-columns:minmax(0,1fr)}
+  .nr{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+/* ===== 共用追加樣式（301 那篇沒有、之後每篇都用）。init_template.py 會把這個檔併進 template\head.html ===== */
+
+/* 長引文自己一行 */
+.qline{display:block;margin-top:6px;font-family:Consolas,"Cascadia Mono",monospace;font-size:12.5px;line-height:1.6;color:var(--muted);quotes:"\201c" "\201d"}
+
+/* --- v2 結構：首屏四問、跳轉按鈕、收合的來源等級／名詞速查／原文 --- */
+.four{margin-top:14px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.four h2{font-size:17px}
+.four dl{margin:8px 0 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 12px}
+.four dt{font-size:13.5px;font-weight:800;color:var(--acc);padding-top:1px}
+.four dd{margin:0;font-size:15.5px;line-height:1.65}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.jump a{flex:1 1 220px;display:block;text-decoration:none;font-size:14.5px;font-weight:700;color:var(--acc);background:var(--acc-bg);border:1px solid var(--acc);border-radius:10px;padding:9px 12px}
+.legend-pop,.gloss-pop{margin-top:12px;font-size:13.5px}
+.legend-pop summary,.gloss-pop summary{cursor:pointer;color:var(--acc);font-weight:700}
+.legend-pop>div,.legend-pop>ul,.gloss-pop>dl{margin:8px 0 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.legend-pop>div,.legend-pop>ul{display:grid;gap:6px;list-style:none}
+.gloss-pop dl{display:grid;gap:6px}
+.gloss-pop dt{font-weight:700}
+.gloss-pop dd{margin:0 0 4px;color:var(--muted)}
+.oq{margin:6px 0 2px;font-size:13px}
+.oq summary{cursor:pointer;color:var(--muted);font-weight:600}
+.oq q{display:block;margin-top:6px;padding:8px 12px;background:var(--soft);border-left:3px solid var(--acc);border-radius:6px;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.6;color:var(--ink);quotes:"\201c" "\201d"}
+
+/* --- v3 圖像元件（2026-12-01）。顏色語意固定：綠＝准或已確認、黃＝附條件或延後、紅＝駁回或沒准、灰＝不在權限或媒體說法、藍＝中性數字 --- */
+
+/* 1 首屏：三個大數字＋進度條 */
+.hero3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.hero3 div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow)}
+.hero3 b{display:block;font-size:clamp(19px,5.6vw,28px);line-height:1.2}
+.hero3 span{display:block;font-size:12.5px;color:var(--muted);line-height:1.45}
+.hero3 .ok b{color:var(--ok)} .hero3 .mid b{color:var(--mid)} .hero3 .bad b{color:var(--bad)} .hero3 .num b{color:var(--acc)}
+.steps{display:flex;gap:4px;margin:10px 0 0;padding:0;list-style:none}
+.steps li{flex:1 1 0;min-width:0;font-size:11.5px;line-height:1.35;text-align:center;padding:6px 3px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.steps li b{display:block;font-size:12.5px}
+.steps li.done{background:var(--ok-bg);color:var(--ok)}
+.steps li.now{background:var(--tw);color:var(--card)}
+
+/* 2 範圍帶：把一段範圍（高度、金額、稅率區間）照比例切成幾段 */
+.band{margin-top:14px;padding:16px 16px 14px}
+.band .rowlab{font-size:13px;font-weight:700;margin:10px 0 4px}
+.band .rowlab:first-child{margin-top:0}
+.band .track{position:relative;display:flex;height:30px;border-radius:7px;overflow:hidden;background:var(--soft)}
+.band .seg{height:100%}
+.seg.ok{background:var(--ok)} .seg.mid{background:var(--mid)} .seg.bad{background:var(--bad)} .seg.ask{background:var(--b-add)} .seg.num{background:var(--b-net)}
+.seg.no{background:repeating-linear-gradient(45deg,var(--b-oth) 0 6px,transparent 6px 12px)}
+.band .ticks{position:relative;height:34px;font-size:11.5px;color:var(--muted)}
+.band .ticks span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
+.band .ticks span.low{top:17px}
+.band .ticks span:first-child{transform:none}
+.band .ticks span:last-child{transform:translateX(-100%)}
+.keyl{display:grid;gap:5px;margin-top:10px;font-size:13.5px}
+.keyl span{display:flex;gap:8px;align-items:baseline}
+.keyl i{flex:0 0 14px;height:12px;border-radius:3px;display:inline-block;transform:translateY(1px)}
+
+/* 3 單位圖：一格代表固定數量，量級差很多時用（橫條會細到看不見） */
+.units{margin-top:14px;padding:14px 16px;display:grid;gap:12px}
+.urow{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:start}
+.urow .nm{font-size:13.5px;font-weight:700;line-height:1.4}
+.urow .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:2px;max-width:560px}
+.cells i{aspect-ratio:1;border-radius:2px;background:var(--b-net)}
+.cells.plan i{background:var(--b-add)}
+.cells.real i{background:var(--b-oth)}
+.cells i.half{background:linear-gradient(90deg,var(--b-net) 50%,var(--soft) 50%)}
+.cells.plan i.half{background:linear-gradient(90deg,var(--b-add) 50%,var(--soft) 50%)}
+.cells.real i.half{background:linear-gradient(90deg,var(--b-oth) 50%,var(--soft) 50%)}
+
+/* 4 階梯圖＋時間尺：幾個期限各要做到多少、彼此隔多久 */
+.ms{margin-top:14px;padding:16px}
+.ms .bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;align-items:end;height:150px;border-bottom:2px solid var(--line)}
+.ms .bars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.ms .bars b{font-size:14px;margin-bottom:3px}
+.ms .bars i{display:block;background:var(--b-net);border-radius:6px 6px 0 0;min-height:4px}
+.ms .lab{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;text-align:center;font-size:12.5px;margin-top:6px}
+.ms .lab small{display:block;color:var(--muted);font-size:11.5px}
+.ruler{display:flex;margin-top:14px;font-size:11.5px;color:var(--muted);text-align:center}
+.ruler span{border-top:4px solid var(--b-add);padding-top:4px;min-width:0}
+.ruler span.wait{border-top-color:var(--mid)}
+
+/* 5 裁決列：一列一個爭點，中間的色塊是結果 */
+.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)} .chip.mid{background:var(--mid-bg);color:var(--mid)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)} .chip.out{background:var(--soft);color:var(--muted)}
+.rul{display:grid;gap:8px;margin-top:14px}
+.rul .r{display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(0,1.6fr);gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.rul .r .chip{justify-self:start}
+.rul .issue{font-size:14.5px;font-weight:700;line-height:1.4}
+.rul .issue small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.rul .why{font-size:13.5px;line-height:1.5;color:var(--muted)}
+
+/* 6 來源強度條：這篇有多少靠官方原文 */
+.srcbar{margin-top:14px;padding:14px 16px}
+.srcbar .track{display:flex;height:26px;border-radius:7px;overflow:hidden}
+.srcbar .track i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:var(--card);min-width:0;white-space:nowrap;overflow:hidden}
+.srcbar .track i.a{background:var(--ok)} .srcbar .track i.b{background:var(--acc)} .srcbar .track i.u{background:var(--tw)} .srcbar .track i.c{background:var(--mid)}
+
+@media (max-width:640px){
+  .four dl{grid-template-columns:minmax(0,1fr);gap:2px}
+  .four dd{margin-bottom:8px}
+  .hero3{grid-template-columns:minmax(0,1fr)}
+  .hero3 div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center}
+  .hero3 b{font-size:20px;line-height:1.25}
+  .steps li{font-size:10.5px}
+  .steps li b{font-size:11.5px}
+  .urow{grid-template-columns:minmax(0,1fr);gap:4px}
+  .rul .r{grid-template-columns:minmax(0,1fr);gap:4px}
+}
+
+/* 相關議題（2026-12-06）：文末延伸問題，像 Perplexity；related.md 由 assemble_page.py 放進第 6 節最後 */
+.related{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 4px;box-shadow:var(--shadow)}
+.related h3{font-size:15.5px;margin:0}
+.related h3 small{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:2px}
+.related ol{list-style:none;margin:8px 0 0;padding:0}
+.related li{position:relative;border-top:1px solid var(--line);padding:9px 56px 9px 0}
+.related li::after{content:"\5F85\89E3\6790";position:absolute;right:0;top:11px;font-size:11.5px;line-height:1.4;padding:1px 6px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.related li.done::after{content:"\2192";background:none;font-size:16px;top:8px;font-weight:700;color:var(--tw)}
+.related .rq{display:block;font-weight:600;line-height:1.5}
+.related .rw{display:block;font-size:13px;line-height:1.5;color:var(--muted);margin-top:2px}
+.related li.done a{display:block;color:inherit;text-decoration:none}
+.related li.done .rq{color:var(--tw)}
+/* 本篇追加 */
+/* 本篇沿用現有元件，沒有新增樣式。 */
+.backlink{margin:0 0 8px;font-size:14px}.backlink a{color:var(--acc);text-decoration:none}.backlink a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="backlink"><a href="../../category.html?cat=news-analysis">← 新聞解析</a></p>
+  <p class="kicker">新聞解析｜資料截至 2026-12-15 22:59（台灣時間）</p>
+  <h1>穩定幣不是存款：準備金只按發行人的公司戶，加總保到 25 萬美元</h1>
+  <div class="hero3" role="img" aria-label="三個重點：規則 2027-01-18 才生效；及時贖回的政策上限是 2 個營業日；存款保險沿用既有的 25 萬美元，是發行人公司戶加總，不是每位持幣人。">
+    <div class="mid"><b>2027-01-18</b><span>規則生效日<br>和母法同一天，還沒到</span></div>
+    <div class="mid"><b>2 個營業日</b><span>贖回政策上限<br>還要完成客戶建立</span></div>
+    <div class="num"><b>25 萬美元</b><span>既有存款保險上限<br>發行人公司戶加總，不是每位持幣人</span></div>
+  </div>
+  <ol class="steps" aria-label="進度：2025-07-18 母法制定、2025-12-19 申請提案、2026-04-10 標準提案、2026-10-21 OCC 定案、2026-12-10 理事會通過、2026-12-14 公報刊登（現在）、2027-01-18 尚未生效">
+    <li class="done"><b>母法制定</b>2025-07-18</li>
+    <li class="done"><b>申請提案</b>2025-12-19</li>
+    <li class="done"><b>標準提案</b>2026-04-10</li>
+    <li class="done"><b>OCC定案</b>2026-10-21</li>
+    <li class="done"><b>理事通過</b>2026-12-10</li>
+    <li class="now"><b>公報刊登</b>2026-12-14</li>
+    <li><b>尚未生效</b>2027-01-18</li>
+  </ol>
+  <div class="four">
+    <h2>先看結論</h2>
+    <dl>
+      <dt>之前已經知道的</dt>
+      <dd>GENIUS Act 於 2025-07-18 制定，2027-01-18 生效。FDIC 在 2025-12-19 提過申請程序、2026-04-10 提過標準。OCC 在 2026-10-21 已宣布自己的最終規則。<sup><a href="#fn1">1</a><a href="#fn7">7</a></sup></dd>
+      <dt>這次新增的</dt>
+      <dd>2026-12-15 的聯邦公報是 12 月 10 日理事會的事後通知，不是新表決。新聞稿 12 月 10 日寫通過；規則全文 12 月 14 日才刊登，生效日仍是 2027-01-18。<sup><a href="#fn2">2</a><a href="#fn5">5</a><a href="#fn1">1</a></sup></dd>
+      <dt>還沒定的</dt>
+      <dd>FDIC 沒有宣布開始收件，豁免也沒寫進條文。聯準會與信用合作社仍是草案。台灣專法已公布，施行日還沒定。<sup><a href="#fn1">1</a><a href="#fn9">9</a><a href="#fn10">10</a><a href="#fn14">14</a></sup></dd>
+      <dt>下一個驗證點</dt>
+      <dd>2027-01-13 看申報表意見截止有沒有改。2027-01-18 看母法與 FDIC、OCC 規則是否照這個日期生效。這之前若 FDIC 另公告開始收件，就要改「尚未收件」。<sup><a href="#fn6">6</a><a href="#fn1">1</a></sup></dd>
+    </dl>
+  </div>
+  <nav class="jump">
+    <a href="#s1">看誰能發、準備與贖回 ↓</a>
+    <a href="#s2">12 月 15 日是不是新表決 ↓</a>
+    <a href="#s5">和台灣的規則差在哪 ↓</a>
+  </nav>
+  <nav class="toc">
+    <a href="#s1">原文寫了什麼</a>
+    <a href="#s2">標題差在哪</a>
+    <a href="#s3">規模與時間</a>
+    <a href="#s4">各方說法</a>
+    <a href="#s5">對台灣</a>
+    <a href="#s6">接下來</a>
+  </nav>
+  <details class="legend-pop">
+    <summary>ⓘ 來源等級說明</summary>
+    <div>
+      <span><span class="lv lvA">A</span> 當事機關原文</span>
+      <span><span class="lv lvB">B</span> 兩個以上獨立來源一致</span>
+      <span><span class="lv lvC">C</span> 單一媒體</span>
+      <span><span class="lv lvU">單方說法</span> 當事人自己的主張或政治表述</span>
+      <span><span class="rj">研究者推算</span> 只用於圖的長度，沒有改官方數字</span>
+    </div>
+  </details>
+</header>
+
+<section id="s1">
+  <h2 class="sec">銀行不能自己發幣，幣也不是存款保險</h2>
+  <p class="take">能向 FDIC 申請的，是有存款保險的州非會員銀行和州儲貸協會，而且必須透過子公司。準備在任何時點至少要一比一。持有這枚幣不得因此收利息。規則 2027-01-18 才生效，FDIC 還沒有宣布開始收件。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></p>
+
+  <div class="g3">
+    <div class="card gc gok">
+      <h3>已經寫進最終規則</h3>
+      <p class="sub">2026-12-14 刊登，2027-01-18 生效</p>
+      <ul>
+        <li>申請人是承保的州非會員銀行，或承保的州儲貸協會，透過子公司發行。<small>銀行本身不是發行人。</small></li>
+        <li>準備資產價值任何時點不得低於已發行、還沒贖回的支付型穩定幣。</li>
+        <li>贖回政策要寫明：及時贖回不得超過兩個營業日。只有 FDIC 可以加裁量性限制。</li>
+        <li>不得只因為持有、使用或保留這枚幣，付給持幣人利息或收益。</li>
+        <li>最低資本不得低於 500 萬美元。這是資本地板，不是存款保險。</li>
+        <li>另備一筆等於 12 個月總費用的營運後備，和準備分開。</li>
+      </ul>
+    </div>
+    <div class="card gc g232">
+      <h3>附帶條件</h3>
+      <p class="sub">兩個營業日不是按下去就起算</p>
+      <ul>
+        <li>義務要等三件事都完成：發行人收到贖回要求、客戶建立做完、沒有洗錢、制裁或法院命令擋住。</li>
+        <li>客戶建立的程序，必須合理設計成不會拖延，包含壓力大的時候。</li>
+        <li>營業日不含星期六、星期日和美國聯邦假日。</li>
+        <li>單一交易對手不得超過準備的 40%。美國政府，以及集中清算的附買回、反向附買回除外。</li>
+        <li>24 小時內合計贖回超過流通發行價值的 10%，要立刻通知 FDIC，並可以申請延長。</li>
+        <li>收到申請後 30 日內要通知是否實質完整；實質完整後 120 日內要准或駁。逾期沒決定，申請視為核准。</li>
+      </ul>
+    </div>
+    <div class="card gc gno">
+      <h3>這份沒有准、或不是 FDIC 在管</h3>
+      <p class="sub">不要讀成全部美國銀行都能發</p>
+      <ul>
+        <li>支付型穩定幣不是 FDIC 存款保險，也不按持幣人穿透投保。</li>
+        <li>提案裡把關係企業、第三方安排推定成付息違規的條款，最終拿掉了。</li>
+        <li>母法第 5(f) 條的豁免沒寫進條文。下一句說，FDIC 仍可依法律授權給予，不是放棄。</li>
+        <li>FDIC 沒有宣布開始收件。OCC 從 2026-12-14 就在收申請和豁免。</li>
+        <li>全國性銀行在 OCC。聯準會監理的銀行、信用合作社子公司，目前仍是草案。</li>
+        <li>洗錢防制那份提案不在這次合併規則裡，FDIC 說另行定案。母法第 11(g) 條的清償責任，也還在考慮要不要另訂規則。</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note">三欄的日期與條件見最終規則、12 月 10 日新聞稿與金融機構信函。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a><a href="#fn9">9</a></sup></p>
+
+  <p>條文的申請主體寫得很窄。州非會員銀行，白話就是有 FDIC 存款保險、但不是聯準會會員的州設立銀行。州儲貸協會是另一類承保機構。兩邊都是「子公司核准之後」才成為受 FDIC 監理的許可支付型穩定幣發行人（簡稱 PPSI）。<sup><a href="#fn1">1</a></sup></p>
+  <details class="oq">
+    <summary>原文：最終規則第 303.252(a) 條，誰可以申請</summary>
+    <q>This section sets forth the application requirements and procedures for an FDIC-insured State nonmember bank or an FDIC-insured State savings association to submit an application to the FDIC to issue payment stablecoins through a subsidiary that shall become a permitted payment stablecoin issuer under the Guiding and Establishing National Innovation for U.S. Stablecoins Act (12 U.S.C. 5901 et seq.) (GENIUS Act).</q>
+  </details>
+
+  <p>存款保險的澄清，範圍比申請程序大。金融機構信函寫明，信函內容適用全部 FDIC 承保機構；另兩句分別寫全部 FDIC 監理機構，以及全部受 FDIC 監理的許可發行人。所以「準備存款怎麼保」不限於會來申請發幣的那類銀行。申請程序本身仍然只對州非會員銀行和州儲貸協會。<sup><a href="#fn3">3</a><a href="#fn1">1</a></sup></p>
+  <details class="oq">
+    <summary>原文：FIL-79-2026，適用對象其中一句</summary>
+    <q>The contents of, and material referenced in, this FIL apply to all FDIC-insured financial institutions.</q>
+  </details>
+
+  <h3 class="subh">一比一是準備，不是保險</h3>
+  <p>發行人必須維持辨識得出來的準備。準備資產價值在任何時點都要達到或超過自己發行、尚未贖回的支付型穩定幣總面額。可以自己持有，也可以放在合格金融機構保管。某一檔準備不夠時，要書面通知 FDIC，FDIC 可以要求暫停發行、補足，或把流通中的幣有秩序地贖回。<sup><a href="#fn1">1</a></sup></p>
+  <details class="oq">
+    <summary>原文：最終規則第 350.4(a)(1) 條，一比一</summary>
+    <q>A permitted payment stablecoin issuer shall: (1) Maintain identifiable reserves fully backing the outstanding payment stablecoins of the permitted payment stablecoin issuer, the reserve asset value of which must at all times meet or exceed the total outstanding issuance value of payment stablecoins issued by the permitted payment stablecoin issuer</q>
+  </details>
+
+  <p>最終條文第 350.4(f) 條把準備限於下面幾類。這是定案條文，不是提案前言那段「原本會包含」的清單。前言說前幾類有修改，並新增第 8 類。<sup><a href="#fn1">1</a></sup></p>
+  <ul>
+    <li>美國硬幣和紙幣，含聯邦準備券。</li>
+    <li>存在聯邦準備銀行帳戶裡的餘額。</li>
+    <li>存在承保銀行、可隨時提取的存款，或承保信用合作社的股份，含外國分行。</li>
+    <li>剩餘期限 93 日以內，或發行當時期限就是 93 日以內的國庫券、中期公債、長期公債。前言另澄清：剩餘期限 93 日以內的浮動利率國庫票據（FRN）和抗通膨國庫證券（TIPS）可以算；本金利息拆開的 STRIPS，在剩餘期限 93 日以內時也可以。</li>
+    <li>發行人把證券賣出、隔夜、以期限 93 日以內的國庫券擔保，而且符合再質押例外時收到的錢。</li>
+    <li>發行人買進證券的隔夜反向附買回，以國庫證券擔保並依市場慣例超額擔保，而且是三方、集中清算，或雙邊但交易對手在嚴重壓力下仍被認定信用足夠。</li>
+    <li>依《投資公司法》登記的投資公司證券，或其他已登記的政府貨幣市場基金，而且只投資上面第 1 到第 6 類。</li>
+    <li>FDIC 另外核准的、流動性相當的聯邦政府發行資產。這一籃目前沒有點名任何一項。FDIC 說會少用這項權力，若以後核准，會把清單放上網站。</li>
+  </ul>
+  <details class="oq">
+    <summary>原文：最終規則前言，93 日國庫證券含 FRN 與 TIPS</summary>
+    <q>The FDIC is also clarifying that any Treasury bill, note, or bond with a remaining maturity of 93 days or less may serve as a reserve asset and that this includes Treasury Floating Rate Notes (FRNs) and Treasury Inflation-Protected Securities (TIPS) with a remaining maturity of 93 days or less.</q>
+  </details>
+  <details class="oq">
+    <summary>原文：最終規則前言，額外的聯邦資產目前沒有點名</summary>
+    <q>At this time, the FDIC has not identified, nor did commenters identify, any particular Federal Government-issued asset that might be considered a ``similarly liquid Federal Government-issued'' asset.</q>
+  </details>
+
+  <p>附買回要分開看。上面第 5 類是「附買回收到的錢可以當準備」。另一件事是：為了應付合理預期的贖回，發行人可以把期限 93 日以內的國庫券拿去作附買回、製造流動性，不論有沒有集中清算，都不必再逐案事先請 FDIC 核准。前言的說法是，法律要求這類用途要經過 FDIC 核准，但沒規定核准的形式，所以最終規則預先核准。<sup><a href="#fn1">1</a></sup></p>
+  <details class="oq">
+    <summary>原文：最終規則前言，預先核准特定附買回</summary>
+    <q>Consequently, the FDIC is pre-approving repurchase agreements for such use in the final rule.</q>
+  </details>
+
+  <h3 class="subh">兩個營業日：先完成客戶建立，再排除法律障礙</h3>
+  <p>金融機構信函把起算寫成：收到贖回要求、客戶建立成功、並滿足適用法律之後的兩個營業日；FDIC 在規定情形下可以延長。條文的政策文字則寫，及時贖回不得超過「提出贖回當日」起兩個營業日，並指回前面的起算條件。兩句要一起讀。不是按出申請之後、中間沒有別的條件就滿兩天。<sup><a href="#fn3">3</a><a href="#fn1">1</a></sup></p>
+  <details class="oq">
+    <summary>原文：FIL-79-2026，兩個營業日的起算</summary>
+    <q>Requires PPSIs to redeem payment stablecoins within two business days after receiving a redemption request, successfully onboarding the customer, and satisfying applicable legal requirements, as described in the rule, unless the FDIC extends the timeframe under specified circumstances.</q>
+  </details>
+  <details class="oq">
+    <summary>原文：最終規則第 350.5(a)(1) 與 (c) 條，贖回何時開始、政策上限是什麼</summary>
+    <q>A permitted payment stablecoin issuer's obligation to redeem begins once: (i) The permitted payment stablecoin issuer has received a redemption request from a customer; (ii) The customer has been successfully onboarded, provided the permitted payment stablecoin issuer's onboarding procedures are reasonably designed to not delay the onboarding of retail or other customers, including in times of stress; and (iii) There are no legal impediments to redemption, including anti-money laundering and sanctions obligations, and any lawful orders have been satisfied. … (1) That timely redemption may not exceed two business days following the date of the requested redemption consistent with paragraph (a)(1) of this section; and (2) That any discretionary limitations on timely redemptions can only be imposed by the FDIC.</q>
+  </details>
+  <details class="oq">
+    <summary>原文：最終規則第 350.1 條，營業日定義</summary>
+    <q>Business day means any day other than a Saturday, Sunday, or Federal holiday.</q>
+  </details>
+  <p>單一個 24 小時內，合計贖回要求超過流通發行價值的 10%，就叫重大贖回。發行人要立刻通知 FDIC，也可以請 FDIC 延長上面那個兩個營業日。FDIC 可以准、可以不准，也可以加上裁量性限制。<sup><a href="#fn1">1</a></sup></p>
+
+  <h3 class="subh">不付息；推定條款拿掉了</h3>
+  <p>發行人不得只因為對方持有、使用或保留支付型穩定幣，就付任何形式的利息或收益，現金、代幣或其他對價都算。這條照提案保留，並與 OCC 的最終規則一致。提案另有一項可反駁推定，把關係企業和相關第三方的安排先當成違規；最終沒有採用。FDIC 的理由是，這項推定會讓市場參與者明顯混淆，而且可能又太窄又太寬。<sup><a href="#fn1">1</a></sup></p>
+  <details class="oq">
+    <summary>原文：最終規則前言，付息禁止保留、推定不採用</summary>
+    <q>Consistent with the final rule issued by the OCC, the final rule adopts the prohibition on the payment of interest or yield as proposed but does not adopt the proposed rebuttable presumption.</q>
+  </details>
+  <details class="oq">
+    <summary>原文：最終規則前言，拿掉推定的理由</summary>
+    <q>Furthermore, based on the comments received, the FDIC has determined that the proposed presumption could cause significant confusion for market participants and may have been both too narrow and too broad to serve its intended purpose.</q>
+  </details>
+
+  <h3 class="subh">500 萬美元是資本地板，12 個月費用是另一筆</h3>
+  <p>各發行人的最低資本都不得低於 500 萬美元。新設發行人是指核准未滿三年的發行人，要持有「核准條件所定金額」或 500 萬美元裡較高的那個，並維持 36 個月；這 36 個月可以依核准條件或 FDIC 後來的決定縮短或拉長。原文這句跨了公報頁碼，這裡只改述。持續營業之後，最低資本是發行人按自己的風險估出來的金額，或 500 萬美元，取較高者。FDIC 也可以對個別發行人要求更高的起始資本。<sup><a href="#fn1">1</a></sup></p>
+  <details class="oq">
+    <summary>原文：最終規則前言，資本不得低於 500 萬美元</summary>
+    <q>However, to provide a baseline across all PPSIs, the final rule provides that the minimum capital requirement cannot be lower than $5 million.</q>
+  </details>
+  <p>營運後備是另一個義務：維持等於 12 個月總費用的資產，而且要和準備分開列示。最終條文列的資產是美國硬幣與紙幣、聯邦準備銀行帳戶餘額、美國承保存款或信用合作社股份，以及剩餘或發行期限 93 日以內的國庫證券。前言說這項要求照案採納、但有調整：經 FDIC 事先書面同意，可以排除與持續營運無關的一次性費用；若併購另一家發行人，要把對方的歷史費用算進來。不要把提案當時的資產清單直接當成這份最終清單。次順位債最多可以填營運後備要求的 50%，債權要次於持幣人和一般債權人，還有年限等條件，細目在第 350.8(c) 條。<sup><a href="#fn1">1</a></sup></p>
+  <details class="oq">
+    <summary>原文：最終規則第 350.9(b)(1) 條，營運後備金額</summary>
+    <q>A permitted payment stablecoin issuer shall maintain assets: (1) Equal to 12 months of total expenses.</q>
+  </details>
+  <p>母行這邊，最終規則用「去合併」和指定調整，處理法律上的合併資本限制，包含發行人的保留盈餘和虧損。12 月 10 日同一場會另有一份銀行資本最終規則，那份的數字不在這篇。<sup><a href="#fn1">1</a><a href="#fn5">5</a></sup></p>
+
+  <h3 class="subh">25 萬美元保的是發行人的公司存款</h3>
+  <p>支付型穩定幣本身不是 FDIC 的保險。拿去當準備的存款，是發行人的存款，最終條文寫成「視為」公司存款帳戶，不再寫成「按公司存款投保」。標準最高存款保險金額仍是舊規則：每位存款人、每家承保銀行、每一種帳戶所有權類別，最高 25 萬美元。同一家發行人在同一家銀行的這類公司存款要加總，保到這個上限為止。不是每位持幣人各保 25 萬美元。一比一準備也不等於保險。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a></sup></p>
+  <details class="oq">
+    <summary>原文：最終規則第 330.11(a)(3) 條，準備存款視為公司戶</summary>
+    <q>Deposits at an insured depository institution held as reserves for a payment stablecoin, as defined in the Guiding and Establishing National Innovation for U.S. Stablecoins Act, or that are reserves for other stablecoins are deposits of the stablecoin issuer and treated as deposit accounts of a corporation for purposes of this part.</q>
+  </details>
+  <details class="oq">
+    <summary>原文：最終規則前言，25 萬美元的加總。這句接在「其他穩定幣」那段，支付型穩定幣靠上面的「視為公司戶」沿用同一套上限</summary>
+    <q>Such deposits are aggregated with any other corporate deposits of the stablecoin issuer at the same IDI and insured up to the $250,000 deposit insurance limit.</q>
+  </details>
+  <details class="oq">
+    <summary>原文：12 月 10 日新聞稿，不按持幣人穿透</summary>
+    <q>In addition, the final rule clarifies that deposits held at insured depository institutions as reserves backing stablecoins will not be insured to stablecoin holders on a pass-through basis.</q>
+  </details>
+  <p>符合法律上「存款」定義的代幣化存款，仍然是存款。記帳用什麼技術，不改變它是不是存款。支付型穩定幣的定義明文排除存款。發行人也必須向持幣人揭露：這種幣不是存款、沒有美國政府全額信用背書、沒有 FDIC 存款保險，也沒有信用合作社的股份保險。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></p>
+  <details class="oq">
+    <summary>原文：12 月 10 日新聞稿，代幣化存款</summary>
+    <q>The rule also confirms that tokenized deposits that satisfy the statutory definition of “deposit” are treated the same as other deposits under the FDIC’s deposit insurance rules.</q>
+  </details>
+
+  <h3 class="subh">30 日、120 日是申請時鐘，和贖回的營業日不同</h3>
+  <div class="tbl-wrap">
+    <table class="ctbl">
+      <thead>
+        <tr><th>事項</th><th>這次怎麼寫</th><th>逾期或例外</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>是否實質完整</td>
+          <td>收到申請後 30 日內通知</td>
+          <td>沒通知，就視為收件當天已經實質完整</td>
+        </tr>
+        <tr>
+          <td>准或駁</td>
+          <td>實質完整之後 120 日內決定</td>
+          <td>沒決定，申請視為核准。FDIC 仍可附條件，但不得在母法第 4 條之外再加要求</td>
+        </tr>
+        <tr>
+          <td>重大變更</td>
+          <td>申請人要通知</td>
+          <td>FDIC「可以」把它當成新申請。提案是一通知就「必須」重算</td>
+        </tr>
+        <tr>
+          <td>及時贖回</td>
+          <td>政策上限 2 個營業日</td>
+          <td>先完成客戶建立與法律要求。只有 FDIC 能加裁量性限制</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">30 日和 120 日，條文寫的是 days，不是營業日。贖回那一列才是營業日。四列不能畫成同一種長度。<sup><a href="#fn1">1</a></sup></p>
+
+  <p>豁免沒有寫成 FDIC 的條文。FDIC 說，即使沒寫進去，仍可依法律授權決定給豁免。這不是「已經開始收豁免申請」，也不是「放棄豁免權」。信函只說，考慮申請的機構歡迎在送件前聯絡 FDIC。目前也還沒有受 FDIC 監理的發行人。<sup><a href="#fn1">1</a><a href="#fn3">3</a><a href="#fn6">6</a></sup></p>
+  <details class="oq">
+    <summary>原文：最終規則前言，豁免不寫進條文，但權力還在</summary>
+    <q>After considering the comments, the FDIC is finalizing the rule without adding regulatory text addressing waivers pursuant to section 5(f) of the GENIUS Act (12 U.S.C. 5904(f)). The FDIC may determine to grant a waiver as authorized by statute despite not being codified in this final rule.</q>
+  </details>
+  <p>規則還要求每月公布準備組成、由會計師查核，執行長和財務長要向 FDIC 認證。保管支付型穩定幣相關資產的監理機構，也有分開的保管規定。這些是條件，不是這篇的主軸。<sup><a href="#fn1">1</a></sup></p>
+
+  <details class="gloss-pop">
+    <summary>名詞速查</summary>
+    <dl>
+      <dt>GENIUS Act</dt>
+      <dd>2025-07-18 制定的美國支付型穩定幣法，全名是 Guiding and Establishing National Innovation for U.S. Stablecoins Act。生效日是 2027-01-18。</dd>
+      <dt>支付型穩定幣</dt>
+      <dd>用來支付或結算的數位資產。發行人有義務按固定的貨幣價值贖回，並讓人預期價值會守住。法律上的存款、國家貨幣、證券不算。</dd>
+      <dt>PPSI</dt>
+      <dd>許可支付型穩定幣發行人。在這份規則裡，是銀行子公司拿到 FDIC 核准之後的身分。銀行本身不直接發幣。</dd>
+      <dt>州非會員銀行</dt>
+      <dd>州設立、有 FDIC 存款保險、但不是聯準會會員的銀行。這份申請程序的對象之一。</dd>
+      <dt>準備、一比一</dt>
+      <dd>發行人隨時要有辨識得出來的合格資產，價值不得低於已發行、尚未贖回的幣。這是資產擔保，不是存款保險。</dd>
+      <dt>營業日</dt>
+      <dd>星期六、星期日、美國聯邦假日以外的日子。</dd>
+      <dt>客戶建立</dt>
+      <dd>原文 onboarding。把客戶身分和帳戶程序做完。兩個營業日要等這一步，以及洗錢、制裁等法律要求都過了才起算。</dd>
+      <dt>SMDIA</dt>
+      <dd>標準最高存款保險金額。每位存款人、每家承保銀行、每一種帳戶所有權類別，最高 25 萬美元。這是舊的存款保險上限。</dd>
+      <dt>穿透投保</dt>
+      <dd>存款由別人代放時，保險看起來像直接保到真正的主人。這份規則說，穩定幣準備存款不這樣保到持幣人。</dd>
+      <dt>代幣化存款</dt>
+      <dd>用分散式帳本記錄、但法律上仍是存款的負債。它還是存款。支付型穩定幣排除存款。</dd>
+      <dt>營運後備</dt>
+      <dd>另備一筆等於 12 個月總費用的資產，用來撐營運，不能和一比一準備混成同一堆。</dd>
+      <dt>資本地板</dt>
+      <dd>最低資本不得低於 500 萬美元。和 25 萬美元的存款保險、和一比一準備，是三件不同的事。</dd>
+      <dt>實質完整、視為核准</dt>
+      <dd>FDIC 30 日內沒說申請還缺什麼，就當成收件當天已經夠完整。之後 120 日內沒有准駁，申請就當成核准。</dd>
+    </dl>
+  </details>
+</section>
+
+<section id="s2">
+  <h2 class="sec">12 月 15 日刊登的是會議通知，不是新的表決</h2>
+  <p class="take">讀者容易把 12 月 15 日讀成「當天通過」。官方順序是：12 月 10 日理事會開會，同日新聞稿寫通過；12 月 14 日聯邦公報刊登規則全文；12 月 15 日刊登的是那場會的事後通知。新浪標題以下的內文沒有核到。<sup><a href="#fn5">5</a><a href="#fn2">2</a><a href="#fn1">1</a><a href="#fn18">18</a></sup></p>
+
+  <div class="vs">
+    <div class="vr">
+      <div class="h">新浪財經快訊，時間標 12.15 00:13<small>標題寫成 FDIC 通過最終規則</small></div>
+      <div class="o">
+        <small>官方文件的順序</small>
+        頁面上看得到的標題是：<q>美国联邦存款保险公司（FDIC）通过关于由受保存款机构发行支付稳定币的最终规则。</q>標題下面是「載入中」，內文沒有核到，不能把標題當成事實。新聞稿的「今天通過」寫在 2026-12-10。規則全文是 2026-12-14 的聯邦公報，文件編號 FR Doc. 2026-25361，91 FR 82356。12 月 15 日那份是陽光法案事後通知，91 FR 82788，寫的開會時間是 2026-12-10 上午 10:00。通知沒寫時區，地點在華盛頓。<sup><a href="#fn18">18</a><a href="#fn2">2</a><a href="#fn1">1</a><a href="#fn5">5</a></sup>
+        <details class="oq">
+          <summary>原文：12 月 10 日新聞稿開頭</summary>
+          <q>WASHINGTON—The Federal Deposit Insurance Corporation (FDIC) Board of Directors today approved a final rule to implement requirements of the Guiding and Establishing National Innovation for U.S. Stablecoins Act (GENIUS Act).</q>
+        </details>
+        <details class="oq">
+          <summary>原文：12 月 15 日事後通知，開會時間</summary>
+          <q>TIME AND DATE: 10:00 a.m. on December 10, 2026.</q>
+        </details>
+      </div>
+    </div>
+    <div class="vr">
+      <div class="h">「受保存款機構發行」<small>容易讀成銀行自己發幣</small></div>
+      <div class="o">
+        <small>條文怎麼寫</small>
+        新聞稿說的是受 FDIC 監理的機構透過子公司發行。條文的申請人是承保的州非會員銀行或州儲貸協會，子公司核准後才是發行人。銀行不直接發幣。全國性銀行不在這份申請程序裡。<sup><a href="#fn2">2</a><a href="#fn1">1</a></sup>
+      </div>
+    </div>
+    <div class="vr">
+      <div class="h">「理事會以表決處理」<small>容易對到穩定幣那一項</small></div>
+      <div class="o">
+        <small>事後通知的議程分兩段</small>
+        討論議程列了三項：資本最終規則、這份支付型穩定幣最終規則、2027 年營運預算。寫「沒有實質討論、理事會以表決處理」的，是摘要議程的下一項：金融機構評等政策聲明，不是穩定幣規則。官方文件沒有這次穩定幣規則的票數，本文不寫全數通過。<sup><a href="#fn5">5</a></sup>
+        <details class="oq">
+          <summary>原文：12 月 15 日事後通知，摘要議程</summary>
+          <q>No substantive discussion of the following item occurred. The Board of Directors resolved this matter with a vote.</q>
+        </details>
+      </div>
+    </div>
+    <div class="vr">
+      <div class="h">主席說正在考慮<small>和新聞稿的「今天通過」不是同一句</small></div>
+      <div class="o">
+        <small>兩份都標 2026-12-10，本文並列</small>
+        主席 Travis Hill 的聲明寫 is considering，並說與 OCC 最終規則 largely consistent。新聞稿寫 today approved。聲明通篇用「將會」，像會前或會中的準備稿；新聞稿是會後結果。不合成「主席宣布已通過」，也不合成「理事會還在考慮」。完整原句在〈各方說法〉。<sup><a href="#fn4">4</a><a href="#fn2">2</a></sup>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="s3">
+  <h2 class="sec">規則 2027-01-18 才生效；40% 是上限，不是保險成數</h2>
+  <p class="take">從理事會到季報送出，中間最近的硬日期是 2027-01-13 的申報表意見，以及 2027-01-18 的生效日。意見數是 39 則對「約 60」則。單一交易對手上限是準備的 40%，美國政府和集中清算的附買回除外。提案和最終差在哪，看下面的色塊。<sup><a href="#fn1">1</a><a href="#fn6">6</a></sup></p>
+
+  <div class="card ms" role="img" aria-label="以 2026-12-10 為起點、到 2027-04-30 共 141 天。直條高度是天數：12 月 14 日規則刊登 4 天、12 月 15 日事後通知 5 天、2027-01-13 申報表意見 34 天、2027-01-18 生效 39 天、2027-01-25 週報 46 天、2027-04-30 季報最遲送出 141 天。天數只用來畫圖。">
+    <div class="bars">
+      <div><b>12-14</b><i style="height:2.8%"></i></div>
+      <div><b>12-15</b><i style="height:3.5%"></i></div>
+      <div><b>01-13</b><i style="height:24.1%"></i></div>
+      <div><b>01-18</b><i style="height:27.7%"></i></div>
+      <div><b>01-25</b><i style="height:32.6%"></i></div>
+      <div><b>04-30</b><i style="height:100%"></i></div>
+    </div>
+    <div class="lab">
+      <div>12-14<small>規則刊登</small></div>
+      <div>12-15<small>事後通知</small></div>
+      <div>01-13<small>申報表意見</small></div>
+      <div>01-18<small>規則生效</small></div>
+      <div>01-25<small>週報起報</small></div>
+      <div>04-30<small>季報送出</small></div>
+    </div>
+    <div class="ruler" aria-hidden="true">
+      <span style="flex:1">1 天</span>
+      <span class="wait" style="flex:29">29 天</span>
+      <span style="flex:5">5 天</span>
+      <span style="flex:7">7 天</span>
+      <span style="flex:95">95 天</span>
+    </div>
+  </div>
+  <p class="note">直條高度＝該日距 2026-12-10 的天數 ÷ 141 天。141 天是 2026-12-10 到 2027-04-30，2027 年 2 月按 28 天。時間尺是相鄰兩日相減：1、29、5、7、95 天；黃色那段是 12 月 15 日到下一個截止日 2027-01-13。這些天數不是法規寫的期限。<span class="rj">研究者推算</span> 季報「報告日」2027-03-31 沒有畫進這 6 欄，放在下表。01-25 和 04-30 的前提是已經有受 FDIC 監理的發行人。同日（12-14）OCC 開始收申請，也在下表。<sup><a href="#fn1">1</a><a href="#fn5">5</a><a href="#fn6">6</a><a href="#fn9">9</a></sup></p>
+
+  <div class="tbl-wrap">
+    <table class="ctbl">
+      <thead>
+        <tr><th>日期</th><th>要看什麼</th><th>狀態</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>2026-12-10</td><td>理事會開會。同日新聞稿寫通過最終規則</td><td>已發生。上午 10:00，通知沒寫時區</td></tr>
+        <tr><td>2026-12-14</td><td>最終規則刊登，91 FR 82356。OCC 同日宣布開始收申請與豁免</td><td>已發生。FDIC 沒有宣布收件</td></tr>
+        <tr><td>2026-12-15</td><td>事後通知刊登，91 FR 82788</td><td>已發生。不是新表決</td></tr>
+        <tr><td>2027-01-13</td><td>申報表意見截止，FR Doc. 2026-25362</td><td>未到期</td></tr>
+        <tr><td>2027-01-18</td><td>母法、FDIC 規則、OCC 規則生效</td><td>未到期</td></tr>
+        <tr><td>2027-01-25</td><td>週報 PS-01 與 Ps-01a 起報</td><td>未到期。要先有發行人。同份通知其他地方寫 PS-01a</td></tr>
+        <tr><td>2027-03-31</td><td>季報 PS-02 的報告日</td><td>未到期。要先有發行人</td></tr>
+        <tr><td>2027-04-30</td><td>季報 PS-02 最遲送出</td><td>未到期。要先有發行人</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">更早的母法、兩次提案和 OCC 定案，在頁首進度條。表內日期是官方文件寫的，不是由天數倒推。<sup><a href="#fn1">1</a><a href="#fn6">6</a><a href="#fn9">9</a></sup></p>
+  <p>申報表意見通知寫，目前沒有受 FDIC 監理的 PPSI。所以週報、季報都還掛著「要先有發行人」。<sup><a href="#fn6">6</a></sup></p>
+  <details class="oq">
+    <summary>原文：申報表通知註腳，目前沒有發行人；以及生效句裡的表單編號</summary>
+    <q>There are no PPSIs currently supervised by the FDIC. … Accordingly, subject to a PPSI having been established, the reporting requirements for the weekly forms (PS-01 and Ps-01a) would take effect on January 25, 2027, and the reporting requirements for the quarterly form (PS-02) would take effect on March 31, 2027, and are due no later than April 30, 2027.</q>
+  </details>
+
+  <h3 class="subh">意見是 39 則對「約 60」則</h3>
+  <div class="card rates" role="img" aria-label="申請程序提案 39 則意見；標準提案約 60 則意見。約字是公報原文。橫條把約 60 當滿格，39 的長度是 65%，只為並排。">
+    <div class="rr">
+      <div class="nm">申請程序</div>
+      <div class="tr"><i class="net" style="width:65%"></i></div>
+      <div class="v"><b>39 則</b><small>2025-12-19 那份提案</small></div>
+    </div>
+    <div class="rr">
+      <div class="nm">標準提案</div>
+      <div class="tr"><i class="net" style="width:100%"></i></div>
+      <div class="v"><b>約 60 則</b><small>2026-04-10 那份提案</small></div>
+    </div>
+    <div class="rkey"><span><i class="net"></i>公報記載的公開意見則數</span></div>
+  </div>
+  <p class="note">39 是整數。60 前面有 approximately，圖和正文都保留「約」，不把它改成正好 60 再去加減。滿格暫用「約 60」，39 的條寬＝39÷60×100%＝65%，只為兩條能並排，不是官方算出的占比。<span class="rj">研究者推算</span> 申請程序提案後來在 2026-02-11 延長意見期間，延長到哪一天，這次的引文沒有寫死。標準提案的意見截止日也沒有另核到一頁。<sup><a href="#fn1">1</a></sup></p>
+
+  <h3 class="subh">40% 是單一交易對手上限</h3>
+  <div class="card band" role="img" aria-label="單一交易對手不得超過準備資產的 40%。圖上綠色是 40%，其餘 60 個百分點只是把 100% 的尺補滿。美國政府曝險，以及集中清算的附買回和反向附買回，不計入這條上限。">
+    <div class="rowlab">單一交易對手，占準備資產</div>
+    <div class="track">
+      <div class="seg ok" style="width:40%"></div>
+      <div class="seg no" style="width:60%"></div>
+    </div>
+    <div class="ticks">
+      <span style="left:0">0%</span>
+      <span style="left:40%">40%</span>
+      <span style="left:100%">100%</span>
+    </div>
+    <div class="keyl">
+      <span><i class="seg ok" style="width:14px;height:12px"></i>不得超過 40%：條文寫的上限</span>
+      <span><i class="seg no" style="width:14px;height:12px"></i>其餘到 100%：把尺補滿，不是另一個法定上限。美國政府，以及集中清算的附買回、反向附買回，不計入 40%</span>
+    </div>
+  </div>
+  <p class="note">綠色 40% 就是條文的上限，不是另算的成數。斜線 60%＝100%−40%，只為把尺補滿，不是另一個法定上限。<span class="rj">研究者推算</span> 只用於這 60 個百分點。放在合格金融機構保管的準備，不算對那家保管機構的曝險。前言另寫，對美國政府的除外，不含對聯邦準備銀行的曝險。<sup><a href="#fn1">1</a></sup></p>
+  <details class="oq">
+    <summary>原文：最終規則第 350.4(g) 條，40% 上限與除外</summary>
+    <q>A permitted payment stablecoin issuer shall limit its exposure to any one counterparty, regardless of category of reserve asset, to no more than 40 percent of its reserve assets, except for exposures to the United States Government and exposures resulting from centrally cleared repurchase agreements and centrally cleared reverse repurchase agreements, and, provided that, reserve assets held under custody at an eligible financial institution shall not be considered exposures to that eligible financial institution for purposes of this paragraph.</q>
+  </details>
+
+  <h3 class="subh">和提案比，這九件最終怎麼處理</h3>
+  <div class="rul" role="img" aria-label="提案對最終：付息禁止維持；可反駁推定拿掉；重大變更改成可以重算；第 5(f) 條豁免沒寫進條文；額外聯邦資產目前沒有點名；特定附買回預先核准；準備存款用字改為視為；營運後備仍是 12 個月總費用但有調整；資本地板寫明不得低於 500 萬美元。">
+    <div class="r">
+      <div class="issue">付息禁止<small>提案就有</small></div>
+      <span class="chip ok">維持</span>
+      <div class="why">不得只因持有、使用或保留而付利息或收益。與 OCC 最終規則一致。<sup><a href="#fn1">1</a></sup></div>
+    </div>
+    <div class="r">
+      <div class="issue">可反駁推定<small>關係企業、第三方</small></div>
+      <span class="chip bad">拿掉</span>
+      <div class="why">FDIC 說會造成混淆，而且又太窄又太寬。<sup><a href="#fn1">1</a></sup></div>
+    </div>
+    <div class="r">
+      <div class="issue">重大變更<small>申請送出之後</small></div>
+      <span class="chip mid">改成可以</span>
+      <div class="why">提案是一通知就必須當成新申請。最終是 FDIC 可以這樣通知。<sup><a href="#fn1">1</a></sup></div>
+    </div>
+    <div class="r">
+      <div class="issue">第 5(f) 條豁免<small>母法有授權</small></div>
+      <span class="chip mid">未寫入條文</span>
+      <div class="why">沒有做成 FDIC 條文。下一句說仍可依法給予，不是放棄。<sup><a href="#fn1">1</a></sup></div>
+    </div>
+    <div class="r">
+      <div class="issue">額外準備資產<small>同樣流動的聯邦資產</small></div>
+      <span class="chip mid">尚未點名</span>
+      <div class="why">最終加入這個籃子。FDIC 說目前沒有點名任何一項。<sup><a href="#fn1">1</a></sup></div>
+    </div>
+    <div class="r">
+      <div class="issue">附買回<small>製造贖回流動性</small></div>
+      <span class="chip ok">預先核准</span>
+      <div class="why">特定附買回不必再逐案請准。提案沒有規定核准的形式。<sup><a href="#fn1">1</a></sup></div>
+    </div>
+    <div class="r">
+      <div class="issue">準備存款的用字<small>存款保險規則</small></div>
+      <span class="chip ok">改為視為</span>
+      <div class="why">從「按公司存款投保」改成「視為公司存款帳戶」。<sup><a href="#fn1">1</a></sup></div>
+    </div>
+    <div class="r">
+      <div class="issue">營運後備<small>12 個月總費用</small></div>
+      <span class="chip mid">金額維持</span>
+      <div class="why">金額照提案。前言說有調整，包含一次性費用和併購。<sup><a href="#fn1">1</a></sup></div>
+    </div>
+    <div class="r">
+      <div class="issue">資本地板<small>各發行人共通</small></div>
+      <span class="chip ok">下限 500 萬</span>
+      <div class="why">最低資本不得低於 500 萬美元。不是 25 萬美元的保險。<sup><a href="#fn1">1</a></sup></div>
+    </div>
+  </div>
+  <p class="note">色塊只整理最終規則前言和條文已經寫下的處理。綠色是維持或已經改寫定案，黃色是有條件、還沒點名或沒寫進條文，紅色是不採用。<sup><a href="#fn1">1</a></sup></p>
+
+  <h3 class="subh">各機關不是同一張時間表</h3>
+  <div class="tbl-wrap">
+    <table class="ctbl">
+      <thead>
+        <tr><th>機關</th><th>現在走到哪</th><th>關鍵日期</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>OCC</td><td>最終規則已宣布，尚未生效。2026-12-14 起收申請和豁免</td><td>生效 2027-01-18。對象含全國性銀行及其子公司</td></tr>
+        <tr><td>FDIC</td><td>最終規則已刊登，尚未生效。沒有宣布收件</td><td>新聞稿 2026-12-10；刊登 2026-12-14；生效 2027-01-18</td></tr>
+        <tr><td>FDIC 申報表</td><td>PS-01、Ps-01a、PS-02 仍在徵求意見。目前沒有發行人</td><td>意見截止 2027-01-13</td></tr>
+        <tr><td>聯準會</td><td>兩項草案。資本寫的是標準化要求，不是一個美元地板</td><td>新聞稿 2026-09-24。標準案 R-1899 意見截止 2026-11-30</td></tr>
+        <tr><td>財政部</td><td>州認證程序的臨時規則已生效，網站公告前不收認證</td><td>2026-09-30 生效。意見截止 2026-11-30 已過</td></tr>
+        <tr><td>NCUA</td><td>信用合作社子公司仍是補充提案。這次沒有核到最終規則</td><td>2026-05-18 刊登，意見 2026-07-17 截止</td></tr>
+        <tr><td>金管會</td><td>虛擬資產服務法已公布，施行日未定。穩定幣辦法仍是草案</td><td>三讀 2026-06-30，公布 2026-07-22</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">FDIC 這份不是全部美國銀行的規則。OCC 公報的適用對象包含全國性銀行、聯邦儲貸及其子公司。聯準會新聞稿寫的是它所監理的銀行（Board-supervised）透過子公司申請，目前仍是草案。三套申請對象不要併成「美國銀行都能向 FDIC 發幣」。<sup><a href="#fn8">8</a><a href="#fn10">10</a><a href="#fn1">1</a></sup></p>
+
+  <h3 class="subh">從母法到台灣草案</h3>
+  <ol class="tl">
+    <li class="us"><div class="d">2025-07-18</div><div class="e">GENIUS Act 制定，生效日訂在 2027-01-18。<span class="lv lvA">A</span></div></li>
+    <li class="us"><div class="d">2025-12-19</div><div class="e">FDIC 申請程序提案刊登，90 FR 59409。2026-02-11 再公告延長意見，延長到哪一天沒有寫死。<span class="lv lvA">A</span></div></li>
+    <li class="us"><div class="d">2026-04-10</div><div class="e">FDIC 標準提案刊登，91 FR 18534。收到約 60 則意見。<span class="lv lvA">A</span></div></li>
+    <li class="us"><div class="d">2026-05-18</div><div class="e">NCUA 補充提案，管聯邦承保信用合作社的子公司。意見須於 2026-07-17 前收到。<span class="lv lvA">A</span></div></li>
+    <li class="us"><div class="d">2026-06-05</div><div class="e">FDIC 另提把發行人納入洗錢防制的提案，91 FR 34171。不在 12 月 14 日這份合併最終規則裡。<span class="lv lvA">A</span></div></li>
+    <li class="tw"><div class="d">2026-06-30</div><div class="e">立法院三讀虛擬資產服務法。<span class="lv lvA">A</span></div></li>
+    <li class="tw"><div class="d">2026-07-22</div><div class="e">總統公布該法。施行日由行政院另定。<span class="lv lvA">A</span></div></li>
+    <li class="us"><div class="d">2026-09-24</div><div class="e">聯準會提出兩項草案，標明美東下午 2:30。標準案 R-1899 意見截止 2026-11-30。另一卷申請程序的截止日不在已核到的那一頁。<span class="lv lvA">A</span></div></li>
+    <li class="us"><div class="d">2026-09-30</div><div class="e">財政部州認證臨時規則生效。文書精簡法核准並在網站公告之前，不收認證。<span class="lv lvA">A</span></div></li>
+    <li class="us"><div class="d">2026-10-21</div><div class="e">OCC 宣布最終規則，與母法同於 2027-01-18 生效。<span class="lv lvA">A</span></div></li>
+    <li class="tw"><div class="d">2026-11-06</div><div class="e">金管會把穩定幣辦法草案的預告縮成 40 日。公報刊登日沒有，不能換算截止日。<span class="lv lvA">A</span></div></li>
+    <li class="tw"><div class="d">2026-12-03</div><div class="e">金管會預告把許可發行人納入金融消費者保護法，配合專法施行日才生效。<span class="lv lvA">A</span></div></li>
+    <li class="us big"><div class="d">2026-12-10</div><div class="e">FDIC 理事會開會。同日新聞稿寫通過最終規則。主席聲明用「正在考慮」。<span class="lv lvA">A</span></div></li>
+    <li class="us"><div class="d">2026-12-14</div><div class="e">最終規則刊登。OCC 宣布開始收申請與豁免。FDIC 另刊登申報表意見通知。<span class="lv lvA">A</span></div></li>
+    <li class="us"><div class="d">2026-12-15</div><div class="e">事後通知刊登。通知的是 12 月 10 日那場會。<span class="lv lvA">A</span></div></li>
+    <li class="fut"><div class="d">2027-01-13</div><div class="e">FDIC 申報表意見截止。<span class="lv lvA">A</span></div></li>
+    <li class="fut"><div class="d">2027-01-18</div><div class="e">母法與 FDIC、OCC 規則生效。這一天還沒到。<span class="lv lvA">A</span></div></li>
+    <li class="fut"><div class="d">2027-04-30</div><div class="e">在已經有發行人的前提下，季報 PS-02 最遲這天送出。週報起報日是 2027-01-25。<span class="lv lvA">A</span></div></li>
+  </ol>
+  <p class="note">藍點是美國機關，橘點是台灣。大點是 12 月 10 日的理事會，也就是新聞稿寫「通過」的那天。空心點是還沒到的日期。<sup><a href="#fn1">1</a><a href="#fn14">14</a><a href="#fn15">15</a></sup></p>
+</section>
+
+<section id="s4">
+  <h2 class="sec">新聞稿寫通過，主席聲明寫正在考慮</h2>
+  <p class="take">同一天的兩份 FDIC 文件用字不同，本文並列，不互相改寫。意見兩極是 FDIC 前言的轉述，不是意見書原文。財政部長那句「crypto capital」是他的話，不是規則內容。OCC 已經在收件；聯準會、財政部的州認證、信用合作社都還沒有走到同一階段。<sup><a href="#fn2">2</a><a href="#fn4">4</a><a href="#fn7">7</a></sup></p>
+
+  <div class="cl">
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A</span> FDIC 新聞稿</div>
+      <p>2026-12-10，理事會「今天通過」最終規則，讓受其監理的機構透過子公司發行支付型穩定幣。準備存款不按持幣人穿透投保。符合「存款」定義的代幣化存款，與其他存款相同。生效日寫 2027-01-18。<sup><a href="#fn2">2</a></sup></p>
+      <p class="chk">核對：這是會後新聞稿。沒有票數。</p>
+    </div>
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A</span> FIL-79-2026</div>
+      <p>同一天也寫理事會通過。重點包含兩個營業日的起算、支付型穩定幣不是 FDIC 保險、準備存款視為發行人的公司存款。考慮申請的機構歡迎事先聯絡。<sup><a href="#fn3">3</a></sup></p>
+      <p class="chk">核對：「歡迎聯絡」不是「開始收件」。存款保險那段適用全部承保機構；申請程序見最終規則，範圍較窄。</p>
+    </div>
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A</span> 主席 Travis Hill</div>
+      <p>聲明日期同為 2026-12-10。他說理事會 is considering 一份最終規則，與 OCC 的最終規則 largely consistent。他又說，FDIC 仍在考慮代幣化存款要不要更多指引。<sup><a href="#fn4">4</a></sup></p>
+      <details class="oq">
+        <summary>原文：Travis Hill 聲明，2026-12-10</summary>
+        <q>Today, the FDIC Board of Directors is considering a final rule for the regulation of payment stablecoin issuers subject to FDIC supervision, which is largely consistent with the OCC’s final rule.</q>
+      </details>
+      <p class="chk">核對：和新聞稿的 today approved 並列。不改寫成同一句。個別理事有沒有異議，這次只核到這份聲明。</p>
+    </div>
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A</span> 意見之一：擔心存款流出</div>
+      <p>FDIC 前言轉述：有意見認為，若禁止和推定不擴大，銀行體系（含社區銀行）的存款可能明顯流出，放款能力會受影響。<sup><a href="#fn1">1</a></sup></p>
+      <details class="oq">
+        <summary>原文：最終規則前言轉述意見，不是意見書全文</summary>
+        <q>These commenters warned that, if the FDIC did not apply a broader prohibition or presumption, there would be a heightened risk of significant deposit outflows from the banking system, including from community banks, with corresponding negative effects on the ability of banks to lend.</q>
+      </details>
+      <p class="chk">核對：這是 FDIC 的轉述。最終仍只保留付息禁止，沒有採用推定。</p>
+    </div>
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A</span> 意見之二：推定太寬</div>
+      <p>另一批意見認為提案的推定太寬，等於把付息禁止擴到母法文字之外，可能妨礙既有契約。FDIC 的結論是推定又太窄又太寬，所以拿掉。<sup><a href="#fn1">1</a></sup></p>
+      <details class="oq">
+        <summary>原文：最終規則前言，另一種意見</summary>
+        <q>Other commenters, however, argued that the proposed presumption was too broad.</q>
+      </details>
+      <p class="chk">核對：同樣是前言轉述。兩種意見都沒有另存意見書原文。</p>
+    </div>
+    <div class="card cc">
+      <div class="top"><span class="lv lvU">單方說法</span> 財政部長 Scott Bessent</div>
+      <p>OCC 2026-10-21 新聞稿引他的話：GENIUS Act 是美國金融的分水嶺，進一步坐實美國是世界的 crypto capital。後面還把這部和 1863 年的國家貨幣法相比。<sup><a href="#fn7">7</a></sup></p>
+      <details class="oq">
+        <summary>原文：OCC 新聞稿引 Scott Bessent，2026-10-21</summary>
+        <q>The GENIUS Act marks a watershed moment in American finance, further cementing the United States as the crypto capital of the world.</q>
+      </details>
+      <p class="chk">核對：這是他的政治表述。不當成規則內容，也不當成生效條件。</p>
+    </div>
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A</span> OCC 署長 Jonathan V. Gould</div>
+      <p>同一則 2026-10-21 新聞稿：OCC 要給支付型穩定幣一個清楚、可操作的框架，準備、贖回和風險管理都有明確標準。<sup><a href="#fn7">7</a></sup></p>
+      <details class="oq">
+        <summary>原文：OCC 新聞稿引 Jonathan V. Gould，2026-10-21</summary>
+        <q>We are providing a clear, practical framework for payment stablecoin innovation, with strong standards for reserve backing, redemption, and risk management.</q>
+      </details>
+      <p class="chk">核對：OCC 規則與母法同於 2027-01-18 生效。洗錢防制和制裁留給另一份、要和財政部協調的規則。</p>
+    </div>
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A</span> OCC，2026-12-14 開始收件</div>
+      <p>OCC 宣布現在受理 GENIUS Act 的申請和豁免。未登記卻在美國發行支付型穩定幣，原則上有刑事責任。主要聯邦監理機關得豁免的期間，不得超過自 2027-01-18 起 12 個月。OCC 一般預期：已在美國營運的既有發行人，可豁免「事先核准」這項，其他要求一般不豁免；豁免在申請核准時到期，或在申請被拒、退回後 90 個日曆日到期。<sup><a href="#fn9">9</a></sup></p>
+      <details class="oq">
+        <summary>原文：OCC Bulletin 2026-65，刑事責任與 12 個月</summary>
+        <q>Issuing payment stablecoins in the United States without registering as a permitted payment stablecoin issuer is generally subject to criminal penalties. … The primary federal payment stablecoin regulator may waive the requirements for a period not to exceed 12 months beginning on January 18, 2027.</q>
+      </details>
+      <p class="chk">核對：OCC 公報註釋寫，可以豁免的是已有申請在案的銀行子公司，不能豁免「發行人本身就是承保存款機構」。這是 OCC 的收件，不是 FDIC。</p>
+    </div>
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A</span> 聯準會</div>
+      <p>2026-09-24 提出兩項草案。第一項包含合格準備、標準化資本、風險管理，以及保管。資本用的詞是 standardized capital requirements，不是 FDIC 這種 500 萬美元地板。第二項是它所監理的銀行申請透過子公司發行的程序。意見期間是聯邦公報刊登後 60 日。標準案卷宗 R-1899 的意見截止日寫 2026-11-30。<sup><a href="#fn10">10</a><a href="#fn11">11</a></sup></p>
+      <details class="oq">
+        <summary>原文：聯準會新聞稿，標準化資本仍是草案</summary>
+        <q>The proposal would also establish standardized capital requirements to address certain credit and operational risks of payment stablecoin activities, as well as risk management standards, in accordance with the law.</q>
+      </details>
+      <p class="chk">核對：沒有最終規則。另一卷申請程序的意見截止日，不在 R-1899 那一頁。不推測會不會在 2027-01-18 前定案。</p>
+    </div>
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A</span> 財政部</div>
+      <p>2026-09-30 的臨時最終規則管的是州制度「實質相當」認證的委員會程序，不是發行人的全套規則。規則已生效，但文書精簡法核准資訊蒐集之前不收認證，並會在網站公告開始收件的時間。這次沒有看到那則公告。收件之後，委員會要在 30 日內准或駁；初次認證要全體認定州制度達到或超過母法第 4(a) 條。<sup><a href="#fn12">12</a></sup></p>
+      <details class="oq">
+        <summary>原文：財政部臨時規則，已生效但還不收件</summary>
+        <q>Effective date: This interim final rule is effective September 30, 2026; however, certifications will not be accepted until after Paperwork Reduction Act approval of the information collection.</q>
+      </details>
+      <p class="chk">核對：30 日是「州監理機關送出完整認證之後」才跑，現在沒有個案時鐘。不寫成財政部已經定案發行人規則。</p>
+    </div>
+    <div class="card cc">
+      <div class="top"><span class="lv lvA">A</span> NCUA</div>
+      <p>2026-05-18 的文件仍是補充提案。GENIUS Act 要 NCUA 許可、監理聯邦承保信用合作社的子公司所發行的支付型穩定幣。意見須於 2026-07-17 前收到。<sup><a href="#fn13">13</a></sup></p>
+      <details class="oq">
+        <summary>原文：NCUA 補充提案摘要</summary>
+        <q>The GENIUS Act charges the NCUA with licensing, regulating, and supervising Payment Stablecoin issuers that are subsidiaries of federally insured credit unions (FICU subsidiaries).</q>
+      </details>
+      <p class="chk">核對：意見期已過。這次沒有核到 NCUA 最終規則。沒有核到，不等於證明後來沒有任何文件。</p>
+    </div>
+  </div>
+</section>
+
+<section id="s5">
+  <h2 class="sec">台灣專法已公布，施行日未定，數字不能和美國直接比</h2>
+  <p class="take">虛擬資產服務法 2026-06-30 三讀、2026-07-22 總統公布，施行日行政院還沒定。穩定幣發行辦法仍是 2026 年 11 月的草案。美國這份 FDIC 規則不適用台灣業者。下面只比較制度：誰能發、準備怎麼放、保險保不保、利息有沒有寫。新臺幣 3 億元不換成美元，也不和 500 萬美元放在同一條軸上。<sup><a href="#fn14">14</a><a href="#fn15">15</a><a href="#fn1">1</a></sup></p>
+
+  <div class="tbl-wrap">
+    <table class="ctbl">
+      <thead>
+        <tr><th>項目</th><th>台灣文件怎麼寫</th><th>和美國這份不能直接比的地方</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>誰能發</td>
+          <td>境內發行要中央銀行同意，再加上金管會許可。草案的申請人有三類：銀行；金控或銀行轉投資的股份有限公司；其他經金管會公告的機構</td>
+          <td>美國這份只讓州非會員銀行和州儲貸協會透過子公司向 FDIC 申請。全國性銀行在 OCC，另一套銀行在聯準會</td>
+        </tr>
+        <tr>
+          <td>非銀行的資本</td>
+          <td>草案：最低實收資本新臺幣 3 億元，要公開發行，而且專營發行與贖回</td>
+          <td>這是公司實收資本。美國 500 萬美元是發行人自評資本的下限。兩筆不加、不換匯</td>
+        </tr>
+        <tr>
+          <td>準備</td>
+          <td>專法新聞稿：十足準備、交付信託、定期查核與揭露。草案：與新臺幣或單一外國貨幣一比一；各檔準備按公允價值，不得低於該檔流通餘額</td>
+          <td>美國是一比一的合格資產清單，外加 40%、93 日等條件。兩邊的「一比一」都不是存款保險</td>
+        </tr>
+        <tr>
+          <td>利息</td>
+          <td>2026-11-03 新聞稿沒有寫付息。法條本文這次沒有核到</td>
+          <td>美國最終規則禁止只因持有、使用或保留而付息。不能據此寫成台灣法律已經禁止</td>
+        </tr>
+        <tr>
+          <td>爭議額度</td>
+          <td>金保法預告：穩定幣以外的交換、承銷與借貸，一定額度新臺幣 120 萬元；其他服務含穩定幣發行，12 萬元</td>
+          <td>這是金融消費者爭議的額度門檻，不是存款保險的 25 萬美元，也不是資本</td>
+        </tr>
+        <tr>
+          <td>既存業者</td>
+          <td>施行後 12 個月內申請許可，21 個月內取得許可。必要時可延長 3 個月，以 1 次為限</td>
+          <td>起算日是專法施行日。施行日未定，現在不能起算</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">3 億元、120 萬元、12 萬元單位不同，表裡分開寫，不畫成一張比較圖。<sup><a href="#fn14">14</a><a href="#fn15">15</a><a href="#fn17">17</a></sup></p>
+
+  <p>專法把虛擬資產服務商分成 7 種：交換、交易平台、移轉、保管、承銷、借貸及其他。不公正交易可處 3 年以上 10 年以下有期徒刑，得併科新臺幣 1,000 萬元以上至 2 億元以下罰金。金管會新聞稿的用字是「1000萬元以上至2億元以下」。<sup><a href="#fn14">14</a></sup></p>
+  <p>穩定幣辦法的預告，金管會 2026-11-06 公告（金管銀法字第11502732141號）把期間縮短為 40 日，自公報刊登翌日起算。公報刊登日沒有，40 日不能換成一個截止日期。2026-11-03 的新聞稿也寫公告翌日起 40 日，那是預告消息；正式縮短預告的公告是 11 月 6 日這份。<sup><a href="#fn16">16</a><a href="#fn15">15</a></sup></p>
+  <p>金融消費者保護法那份預告寫明，要配合專法施行日才生效。意見窗口是公告翌日起 30 日。同樣沒有公報刊登日，不計算截止日。投資型服務的 120 萬元，指穩定幣以外的交換、承銷，以及虛擬資產借貸。穩定幣發行放在「其他服務」的 12 萬元。<sup><a href="#fn17">17</a></sup></p>
+  <p>文件沒有把這則美國規則連結到個別台灣公司或股價。本文不討論個股與價格。<sup><a href="#fn14">14</a><a href="#fn1">1</a></sup></p>
+</section>
+
+<section id="s6">
+  <h2 class="sec">下一張會改判斷的，是 1 月 13 日的申報表和 1 月 18 日是否生效</h2>
+  <p class="take">還沒到期的官方日期有五個，都在 2027 年。另外四件沒有日期：聯準會的最終規則、財政部網站開始收州認證的公告、行政院訂的施行日、NCUA 的最終規則。看到下面寫的文件，這頁的判斷才要改。<sup><a href="#fn6">6</a><a href="#fn1">1</a><a href="#fn12">12</a><a href="#fn15">15</a><a href="#fn13">13</a></sup></p>
+  <div class="nx">
+    <div class="nr">
+      <div class="d">2027-01-13</div>
+      <div class="t">FDIC 申報表意見截止。若截止日或表單編號改了，週報 PS-01、Ps-01a 和季報 PS-02 那一條要改。<sup><a href="#fn6">6</a></sup></div>
+    </div>
+    <div class="nr">
+      <div class="d">2027-01-18</div>
+      <div class="t">母法與 FDIC、OCC 規則生效。若公報更正生效日，頁首那個日期要改。這之前若 FDIC 另外公告開始收件，或公布豁免的格式，要改「FDIC 還沒有像 OCC 一樣宣布收件」。<sup><a href="#fn1">1</a><a href="#fn7">7</a></sup></div>
+    </div>
+    <div class="nr">
+      <div class="d">2027-01-25</div>
+      <div class="t">週報 PS-01 與 Ps-01a 起報。前提是已經有受 FDIC 監理的發行人。若屆時文件仍寫沒有發行人，就維持「有條件」，不能寫成全體都要申報。<sup><a href="#fn6">6</a></sup></div>
+    </div>
+    <div class="nr">
+      <div class="d">2027-03-31</div>
+      <div class="t">季報 PS-02 的報告日。同樣要先有發行人。若報告日改了，4 月 30 日那一列一起看。<sup><a href="#fn6">6</a></sup></div>
+    </div>
+    <div class="nr">
+      <div class="d">2027-04-30</div>
+      <div class="t">季報最遲送出日。若送出日或「要先有發行人」的前提改了，階梯圖上 04-30 那一欄要改。<sup><a href="#fn6">6</a></sup></div>
+    </div>
+    <div class="nr">
+      <div class="d u">日期未定</div>
+      <div class="t">聯準會最終規則。看到聯邦公報出現它所監理的發行人的最終規則，才把「州會員銀行這一線仍是草案」改掉。不預寫它會趕在 1 月 18 日。<sup><a href="#fn10">10</a></sup></div>
+    </div>
+    <div class="nr">
+      <div class="d u">日期未定</div>
+      <div class="t">財政部網站公告開始收州認證。看到公告，才把「臨時規則已生效、但還沒收件」改掉。30 日准駁是收齊資料之後才跑。<sup><a href="#fn12">12</a></sup></div>
+    </div>
+    <div class="nr">
+      <div class="d u">日期未定</div>
+      <div class="t">行政院訂虛擬資產服務法施行日。定了之後，既存業者的 12 個月和 21 個月才起算。40 日預告和金保法的 30 日，仍要等各自的公報刊登日才能換算，刊登日目前沒有。<sup><a href="#fn15">15</a><a href="#fn16">16</a><a href="#fn17">17</a></sup></div>
+    </div>
+    <div class="nr">
+      <div class="d u">日期未定</div>
+      <div class="t">NCUA 最終規則。意見期已在 2026-07-17 結束。看到最終規則，才改「信用合作社子公司仍是 5 月的補充提案」。<sup><a href="#fn13">13</a></sup></div>
+    </div>
+  </div>
+  <p>若後來的文件把「視為公司存款」改回按持幣人穿透投保，或把符合存款定義的代幣化存款排除在存款之外，存款保險這一節要改。<sup><a href="#fn1">1</a></sup></p>
+
+  <div class="miss">
+    <h3>這篇沒涵蓋的</h3>
+    <ul>
+      <li>官方票數。新聞稿、金融機構信函、最終規則、事後通知都沒有。不寫全數通過。</li>
+      <li>理事會備忘錄。這次沒有核到。</li>
+      <li>新浪 12 月 15 日快訊標題以下的內文。頁面停在「載入中」。</li>
+      <li>申請程序提案延長之後的意見截止日。2026-02-11 只有延長的公告引用，沒有寫死新的截止日期。</li>
+      <li>聯準會另一卷申請程序的意見截止日。已核到的只有標準案 R-1899，截止日 2026-11-30。</li>
+      <li>台灣行政院公報的刊登日。穩定幣辦法的 40 日、金保法預告的 30 日，都不能換算成截止日期。</li>
+      <li>虛擬資產服務法條文裡有沒有禁止付息。這次沒有核到法條本文。2026-11-03 新聞稿沒有提到利息。</li>
+    </ul>
+  </div>
+
+  <div class="related">
+    <h3>相關議題<small>這篇沒展開、值得再追的問題；之後做成解析會在這裡加連結</small></h3>
+    <ol>
+      <li><span class="rq">準備金存款不按持有人穿透保險，代幣化存款仍是存款，台灣草案有沒有畫這條線？</span><span class="rw">若台灣把兩種都當成存款或都排除，和美國這次的分法就不一樣。</span></li>
+      <li><span class="rq">FDIC 沒把豁免寫進條文，OCC 已經收豁免申請，既有發行人的過渡條件差在哪？</span><span class="rw">兩邊豁免條件不同，會改寫同一天生效對既有發行人的意思。</span></li>
+      <li><span class="rq">台灣非銀行實收資本 3 億元，美國下限 500 萬美元，兩個數字各在管什麼風險？</span><span class="rw">一個是公司資本門檻，一個是發行人自評資本的地板，不能和一比一準備金相加。</span></li>
+      <li><span class="rq">聯準會提案的資本是統一公式，還是發行人自訂再加 500 萬美元地板？</span><span class="rw">若聯準會用統一公式，州會員銀行子公司和 FDIC 這套自評地板就不是同一套資本。</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="sources">
+  <h2 class="sec">來源與核對</h2>
+  <p class="trial"><b>這篇怎麼寫的：</b>時間順序以 12 月 10 日新聞稿、12 月 14 日規則全文和 12 月 15 日事後通知並列，不把三天合成一次表決。數字回到聯邦公報條文。台灣只用金管會的新聞稿和預告。新臺幣和美元不換算、不加總。本文不討論個股與股價。</p>
+  <div class="card srcbar" role="img" aria-label="註腳 18 則：官方原文 17 則，單一媒體 1 則。">
+    <div class="track">
+      <i class="a" style="width:94.4%">官方原文 17</i><i class="c" style="width:5.6%">1</i>
+    </div>
+    <div class="keyl">
+      <span><i style="background:var(--ok)"></i>A 當事機關原文：17 則</span>
+      <span><i style="background:var(--mid)"></i>C 單一媒體：1 則</span>
+    </div>
+  </div>
+  <p class="note">寬度＝該等級註腳數 ÷ 18。17÷18＝94.4%，1÷18＝5.6%。沒有 B 級，也沒有把單方說法另算成一則註腳；Bessent 那句出自 OCC 新聞稿，註腳仍算 A，卡片上另標單方說法。<span class="rj">研究者推算</span></p>
+  <div class="stats">
+    <div class="stat"><b>2027-01-18</b><span>FDIC、OCC 與母法生效</span></div>
+    <div class="stat"><b>2 個營業日</b><span>贖回政策上限</span></div>
+    <div class="stat"><b>25 萬美元</b><span>發行人公司戶加總</span></div>
+    <div class="stat"><b>500 萬美元</b><span>資本地板，不是保險</span></div>
+  </div>
+  <div class="card fn">
+    <ol>
+      <li id="fn1"><span class="lv lvA">A</span>FDIC，聯邦公報最終規則，FR Doc. 2026-25361，91 FR 82356，RIN 3064-AG19、3064-AG20，12 CFR Parts 303、324、330、350，2026-12-14，<a href="https://www.govinfo.gov/content/pkg/FR-2026-12-14/html/2026-25361.htm">govinfo.gov/…/2026-25361.htm</a>。生效日、申請主體、準備、贖回、利息、資本、營運後備、40%、存款保險用字、意見數。</li>
+      <li id="fn2"><span class="lv lvA">A</span>FDIC 新聞稿，FDIC Board Approves Final Rule Implementing the GENIUS Act，2026-12-10，<a href="https://www.fdic.gov/news/press-releases/2026/fdic-board-approves-final-rule-implementing-genius-act">fdic.gov 新聞稿</a>。今天通過、不穿透、代幣化存款。</li>
+      <li id="fn3"><span class="lv lvA">A</span>FDIC 金融機構信函 FIL-79-2026，2026-12-10，<a href="https://www.fdic.gov/news/financial-institution-letters/2026/final-rulemaking-establish-genius-act-requirements-and">fdic.gov/…/FIL-79-2026</a>。兩個營業日的起算、適用全部承保機構。</li>
+      <li id="fn4"><span class="lv lvA">A</span>FDIC 主席 Travis Hill 聲明，Statement by Chairman Travis Hill on GENIUS Act Final Rule，2026-12-10，<a href="https://www.fdic.gov/news/speeches/2026/statement-chairman-travis-hill-genius-act-final-rule">fdic.gov 主席聲明</a>。is considering，與 OCC largely consistent。</li>
+      <li id="fn5"><span class="lv lvA">A</span>聯邦公報，FDIC 陽光法案事後通知，FR Doc. 2026-25432，91 FR 82788，2026-12-15，<a href="https://www.govinfo.gov/content/pkg/FR-2026-12-15/html/2026-25432.htm">govinfo.gov/…/2026-25432.htm</a>。會議是 2026-12-10 上午 10:00。</li>
+      <li id="fn6"><span class="lv lvA">A</span>聯邦公報，FDIC 申報表意見通知，FR Doc. 2026-25362，OMB No. 3064-0225，2026-12-14，<a href="https://www.govinfo.gov/content/pkg/FR-2026-12-14/html/2026-25362.htm">govinfo.gov/…/2026-25362.htm</a>。意見截止 2027-01-13；PS-01、Ps-01a、PS-02。</li>
+      <li id="fn7"><span class="lv lvA">A</span>OCC 新聞稿 2026-92，2026-10-21，<a href="https://www.occ.gov/news-issuances/news-releases/2026/nr-occ-2026-92.html">occ.gov/…/nr-occ-2026-92.html</a>。生效日、Gould 的框架、Bessent 的話。</li>
+      <li id="fn8"><span class="lv lvA">A</span>OCC Bulletin 2026-50，2026-10-21，<a href="https://www.occ.gov/news-issuances/bulletins/2026/bulletin-2026-50.html">occ.gov/…/bulletin-2026-50.html</a>。適用全國性銀行及其子公司等；2027-01-18 生效。</li>
+      <li id="fn9"><span class="lv lvA">A</span>OCC Bulletin 2026-65，2026-12-14，<a href="https://www.occ.gov/news-issuances/bulletins/2026/bulletin-2026-65.html">occ.gov/…/bulletin-2026-65.html</a>。開始收申請與豁免、刑事責任、最長 12 個月、90 個日曆日。</li>
+      <li id="fn10"><span class="lv lvA">A</span>聯準會新聞稿，2026-09-24，標 For release at 2:30 p.m. EDT，<a href="https://www.federalreserve.gov/newsevents/pressreleases/bcreg20260924a.htm">federalreserve.gov 新聞稿</a>。兩項草案、標準化資本。</li>
+      <li id="fn11"><span class="lv lvA">A</span>聯準會提案意見頁，R-1899，<a href="https://www.federalreserve.gov/apps/forms/proposals/FR-2026-0033-01">federalreserve.gov/…/FR-2026-0033-01</a>。意見截止 2026-11-30。</li>
+      <li id="fn12"><span class="lv lvA">A</span>財政部臨時最終規則，FR Doc. 2026-19966，2026-09-30，<a href="https://www.govinfo.gov/content/pkg/FR-2026-09-30/html/2026-19966.htm">govinfo.gov/…/2026-19966.htm</a>。已生效、尚未收州認證。</li>
+      <li id="fn13"><span class="lv lvA">A</span>NCUA 補充提案，FR Doc. 2026-09915，2026-05-18，<a href="https://www.govinfo.gov/content/pkg/FR-2026-05-18/html/2026-09915.htm">govinfo.gov/…/2026-09915.htm</a>。信用合作社子公司；意見截止 2026-07-17。</li>
+      <li id="fn14"><span class="lv lvA">A</span>金管會新聞稿，立法院三讀虛擬資產服務法，2026-06-30，<a href="https://www.fsc.gov.tw/ch/home.jsp?id=96&amp;parentpath=0&amp;mcustomize=news_view.jsp&amp;dataserno=202606300002&amp;dtable=News">fsc.gov.tw 2026-06-30</a>。十足準備、7 種服務商、既存業者 12 與 21 個月、刑罰。</li>
+      <li id="fn15"><span class="lv lvA">A</span>金管會新聞稿，穩定幣發行許可及管理辦法草案，2026-11-03，<a href="https://www.fsc.gov.tw/ch/home.jsp?id=96&amp;parentpath=0,2&amp;mcustomize=news_view.jsp&amp;dataserno=202611030002&amp;dtable=News">fsc.gov.tw 2026-11-03</a>。2026-07-22 公布、實收資本 3 億元、一比一。</li>
+      <li id="fn16"><span class="lv lvA">A</span>金管會公告，金管銀法字第11502732141號，2026-11-06，<a href="https://www.fsc.gov.tw/ch/home.jsp?id=133&amp;parentpath=0,3&amp;mcustomize=lawnotice_view.jsp&amp;dataserno=202611060004&amp;dtable=NoticeLaw">fsc.gov.tw 預告</a>。預告縮短為 40 日。</li>
+      <li id="fn17"><span class="lv lvA">A</span>金管會新聞稿，虛擬資產服務商與穩定幣發行人納入金融消費者保護法，2026-12-03，<a href="https://www.fsc.gov.tw/ch/home.jsp?id=96&amp;parentpath=0,2&amp;mcustomize=news_view.jsp&amp;dataserno=202612030001&amp;dtable=News">fsc.gov.tw 2026-12-03</a>。120 萬元與 12 萬元。</li>
+      <li id="fn18"><span class="lv lvC">C</span>新浪財經快訊，2026-12-15 00:13，<a href="https://finance.sina.cn/7x24/2026-12-15/detail-inkecpyc4601670.d.html">finance.sina.cn 快訊</a>。只核到標題。標題以下是「載入中」，內文沒有使用。</li>
+    </ol>
+  </div>
+  <p class="foot">FDIC 官網頁面本次以公開網址引用。信箱在原始頁面已被遮掉，本文不補。圖上的天數、65%、60 個百分點和來源條的寬度是排版用的換算，公式在文內標成研究者推算。這頁是資訊整理，不是投資建議。</p>
+</section>
+
+</div>
+</body>
+</html>
