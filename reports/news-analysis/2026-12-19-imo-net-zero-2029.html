@@ -1,0 +1,819 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>航運減碳收費延後</title>
+<style>
+:root{
+  --bg:#f5f6f8; --card:#ffffff; --ink:#1b2230; --muted:#5a6577; --line:#dfe3ea; --soft:#eef1f5;
+  --acc:#1a5fd0; --acc-bg:#e1ecfd;
+  --tw:#c2410c; --tw-bg:#fdecdb;
+  --ok:#14804a; --ok-bg:#dcf3e6;
+  --mid:#a86b00; --mid-bg:#fbefd4;
+  --bad:#c0392b; --bad-bg:#fbe3df;
+  --b-net:#1a5fd0; --b-add:#8fb3ef; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#1a5fd0; --s-new:#c2410c;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+    --acc:#86b4ff; --acc-bg:#172a4b;
+    --tw:#ffa06b; --tw-bg:#3e2815;
+    --ok:#4cc586; --ok-bg:#12341f;
+    --mid:#e8ab3c; --mid-bg:#3a2c0c;
+    --bad:#ff7b6e; --bad-bg:#3d1a16;
+    --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+    --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
+  --acc:#86b4ff; --acc-bg:#172a4b;
+  --tw:#ffa06b; --tw-bg:#3e2815;
+  --ok:#4cc586; --ok-bg:#12341f;
+  --mid:#e8ab3c; --mid-bg:#3a2c0c;
+  --bad:#ff7b6e; --bad-bg:#3d1a16;
+  --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
+  --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;overflow-wrap:anywhere}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 64px}
+h1,h2,h3,h4,p{margin:0}
+sup{font-size:.7em;line-height:0}
+sup a{color:var(--acc);text-decoration:none;padding:0 1px}
+sup a + a::before{content:",";color:var(--muted);padding-right:1px}
+.kicker{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.03em}
+h1{font-size:clamp(23px,3.3vw,33px);line-height:1.32;margin-top:4px}
+.trial{margin-top:12px;font-size:14px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
+.trial b{color:var(--ink)}
+.three{margin-top:16px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.three h2{font-size:17px}
+.three ol{margin:8px 0 0;padding-left:1.4em;display:grid;gap:8px;font-size:16px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:14px;align-items:center;font-size:13px;color:var(--muted)}
+.lv{display:inline-flex;align-items:center;font-size:12px;font-weight:700;border-radius:6px;padding:0 7px;line-height:1.7;white-space:nowrap}
+.lvA{color:var(--ok);background:var(--ok-bg)}
+.lvB{color:var(--acc);background:var(--acc-bg)}
+.lvC{color:var(--mid);background:var(--mid-bg)}
+.lvU{color:var(--tw);background:var(--tw-bg)}
+.rj{background:var(--mid-bg);border-radius:4px;padding:0 4px;font-size:.92em;white-space:nowrap}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.toc a{font-size:13.5px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:3px 11px}
+
+section{margin-top:42px}
+h2.sec{font-size:clamp(20px,2.4vw,24px);line-height:1.35}
+.take{margin-top:8px;font-size:16px;max-width:54em}
+.note{margin-top:10px;font-size:13.5px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+
+/* 進度 */
+.ladder{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.ladder li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 10px 12px;font-size:13px;line-height:1.5}
+.ladder li b{display:block;font-size:14.5px;line-height:1.35;margin-bottom:3px}
+.ladder li span{color:var(--muted)}
+.ladder li.done{border-top:5px solid var(--ok)}
+.ladder li.now{border:2px solid var(--tw);border-top-width:5px;background:var(--tw-bg)}
+.ladder li.now::before{content:"現在在這";position:absolute;top:-13px;left:8px;background:var(--tw);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:0 8px;line-height:1.8}
+.ladder li.next{border-top:5px dashed var(--line)}
+
+/* 稅率比較 */
+.rates{margin-top:16px;padding:14px 16px}
+.rr{display:grid;grid-template-columns:92px minmax(0,1fr) 128px;gap:10px;align-items:center;padding:4px 0}
+.rr .nm{font-size:14.5px;font-weight:700;text-align:right}
+.rr.tw .nm{color:var(--tw)}
+.rr .tr{position:relative;height:24px;background:var(--soft);border-radius:6px;overflow:hidden}
+.rr .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.rr .tr i.net{background:var(--b-net)}
+.rr .tr i.add{background:var(--b-add)}
+.rr .tr i.oth{background:var(--b-oth)}
+.rr.tw .tr{outline:2px solid var(--tw);outline-offset:1px}
+.rr .v{font-size:14px;line-height:1.35}
+.rr .v b{font-size:15.5px}
+.rr .v small{display:block;color:var(--muted);font-size:12px}
+.rkey{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13.5px}
+.rkey span{display:inline-flex;align-items:center;gap:6px}
+.rkey i{width:14px;height:12px;border-radius:3px;display:inline-block}
+
+/* 不疊加的算法 */
+.stk{margin-top:16px;padding:14px 16px;display:grid;gap:10px}
+.sr{display:grid;grid-template-columns:150px minmax(0,1fr) 58px;gap:10px;align-items:center}
+.sr .nm{font-size:14px;line-height:1.4;font-weight:700}
+.sr .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.sr .bar{display:flex;height:30px;border-radius:6px;overflow:hidden;background:var(--soft)}
+.sr .bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;min-width:0}
+.sr .bar .mfn{background:var(--s-mfn)}
+.sr .bar .old{background:var(--s-old)}
+.sr .bar .new{background:var(--s-new)}
+.sr .tot{font-size:18px;font-weight:800;text-align:right}
+
+/* 時間線 */
+.tl{list-style:none;margin:16px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:131px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl li{position:relative;display:grid;grid-template-columns:118px minmax(0,1fr);gap:28px;padding:6px 0}
+.tl li::before{content:"";position:absolute;left:126px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--muted)}
+.tl li.us::before{border-color:var(--acc);background:var(--acc)}
+.tl li.tw::before{border-color:var(--tw);background:var(--tw)}
+.tl li.fut::before{border-style:dashed;background:var(--card)}
+.tl li.big::before{width:16px;height:16px;left:124px;top:12px;border-color:var(--tw);background:var(--tw);box-shadow:0 0 0 4px var(--tw-bg)}
+.tl .d{font-size:14px;font-weight:700;text-align:right;line-height:1.5;padding-top:4px}
+.tl .d small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.tl .e{font-size:15px;line-height:1.6;padding-top:3px}
+.tl .e .lv{margin-left:6px;vertical-align:1px}
+
+/* 豁免三欄 */
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.gc{padding:14px 16px;border-top:5px solid var(--c)}
+.gc h3{font-size:16px;color:var(--c);line-height:1.4}
+.gc p.sub{font-size:13px;color:var(--muted);margin-top:2px}
+.gc ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.gc li{font-size:14px;line-height:1.55;padding-left:12px;border-left:3px solid var(--line)}
+.gc li small{color:var(--muted)}
+.gok{--c:var(--ok)} .g232{--c:var(--acc)} .gno{--c:var(--bad)}
+.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.cnt div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.cnt b{display:block;font-size:22px;line-height:1.2}
+.cnt span{font-size:13px;color:var(--muted)}
+
+/* 標題對原文 */
+.vs{display:grid;gap:10px;margin-top:16px}
+.vr{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+.vr .h{background:var(--soft);padding:12px 14px;font-size:15px;font-weight:700;line-height:1.5}
+.vr .h small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.vr .o{padding:12px 16px;font-size:14.5px;line-height:1.65}
+.vr .o small{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+.vr .o q{font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;color:var(--muted);quotes:"“" "”"}
+
+/* 官方說法 */
+.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.cc{padding:12px 16px}
+.cc .top{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.cc p{font-size:14.5px;line-height:1.65}
+.cc p.chk{font-size:13px;color:var(--muted);margin-top:6px}
+
+/* 接下來 */
+.nx{display:grid;gap:8px;margin-top:16px}
+.nr{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.nr .d{font-weight:700;font-size:14.5px}
+.nr .d.u{color:var(--muted)}
+.nr .t{font-size:14.5px;line-height:1.6}
+.miss{margin-top:16px;background:var(--soft);border:1px dashed var(--muted);border-radius:12px;padding:12px 16px}
+.miss h3{font-size:15.5px}
+.miss ul{margin:6px 0 0;padding-left:1.2em;font-size:14.5px;display:grid;gap:4px}
+
+/* 來源 */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.stat b{display:block;font-size:clamp(19px,5vw,23px);line-height:1.25;white-space:nowrap}
+.stat span{display:block;font-size:13px;color:var(--muted)}
+.fn{margin-top:16px;padding:12px 16px}
+.fn ol{margin:0;padding-left:1.8em;display:grid;gap:7px;font-size:13.5px;line-height:1.6}
+.fn li .lv{margin-right:4px}
+.fn a{color:var(--acc);word-break:break-all}
+.foot{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.7}
+
+/* 新增：先搞懂背景與 17 項產品舉例 */
+.subh{margin-top:22px;font-size:16.5px;line-height:1.4}
+.bg-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.bgc{padding:14px 16px;display:grid;gap:8px;align-content:start}
+.bgc h3{font-size:16px;line-height:1.4}
+.bgc p{font-size:14.5px;line-height:1.65}
+.bgc ul{margin:0;padding-left:1.2em;display:grid;gap:5px;font-size:14px;line-height:1.55}
+.myth{margin-top:14px;background:var(--tw-bg);border:1px solid var(--tw);border-radius:12px;padding:12px 16px;font-size:14.5px;line-height:1.65}
+.myth h3{font-size:15.5px;color:var(--tw);margin-bottom:4px}
+.myth ul{margin:4px 0 0;padding-left:1.25em;display:grid;gap:5px}
+
+.tbl-wrap{margin-top:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.ctbl,.ptbl{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.55}
+.ctbl{min-width:540px}
+.ptbl{min-width:760px}
+.ctbl th,.ctbl td,.ptbl th,.ptbl td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ctbl thead th,.ptbl thead th{background:var(--soft);font-size:13px;font-weight:700;white-space:nowrap}
+.ctbl tbody tr:last-child td,.ptbl tbody tr:last-child td{border-bottom:none}
+.ptbl th.num,.ptbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ptbl td.num b{font-size:14.5px}
+.ptbl tr.grp td{background:var(--soft);font-weight:700;font-size:13.5px;color:var(--ink);padding:7px 11px}
+.ptbl .code{display:block;font-size:12px;color:var(--muted);font-family:Consolas,"Cascadia Mono",monospace}
+.ptbl .subv{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
+.ptbl .hi{color:var(--tw)}
+.ptbl .ok{color:var(--ok)}
+.ptbl .bad{color:var(--bad)}
+
+.chain{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.chain li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;box-shadow:var(--shadow)}
+.chain li .step{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.chain li .num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;flex-shrink:0}
+.chain li.now-step{border:2px solid var(--tw);background:var(--tw-bg)}
+.chain li.now-step .num{background:var(--tw)}
+.chain li b{display:block;font-size:15px;line-height:1.4;margin-bottom:4px}
+.chain li .src{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:12px;color:var(--muted)}
+
+.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.gloss div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.6}
+.gloss b{display:block;font-size:14.5px;margin-bottom:2px}
+
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.fc{padding:12px 14px;border-top:4px solid var(--c)}
+.fc h3{font-size:15px;color:var(--c);line-height:1.35}
+.fc p{font-size:13.5px;line-height:1.6;margin-top:5px}
+.fc .eq{margin-top:6px;background:var(--soft);border-radius:8px;padding:6px 9px;font-size:13px;font-weight:700}
+.f-now{--c:var(--s-old)} .f-prop{--c:var(--tw)} .f-alt{--c:var(--bad)}
+
+.assume{margin-top:14px;background:var(--mid-bg);border:1px dashed var(--mid);border-radius:12px;padding:11px 15px;font-size:14px;line-height:1.65}
+.assume b{color:var(--ink)}
+
+.pchart{margin-top:16px;padding:14px 16px;display:grid;gap:14px}
+.pr{display:grid;grid-template-columns:168px minmax(0,1fr);gap:12px;align-items:center}
+.pr .pn{font-size:14px;font-weight:700;line-height:1.4}
+.pr .pn small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.pr .bars{display:grid;gap:5px}
+.pr .br{display:grid;grid-template-columns:56px minmax(0,1fr) 48px;gap:8px;align-items:center;font-size:12.5px}
+.pr .br .lb{color:var(--muted);text-align:right;white-space:nowrap}
+.pr .br .tr{height:16px;background:var(--soft);border-radius:5px;overflow:hidden;position:relative}
+.pr .br .tr i{display:block;height:100%;border-radius:5px}
+.pr .br .tr i.c-now{background:var(--s-old)}
+.pr .br .tr i.c-prop{background:var(--s-new)}
+.pr .br .tr i.c-alt{background:var(--bad)}
+.pr .br .tr i.c-zero{background:var(--ok);min-width:4px}
+.pr .br .val{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll-hint{font-size:12.5px;color:var(--muted);margin-top:12px}
+
+@media (max-width:900px){
+  .ladder{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}
+  .g3,.cnt,.bg-cards,.chain,.f3{grid-template-columns:minmax(0,1fr)}
+  .cl,.gloss{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .ladder{grid-template-columns:minmax(0,1fr);row-gap:14px}
+  .ladder li.now{margin-top:6px}
+  .rr{grid-template-columns:64px minmax(0,1fr) 96px;gap:8px}
+  .rr .nm{font-size:13.5px}
+  .rr .v{font-size:13px}
+  .sr{grid-template-columns:minmax(0,1fr) 52px;row-gap:4px}
+  .sr .nm{grid-column:1 / -1}
+  .pr{grid-template-columns:minmax(0,1fr);gap:6px}
+  .pr .br{grid-template-columns:50px minmax(0,1fr) 46px;gap:6px}
+  .tl::before{left:7px}
+  .tl li{grid-template-columns:minmax(0,1fr);gap:2px;padding:6px 0 6px 28px}
+  .tl li::before{left:2px}
+  .tl li.big::before{left:0}
+  .tl .d{text-align:left}
+  .vr{grid-template-columns:minmax(0,1fr)}
+  .nr{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+/* ===== 共用追加樣式（301 那篇沒有、之後每篇都用）。init_template.py 會把這個檔併進 template\head.html ===== */
+
+/* 長引文自己一行 */
+.qline{display:block;margin-top:6px;font-family:Consolas,"Cascadia Mono",monospace;font-size:12.5px;line-height:1.6;color:var(--muted);quotes:"\201c" "\201d"}
+
+/* --- v2 結構：首屏四問、跳轉按鈕、收合的來源等級／名詞速查／原文 --- */
+.four{margin-top:14px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.four h2{font-size:17px}
+.four dl{margin:8px 0 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 12px}
+.four dt{font-size:13.5px;font-weight:800;color:var(--acc);padding-top:1px}
+.four dd{margin:0;font-size:15.5px;line-height:1.65}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.jump a{flex:1 1 220px;display:block;text-decoration:none;font-size:14.5px;font-weight:700;color:var(--acc);background:var(--acc-bg);border:1px solid var(--acc);border-radius:10px;padding:9px 12px}
+.legend-pop,.gloss-pop{margin-top:12px;font-size:13.5px}
+.legend-pop summary,.gloss-pop summary{cursor:pointer;color:var(--acc);font-weight:700}
+.legend-pop>div,.legend-pop>ul,.gloss-pop>dl{margin:8px 0 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.legend-pop>div,.legend-pop>ul{display:grid;gap:6px;list-style:none}
+.gloss-pop dl{display:grid;gap:6px}
+.gloss-pop dt{font-weight:700}
+.gloss-pop dd{margin:0 0 4px;color:var(--muted)}
+.oq{margin:6px 0 2px;font-size:13px}
+.oq summary{cursor:pointer;color:var(--muted);font-weight:600}
+.oq q{display:block;margin-top:6px;padding:8px 12px;background:var(--soft);border-left:3px solid var(--acc);border-radius:6px;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.6;color:var(--ink);quotes:"\201c" "\201d"}
+
+/* --- v3 圖像元件（2026-12-01）。顏色語意固定：綠＝准或已確認、黃＝附條件或延後、紅＝駁回或沒准、灰＝不在權限或媒體說法、藍＝中性數字 --- */
+
+/* 1 首屏：三個大數字＋進度條 */
+.hero3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.hero3 div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow)}
+.hero3 b{display:block;font-size:clamp(19px,5.6vw,28px);line-height:1.2}
+.hero3 span{display:block;font-size:12.5px;color:var(--muted);line-height:1.45}
+.hero3 .ok b{color:var(--ok)} .hero3 .mid b{color:var(--mid)} .hero3 .bad b{color:var(--bad)} .hero3 .num b{color:var(--acc)}
+.steps{display:flex;gap:4px;margin:10px 0 0;padding:0;list-style:none}
+.steps li{flex:1 1 0;min-width:0;font-size:11.5px;line-height:1.35;text-align:center;padding:6px 3px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.steps li b{display:block;font-size:12.5px}
+.steps li.done{background:var(--ok-bg);color:var(--ok)}
+.steps li.now{background:var(--tw);color:var(--card)}
+
+/* 2 範圍帶：把一段範圍（高度、金額、稅率區間）照比例切成幾段 */
+.band{margin-top:14px;padding:16px 16px 14px}
+.band .rowlab{font-size:13px;font-weight:700;margin:10px 0 4px}
+.band .rowlab:first-child{margin-top:0}
+.band .track{position:relative;display:flex;height:30px;border-radius:7px;overflow:hidden;background:var(--soft)}
+.band .seg{height:100%}
+.seg.ok{background:var(--ok)} .seg.mid{background:var(--mid)} .seg.bad{background:var(--bad)} .seg.ask{background:var(--b-add)} .seg.num{background:var(--b-net)}
+.seg.no{background:repeating-linear-gradient(45deg,var(--b-oth) 0 6px,transparent 6px 12px)}
+.band .ticks{position:relative;height:34px;font-size:11.5px;color:var(--muted)}
+.band .ticks span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
+.band .ticks span.low{top:17px}
+.band .ticks span:first-child{transform:none}
+.band .ticks span:last-child{transform:translateX(-100%)}
+.keyl{display:grid;gap:5px;margin-top:10px;font-size:13.5px}
+.keyl span{display:flex;gap:8px;align-items:baseline}
+.keyl i{flex:0 0 14px;height:12px;border-radius:3px;display:inline-block;transform:translateY(1px)}
+
+/* 3 單位圖：一格代表固定數量，量級差很多時用（橫條會細到看不見） */
+.units{margin-top:14px;padding:14px 16px;display:grid;gap:12px}
+.urow{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:start}
+.urow .nm{font-size:13.5px;font-weight:700;line-height:1.4}
+.urow .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:2px;max-width:560px}
+.cells i{aspect-ratio:1;border-radius:2px;background:var(--b-net)}
+.cells.plan i{background:var(--b-add)}
+.cells.real i{background:var(--b-oth)}
+.cells i.half{background:linear-gradient(90deg,var(--b-net) 50%,var(--soft) 50%)}
+.cells.plan i.half{background:linear-gradient(90deg,var(--b-add) 50%,var(--soft) 50%)}
+.cells.real i.half{background:linear-gradient(90deg,var(--b-oth) 50%,var(--soft) 50%)}
+
+/* 4 階梯圖＋時間尺：幾個期限各要做到多少、彼此隔多久 */
+.ms{margin-top:14px;padding:16px}
+.ms .bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;align-items:end;height:150px;border-bottom:2px solid var(--line)}
+.ms .bars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.ms .bars b{font-size:14px;margin-bottom:3px}
+.ms .bars i{display:block;background:var(--b-net);border-radius:6px 6px 0 0;min-height:4px}
+.ms .lab{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;text-align:center;font-size:12.5px;margin-top:6px}
+.ms .lab small{display:block;color:var(--muted);font-size:11.5px}
+.ruler{display:flex;margin-top:14px;font-size:11.5px;color:var(--muted);text-align:center}
+.ruler span{border-top:4px solid var(--b-add);padding-top:4px;min-width:0}
+.ruler span.wait{border-top-color:var(--mid)}
+
+/* 5 裁決列：一列一個爭點，中間的色塊是結果 */
+.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)} .chip.mid{background:var(--mid-bg);color:var(--mid)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)} .chip.out{background:var(--soft);color:var(--muted)}
+.rul{display:grid;gap:8px;margin-top:14px}
+.rul .r{display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(0,1.6fr);gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.rul .r .chip{justify-self:start}
+.rul .issue{font-size:14.5px;font-weight:700;line-height:1.4}
+.rul .issue small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.rul .why{font-size:13.5px;line-height:1.5;color:var(--muted)}
+
+/* 6 來源強度條：這篇有多少靠官方原文 */
+.srcbar{margin-top:14px;padding:14px 16px}
+.srcbar .track{display:flex;height:26px;border-radius:7px;overflow:hidden}
+.srcbar .track i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:var(--card);min-width:0;white-space:nowrap;overflow:hidden}
+.srcbar .track i.a{background:var(--ok)} .srcbar .track i.b{background:var(--acc)} .srcbar .track i.u{background:var(--tw)} .srcbar .track i.c{background:var(--mid)}
+
+@media (max-width:640px){
+  .four dl{grid-template-columns:minmax(0,1fr);gap:2px}
+  .four dd{margin-bottom:8px}
+  .hero3{grid-template-columns:minmax(0,1fr)}
+  .hero3 div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center}
+  .hero3 b{font-size:20px;line-height:1.25}
+  .steps li{font-size:10.5px}
+  .steps li b{font-size:11.5px}
+  .urow{grid-template-columns:minmax(0,1fr);gap:4px}
+  .rul .r{grid-template-columns:minmax(0,1fr);gap:4px}
+}
+
+/* 相關議題（2026-12-06）：文末延伸問題，像 Perplexity；related.md 由 assemble_page.py 放進第 6 節最後 */
+.related{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 4px;box-shadow:var(--shadow)}
+.related h3{font-size:15.5px;margin:0}
+.related h3 small{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:2px}
+.related ol{list-style:none;margin:8px 0 0;padding:0}
+.related li{position:relative;border-top:1px solid var(--line);padding:9px 56px 9px 0}
+.related li::after{content:"\5F85\89E3\6790";position:absolute;right:0;top:11px;font-size:11.5px;line-height:1.4;padding:1px 6px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.related li.done::after{content:"\2192";background:none;font-size:16px;top:8px;font-weight:700;color:var(--tw)}
+.related .rq{display:block;font-weight:600;line-height:1.5}
+.related .rw{display:block;font-size:13px;line-height:1.5;color:var(--muted);margin-top:2px}
+.related li.done a{display:block;color:inherit;text-decoration:none}
+.related li.done .rq{color:var(--tw)}
+/* 本篇追加 */
+/* 這篇沒有新增樣式，全部用共用元件。 */
+.backlink{margin:0 0 8px;font-size:14px}.backlink a{color:var(--acc);text-decoration:none}.backlink a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="backlink"><a href="../../category.html?cat=news-analysis">← 新聞解析</a></p>
+  <p class="kicker">新聞解析｜資料截至 2026-12-19 18:13（台灣時間）</p>
+  <h1>國際海事組織沒通過全球航運碳排收費，提議改到 2029 年生效；歐盟已經在收</h1>
+
+  <div class="hero3" role="img" aria-label="三個重點：提議的生效年 2029 年，原草案是 2027 年；提議的第一個合規期從 2030-01-01 起；原框架管的 5,000 總噸以上大船占國際航運碳排 85%">
+    <div class="mid"><b>2029</b><span>提議的生效年<br>原草案是 2027 年</span></div>
+    <div class="mid"><b>2030-01-01</b><span>提議的第一個合規期<br>船從這天起照規則算帳</span></div>
+    <div class="num"><b>85%</b><span>5,000 總噸以上大船占國際航運碳排的比例，原框架管的就是這些船</span></div>
+  </div>
+  <ol class="steps" aria-label="進度：2025-04 核准草案、2025-10 延一年、2026-12 同意大綱（現在）、2027 談條文、2029 提議生效、2030-01 提議的第一個合規期">
+    <li class="done"><b>核准草案</b>2025-04</li>
+    <li class="done"><b>延一年</b>2025-10</li>
+    <li class="now"><b>同意大綱</b>2026-12</li>
+    <li><b>談條文</b>2027</li>
+    <li><b>提議生效</b>2029</li>
+    <li><b>首合規期</b>2030-01</li>
+  </ol>
+
+  <div class="four">
+    <h2>先看結論</h2>
+    <dl>
+      <dt>之前已經知道的</dt>
+      <dd>國際海事組織（IMO，聯合國管海運的機構）2025 年 4 月核准一套草案：5,000 總噸以上的大型遠洋船，用的燃料碳排太高，超標的部分每噸要付 100 或 380 美元，原訂 2027 年生效。2025 年 10 月，各國把決定延後一年。<sup><a href="#fn3">3</a><a href="#fn5">5</a><a href="#fn6">6</a></sup></dd>
+      <dt>這次新增的</dt>
+      <dd>12/4 在倫敦閉幕的會議<b>沒有採納這套規則</b>，只同意一份「可能的大綱」，提議 2029 年生效、2030-01-01 起才照規則計算碳排。<b>現在還沒有法律效力，船公司不必付這筆全球規費。</b>歐盟則照收自己的：2024 年的排放起，進出歐盟港口的 5,000 總噸以上船舶都要為碳排付費，不分船旗。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn11">11</a></sup></dd>
+      <dt>還沒定的</dt>
+      <dd>條文還沒寫出來，減量目標、價格、要不要設基金都還在談。官方列出的大綱項目沒有任何價格數字，也沒有提到基金。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></dd>
+      <dt>下一個驗證點</dt>
+      <dd>2027-04-08 的一天會議，看條文草案談不談得成；2027-10-11 到 10-15 的會議，看各國要不要採納。<sup><a href="#fn2">2</a><a href="#fn20">20</a></sup></dd>
+    </dl>
+  </div>
+
+  <nav class="jump">
+    <a href="#s1">看這次同意了什麼、沒做什麼 ↓</a>
+    <a href="#s3">看歐盟、英國已經怎麼收 ↓</a>
+    <a href="#s6">看接下來要注意哪幾天 ↓</a>
+  </nav>
+  <nav class="toc">
+    <a href="#s1">原文寫了什麼</a><a href="#s2">標題與原文差在哪</a><a href="#s3">規模與時間線</a><a href="#s4">各方說法</a><a href="#s5">對台灣的影響</a><a href="#s6">接下來看什麼</a><a href="#sources">來源與核對</a>
+  </nav>
+  <details class="legend-pop"><summary>ⓘ 來源等級說明</summary>
+    <div>
+      <span><span class="lv lvA">A</span> 當事機關原文（IMO、歐盟執委會、英國政府、交通部航港局）</span>
+      <span><span class="lv lvB">B</span> 兩個以上獨立來源一致</span>
+      <span><span class="lv lvC">C</span> 單一媒體、船級社、公會聲明轉述或律師事務所</span>
+      <span><span class="lv lvU">單方說法</span> 當事人自己的主張</span>
+      <span><span class="rj">研究者推算</span> 本文依官方規則或數字換算、推論，不是官方說法</span>
+    </div>
+  </details>
+</header>
+
+<section id="s1">
+  <h2 class="sec">這次只同意大綱，條文還沒寫；2029 年生效是提議</h2>
+  <p class="take">IMO 底下負責船舶污染規則的海洋環境保護委員會（MEPC），11/30 到 12/4 在倫敦開第 85 屆會議。結果是 2025 年 4 月那份草案沒有被採納，各國只同意一份大綱，拿來當下一輪談判的底稿。全球規則最快 2029 年生效，但進出歐盟港口的大船，從 2024 年的排放就開始付了。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn11">11</a><a href="#fn19">19</a></sup></p>
+
+  <h3 class="subh">原本的收費怎麼算：超過門檻的部分才付錢</h3>
+  <p class="take">原草案每年給船設兩條線，比的是「燃料強度」，也就是每用一單位能量排出多少溫室氣體。下圖是兩條線相對 2008 年基準要降多少：深藍是每艘船至少要做到的「基本目標」，淺藍是更嚴的「直接合規目標」。<sup><a href="#fn3">3</a><a href="#fn23">23</a></sup></p>
+  <div class="card band" role="img" aria-label="原草案的燃料強度降幅，相對 2008 年基準：2028 年基本目標 4%、直接合規目標 17%；2035 年基本目標 30%、直接合規目標 43%。圖的尺度是 0 到 45%">
+    <div class="rowlab">2028 年要降多少</div>
+    <div class="track"><div class="seg num" style="width:8.9%"></div><div class="seg ask" style="width:28.9%"></div><div class="seg" style="width:62.2%"></div></div>
+    <div class="rowlab">2035 年要降多少</div>
+    <div class="track"><div class="seg num" style="width:66.7%"></div><div class="seg ask" style="width:28.9%"></div><div class="seg" style="width:4.4%"></div></div>
+    <div class="ticks"><span style="left:0">0</span><span class="low" style="left:8.9%">4%</span><span style="left:37.8%">17%</span><span style="left:66.7%">30%</span><span class="low" style="left:95.6%">43%</span><span style="left:100%">45%</span></div>
+    <div class="keyl">
+      <span><i style="background:var(--b-net)"></i>深藍，基本目標：2028 年 4%、2035 年 30%。沒做到的缺口，每噸 380 美元</span>
+      <span><i style="background:var(--b-add)"></i>淺藍，直接合規目標：2028 年 17%、2035 年 43%。只差這一段的缺口，每噸 100 美元</span>
+    </div>
+  </div>
+  <p class="note">降幅數字來自律師事務所 Sidley 與媒體 Engine 的整理，兩家一致，環保團體 T&amp;E 列的基本目標也對得上。<span class="lv lvB">B</span> 這是燃料強度的降幅，不是總排放的降幅；新大綱還沒訂出數字。帶子長度按比例換算。<span class="rj">研究者推算</span><sup><a href="#fn20">20</a><a href="#fn23">23</a><a href="#fn24">24</a></sup></p>
+  <p class="take">付錢的方式，是買一種叫「補救單位」的額度，抵掉超標的排放。IMO 的價格圖寫：第一級每噸二氧化碳當量 100 美元；第二級每噸 380 美元，另加第一級的 100 美元。也就是說，連基本目標都沒做到的船，兩段缺口各按各的價錢算。這組價格用到 2030 年，收來的錢進 IMO 管理的淨零基金，不進各國國庫。<sup><a href="#fn4">4</a><a href="#fn5">5</a><a href="#fn23">23</a></sup></p>
+  <details class="oq"><summary>原文：IMO 淨零框架 FAQ，第 5 題</summary><q>If their GHG fuel intensity is too high, they will pay a price corresponding to the greenhouse gases they emit above certain thresholds.</q></details>
+
+  <h3 class="subh">第 85 屆會議做了什麼、沒做什麼</h3>
+  <div class="g3">
+    <div class="card gc gok">
+      <h3>這次同意的</h3>
+      <p class="sub">官方會議摘要與新聞稿</p>
+      <ul>
+        <li>一份「可能的大綱」，作為日後新法律條文的基礎<sup><a href="#fn1">1</a></sup></li>
+        <li>提議 2029 年生效、2030-01-01 起算第一個合規期<sup><a href="#fn1">1</a></sup></li>
+        <li>2027 年的談判日程：4 月、10 月各開一次委員會<sup><a href="#fn2">2</a></sup></li>
+      </ul>
+    </div>
+    <div class="card gc gno">
+      <h3>這次沒做的</h3>
+      <p class="sub">規則仍然沒有法律效力</p>
+      <ul>
+        <li>沒有採納 2025 年 4 月核准的草案<sup><a href="#fn19">19</a></sup></li>
+        <li>沒有談成條文，秘書長說手上的大綱不是協議好的條文<sup><a href="#fn2">2</a></sup></li>
+        <li>原本預定 12/4 恢復、要表決草案的特別會議沒有恢復<sup><a href="#fn7">7</a><a href="#fn19">19</a></sup></li>
+      </ul>
+    </div>
+    <div class="card gc g232">
+      <h3>附帶條件與還沒定的</h3>
+      <p class="sub">要靠 2027 年的談判</p>
+      <ul>
+        <li>新條文要先發給會員國再討論<sup><a href="#fn1">1</a></sup></li>
+        <li>兩條目標線的數字、價格、收入怎麼用都還沒定<sup><a href="#fn19">19</a><a href="#fn20">20</a></sup></li>
+        <li>採納之後，預期還要 16 個月才生效<sup><a href="#fn4">4</a></sup></li>
+      </ul>
+    </div>
+  </div>
+  <details class="oq"><summary>原文：IMO 新聞稿 2026-12-04，秘書長 Arsenio Dominguez 談話</summary><q>You now have the outline of the main elements of a total package for the mid-term measures. It is not agreed text, and even though several elements remain open to negotiation, you have moved from various proposals at the beginning of this week to the foundations of one set of draft amendments to MARPOL Annex VI.</q></details>
+  <details class="oq"><summary>原文：MEPC 85 會議摘要，第 1 項第 2 段</summary><q>The Committee agreed on a possible outline for a mid-term GHG reduction measures package, as the basis for a new legal text to be circulated to Member States for further discussion.</q></details>
+  <details class="oq"><summary>原文：MEPC 85 會議摘要，第 1 項大綱清單最後一點</summary><q>Overarching elements, including possible effective date, with proposed entry into force in 2029, and the first compliance period starting on 1 January 2030.</q></details>
+
+  <h3 class="subh">新大綱和原草案，逐項對照</h3>
+  <div class="tbl-wrap">
+    <table class="ctbl">
+      <thead><tr><th>項目</th><th>這次的大綱（2026-12）</th><th>原草案（2025-04）</th><th>等級</th></tr></thead>
+      <tbody>
+        <tr><td><b>生效年</b></td><td>提議 2029 年<sup><a href="#fn1">1</a></sup></td><td>2027 年<sup><a href="#fn3">3</a></sup></td><td><span class="lv lvA">A</span></td></tr>
+        <tr><td><b>第一個合規期</b></td><td>提議 2030-01-01 起<sup><a href="#fn1">1</a></sup></td><td>2028 年（只有媒體 Engine 這樣寫）<sup><a href="#fn20">20</a></sup></td><td><span class="lv lvA">A</span>／<span class="lv lvC">C</span></td></tr>
+        <tr><td><b>適用船舶</b></td><td>官方清單沒寫；船級社 ABS 寫仍是 5,000 總噸以上<sup><a href="#fn19">19</a></sup></td><td>5,000 總噸以上的遠洋船<sup><a href="#fn3">3</a></sup></td><td><span class="lv lvC">C</span>／<span class="lv lvA">A</span></td></tr>
+        <tr><td><b>減量目標</b></td><td>起步比較寬：先走同一條線，之後再分兩檔；何時分、差多少未定<sup><a href="#fn19">19</a><a href="#fn20">20</a></sup></td><td>一開始就分兩檔，數字見上圖<sup><a href="#fn20">20</a><a href="#fn23">23</a></sup></td><td><span class="lv lvB">B</span></td></tr>
+        <tr><td><b>超標每噸付多少</b></td><td>官方只寫要訂一個價格上限，沒有數字；Engine 說固定價格不在大綱裡，改談計算公式<sup><a href="#fn2">2</a><a href="#fn20">20</a></sup></td><td>第一級每噸 100 美元；第二級每噸 380 美元，另加第一級的 100 美元<sup><a href="#fn5">5</a></sup></td><td><span class="lv lvA">A</span>／<span class="lv lvC">C</span></td></tr>
+        <tr><td><b>淨零基金</b></td><td>官方清單沒有提到；媒體與業界說法不一，見<a href="#s4">第 4 節</a><sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></td><td>由 IMO 設立並管理<sup><a href="#fn3">3</a><a href="#fn4">4</a></sup></td><td><span class="lv lvA">A</span></td></tr>
+        <tr><td><b>低碳燃料獎勵</b></td><td>有這一項，做法未定<sup><a href="#fn1">1</a><a href="#fn19">19</a></sup></td><td>由淨零基金出錢<sup><a href="#fn4">4</a></sup></td><td><span class="lv lvA">A</span></td></tr>
+        <tr><td><b>定期檢討</b></td><td>保留；ABS 寫每五年一次<sup><a href="#fn1">1</a><a href="#fn19">19</a></sup></td><td>每五年一次<sup><a href="#fn4">4</a></sup></td><td><span class="lv lvA">A</span>／<span class="lv lvC">C</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">大綱本體要有 IMO 文件系統的帳號才看得到，本文沒有取得；「這次的大綱」一欄依官方摘要、船級社簡報與媒體整理。</p>
+
+  <details class="gloss-pop"><summary>名詞速查</summary>
+    <dl>
+      <dt>IMO（國際海事組織）</dt><dd>聯合國管海運的機構，總部在倫敦，訂全球船舶的安全與污染規則。</dd>
+      <dt>MEPC（海洋環境保護委員會）</dt><dd>IMO 底下談船舶污染規則的委員會。MEPC 85 就是第 85 屆會議。</dd>
+      <dt>MARPOL 附則 VI</dt><dd>《防止船舶污染國際公約》裡管船舶空氣污染的部分。淨零框架要加進這裡，才會有法律效力。</dd>
+      <dt>特別會議（ES.2）</dt><dd>MEPC 為了表決淨零框架，在 2025 年 10 月加開的會議，當時休會至今。</dd>
+      <dt>淨零框架</dt><dd>這套規則的名稱，包含兩部分：全球船用燃料標準，加上超標要付錢的定價機制。</dd>
+      <dt>燃料強度（GFI）</dt><dd>每用一單位能量排出多少溫室氣體，從燃料生產算到船上燒掉為止。</dd>
+      <dt>總噸（GT）</dt><dd>衡量船舶大小的單位，量的是船內部的容積，不是載貨重量。</dd>
+      <dt>合規期</dt><dd>船要照規則計算、申報，超標就要補足的期間。</dd>
+      <dt>補救單位、剩餘單位</dt><dd>超標的船付錢買「補救單位」抵缺口；做得比目標好的船拿到「剩餘單位」，可以存起來或轉給別的船。</dd>
+      <dt>淨零基金</dt><dd>原草案要設立的基金，收補救單位的錢，用來獎勵低排放船舶、協助開發中國家。</dd>
+      <dt>默示接受程序</dt><dd>修正案採納後，只要期限內反對的國家不夠多，就視為接受，不必等各國逐一批准。</dd>
+      <dt>CO2e（二氧化碳當量）</dt><dd>把甲烷、氧化亞氮等溫室氣體換算成二氧化碳，加在一起的單位。</dd>
+      <dt>EU ETS（歐盟碳交易）</dt><dd>歐盟的碳市場。企業要為每噸排放買配額、再繳回，2024 年起納入航運。</dd>
+      <dt>FuelEU Maritime</dt><dd>歐盟另一套航運規則，管的是船用燃料的溫室氣體強度上限，2025 年起適用。</dd>
+    </dl>
+  </details>
+</section>
+
+<section id="s2">
+  <h2 class="sec">「2029 年上路」還只是提議，「基金取消」官方沒有寫</h2>
+  <p class="take">「再延後」大方向沒錯，但有幾個說法少了關鍵的限定詞，有幾個只有一家媒體寫。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></p>
+  <div class="vs">
+    <div class="vr"><div class="h">「淨零框架再延後」<small>Reccessary 標題，2026-12-07</small></div><div class="o"><small>原文怎麼寫</small>2025 年 10 月那次是明確延一年。這次沒有寫「延幾年」，而是沒採納、改排 2027 年續談，下一個能採納的時間點是 2027 年 10 月。IMO 秘書長稱這個結果是「實質進展」。<br><q>tangible progress</q><sup><a href="#fn2">2</a><a href="#fn6">6</a><a href="#fn27">27</a></sup></div></div>
+    <div class="vr"><div class="h">「最快 2029 年上路」<small>常見說法</small></div><div class="o"><small>原文怎麼寫</small>這裡有兩個日期：2029 年是提議的生效年，2030-01-01 才是提議的第一個合規期，生效不等於開始收費。會議摘要寫「提議」生效，新聞稿同一句少了「提議」兩字，但兩份都放在「可能的生效日」這一項底下。<br><q>possible effective date</q><sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></div></div>
+    <div class="vr"><div class="h">「罰款基金拿掉了」<small>常見說法</small></div><div class="o"><small>原文怎麼寫</small>IMO 不用「罰款」這個詞，用的是「補救單位」和「定價貢獻」。官方清單沒有提到基金，也沒有說取消；與收費有關的一項是訂出合規價格上限。<br><q>setting a compliance price ceiling</q><sup><a href="#fn2">2</a><a href="#fn3">3</a></sup></div></div>
+    <div class="vr"><div class="h">「特別會議取消」<small>常見說法</small></div><div class="o"><small>原文怎麼寫</small>沒有取消。2025 年 10 月休會的特別會議，可能在 2027-10-15 恢復，由第 87 屆會議決定；不恢復的話，那天就當成第 87 屆加開的一天。<sup><a href="#fn2">2</a></sup>
+      <details class="oq"><summary>原文：IMO 新聞稿 2026-12-04，後續日程段</summary><q>Subject to a decision by MEPC 87, the extraordinary session of the Committee, adjourned in October 2025, could resume on 15 October 2027. Otherwise, 15 October will be used as an additional day of MEPC 87.</q></details></div></div>
+    <div class="vr"><div class="h">「美國、俄羅斯、沙烏地稱讚結果」<small>Seatrade，2026-12-07</small></div><div class="o"><small>原文怎麼寫</small>只有 Seatrade 一家轉述會場發言。IMO 公開的新聞稿與會議摘要沒有各國發言紀錄。<span class="lv lvC">C</span><sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn21">21</a></sup></div></div>
+    <div class="vr"><div class="h">「削弱綠氨和甲醇的需求前景」<small>新浪財經快訊，2026-12-16</small></div><div class="o"><small>原文怎麼寫</small>這是快訊的市場解讀，沒有註明是誰的分析。IMO 這次的文件沒有任何燃料需求的說法。<span class="lv lvC">C</span><sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn26">26</a></sup></div></div>
+    <div class="vr"><div class="h">「57 票比 49 票延後」<small>Reccessary，2025-10-22</small></div><div class="o"><small>原文怎麼寫</small>說的是 2025 年 10 月那次。票數只有這一家寫；聯合國新聞說代表們投票延後 12 個月，沒有票數；IMO 新聞稿只寫同意休會。<sup><a href="#fn6">6</a><a href="#fn18">18</a><a href="#fn25">25</a></sup></div></div>
+    <div class="vr"><div class="h">會議日期有兩種寫法<small>IMO 與船級社 ABS</small></div><div class="o"><small>原文怎麼寫</small>第 87 屆會議，IMO 寫 2027-10-11 到 10-14，ABS 寫到 10-15，差別在有沒有算進可能留給特別會議的那一天。第 85 屆會議，IMO 2026 年 5 月預告到 12/3，會後的新聞稿寫到 12/4。<sup><a href="#fn2">2</a><a href="#fn7">7</a><a href="#fn19">19</a></sup></div></div>
+  </div>
+</section>
+
+<section id="s3">
+  <h2 class="sec">航運占全球排放約 3%；全球規則還沒上路，歐盟從 2024 年的排放收起</h2>
+  <p class="take">航運約占全球人為溫室氣體排放的 2.89%，IMO 原框架要管的 5,000 總噸以上大船，占國際航運碳排 85%。全球規則最快 2029 年，這之前由歐盟、英國各收各的。<sup><a href="#fn3">3</a><a href="#fn8">8</a><a href="#fn11">11</a><a href="#fn14">14</a></sup></p>
+
+  <div class="card units" role="img" aria-label="一格是 1 個百分點：2018 年全球人為溫室氣體排放是 100%，其中航運占 2.89%">
+    <div class="urow"><div class="nm">全球人為排放<small>100%｜2018 年</small></div><div class="cells real" data-n="100"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="urow"><div class="nm">其中航運<small>2.89%｜2018 年</small></div><div class="cells" data-n="2.89"><i></i><i></i><i class="half"></i></div></div>
+  </div>
+  <p class="note">2.89% 是 IMO 第四次溫室氣體研究的數字，包含國際、國內航運和漁船，計入二氧化碳、甲烷與氧化亞氮，2012 年是 2.76%。85% 是另一個口徑，只算國際航運的二氧化碳；IMO 的 FAQ 寫成「全球航運排放的 85% 以上」，兩處略有不同。一格代表 1 個百分點，不足半格不畫。<span class="rj">研究者推算</span><sup><a href="#fn3">3</a><a href="#fn4">4</a><a href="#fn8">8</a></sup></p>
+
+  <h3 class="subh">船燒的還是油：2025 年九成以上是重油、輕油與柴油</h3>
+  <div class="card units" role="img" aria-label="2025 年全球船舶通報的燃料結構，一格是 1 個百分點：重油、輕油與柴油 91.7%；液化天然氣 6.8%；其他燃料合計 1.5%，其中生質燃料 1.2%">
+    <div class="urow"><div class="nm">重油、輕油與柴油<small>91.7%</small></div><div class="cells real" data-n="91.7"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="half"></i></div></div>
+    <div class="urow"><div class="nm">液化天然氣<small>6.8%</small></div><div class="cells real" data-n="6.8"><i></i><i></i><i></i><i></i><i></i><i></i><i class="half"></i></div></div>
+    <div class="urow"><div class="nm">其他合計<small>1.5%，其中生質燃料 1.2%</small></div><div class="cells real" data-n="1.5"><i></i><i class="half"></i></div></div>
+  </div>
+  <p class="note">比例是 2025 年通報的燃料用量占比，資料來自 3 萬多艘船，總量 2.21 億噸，比 2024 年少 1.23%。一格代表 1 個百分點。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a></sup></p>
+  <p class="take">為什麼要全球規則？IMO 秘書長 2025 年 10 月就警告，沒有全球規則，各地會冒出一堆自己的減碳措施和收費，而 IMO 會員國和業界都無法決定收來的錢怎麼用。<sup><a href="#fn10">10</a></sup></p>
+  <details class="oq"><summary>原文：IMO 秘書長特別會議開幕談話，2025-10-14</summary><q>It will incite a proliferation of regional and national climate measures leading to inefficiency and a myriad of emissions pricing schemes, without IMO - all of you the Member States - or the industry having a say in how to use the collected revenue.</q></details>
+
+  <h3 class="subh">歐盟已經在收：繳交比例 2027 年起升到 100%</h3>
+  <div class="card ms" role="img" aria-label="歐盟碳交易對航運的配額繳交比例：2025 年繳 2024 年排放的 40%；2026 年繳 2025 年排放的 70%；2027 年起繳 100%">
+    <div class="bars">
+      <div><b>40%</b><i style="height:40%"></i></div>
+      <div><b>70%</b><i style="height:70%"></i></div>
+      <div><b>100%</b><i style="height:100%"></i></div>
+    </div>
+    <div class="lab">
+      <div>2025 年繳<small>2024 年的排放</small></div><div>2026 年繳<small>2025 年的排放</small></div><div>2027 年起<small>通報排放全額</small></div>
+    </div>
+    <div class="ruler" aria-hidden="true">
+      <span style="flex:1">2024 年起算排放</span><span style="flex:1">隔 1 年</span><span style="flex:1">再隔 1 年</span>
+    </div>
+  </div>
+  <p class="note">圖上是「繳交比例」，意思是通報的排放裡要買配額繳回的比例，不是減量目標。另有航程規則：起點或終點在歐盟外的航程只算一半排放，歐盟港口之間和停靠歐盟港口時全算。柱高照繳交比例畫。<span class="rj">研究者推算</span><sup><a href="#fn11">11</a></sup></p>
+  <details class="oq"><summary>原文：歐盟執委會航運減排頁，碳交易一節</summary><q>Since January 2024, the EU's Emissions Trading System (EU ETS) has been extended to cover CO2 emissions from all large ships (of 5 000 gross tonnage and above) entering EU ports, regardless of the flag they fly.</q></details>
+
+  <div class="tbl-wrap">
+    <table class="ctbl">
+      <thead><tr><th>地區與制度</th><th>開始日與現況</th><th>涵蓋船舶與比例</th><th>等級</th></tr></thead>
+      <tbody>
+        <tr><td><b>歐盟碳交易</b>（EU ETS）</td><td><b>已生效</b>，2024-01 起；2026 年起加計甲烷與氧化亞氮<sup><a href="#fn11">11</a></sup></td><td>5,000 總噸以上、進出歐盟港口，不分船旗；繳交比例見上圖</td><td><span class="lv lvA">A</span></td></tr>
+        <tr><td><b>歐盟燃料標準</b>（FuelEU Maritime）</td><td><b>已生效</b>，2025-01-01 起<sup><a href="#fn12">12</a></sup></td><td>5,000 總噸以上、停靠歐洲港口，不分船旗；燃料強度逐年降，見下圖</td><td><span class="lv lvA">A</span></td></tr>
+        <tr><td><b>歐盟碳交易修法</b></td><td><b>提案，還沒成法</b>，執委會 2026-07-17 提出<sup><a href="#fn13">13</a></sup></td><td>門檻從 5,000 降到 400 總噸，納入幾類較小的船；有 IMO 協議時要檢討，避免重複付費</td><td><span class="lv lvA">A</span></td></tr>
+        <tr><td><b>英國碳交易</b>，國內航程</td><td><b>已生效</b>，2026-07-01 起<sup><a href="#fn14">14</a></sup></td><td>5,000 總噸以上，國內航程與英國港內排放，全額繳（北愛爾蘭與大不列顛之間的航線暫時減半）</td><td><span class="lv lvA">A</span></td></tr>
+        <tr><td><b>英國碳交易</b>，國際航程</td><td><b>諮詢提案</b>：2028-01-01 起納入；意見彙整頁沒寫最終決定<sup><a href="#fn14">14</a></sup></td><td>5,000 總噸以上，通報 100%、繳 50%；回應 67 份，38 份反對、21 份贊成</td><td><span class="lv lvA">A</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <details class="oq"><summary>原文：歐盟執委會碳交易修法問答 2026-07-17，航運一題</summary><q>The review clause foresees when there is an IMO agreement a review to avoid double payment, providing greater certainty for the sector.</q></details>
+
+  <h3 class="subh">歐盟的燃料標準要求降多少（較 2020 年平均）</h3>
+  <div class="card rates" role="img" aria-label="歐盟 FuelEU Maritime 要求的燃料溫室氣體強度降幅，較 2020 年平均：2025 年 2%、2030 年 6%、2035 年 14.5%、2040 年 31%、2045 年 62%、2050 年 80%">
+    <div class="rr"><div class="nm">2025 年</div><div class="tr"><i class="net" style="width:2.5%"></i></div><div class="v"><b>降 2%</b></div></div>
+    <div class="rr"><div class="nm">2030 年</div><div class="tr"><i class="net" style="width:7.5%"></i></div><div class="v"><b>降 6%</b></div></div>
+    <div class="rr"><div class="nm">2035 年</div><div class="tr"><i class="net" style="width:18.1%"></i></div><div class="v"><b>降 14.5%</b></div></div>
+    <div class="rr"><div class="nm">2040 年</div><div class="tr"><i class="net" style="width:38.8%"></i></div><div class="v"><b>降 31%</b></div></div>
+    <div class="rr"><div class="nm">2045 年</div><div class="tr"><i class="net" style="width:77.5%"></i></div><div class="v"><b>降 62%</b></div></div>
+    <div class="rr"><div class="nm">2050 年</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>降 80%</b></div></div>
+  </div>
+  <p class="note">歐盟的基準是 2020 年平均，IMO 原草案的基準是 2008 年，兩邊的百分比不能直接比高低。橫條以 2050 年的 80% 為滿格。<span class="rj">研究者推算</span><sup><a href="#fn12">12</a><a href="#fn23">23</a></sup></p>
+
+  <h3 class="subh">全球規則要在 2029 年生效，還要過這幾關</h3>
+  <div class="tbl-wrap">
+    <table class="ctbl">
+      <thead><tr><th>關卡</th><th>最快日期</th><th>要過的條件</th><th>狀態</th></tr></thead>
+      <tbody>
+        <tr><td><b>談出條文</b></td><td>2027-04-08</td><td>把大綱寫成條文，發給會員國討論<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></td><td>會議已排定</td></tr>
+        <tr><td><b>採納</b></td><td>2027-10-11～15</td><td>MARPOL 附則 VI 的締約方（目前 108 個），出席並投票者三分之二同意<sup><a href="#fn2">2</a><a href="#fn4">4</a></sup></td><td>有條件，要先談成條文</td></tr>
+        <tr><td><b>等各國表示反對</b></td><td>約 2028-08-15 期滿</td><td>期限至少 10 個月。反對的締約方不到三分之一，船隊噸位合計也不到全球一半，就算接受<sup><a href="#fn4">4</a></sup></td><td><span class="rj">研究者推算</span></td></tr>
+        <tr><td><b>生效</b></td><td>約 2029-02-15</td><td>反對期滿、算接受之後，再過 6 個月<sup><a href="#fn4">4</a></sup></td><td>官方提議 2029 年；月日是<span class="rj">研究者推算</span></td></tr>
+        <tr><td><b>第一個合規期</b></td><td>2030-01-01</td><td>規則已經生效<sup><a href="#fn1">1</a></sup></td><td>提議</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">推算假設 2027-10-15 就採納，是一路順利的情況。採納若晚於 2028 年 8 月底，照 16 個月的規則，2029 年內就來不及生效。<span class="rj">研究者推算</span><sup><a href="#fn4">4</a></sup></p>
+  <details class="oq"><summary>原文：IMO 淨零框架 FAQ，第 12 題（採納門檻）</summary><q>In the case of the MARPOL Convention, an amendment must be adopted by a two-thirds majority of the Parties to the Convention that are present and voting.</q></details>
+
+  <h3 class="subh">從 2023 年的目標到 2030 年：完整時間線</h3>
+  <ol class="tl">
+    <li class="us"><div class="d">2023-07</div><div class="e">IMO｜通過溫室氣體戰略：2050 年前後淨零；總排放比 2008 年，2030 年至少降 20%（力拚 30%）、2040 年至少降 70%（力拚 80%）。<span class="lv lvA">A</span><sup><a href="#fn9">9</a><a href="#fn11">11</a></sup></div></li>
+    <li class="us"><div class="d">2024-01-01</div><div class="e">歐盟｜碳交易納入 5,000 總噸以上船舶。<span class="lv lvA">A</span><sup><a href="#fn11">11</a></sup></div></li>
+    <li class="us"><div class="d">2025-01-01</div><div class="e">歐盟｜FuelEU Maritime 燃料標準開始適用。<span class="lv lvA">A</span><sup><a href="#fn12">12</a></sup></div></li>
+    <li class="us"><div class="d">2025-04-11</div><div class="e">IMO｜核准淨零框架草案，原訂 2025 年 10 月採納、2027 年生效。<span class="lv lvA">A</span><sup><a href="#fn3">3</a></sup></div></li>
+    <li class="us"><div class="d">2025-10-17</div><div class="e">IMO｜特別會議沒有採納，休會一年。<span class="lv lvA">A</span><sup><a href="#fn6">6</a></sup></div></li>
+    <li class="us"><div class="d">2026-01-01</div><div class="e">歐盟｜碳交易除了二氧化碳，也開始計入航運的甲烷與氧化亞氮。<span class="lv lvA">A</span><sup><a href="#fn11">11</a></sup></div></li>
+    <li class="us"><div class="d">2026-05-01</div><div class="e">IMO｜第 84 屆會議閉幕，成立工作小組處理各國疑慮，特別會議預定 12/4 恢復。<span class="lv lvA">A</span><sup><a href="#fn7">7</a></sup></div></li>
+    <li class="us"><div class="d">2026-07-01</div><div class="e">英國｜碳交易納入大船的國內航程與港內排放。<span class="lv lvA">A</span><sup><a href="#fn14">14</a></sup></div></li>
+    <li class="us"><div class="d">2026-07-17</div><div class="e">歐盟｜執委會提案把碳交易的船舶門檻降到 400 總噸，還沒成法。<span class="lv lvA">A</span><sup><a href="#fn13">13</a></sup></div></li>
+    <li class="big"><div class="d">2026-11-30～12-04<small>倫敦</small></div><div class="e"><b>IMO｜第 85 屆會議：沒有採納，同意一份大綱</b>，提議 2029 年生效。<span class="lv lvA">A</span><sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></div></li>
+    <li class="us"><div class="d">2026-12-04</div><div class="e">歐盟｜執委會發聲明歡迎進展，呼籲完成剩下的工作。<span class="lv lvU">單方說法</span><sup><a href="#fn17">17</a></sup></div></li>
+    <li class="fut"><div class="d">2027-03～10<small>已排定</small></div><div class="e">IMO｜續談條文，每場會議的日期和看點見<a href="#s6">第 6 節</a>。<span class="lv lvA">A</span><sup><a href="#fn2">2</a></sup></div></li>
+    <li class="fut"><div class="d">2028-01-01<small>提案</small></div><div class="e">英國｜諮詢提案中，國際航程納入碳交易的日期。<span class="lv lvA">A</span><sup><a href="#fn14">14</a></sup></div></li>
+    <li class="fut"><div class="d">2029<small>提議</small></div><div class="e">IMO｜大綱提議的生效年，最快約在 2 月中。<span class="lv lvA">A</span> <span class="rj">月份是研究者推算</span><sup><a href="#fn1">1</a><a href="#fn4">4</a></sup></div></li>
+    <li class="fut"><div class="d">2030-01-01<small>提議</small></div><div class="e">IMO｜大綱提議的第一個合規期開始。<span class="lv lvA">A</span><sup><a href="#fn1">1</a></sup></div></li>
+  </ol>
+</section>
+
+<section id="s4">
+  <h2 class="sec">官方和業界都說有進展，但要不要設基金收錢，各說各話</h2>
+  <p class="take">IMO、歐盟和業界都用「進展」形容結果，小島國認為只是把爭議往後延。分歧最大的是錢：要不要付、付到哪裡。<sup><a href="#fn2">2</a><a href="#fn17">17</a><a href="#fn20">20</a><a href="#fn22">22</a></sup></p>
+
+  <div class="rul">
+    <div class="r"><div class="issue">採納全球規則<small>2025-04 核准的草案</small></div><span class="chip bad">沒採納</span><div class="why">只同意大綱，條文要重寫再談。<sup><a href="#fn1">1</a><a href="#fn19">19</a></sup></div></div>
+    <div class="r"><div class="issue">全球統一收費<small>美國等國反對，稱形同「碳稅」</small></div><span class="chip mid">還在談</span><div class="why">大綱仍有「合規價格上限」一項，但沒有數字。<sup><a href="#fn2">2</a><a href="#fn18">18</a></sup></div></div>
+    <div class="r"><div class="issue">設立淨零基金<small>原草案要設</small></div><span class="chip out">官方沒寫</span><div class="why">官方清單沒有提到，媒體與業界說法不一。<sup><a href="#fn1">1</a><a href="#fn20">20</a><a href="#fn21">21</a></sup></div></div>
+    <div class="r"><div class="issue">何時生效<small>原草案 2027 年</small></div><span class="chip mid">提議 2029</span><div class="why">列在「可能的生效日」底下，要先採納才算數。<sup><a href="#fn1">1</a><a href="#fn4">4</a></sup></div></div>
+    <div class="r"><div class="issue">恢復特別會議<small>2025-10 休會</small></div><span class="chip mid">未定</span><div class="why">由第 87 屆會議決定，可能在 2027-10-15 恢復。<sup><a href="#fn2">2</a></sup></div></div>
+  </div>
+
+  <h3 class="subh">淨零基金還在不在？五個來源，五種寫法</h3>
+  <div class="tbl-wrap">
+    <table class="ctbl">
+      <thead><tr><th>誰說的</th><th>怎麼說</th><th>等級</th></tr></thead>
+      <tbody>
+        <tr><td><b>IMO</b></td><td>列出大綱的七個項目，沒有提到基金；其中一項是「可能的經濟措施」（跟錢有關的部分）如何運作<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></td><td><span class="lv lvA">A</span></td></tr>
+        <tr><td><b>Engine</b>（船用燃料媒體）</td><td>新大綱沒有明確規定要成立基金，改留下直接繳款、自願繳款、投資減碳專案等選項<sup><a href="#fn20">20</a></sup></td><td><span class="lv lvC">C</span></td></tr>
+        <tr><td><b>ABS</b>（美國船級社）</td><td>收來的錢怎麼分，等收費的部分定了再談<sup><a href="#fn19">19</a></sup></td><td><span class="lv lvC">C</span></td></tr>
+        <tr><td><b>國際航運公會</b>（ICS）</td><td>船舶繳錢給 IMO 集中基金的概念，看來不太可能往前走<sup><a href="#fn22">22</a></sup></td><td><span class="lv lvC">C</span></td></tr>
+        <tr><td><b>Seatrade</b>（航運媒體）</td><td>美國、俄羅斯、沙烏地等國稱讚「取消淨零基金」<sup><a href="#fn21">21</a></sup></td><td><span class="lv lvC">C</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">能確定的是：原草案明寫要設立的基金，這次沒有出現在官方清單裡。最後設不設，要看 2027 年寫出來的條文。<sup><a href="#fn1">1</a><a href="#fn3">3</a></sup></p>
+
+  <h3 class="subh">各方對結果的說法</h3>
+  <div class="cl">
+    <div class="card cc"><div class="top"><span class="lv lvA">A</span></div><p><b>IMO 秘書長 Arsenio Dominguez：</b>這是實質進展，離全球航運需要的規則更近一步；但大綱不是協議好的條文，好幾個要素仍待談判。<sup><a href="#fn2">2</a></sup></p><p class="chk">核對：會議摘要也只稱它是「可能的大綱」，兩份文件一致。<sup><a href="#fn1">1</a></sup></p></div>
+    <div class="card cc"><div class="top"><span class="lv lvU">單方說法</span></div><p><b>歐盟執委會，12/4 聲明：</b>會員國已經就全球措施的主要部分達成協議，呼籲完成剩下的工作。<sup><a href="#fn17">17</a></sup></p><p class="chk">核對：比秘書長的說法樂觀。ABS 整理的六個談判項目，只有燃料強度的算法標為「已同意」，其餘是部分同意或未定。<sup><a href="#fn19">19</a></sup></p>
+      <details class="oq"><summary>原文：歐盟執委會聲明 2026-12-04，第 2 段</summary><q>IMO members reached agreement on the main building blocks of a global measure to reduce greenhouse gas emissions from international shipping.</q></details></div>
+    <div class="card cc"><div class="top"><span class="lv lvC">C</span></div><p><b>國際航運公會（ICS）秘書長 Thomas Kazakos：</b>對沒有定案感到失望，但確實有進展；希望在可行的情況下，最晚 2029 年全球生效，而且生效後要取代各地的單方收費，免得同一筆排放付好幾次。<sup><a href="#fn22">22</a></sup></p><p class="chk">核對：兩家媒體轉述同一份聲明，只算一個來源。</p></div>
+    <div class="card cc"><div class="top"><span class="lv lvC">C</span></div><p><b>東加、圖瓦盧：</b>東加代表說，大綱只是把主要爭議延到下次會議，擔心到時分歧更難化解。圖瓦盧部長說，原框架對他們已經是艱難的妥協。<sup><a href="#fn20">20</a></sup></p><p class="chk">核對：由 Engine 轉述，IMO 公開文件沒有各國發言。</p></div>
+    <div class="card cc"><div class="top"><span class="lv lvC">C</span></div><p><b>美國、俄羅斯、沙烏地，這次會議：</b>美國代表團稱讚各國出現共同基礎，沙烏地說框架會「支持成長」。<sup><a href="#fn21">21</a></sup></p><p class="chk">核對：只有 Seatrade 一家轉述。</p></div>
+    <div class="card cc"><div class="top"><span class="lv lvB">B</span></div><p><b>美國等國，2025 年 10 月：</b>反對全球定價，認為形同「碳稅」，可能讓航運成本增加超過 10%。<sup><a href="#fn18">18</a></sup></p><p class="chk">核對：聯合國新聞引述媒體報導，10% 不是 IMO 的數字。IMO 的 FAQ 說這不是全球碳稅：超標的船才付，錢也不進各國國庫。<sup><a href="#fn4">4</a></sup></p>
+      <details class="oq"><summary>原文：聯合國新聞 2025-10-17，倒數第 2 段</summary><q>Media reports cited opposition from several major economies – including the United States – which argued that the proposed global pricing mechanism risked functioning as a “carbon tax” and could raise shipping costs by more than 10 per cent.</q></details></div>
+  </div>
+</section>
+
+<section id="s5">
+  <h2 class="sec">對台灣：全球規則還沒有條文可以採用，停靠歐盟的船現在就要付錢</h2>
+  <p class="take">這些國際與歐盟文件都沒有提到台灣。能確認的是三件事：全球規則還沒有條文，台灣沒有東西可以公告採用；停靠歐盟港口的船，現在就適用歐盟規則；台灣官方最新的說明停在上一屆會議。<sup><a href="#fn11">11</a><a href="#fn15">15</a><a href="#fn16">16</a></sup></p>
+  <div class="f3">
+    <div class="card fc f-now">
+      <h3>1. 採用程序：要先有國際條文</h3>
+      <p>IMO 通過 MARPOL 修正案後，台灣以公告採用，並修正船舶證書。例如 2026-01-26 的公告，採用的是第 82 屆會議通過的修正案。淨零框架沒被採納，就沒有條文可以公告；最快也要等 2027 年 10 月以後。<span class="rj">研究者推算</span><sup><a href="#fn2">2</a><a href="#fn16">16</a></sup></p>
+    </div>
+    <div class="card fc f-now">
+      <h3>2. 歐盟航線：現在就要付</h3>
+      <p>歐盟碳交易與燃料標準適用停靠歐盟港口的 5,000 總噸以上船舶，不分船旗。起點或終點在歐盟外的航程，碳交易算一半的排放，這部分的繳交比例 2027 年起升到 100%。台灣貨物搭的船只要停靠歐盟港口，船公司的成本就受歐盟規則影響。<span class="rj">研究者推論</span><sup><a href="#fn11">11</a><a href="#fn12">12</a></sup></p>
+    </div>
+    <div class="card fc f-now">
+      <h3>3. 台灣官方：最新摘要是第 84 屆</h3>
+      <p>交通部航港局網站的「公約趨勢分享」，最新一份 MEPC 重點摘要是 2026-06-16 發布的第 84 屆，寫到各國成立工作小組處理淨零框架的疑慮。第 85 屆的摘要，本文 12/19 查詢時還沒有。<sup><a href="#fn15">15</a></sup></p>
+    </div>
+  </div>
+  <details class="oq"><summary>原文：航港局〈MEPC 第 84 屆會議重點摘要〉，第（一）之 1 點</summary><q>MEPC 84接續2025年10月特別會議(MEPC/ES.2)暫停的監管措施討論事項，並成立專門工作小組處理相關疑慮。</q></details>
+  <details class="oq"><summary>原文：航港局 MARPOL 公約履行清單，2026-01-26 公告主旨</summary><q>採用國際海事組織（IMO）所屬海洋環境保護委員會（MEPC）第82次會議所採納MEPC.392（82）決議之「防止船舶污染國際公約（MARPOL）」修正案，並修正「國際防止空氣污染證書」及「中華民國防止空氣污染證書」</q></details>
+</section>
+
+<section id="s6">
+  <h2 class="sec">2027 年 4 月看條文寫不寫得出來，10 月看各國採不採納</h2>
+  <p class="take">2029 年能不能成真，先看 2027 年的兩次委員會。歐盟和英國的規則則照自己的進度走，不等 IMO。<sup><a href="#fn2">2</a><a href="#fn13">13</a><a href="#fn14">14</a></sup></p>
+  <div class="nx">
+    <div class="nr"><div class="d">2027-03-31～04-06</div><div class="t"><b>IMO 工作小組談條文。</b>看草案有沒有寫回基金、固定價格和兩檔目標。寫回來，今天「拿掉了」的說法就要改。<sup><a href="#fn2">2</a></sup></div></div>
+    <div class="nr"><div class="d">2027-04-08</div><div class="t"><b>第 86 屆會議，只開一天。</b>看會後新聞稿有沒有寫「批准條文草案」。沒有批准，10 月採納就有風險。<sup><a href="#fn2">2</a><a href="#fn20">20</a></sup></div></div>
+    <div class="nr"><div class="d">2027-10-11～15</div><div class="t"><b>第 87 屆會議，10/15 可能恢復特別會議。</b>看有沒有「採納」兩個字。採納了，16 個月的生效程序才開始算；沒採納，2029 年生效就只剩 2028 年 8 月底前補採納這條路。<span class="rj">研究者推算</span><sup><a href="#fn2">2</a><a href="#fn4">4</a></sup></div></div>
+    <div class="nr"><div class="d u">日期未定</div><div class="t"><b>歐盟碳交易修法。</b>看 400 總噸門檻和「避免重複付費」的檢討條款有沒有留下來。條款拿掉，歐盟和 IMO 就可能各收各的。<sup><a href="#fn13">13</a></sup></div></div>
+    <div class="nr"><div class="d u">2027 年，日期未定</div><div class="t"><b>英國與歐盟碳市場連結的立法。</b>看英國國際航程是不是維持 2028 年納入。維持的話，收費的地區會再多一個。<sup><a href="#fn14">14</a></sup></div></div>
+    <div class="nr"><div class="d u">日期未定</div><div class="t"><b>航港局上架第 85 屆會議摘要。</b>看台灣官方怎麼描述這次結果、有沒有提到國內的準備時程。<sup><a href="#fn15">15</a></sup></div></div>
+  </div>
+  <div class="miss">
+    <h3>這篇沒涵蓋的</h3>
+    <ul>
+      <li>IMO 大綱本體與工作小組報告：在要登入的文件系統裡，沒有取得</li>
+      <li>美國政府聲明的原文：沒有取得，美方說法都來自媒體或聯合國新聞轉述</li>
+      <li>2025 年 10 月表決票數的官方紀錄</li>
+      <li>原草案 4%、17%、30%、43% 的 IMO 條文原文：數字來自事務所與媒體整理</li>
+      <li>航港局或環境部對這次延後的正式說法：沒有查到</li>
+      <li>台灣對歐洲的海運貿易量：沒有取得官方數字，所以沒有估算對出口成本的影響</li>
+      <li>英國國際航程納入碳交易的最終決定文件：沒有找到</li>
+      <li>航運占全球排放的最新比例：2.89% 是 2018 年資料，IMO 第五次溫室氣體研究預計 2028 年才完成<sup><a href="#fn15">15</a></sup></li>
+    </ul>
+  </div>
+
+  <div class="related">
+    <h3>相關議題<small>這篇沒展開、值得再追的問題；之後做成解析會在這裡加連結</small></h3>
+    <ol>
+      <li><span class="rq">航運碳強度 2025 年已比 2008 年低 33.1%，離 2030 年目標還差多少？</span><span class="rw">若已接近目標，「沒有新收費就達不了標」的說法要打折；差很多則相反。</span></li>
+      <li><span class="rq">歐盟碳交易 2025 年起對航運實際涵蓋多少排放、繳了多少配額？</span><span class="rw">沒有全球規則的這段時間，各地自己收費的實際規模，決定「空窗」有多空。</span></li>
+      <li><span class="rq">照原草案的價格與 2028 年目標，2025 年的船隊燃料量要補繳多少錢？</span><span class="rw">讓「原本的收費有多大」有量級，才看得出延到 2029、2030 年少收了什麼。</span></li>
+      <li><span class="rq">歐盟 2026 年 7 月提案的「避免重複付費」條款，要怎麼扣未來的 IMO 費用？</span><span class="rw">業界要求 IMO 措施取代各地單方措施，這條文字決定歐盟的讓步空間。</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="sources">
+  <h2 class="sec">來源與核對</h2>
+  <p class="trial"><b>這篇怎麼寫的：</b>重要說法都回到 IMO、歐盟執委會、英國政府與航港局的原文核對，引用的原文句逐字比對。官方沒寫的基金與價格，並列媒體與業界的說法，不替 IMO 下結論。生效日期照 IMO 公布的 16 個月規則推算。</p>
+
+  <div class="card srcbar" role="img" aria-label="註腳 27 則：官方原文 16 則、B 級 1 則、當事人說法 1 則、單一媒體或事務所 9 則">
+    <div class="track">
+      <i class="a" style="width:59.3%">官方原文 16</i><i class="b" style="width:3.7%">1</i><i class="u" style="width:3.7%">1</i><i class="c" style="width:33.3%">媒體 9</i>
+    </div>
+    <div class="keyl">
+      <span><i style="background:var(--ok)"></i>A 當事機關原文：16 則</span>
+      <span><i style="background:var(--acc)"></i>B 兩個以上來源一致：1 則</span>
+      <span><i style="background:var(--tw)"></i>當事人自己的說法：1 則</span>
+      <span><i style="background:var(--mid)"></i>C 單一媒體、船級社、公會或事務所：9 則</span>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>27</b><span>則來源，標 A 的是官方原始文件</span></div>
+    <div class="stat"><b>16／16</b><span>引用的官方原文句，逐字核對過</span></div>
+  </div>
+
+  <div class="card fn">
+    <ol>
+      <li id="fn1"><span class="lv lvA">A</span>IMO，Marine Environment Protection Committee (MEPC 85) 會議摘要，2026-11-30 至 12-04，<a href="https://www.imo.org/en/mediacentre/meetingsummaries/pages/mepc-85-meeting-summary.aspx">imo.org 會議摘要</a>。</li>
+      <li id="fn2"><span class="lv lvA">A</span>IMO 新聞稿，IMO moves towards convergence on new rules to cut ship emissions，2026-12-04，<a href="https://www.imo.org/en/MediaCentre/PressBriefings/pages/MEPC-85-IMO-moves-towards-convergence-on-new-rules-to-cut-ship-emissions.aspx">imo.org 新聞稿</a>。</li>
+      <li id="fn3"><span class="lv lvA">A</span>IMO 新聞稿，IMO approves net-zero regulations for global shipping，2025-04-11，<a href="https://www.imo.org/en/mediacentre/pressbriefings/pages/imo-approves-netzero-regulations.aspx">imo.org 新聞稿</a>。</li>
+      <li id="fn4"><span class="lv lvA">A</span>IMO，The IMO Net-Zero Framework - FAQs（2026-12-19 查閱），<a href="https://www.imo.org/en/mediacentre/hottopics/pages/faqs-the-imo-net-zero-framework.aspx">imo.org FAQ</a>。</li>
+      <li id="fn5"><span class="lv lvA">A</span>IMO 淨零框架 FAQ 第 6 題的價格圖，<a href="https://wwwcdn.imo.org/localresources/en/MediaCentre/PublishingImages/Picture1FAQ.jpg">imo.org 圖檔</a>。原件是圖片，沒有文字版，本文照圖讀出；同樣的價格也見於 [20]、[23]、[24]。「到 2030 年」的期限出自 [23]、[24]。</li>
+      <li id="fn6"><span class="lv lvA">A</span>IMO 新聞稿，IMO net-zero shipping talks to resume in 2026，2025-10-17，<a href="https://www.imo.org/en/mediacentre/pressbriefings/pages/imo-net-zero-shipping-talks-to-resume-in-2026.aspx">imo.org 新聞稿</a>。</li>
+      <li id="fn7"><span class="lv lvA">A</span>IMO 新聞稿（MEPC 84），IMO progresses work on ship emissions, pollution and ocean protection，2026-05-01，<a href="https://www.imo.org/en/mediacentre/pressbriefings/pages/imo-progresses-work-on-ship-emissions-pollution-and-ocean-protection.aspx">imo.org 新聞稿</a>。</li>
+      <li id="fn8"><span class="lv lvA">A</span>IMO，Fourth Greenhouse Gas Study 2020，<a href="https://www.imo.org/en/ourwork/environment/pages/fourth-imo-greenhouse-gas-study-2020.aspx">imo.org 研究頁</a>。數字是 2018 年。</li>
+      <li id="fn9"><span class="lv lvA">A</span>IMO，2023 IMO Strategy on Reduction of GHG Emissions from Ships，<a href="https://www.imo.org/en/ourwork/environment/pages/2023-imo-strategy-on-reduction-of-ghg-emissions-from-ships.aspx">imo.org 戰略頁</a>。</li>
+      <li id="fn10"><span class="lv lvA">A</span>IMO 秘書長特別會議（MEPC ES.2）開幕談話，2025-10-14，<a href="https://www.imo.org/en/mediacentre/secretarygeneral/pages/mepc-es-2-opening-remarks.aspx">imo.org 談話</a>。</li>
+      <li id="fn11"><span class="lv lvA">A</span>歐盟執委會氣候行動總署，Reducing emissions from the shipping sector（2026-12-19 查閱），<a href="https://climate.ec.europa.eu/eu-action/transport-decarbonisation/reducing-emissions-shipping-sector_en">climate.ec.europa.eu</a>。</li>
+      <li id="fn12"><span class="lv lvA">A</span>歐盟執委會，Decarbonising maritime transport – FuelEU Maritime（2026-12-19 查閱），<a href="https://transport.ec.europa.eu/transport-modes/maritime/decarbonising-maritime-transport-fueleu-maritime_en">transport.ec.europa.eu</a>。</li>
+      <li id="fn13"><span class="lv lvA">A</span>歐盟執委會，Questions and answers on the EU Emissions Trading System (EU ETS) review，2026-07-17，<a href="https://ec.europa.eu/commission/presscorner/api/documents?reference=QANDA/26/1598&amp;language=en">ec.europa.eu 問答（資料介面）</a>。內容是提案，還沒成法。</li>
+      <li id="fn14"><span class="lv lvA">A</span>英國政府，UK ETS scope expansion: emissions from international maritime voyages - summary of responses，2026-11-30 更新，<a href="https://www.gov.uk/government/consultations/uk-ets-scope-expansion-emissions-from-international-maritime-voyages/outcome/uk-ets-scope-expansion-emissions-from-international-maritime-voyages-summary-of-responses">gov.uk</a>。</li>
+      <li id="fn15"><span class="lv lvA">A</span>交通部航港局，〈國際海事組織(IMO)海洋環境保護委員會(MEPC)第84屆會議重點摘要〉，2026-06-16，<a href="https://www.motcmpb.gov.tw/Information/Detail/5e1508f0-0c6e-4d7f-877d-f088a0f93c89?SiteId=1&amp;NodeId=10518">motcmpb.gov.tw</a>。</li>
+      <li id="fn16"><span class="lv lvA">A</span>交通部航港局，公約履行：防止船舶污染國際公約（MARPOL）清單（2026-12-19 查閱），<a href="https://www.motcmpb.gov.tw/Convention?siteId=1&amp;nodeId=10459">motcmpb.gov.tw</a>。</li>
+      <li id="fn17"><span class="lv lvU">單方說法</span>歐盟執委會聲明，Commission welcomes progress towards a global framework for reducing shipping emissions，2026-12-04，<a href="https://transport.ec.europa.eu/news-events/news/commission-welcomes-progress-towards-global-framework-reducing-shipping-emissions-2026-12-04_en">transport.ec.europa.eu</a>。官方原文，但對會議結果的評價是執委會自己的說法。</li>
+      <li id="fn18"><span class="lv lvB">B</span>聯合國新聞，Talks on net zero shipping framework shelved as nations fail to reach consensus，2025-10-17，<a href="https://news.un.org/en/story/2025/10/1166131">news.un.org</a>。美國等國的反對理由是引述媒體報導。</li>
+      <li id="fn19"><span class="lv lvC">C</span>美國船級社（ABS），MEPC 85 會議簡報，2026-12，<a href="https://ww2.eagle.org/content/dam/eagle/regulatory-news/2026/MEPC-85-Brief-1.pdf">eagle.org 簡報</a>。</li>
+      <li id="fn20"><span class="lv lvC">C</span>Engine，MEPC 85: New text redraws the path to net zero，2026-12-07，<a href="https://engine.online/news/mepc-85-new-text-redraws-the-path-to-net-zero-8518">engine.online</a>。</li>
+      <li id="fn21"><span class="lv lvC">C</span>Seatrade Maritime News，IMO Net Zero Framework ‘like hugging a cloud’，2026-12-07，<a href="https://www.seatrade-maritime.com/regulations/imo-net-zero-framework-like-hugging-a-cloud-">seatrade-maritime.com</a>。</li>
+      <li id="fn22"><span class="lv lvC">C</span>國際航運公會（ICS）聲明，由兩家媒體轉述：Cyprus Mail，2026-12-07，<a href="https://cyprus-mail.com/2026/12/07/kazakos-warns-billions-in-green-shipping-investment-depend-on-imo-deal">cyprus-mail.com</a>；Ship &amp; Bunker，2026-12-04，<a href="https://shipandbunker.com/news/world/809780-ics-expresses-disappointment-over-lack-of-deal-on-net-zero-framework">shipandbunker.com</a>。同一份聲明，只算一個來源。</li>
+      <li id="fn23"><span class="lv lvC">C</span>律師事務所 Sidley，A New Era of Decarbonization for Shipping: The International Maritime Organization’s Net-Zero Framework，2025-04-29，<a href="https://www.sidley.com/en/insights/newsupdates/2025/04/the-international-maritime-organization-net-zero-framework-a-new-era-of-decarbonization-for-shipping">sidley.com</a>。減量目標數字和 [20] 一致，合起來算 B 級。</li>
+      <li id="fn24"><span class="lv lvC">C</span>環保團體 Transport &amp; Environment（T&amp;E），Assessing the impact of the IMO's draft Net-Zero Framework，2025-04，<a href="https://transportenvironment.org/uploads/files/Impact-of-the-IMOs-draft-Net-Zero-Framework-April-2025.pdf">transportenvironment.org 簡報</a>。</li>
+      <li id="fn25"><span class="lv lvC">C</span>Reccessary，〈全球航運碳定價機制生變！IMO淨零框架延後一年，產業該如何善用空窗期？【分析】〉，2025-10-22，<a href="https://www.reccessary.com/zh-tw/news/imo-nzf-delay-industries">reccessary.com</a>。</li>
+      <li id="fn26"><span class="lv lvC">C</span>新浪財經快訊，2026-12-16 14:49，<a href="https://finance.sina.cn/7x24/2026-12-16/detail-inkeieyq6977572.d.html">finance.sina.cn</a>。</li>
+      <li id="fn27"><span class="lv lvC">C</span>Reccessary，〈IMO航運淨零框架再延後！擬2029年生效，業界籲早日敲定、避免重複收費〉，2026-12-07，<a href="https://www.reccessary.com/zh-tw/news/imo-mepc-85-shipping-net-zero-framework-delay">reccessary.com</a>。</li>
+    </ol>
+  </div>
+  <p class="foot">IMO 會議在倫敦舉行，會議日期是當地日期；其他日期也以發布機關當地為準。官方文件以原文為準，媒體與事務所的說法只做短引並附連結。這頁是資訊整理，不是投資建議。</p>
+</section>
+
+</div>
+</body>
+</html>
