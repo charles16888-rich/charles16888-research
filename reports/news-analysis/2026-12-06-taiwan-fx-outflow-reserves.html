@@ -1,1003 +1,940 @@
 <!doctype html>
-<html lang="zh-Hant" data-theme="light">
+<html lang="zh-Hant" data-mode="light">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
-<meta name="robots" content="noindex, nofollow">
-<title>外資匯出與外匯存底解析</title>
-<style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="robots" content="noindex, nofollow"><title>外資匯出與外匯存底解析</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@300..900&amp;family=Noto+Sans+TC:wght@300..900&amp;family=Noto+Serif+TC:wght@400..900&amp;display=swap">
+<style>/* 新聞解析・新版樣式。顏色都在最上面的變數；每篇只要換 --hero 到 --gold 這一組，就是另一個主題色 */
 :root{
-  --bg:#f5f6f8; --card:#ffffff; --ink:#1b2230; --muted:#5a6577; --line:#dfe3ea; --soft:#eef1f5;
-  --acc:#1a5fd0; --acc-bg:#e1ecfd;
-  --tw:#c2410c; --tw-bg:#fdecdb;
-  --ok:#14804a; --ok-bg:#dcf3e6;
-  --mid:#a86b00; --mid-bg:#fbefd4;
-  --bad:#c0392b; --bad-bg:#fbe3df;
-  --b-net:#1a5fd0; --b-add:#8fb3ef; --b-oth:#7d8796;
-  --s-mfn:#7d8796; --s-old:#1a5fd0; --s-new:#c2410c;
-  --shadow:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.05);
+  --sans:"Libre Franklin","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --serif:"Noto Serif TC","Songti TC",serif;
+  --paper:#fff;--ink:#17211c;--ink2:#46524b;--ink3:#5f6b64;--rule:#d9e1db;--rule2:#ebf0ec;
+  --hero:#14392b;--hero2:#1b4837;--heroink:#f7f3e2;--heromut:#b3c7ba;--heroline:#2e5c49;
+  --acc:#1b6b48;--gold:#be7e0a;--goldtx:#8a5a00;--bright:#ffdc73;
+  --tintA:#f2f6f1;--tintB:#fbf5db;
+  --t5:#dda62b;--t10:#c0740f;--t15:#8c4409;--in5:#17211c;--in10:#fff;--in15:#fff;
+  --fed:#1e7e54;--fedsoft:#d3e6da;--over:#23694a;--under:#8dbb9f;
+  --dem:#2f62b5;--rep:#c8402f;--ctx:#b9c4bd;--bad:#b3382a;--tip:#17211c;--tipink:#fff;
+  /* 舊文章圖例用到的變數名稱，對應到新顏色 */
+  --b-net:var(--fed);--b-add:var(--under);--b-oth:var(--ctx);--s-mfn:var(--ink3);--s-old:var(--fed);--s-new:var(--gold);
+  --ok:var(--fedsoft);--mid:var(--gold);--tw:var(--gold);--soft:var(--rule2);--ok-bg:var(--fedsoft);--acc-bg:var(--fedsoft);--mid-bg:var(--tintB);--tw-bg:var(--tintB);--bad-bg:color-mix(in srgb,var(--bad) 14%,var(--paper));--bg:var(--paper);--shadow:none;--line:var(--rule);--card:var(--paper);--muted:var(--ink3);
 }
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
-    --acc:#86b4ff; --acc-bg:#172a4b;
-    --tw:#ffa06b; --tw-bg:#3e2815;
-    --ok:#4cc586; --ok-bg:#12341f;
-    --mid:#e8ab3c; --mid-bg:#3a2c0c;
-    --bad:#ff7b6e; --bad-bg:#3d1a16;
-    --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
-    --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
-    --shadow:none;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
-  --acc:#86b4ff; --acc-bg:#172a4b;
-  --tw:#ffa06b; --tw-bg:#3e2815;
-  --ok:#4cc586; --ok-bg:#12341f;
-  --mid:#e8ab3c; --mid-bg:#3a2c0c;
-  --bad:#ff7b6e; --bad-bg:#3d1a16;
-  --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
-  --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
-  --shadow:none;
+:root[data-mode="dark"]{
+  --paper:#0e1613;--ink:#edf2ee;--ink2:#b7c3bb;--ink3:#8b9891;--rule:#2b3832;--rule2:#1c2722;
+  --hero:#0b2a1e;--hero2:#113828;--heroink:#f7f3e2;--heromut:#a9beb1;--heroline:#275040;
+  --acc:#83d6ac;--gold:#c9921f;--goldtx:#f2ca62;--bright:#ffdc73;
+  --tintA:#131e19;--tintB:#1d1c11;
+  --t5:#7d6a2a;--t10:#c2962f;--t15:#ffd96b;--in5:#fff;--in10:#17211c;--in15:#17211c;
+  --fed:#2f9e6c;--fedsoft:#1d3b2e;--over:#3c7f5f;--under:#a7ddbe;
+  --dem:#6e9be8;--rep:#e8705e;--ctx:#56635b;--bad:#f0897b;--tip:#f4f7f5;--tipink:#101713;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;overflow-wrap:anywhere}
-.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 64px}
-h1,h2,h3,h4,p{margin:0}
-sup{font-size:.7em;line-height:0}
-sup a{color:var(--acc);text-decoration:none;padding:0 1px}
-sup a + a::before{content:",";color:var(--muted);padding-right:1px}
-.kicker{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.03em}
-h1{font-size:clamp(23px,3.3vw,33px);line-height:1.32;margin-top:4px}
-.trial{margin-top:12px;font-size:14px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
-.trial b{color:var(--ink)}
-.three{margin-top:16px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
-.three h2{font-size:17px}
-.three ol{margin:8px 0 0;padding-left:1.4em;display:grid;gap:8px;font-size:16px}
-.legend{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:14px;align-items:center;font-size:13px;color:var(--muted)}
-.lv{display:inline-flex;align-items:center;font-size:12px;font-weight:700;border-radius:6px;padding:0 7px;line-height:1.7;white-space:nowrap}
-.lvA{color:var(--ok);background:var(--ok-bg)}
-.lvB{color:var(--acc);background:var(--acc-bg)}
-.lvC{color:var(--mid);background:var(--mid-bg)}
-.lvU{color:var(--tw);background:var(--tw-bg)}
-.rj{background:var(--mid-bg);border-radius:4px;padding:0 4px;font-size:.92em;white-space:nowrap}
-.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.toc a{font-size:13.5px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:3px 11px}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:40px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.9 var(--sans);text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure,blockquote{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:inherit}
+b{font-weight:700}
+.ph{display:inline-block;text-wrap:balance}
+.h1a,.h1b,h2.sec .c,.ft,h3.subh,.vr .h,.rq,.gc h3,.fc h3,.chain li>b,.cc .who,.issue,.rr .nm,.rr .v small,.sr .nm,.pr .pn,.urow .nm,.rowlab,.ms .lab,.ms .ruler span{word-break:keep-all;overflow-wrap:anywhere}
+.vr .h small,.issue small{word-break:normal}.cc .who .ph{display:inline}.h1a,.issue,.rq,.vr .h,.rr .nm,.sr .nm,.pr .pn,.urow .nm,.rowlab,.ms .lab{text-wrap:balance}
+p,dd,li,.o,.why,.t,td>div{text-wrap:pretty}
+.h1a.long{font-size:clamp(32px,3.75vw,50px);line-height:1.32}
+.h1a.xlong{font-size:clamp(29px,3vw,40px);line-height:1.42}
+.site nav.sc{-webkit-mask-image:linear-gradient(90deg,transparent,#000 26px);mask-image:linear-gradient(90deg,transparent,#000 26px)}
+i{font-style:normal}
+svg{display:block;width:100%;height:auto}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
 
-section{margin-top:42px}
-h2.sec{font-size:clamp(20px,2.4vw,24px);line-height:1.35}
-.take{margin-top:8px;font-size:16px;max-width:54em}
-.note{margin-top:10px;font-size:13.5px;color:var(--muted)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+/* ---------- 封面 ---------- */
+.hero{position:relative;background:var(--hero);color:var(--heroink);overflow:hidden}
+.hero-bg{position:absolute;inset:0;pointer-events:none}
+.hero-bg svg{position:absolute;width:100%;height:100%}
+.hero-bg path{fill:none;stroke:var(--hero2);stroke-width:1.5}
+.site{position:relative;max-width:1248px;margin:0 auto;padding:22px 24px;display:flex;align-items:baseline;gap:40px;font-size:15px}
+.site .brand{font-weight:800;font-size:17px;text-decoration:none;letter-spacing:.01em;white-space:nowrap}
+.site nav{display:flex;flex-wrap:wrap;gap:4px 22px}
+.site nav a{text-decoration:none;color:var(--heromut);white-space:nowrap;border-bottom:2px solid transparent;padding-bottom:3px}
+.site nav a:hover{color:var(--heroink)}
+.site nav a[aria-current]{color:var(--heroink);border-bottom-color:var(--bright)}
+.hero-in{position:relative;max-width:1248px;margin:0 auto;padding:52px 24px 64px;display:grid;grid-template-columns:minmax(0,1fr) 622px;gap:56px;align-items:center}
+.kick{font-size:15px;color:var(--heromut)}
+.hero h1{font-family:var(--serif);margin-top:20px}
+.h1a{display:block;font-weight:900;font-size:clamp(38px,4.7vw,64px);line-height:1.24;letter-spacing:.01em}
+.h1b{display:block;font-weight:600;font-size:clamp(20px,1.95vw,26px);line-height:1.62;margin-top:26px;color:var(--heroink)}
+.asof{margin-top:30px;font-size:14px;color:var(--heromut)}
+.hero-v .cap{font-size:15px;color:var(--heromut);margin-top:18px;line-height:1.7}
+.m0{fill:none;stroke:#5f8a75;stroke-width:1.5}.m5{fill:#8a7a35}.m10{fill:#cfa23a}.m15{fill:#ffdc73}
+.mt{font:500 12.5px/1 var(--sans);pointer-events:none}.mts{font:700 11.5px/1 var(--sans)}
+.mt0{fill:#b3c7ba}.mt5{fill:#fff}.mt10,.mt15{fill:#1a2a1f}
+.map rect:hover{stroke:#fff;stroke-width:2}
+.mlg{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:10px 18px;margin-top:22px}
+.mlg li{display:grid;grid-template-columns:14px auto;column-gap:9px;align-items:baseline}
+.mlg i{width:14px;height:14px;border-radius:2px;transform:translateY(1px)}
+.mlg i.m0{background:none;border:1.5px solid #5f8a75}.mlg i.m5{background:#8a7a35}.mlg i.m10{background:#cfa23a}.mlg i.m15{background:#ffdc73}
+.mlg b{font-size:20px;line-height:1.3}.mlg span{grid-column:2;font-size:14px;color:var(--heromut);line-height:1.5}
+.map-n{display:none}
 
 /* 進度 */
-.ladder{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-.ladder li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 10px 12px;font-size:13px;line-height:1.5}
-.ladder li b{display:block;font-size:14.5px;line-height:1.35;margin-bottom:3px}
-.ladder li span{color:var(--muted)}
-.ladder li.done{border-top:5px solid var(--ok)}
-.ladder li.now{border:2px solid var(--tw);border-top-width:5px;background:var(--tw-bg)}
-.ladder li.now::before{content:"現在在這";position:absolute;top:-13px;left:8px;background:var(--tw);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:0 8px;line-height:1.8}
-.ladder li.next{border-top:5px dashed var(--line)}
+.prog-w{position:relative;border-top:1px solid var(--heroline)}
+.prog{max-width:1248px;margin:0 auto;padding:26px 24px 30px;display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
+.prog li{position:relative;padding-top:26px;font-size:14px;line-height:1.5;color:var(--heromut);font-variant-numeric:tabular-nums}
+.prog li b{display:block;font-size:17px;font-weight:700;color:var(--heroink);line-height:1.5}
+.prog li::before{content:"";position:absolute;left:0;top:5px;width:11px;height:11px;border-radius:50%;background:var(--heroink);z-index:1}
+.prog li::after{content:"";position:absolute;left:11px;right:0;top:10px;height:1px;background:var(--heroink)}
+.prog li.now::before{background:var(--bright);width:19px;height:19px;top:1px;box-shadow:0 0 0 5px rgba(255,220,115,.22)}
+.prog li.now b,.prog li.now{color:var(--bright)}
+.prog li.now::after,.prog li.next::after{left:19px;background:none;border-top:1px dashed var(--heromut);height:0}
+.prog li.next::before{background:var(--hero);border:1.5px solid var(--heromut)}
+.prog li.next::after{left:11px}
+.prog li:last-child::after{display:none}
+.prog li.next b{color:var(--heromut)}
 
-/* 稅率比較 */
-.rates{margin-top:16px;padding:14px 16px}
-.rr{display:grid;grid-template-columns:92px minmax(0,1fr) 128px;gap:10px;align-items:center;padding:4px 0}
-.rr .nm{font-size:14.5px;font-weight:700;text-align:right}
-.rr.tw .nm{color:var(--tw)}
-.rr .tr{position:relative;height:24px;background:var(--soft);border-radius:6px;overflow:hidden}
-.rr .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
-.rr .tr i.net{background:var(--b-net)}
-.rr .tr i.add{background:var(--b-add)}
-.rr .tr i.oth{background:var(--b-oth)}
-.rr.tw .tr{outline:2px solid var(--tw);outline-offset:1px}
-.rr .v{font-size:14px;line-height:1.35}
-.rr .v b{font-size:15.5px}
-.rr .v small{display:block;color:var(--muted);font-size:12px}
-.rkey{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13.5px}
-.rkey span{display:inline-flex;align-items:center;gap:6px}
-.rkey i{width:14px;height:12px;border-radius:3px;display:inline-block}
+/* ---------- 版面格線 ---------- */
+.g{max-width:1248px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:[rail] 188px 60px [text] minmax(0,664px) 40px [side] minmax(0,248px) [end]}
+.g>*{grid-column:text;min-width:0}
+.g>.w{grid-column:text/end}
+.g>.full{grid-column:rail/end}
+.g>.lab{grid-column:rail}
 
-/* 不疊加的算法 */
-.stk{margin-top:16px;padding:14px 16px;display:grid;gap:10px}
-.sr{display:grid;grid-template-columns:150px minmax(0,1fr) 58px;gap:10px;align-items:center}
-.sr .nm{font-size:14px;line-height:1.4;font-weight:700}
-.sr .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
-.sr .bar{display:flex;height:30px;border-radius:6px;overflow:hidden;background:var(--soft)}
-.sr .bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;min-width:0}
-.sr .bar .mfn{background:var(--s-mfn)}
-.sr .bar .old{background:var(--s-old)}
-.sr .bar .new{background:var(--s-new)}
-.sr .tot{font-size:18px;font-weight:800;text-align:right}
+/* 三個數字 */
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:64px 0 60px}
+.keys>div{padding:0 32px;border-left:1px solid var(--rule)}
+.keys>div:first-child{padding-left:0;border:0}
+.keys b{display:block;font-weight:700;font-size:clamp(34px,4vw,54px);line-height:1.1;letter-spacing:-.02em;white-space:nowrap}
+.keys b small{font-size:.42em;font-weight:700;letter-spacing:0;margin-left:.3em}
+.keys>div>span{display:block;margin-top:14px;font-size:16px;line-height:1.7;color:var(--ink2)}
 
-/* 時間線 */
-.tl{list-style:none;margin:16px 0 0;padding:0;position:relative}
-.tl::before{content:"";position:absolute;left:131px;top:6px;bottom:6px;width:2px;background:var(--line)}
-.tl li{position:relative;display:grid;grid-template-columns:118px minmax(0,1fr);gap:28px;padding:6px 0}
-.tl li::before{content:"";position:absolute;left:126px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--muted)}
-.tl li.us::before{border-color:var(--acc);background:var(--acc)}
-.tl li.tw::before{border-color:var(--tw);background:var(--tw)}
-.tl li.fut::before{border-style:dashed;background:var(--card)}
-.tl li.big::before{width:16px;height:16px;left:124px;top:12px;border-color:var(--tw);background:var(--tw);box-shadow:0 0 0 4px var(--tw-bg)}
-.tl .d{font-size:14px;font-weight:700;text-align:right;line-height:1.5;padding-top:4px}
-.tl .d small{display:block;font-weight:400;color:var(--muted);font-size:12px}
-.tl .e{font-size:15px;line-height:1.6;padding-top:3px}
-.tl .e .lv{margin-left:6px;vertical-align:1px}
+.kn{font-size:14.5px;line-height:1.75;color:var(--ink3);margin-top:-30px;padding-bottom:56px;max-width:820px}
+/* 先看結論 */
+.concl{border-top:1px solid var(--ink);padding-top:28px}
+.concl h2{font-family:var(--serif);font-weight:900;font-size:30px;line-height:1.3}
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:34px 56px}
+.qa h3{font-size:15px;font-weight:700;color:var(--acc);line-height:1.6}
+.qa p{font-size:18px;line-height:1.85;margin-top:4px}
+.qa .big{font-size:18px}
+.lead0{font-size:19px;line-height:1.85;margin-bottom:30px;max-width:664px}.how{margin-top:26px;max-width:664px}
+.c3{counter-reset:c3;border-top:1px solid var(--rule)}.c3>li{counter-increment:c3;position:relative;padding:16px 0 16px 40px;border-bottom:1px solid var(--rule);line-height:1.85}.c3>li::before{content:counter(c3);position:absolute;left:4px;top:14px;font:900 22px/1.5 var(--serif);color:var(--acc)}
+.know{margin-top:44px;border-top:1px solid var(--rule)}.clb>.know:first-child{margin-top:6px}
+.know>div{display:grid;grid-template-columns:168px minmax(0,1fr);gap:24px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.know dt{font-weight:700;font-size:16px;line-height:1.85}
+.know dd{font-size:16.5px;line-height:1.85;color:var(--ink2)}
+.jump{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:36px}
+.jump a{font-weight:700;font-size:16px;text-decoration:none;border-bottom:2px solid var(--gold);padding-bottom:2px}
+.jump a:hover{color:var(--acc)}
+.pop{margin-top:34px;font-size:15px}
+.pop summary{cursor:pointer;color:var(--ink2);font-weight:600}
 
-/* 豁免三欄 */
-.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
-.gc{padding:14px 16px;border-top:5px solid var(--c)}
-.gc h3{font-size:16px;color:var(--c);line-height:1.4}
-.gc p.sub{font-size:13px;color:var(--muted);margin-top:2px}
-.gc ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px}
-.gc li{font-size:14px;line-height:1.55;padding-left:12px;border-left:3px solid var(--line)}
-.gc li small{color:var(--muted)}
-.gok{--c:var(--ok)} .g232{--c:var(--acc)} .gno{--c:var(--bad)}
-.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
-.cnt div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
-.cnt b{display:block;font-size:22px;line-height:1.2}
-.cnt span{font-size:13px;color:var(--muted)}
+/* 左側目錄 */
+main{position:relative}
+.rail{position:absolute;top:0;bottom:0;left:0;right:0;max-width:1248px;margin:0 auto;padding:0 24px;pointer-events:none;z-index:2}
+.toc{position:sticky;top:56px;width:176px;padding:116px 0 80px;pointer-events:auto}
+.toc a{display:grid;grid-template-columns:20px 1fr;text-decoration:none;font-size:15px;line-height:1.55;color:var(--ink3);padding:7px 0}
+.toc a i{font-weight:700;font-variant-numeric:tabular-nums}
+.toc a:hover{color:var(--ink)}
+.toc a.on{color:var(--ink);font-weight:700}
+.toc a.on i{color:var(--gold)}
 
-/* 標題對原文 */
-.vs{display:grid;gap:10px;margin-top:16px}
-.vr{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
-.vr .h{background:var(--soft);padding:12px 14px;font-size:15px;font-weight:700;line-height:1.5}
-.vr .h small{display:block;font-size:12px;color:var(--muted);font-weight:400}
-.vr .o{padding:12px 16px;font-size:14.5px;line-height:1.65}
-.vr .o small{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
-.vr .o q{font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;color:var(--muted);quotes:"“" "”"}
+/* ---------- 章節 ---------- */
+section{padding:112px 0 116px}
+section.tA{background:var(--tintA)}
+section.tB{background:var(--tintB)}
+h2.sec{font-weight:400}
+h2.sec .k{display:flex;align-items:baseline;gap:10px;font:700 16px/1.6 var(--sans);color:var(--acc)}
+h2.sec .k i{font:900 26px/1 var(--serif);color:var(--gold)}
+h2.sec .c{display:block;font-family:var(--serif);font-weight:700;font-size:clamp(26px,2.75vw,37px);line-height:1.46;margin-top:14px;text-wrap:balance}
+.take{font-size:20px;line-height:1.9;margin-top:28px}
+.g>p:not([class]){margin-top:28px}
+.note{font-size:15.5px;line-height:1.85;color:var(--ink2);margin-top:18px}
+h3.subh{font-size:23px;line-height:1.5;font-weight:700;margin-top:76px;text-wrap:balance}
+sup{font-size:11.5px;line-height:0;margin-left:2px;font-weight:600;vertical-align:baseline;position:relative;top:-.55em}
+/* 封面時間軸裡的註腳；手機上一長串註腳要能換行 */
+.hero sup a{color:inherit!important}.nb sup:has(a:nth-of-type(5)){white-space:normal}.nb sup:has(a:nth-of-type(5)) a+a::before{content:"\200B·"!important}
+sup a{color:var(--acc);text-decoration:none;padding:2px 1.5px}
+sup a+a::before{content:"·";padding-right:3px;color:var(--ink3)}
+sup a:hover{background:var(--acc);color:var(--paper);border-radius:3px}
+.rj{font-size:.8em;color:var(--goldtx);border-bottom:1px dashed var(--gold);white-space:nowrap;padding-bottom:1px}
+q{quotes:none}
+p q,.o q{font-family:Georgia,var(--serif);font-size:.97em;color:var(--ink);background:linear-gradient(transparent 62%,color-mix(in srgb,var(--gold) 26%,transparent) 0)}
 
-/* 官方說法 */
-.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
-.cc{padding:12px 16px}
-.cc .top{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
-.cc p{font-size:14.5px;line-height:1.65}
-.cc p.chk{font-size:13px;color:var(--muted);margin-top:6px}
+/* ---------- 圖 ---------- */
+.fig{margin-top:80px;border-top:2px solid var(--ink);padding-top:18px}
+.fig.first{margin-top:56px}
+.ft{font-size:24px;line-height:1.48;font-weight:700;text-wrap:balance}
+.fs{font-size:16px;line-height:1.75;color:var(--ink2);margin-top:6px;max-width:664px}
+.plot{margin-top:26px}
+.plot-n{display:none;max-width:460px}
+.plot2{margin-top:24px}.fig>.plot2:first-child{margin-top:8px}.lvc>div{white-space:nowrap}
+.ff{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:baseline;justify-content:space-between;margin-top:18px;padding-top:12px;border-top:1px solid var(--rule);font-size:14.5px;line-height:1.8;color:var(--ink2)}
+.ff .fnote{flex:1 1 440px;max-width:690px}
+.ff .fnote p+p{margin-top:8px}
+.dt{flex:0 0 auto}
+.dt[open]{flex:1 1 100%}
+.dt summary{cursor:pointer;font-weight:700;color:var(--ink);list-style:none;white-space:nowrap;border-bottom:2px solid var(--rule);display:inline-block;line-height:1.6}
+.dt summary::-webkit-details-marker{display:none}
+.dt summary:hover{border-color:var(--gold)}
+.dt-w{max-height:340px;overflow:auto;margin-top:14px;border-top:1px solid var(--ink)}
+.dt table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
+.dt th,.dt td{text-align:left;padding:7px 16px 7px 0;border-bottom:1px solid var(--rule2);white-space:nowrap}
+.dt th{position:sticky;top:0;background:var(--paper);color:var(--ink3);font-weight:600}
+section.tA .dt th{background:var(--tintA)}section.tB .dt th{background:var(--tintB)}
+.lg{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:16px;font-size:14.5px;color:var(--ink2)}
+.lg li{display:flex;align-items:center;gap:8px}
+.lg i{width:13px;height:13px;border-radius:2px;flex:none}
+svg text{font-family:var(--sans);fill:var(--ink);font-variant-numeric:tabular-nums}
+.ax{font-size:14px;fill:var(--ink3)!important}.axs{font-size:12.5px;fill:var(--ink3)!important}.axv{font-size:12px;fill:var(--ink2)!important}
+.axb{font-size:14px;font-weight:700}text.axv.axb{font-size:12.5px;fill:var(--ink)!important}
+.axk{font-size:13.5px;fill:var(--ink3)!important}
+.lb{font-size:15px}.lbs{font-size:15px}.lbb{font-size:19px;font-weight:700}.lbb2{font-size:16px;font-weight:700}.lbh{font-weight:700}
+.lbg{font-size:16px;font-weight:700;fill:var(--goldtx)!important}.lbgs{font-size:13px;font-weight:700;fill:var(--goldtx)!important}
+.an{font-size:14.5px;fill:var(--ink2)!important}
+.vl{font-size:13.5px;font-weight:600}.vlm{font-size:17px;font-weight:600;fill:var(--ink2)!important}.vlb{font-size:16px;font-weight:700}
+.num20{font-size:20px;font-weight:700}.num26{font-size:27px;font-weight:700;letter-spacing:-.01em}.num32{font-size:34px;font-weight:700;letter-spacing:-.02em}.num40{font-size:44px;font-weight:700;letter-spacing:-.02em}
+.grid{stroke:var(--rule);stroke-width:1}.axis{stroke:var(--ink3);stroke-width:1}.tick{stroke:var(--rule);stroke-width:1}
+.ref{stroke:var(--gold);stroke-width:1.5;stroke-dasharray:5 4}.refs{stroke:var(--goldtx)}.lead{stroke:var(--goldtx);stroke-width:1}
+.hit{fill:transparent}.hit:hover{fill:color-mix(in srgb,var(--ink) 6%,transparent)}
+.zone{fill:var(--rule2);opacity:.55}.zdown{fill:color-mix(in srgb,var(--gold) 13%,transparent);opacity:1}
+.zbar{}
+.t0{fill:var(--paper);stroke:var(--ink3);stroke-width:1.5}.t5{fill:var(--t5)}.t10{fill:var(--t10)}.t15{fill:var(--t15)}
+.zbar.t0{fill:var(--ctx);stroke:none}
+.dot{stroke:var(--paper);stroke-width:1.5}.dot.t0{stroke:var(--ink3)}
+.dot:hover,.cell:hover{stroke:var(--ink);stroke-width:2.5}
+.in{font-size:15px;font-weight:700;pointer-events:none}.ins{font-size:12px}
+.in0{fill:var(--ink)!important}.in5{fill:var(--in5)!important}.in10{fill:var(--in10)!important}.in15{fill:var(--in15)!important}
+.tmnb{font-size:21px;font-weight:700;pointer-events:none}.tmn{font-size:14px;font-weight:600;pointer-events:none}
+.tmvb{font-size:18px;pointer-events:none}.tmv{font-size:13px;pointer-events:none}
+.ic-g{fill:var(--fed)}.ic-y{fill:var(--t5)}.ic-d{fill:var(--t15);opacity:.55}.ic-s{fill:none;stroke:var(--fed);stroke-width:2.4;stroke-linecap:round}
+.nb{white-space:nowrap}
+.brk{fill:none;stroke:var(--goldtx);stroke-width:1.5}
+.cf{fill:var(--fedsoft)}.cs{fill:var(--gold)}
+.ln{fill:none;stroke:var(--fed);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}.avg{stroke:var(--ink3);stroke-width:1.5;stroke-dasharray:2 3}
+.pt{fill:var(--fed);stroke:var(--paper);stroke-width:2}
+.over{fill:var(--over)}.under{fill:var(--under)}.us{fill:var(--gold)}.us2{fill:color-mix(in srgb,var(--gold) 45%,var(--paper))}
+.onbar{fill:var(--ink)!important}
+.fedb{fill:var(--fedsoft)}.stb{fill:var(--gold)}.gain{fill:none;stroke:var(--goldtx);stroke-width:2;stroke-dasharray:4 3}.adm{fill:var(--ctx)}
+.onst{font-size:14.5px;font-weight:700;fill:#fff!important}.onfed{font-size:14px;fill:var(--ink2)!important}.onadm{font-size:14px;fill:var(--ink)!important}
+.s-dy{fill:var(--dem)}.s-ry{fill:var(--rep)}.s-dn{fill:var(--paper);stroke:var(--dem);stroke-width:1.6}.s-rn{fill:var(--paper);stroke:var(--rep);stroke-width:1.6}
+.s-dx,.s-rx{fill:var(--ctx)}.s-iy{fill:var(--ink)}
+.tA .s-dn,.tA .s-rn{fill:var(--tintA)}
+.lbs.dem,.lbs.rep{font-weight:700}
+.k-dem{background:var(--dem)}.k-rep{background:var(--rep)}.lg i.ho{background:none;border:2px solid}.lg i.k-dem.ho{border-color:var(--dem)}.lg i.k-rep.ho{border-color:var(--rep)}.lg i.k-nv{background:var(--ctx);border-radius:50%;width:7px;height:7px}
+.lg i.k-dem,.lg i.k-rep,.seat{border-radius:50%}
+.yea{fill:var(--over)}.nay{fill:none;stroke:var(--over);stroke-width:1.4}
+.arh{fill:color-mix(in srgb,var(--fed) 14%,transparent)}.arc{fill:var(--rule2)}.tB .arc{fill:color-mix(in srgb,var(--ink) 6%,transparent)}
+.lnh{stroke:var(--fed);stroke-width:3}.lnc{stroke:var(--ctx);stroke-width:3}
+.ptc{fill:var(--ctx)}.ptc2{fill:var(--ink3)}.pth{fill:var(--fed)}.ptho{fill:var(--paper);stroke:var(--fed);stroke-width:2}.tB .ptho{fill:var(--tintB)}
+.dumb{stroke:var(--fed);stroke-width:3;opacity:.5}
+.vseg{fill:var(--fed)}.vrest{fill:color-mix(in srgb,var(--ink) 14%,transparent)}.onv{font-size:15px;font-weight:700;fill:#fff!important;pointer-events:none}.onr{font-size:15px;font-weight:600;pointer-events:none}text.onvs{font-size:12.5px}
+.mfn{fill:var(--fed)}.nw{fill:var(--gold)}.axe{fill:url(#hatch)}.onmfn{font-size:14px;font-weight:600;fill:#fff!important;pointer-events:none}.onaxe{font-size:14px;font-weight:600;pointer-events:none}
+.tB .grid,.tB .tick{stroke:color-mix(in srgb,var(--ink) 14%,transparent)}
+.k5{background:var(--t5)}.k10{background:var(--t10)}.k15{background:var(--t15)}.k-fed{background:var(--fedsoft)}.k-st{background:var(--gold)}.k-over{background:var(--over)}.k-under{background:var(--under)}.k-us{background:var(--gold)}
+.k-mfn{background:var(--fed)}.k-nw{background:var(--gold)}.k-axe{background:repeating-linear-gradient(45deg,var(--ink3) 0 1.5px,transparent 1.5px 5px);box-shadow:inset 0 0 0 1px var(--ink3)}
+.k-yea{background:var(--over)}.lg i.k-nay{border:1.5px solid var(--over)}.k-adm{background:var(--ctx)}
 
-/* 接下來 */
-.nx{display:grid;gap:8px;margin-top:16px}
-.nr{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
-.nr .d{font-weight:700;font-size:14.5px}
-.nr .d.u{color:var(--muted)}
-.nr .t{font-size:14.5px;line-height:1.6}
-.miss{margin-top:16px;background:var(--soft);border:1px dashed var(--muted);border-radius:12px;padding:12px 16px}
-.miss h3{font-size:15.5px}
-.miss ul{margin:6px 0 0;padding-left:1.2em;font-size:14.5px;display:grid;gap:4px}
+/* ---------- 各種版塊 ---------- */
+.card{background:none;border:0}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:80px}
+.gc{border-top:3px solid var(--c);padding-top:16px}
+.gok{--c:var(--fed)}.g232{--c:var(--gold)}.gno{--c:var(--ctx)}.gmid{--c:var(--gold)}
+.gc h3{font-size:22px;font-weight:700;line-height:1.5}
+.gc .sub{font-size:15px;color:var(--ink3);line-height:1.6}
+.gc ul{margin-top:14px}
+.gc li{font-size:16px;line-height:1.75;padding:12px 0;border-top:1px solid var(--rule)}
 
-/* 來源 */
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
-.stat b{display:block;font-size:clamp(19px,5vw,23px);line-height:1.25;white-space:nowrap}
-.stat span{display:block;font-size:13px;color:var(--muted)}
-.fn{margin-top:16px;padding:12px 16px}
-.fn ol{margin:0;padding-left:1.8em;display:grid;gap:7px;font-size:13.5px;line-height:1.6}
-.fn li .lv{margin-right:4px}
-.fn a{color:var(--acc);word-break:break-all}
-.foot{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.7}
+.oqs{margin-top:44px;border-top:1px solid var(--rule)}
+.oq{border-bottom:1px solid var(--rule)}
+.oq summary{display:grid;grid-template-columns:minmax(0,1fr) 20px;gap:16px;cursor:pointer;list-style:none;padding:13px 0;font-size:15.5px;line-height:1.7;color:var(--ink2)}
+.oq summary::-webkit-details-marker{display:none}
+.oq summary>span,.src .stat span{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}.oq summary b{color:var(--acc);margin-right:10px}
+.oq summary::after{content:"";width:13px;height:13px;margin-top:7px;justify-self:end;background:linear-gradient(var(--ink2),var(--ink2)) center/13px 1.5px no-repeat,linear-gradient(var(--ink2),var(--ink2)) center/1.5px 13px no-repeat}
+.oq[open] summary::after{background:linear-gradient(var(--ink2),var(--ink2)) center/13px 1.5px no-repeat}
+.oq summary:hover{color:var(--ink)}
+.oq q{display:block;background:none;font-family:Georgia,var(--serif);font-size:17px;line-height:1.75;padding:4px 36px 22px 20px;margin-left:0;border-left:2px solid var(--gold);margin-bottom:20px}
+.vr .oq,.cc .oq{border:0;margin-top:10px}.vr .oq summary,.cc .oq summary{padding:6px 0;font-size:14.5px;border-top:1px dotted var(--rule)}
 
-/* 新增：先搞懂背景與 17 項產品舉例 */
-.subh{margin-top:22px;font-size:16.5px;line-height:1.4}
-.bg-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
-.bgc{padding:14px 16px;display:grid;gap:8px;align-content:start}
-.bgc h3{font-size:16px;line-height:1.4}
-.bgc p{font-size:14.5px;line-height:1.65}
-.bgc ul{margin:0;padding-left:1.2em;display:grid;gap:5px;font-size:14px;line-height:1.55}
-.myth{margin-top:14px;background:var(--tw-bg);border:1px solid var(--tw);border-radius:12px;padding:12px 16px;font-size:14.5px;line-height:1.65}
-.myth h3{font-size:15.5px;color:var(--tw);margin-bottom:4px}
-.myth ul{margin:4px 0 0;padding-left:1.25em;display:grid;gap:5px}
+.tbl-wrap{margin-top:26px}
+.ctbl,.ptbl{width:100%;border-collapse:collapse;font-size:16px;line-height:1.75;border-top:2px solid var(--ink)}
+.ctbl th,.ptbl th{font-size:14px;font-weight:600;color:var(--ink3);text-align:left;padding:10px 28px 10px 0;border-bottom:1px solid var(--rule);white-space:nowrap}
+.ctbl td,.ptbl td{vertical-align:top;padding:15px 28px 15px 0;border-bottom:1px solid var(--rule);color:var(--ink2)}
+.ctbl td:first-child{color:var(--ink);width:25%}.ctbl.cw td:first-child{width:auto}
+.ctbl td:nth-child(2){color:var(--ink)}
 
-.tbl-wrap{margin-top:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
-.ctbl,.ptbl{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.55}
-.ctbl{min-width:540px}
-.ptbl{min-width:760px}
-.ctbl th,.ctbl td,.ptbl th,.ptbl td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-.ctbl thead th,.ptbl thead th{background:var(--soft);font-size:13px;font-weight:700;white-space:nowrap}
-.ctbl tbody tr:last-child td,.ptbl tbody tr:last-child td{border-bottom:none}
-.ptbl th.num,.ptbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.ptbl td.num b{font-size:14.5px}
-.ptbl tr.grp td{background:var(--soft);font-weight:700;font-size:13.5px;color:var(--ink);padding:7px 11px}
-.ptbl .code{display:block;font-size:12px;color:var(--muted);font-family:Consolas,"Cascadia Mono",monospace}
-.ptbl .subv{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
-.ptbl .hi{color:var(--tw)}
-.ptbl .ok{color:var(--ok)}
-.ptbl .bad{color:var(--bad)}
+.gloss-pop{margin-top:44px;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
+.gloss-pop>summary{display:flex;justify-content:space-between;align-items:baseline;cursor:pointer;list-style:none;padding:16px 0;font-weight:700;font-size:18px}
+.gloss-pop>summary small{font-weight:400;color:var(--ink3);font-size:15px;margin-left:12px}
+.gloss-pop>summary::-webkit-details-marker{display:none}
+.gloss-pop>summary::after{content:"展開";font-size:14.5px;color:var(--acc)}
+.gloss-pop[open]>summary::after{content:"收起"}
+.gloss-pop dl{display:grid;grid-template-columns:1fr 1fr;gap:26px 48px;padding:10px 0 32px}
+.gloss-pop .fold{padding:4px 0 32px}.gloss-pop .fold>:first-child{margin-top:0}
+.gloss-pop dt{font-weight:700;font-size:16.5px}
+.gloss-pop dd{font-size:15.5px;line-height:1.8;color:var(--ink2);margin-top:2px}
 
-.chain{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.chain li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;box-shadow:var(--shadow)}
-.chain li .step{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;font-size:12.5px;font-weight:700;color:var(--muted)}
-.chain li .num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;flex-shrink:0}
-.chain li.now-step{border:2px solid var(--tw);background:var(--tw-bg)}
-.chain li.now-step .num{background:var(--tw)}
-.chain li b{display:block;font-size:15px;line-height:1.4;margin-bottom:4px}
-.chain li .src{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:12px;color:var(--muted)}
+.vs{margin-top:48px}
+.vr{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:48px;padding:26px 0;border-top:1px solid var(--rule)}
+.vr:first-child{border-top:2px solid var(--ink)}
+.vr .h{font-family:var(--serif);font-weight:700;font-size:21px;line-height:1.65}
+.vr .h small{display:block;font:400 14px/1.6 var(--sans);color:var(--ink3);margin-top:8px}
+.vr .o{font-size:16.5px;line-height:1.85;color:var(--ink2)}
+.vr .o small{display:block;font-size:14px;font-weight:700;color:var(--acc);line-height:1.6;margin-bottom:2px}
 
-.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
-.gloss div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.6}
-.gloss b{display:block;font-size:14.5px;margin-bottom:2px}
+.rul{margin-top:44px;border-top:2px solid var(--ink)}
+.rul .r{display:grid;grid-template-columns:minmax(0,5fr) 124px minmax(0,6fr);gap:28px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--rule)}
+.issue{font-weight:700;font-size:17px;line-height:1.6}
+.issue small{display:block;font-weight:400;font-size:14.5px;color:var(--ink3)}
+.why{font-size:16px;line-height:1.75;color:var(--ink2)}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:15.5px;font-weight:700;white-space:nowrap}
+.chip svg{width:17px;height:17px;flex:none}
+.ctbl .chip{gap:5px;margin-right:14px}.chip.ok,.chip.new{color:var(--acc)}.chip.mid{color:var(--goldtx)}.chip.bad{color:var(--bad)}.chip.out{color:var(--ink3)}
 
-.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
-.fc{padding:12px 14px;border-top:4px solid var(--c)}
-.fc h3{font-size:15px;color:var(--c);line-height:1.35}
-.fc p{font-size:13.5px;line-height:1.6;margin-top:5px}
-.fc .eq{margin-top:6px;background:var(--soft);border-radius:8px;padding:6px 9px;font-size:13px;font-weight:700}
-.f-now{--c:var(--s-old)} .f-prop{--c:var(--tw)} .f-alt{--c:var(--bad)}
+.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin-top:26px}
+.cc{border-top:1px solid var(--rule);padding:22px 0 26px}
+.cc .who{font-family:var(--serif);font-weight:700;font-size:20px;line-height:1.5}
+.cc .role{font-size:14.5px;color:var(--ink3);line-height:1.6}
+.cc .say{font-size:16.5px;line-height:1.8;margin-top:10px}
+.cc .chk{font-size:15px;line-height:1.75;color:var(--ink2);margin-top:12px}
+.cc .chk b{color:var(--acc);margin-right:8px}
+.cc .top{float:right;display:flex;gap:6px;margin:4px 0 0 12px}
+.lv{font-family:var(--sans);display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;line-height:1;border-radius:10px;height:20px;min-width:20px;padding:0 6px;white-space:nowrap;vertical-align:2px}
+.lvA{background:var(--fed);color:var(--onfed,#fff)}.lvB{background:none;box-shadow:inset 0 0 0 1.5px var(--fed);color:var(--acc)}
+.lvC{background:var(--rule);color:var(--ink2)}.lvU{box-shadow:inset 0 0 0 1.5px var(--gold);color:var(--goldtx)}
+.tl .lv,.ctbl .lv{margin-left:8px}.nb>.lv+.rj,.nb>.lv+.lv{margin-left:5px}
 
-.assume{margin-top:14px;background:var(--mid-bg);border:1px dashed var(--mid);border-radius:12px;padding:11px 15px;font-size:14px;line-height:1.65}
-.assume b{color:var(--ink)}
+ol.tl{margin-top:34px;position:relative}
+ol.tl::before{content:"";position:absolute;left:151px;top:14px;bottom:20px;width:1.5px;background:var(--rule)}
+ol.tl li{position:relative;display:grid;grid-template-columns:130px minmax(0,1fr);gap:44px;padding:13px 0}
+ol.tl li::before{content:"";position:absolute;left:146px;top:25px;width:11px;height:11px;border-radius:50%;background:var(--paper);border:2px solid var(--ink3);box-shadow:0 0 0 4px var(--paper)}
+ol.tl li.us::before{background:var(--fed);border-color:var(--fed)}ol.tl li.tw::before{background:var(--gold);border-color:var(--gold)}
+ol.tl .d{font-size:15.5px;font-weight:600;color:var(--ink2);line-height:1.85;font-variant-numeric:tabular-nums}
+ol.tl .d small{display:block;font-weight:400;font-size:13.5px;color:var(--ink3);line-height:1.5}
+ol.tl .e{font-size:16.5px;line-height:1.8}
+ol.tl li.big{padding:20px 0}
+ol.tl li.big::before{width:19px;height:19px;left:142px;top:34px;background:var(--gold);border-color:var(--gold)}
+ol.tl li.big .e{font-size:22px;font-family:var(--serif);line-height:1.6}
+ol.tl li.big .d{font-size:18px;color:var(--ink);font-weight:700}
+ol.tl li.fut::before{background:var(--paper);border:1.5px dashed var(--ink3)}
 
-.pchart{margin-top:16px;padding:14px 16px;display:grid;gap:14px}
-.pr{display:grid;grid-template-columns:168px minmax(0,1fr);gap:12px;align-items:center}
-.pr .pn{font-size:14px;font-weight:700;line-height:1.4}
-.pr .pn small{display:block;font-weight:400;color:var(--muted);font-size:12px}
-.pr .bars{display:grid;gap:5px}
-.pr .br{display:grid;grid-template-columns:56px minmax(0,1fr) 48px;gap:8px;align-items:center;font-size:12.5px}
-.pr .br .lb{color:var(--muted);text-align:right;white-space:nowrap}
-.pr .br .tr{height:16px;background:var(--soft);border-radius:5px;overflow:hidden;position:relative}
-.pr .br .tr i{display:block;height:100%;border-radius:5px}
-.pr .br .tr i.c-now{background:var(--s-old)}
-.pr .br .tr i.c-prop{background:var(--s-new)}
-.pr .br .tr i.c-alt{background:var(--bad)}
-.pr .br .tr i.c-zero{background:var(--ok);min-width:4px}
-.pr .br .val{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-.scroll-hint{font-size:12.5px;color:var(--muted);margin-top:12px}
+.nx{margin-top:48px;border-top:2px solid var(--ink)}
+.nr{display:grid;grid-template-columns:232px minmax(0,1fr);gap:32px;padding:24px 0;border-bottom:1px solid var(--rule)}
+.nr .d{font-family:var(--serif);font-weight:700;font-size:22px;line-height:1.5}
+.nr .d.u{color:var(--ink3)}
+.nr .t{font-size:17px;line-height:1.85;color:var(--ink2)}
+.nr .t b:first-child{color:var(--ink)}
+.nr .turn{display:block;margin-top:8px;padding-left:22px;position:relative;color:var(--ink);font-size:16px}
+.nr .turn::before{content:"";position:absolute;left:0;top:.62em;width:11px;height:11px;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold)}
+.miss{margin-top:72px}
+.miss h3{font-size:22px}
+.miss ul{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin-top:14px}
+.miss li{font-size:16px;line-height:1.75;color:var(--ink2);padding:12px 0 12px 26px;border-top:1px solid var(--rule);position:relative}
+.miss li::before{content:"";position:absolute;left:0;top:22px;width:11px;height:11px;border:1.5px solid var(--ink3);border-radius:50%}
+.related{margin-top:72px}
+.related h3{font-size:22px}
+.related h3 small{display:block;font-weight:400;font-size:15px;color:var(--ink3)}
+.related ol{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin-top:14px}
+.related li{border-top:1px solid var(--rule);padding:16px 0 18px}
+.related .rq{display:block;font-family:var(--serif);font-weight:700;font-size:18px;line-height:1.6}
+.related .rw{display:block;font-size:15px;line-height:1.7;color:var(--ink2);margin-top:4px}
 
-@media (max-width:900px){
-  .ladder{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}
-  .g3,.cnt,.bg-cards,.chain,.f3{grid-template-columns:minmax(0,1fr)}
-  .cl,.gloss{grid-template-columns:minmax(0,1fr)}
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* ---------- 來源（深色底收尾） ---------- */
+section.src{background:var(--hero);color:var(--heroink);padding:96px 0 72px;--acc:var(--bright);--ink2:var(--heromut);--ink3:var(--heromut);--rule:var(--heroline);--ink:var(--heroink);--goldtx:var(--bright)}
+.src h2.sec .k{color:var(--bright)}.src h2.sec .c{font-size:30px}
+.src .trial{font-size:17px;line-height:1.9;margin-top:20px;color:var(--heromut)}
+.src .trial b{color:var(--heroink)}
+.src .dots{margin-top:36px;max-width:884px}
+.sdA{fill:var(--heroink)}.sdC{fill:none;stroke:var(--heromut);stroke-width:1.5}.sdU{fill:var(--srcu,var(--bright))}.sdB{fill:var(--hero2);stroke:var(--heroink);stroke-width:2.5}
+.sdt{font-size:12px!important;font-weight:700;pointer-events:none}.sdtA{fill:var(--hero)!important}.sdtU{fill:var(--srcut,var(--hero))!important}.sdtC,.sdtB{fill:var(--heroink)!important}
+.srck{margin-top:22px;color:var(--heromut)}.srck i{width:14px;height:14px;border-radius:50%}.srck .kA{background:var(--heroink)}.srck .kU{background:var(--srcu,var(--bright))}.srck .kC{box-shadow:inset 0 0 0 1.5px var(--heromut)}.srck .kB{background:var(--hero2);box-shadow:inset 0 0 0 2.5px var(--heroink)}.src .srcn{font-size:14px;margin-top:6px;color:var(--heromut)}
+.src .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 40px;margin-top:30px}.g>.stats{grid-column:text/end}
+.src .stat b{font-size:26px;line-height:1.4}.src .stat span{display:block;text-wrap:balance;font-size:15px;line-height:1.7;color:var(--heromut)}
+.src .fn{margin-top:44px}
+.g>.fn{grid-column:rail/end}
+.src .fn ol{columns:3;column-gap:52px;counter-reset:n}
+.src .fn li{break-inside:avoid;counter-increment:n;position:relative;padding:12px 0 14px 34px;border-top:1px solid var(--heroline);font-size:14px;line-height:1.75;color:var(--heromut);overflow-wrap:anywhere}
+.src .fn li::before{content:counter(n);position:absolute;left:0;top:12px;font-weight:700;color:var(--heroink)}
+.src .fn li a{color:var(--heroink);text-underline-offset:3px;text-decoration-color:var(--heroline)}
+.src .fn li .lv{margin-right:8px}.src .lvA{background:var(--heroink);color:var(--hero)}.src .lvB{box-shadow:inset 0 0 0 2px var(--heroink);color:var(--heroink)}.src .lvC{background:none;box-shadow:inset 0 0 0 1.5px var(--heromut);color:var(--heroink)}.src .lvU{background:var(--srcu,var(--bright));color:var(--srcut,var(--hero));box-shadow:none}
+.src .fn li:target{background:var(--hero2)}
+.src .foot{margin-top:40px;font-size:14px;line-height:1.85;color:var(--heromut)}
+
+/* ---------- 浮動提示 ---------- */
+#tip{position:fixed;z-index:50;pointer-events:none;background:var(--tip);color:var(--tipink);border-radius:4px;padding:9px 13px;font-size:14px;line-height:1.6;max-width:330px;opacity:0;transition:opacity .12s;box-shadow:0 6px 24px rgba(0,0,0,.22)}
+#tip.on{opacity:1}
+#tip b{display:block;font-size:15.5px}
+#tip.src{font-size:13.5px}
+
+/* ---------- 舊文章的 CSS 長條圖：沿用原本的標記，只換樣子 ---------- */
+.band .rowlab{font-size:15px;line-height:1.6;color:var(--ink2)}.band .track+.rowlab{margin-top:22px}.band .rowlab+.track{margin-top:7px}
+.track{position:relative;display:flex;gap:2px;height:40px;margin-top:12px}
+/* 顏色一律跟圖例同一個變數；沒有名字的段落是「剩下的部分」，用最淺的底 */
+.seg{height:100%;background:var(--rule2);box-shadow:inset 0 0 0 1px var(--rule)}.seg[class*=" "]{box-shadow:none}.seg.no{background:var(--b-oth)}.seg.ok{background:var(--ok)}.seg.ask{background:var(--b-add)}.seg.num{background:var(--b-net)}.seg.mid,.seg.hot{background:var(--gold)}.seg.bad{background:var(--bad)}
+.ticks{position:relative;height:26px;font-size:14px;color:var(--ink3)}.ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}.ticks span:first-child{transform:none}.ticks span:last-child{transform:translateX(-100%)}
+.keyl,.rkey{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14.5px;color:var(--ink2);margin-top:14px}
+.keyl span,.rkey span{display:inline-flex;align-items:center;gap:8px}.keyl i,.rkey i{width:13px;height:13px;border-radius:2px}
+.rr{display:grid;grid-template-columns:132px minmax(0,1fr) 150px;gap:16px;align-items:center;padding:7px 0}
+.rr .nm{font-size:16px;text-align:right}.rr.tw .nm{font-weight:700}
+.rr .tr{position:relative;height:22px}.rr .tr i{position:absolute;inset:0 auto 0 0;border-radius:0 4px 4px 0;background:var(--fed)}
+.rr .tr i.oth{background:var(--b-oth)}.rr .tr i.add{background:var(--b-add)}.rr.tw .tr i{background:var(--gold)}.card:has(.rkey) .rr.tw .tr i{background:var(--b-net);outline:2px solid var(--gold);outline-offset:2px}.card:has(.rkey) .rr.tw .tr i.add{background:var(--b-add)}.card:has(.rkey) .rr.tw .tr i.oth{background:var(--b-oth)}.rr .tr .thr{position:absolute;top:-7px;bottom:-7px;width:0;border-left:1.5px dashed var(--goldtx)}
+.rr .v b{font-size:17px}.rr .v small{display:block;text-wrap:balance;font-size:13.5px;color:var(--ink3);line-height:1.4}
+.sr{display:grid;grid-template-columns:210px minmax(0,1fr) 70px;gap:18px;align-items:center;padding:8px 0}
+.sr .nm{font-size:16px;font-weight:700;line-height:1.5}.sr .nm small{display:block;font-weight:400;font-size:14px;color:var(--ink3)}
+.sr .bar{display:flex;gap:2px;height:24px}.sr .bar i{display:flex;align-items:center;padding-left:8px;font-size:14px;font-weight:700;color:#fff;white-space:nowrap;min-width:0}
+.sr .bar i:last-child{border-radius:0 4px 4px 0}.bar .mfn{background:var(--s-mfn)}.bar .old{background:var(--s-old)}.sr .bar .old{color:var(--onfed,#fff)}.sr .bar .new{color:var(--onnew,#fff)}.bar .new{background:var(--s-new)}.sr .bar .sv-low{background:var(--rule);color:var(--ink)}.sr .bar i{overflow:hidden}
+.sr .tot{font-size:21px;font-weight:700;white-space:nowrap}
+.pr{display:grid;grid-template-columns:200px minmax(0,1fr);gap:22px;align-items:center;padding:12px 0}
+.pr .pn{font-size:18px;font-weight:700;line-height:1.5}.pr .pn.in{padding-left:18px}.pr .pn small{display:block;font-weight:400;font-size:14px;color:var(--ink3)}
+.pr .br{display:grid;grid-template-columns:70px minmax(0,1fr) 62px;gap:12px;align-items:center;padding:3px 0;font-size:14.5px}
+.pr .br .lb{font-size:14px;color:var(--ink3);text-align:right;fill:none}.pr .br .tr{height:18px}.pr .br .tr i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--ctx)}.pr .br .tr i.c-now{background:var(--s-old)}.pr .br .tr i.c-prop{background:var(--s-new)}.pr .br .tr i.c-alt{background:var(--bad)}.pr .br .tr i.c-zero{background:var(--fed);min-width:4px}.pr .br .val{font-weight:700}
+.ms .bars{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:20px;height:180px;align-items:end;border-bottom:1px solid var(--ink3)}
+.ms .bars>div{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.ms .bars b{font-size:19px}.ms .bars i{display:block;width:56px;background:var(--gold);border-radius:4px 4px 0 0}
+.ms .lab{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:20px;text-align:center;font-size:14.5px;margin-top:10px;line-height:1.5}.ms .lab small{display:block;color:var(--ink3);font-size:13.5px}
+.ms .ruler{display:flex;margin-top:14px;font-size:14px;color:var(--ink2)}.ms .ruler span{border-top:2px solid var(--rule);padding:6px 8px 0;text-align:center;text-wrap:balance}.ms .ruler .s{display:flex;justify-content:center;min-width:0;padding-left:0;padding-right:0;white-space:nowrap}.ms .ruler .wait{border-color:var(--gold);color:var(--goldtx);font-weight:700}
+
+.band .ticks .low{top:17px}.band .ticks:has(.low){height:44px}.ms .ruler .none-listed{border-color:var(--ctx);color:var(--ink3)}
+.units{display:grid;gap:20px}
+.urow{display:grid;grid-template-columns:190px minmax(0,1fr);gap:24px;align-items:start}
+.urow .nm{font-size:16px;font-weight:700;line-height:1.5}.urow .nm small{display:block;font-weight:400;font-size:14px;color:var(--ink3)}
+.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:3px;max-width:722px}
+.cells i{aspect-ratio:1;border-radius:2px;background:var(--fed)}.cells.plan i{background:var(--under)}.cells.real i{background:var(--ctx)}.cells.focus i{background:var(--gold)}
+.cells i.half{background:linear-gradient(90deg,var(--fed) 50%,var(--rule2) 50%)}.cells.plan i.half{background:linear-gradient(90deg,var(--under) 50%,var(--rule2) 50%)}.cells.real i.half{background:linear-gradient(90deg,var(--ctx) 50%,var(--rule2) 50%)}.cells.focus i.half{background:linear-gradient(90deg,var(--gold) 50%,var(--rule2) 50%)}
+
+/* 一步一步的流程、三欄說明、三個小數字、補充說明 */
+.chain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:40px}
+.chain li{position:relative;border-top:2px solid var(--fed);padding-top:16px;font-size:16px;line-height:1.75;color:var(--ink2)}
+.chain li::after{content:"";position:absolute;right:-25px;top:-6px;width:9px;height:9px;border-top:2px solid var(--fed);border-right:2px solid var(--fed);transform:rotate(45deg)}
+.chain li:last-child::after,.chain li:nth-child(3n)::after{display:none}
+.chain:has(>li:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr));gap:30px}.chain:has(>li:nth-child(4):last-child) li:nth-child(3)::after{display:block}.chain:has(>li:nth-child(4):last-child) li::after{right:-20px}
+.chain .step{display:flex;flex-direction:row-reverse;justify-content:flex-end;align-items:baseline;gap:10px;font-size:14.5px;color:var(--ink3)}
+.chain .num{font:900 28px/1 var(--serif);color:var(--fed)}
+.chain li b{display:block;font-size:18px;line-height:1.55;color:var(--ink);margin:8px 0 4px}
+.chain li.now-step{border-color:var(--gold)}.chain li.now-step .num,.chain li.now-step .step{color:var(--goldtx);font-weight:700}
+.srcs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13.5px;line-height:1.6;color:var(--ink3);margin-top:10px}.srcs sup{top:0;line-height:1}
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:48px}
+.fc{border-top:3px solid var(--c,var(--fed));padding-top:16px}.f-now{--c:var(--fed)}.g-mid{--c:var(--gold)}.g-out,.gout{--c:var(--ctx)}
+.fc h3{font-size:19px;line-height:1.6}.fc p{font-size:16px;line-height:1.8;color:var(--ink2);margin-top:10px}.fc p b{color:var(--ink)}
+.fc .eq{margin-top:16px;border-top:1px solid var(--rule);padding-top:10px;font-size:15px;font-weight:700}
+.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:32px}
+.cnt>div{border-top:1px solid var(--rule);padding-top:14px}.cnt>div>b{display:block;font-size:36px;line-height:1.2;letter-spacing:-.01em}.cnt>div>span{display:block;font-size:15px;line-height:1.7;color:var(--ink2);margin-top:6px}
+.assume{margin-top:32px;border-left:3px solid var(--gold);padding-left:22px;font-size:16px;line-height:1.85;color:var(--ink2)}.assume b{color:var(--ink)}
+.xlst,.pts{margin-top:20px;display:grid;gap:12px}.xlst li,.pts li{position:relative;padding-left:22px;font-size:16.5px;line-height:1.85;color:var(--ink2)}.xlst li::before,.pts li::before{content:"";position:absolute;left:2px;top:.82em;width:7px;height:7px;border-radius:50%;background:var(--fed)}.xlst b,.pts b{color:var(--ink)}
+.para,.txt{margin-top:24px}.tsub{display:block;font-size:14px;color:var(--ink3);line-height:1.6}
+.scroll-hint{display:none}
+.ptbl th.num,.ptbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.ptbl td:first-child{color:var(--ink);font-weight:700}
+.ptbl .code,.ptbl .subv{display:block;font-size:14px;color:var(--ink3);font-weight:400}.ptbl .hi{color:var(--goldtx)}.ptbl .grp td{font-weight:700;color:var(--ink);padding-top:26px}
+
+/* ---------- 窄螢幕 ---------- */
+@media (max-width:1180px){
+  .g{grid-template-columns:[rail text] minmax(0,1fr) [side end]}
+  .g>.w,.g>.full,.g>.lab{grid-column:text}
+  .g>p,.g>.take,.g>h2,.g>h3,.g>.oqs,.g>.gloss-pop{max-width:720px}
+  .rail{display:none}
+  .g>.fn{grid-column:text}.src .fn ol{columns:2}
+  .hero-in{grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:36px}
+  .concl .w{margin-top:20px}
 }
-@media (max-width:640px){
-  .ladder{grid-template-columns:minmax(0,1fr);row-gap:14px}
-  .ladder li.now{margin-top:6px}
-  .rr{grid-template-columns:64px minmax(0,1fr) 96px;gap:8px}
-  .rr .nm{font-size:13.5px}
-  .rr .v{font-size:13px}
-  .sr{grid-template-columns:minmax(0,1fr) 52px;row-gap:4px}
-  .sr .nm{grid-column:1 / -1}
-  .pr{grid-template-columns:minmax(0,1fr);gap:6px}
-  .pr .br{grid-template-columns:50px minmax(0,1fr) 46px;gap:6px}
-  .tl::before{left:7px}
-  .tl li{grid-template-columns:minmax(0,1fr);gap:2px;padding:6px 0 6px 28px}
-  .tl li::before{left:2px}
-  .tl li.big::before{left:0}
-  .tl .d{text-align:left}
-  .vr{grid-template-columns:minmax(0,1fr)}
-  .nr{grid-template-columns:minmax(0,1fr);gap:2px}
+@media (min-width:721px){.ctbl td.ponly{display:none}}
+@media (max-width:940px){
+  .hero-in{grid-template-columns:minmax(0,1fr);padding:28px 24px 44px}
+  .hero-v{max-width:600px}
+  .g3,.f3,.chain,.chain:has(>li:nth-child(4):last-child){grid-template-columns:1fr;gap:44px}
+  .chain li:nth-child(3n):not(:last-child)::after{display:block}.src .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .chain li::after,.chain:has(>li:nth-child(4):last-child) li::after{right:auto;left:8px;top:auto;bottom:-29px;transform:rotate(135deg)}
+  .cnt{gap:24px}
+  .cl,.gloss-pop dl,.miss ul,.related ol{grid-template-columns:1fr}
+  .src .fn ol{columns:1}
+  .g>.fn{grid-column:text}
 }
-/* ===== 共用追加樣式（301 那篇沒有、之後每篇都用）。init_template.py 會把這個檔併進 template\head.html ===== */
-
-/* 長引文自己一行 */
-.qline{display:block;margin-top:6px;font-family:Consolas,"Cascadia Mono",monospace;font-size:12.5px;line-height:1.6;color:var(--muted);quotes:"\201c" "\201d"}
-
-/* --- v2 結構：首屏四問、跳轉按鈕、收合的來源等級／名詞速查／原文 --- */
-.four{margin-top:14px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
-.four h2{font-size:17px}
-.four dl{margin:8px 0 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 12px}
-.four dt{font-size:13.5px;font-weight:800;color:var(--acc);padding-top:1px}
-.four dd{margin:0;font-size:15.5px;line-height:1.65}
-.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.jump a{flex:1 1 220px;display:block;text-decoration:none;font-size:14.5px;font-weight:700;color:var(--acc);background:var(--acc-bg);border:1px solid var(--acc);border-radius:10px;padding:9px 12px}
-.legend-pop,.gloss-pop{margin-top:12px;font-size:13.5px}
-.legend-pop summary,.gloss-pop summary{cursor:pointer;color:var(--acc);font-weight:700}
-.legend-pop>div,.legend-pop>ul,.gloss-pop>dl{margin:8px 0 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
-.legend-pop>div,.legend-pop>ul{display:grid;gap:6px;list-style:none}
-.gloss-pop dl{display:grid;gap:6px}
-.gloss-pop dt{font-weight:700}
-.gloss-pop dd{margin:0 0 4px;color:var(--muted)}
-.oq{margin:6px 0 2px;font-size:13px}
-.oq summary{cursor:pointer;color:var(--muted);font-weight:600}
-.oq q{display:block;margin-top:6px;padding:8px 12px;background:var(--soft);border-left:3px solid var(--acc);border-radius:6px;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.6;color:var(--ink);quotes:"\201c" "\201d"}
-
-/* --- v3 圖像元件（2026-12-01）。顏色語意固定：綠＝准或已確認、黃＝附條件或延後、紅＝駁回或沒准、灰＝不在權限或媒體說法、藍＝中性數字 --- */
-
-/* 1 首屏：三個大數字＋進度條 */
-.hero3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
-.hero3 div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow)}
-.hero3 b{display:block;font-size:clamp(19px,5.6vw,28px);line-height:1.2}
-.hero3 span{display:block;font-size:12.5px;color:var(--muted);line-height:1.45}
-.hero3 .ok b{color:var(--ok)} .hero3 .mid b{color:var(--mid)} .hero3 .bad b{color:var(--bad)} .hero3 .num b{color:var(--acc)}
-.steps{display:flex;gap:4px;margin:10px 0 0;padding:0;list-style:none}
-.steps li{flex:1 1 0;min-width:0;font-size:11.5px;line-height:1.35;text-align:center;padding:6px 3px;border-radius:8px;background:var(--soft);color:var(--muted)}
-.steps li b{display:block;font-size:12.5px}
-.steps li.done{background:var(--ok-bg);color:var(--ok)}
-.steps li.now{background:var(--tw);color:var(--card)}
-
-/* 2 範圍帶：把一段範圍（高度、金額、稅率區間）照比例切成幾段 */
-.band{margin-top:14px;padding:16px 16px 14px}
-.band .rowlab{font-size:13px;font-weight:700;margin:10px 0 4px}
-.band .rowlab:first-child{margin-top:0}
-.band .track{position:relative;display:flex;height:30px;border-radius:7px;overflow:hidden;background:var(--soft)}
-.band .seg{height:100%}
-.seg.ok{background:var(--ok)} .seg.mid{background:var(--mid)} .seg.bad{background:var(--bad)} .seg.ask{background:var(--b-add)} .seg.num{background:var(--b-net)}
-.seg.no{background:repeating-linear-gradient(45deg,var(--b-oth) 0 6px,transparent 6px 12px)}
-.band .ticks{position:relative;height:34px;font-size:11.5px;color:var(--muted)}
-.band .ticks span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
-.band .ticks span.low{top:17px}
-.band .ticks span:first-child{transform:none}
-.band .ticks span:last-child{transform:translateX(-100%)}
-.keyl{display:grid;gap:5px;margin-top:10px;font-size:13.5px}
-.keyl span{display:flex;gap:8px;align-items:baseline}
-.keyl i{flex:0 0 14px;height:12px;border-radius:3px;display:inline-block;transform:translateY(1px)}
-
-/* 3 單位圖：一格代表固定數量，量級差很多時用（橫條會細到看不見） */
-.units{margin-top:14px;padding:14px 16px;display:grid;gap:12px}
-.urow{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:start}
-.urow .nm{font-size:13.5px;font-weight:700;line-height:1.4}
-.urow .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
-.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:2px;max-width:560px}
-.cells i{aspect-ratio:1;border-radius:2px;background:var(--b-net)}
-.cells.plan i{background:var(--b-add)}
-.cells.real i{background:var(--b-oth)}
-.cells i.half{background:linear-gradient(90deg,var(--b-net) 50%,var(--soft) 50%)}
-.cells.plan i.half{background:linear-gradient(90deg,var(--b-add) 50%,var(--soft) 50%)}
-.cells.real i.half{background:linear-gradient(90deg,var(--b-oth) 50%,var(--soft) 50%)}
-
-/* 4 階梯圖＋時間尺：幾個期限各要做到多少、彼此隔多久 */
-.ms{margin-top:14px;padding:16px}
-.ms .bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;align-items:end;height:150px;border-bottom:2px solid var(--line)}
-.ms .bars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
-.ms .bars b{font-size:14px;margin-bottom:3px}
-.ms .bars i{display:block;background:var(--b-net);border-radius:6px 6px 0 0;min-height:4px}
-.ms .lab{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;text-align:center;font-size:12.5px;margin-top:6px}
-.ms .lab small{display:block;color:var(--muted);font-size:11.5px}
-.ruler{display:flex;margin-top:14px;font-size:11.5px;color:var(--muted);text-align:center}
-.ruler span{border-top:4px solid var(--b-add);padding-top:4px;min-width:0}
-.ruler span.wait{border-top-color:var(--mid)}
-
-/* 5 裁決列：一列一個爭點，中間的色塊是結果 */
-.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;white-space:nowrap}
-.chip.ok{background:var(--ok-bg);color:var(--ok)} .chip.mid{background:var(--mid-bg);color:var(--mid)}
-.chip.bad{background:var(--bad-bg);color:var(--bad)} .chip.out{background:var(--soft);color:var(--muted)}
-.rul{display:grid;gap:8px;margin-top:14px}
-.rul .r{display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(0,1.6fr);gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
-.rul .r .chip{justify-self:start}
-.rul .issue{font-size:14.5px;font-weight:700;line-height:1.4}
-.rul .issue small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
-.rul .why{font-size:13.5px;line-height:1.5;color:var(--muted)}
-
-/* 6 來源強度條：這篇有多少靠官方原文 */
-.srcbar{margin-top:14px;padding:14px 16px}
-.srcbar .track{display:flex;height:26px;border-radius:7px;overflow:hidden}
-.srcbar .track i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:var(--card);min-width:0;white-space:nowrap;overflow:hidden}
-.srcbar .track i.a{background:var(--ok)} .srcbar .track i.b{background:var(--acc)} .srcbar .track i.u{background:var(--tw)} .srcbar .track i.c{background:var(--mid)}
-
-@media (max-width:640px){
-  .four dl{grid-template-columns:minmax(0,1fr);gap:2px}
-  .four dd{margin-bottom:8px}
-  .hero3{grid-template-columns:minmax(0,1fr)}
-  .hero3 div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center}
-  .hero3 b{font-size:20px;line-height:1.25}
-  .steps li{font-size:10.5px}
-  .steps li b{font-size:11.5px}
-  .urow{grid-template-columns:minmax(0,1fr);gap:4px}
-  .rul .r{grid-template-columns:minmax(0,1fr);gap:4px}
+@media (max-width:720px){
+  body{font-size:17px;line-height:1.88}
+  .g,.hero-in,.site,.prog{padding-left:20px;padding-right:20px}
+  .site{gap:20px;overflow:hidden;padding-top:16px;padding-bottom:12px}
+  .site nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:18px}
+  .site nav::after{content:"";flex:0 0 12px}
+  .hero-in{padding-top:20px}
+  .h1a{font-size:38px}.h1a.xlong{font-size:30px}.h1b{font-size:19px;margin-top:18px}
+  .kn{margin-top:-8px;padding-bottom:34px}
+  .asof{margin-top:20px}
+  .map-w{display:none}.map-n{display:block}
+  .mlg{grid-template-columns:repeat(4,auto);gap:8px}.mlg li{grid-template-columns:11px auto;column-gap:6px}.mlg i{width:11px;height:11px}.mlg b{font-size:16px}.mlg span{font-size:12.5px;white-space:nowrap}
+  .prog{grid-auto-flow:row;grid-auto-columns:auto;padding-top:20px;padding-bottom:22px}
+  .prog li{padding:0 0 16px 30px;display:flex;gap:12px;align-items:baseline}
+  .prog li b{font-size:16px;min-width:5.2em}
+  .prog li::before{top:7px}.prog li.now::before{left:-4px;top:4px}
+  .prog li::after,.prog li.next::after{left:5px;right:auto;top:18px;bottom:-7px;width:1px;height:auto}
+  .prog li.now::after{left:5px;top:24px;border-top:0;border-left:1px dashed var(--heromut);height:auto}
+  .prog li:last-child{padding-bottom:0}
+  .keys{grid-template-columns:1fr;padding:36px 0 34px}
+  .keys>div{padding:20px 0;border-left:0;border-top:1px solid var(--rule)}
+  .keys>div:first-child{border-top:0;padding-top:0}
+  .keys b{font-size:40px}.keys>div>span{margin-top:8px;font-size:15.5px}
+  .qa{grid-template-columns:1fr;gap:24px}
+  .know>div{grid-template-columns:1fr;gap:2px;padding:16px 0}
+  section{padding:72px 0 76px}
+  h2.sec .c{font-size:26px}
+  .take{font-size:18px;margin-top:20px}
+  .fig{margin-top:60px}.ft{font-size:21px}.fs{font-size:15px}
+  .plot-w{display:none}.plot-n{display:block}
+  h3.subh{font-size:21px;margin-top:60px}
+  .ctbl,.ctbl tbody,.ctbl tr,.ctbl td{display:block;width:auto}
+  .ctbl thead{display:none}
+  .ctbl tr{padding:16px 0;border-bottom:1px solid var(--rule)}
+  .ctbl td,.ctbl td:first-child{border:0;padding:0;width:auto}
+  .ctbl td:first-child{font-size:17.5px;margin-bottom:8px}
+  .ctbl td[data-l]{display:grid;grid-template-columns:102px minmax(0,1fr);gap:10px;padding:5px 0}
+  .ctbl td.ponly{color:var(--ink3)}
+  .ctbl td[data-l]::before{content:attr(data-l);color:var(--ink3);font-size:14px;line-height:1.5;padding-top:.3em;white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere}
+  .vr{grid-template-columns:1fr;gap:12px;padding:22px 0}.vr .h{font-size:20px}
+  .rul .r{grid-template-columns:minmax(0,1fr) auto;gap:4px 14px}.rul .why{grid-column:1/-1}
+  .nr{grid-template-columns:1fr;gap:6px}.nr .d{font-size:20px}
+  ol.tl::before{left:5px}ol.tl li{grid-template-columns:1fr;gap:0;padding:12px 0 12px 30px}
+  ol.tl li.big{padding:16px 0 18px 30px}
+  ol.tl li::before{left:0;top:21px}ol.tl li.big::before{left:-4px;top:24px}
+  ol.tl li.big .e{font-size:20px}
+  ol.tl .d small{display:inline;margin-left:8px}
+  .oq q{padding-right:8px;font-size:16px}
+  .src .dots,.src .srcn{display:none}.src .stat span{font-size:14px}
+  .urow{grid-template-columns:1fr;gap:8px}.cnt{grid-template-columns:1fr}.tbl-wrap:has(.ptbl){overflow-x:auto}.ptbl{min-width:620px}.ptbl.fit{min-width:0;font-size:15px}.ptbl.fit th{white-space:normal;font-size:13.5px}.ptbl.fit th,.ptbl.fit td{padding-right:12px}.scroll-hint{display:block;font-size:14px;color:var(--ink3);margin-top:20px}
+  .rr{grid-template-columns:88px minmax(0,1fr) 104px;gap:10px}.rr .nm{font-size:14.5px}.rr .v b{font-size:15px}
+  .sr{grid-template-columns:minmax(0,1fr) auto;row-gap:6px;padding:10px 0}.sr .tot{grid-area:1/2;align-self:end;font-size:19px}.sr .bar{grid-area:2/1/3/-1;height:26px}.sr .bar i{padding-left:6px;font-size:13px}
+  .pr{grid-template-columns:1fr;gap:4px}
+  .ms .lab{font-size:12px;gap:4px;letter-spacing:-.01em}.ms .lab small{font-size:12px}.ms .lab:has(>:nth-child(6)){gap:2px;font-size:11.5px;letter-spacing:-.03em}.ms .bars{gap:4px}.ms .ruler{font-size:13px}.ms .ruler span{padding-left:3px;padding-right:3px}.ms .bars b{font-size:15px}.ms .bars i{width:38px}
 }
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#tip{transition:none}}
+@media print{.rail,#tip,.site nav{display:none}}
 
-/* 相關議題（2026-12-06）：文末延伸問題，像 Perplexity；related.md 由 assemble_page.py 放進第 6 節最後 */
-.related{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 4px;box-shadow:var(--shadow)}
-.related h3{font-size:15.5px;margin:0}
-.related h3 small{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:2px}
-.related ol{list-style:none;margin:8px 0 0;padding:0}
-.related li{position:relative;border-top:1px solid var(--line);padding:9px 56px 9px 0}
-.related li::after{content:"\5F85\89E3\6790";position:absolute;right:0;top:11px;font-size:11.5px;line-height:1.4;padding:1px 6px;border-radius:8px;background:var(--soft);color:var(--muted)}
-.related li.done::after{content:"\2192";background:none;font-size:16px;top:8px;font-weight:700;color:var(--tw)}
-.related .rq{display:block;font-weight:600;line-height:1.5}
-.related .rw{display:block;font-size:13px;line-height:1.5;color:var(--muted);margin-top:2px}
-.related li.done a{display:block;color:inherit;text-decoration:none}
-.related li.done .rq{color:var(--tw)}
-/* 本篇追加 */
-/* 新增橫條圖正負方向色塊，僅使用現有 CSS 變數，不改動既有 class */
-.bar-pos{background:var(--ok)}
-.bar-neg{background:var(--bad)}
-.backlink{margin:0 0 8px;font-size:14px}.backlink a{color:var(--acc);text-decoration:none}.backlink a:hover{text-decoration:underline}
-</style>
+/* D 級來源（匿名、社群）：虛線圈 */
+.lvD{background:none;box-shadow:none;border:1.5px dashed currentColor;color:var(--ink2)}.src .lvD{color:var(--heroink)}
+.sdD{fill:none;stroke:var(--heromut);stroke-width:1.5;stroke-dasharray:3 3}.sdtD{fill:var(--heroink)!important}.srck .kD{border:1.5px dashed var(--heromut);box-sizing:border-box}
+
+/* 對比補正（2026-12-20）：深色版主色偏亮，上面的字用深色 */
+:root[data-mode="dark"] .lvA{color:var(--paper)}:root[data-mode="dark"] .src .lvA{color:var(--hero)}
+:root[data-mode="dark"] .sr .bar i,:root[data-mode="dark"] .sr .bar .old,:root[data-mode="dark"] .sr .bar .new{color:var(--paper)}:root[data-mode="dark"] .sr .bar .sv-low{color:var(--ink)}
+
+/* 這篇自帶的圖表樣式 */
+
+/* 12/19 以前文章的圖表補充 */
+:root{--mid-bg:color-mix(in srgb,var(--gold) 15%,var(--paper));--tw-bg:var(--mid-bg)}:root[data-mode="dark"]{--mid-bg:color-mix(in srgb,var(--gold) 26%,var(--paper));--bad-bg:color-mix(in srgb,var(--bad) 26%,var(--paper))}
+.ms .bars i{background:var(--b-net)}.ms .bars i.wait{background:var(--mid)}
+.seg.no{background:repeating-linear-gradient(45deg,var(--b-oth) 0 6px,transparent 6px 12px)}.seg.no[class*=" "]{box-shadow:inset 0 0 0 1px var(--b-oth)}.seg.oth,.seg.real{background:var(--b-oth)}.keyl i.hatch{background:repeating-linear-gradient(45deg,var(--b-oth) 0 3px,transparent 3px 6px)!important;box-shadow:inset 0 0 0 1px var(--b-oth)}
+.ptbl .hi,.ctbl .hi{color:var(--goldtx)}.ptbl .ok,.ctbl .ok{color:var(--acc)}.ptbl .bad,.ctbl .bad{color:var(--bad)}.ptbl tr.flip small{margin-left:.6em}
+.rr .nm small{display:block;font-weight:400;font-size:13.5px;color:var(--ink3)}
+.pchart .br .tr i.out{background:var(--bad)}.pr.now .pn{color:var(--goldtx)}
+ol.tl li.big.us::before{background:var(--fed);border-color:var(--fed)}ol.tl .d{word-break:keep-all;overflow-wrap:normal}
+ol.ladder,section ol.steps{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--rule)}ol.ladder li,section ol.steps li{position:relative;padding:11px 0 11px 26px;border-bottom:1px solid var(--rule);line-height:1.6;color:var(--ink2)}ol.ladder li b,section ol.steps li b{display:inline-block;min-width:9.5em;margin-right:14px;color:var(--ink)}ol.ladder li::before,section ol.steps li::before{content:"";position:absolute;left:2px;top:18px;width:11px;height:11px;border-radius:50%;box-sizing:border-box;border:1.5px solid var(--ink3)}ol.ladder li.done::before,section ol.steps li.done::before{background:var(--fed);border-color:var(--fed)}ol.ladder li.now::before,section ol.steps li.now::before{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 4px var(--mid-bg)}ol.ladder li.now b,section ol.steps li.now b{color:var(--goldtx)}
+.ruler{display:flex;margin-top:14px;font-size:14px;color:var(--ink2)}.ruler>span{border-top:2px solid var(--b-add);padding:6px 8px 0;text-align:center;min-width:0;text-wrap:balance}.ruler>span.wait{border-top-color:var(--gold)}.ms .ruler>span:not(.wait){border-top-color:var(--rule)}
+.bg-cards,.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 48px;margin-top:18px}.gloss{font-size:16px;line-height:1.8;color:var(--ink2)}.gloss>div,.bgc{border-top:1px solid var(--rule);padding-top:14px}.gloss>div>b:first-child{display:block;color:var(--ink)}.bgc h3{font-size:19px;line-height:1.6}.bgc p,.bgc li{font-size:16px;line-height:1.8;color:var(--ink2);margin-top:8px}.bgc ul,.myth ul{padding-left:1.2em;margin:0}
+.myth{margin-top:26px;background:var(--mid-bg);padding:18px 22px;font-size:16px;line-height:1.8}.myth h3{font-size:18px;color:var(--goldtx)}.myth li{margin-top:8px}
+.aside-fig sup a{color:var(--ink2)}.cc .top.row{float:none;flex-wrap:wrap;margin:0 0 8px}.card.cc .top{float:none;flex-wrap:wrap;align-items:center;margin:0 0 8px;font-size:18px;line-height:1.5}
+.rkey i.net{background:var(--b-net)}.rkey i.add{background:var(--b-add)}.rkey i.oth{background:var(--b-oth)}
+.nr .d small{display:block;font-family:var(--sans);font-weight:400;font-size:14.5px;line-height:1.6;color:var(--ink3)}
+.ctbl caption,.ptbl caption{text-align:left;font-weight:700;font-size:17px;line-height:1.6;padding:0 0 12px;color:var(--ink)}.ctbl caption.note,.ptbl caption.note{font-weight:400;font-size:15px;color:var(--ink2)}
+.ctbl td:first-child{min-width:7.6em}.ctbl td:first-child div>small{display:block}.g:empty{height:64px}.g>.g2{grid-column:text/end;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 40px;margin-top:80px}.g>.bg-cards,.g>.gloss,.g>.myth{grid-column:text/end}.g>.bg-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.chip{margin-right:.5em}.rul .r .chip{margin-right:0}.seg.ok,i[style*="var(--ok)"]{box-shadow:inset 0 0 0 1.5px var(--fed)}
+.f-prop{--c:var(--gold)}.f-alt{--c:var(--bad)}.qline{display:block;margin-top:8px;font-size:15px;line-height:1.7;color:var(--ink3)}section .kicker{font-size:14px;font-weight:700;color:var(--ink3);margin:0}
+.pr .br .tr i.c-zero{background:var(--ok)!important;min-width:4px}
+@media(max-width:820px){.ctbl caption{display:block;width:auto;padding:14px 0 4px}.ctbl td:first-child small{display:block}.ctbl td:first-child{min-width:0}.g>.g2,.g>.bg-cards{grid-template-columns:1fr}.g>.g2,.g>.bg-cards,.g>.gloss,.g>.myth{grid-column:text}ol.ladder li b,section ol.steps li b{display:block;margin-right:0}.ptbl:not(.fit) td:last-child:not(.num){min-width:15em}.bg-cards,.gloss{grid-template-columns:1fr}.ruler{font-size:13px}.ruler>span{padding-left:3px;padding-right:3px}.ruler>span:not(.s){min-width:3.6em}.ptbl td:first-child{min-width:7em}}
+.tone-mid>.h,.tone-bad>.h{padding:10px 14px}
+.fnote p{overflow-wrap:anywhere}.note .hi{color:var(--goldtx)}.note .ok{color:var(--acc)}.note .bad{color:var(--bad)}
+.fig>.plot2:first-child>.rul{border-top:0;margin-top:0;padding-top:0}.fig>.plot2:first-child>:first-child>h4:first-child,.fig>.plot2:first-child>:first-child>:first-child>h4:first-child{margin-top:0}
+.bar-pos.bar-pos.bar-pos.bar-pos.bar-pos.bar-pos{background:var(--ok);color:var(--ink)!important;box-shadow:inset 0 0 0 1.5px var(--fed)}
+.bar-neg.bar-neg.bar-neg.bar-neg.bar-neg.bar-neg{background:var(--bad)}
+</style><style>:root{--hero:#f2c14b;--hero2:#e8b231;--heroink:#16235c;--heromut:#4d4a2c;--heroline:#cf9c26;--bright:#16235c;--acc:#3552bf;--fed:#3552bf;--fedsoft:#dfe3f5;--gold:#bd7f06;--goldtx:#845600;--over:#3552bf;--under:#9fabdd;--t5:#9fabdd;--t10:#3552bf;--t15:#bd7f06;--tintA:#f4f5fb;--tintB:#fdf7e6;--srcu:#8c2a00;--srcut:#fff3d2;--onnew:#0a0f0d}</style>
 </head>
-<body>
-<div class="wrap">
-
-<header>
-  <p class="backlink"><a href="../../category.html?cat=news-analysis">← 新聞解析</a></p>
-  <p class="kicker">新聞解析｜資料截至 2026-12-06 17:10（台灣時間）</p>
-  <h1>「外資匯出逾 1 兆元」不在央行新聞稿裡：三個「出走」數字其實是三件事</h1>
-
-  <div class="hero3" role="img" aria-label="三個官方數字：外匯存底月減 67.99 億美元；金管會外陸資 11 月淨匯出 82.78 億美元；證交所外陸資 11 月台股賣超 10,873.8 億元">
-    <div class="num"><b>−67.99 億美元</b><span>存底變動｜央行 11 月底<br>總額 5,896.38 億，連 3 月減</span></div>
-    <div class="num"><b>82.78 億美元</b><span>淨匯出｜金管會 11 月<br>年初累計仍淨匯入 936.51 億</span></div>
-    <div class="num"><b>10,873.8 億元</b><span>賣超｜證交所 11 月<br>約 1 兆 873.8 億，不是匯出</span></div>
-  </div>
-
-  <ol class="steps" aria-label="事件進度：11-20 央行參考資料、11-25 至 11-30 匯價低點與賣超澄清、12-04 公布存底與外資（現在）、12-08 至 12-09 Fed 會議、12-17 央行理監事會、01-06 下次存底">
-    <li class="done"><b>參考資料</b>11-20</li>
-    <li class="done"><b>低點賣超</b>11-25～30</li>
-    <li class="now"><b>存底外資</b>12-04</li>
-    <li><b>Fed 會議</b>12-08～09</li>
-    <li><b>央行會議</b>12-17</li>
-    <li><b>下次存底</b>01-06</li>
-  </ol>
-
-  <div class="four">
-    <h2>先看結論</h2>
-    <dl>
-      <dt>之前已經知道的</dt>
-      <dd>10 月底外匯存底為 5,964.37 億美元（月減 43.08 億美元）<sup><a href="#fn4">4</a></sup>；中央銀行外匯局局長蔡烱民 11/5 曾口頭說明 10 月外資淨匯出 280 億美元創高（媒體轉述）<span class="lv lvC">C</span><sup><a href="#fn19">19</a></sup>。央行 11/20 與 11/30 也已發布書面文件，指外資賣超台股併同股利匯出是近期新台幣貶值主因，與台美利差無關。<span class="lv lvA">A</span><sup><a href="#fn2">2</a><a href="#fn3">3</a></sup></dd>
-      <dt>這次新增的</dt>
-      <dd>央行 12/4 公布 11 月底外匯存底再減 67.99 億美元至 5,896.38 億美元，連續第 3 個月減少；金管會同日公布 11 月外資及陸資淨匯出 82.78 億美元。<span class="lv lvA">A</span><sup><a href="#fn1">1</a><a href="#fn10">10</a></sup> 媒體標題中的「逾 1 兆元」，出自外匯局局長 12/4 口頭說明外資 11 月匯出（含股利、盈餘）約 350 億美元，再由媒體換算為新台幣，央行新聞稿沒有這個數字。<span class="lv lvC">C</span><sup><a href="#fn14">14</a><a href="#fn15">15</a><a href="#fn16">16</a></sup></dd>
-      <dt>還沒定的</dt>
-      <dd>350 億美元（局長口述）與 82.78 億美元（金管會新聞稿）相差約 267 億美元，官方沒有拆解差額明細 <span class="rj">研究者推算</span><sup><a href="#fn10">10</a><a href="#fn14">14</a></sup>；央行 11 月進場調節實際賣出多少美元，以及外資匯出資金的最終去向，官方均未公布。<sup><a href="#fn1">1</a></sup></dd>
-      <dt>下一個驗證點</dt>
-      <dd>美國聯準會（Fed）12/8～12/9（美東時間）利率決策、央行 12/17 理監事聯席會議與會後記者會，以及 2027-01-06 16:20 公布的 12 月底外匯存底，將檢驗匯市是否如局長口述在 12 月趨於平衡。<sup><a href="#fn1">1</a><a href="#fn5">5</a><a href="#fn13">13</a></sup></dd>
-    </dl>
-  </div>
-
-  <nav class="jump">
-    <a href="#s1">看原文寫了什麼與三組口徑 ↓</a>
-    <a href="#s2">看標題和原文差在哪 ↓</a>
-    <a href="#s3">看存底減幅與歷月對照 ↓</a>
-  </nav>
-
-  <nav class="toc">
-    <a href="#s1">原文寫了什麼</a><a href="#s2">標題與原文差在哪</a><a href="#s3">規模與時間線</a><a href="#s4">各方說法</a><a href="#s5">對台灣的影響</a><a href="#s6">接下來看什麼</a><a href="#sources">來源與核對</a>
-  </nav>
-
-  <details class="legend-pop">
-    <summary>ⓘ 來源等級說明</summary>
-    <ul>
-      <li><span class="lv lvA">A</span> 當事機關或官方正式發布的原始文件與統計數據（央行、金管會、證交所、Fed）。</li>
-      <li><span class="lv lvB">B</span> 兩個以上獨立來源查證一致。</li>
-      <li><span class="lv lvC">C</span> 單一媒體報導，或僅有媒體轉述、本文未取得官方逐字稿與原始文件的說法。</li>
-      <li><span class="lv lvU">單方說法</span> 當事人或機關對未來的預測、立場或無法以文件核對的主張。</li>
-      <li><span class="rj">研究者推算</span> 本文依官方已公布數字自行計算之差額、比率或合計。</li>
-    </ul>
-  </details>
-</header>
-
-<section id="s1">
-  <h2 class="sec">原文寫了什麼：央行新聞稿沒寫「1 兆元」，三個「出走」數字口徑不同</h2>
-  <p class="take">2026-12-04 央行發布的 11 月底外匯存底新聞稿，只列存底金額、三項變動因素與外資持有部位，沒有任何外資匯出金額。<sup><a href="#fn1">1</a></sup> 同一個 11 月，市場流傳的「逾 1 兆元」「82.78 億美元」「1 兆 873.8 億元」，分別屬於資金匯出（口述）、證券投資淨匯出（金管會）與股票買賣超（證交所），三者口徑不同，不能互相換算。<sup><a href="#fn10">10</a><a href="#fn12">12</a><a href="#fn14">14</a></sup></p>
-
-  <div class="g3">
-    <div class="card gc gok">
-      <h3>央行新聞稿寫了什麼</h3>
-      <p class="sub">12/4 正式公告（第 196 號）</p>
-      <ul>
-        <li>11 月底外匯存底 <b>5,896.38 億美元</b>，較上月底減少 <b>67.99 億美元</b>。<span class="lv lvA">A</span><sup><a href="#fn1">1</a></sup></li>
-        <li>列三項變動主要因素：投資運用收益、主要貨幣對美元匯率變動、「本行為維持外匯市場秩序進場調節」。<span class="lv lvA">A</span><sup><a href="#fn1">1</a></sup></li>
-        <li>註記外資持有國內股債（按當日市價）加新臺幣存款折計 <b>15,527 億美元</b>，約當外匯存底 <b>263%</b>。<span class="lv lvA">A</span><sup><a href="#fn1">1</a></sup></li>
-        <li>預告下一次發布時間為 <b>2027-01-06 16:20</b>。<span class="lv lvA">A</span><sup><a href="#fn1">1</a></sup></li>
-      </ul>
-    </div>
-    <div class="card gc gno">
-      <h3>央行新聞稿沒有寫什麼</h3>
-      <p class="sub">文件裡找不到這些數字</p>
-      <ul>
-        <li>沒有寫外資匯出 <b>350 億美元</b>或「逾 1 兆元」：這是外匯局局長蔡烱民 12/4 口頭說明，只有媒體轉述，官方網站沒有逐字稿。<span class="lv lvC">C</span><sup><a href="#fn14">14</a><a href="#fn15">15</a></sup></li>
-        <li>沒有寫央行進場調節<b>實際賣出多少美元</b>，也未拆解三項變動因素各占多少金額。<sup><a href="#fn1">1</a></sup></li>
-        <li>沒有說明 350 億美元與金管會 82.78 億美元的口徑差異明細。<sup><a href="#fn1">1</a><a href="#fn10">10</a></sup></li>
-        <li>沒有說明外資匯出後的資金流向哪個國家或市場。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></li>
-      </ul>
-    </div>
-    <div class="card gc g232">
-      <h3>其他官方文件寫了什麼</h3>
-      <p class="sub">金管會證期局與證交所</p>
-      <ul>
-        <li>金管會 12/4 新聞稿：11 月外資（FINI 加 FIDI，即外國機構投資人、華僑及外國自然人）累積淨匯出 <b>82.69 億美元</b>、陸資 <b>0.09 億美元</b>，合計 <b>82.78 億美元</b>；年初至 11 月底累計仍是淨匯入 <b>936.51 億美元</b>。<span class="lv lvA">A</span><sup><a href="#fn10">10</a></sup></li>
-        <li>證交所 11 月統計：外資及陸資（不含外資自營商）買進 79,630.07 億元、賣出 90,503.87 億元，買賣差額 <b>−10,873.8 億元</b>（約賣超 1 兆 873.8 億元）。<span class="lv lvA">A</span><sup><a href="#fn12">12</a></sup></li>
-        <li>央行常見問答載明：外資投資國內有價證券之資金匯出入資料，由金管會證期局每月 5 日前公布。<span class="lv lvA">A</span><sup><a href="#fn7">7</a></sup></li>
-      </ul>
-    </div>
-  </div>
-
-  <h3 class="subh">美元口徑對照：局長口述 350 億與金管會 82.78 億，差額官方未拆解</h3>
-  <div class="card band" role="img" aria-label="11 月美元口徑對照：央行外匯局局長口述外資匯出約 350 億美元（C 媒體轉述）；金管會新聞稿外陸資淨匯出 82.78 億美元（A 官方原文），兩者相差 267.22 億美元，官方未拆解差額">
-    <div class="rowlab">央行外匯局局長口述：11 月外資匯出（含股利與盈餘，媒體轉述 C）</div>
-    <div class="track"><div class="seg mid" style="width:100%"></div></div>
-    <div class="rowlab">金管會新聞稿：11 月外資＋陸資淨匯出（官方原文 A）與兩者未拆解差額</div>
-    <div class="track"><div class="seg ok" style="width:23.7%"></div><div class="seg no" style="width:76.3%"></div></div>
-    <div class="ticks"><span style="left:0">0</span><span style="left:23.7%">82.78</span><span style="left:100%">350 億美元</span></div>
-    <div class="keyl">
-      <span><i style="background:var(--mid)"></i>350 億美元（C 媒體轉述）：局長口頭說明，媒體依匯率換算為「逾 1 兆元」（鉅亨稱約逾 1.1 兆元；若乘以 11/30 收盤匯率 32.946 約 11,531 億元）<span class="rj">研究者推算</span><sup><a href="#fn9">9</a><a href="#fn14">14</a></sup></span>
-      <span><i style="background:var(--ok)"></i>82.78 億美元（A 官方原文）：金管會 11 月外資 82.69 億加陸資 0.09 億之淨匯出，占 350 億的 23.7%<sup><a href="#fn10">10</a></sup></span>
-      <span><i style="background:var(--b-oth)"></i>差額 267.22 億美元（占 76.3%）：媒體歸因於股利與盈餘匯出，但官方沒有公布拆解明細，本文不代為歸類 <span class="rj">研究者推算</span><sup><a href="#fn10">10</a><a href="#fn15">15</a></sup></span>
-    </div>
-  </div>
-  <p class="note">兩條帶子皆為美元資金流口徑，寬度依 350 億美元等比例計算（82.78÷350＝23.7%、267.22÷350＝76.3%）。<span class="rj">研究者推算</span> 外匯存底月減 67.99 億美元是央行資產負債變動，包含投資收益與匯率折算，不是資金流量，因此不放入本圖；證交所賣超 10,873.8 億元是新台幣股票成交差額，亦不與美元資金流混算。<sup><a href="#fn1">1</a><a href="#fn12">12</a></sup></p>
-
-  <h3 class="subh">11 月相關數字口徑總表</h3>
-  <div class="tbl-wrap">
-    <table class="ctbl">
-      <thead>
-        <tr>
-          <th>口徑與來源</th>
-          <th>11 月數字</th>
-          <th>性質與涵蓋範圍</th>
-          <th>等級</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><b>央行外匯局局長口述</b><br>外資單月匯出<sup><a href="#fn14">14</a><a href="#fn15">15</a><a href="#fn16">16</a></sup></td>
-          <td><b>約 350 億美元</b><br>（媒體換算逾 1 兆～1.1 兆元）</td>
-          <td>資金匯出（口述稱含股利與盈餘）；央行新聞稿無載，是淨額或毛額官方未說明</td>
-          <td><span class="lv lvC">C</span></td>
-        </tr>
-        <tr>
-          <td><b>金管會證期局新聞稿</b><br>外資及陸資淨匯出<sup><a href="#fn10">10</a></sup></td>
-          <td><b>82.78 億美元</b><br>（外資 82.69、陸資 0.09）</td>
-          <td>證券投資資金淨匯出；外陸資累積淨匯入由 10 月底 4,220.92 億降至 11 月底 4,138.14 億美元</td>
-          <td><span class="lv lvA">A</span></td>
-        </tr>
-        <tr>
-          <td><b>證交所月統計表</b><br>外資及陸資買賣差額<sup><a href="#fn12">12</a></sup></td>
-          <td><b>−10,873.8 億元</b><br>（約賣超 1 兆 873.8 億元）</td>
-          <td>股票買賣差額（不含外資自營商，含一般、零股、盤後定價、鉅額），不是資金匯出</td>
-          <td><span class="lv lvA">A</span></td>
-        </tr>
-        <tr>
-          <td><b>金管會（媒體轉述）</b><br>外陸資上市櫃單月賣超<sup><a href="#fn18">18</a></sup></td>
-          <td><b>−9,906.06 億元</b></td>
-          <td>上市加上櫃股票買賣超；金管會新聞稿原文僅列年初至 11 月底累計賣超 32,853.16 億元（上市 −31,041.55、上櫃 −1,811.61）<sup><a href="#fn10">10</a></sup></td>
-          <td><span class="lv lvC">C</span></td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <details class="oq">
-    <summary>原文：中央銀行 115 年 11 月底外匯存底新聞稿（2026-12-04），正文與註記</summary>
-    <q>115年11月底我國外匯存底金額為5,896.38億美元，較上月底減少67.99億美元。本月外匯存底變動主要因素：1. 外匯存底投資運用收益。2. 主要貨幣對美元之匯率變動。3. 本行為維持外匯市場秩序進場調節。…註：115年11月底，外資持有國內股票及債券按當日市價計算，連同其新臺幣存款餘額共折計15,527億美元，約當外匯存底263%。</q>
-  </details>
-  <details class="oq">
-    <summary>原文：中央銀行 11/30 新聞稿，第二點（四）與第四點</summary>
-    <q>（四）本年迄今（11/27），新台幣對美元匯率貶值，主要反映國際美元走強，及近期市場憂心AI產業估值偏高與未來美國資料中心相關監管可能趨嚴，致全球科技股大幅修正，外資基於全球資產配置及獲利了結而賣超台股併同股利匯出，此與台美利差無關。…四、新台幣匯率原則上由外匯市場供需決定，惟若受不規則因素（如短期資金大量進出）或季節性因素影響，致匯率過度波動或失序變動，而有不利於經濟金融穩定之虞時，本行將本於職責維持外匯市場秩序。本行致力於維持新台幣匯率之動態穩定，並無預設匯率目標或特定防守價位。</q>
-  </details>
-  <details class="oq">
-    <summary>原文：金管會證期局 115 年 11 月外資新聞稿（2026-12-04）第 2 頁，第三點（一）（二）</summary>
-    <q>三、 外資及陸資投資國內資金匯出入情況：…境外外國機構投資人、華僑及外國自然人 累積淨匯(出)入 (82.69) 934.06 陸資累積淨匯(出)入 (0.09) 2.45 合計 (82.78) 936.51…合計 4,138.14 4,220.92 (82.78)</q>
-  </details>
-  <details class="oq">
-    <summary>原文：臺灣證券交易所 115 年 11 月三大法人買賣金額統計表，外資及陸資列與附註</summary>
-    <q>"title":"115年11月01日至115年11月30日 三大法人買賣金額統計表"…["外資及陸資(不含外資自營商)","7,963,006,858,258","9,050,386,849,832","-1,087,379,991,574"]…"本統計資訊含一般、零股、盤後定價、鉅額，不含拍賣、標購。"</q>
-  </details>
-  <details class="oq">
-    <summary>原文：中央銀行常見問答（外匯管理），如何查詢外資匯出入資料</summary>
-    <q>外資投資國內有價證券主管機關為金融監督管理委員會，有關外資來臺證券投資之資金匯出、匯入資料，可於金融監督管理委員會證券期貨局網站「公告資訊」項下，每月5日前公布之「外資新聞稿」查詢。</q>
-  </details>
-
-  <details class="gloss-pop">
-    <summary>名詞速查（本文用到的七個財經術語）</summary>
-    <dl>
-      <dt>外匯存底</dt>
-      <dd>央行持有的外幣資產（如美元債券、外幣存款等），用於維持匯市秩序與對外支付；其每月金額會受投資收益、非美貨幣兌美元匯率換算，以及央行買賣外匯影響。<sup><a href="#fn1">1</a></sup></dd>
-      <dt>進場調節</dt>
-      <dd>匯率出現短期過度波動或失序之虞時，央行進場買賣外匯；在新台幣急貶、外資大額買美元時，央行賣出美元、買入新台幣以提供美元流動性，會使外匯存底減少。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></dd>
-      <dt>淨匯出與匯出</dt>
-      <dd>「匯出」指資金由國內換成外幣匯往海外；「淨匯出」則是匯出金額扣除同期間匯入金額後的淨差額。金管會公布的是外資與陸資證券投資本金之累積淨匯（出）入。<sup><a href="#fn10">10</a></sup></dd>
-      <dt>賣超</dt>
-      <dd>股市中賣出股票總金額大於買進總金額的差額（以新台幣計）。外資賣超台股後，資金可能留在新台幣帳戶觀望，也可能換成美元匯出，因此賣超不等於匯出。<sup><a href="#fn12">12</a></sup></dd>
-      <dt>FINI／FIDI</dt>
-      <dd>金管會對外資的分類：FINI 指外國機構投資人（Foreign Institutional Investors），FIDI 指華僑及外國自然人（Foreign Individual Investors）。<sup><a href="#fn10">10</a></sup></dd>
-      <dt>金融性交易</dt>
-      <dd>股票、債券投資與短期資金跨國移動等金融帳交易，相對於進出口貨物的商品貿易交易；央行指出金融自由化後，金融性交易已是主導匯率升貶的核心因素。<sup><a href="#fn2">2</a></sup></dd>
-      <dt>重貼現率</dt>
-      <dd>台灣央行的主要政策利率（目前為年息 2%），代表銀行拿合格票據向央行融通資金的利率水準，用來引導市場利率方向。<sup><a href="#fn6">6</a></sup></dd>
-    </dl>
-  </details>
-</section>
-
-<section id="s2">
-  <h2 class="sec">標題與原文差在哪：七個最容易混淆的說法</h2>
-  <p class="take">12/4 各家報導引述的核心數字多半來自記者會或官方公告，但標題常把口頭說明與正式新聞稿、美元與新台幣、股票賣超與資金匯出壓成同一句話，也出現兩家媒體對同一句口述記載不一致的情形。<sup><a href="#fn1">1</a><a href="#fn14">14</a><a href="#fn17">17</a></sup></p>
-
-  <div class="vs">
-    <div class="vr">
-      <div class="h">「外資匯出逾兆元創紀錄」<small>自由時報／Yahoo 標題<sup><a href="#fn16">16</a></sup></small></div>
-      <div class="o"><small>原文與口徑</small>央行 12/4 新聞稿沒有任何外資匯出金額。該篇內文寫的是局長口述「單月淨匯出約 350 億美元（換算台幣逾兆元）」，另分開寫「單月賣超台股約 1 兆元」；標題的「兆元」是美元換算。金管會正式公告的 11 月外陸資淨匯出是 82.78 億美元（媒體換算約 2,727 億元）。<span class="lv lvA">A</span><span class="lv lvC">C</span><sup><a href="#fn1">1</a><a href="#fn10">10</a><a href="#fn16">16</a><a href="#fn18">18</a></sup></div>
-    </div>
-    <div class="vr">
-      <div class="h">「央行：11 月外資匯出超過 1 兆元史上最多」<small>鉅亨網標題<sup><a href="#fn14">14</a></sup></small></div>
-      <div class="o"><small>原文與口徑</small>同上，鉅亨內文為 350 億美元（約新台幣逾 1.1 兆元）。「央行：…」出自外匯局局長口頭說明，並非央行新聞稿內容；「史上最多」在央行書面文件裡找不到，來自局長口述「創單月新高」。<span class="lv lvC">C</span><sup><a href="#fn1">1</a><a href="#fn14">14</a></sup></div>
-    </div>
-    <div class="vr">
-      <div class="h">「外資 11 月賣超 1 兆 873 億」<small>11/30～12/1 媒體常見標題</small></div>
-      <div class="o"><small>原文與口徑</small>證交所月統計外資及陸資（不含外資自營商）買賣差額確為 −1,087,379,991,574 元，數字無誤。但這是「賣超」（含一般、零股、盤後定價、鉅額之股票買賣差額），不是匯出；金管會口徑（上市＋上櫃）另有媒體轉述的單月賣超 9,906.06 億元（新聞稿 PDF 僅列年初累計 −32,853.16 億元）。<span class="lv lvA">A</span><span class="lv lvC">C</span><sup><a href="#fn10">10</a><a href="#fn12">12</a><a href="#fn18">18</a></sup></div>
-    </div>
-    <div class="vr">
-      <div class="h">「外匯存底降至逾 1 年半低」／「去年 5 月以來最低」<small>鉅亨網 vs. 中央社<sup><a href="#fn14">14</a><a href="#fn15">15</a></sup></small></div>
-      <div class="o"><small>原文核對</small>查央行歷月新聞稿月底序列：2025-04 月底為 5,828.32 億美元、2025-05 月底為 5,929.48 億美元、2026-11 月底為 5,896.38 億美元。鉅亨寫「2025 年 4 月以來新低」（距今 19 個月）與月底序列相符；中央社寫「去年 5 月以來最低」與月底數字不符（去年 5 月底高於今年 11 月底）。<span class="lv lvA">A</span><sup><a href="#fn1">1</a><a href="#fn4">4</a></sup></div>
-    </div>
-    <div class="vr">
-      <div class="h">「央行拋匯穩市、存底大減 67.99 億美元」<small>多家媒體常見寫法<sup><a href="#fn16">16</a></sup></small></div>
-      <div class="o"><small>原文核對</small>減少 67.99 億美元的數字正確。但央行新聞稿只寫固定用語，沒有寫「拋匯」，也沒有公布賣出多少美元；「賣匯調節是存底下降最主要原因」來自局長口頭說明。<br><q>本行為維持外匯市場秩序進場調節。</q><span class="lv lvA">A</span><span class="lv lvC">C</span><sup><a href="#fn1">1</a><a href="#fn14">14</a></sup></div>
-    </div>
-    <div class="vr">
-      <div class="h">「Fed 明年升息 1 碼」vs.「1–2 碼」<small>VOCO 與鉅亨網對局長口述的不同寫法<sup><a href="#fn14">14</a><a href="#fn17">17</a></sup></small></div>
-      <div class="o"><small>原文核對</small>VOCO 轉述局長稱「Fed 12 月升息已成定局，明年可能還有至少 1 碼空間」；鉅亨則寫「明年可能還有 1–2 碼」。兩家媒體版本不一致；Fed 官方 10/28 決議為維持 3.75%～4.00% 不變（2 位委員主張升 1/4 個百分點），12/8～12/9 才開會，央行書面文件裡沒有任何升息預期說法。<span class="lv lvA">A</span><span class="lv lvC">C</span><sup><a href="#fn13">13</a><a href="#fn14">14</a><a href="#fn17">17</a></sup></div>
-    </div>
-    <div class="vr">
-      <div class="h">「11 月新台幣貶值 0.94%」<small>世界日報、自由時報轉述局長說法<sup><a href="#fn16">16</a><a href="#fn17">17</a></sup></small></div>
-      <div class="o"><small>原文核對</small>依央行轉載台北外匯經紀公司銀行間收盤匯率，10/30 收 32.478、11/30 收 32.946，貶值 0.468 元（4.68 角），貶幅約 <b>1.42%</b>（0.468÷32.946）<span class="rj">研究者推算</span>。0.94% 與收盤匯率算出的 1.42% 對不上，央行口述所用基準日或計算口徑本次未查到。<span class="lv lvA">A</span><span class="lv lvC">C</span><sup><a href="#fn9">9</a><a href="#fn17">17</a></sup></div>
-    </div>
-  </div>
-</section>
-
-<section id="s3">
-  <h2 class="sec">規模與時間線：存底單月減幅排今年第三，但連減 3 個月創 19 個月低</h2>
-  <p class="take">把 11 月放進一整年的官方序列來看：外匯存底減少 67.99 億美元只占上月底存底的 1.14%，小於今年 3 月與 6 月，重點在於連續 3 個月減少（合計 122.66 億美元，約 2.04%）。<sup><a href="#fn1">1</a><a href="#fn4">4</a></sup> 證交所賣超金額則在 10、11 月連續接近或超過 1 兆元，新台幣收盤匯率在 11/25 一度觸及 33.126 元。<sup><a href="#fn9">9</a><a href="#fn12">12</a></sup></p>
-
-  <h3 class="subh">近 13 個月外匯存底月增減：11 月減幅小於今年 3 月與 6 月</h3>
-  <div class="card rates" role="img" aria-label="2025年11月至2026年11月外匯存底月增減（億美元）：2025-11 減4.06、2025-12 增27.62、2026-01 增19.04、2026-02 增10.30、2026-03 減86.01、2026-04 增56.02、2026-05 增25.86、2026-06 減79.22、2026-07 減28.81、2026-08 增76.33、2026-09 減11.59、2026-10 減43.08、2026-11 減67.99">
-    <div class="rr"><div class="nm">2025-11</div><div class="tr"><i class="bar-neg" style="width:4.7%"></i></div><div class="v"><b>−4.06</b><small>存底 5,997.91 億</small></div></div>
-    <div class="rr"><div class="nm">2025-12</div><div class="tr"><i class="bar-pos" style="width:32.1%"></i></div><div class="v"><b>+27.62</b><small>存底 6,025.53 億</small></div></div>
-    <div class="rr"><div class="nm">2026-01</div><div class="tr"><i class="bar-pos" style="width:22.1%"></i></div><div class="v"><b>+19.04</b><small>存底 6,044.57 億</small></div></div>
-    <div class="rr"><div class="nm">2026-02</div><div class="tr"><i class="bar-pos" style="width:12.0%"></i></div><div class="v"><b>+10.30</b><small>存底 6,054.87 億</small></div></div>
-    <div class="rr"><div class="nm">2026-03</div><div class="tr"><i class="bar-neg" style="width:100%"></i></div><div class="v"><b>−86.01</b><small>今年最大月減</small></div></div>
-    <div class="rr"><div class="nm">2026-04</div><div class="tr"><i class="bar-pos" style="width:65.1%"></i></div><div class="v"><b>+56.02</b><small>存底 6,024.88 億</small></div></div>
-    <div class="rr"><div class="nm">2026-05</div><div class="tr"><i class="bar-pos" style="width:30.1%"></i></div><div class="v"><b>+25.86</b><small>唯一未列進場調節</small></div></div>
-    <div class="rr"><div class="nm">2026-06</div><div class="tr"><i class="bar-neg" style="width:92.1%"></i></div><div class="v"><b>−79.22</b><small>今年第二大月減</small></div></div>
-    <div class="rr"><div class="nm">2026-07</div><div class="tr"><i class="bar-neg" style="width:33.5%"></i></div><div class="v"><b>−28.81</b><small>存底 5,942.71 億</small></div></div>
-    <div class="rr"><div class="nm">2026-08</div><div class="tr"><i class="bar-pos" style="width:88.7%"></i></div><div class="v"><b>+76.33</b><small>存底 6,019.04 億</small></div></div>
-    <div class="rr"><div class="nm">2026-09</div><div class="tr"><i class="bar-neg" style="width:13.5%"></i></div><div class="v"><b>−11.59</b><small>連 3 月減第 1 月</small></div></div>
-    <div class="rr"><div class="nm">2026-10</div><div class="tr"><i class="bar-neg" style="width:50.1%"></i></div><div class="v"><b>−43.08</b><small>連 3 月減第 2 月</small></div></div>
-    <div class="rr tw"><div class="nm">2026-11</div><div class="tr"><i class="bar-neg" style="width:79.0%"></i></div><div class="v"><b>−67.99</b><small>19 個月低 5,896.38 億</small></div></div>
-    <div class="rkey">
-      <span><i style="background:var(--ok)"></i>月增（億美元，官方原文 A）</span>
-      <span><i style="background:var(--bad)"></i>月減（億美元，官方原文 A）</span>
-    </div>
-  </div>
-  <p class="note">資料來源：央行歷月外匯存底新聞稿（A）；寬度＝|月增減|÷86.01×100%。2026 年 1～11 月新聞稿中，僅 5 月未列「進場調節」，其餘 10 個月均列為固定用語。今年初（2025-12 底 6,025.53 億）至 11 月底累計減少 129.15 億美元。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a><a href="#fn4">4</a></sup></p>
-
-  <h3 class="subh">和存底總規模比有多大？每 100 格中，11 月少了 1.14 格</h3>
-  <div class="card units" role="img" aria-label="單位圖，1格代表1%：外匯存底總規模為100格；9至11月連3個月合計減少占8月底存底2.04%（約2格）；3月單月減1.42%（約1.4格）；6月減1.31%（約1.3格）；11月減1.14%（約1.1格）">
-    <div class="urow"><div class="nm">外匯存底總規模<small>100%｜100 格｜對照基準</small></div><div class="cells" data-n="100"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="hatch" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="var(--rule)"/><line x1="0" y1="0" x2="0" y2="7" stroke="var(--ink3)" stroke-width="2"/></pattern></defs></svg>
+<header class="hero">
+<div class="site"><a class="brand" href="../../index.html">charles16888</a><nav aria-label="網站"><a href="../../category.html?cat=sectors">族群</a><a href="../../category.html?cat=taiex">大盤</a><a href="../../category.html?cat=calendar">行事曆</a><a href="../../category.html?cat=txo">選擇權</a><a href="../../category.html?cat=chips">籌碼</a><a href="../../category.html?cat=stocks">個股</a><a href="../../category.html?cat=research">研報統計</a><a href="../../category.html?cat=us-watch">美股觀察</a><a href="../../category.html?cat=ai-research">AI 研析</a><a href="../../category.html?cat=news-analysis" aria-current=page>新聞解析</a></nav></div>
+<div class="hero-in"><div class="hero-t"><p class="kick">新<span class="nb">聞解析</span></p>
+<h1><span class="h1a long">「外資<wbr>匯出<wbr>逾 1 兆元」<wbr>不在<wbr>央行<wbr>新聞稿裡</span><span class="h1b">三個<wbr>「出走」<wbr>數字<wbr>其實<wbr>是<wbr>三件事</span></h1><p class="asof">資料截至 2026-⁠12-⁠06 17:10（台<span class="nb">灣時間）</span></p></div>
+<div class="hero-v"><svg viewBox="0 0 600 400" role="img" aria-label="11 月底外匯存底 5,896.38 億美元" preserveAspectRatio="xMidYMid slice"><rect width="600" height="400" fill="#f2c14b"/><text x="40" y="78" style="font-size:38px;font-weight:500;fill:#16235c">11 月底外匯存底</text><text x="34" y="250" style="font-weight:700;fill:#16235c"><tspan style="font-size:108px">5,896.38</tspan></text><text x="40" y="334" style="font-size:58px;font-weight:700;fill:#16235c">億美元</text></svg></div></div><div class="prog-w"><ol class="prog" aria-label="事件進度：11-20 央行參考資料、11-25 至 11-30 匯價低點與賣超澄清、12-04 公布存底與外資（現在）、12-08 至 12-09 Fed 會議、12-17 央行理監事會、01-06 下次存底"><li class="done"><b>參考資料</b><span class="pd">11-⁠20</span></li><li class="done"><b>低點賣超</b><span class="pd">11-⁠25⁠～⁠30</span></li><li class="now"><b>存底外資</b><span class="pd">12-⁠04</span></li><li class="next"><b>Fed 會議</b><span class="pd">12-⁠08⁠～⁠09</span></li><li class="next"><b>央行會議</b><span class="pd">12-⁠17</span></li><li class="next"><b>下次存底</b><span class="pd">01-⁠06</span></li></ol></div></header>
+<div class="g"><div class="keys full" role="group" aria-label="三個官方數字：外匯存底月減 67.99 億美元；金管會外陸資 11 月淨匯出 82.78 億美元；證交所外陸資 11 月台股賣超 10,873.8 億元"><div><b>−67.99<small><span class="nb">億美元</span></small></b><span>存底變動⁠｜央行 11 月底<br/>總額 5,896.38 億，連 3 月減</span></div><div><b>82.78<small><span class="nb">億美元</span></small></b><span>淨匯出⁠｜金管會 11 月<br/>年初累計仍淨匯入 936.51 億</span></div><div><b>10,873.8<small><span class="nb">億元</span></small></b><span>賣超⁠｜證交所 11 月<br/>約 1 兆 873.8 億，不是匯出</span></div></div></div>
+<div class="g concl-w"><div class="full concl-r"></div><h2 class="lab clh">先看結論</h2><div class="w clb"><dl class="know"><div><dt>之前已經知道的</dt><dd>10 月底外匯存底為 5,964.37 億美元（月減 <span class="nb">43.08 億美元）<sup><a href="#fn4">4</a></sup></span>；中央銀行外匯局局長蔡烱民 11/5 曾口頭說明 10 月外資淨匯出 280 億美元創高（媒<span class="nb">體轉述）<span class="lv lvC">C</span><sup><a href="#fn19">19</a></sup>。</span>央行 11/20 與 11/30 也已發布書面文件，指外資賣超台股併同股利匯出是近期新台幣貶值主因，與台美利<span class="nb">差無關。<span class="lv lvA">A</span><sup><a href="#fn2">2</a><a href="#fn3">3</a></sup></span></dd></div><div><dt>這次新增的</dt><dd>央行 12/4 公布 11 月底外匯存底再減 67.99 億美元至 5,896.38 億美元，連續第 3 個月減少；金管會同日公布 11 月外資及陸資淨匯出 <span class="nb">82.78 億美元。<span class="lv lvA">A</span><sup><a href="#fn1">1</a><a href="#fn10">10</a></sup></span> 媒體標題中的「逾 1 兆元」，出自外匯局局長 12/4 口頭說明外資 11 月匯出（含股利、盈餘）約 350 億美元，再由媒體換算為新台幣，央行新聞稿沒有這<span class="nb">個數字。<span class="lv lvC">C</span><sup><a href="#fn14">14</a><a href="#fn15">15</a><a href="#fn16">16</a></sup></span></dd></div><div><dt>還沒定的</dt><dd>350 億美元（局長口述）與 82.78 億美元（金管會新聞稿）相差約 267 億美元，官方沒有拆解差<span class="nb">額明細 <span class="rj">研究者推算</span><sup><a href="#fn10">10</a><a href="#fn14">14</a></sup>；</span>央行 11 月進場調節實際賣出多少美元，以及外資匯出資金的最終去向，官方<span class="nb">均未公布。<sup><a href="#fn1">1</a></sup></span></dd></div><div><dt>下一個驗證點</dt><dd>美國聯準會（Fed）12/8⁠～⁠12/9（美東時間）利率決策、央行 12/17 理監事聯席會議與會後記者會，以及 2027-⁠01-⁠06 16:20 公布的 12 月底外匯存底，將檢驗匯市是否如局長口述在 12 月<span class="nb">趨於平衡。<sup><a href="#fn1">1</a><a href="#fn5">5</a><a href="#fn13">13</a></sup></span></dd></div></dl><nav class="jump">
+<a href="#s1">看原文寫了什麼與三組口徑 ↓</a>
+<a href="#s2">看標題和原文差在哪 ↓</a>
+<a href="#s3">看存底減幅與歷月對照 ↓</a>
+</nav><details class="pop">
+<summary>來源等級說明</summary>
+<ul>
+<li><span class="lv lvA">A</span> 當事機關或官方正式發布的原始文件與統計數據（央行、金管會、證交所、Fed）。</li>
+<li><span class="lv lvB">B</span> 兩個以上獨立來源查證一致。</li>
+<li><span class="lv lvC">C</span> 單一媒體報導，或僅有媒體轉述、本文未取得官方逐字稿與原始文件的說法。</li>
+<li><span class="lv lvU">單方說法</span> 當事人或機關對未來的預測、立場或無法以文件核對的主張。</li>
+<li><span class="rj">研究者推算</span> 本文依官方已公布數字自行計算之差額、比率或合計。</li>
+</ul>
+</details></div></div>
+<main><div class="rail"><nav class="toc" aria-label="這篇的章節"><a href="#s1"><i>1</i><span>原文寫了什麼</span></a><a href="#s2"><i>2</i><span>標題與原文差在哪</span></a><a href="#s3"><i>3</i><span>規模與時間線</span></a><a href="#s4"><i>4</i><span>各方說法</span></a><a href="#s5"><i>5</i><span>對台灣的影響</span></a><a href="#s6"><i>6</i><span>接下來看什麼</span></a><a href="#sources"><i>·</i><span>來源與核對</span></a></nav></div><section id="s1" class=""><div class="g"><h2 class="sec"><span class="k"><i>1</i>原文寫了什麼</span><span class="c"><span class="ph">央行<wbr>新聞稿<wbr>沒寫<wbr>「1 兆元」，</span><span class="ph">三個<wbr>「出走」<wbr>數字<wbr>口徑<wbr>不同</span></span></h2><p class="take">2026-⁠12-⁠04 央行發布的 11 月底外匯存底新聞稿，只列存底金額、三項變動因素與外資持有部位，沒有任何外資<span class="nb">匯出金額。<sup><a href="#fn1">1</a></sup></span> 同一個 11 月，市場流傳的「逾 1 兆元」「82.78 億美元」「1 兆 873.8 億元」，分別屬於資金匯出（口述）、證券投資淨匯出（金管會）與股票買賣超（證交所），三者口徑不同，不能<span class="nb">互相換算。<sup><a href="#fn10">10</a><a href="#fn12">12</a><a href="#fn14">14</a></sup></span></p><div class="g3 w">
+<div class="card gc gok">
+<h3>央行<wbr/>新聞稿寫了<wbr/>什麼</h3>
+<p class="sub">12/4 正式公告（第 196 號）</p>
+<ul>
+<li>11 月底外匯存底 <b>5,896.38 億美元</b>，較上月底減少 <b>67.99 億美元</b>。<span class="nb"><span class="lv lvA">A</span><sup><a href="#fn1">1</a></sup></span></li>
+<li>列三項變動主要因素：投資運用收益、主要貨幣對美元匯率變動、「本行為維持外匯市場秩序進<span class="nb">場調節」。<span class="lv lvA">A</span><sup><a href="#fn1">1</a></sup></span></li>
+<li>註記外資持有國內股債（按當日市價）加新臺幣存款折計 <b>15,527 億美元</b>，約當外匯存底 <b>263%</b>。<span class="nb"><span class="lv lvA">A</span><sup><a href="#fn1">1</a></sup></span></li>
+<li>預告下一次發布時間為 <b>2027-⁠01-⁠06 16:20</b>。<span class="nb"><span class="lv lvA">A</span><sup><a href="#fn1">1</a></sup></span></li>
+</ul>
+</div>
+<div class="card gc gno">
+<h3>央行<wbr/>新聞稿<wbr/>沒有<wbr/>寫<wbr/>什麼</h3>
+<p class="sub">文件裡找不到這<span class="nb">些數字</span></p>
+<ul>
+<li>沒有寫外資匯出 <b>350 億美元</b>或「逾 1 兆元」：這是外匯局局長蔡烱民 12/4 口頭說明，只有媒體轉述，官方網站沒有<span class="nb">逐字稿。<span class="lv lvC">C</span><sup><a href="#fn14">14</a><a href="#fn15">15</a></sup></span></li>
+<li>沒有寫央行進場調節<b>實際賣出多少美元</b>，也未拆解三項變動因素各占<span class="nb">多少金額。<sup><a href="#fn1">1</a></sup></span></li>
+<li>沒有說明 350 億美元與金管會 82.78 億美元的口徑<span class="nb">差異明細。<sup><a href="#fn1">1</a><a href="#fn10">10</a></sup></span></li>
+<li>沒有說明外資匯出後的資金流向哪個國<span class="nb">家或市場。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></span></li>
+</ul>
+</div>
+<div class="card gc g232">
+<h3>其他<wbr/>官方<wbr/>文件寫了<wbr/>什麼</h3>
+<p class="sub">金管會證期局與<span class="nb">證交所</span></p>
+<ul>
+<li>金管會 12/4 新聞稿：11 月外資（FINI 加 FIDI，即外國機構投資人、華僑及外國自然人）累積淨匯出 <b>82.69 億美元</b>、陸資 <b>0.09 億美元</b>，合計 <b>82.78 億美元</b>；年初至 11 月底累計仍是淨匯入 <b>936.51 億美元</b>。<span class="nb"><span class="lv lvA">A</span><sup><a href="#fn10">10</a></sup></span></li>
+<li>證交所 11 月統計：外資及陸資（不含外資自營商）買進 79,630.07 億元、賣出 90,503.87 億元，買賣差額 <b>−10,873.8 億元</b>（約賣超 1 兆 <span class="nb">873.8 億元）。<span class="lv lvA">A</span><sup><a href="#fn12">12</a></sup></span></li>
+<li>央行常見問答載明：外資投資國內有價證券之資金匯出入資料，由金管會證期局每月 5 日<span class="nb">前公布。<span class="lv lvA">A</span><sup><a href="#fn7">7</a></sup></span></li>
+</ul>
+</div>
+</div><figure class="fig w"><figcaption><h3 class="ft"><span class="ph">美元<wbr>口徑<wbr>對照：</span><span class="ph">局長<wbr>口述 350 億與金管會 82.78 億，</span><span class="ph">差額<wbr>官方<wbr>未拆解</span></h3></figcaption><div class="plot2"><div aria-label="11 月美元口徑對照：央行外匯局局長口述外資匯出約 350 億美元（C 媒體轉述）；金管會新聞稿外陸資淨匯出 82.78 億美元（A 官方原文），兩者相差 267.22 億美元，官方未拆解差額" class="card band" role="img">
+<div class="rowlab">央行<wbr/>外匯局<wbr/>局長<wbr/>口述：<wbr/>11 月<wbr/>外資<wbr/>匯出<wbr/>（含<wbr/>股利<wbr/>與盈餘，<wbr/>媒體<wbr/>轉述 C）</div>
+<div class="track"><div class="seg mid" style="width:100%"></div></div>
+<div class="rowlab">金管會<wbr/>新聞稿：<wbr/>11 月<wbr/>外資<wbr/>＋<wbr/>陸<wbr/>資<wbr/>淨<wbr/>匯出<wbr/>（官方<wbr/>原文 A）<wbr/>與兩者<wbr/>未拆解<wbr/>差額</div>
+<div class="track"><div class="seg ok" style="width:23.7%"></div><div class="seg no" style="width:76.3%"></div></div>
+<div class="ticks"><span style="left:0">0</span><span style="left:23.7%">82.78</span><span style="left:100%">350 億美元</span></div>
+<div class="keyl">
+<span><i style="background:var(--mid)"></i>350 億美元（C 媒體轉述）：局長口頭說明，媒體依匯率換算為「逾 1 兆元」（鉅亨稱約逾 1.1 兆元；若乘以 11/30 收盤匯率 32.946 約 <span class="nb">11,531 億元）<span class="rj">研究者推算</span><sup><a href="#fn9">9</a><a href="#fn14">14</a></sup></span></span>
+<span><i style="background:var(--ok);color:var(--ink)"></i>82.78 億美元（A 官方原文）：金管會 11 月外資 82.69 億加陸資 0.09 億之淨匯出，占 350 億的 <span class="nb">23.7%<sup><a href="#fn10">10</a></sup></span></span>
+<span><i style="background:var(--b-oth);color:var(--ink)"></i>差額 267.22 億美元（占 76.3%）：媒體歸因於股利與盈餘匯出，但官方沒有公布拆解明細，本文不代<span class="nb">為歸類 <span class="rj">研究者推算</span><sup><a href="#fn10">10</a><a href="#fn15">15</a></sup></span></span>
+</div>
+</div></div><div class="ff"><div class="fnote"><p>兩條帶子皆為美元資金流口徑，寬度依 350 億美元等比例計算（82.78÷350＝23.7%、267.22÷350＝76.3%）。<span class="rj">研究者推算</span> 外匯存底月減 67.99 億美元是央行資產負債變動，包含投資收益與匯率折算，不是資金流量，因此不放入本圖；證交所賣超 10,873.8 億元是新台幣股票成交差額，亦不與美元資<span class="nb">金流混算。<sup><a href="#fn1">1</a><a href="#fn12">12</a></sup></span></p></div></div></figure><h3 class="subh">11 月<wbr>相關<wbr>數字<wbr>口徑<wbr>總表</h3><div class="tbl-wrap w">
+<table class="ctbl cw"><colgroup><col style="width:22.1%"/><col style="width:24.9%"/><col style="width:47.0%"/><col style="width:6.1%"/></colgroup>
+<thead>
+<tr>
+<th>口徑與來源</th>
+<th>11 月數字</th>
+<th>性質與涵蓋範圍</th>
+<th>等級</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div><b>央行外匯局局長口述</b><br/>外<span class="nb">資單月匯出<sup><a href="#fn14">14</a><a href="#fn15">15</a><a href="#fn16">16</a></sup></span></div></td>
+<td data-l="11 月​數字"><div><b>約 350 億美元</b><br/>（媒體換算逾 1 兆～<span class="nb">1.1 兆元）</span></div></td>
+<td data-l="性質​與涵蓋​範圍"><div>資金匯出（口述稱含股利與盈餘）；央行新聞稿無載，是淨額或毛額官方<span class="nb">未說明</span></div></td>
+<td class="lvc" data-l="等級"><div><span class="lv lvC">C</span></div></td>
+</tr>
+<tr>
+<td><div><b>金管會證期局新聞稿</b><br/>外資及<span class="nb">陸資淨匯出<sup><a href="#fn10">10</a></sup></span></div></td>
+<td data-l="11 月​數字"><div><b>82.78 億美元</b><br/>（外資 82.69、陸資 0.09）</div></td>
+<td data-l="性質​與涵蓋​範圍"><div>證券投資資金淨匯出；外陸資累積淨匯入由 10 月底 4,220.92 億降至 11 月底 <span class="nb">4,138.14 億美元</span></div></td>
+<td class="lvc" data-l="等級"><div><span class="lv lvA">A</span></div></td>
+</tr>
+<tr>
+<td><div><b>證交所月統計表</b><br/>外資及陸<span class="nb">資買賣差額<sup><a href="#fn12">12</a></sup></span></div></td>
+<td data-l="11 月​數字"><div><b>−10,873.8 億元</b><br/>（約賣超 1 兆 <span class="nb">873.8 億元）</span></div></td>
+<td data-l="性質​與涵蓋​範圍"><div>股票買賣差額（不含外資自營商，含一般、零股、盤後定價、鉅額），不是資<span class="nb">金匯出</span></div></td>
+<td class="lvc" data-l="等級"><div><span class="lv lvA">A</span></div></td>
+</tr>
+<tr>
+<td><div><b>金管會（媒體轉述）</b><br/>外陸資上市<span class="nb">櫃單月賣超<sup><a href="#fn18">18</a></sup></span></div></td>
+<td data-l="11 月​數字"><div><b>−9,906.06 億元</b></div></td>
+<td data-l="性質​與涵蓋​範圍"><div>上市加上櫃股票買賣超；金管會新聞稿原文僅列年初至 11 月底累計賣超 32,853.16 億元（上市 −31,041.55、上櫃 −<span class="nb">1,811.61）<sup><a href="#fn10">10</a></sup></span></div></td>
+<td class="lvc" data-l="等級"><div><span class="lv lvC">C</span></div></td>
+</tr>
+</tbody>
+</table>
+</div><div class="oqs"><details class="oq"><summary><span><b>原文</b>中央銀行 115 年 11 月底<wbr>外匯存底<wbr>新聞稿<wbr>（2026-⁠12-⁠04），<wbr>正文<wbr>與註記</span></summary><q>115⁠年11⁠月底我國外匯存底金額為5,896.38⁠億美元，較上月底減少67.99⁠億美元。本月外匯存底變動主要因素：1. 外匯存底投資運用收益。2. 主要貨幣對美元之匯率變動。3. 本行為維持外匯市場秩序進場調節。…註：115⁠年11⁠月底，外資持有國內股票及債券按當日市價計算，連同其新臺幣存款餘額共折計15,527⁠億美元，約當外匯存底263%。</q></details><details class="oq"><summary><span><b>原文</b>中央銀行 11/30 新聞稿，<wbr>第二點<wbr>（四）<wbr>與第四點</span></summary><q>（四）本年迄今（11/27），新台幣對美元匯率貶值，主要反映國際美元走強，及近期市場憂心AI產業估值偏高與未來美國資料中心相關監管可能趨嚴，致全球科技股大幅修正，外資基於全球資產配置及獲利了結而賣超台股併同股利匯出，此與台美利差無關。…四、新台幣匯率原則上由外匯市場供需決定，惟若受不規則因素（如短期資金大量進出）或季節性因素影響，致匯率過度波動或失序變動，而有不利於經濟金融穩定之虞時，本行將本於職責維持外匯市場秩序。本行致力於維持新台幣匯率之動態穩定，並無預設匯率目標或特定防守價位。</q></details><details class="oq"><summary><span><b>原文</b>金管會<wbr>證<wbr>期<wbr>局 115 年 11 月<wbr>外資<wbr>新聞稿<wbr>（2026-⁠12-⁠04）<wbr>第 2 頁，<wbr>第三點<wbr>（一）<wbr>（二）</span></summary><q>三、 外資及陸資投資國內資金匯出入情況：…境外外國機構投資人、華僑及外國自然人 累積淨匯(出)入 (82.69) 934.06 陸資累積淨匯(出)入 (0.09) 2.45 合計 (82.78) 936.51…合計 4,138.14 4,220.92 (82.78)</q></details><details class="oq"><summary><span><b>原文</b>臺灣<wbr>證券<wbr>交易所 115 年 11 月<wbr>三<wbr>大<wbr>法人<wbr>買賣<wbr>金額<wbr>統計表，<wbr>外資<wbr>及<wbr>陸<wbr>資<wbr>列<wbr>與附註</span></summary><q>"title":"115⁠年11⁠月01⁠日至115⁠年11⁠月30⁠日 三大法人買賣金額統計表"…["外資及陸資(不含外資自營商)","7,963,006,858,258","9,050,386,849,832","-1,087,379,991,574"]…"本統計資訊含一般、零股、盤後定價、鉅額，不含拍賣、標購。"</q></details><details class="oq"><summary><span><b>原文</b>中央銀行<wbr>常見<wbr>問答<wbr>（外匯<wbr>管理），<wbr>如何<wbr>查詢<wbr>外資<wbr>匯<wbr>出入<wbr>資料</span></summary><q>外資投資國內有價證券主管機關為金融監督管理委員會，有關外資來臺證券投資之資金匯出、匯入資料，可於金融監督管理委員會證券期貨局網站「公告資訊」項下，每月5⁠日前公布之「外資新聞稿」查詢。</q></details></div><details class="gloss-pop w"><summary><span>名詞速查（本文用到的七個財經術語）<small>7 個</small></span></summary><dl><div><dt>外匯存底</dt><dd>央行持有的外幣資產（如美元債券、外幣存款等），用於維持匯市秩序與對外支付；其每月金額會受投資收益、非美貨幣兌美元匯率換算，以及央行買賣<span class="nb">外匯影響。<sup><a href="#fn1">1</a></sup></span></dd></div><div><dt>進場調節</dt><dd>匯率出現短期過度波動或失序之虞時，央行進場買賣外匯；在新台幣急貶、外資大額買美元時，央行賣出美元、買入新台幣以提供美元流動性，會使外匯<span class="nb">存底減少。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></span></dd></div><div><dt>淨匯出與匯出</dt><dd>「匯出」指資金由國內換成外幣匯往海外；「淨匯出」則是匯出金額扣除同期間匯入金額後的淨差額。金管會公布的是外資與陸資證券投資本金之累積淨匯（出）<span class="nb">入。<sup><a href="#fn10">10</a></sup></span></dd></div><div><dt>賣超</dt><dd>股市中賣出股票總金額大於買進總金額的差額（以新台幣計）。外資賣超台股後，資金可能留在新台幣帳戶觀望，也可能換成美元匯出，因此賣超不<span class="nb">等於匯出。<sup><a href="#fn12">12</a></sup></span></dd></div><div><dt>FINI／FIDI</dt><dd>金管會對外資的分類：FINI 指外國機構投資人（Foreign Institutional Investors），FIDI 指華僑及外國自然人（Foreign Individual Investors<span class="nb">）。<sup><a href="#fn10">10</a></sup></span></dd></div><div><dt>金融性交易</dt><dd>股票、債券投資與短期資金跨國移動等金融帳交易，相對於進出口貨物的商品貿易交易；央行指出金融自由化後，金融性交易已是主導匯率升貶的<span class="nb">核心因素。<sup><a href="#fn2">2</a></sup></span></dd></div><div><dt>重貼現率</dt><dd>台灣央行的主要政策利率（目前為年息 2%），代表銀行拿合格票據向央行融通資金的利率水準，用來引導市場<span class="nb">利率方向。<sup><a href="#fn6">6</a></sup></span></dd></div></dl></details></div></section><section id="s2" class="tA"><div class="g"><h2 class="sec"><span class="k"><i>2</i>標題與原文差在哪</span><span class="c">七個<wbr>最容易<wbr>混淆的<wbr>說法</span></h2><p class="take">12/4 各家報導引述的核心數字多半來自記者會或官方公告，但標題常把口頭說明與正式新聞稿、美元與新台幣、股票賣超與資金匯出壓成同一句話，也出現兩家媒體對同一句口述記載不一<span class="nb">致的情形。<sup><a href="#fn1">1</a><a href="#fn14">14</a><a href="#fn17">17</a></sup></span></p><div class="vs w">
+<div class="vr">
+<div class="h">「外資<wbr/>匯出<wbr/>逾<wbr/>兆<wbr/>元<wbr/>創紀錄」<small>自由時報⁠／Yahoo <span class="nb">標題<sup><a href="#fn16">16</a></sup></span></small></div>
+<div class="o"><small>原文<span class="nb">與口徑</span></small>央行 12/4 新聞稿沒有任何外資匯出金額。該篇內文寫的是局長口述「單月淨匯出約 350 億美元（換算台幣逾兆元）」，另分開寫「單月賣超台股約 1 兆元」；標題的「兆元」是美元換算。金管會正式公告的 11 月外陸資淨匯出是 82.78 億美元（媒體換算約 <span class="nb">2,727 億元）。<span class="lv lvA">A</span><span class="lv lvC">C</span><sup><a href="#fn1">1</a><a href="#fn10">10</a><a href="#fn16">16</a><a href="#fn18">18</a></sup></span></div>
+</div>
+<div class="vr">
+<div class="h">「央行：<wbr/>11 月<wbr/>外資<wbr/>匯出<wbr/>超過 1 兆元史上<wbr/>最多」<small><span class="nb">鉅亨網標題<sup><a href="#fn14">14</a></sup></span></small></div>
+<div class="o"><small>原文<span class="nb">與口徑</span></small>同上，鉅亨內文為 350 億美元（約新台幣逾 1.1 兆元）。「央行：…」出自外匯局局長口頭說明，並非央行新聞稿內容；「史上最多」在央行書面文件裡找不到，來自局長口述「創單<span class="nb">月新高」。<span class="lv lvC">C</span><sup><a href="#fn1">1</a><a href="#fn14">14</a></sup></span></div>
+</div>
+<div class="vr">
+<div class="h">「外資 11 月<wbr/>賣<wbr/>超 1 兆 873 億」<small>11/30⁠～⁠12/1 媒體常<span class="nb">見標題</span></small></div>
+<div class="o"><small>原文<span class="nb">與口徑</span></small>證交所月統計外資及陸資（不含外資自營商）買賣差額確為 −1,087,379,991,574 元，數字無誤。但這是「賣超」（含一般、零股、盤後定價、鉅額之股票買賣差額），不是匯出；金管會口徑（上市＋上櫃）另有媒體轉述的單月賣超 9,906.06 億元（新聞稿 PDF 僅列年初累計 −<span class="nb">32,853.16 億元）。<span class="lv lvA">A</span><span class="lv lvC">C</span><sup><a href="#fn10">10</a><a href="#fn12">12</a><a href="#fn18">18</a></sup></span></div>
+</div>
+<div class="vr">
+<div class="h">「外匯存底<wbr/>降至<wbr/>逾 1 年<wbr/>半低」／<wbr/>「去年 5 月<wbr/>以來<wbr/>最低」<small>鉅亨網 vs. <span class="nb">中央社<sup><a href="#fn14">14</a><a href="#fn15">15</a></sup></span></small></div>
+<div class="o"><small>原<span class="nb">文核對</span></small>查央行歷月新聞稿月底序列：2025-⁠04 月底為 5,828.32 億美元、2025-⁠05 月底為 5,929.48 億美元、2026-⁠11 月底為 5,896.38 億美元。鉅亨寫「2025 年 4 月以來新低」（距今 19 個月）與月底序列相符；中央社寫「去年 5 月以來最低」與月底數字不符（去年 5 月底高於今年 <span class="nb">11 月底）。<span class="lv lvA">A</span><sup><a href="#fn1">1</a><a href="#fn4">4</a></sup></span></div>
+</div>
+<div class="vr">
+<div class="h">「央行<wbr/>拋<wbr/>匯<wbr/>穩市、<wbr/>存底<wbr/>大<wbr/>減 67.99 億美元」<small>多家媒<span class="nb">體常見寫法<sup><a href="#fn16">16</a></sup></span></small></div>
+<div class="o"><small>原<span class="nb">文核對</span></small>減少 67.99 億美元的數字正確。但央行新聞稿只寫固定用語，沒有寫「拋匯」，也沒有公布賣出多少美元；「賣匯調節是存底下降最主要原因」來自局長口頭說明。<br/><q>本行為維持外匯市場秩序進場調節。</q><span class="nb"><span class="lv lvA">A</span><span class="lv lvC">C</span><sup><a href="#fn1">1</a><a href="#fn14">14</a></sup></span></div>
+</div>
+<div class="vr">
+<div class="h">「Fed 明年<wbr/>升息 1 碼」<wbr/>vs.<wbr/>「1–2 碼」<small>VOCO 與鉅亨網對局長口述<span class="nb">的不同寫法<sup><a href="#fn14">14</a><a href="#fn17">17</a></sup></span></small></div>
+<div class="o"><small>原<span class="nb">文核對</span></small>VOCO 轉述局長稱「Fed 12 月升息已成定局，明年可能還有至少 1 碼空間」；鉅亨則寫「明年可能還有 1–2 碼」。兩家媒體版本不一致；Fed 官方 10/28 決議為維持 3.75%⁠～⁠4.00% 不變（2 位委員主張升 1/4 個百分點），12/8⁠～⁠12/9 才開會，央行書面文件裡沒有任何升息預<span class="nb">期說法。<span class="lv lvA">A</span><span class="lv lvC">C</span><sup><a href="#fn13">13</a><a href="#fn14">14</a><a href="#fn17">17</a></sup></span></div>
+</div>
+<div class="vr">
+<div class="h">「11 月<wbr/>新<wbr/>台<wbr/>幣<wbr/>貶值 0.94%」<small>世界日報、自由時報轉<span class="nb">述局長說法<sup><a href="#fn16">16</a><a href="#fn17">17</a></sup></span></small></div>
+<div class="o"><small>原<span class="nb">文核對</span></small>依央行轉載台北外匯經紀公司銀行間收盤匯率，10/30 收 32.478、11/30 收 32.946，貶值 0.468 元（4.68 角），貶幅約 <b>1.42%</b>（0.468÷32.946）<span class="nb"><span class="rj">研究者推算</span>。</span>0.94% 與收盤匯率算出的 1.42% 對不上，央行口述所用基準日或計算口徑本次<span class="nb">未查到。<span class="lv lvA">A</span><span class="lv lvC">C</span><sup><a href="#fn9">9</a><a href="#fn17">17</a></sup></span></div>
+</div>
+</div></div></section><section id="s3" class=""><div class="g"><h2 class="sec"><span class="k"><i>3</i>規模與時間線</span><span class="c"><span class="ph">存底<wbr>單月<wbr>減幅<wbr>排<wbr>今年<wbr>第三，</span><span class="ph">但<wbr>連<wbr>減 3 個月<wbr>創 19 個月低</span></span></h2><p class="take">把 11 月放進一整年的官方序列來看：外匯存底減少 67.99 億美元只占上月底存底的 1.14%，小於今年 3 月與 6 月，重點在於連續 3 個月減少（合計 122.66 億美元，約 <span class="nb">2.04%）。<sup><a href="#fn1">1</a><a href="#fn4">4</a></sup></span> 證交所賣超金額則在 10、11 月連續接近或超過 1 兆元，新台幣收盤匯率在 11/25 一度觸及 <span class="nb">33.126 元。<sup><a href="#fn9">9</a><a href="#fn12">12</a></sup></span></p><figure class="fig w first"><figcaption><h3 class="ft"><span class="ph">近 13 個月<wbr>外匯存底<wbr>月<wbr>增減：</span><span class="ph">11 月<wbr>減幅<wbr>小於<wbr>今年 3 月<wbr>與 6 月</span></h3></figcaption><div class="plot2"><div aria-label="2025年11月至2026年11月外匯存底月增減（億美元）：2025-11 減4.06、2025-12 增27.62、2026-01 增19.04、2026-02 增10.30、2026-03 減86.01、2026-04 增56.02、2026-05 增25.86、2026-06 減79.22、2026-07 減28.81、2026-08 增76.33、2026-09 減11.59、2026-10 減43.08、2026-11 減67.99" class="card rates" role="img">
+<div class="rr"><div class="nm">2025-⁠11</div><div class="tr"><i class="bar-neg" style="width:4.7%"></i></div><div class="v"><b>−4.06</b><small>存底 5,997.91 億</small></div></div>
+<div class="rr"><div class="nm">2025-⁠12</div><div class="tr"><i class="bar-pos" style="width:32.1%"></i></div><div class="v"><b>+27.62</b><small>存底 6,025.53 億</small></div></div>
+<div class="rr"><div class="nm">2026-⁠01</div><div class="tr"><i class="bar-pos" style="width:22.1%"></i></div><div class="v"><b>+19.04</b><small>存底 6,044.57 億</small></div></div>
+<div class="rr"><div class="nm">2026-⁠02</div><div class="tr"><i class="bar-pos" style="width:12.0%"></i></div><div class="v"><b>+10.30</b><small>存底 6,054.87 億</small></div></div>
+<div class="rr"><div class="nm">2026-⁠03</div><div class="tr"><i class="bar-neg" style="width:100%"></i></div><div class="v"><b>−86.01</b><small>今年<wbr/>最大<wbr/><span class="nb">月減</span></small></div></div>
+<div class="rr"><div class="nm">2026-⁠04</div><div class="tr"><i class="bar-pos" style="width:65.1%"></i></div><div class="v"><b>+56.02</b><small>存底 6,024.88 億</small></div></div>
+<div class="rr"><div class="nm">2026-⁠05</div><div class="tr"><i class="bar-pos" style="width:30.1%"></i></div><div class="v"><b>+25.86</b><small>唯一<wbr/>未列<wbr/>進場<wbr/><span class="nb">調節</span></small></div></div>
+<div class="rr"><div class="nm">2026-⁠06</div><div class="tr"><i class="bar-neg" style="width:92.1%"></i></div><div class="v"><b>−79.22</b><small>今年<wbr/>第二<wbr/>大<wbr/><span class="nb">月減</span></small></div></div>
+<div class="rr"><div class="nm">2026-⁠07</div><div class="tr"><i class="bar-neg" style="width:33.5%"></i></div><div class="v"><b>−28.81</b><small>存底 5,942.71 億</small></div></div>
+<div class="rr"><div class="nm">2026-⁠08</div><div class="tr"><i class="bar-pos" style="width:88.7%"></i></div><div class="v"><b>+76.33</b><small>存底 6,019.04 億</small></div></div>
+<div class="rr"><div class="nm">2026-⁠09</div><div class="tr"><i class="bar-neg" style="width:13.5%"></i></div><div class="v"><b>−11.59</b><small>連 3 月<wbr/>減<wbr/>第 1 月</small></div></div>
+<div class="rr"><div class="nm">2026-⁠10</div><div class="tr"><i class="bar-neg" style="width:50.1%"></i></div><div class="v"><b>−43.08</b><small>連 3 月<wbr/>減<wbr/>第 2 月</small></div></div>
+<div class="rr tw"><div class="nm">2026-⁠11</div><div class="tr"><i class="bar-neg" style="width:79.0%"></i></div><div class="v"><b>−67.99</b><small>19 個月<wbr/>低 5,896.38 億</small></div></div>
+<div class="rkey">
+<span><i style="background:var(--ok);color:var(--ink)"></i>月增（億美元，官方原文 A）</span>
+<span><i style="background:var(--bad)"></i>月減（億美元，官方原文 A）</span>
+</div>
+</div></div><div class="ff"><div class="fnote"><p>資料來源：央行歷月外匯存底新聞稿（A）；寬度＝|月增減|÷86.01×100%。2026 年 1⁠～⁠11 月新聞稿中，僅 5 月未列「進場調節」，其餘 10 個月均列為固定用語。今年初（2025-⁠12 底 6,025.53 億）至 11 月底累計減少 <span class="nb">129.15 億美元。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a><a href="#fn4">4</a></sup></span></p></div></div></figure><figure class="fig w"><figcaption><h3 class="ft"><span class="ph">和存底<wbr>總<wbr>規模<wbr>比<wbr>有<wbr>多大？<wbr>每 100 格中，</span><span class="ph">11 月少了 1.14 格</span></h3></figcaption><div class="plot2"><div aria-label="單位圖，1格代表1%：外匯存底總規模為100格；9至11月連3個月合計減少占8月底存底2.04%（約2格）；3月單月減1.42%（約1.4格）；6月減1.31%（約1.3格）；11月減1.14%（約1.1格）" class="card units" role="img">
+<div class="urow"><div class="nm">外匯存底<wbr/>總<wbr/>規模<small>100%｜<wbr/>100 格⁠｜<wbr/>對照<wbr/><span class="nb">基準</span></small></div><div class="cells" data-n="100"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
 <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
 <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
 <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-    <div class="urow"><div class="nm">2026-09～11 合計<small>−122.66 億｜2.04%｜約 2 格</small></div><div class="cells real" data-n="2.04"><i></i><i></i></div></div>
-    <div class="urow"><div class="nm">2026-03（最大）<small>−86.01 億｜1.42%｜約 1.4 格</small></div><div class="cells real" data-n="1.42"><i></i></div></div>
-    <div class="urow"><div class="nm">2026-06（第二）<small>−79.22 億｜1.31%｜約 1.3 格</small></div><div class="cells real" data-n="1.31"><i></i></div></div>
-    <div class="urow"><div class="nm">2026-11（本月）<small>−67.99 億｜1.14%｜約 1.1 格</small></div><div class="cells real" data-n="1.14"><i></i></div></div>
-  </div>
-  <p class="note">1 格＝1%（滿 0.5 格畫半格，不足 0.5 格不畫）。各列為減幅除以前一期底存底：11 月 67.99÷5,964.37＝1.14%、3 月 86.01÷6,054.87＝1.42%、6 月 79.22÷6,050.74＝1.31%、連 3 月合計 122.66÷6,019.04＝2.04%。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a><a href="#fn4">4</a></sup></p>
-
-  <h3 class="subh">外資持有部位約當外匯存底比率：從 9 月 321% 降至 11 月 263%</h3>
-  <div class="card rates" role="img" aria-label="2026年3月至11月外資持有股債加新台幣存款約當外匯存底比率：3月211%、4月268%、5月313%、6月316%、7月280%、8月309%、9月321%、10月292%、11月263%">
-    <div class="rr"><div class="nm">2026-03</div><div class="tr"><i class="net" style="width:65.7%"></i></div><div class="v"><b>211%</b><small>12,593 億美元</small></div></div>
-    <div class="rr"><div class="nm">2026-04</div><div class="tr"><i class="net" style="width:83.5%"></i></div><div class="v"><b>268%</b><small>16,149 億美元</small></div></div>
-    <div class="rr"><div class="nm">2026-05</div><div class="tr"><i class="net" style="width:97.5%"></i></div><div class="v"><b>313%</b><small>18,956 億美元</small></div></div>
-    <div class="rr"><div class="nm">2026-06</div><div class="tr"><i class="net" style="width:98.4%"></i></div><div class="v"><b>316%</b><small>18,885 億美元</small></div></div>
-    <div class="rr"><div class="nm">2026-07</div><div class="tr"><i class="net" style="width:87.2%"></i></div><div class="v"><b>280%</b><small>16,631 億美元</small></div></div>
-    <div class="rr"><div class="nm">2026-08</div><div class="tr"><i class="net" style="width:96.3%"></i></div><div class="v"><b>309%</b><small>18,610 億美元</small></div></div>
-    <div class="rr"><div class="nm">2026-09</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>321%</b><small>19,272 億美元</small></div></div>
-    <div class="rr"><div class="nm">2026-10</div><div class="tr"><i class="net" style="width:91.0%"></i></div><div class="v"><b>292%</b><small>17,426 億美元</small></div></div>
-    <div class="rr tw"><div class="nm">2026-11</div><div class="tr"><i class="net" style="width:81.9%"></i></div><div class="v"><b>263%</b><small>15,527 億美元</small></div></div>
-    <div class="rkey">
-      <span><i style="background:var(--b-net)"></i>外資持有國內股債（按市價）加新臺幣存款約當外匯存底比率（官方原文 A）</span>
-    </div>
-  </div>
-  <p class="note">資料來源：央行歷月外匯存底新聞稿註記（A）；寬度＝比率÷321×100%。此為「持有部位市值」，數字從 9 月 19,272 億降至 11 月 15,527 億美元包含股票與債券價格變動，不是資金匯出流量，不能解讀為外資流失了 3,745 億美元。<sup><a href="#fn1">1</a><a href="#fn4">4</a></sup></p>
-
-  <h3 class="subh">證交所外資及陸資月買賣超：10、11 月連續接近或超過 1 兆元</h3>
-  <div class="card rates" role="img" aria-label="2025年11月至2026年11月證交所外資及陸資（不含自營商）月買賣差額（億元）：2025-11 賣超3,748.96、2025-12 賣超602.51、2026-01 買超87.71、2026-02 買超1,259.46、2026-03 賣超9,682.13、2026-04 買超2,481.19、2026-05 買超2,360.20、2026-06 賣超6,017.97、2026-07 賣超7,389.27、2026-08 買超3,568.17、2026-09 賣超417.25、2026-10 賣超9,943.17、2026-11 賣超10,873.80">
-    <div class="rr"><div class="nm">2025-11</div><div class="tr"><i class="bar-neg" style="width:34.5%"></i></div><div class="v"><b>−3,749.0 億</b><small>賣超</small></div></div>
-    <div class="rr"><div class="nm">2025-12</div><div class="tr"><i class="bar-neg" style="width:5.5%"></i></div><div class="v"><b>−602.5 億</b><small>賣超</small></div></div>
-    <div class="rr"><div class="nm">2026-01</div><div class="tr"><i class="bar-pos" style="width:0.8%"></i></div><div class="v"><b>+87.7 億</b><small>買超</small></div></div>
-    <div class="rr"><div class="nm">2026-02</div><div class="tr"><i class="bar-pos" style="width:11.6%"></i></div><div class="v"><b>+1,259.5 億</b><small>買超</small></div></div>
-    <div class="rr"><div class="nm">2026-03</div><div class="tr"><i class="bar-neg" style="width:89.0%"></i></div><div class="v"><b>−9,682.1 億</b><small>賣超</small></div></div>
-    <div class="rr"><div class="nm">2026-04</div><div class="tr"><i class="bar-pos" style="width:22.8%"></i></div><div class="v"><b>+2,481.2 億</b><small>買超</small></div></div>
-    <div class="rr"><div class="nm">2026-05</div><div class="tr"><i class="bar-pos" style="width:21.7%"></i></div><div class="v"><b>+2,360.2 億</b><small>買超</small></div></div>
-    <div class="rr"><div class="nm">2026-06</div><div class="tr"><i class="bar-neg" style="width:55.3%"></i></div><div class="v"><b>−6,018.0 億</b><small>賣超</small></div></div>
-    <div class="rr"><div class="nm">2026-07</div><div class="tr"><i class="bar-neg" style="width:68.0%"></i></div><div class="v"><b>−7,389.3 億</b><small>賣超</small></div></div>
-    <div class="rr"><div class="nm">2026-08</div><div class="tr"><i class="bar-pos" style="width:32.8%"></i></div><div class="v"><b>+3,568.2 億</b><small>買超</small></div></div>
-    <div class="rr"><div class="nm">2026-09</div><div class="tr"><i class="bar-neg" style="width:3.8%"></i></div><div class="v"><b>−417.3 億</b><small>賣超</small></div></div>
-    <div class="rr"><div class="nm">2026-10</div><div class="tr"><i class="bar-neg" style="width:91.4%"></i></div><div class="v"><b>−9,943.2 億</b><small>賣超</small></div></div>
-    <div class="rr tw"><div class="nm">2026-11</div><div class="tr"><i class="bar-neg" style="width:100%"></i></div><div class="v"><b>−10,873.8 億</b><small>13 個月最大賣超</small></div></div>
-    <div class="rkey">
-      <span><i style="background:var(--ok)"></i>買超（新台幣億元，證交所官方 A）</span>
-      <span><i style="background:var(--bad)"></i>賣超（新台幣億元，證交所官方 A）</span>
-    </div>
-  </div>
-  <p class="note">資料來源：臺灣證券交易所〈三大法人買賣金額統計表〉月資料（A，不含外資自營商，含一般、零股、盤後定價、鉅額），數值四捨五入至小數第一位顯示；寬度＝|數值|÷10,873.8×100%。11 月比 10 月多賣超約 930.6 億元；進入 12 月後，12/1～12/4 四個交易日合計約賣超 53.5 億元（12/1 買超 17.6 億、12/2 賣超 2.7 億、12/3 買超 343.8 億、12/4 賣超 412.2 億）。<span class="rj">研究者推算</span><sup><a href="#fn12">12</a></sup></p>
-
-  <h3 class="subh">新台幣兌美元月內收盤區間：11 月移至 32.592～33.126 元</h3>
-  <div class="card band" role="img" aria-label="2026年3月至11月新台幣兌美元銀行間收盤區間（元）：3月31.431至32.092、4月31.467至31.972、5月31.384至31.650、6月31.379至31.860、7月31.874至32.454、8月31.628至32.447、9月31.505至31.888、10月31.781至32.617（10/30收32.478）、11月32.592至33.126（11/30收32.946，11/25最弱33.126）">
-    <div class="rowlab">2026-03（31.431～32.092｜月底 31.980）</div>
-    <div class="track"><div class="seg" style="width:6.9%"></div><div class="seg ask" style="width:34.8%"></div><div class="seg" style="width:58.3%"></div></div>
-    <div class="rowlab">2026-04（31.467～31.972｜月底 31.648）</div>
-    <div class="track"><div class="seg" style="width:8.8%"></div><div class="seg ask" style="width:26.6%"></div><div class="seg" style="width:64.6%"></div></div>
-    <div class="rowlab">2026-05（31.384～31.650｜月底 31.384）</div>
-    <div class="track"><div class="seg" style="width:4.4%"></div><div class="seg ask" style="width:14.0%"></div><div class="seg" style="width:81.6%"></div></div>
-    <div class="rowlab">2026-06（31.379～31.860｜月底 31.837）</div>
-    <div class="track"><div class="seg" style="width:4.2%"></div><div class="seg ask" style="width:25.3%"></div><div class="seg" style="width:70.5%"></div></div>
-    <div class="rowlab">2026-07（31.874～32.454｜月底 32.292）</div>
-    <div class="track"><div class="seg" style="width:30.2%"></div><div class="seg ask" style="width:30.5%"></div><div class="seg" style="width:39.3%"></div></div>
-    <div class="rowlab">2026-08（31.628～32.447｜月底 31.666）</div>
-    <div class="track"><div class="seg" style="width:17.3%"></div><div class="seg ask" style="width:43.1%"></div><div class="seg" style="width:39.6%"></div></div>
-    <div class="rowlab">2026-09（31.505～31.888｜月底 31.852）</div>
-    <div class="track"><div class="seg" style="width:10.8%"></div><div class="seg ask" style="width:20.2%"></div><div class="seg" style="width:69.0%"></div></div>
-    <div class="rowlab">2026-10（31.781～32.617｜10/30 收 32.478）</div>
-    <div class="track"><div class="seg" style="width:25.3%"></div><div class="seg num" style="width:44.0%"></div><div class="seg" style="width:30.7%"></div></div>
-    <div class="rowlab">2026-11（32.592～33.126｜11/30 收 32.946，11/25 最弱）</div>
-    <div class="track"><div class="seg" style="width:68.0%"></div><div class="seg num" style="width:28.1%"></div><div class="seg" style="width:3.9%"></div></div>
-    <div class="ticks"><span style="left:0">31.30</span><span style="left:26.3%">31.80</span><span style="left:52.6%">32.30</span><span style="left:78.9%">32.80</span><span style="left:100%">33.20 元</span></div>
-    <div class="keyl">
-      <span><i style="background:var(--b-add)"></i>2026-03～09 月內銀行間收盤高低範圍（越往右代表新台幣越弱，官方 A）<sup><a href="#fn9">9</a></sup></span>
-      <span><i style="background:var(--b-net)"></i>2026-10～11 月內收盤範圍：月底收盤由 10/30 的 32.478 移至 11/30 的 32.946（貶 0.468 元，約 1.42%；12/4 收 32.981）<span class="rj">研究者推算</span><sup><a href="#fn9">9</a></sup></span>
-    </div>
-  </div>
-  <p class="note">資料來源：央行轉載台北外匯經紀公司銀行間收盤匯率（A）；橫軸範圍 31.30～33.20 元（總寬 1.90 元），各段位置與寬度＝（數值−31.30）÷1.90×100%。<span class="rj">研究者推算</span></p>
-
-  <h3 class="subh">對照歷年規模：11 月單月淨匯出 82.78 億，約為 2022 全年的 61%</h3>
-  <div class="card rates" role="img" aria-label="金管會外資及陸資年度淨匯出入變動（億美元）對照2026年11月單月：2018年減103.40、2019年增158.85、2020年減50.54、2021年增210.51、2022年減135.80、2023年增294.78、2024年增378.17、2025年增368.48；2026年11月單月減82.78">
-    <div class="rr"><div class="nm">2018 全年</div><div class="tr"><i class="bar-neg" style="width:27.3%"></i></div><div class="v"><b>−103.40 億</b><small>淨匯出年</small></div></div>
-    <div class="rr"><div class="nm">2019 全年</div><div class="tr"><i class="bar-pos" style="width:42.0%"></i></div><div class="v"><b>+158.85 億</b><small>淨匯入年</small></div></div>
-    <div class="rr"><div class="nm">2020 全年</div><div class="tr"><i class="bar-neg" style="width:13.4%"></i></div><div class="v"><b>−50.54 億</b><small>淨匯出年</small></div></div>
-    <div class="rr"><div class="nm">2021 全年</div><div class="tr"><i class="bar-pos" style="width:55.7%"></i></div><div class="v"><b>+210.51 億</b><small>淨匯入年</small></div></div>
-    <div class="rr"><div class="nm">2022 全年</div><div class="tr"><i class="bar-neg" style="width:35.9%"></i></div><div class="v"><b>−135.80 億</b><small>近 8 年最大淨匯出年</small></div></div>
-    <div class="rr"><div class="nm">2023 全年</div><div class="tr"><i class="bar-pos" style="width:78.0%"></i></div><div class="v"><b>+294.78 億</b><small>淨匯入年</small></div></div>
-    <div class="rr"><div class="nm">2024 全年</div><div class="tr"><i class="bar-pos" style="width:100%"></i></div><div class="v"><b>+378.17 億</b><small>淨匯入年</small></div></div>
-    <div class="rr"><div class="nm">2025 全年</div><div class="tr"><i class="bar-pos" style="width:97.4%"></i></div><div class="v"><b>+368.48 億</b><small>淨匯入年</small></div></div>
-    <div class="rr tw"><div class="nm">2026-11 單月</div><div class="tr"><i class="bar-neg" style="width:21.9%"></i></div><div class="v"><b>−82.78 億</b><small>單月，非全年</small></div></div>
-    <div class="rkey">
-      <span><i style="background:var(--ok)"></i>年度淨匯入（億美元，金管會 A 推算）</span>
-      <span><i style="background:var(--bad)"></i>年度或單月淨匯出（億美元，金管會 A）</span>
-    </div>
-  </div>
-  <p class="note">2018～2025 年為金管會證期局年度概況表「總累積匯入淨額」逐年相減（如 2022 年 2,160.17−2,295.97＝−135.80 億美元），2026-11 單月 82.78 億美元約為 2022 全年的 61%；寬度＝|數值|÷378.17×100%。<span class="rj">研究者推算</span><sup><a href="#fn10">10</a><a href="#fn11">11</a></sup> 2026 年初至 11 月底累計仍是大幅淨匯入 <b>936.51 億美元</b>（上半年底累積 3,969.43 億，7～11 月合計仍淨匯入 168.71 億）。<span class="rj">研究者推算</span><sup><a href="#fn10">10</a><a href="#fn11">11</a></sup> 至於央行外匯局局長口述的單月匯出紀錄（「先前約 270 億 → 10 月 280 億 → 11 月 350 億美元」）屬媒體轉述，口徑與金管會不同，故不混畫於上圖。<span class="lv lvC">C</span><sup><a href="#fn14">14</a><a href="#fn19">19</a></sup></p>
-
-  <h3 class="subh">接下來的五個關鍵檢核日（距 2026-12-06 的天數與間隔）</h3>
-  <div class="card ms" role="img" aria-label="未來五個檢核時點距2026-12-06的天數：12/08至09美東Fed會議（3天後）、12/17央行理監事會（11天後）、約01/05前金管會12月外資（30天後）、01/06央行12月底存底（31天後）、02/26央行第4季國際收支（82天後）">
-    <div class="bars">
-      <div><b>3 天後</b><i style="height:3.7%"></i></div>
-      <div><b>11 天後</b><i style="height:13.4%"></i></div>
-      <div><b>30 天後</b><i style="height:36.6%"></i></div>
-      <div><b>31 天後</b><i style="height:37.8%"></i></div>
-      <div><b>82 天後</b><i style="height:100%"></i></div>
-    </div>
-    <div class="lab">
-      <div>12/08～09<small>Fed（美東）</small></div>
-      <div>12/17<small>央行理監事會</small></div>
-      <div>約 01/05 前<small>金管會（推估）</small></div>
-      <div>01/06<small>12 月底存底</small></div>
-      <div>02/26<small>Q4 國際收支</small></div>
-    </div>
-    <div class="ruler" aria-hidden="true">
-      <span class="wait" style="flex:11">11 天（Fed → 央行）</span><span style="flex:20">20 天（看 12 月外資與存底）</span><span style="flex:51">51 天（等第 4 季國際收支）</span>
-    </div>
-  </div>
-  <p class="note">柱高＝距 2026-12-06 之天數÷82×100%，下方時間尺按三段間隔天數（11、20、51 天）等比例繪製。<span class="rj">研究者推算</span> Fed 決議依慣例於美東 12/9 下午 2 時公布，約為台灣時間 12/10 凌晨 3 時；另央行已預告 12/22 16:20（16 天後）發布 11 月份台北外匯市場概況。<sup><a href="#fn1">1</a><a href="#fn5">5</a><a href="#fn8">8</a><a href="#fn13">13</a></sup></p>
-
-  <h3 class="subh">事件完整時間線（除標註美東外，皆為台灣時間）</h3>
-  <ol class="tl">
-    <li class="tw"><div class="d">2026-09-17</div><div class="e">央行理監事會維持政策利率（重貼現率 2%）；決議文已提及外資淨匯出使市場利率走升，並重申失序時維持匯市秩序。<span class="lv lvA">A</span><sup><a href="#fn6">6</a></sup></div></li>
-    <li class="us"><div class="d">2026-10-28<small>美東時間</small></div><div class="e">Fed FOMC 維持聯邦資金利率目標區間於 3.75%～4.00%，兩位委員主張升息 1/4 個百分點。<span class="lv lvA">A</span><sup><a href="#fn13">13</a></sup></div></li>
-    <li class="tw"><div class="d">2026-11-05</div><div class="e">央行公布 10 月底外匯存底 5,964.37 億美元（月減 43.08 億美元）<span class="lv lvA">A</span>；外匯局局長口述 10 月外資淨匯出 280 億美元創高，高於先前單月約 270 億美元紀錄。<span class="lv lvC">C</span><sup><a href="#fn4">4</a><a href="#fn19">19</a></sup></div></li>
-    <li class="tw"><div class="d">2026-11-20</div><div class="e">央行發布三份新聞參考資料與第 3 季國際收支，指出前 10 月外資股市賣超約 2.3 兆元併同股利匯出是近期新台幣貶值主因。<span class="lv lvA">A</span><sup><a href="#fn3">3</a><a href="#fn8">8</a></sup></div></li>
-    <li class="tw"><div class="d">2026-11-23</div><div class="e">央行發布 10 月份台北外匯市場概況，並預告 11 月份概況於 12/22 16:20 發布。<span class="lv lvA">A</span><sup><a href="#fn8">8</a></sup></div></li>
-    <li class="tw"><div class="d">2026-11-25</div><div class="e">新台幣兌美元銀行間收盤匯率跌至 33.126 元，為 11 月最弱價位。<span class="lv lvA">A</span><sup><a href="#fn9">9</a></sup></div></li>
-    <li class="tw"><div class="d">2026-11-30</div><div class="e">央行發布新聞稿重申匯率由市場供需決定、貶值非台美利差所致、無特定防守價位；同日證交所 11 月統計出爐，外資及陸資賣超 10,873.8 億元。<span class="lv lvA">A</span><sup><a href="#fn2">2</a><a href="#fn12">12</a></sup></div></li>
-    <li class="big"><div class="d">2026-12-04<small>週五</small></div><div class="e"><b>央行公布 11 月底存底 5,896.38 億美元（減 67.99 億）</b>；金管會公布 11 月外陸資淨匯出 82.78 億美元 <span class="lv lvA">A</span>。外匯局局長口頭說明 11 月外資匯出約 350 億美元創新高，媒體陸續換算為「逾 1 兆元」報導。<span class="lv lvC">C</span> 同日新台幣收 32.981 元，證交所 12/1～12/4 四天外陸資合計約賣超 53.5 億元。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a><a href="#fn9">9</a><a href="#fn10">10</a><a href="#fn12">12</a><a href="#fn14">14</a></sup></div></li>
-    <li class="fut"><div class="d">2026-12-08～09<small>美東時間</small></div><div class="e">Fed FOMC 會議（含經濟預測），決議推算於台灣時間 12/10 凌晨 3 時公布。<span class="lv lvA">A</span><sup><a href="#fn13">13</a></sup></div></li>
-    <li class="fut"><div class="d">2026-12-17</div><div class="e">央行第 4 季理監事聯席會議及會後記者會。<span class="lv lvA">A</span><sup><a href="#fn5">5</a></sup></div></li>
-    <li class="fut"><div class="d">2026-12-22</div><div class="e">央行發布 11 月份台北外匯市場概況（16:20）。<span class="lv lvA">A</span><sup><a href="#fn8">8</a></sup></div></li>
-    <li class="fut"><div class="d">2027-01-06</div><div class="e">央行公布 12 月底外匯存底（16:20）；金管會 12 月外資新聞稿推估於 1/5 前後發布。<span class="lv lvA">A</span><sup><a href="#fn1">1</a><a href="#fn7">7</a></sup></div></li>
-    <li class="fut"><div class="d">2027-02-26</div><div class="e">央行公布 115 年第 4 季國際收支（16:20）。<span class="lv lvA">A</span><sup><a href="#fn8">8</a></sup></div></li>
-  </ol>
-</section>
-
-<section id="s4">
-  <h2 class="sec">各方說法：六項爭點逐一核對，央行書面與口述重點並列</h2>
-  <p class="take">把 12/4 前後的六項主要說法回到原始文件比對：存底金額、金管會淨匯出與證交所賣超三組官方數字都成立，但「新聞稿寫了逾 1 兆元」不成立，口述的 350 億美元、0.94% 貶幅與「史上單月最大」都缺乏官方書面原文佐證。<sup><a href="#fn1">1</a><a href="#fn10">10</a><a href="#fn12">12</a></sup></p>
-
-  <div class="rul">
-    <div class="r">
-      <div class="issue">央行新聞稿寫了「外資匯出逾 1 兆元」<small>媒體標題常見解讀</small></div>
-      <span class="chip bad">不成立</span>
-      <div class="why">央行 12/4 新聞稿沒有任何外資匯出數字，350 億美元與換算逾 1 兆元均出自局長口述與媒體換算。<sup><a href="#fn1">1</a><a href="#fn14">14</a></sup></div>
-    </div>
-    <div class="r">
-      <div class="issue">外資 11 月匯出 350 億美元<small>央行外匯局局長 12/4 說明</small></div>
-      <span class="chip mid">僅媒體轉述</span>
-      <div class="why">多家媒體一致轉述 350 億美元，但央行網站無逐字稿，亦未說明其定義與金管會數字的差異（等級 C）。<sup><a href="#fn14">14</a><a href="#fn15">15</a><a href="#fn16">16</a></sup></div>
-    </div>
-    <div class="r">
-      <div class="issue">外資 11 月賣超 1 兆 873 億元<small>11/30～12/1 媒體報導</small></div>
-      <span class="chip ok">數字成立</span>
-      <div class="why">證交所月統計外資及陸資（不含自營商）買賣差額為 −10,873.8 億元，但屬於股票賣超，不是資金匯出。<sup><a href="#fn12">12</a></sup></div>
-    </div>
-    <div class="r">
-      <div class="issue">外陸資 11 月淨匯出 82.78 億美元、史上最大<small>金管會 12/4 公告與媒體</small></div>
-      <span class="chip mid">部分成立</span>
-      <div class="why">82.78 億美元見於金管會新聞稿 PDF（A）；「史上單月最大」與「連兩月淨匯出」僅見媒體轉述，PDF 無此句（C）。<sup><a href="#fn10">10</a><a href="#fn18">18</a></sup></div>
-    </div>
-    <div class="r">
-      <div class="issue">外匯存底降到逾 1 年半新低<small>鉅亨網 vs. 中央社</small></div>
-      <span class="chip ok">月底序列成立</span>
-      <div class="why">11 月底 5,896.38 億是 2025-04 底（5,828.32 億）以來最低；中央社寫「去年 5 月以來」與 5 月底 5,929.48 億不符。<sup><a href="#fn1">1</a><a href="#fn4">4</a><a href="#fn15">15</a></sup></div>
-    </div>
-    <div class="r">
-      <div class="issue">新台幣 11 月貶值 0.94%<small>局長口述（媒體轉述）</small></div>
-      <span class="chip out">口徑對不上</span>
-      <div class="why">台北外匯經紀公司收盤匯率（32.478 → 32.946）算得貶幅約 1.42%，0.94% 所用基準日未查到。<span class="rj">研究者推算</span><sup><a href="#fn9">9</a><a href="#fn17">17</a></sup></div>
-    </div>
-  </div>
-
-  <div class="cl">
-    <div class="card cc">
-      <div class="top"><span class="lv lvA">A 官方書面</span><b>中央銀行（新聞稿與參考資料）</b></div>
-      <p>12/4 存底新聞稿列三項變動因素；11/20 與 11/30 書面文件指出，前 10 月外資賣超約 2.3 兆元併同股利匯出，以及全球科技股大幅修正後外資調節台股，是新台幣貶值主因，與台美利差無關；匯率由市場供需決定，「並無預設匯率目標或特定防守價位」。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a></sup></p>
-      <p class="chk">核對：9/17 理監事會決議文亦採相同匯市立場，2026 年 1～11 月除 5 月外，每月存底新聞稿皆列「進場調節」。<sup><a href="#fn4">4</a><a href="#fn6">6</a></sup></p>
-    </div>
-    <div class="card cc">
-      <div class="top"><span class="lv lvC">C 媒體轉述</span><b>央行外匯局局長蔡烱民（12/4 口述）</b></div>
-      <p>說明 11 月外資匯出（含股利、盈餘）約 350 億美元創新高，11 月雖為孳息大月，但美元指數上漲 2.46%、非美貨幣資產折算後縮水，加上 11 月下旬央行加大調節力道，使存底減少。局長亦口頭說明成因涵蓋外部政治、關稅與科技產業不確定性，並指出進入 12 月後匯市供需已趨於平衡。<sup><a href="#fn14">14</a><a href="#fn15">15</a><a href="#fn16">16</a><a href="#fn17">17</a></sup></p>
-      <p class="chk">核對：央行書面稱近期貶值與台美利差無關，局長口述另指「利差確實會影響資金流向，但匯率預期才是關鍵」；另對 Fed 明年升息空間有「至少 1 碼」（VOCO）與「1–2 碼」（鉅亨）兩種版本。官方逐字稿未找到，僅並列供參。<sup><a href="#fn2">2</a><a href="#fn14">14</a><a href="#fn15">15</a><a href="#fn17">17</a></sup></p>
-    </div>
-    <div class="card cc">
-      <div class="top"><span class="lv lvA">A 官方書面</span><span class="lv lvC">C 媒體轉述</span><b>金管會證期局</b></div>
-      <p>12/4 新聞稿正式公布 11 月外資淨匯出 82.69 億美元、陸資 0.09 億美元，合計 82.78 億美元，年初累計仍淨匯入 936.51 億美元；年初至 11 月底上市櫃合計賣超 32,853.16 億元。<sup><a href="#fn10">10</a></sup></p>
-      <p class="chk">核對：媒體引述金管會稱 11 月為「史上單月最大淨匯出」、連兩月淨匯出合計 147.38 億美元（推算 10 月為 64.60 億，媒體另有 64.61／65.02 億說法），以及 11 月單月賣超 9,906.06 億元，但這幾項數字均未見於 12/4 新聞稿 PDF 原文。<sup><a href="#fn10">10</a><a href="#fn18">18</a></sup></p>
-    </div>
-    <div class="card cc">
-      <div class="top"><span class="lv lvA">A 官方統計</span><b>臺灣證券交易所</b></div>
-      <p>11 月三大法人統計顯示，外資及陸資（不含外資自營商）買進 79,630.07 億元、賣出 90,503.87 億元，賣超 10,873.8 億元；12/1～12/4 四個交易日合計僅賣超約 53.5 億元 <span class="rj">研究者推算</span>。<sup><a href="#fn12">12</a></sup></p>
-      <p class="chk">核對：證交所附註明確說明此表為原始成交統計（含一般、零股、盤後定價、鉅額），並非資金跨境匯出入統計。<sup><a href="#fn12">12</a></sup></p>
-    </div>
-    <div class="card cc">
-      <div class="top"><span class="lv lvC">C 媒體報導</span><b>台灣財經媒體</b></div>
-      <p>鉅亨、中央社、自由時報等媒體於 12/4 傍晚將局長口述的 350 億美元換算為新台幣「逾 1 兆元」或「逾 1.1 兆元」，與外匯存底減少 67.99 億美元並列於標題。<sup><a href="#fn14">14</a><a href="#fn15">15</a><a href="#fn16">16</a></sup></p>
-      <p class="chk">核對：換算量級本身合理（350×32.946＝11,531 億元 <span class="rj">研究者推算</span>），但標題省略「局長口述」「美元換算」與「非新聞稿數字」，易讓讀者誤以為央行書面公布新台幣 1 兆元匯出。<sup><a href="#fn1">1</a><a href="#fn9">9</a><a href="#fn14">14</a></sup></p>
-    </div>
-  </div>
-</section>
-
-<section id="s5">
-  <h2 class="sec">對台灣的影響：水位、利率、貿易順差與官方沒講的部分</h2>
-  <p class="take">從官方文件看得到的結構條件出發，目前台灣外匯存底水位、商品貿易順差與銀行體系外幣供給仍具規模，但外資持股比重高、台美政策利率仍有差距，後續變化須看 12 月美台央行會議與實質匯出入數據。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a><a href="#fn6">6</a><a href="#fn13">13</a></sup> 本文僅整理官方條件與日期，不討論個股、股價與大盤指數。</p>
-
-  <div class="cl">
-    <div class="card cc">
-      <div class="top"><span class="lv lvA">A 官方數據</span><b>1. 存底與外資持股水位</b></div>
-      <p>11 月底外匯存底 <b>5,896.38 億美元</b>；外資持有國內股債加新台幣存款折計 <b>15,527 億美元</b>，約當存底 <b>263%</b>，是今年 3 月底（211%）以來最低，但因按當日市價計算，下降反映價格與部位變動，不等於等額匯出。<sup><a href="#fn1">1</a><a href="#fn4">4</a></sup> 央行另指出，截至 10 月底外資持股占上市櫃股票總市值約 <b>46%</b>，對國內股匯市具相當影響力。<sup><a href="#fn3">3</a></sup></p>
-      <p class="chk">粗略對照進口規模：以媒體轉述財政部 10 月進口 688.9 億美元（歷年單月新高）粗算，11 月底存底約相當 <b>8.56 個月</b>進口額；官方口徑之進口月數與短期外債統計本次未取得，此數字僅作粗算。<span class="lv lvC">C</span><span class="rj">研究者推算</span><sup><a href="#fn1">1</a><a href="#fn20">20</a></sup></p>
-    </div>
-    <div class="card cc">
-      <div class="top"><span class="lv lvA">A 官方利率</span><b>2. 台美政策利率與市場利率</b></div>
-      <p>台灣央行 9/17 理監事會維持重貼現率 <b>2%</b>（擔保放款融通利率 2.375%、短期融通利率 4.25%）<sup><a href="#fn6">6</a></sup>；美國 Fed 於 10/28 維持聯邦資金利率目標區間 <b>3.75%～4.00%</b>（兩位委員主張升息 1/4 個百分點）<sup><a href="#fn13">13</a></sup>。兩者區間差約 <b>1.75～2.00 個百分點</b>（重貼現率與聯邦資金利率屬不同類利率，僅作粗略對照）。<span class="rj">研究者推算</span></p>
-      <p class="chk">檢核重點：央行 9/17 決議文已寫「受國內資金需求大幅上升、外資淨匯出等影響，近月長短期市場利率走升」<sup><a href="#fn6">6</a></sup>；12/8～9 Fed 會議與 12/17 央行理監事會決議文是否改寫對利率與外資匯出的描述，是直接觀察點。<sup><a href="#fn5">5</a><a href="#fn13">13</a></sup></p>
-    </div>
-    <div class="card cc">
-      <div class="top"><span class="lv lvA">A 官方書面</span><span class="lv lvC">C 局長口述</span><b>3. 貿易順差與外匯供給</b></div>
-      <p>央行 11/20 與 11/30 文件指出，今年 1～10 月台灣商品貿易順差達 <b>1,886 億美元</b>（年增 58%），淨賣匯前 30 大廠商淨賣匯金額同步增加近 5 成，顯示出口大廠並未惜售外匯。<sup><a href="#fn2">2</a><a href="#fn3">3</a></sup> 局長 12/4 口述也提到，11 月匯價貶至 33 元附近後，除出口大廠持續拋匯，個人與團體亦進場賣匯，帶動銀行外幣存款明顯下降。<span class="lv lvC">C</span><sup><a href="#fn15">15</a></sup></p>
-      <p class="chk">匯率對照：央行 11/30 指出，年初至 11/27 新台幣對美元貶 4.55%、同期美元指數升 5.52%；以日平均匯率比，今年以來新台幣較去年同期貶 2.43%，貶幅小於日圓（−6.14%）、略大於韓元（−1.67%）。<sup><a href="#fn2">2</a></sup></p>
-    </div>
-    <div class="card cc">
-      <div class="top"><span class="lv lvA">A 官方邊界</span><b>4. 「錢去哪」官方能講到哪裡</b></div>
-      <p>官方書面與口述資料能確認的流向只有「外資基於全球資產配置與獲利了結賣超台股、併同股利換美元匯出，市場上由央行調節與出口商、民間賣匯承接」。<sup><a href="#fn2">2</a><a href="#fn15">15</a></sup></p>
-      <p class="chk">邊界說明：央行與金管會文件均未揭露匯出資金進入哪個國家、市場或資產類別；台灣媒體將外資匯出與股市走勢連動報導，本文不延伸推估資金去向，也不討論個股或股價表現。</p>
-    </div>
-  </div>
-
-  <details class="oq">
-    <summary>原文：中央銀行 11/20 新聞參考資料二，第三點（二）</summary>
-    <q>本年截至10月底，外資持股占上市櫃股票總市值約46%，對國內股匯市具有相當影響力。本年前10月外資股市賣超新台幣約2.3兆元併同獲配股利匯出，為影響近期新台幣貶值的主因。</q>
-  </details>
-  <details class="oq">
-    <summary>原文：中央銀行 2026-09-17 理監事聯席會議決議，第二點（三）與第三點</summary>
-    <q>受國內資金需求大幅上升、外資淨匯出等影響，近月長短期市場利率走升。…本行重貼現率、擔保放款融通利率及短期融通利率，分別維持年息2%、2.375%及4.25%。</q>
-  </details>
-  <details class="oq">
-    <summary>原文：美國聯準會 FOMC 2026-10-28 聲明第一段</summary>
-    <q>The Committee decided to maintain the target range for the federal funds rate at 3-3/4 to 4 percent, in support of the Federal Reserve's dual mandate.</q>
-  </details>
-</section>
-
-<section id="s6">
-  <h2 class="sec">接下來看什麼：六個日期與改判條件</h2>
-  <p class="take">判斷 11 月是短期集中調節還是連續趨勢，接下來兩個月有六份官方文件與會議結果會給出答案；其中 12/8～9 Fed、12/17 央行理監事會與 1 月初的外資、存底數據最關鍵。<sup><a href="#fn1">1</a><a href="#fn5">5</a><a href="#fn13">13</a></sup></p>
-
-  <div class="nx">
-    <div class="nr">
-      <div class="d">2026-12-08～09<br><small>美東（約台灣 12/10 凌晨 3 時）</small></div>
-      <div class="t"><b>美國聯準會（Fed）FOMC 會議</b>（官方已排定，含經濟預測）<sup><a href="#fn13">13</a></sup>：看是否升息及利率路徑表述。<b>改判條件：</b>若維持利率不變或路徑低於預期，與局長口述「12 月升息已成定局」不同，須回頭檢視市場對美元與利差的定價。</div>
-    </div>
-    <div class="nr">
-      <div class="d">2026-12-17</div>
-      <div class="t"><b>央行第 4 季理監事聯席會議＋會後記者會</b>（官方已排定）<sup><a href="#fn5">5</a></sup>：看政策利率是否調整、決議文對匯率與市場利率的說法是否改寫，以及是否書面釐清 350 億美元口徑。<b>改判條件：</b>若決議文將外資匯出列為更明確的風險主因或調整匯市措辭，代表壓力評估升溫。</div>
-    </div>
-    <div class="nr">
-      <div class="d">2026-12-22 16:20</div>
-      <div class="t"><b>央行〈11 月份台北外匯市場概況〉</b>（10 月份新聞稿預告日期）<sup><a href="#fn8">8</a></sup>：看 11 月台北外匯市場總交易量與新台幣對美元成交金額。<b>改判條件：</b>可核對 11 月匯市實際交投規模較 10 月（全體淨額 11,423.1 億美元）放大多少。</div>
-    </div>
-    <div class="nr">
-      <div class="d u">2027-01-05 前後<br><small>推估（依每月 5 日前慣例）</small></div>
-      <div class="t"><b>金管會證期局 12 月外資新聞稿</b><sup><a href="#fn7">7</a><a href="#fn10">10</a></sup>：看 12 月外資及陸資是否由淨匯出轉回淨匯入。<b>改判條件：</b>若轉為淨匯入，支持局長口述「12 月供需趨於平衡」；若再出現大額淨匯出，代表資金外流延續。</div>
-    </div>
-    <div class="nr">
-      <div class="d">2027-01-06 16:20</div>
-      <div class="t"><b>央行 12 月底外匯存底新聞稿</b>（11 月底新聞稿預告日期）<sup><a href="#fn1">1</a></sup>：看存底是否止跌回升、新聞稿是否仍列「進場調節」。<b>改判條件：</b>若續減且續列進場調節，將成為連續第 4 個月減少。</div>
-    </div>
-    <div class="nr">
-      <div class="d">2027-02-26 16:20</div>
-      <div class="t"><b>央行〈115 年第 4 季國際收支〉</b>（第 3 季新聞稿預告日期）<sup><a href="#fn8">8</a></sup>：看全年經常帳、金融帳、外資證券投資與央行準備資產變動。<b>改判條件：</b>這是完整季度帳面，能交叉核對第 4 季外資證券投資淨變動與準備資產增減。</div>
-    </div>
-  </div>
-
-  <div class="miss">
-    <h3>這篇沒涵蓋的</h3>
-    <ul>
-      <li>央行外匯局局長口述「350 億美元」的官方逐字稿與確切統計定義（央行新聞稿與網站未找到原文）。</li>
-      <li>央行 11 月進場調節實際賣出的美元金額（官方未公布，無法以存底月減 67.99 億美元反推）。</li>
-      <li>金管會歷月外資淨匯出入官方月度總表，以及媒體轉述「史上單月最大」的官方原句（本次僅取得 11 月與 6 月新聞稿及年度概況表）。</li>
-      <li>官方口徑的外匯存底進口月數與短期外債覆蓋比率（本次未取得可用官方數字，僅以媒體轉述之 10 月進口額粗算）。</li>
-      <li>外資匯出資金的最終去向（官方文件未揭露流向哪個國家或資產）。</li>
-      <li>台股個股股價、大盤指數點數與漲跌，以及國安基金或限空令等股市措施（本專欄不討論個股與股價）。</li>
-    </ul>
-  </div>
-
-  <div class="related">
-    <h3>相關議題<small>這篇沒展開、值得再追的問題；之後做成解析會在這裡加連結</small></h3>
-    <ol>
-      <li><span class="rq">新台幣 11 月貶 1.42%，扣掉美元全面走強後還剩多少是自己的？</span><span class="rw">若美元走強占大宗，「外資出走讓新台幣重貶」要打折，也能對照日圓與盧比。</span></li>
-      <li><span class="rq">350 億與 82.78 億美元差 267 億，國際收支裡的外資股利支出能解釋多少？</span><span class="rw">官方沒拆解兩個口徑；若股利可解大半，「匯出創紀錄」多是配息季的效應。</span></li>
-      <li><span class="rq">存底月減 67.99 億美元，有多少是央行賣美元、多少只是匯率估值？</span><span class="rw">官方不公布賣出金額；用過去幾季存底變動與準備資產交易的差，可抓估值占比。</span></li>
-      <li><span class="rq">金管會月度序列中，11 月淨匯出 82.78 億美元真的是史上單月最大嗎？</span><span class="rw">「史上最大」只有媒體說，官方新聞稿沒這句；序列可確認或打折這個標題。</span></li>
-    </ol>
-  </div>
-</section>
-
-<section id="sources">
-  <h2 class="sec">來源與核對</h2>
-  <p class="trial"><b>這篇怎麼寫的：</b>所有核心數據與政策立場均回到央行、金管會、證交所與 Fed 的官方文件核對，引用的官方原文句逐字比對確認；僅見於媒體轉述的局長口述與未見於 PDF 原文的說法一律標註 C 級並與官方數字分開呈現。所有差額、百分比與倍數均標示「研究者推算」。</p>
-
-  <div class="card srcbar" role="img" aria-label="註腳共 20 則：官方原文（A 級）13 則占 65%；媒體報導與轉述（C 級）7 則占 35%">
-    <div class="track">
-      <i class="a" style="width:65%">官方原文 13</i><i class="c" style="width:35%">媒體 7</i>
-    </div>
-    <div class="keyl">
-      <span><i style="background:var(--ok)"></i>A 當事機關原文與官方統計：13 則（65%）</span>
-      <span><i style="background:var(--mid)"></i>C 媒體報導或口述轉述：7 則（35%）</span>
-    </div>
-  </div>
-
-  <div class="stats">
-    <div class="stat"><b>9／9</b><span>文中引用的官方原文句，均逐字核對</span></div>
-    <div class="stat"><b>20</b><span>則註腳來源（A 級 13 則、C 級 7 則）</span></div>
-    <div class="stat"><b>10 張</b><span>含真實數字或日期的視覺圖表</span></div>
-    <div class="stat"><b>3 組</b><span>分開核對的官方／口述口徑</span></div>
-  </div>
-
-  <div class="card fn">
-    <ol>
-      <li id="fn1"><span class="lv lvA">A</span>中央銀行，〈115年11月底外匯存底〉新聞稿（115新聞發布第196號），2026-12-04，<a href="https://www.cbc.gov.tw/tw/cp-302-195283-18c6a-1.html">cbc.gov.tw/tw/cp-302-195283-18c6a-1.html</a>。</li>
-      <li id="fn2"><span class="lv lvA">A</span>中央銀行，〈新台幣匯率由市場供需決定；近期新台幣貶值並非台美利差所致〉新聞稿（115新聞發布第194號），2026-11-30，<a href="https://www.cbc.gov.tw/tw/cp-302-195262-83102-1.html">cbc.gov.tw/tw/cp-302-195262-83102-1.html</a>。</li>
-      <li id="fn3"><span class="lv lvA">A</span>中央銀行，新聞參考資料二〈近期台灣國際收支與外匯市場供需之說明〉，2026-11-20，<a href="https://www.cbc.gov.tw/tw/cp-302-194215-1e291-1.html">cbc.gov.tw/tw/cp-302-194215-1e291-1.html</a>。</li>
-      <li id="fn4"><span class="lv lvA">A</span>中央銀行，歷月外匯存底新聞稿（2025-03 至 2026-10 月底，2025-04-07 至 2026-11-05 發布），例如 2026-10 底：<a href="https://www.cbc.gov.tw/tw/cp-302-194150-5dd50-1.html">cbc.gov.tw（10 月底）</a>、2026-06 底：<a href="https://www.cbc.gov.tw/tw/cp-302-192552-e54df-1.html">cbc.gov.tw（6 月底）</a>、2026-03 底：<a href="https://www.cbc.gov.tw/tw/cp-302-191086-13134-1.html">cbc.gov.tw（3 月底）</a>、2025-04 底：<a href="https://www.cbc.gov.tw/tw/cp-302-181433-714ac-1.html">cbc.gov.tw（2025 年 4 月底）</a>。</li>
-      <li id="fn5"><span class="lv lvA">A</span>中央銀行，〈115年中央銀行理監事聯席會議預定日期〉新聞稿，2025-12-18，<a href="https://www.cbc.gov.tw/tw/cp-357-189514-82841-1.html">cbc.gov.tw/tw/cp-357-189514-82841-1.html</a>。</li>
-      <li id="fn6"><span class="lv lvA">A</span>中央銀行，〈中央銀行理監事聯席會議決議新聞稿〉（115新聞發布第149號），2026-09-17，<a href="https://www.cbc.gov.tw/tw/cp-302-192864-4319f-1.html">cbc.gov.tw/tw/cp-302-192864-4319f-1.html</a>。</li>
-      <li id="fn7"><span class="lv lvA">A</span>中央銀行，常見問答〈如何查詢外資投資國內有價證券匯出入統計資料?〉，2019-09-19，<a href="https://www.cbc.gov.tw/tw/cp-2139-101131-ac17f-1.html">cbc.gov.tw/tw/cp-2139-101131-ac17f-1.html</a>。</li>
-      <li id="fn8"><span class="lv lvA">A</span>中央銀行，〈115年10月份台北外匯市場概況〉，2026-11-23，<a href="https://www.cbc.gov.tw/tw/cp-302-195214-b712a-1.html">cbc.gov.tw（10 月外匯概況）</a>；及〈115年第3季國際收支〉，2026-11-20，<a href="https://www.cbc.gov.tw/tw/cp-302-194211-214bc-1.html">cbc.gov.tw（第 3 季國際收支）</a>。</li>
-      <li id="fn9"><span class="lv lvA">A</span>中央銀行轉載台北外匯經紀股份有限公司，〈新臺幣對美元銀行間成交之收盤匯率〉（2025-09 至 2026-12-04 日資料），<a href="https://www.cbc.gov.tw/tw/lp-645-1.html">cbc.gov.tw/tw/lp-645-1.html</a>。</li>
-      <li id="fn10"><span class="lv lvA">A</span>金融監督管理委員會證券期貨局，〈外資及陸資投資國內證券情形〉新聞稿（115年11月），2026-12-04，<a href="https://www.fsc.gov.tw/uploaddowndoc?file=news/202612041619530.pdf&amp;filedisplay=115%E5%B9%B411%E6%9C%88-%E5%A4%96%E8%B3%87%E6%96%B0%E8%81%9E%E7%A8%BF-%E4%B8%AD%E6%96%87.pdf&amp;flag=doc">fsc.gov.tw（115 年 11 月外資新聞稿 PDF）</a>。</li>
-      <li id="fn11"><span class="lv lvA">A</span>金融監督管理委員會證券期貨局，〈外資及陸資投入我國股市概況表〉（2017–2025 年度，更新日期 2026-03-26），<a href="https://www.sfb.gov.tw/ch/home.jsp?id=1024&amp;parentpath=0%2C4%2C109">sfb.gov.tw（年度概況表）</a>；及 115 年 6 月外資新聞稿（2026-07-06），<a href="https://www.sfb.gov.tw/uploaddowndoc?file=news%2F202607061622130.pdf&amp;filedisplay=115%E5%B9%B46%E6%9C%88-%E5%A4%96%E8%B3%87%E6%96%B0%E8%81%9E%E7%A8%BF-%E4%B8%AD%E6%96%87.pdf&amp;flag=doc">sfb.gov.tw（115 年 6 月外資新聞稿 PDF）</a>。</li>
-      <li id="fn12"><span class="lv lvA">A</span>臺灣證券交易所，〈三大法人買賣金額統計表〉（2025-11 至 2026-11 月資料及 2026-12-01 至 12-04 日資料），2026-11 月資料：<a href="https://www.twse.com.tw/fund/BFI82U?response=json&amp;type=month&amp;monthDate=20261101">twse.com.tw/fund/BFI82U（2026-11）</a>。</li>
-      <li id="fn13"><span class="lv lvA">A</span>美國聯邦準備理事會（Fed），2026-10-28 FOMC 聲明，<a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm">federalreserve.gov（10/28 聲明）</a>；及 2026 年 FOMC 會議日程，<a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm">federalreserve.gov（2026 日程）</a>。</li>
-      <li id="fn14"><span class="lv lvC">C</span>鉅亨網，〈外匯存底降至逾1年半低 央行：11月外資匯出超過1兆元〉，2026-12-04，<a href="https://news.cnyes.com/news/id/6680553">news.cnyes.com/news/id/6680553</a>（轉述外匯局局長 12/4 口頭說明，官方逐字稿未找到；此報導將局長名字寫為「蔡炯民」，其餘多數媒體寫為「蔡烱民」）。</li>
-      <li id="fn15"><span class="lv lvC">C</span>聯合新聞網（轉載中央社），〈股災引爆外資匯出創紀錄〉，2026-12-04，<a href="https://udn.com/news/story/7239/9920890">udn.com/news/story/7239/9920890</a>（轉述局長口述 350 億美元、11 月貶 4.68 角、出口商與個人賣匯及利差說法；另稱存底為去年 5 月以來最低）。</li>
-      <li id="fn16"><span class="lv lvC">C</span>Yahoo 新聞（轉載自由時報），〈外資匯出逾兆元創紀錄 央行拋匯穩市 11月外匯存底大減67.99億美元〉，2026-12-04，<a href="https://tw.news.yahoo.com/%E5%A4%96%E8%B3%87%E5%8C%AF%E5%87%BA%E9%80%BE%E5%85%86%E5%85%83%E5%89%B5%E7%B4%80%E9%8C%84-%E5%A4%AE%E8%A1%8C%E6%8B%8B%E5%8C%AF%E7%A9%A9%E5%B8%82-11%E6%9C%88%E5%A4%96%E5%8C%AF%E5%AD%98%E5%BA%95%E5%A4%A7%E6%B8%9B67-99%E5%84%84%E7%BE%8E%E5%85%83-093755978.html">tw.news.yahoo.com（轉載自由時報）</a>（轉述局長口述單月淨匯出約 350 億美元、另列賣超約 1 兆元與成因說明）。</li>
-      <li id="fn17"><span class="lv lvC">C</span>VOCO News，〈11月外資淨匯出350億美元〉，2026-12-04，<a href="https://news.vocofm.com/%E8%B2%A1%E7%B6%93%E6%96%B0%E8%81%9E/215620">news.vocofm.com（215620）</a>（轉述局長談美元指數 105、Fed 明年至少 1 碼）；世界日報，〈外資11月匯出350億〉，2026-12-04，<a href="https://www.worldjournal.com/wj/story/121347/9921500">worldjournal.com（9921500）</a>（轉述局長稱 11 月美元指數漲 2.46%、新台幣同期貶 0.94%）。</li>
-      <li id="fn18"><span class="lv lvC">C</span>經濟日報，〈外陸資11月賣股9,906億〉，2026-12-05，<a href="https://money.udn.com/money/story/5613/9921179">money.udn.com/money/story/5613/9921179</a>；中央社，〈外陸資11月淨匯出82.78億美元〉，2026-12-04，<a href="https://www.cna.com.tw/news/afe/202612040274.aspx">cna.com.tw/news/afe/202612040274.aspx</a>（轉述金管會「史上單月最大」「連兩月淨匯出」「單月賣超 9,906.06 億元」等說法，均未見於金管會新聞稿 PDF 原文）。</li>
-      <li id="fn19"><span class="lv lvC">C</span>經濟日報，〈10月外匯存底、外資匯出約280億美元〉，2026-11-05，<a href="https://money.udn.com/money/story/5613/9860265">money.udn.com/money/story/5613/9860265</a>（轉述外匯局局長 11/5 口述：10 月外資淨匯出 280 億美元創高、先前紀錄約 270 億美元）。</li>
-      <li id="fn20"><span class="lv lvC">C</span>科技新報，〈10月出口967.6億美元〉，2026-11-09，<a href="https://finance.technews.tw/2026/11/09/october-exports-hit-record-high-of-96760-million/">finance.technews.tw（10 月進出口）</a>（轉述財政部統計：10 月進口 688.9 億美元；財政部原始文件未取得）。</li>
-    </ol>
-  </div>
-
-  <p class="foot">本文資料截至 2026-12-06 17:10（台灣時間）。央行、金管會、證交所與美國聯準會內容以官方原始文件為準；僅有媒體轉述之口頭說明均標示為 C 級。這頁是資訊整理，不是投資建議。</p>
-</section>
-
+<div class="urow"><div class="nm">2026-⁠09～<wbr/>11 合計<small>−<wbr/>122.66 億⁠｜<wbr/>2.04%｜<wbr/>約 2 格</small></div><div class="cells real" data-n="2.04"><i></i><i></i></div></div>
+<div class="urow"><div class="nm">2026-⁠03（最大）<small>−<wbr/>86.01 億⁠｜<wbr/>1.42%｜<wbr/>約 1.4 格</small></div><div class="cells real" data-n="1.42"><i></i></div></div>
+<div class="urow"><div class="nm">2026-⁠06（第二）<small>−<wbr/>79.22 億⁠｜<wbr/>1.31%｜<wbr/>約 1.3 格</small></div><div class="cells real" data-n="1.31"><i></i></div></div>
+<div class="urow"><div class="nm">2026-⁠11（本月）<small>−<wbr/>67.99 億⁠｜<wbr/>1.14%｜<wbr/>約 1.1 格</small></div><div class="cells real" data-n="1.14"><i></i></div></div>
+</div></div><div class="ff"><div class="fnote"><p>1 格＝1%（滿 0.5 格畫半格，不足 0.5 格不畫）。各列為減幅除以前一期底存底：11 月 67.99÷5,964.37＝1.14%、3 月 86.01÷6,054.87＝1.42%、6 月 79.22÷6,050.74＝1.31%、連 3 月合計 122.66÷6,019.04＝2.04%。<span class="nb"><span class="rj">研究者推算</span><sup><a href="#fn1">1</a><a href="#fn4">4</a></sup></span></p></div></div></figure><figure class="fig w"><figcaption><h3 class="ft"><span class="ph">外資<wbr>持有<wbr>部位<wbr>約<wbr>當<wbr>外匯存底<wbr>比率：</span><span class="ph">從 9 月 321% 降至 11 月 263%</span></h3></figcaption><div class="plot2"><div aria-label="2026年3月至11月外資持有股債加新台幣存款約當外匯存底比率：3月211%、4月268%、5月313%、6月316%、7月280%、8月309%、9月321%、10月292%、11月263%" class="card rates" role="img">
+<div class="rr"><div class="nm">2026-⁠03</div><div class="tr"><i class="net" style="width:65.7%"></i></div><div class="v"><b>211%</b><small><span class="nb">12,593 億美元</span></small></div></div>
+<div class="rr"><div class="nm">2026-⁠04</div><div class="tr"><i class="net" style="width:83.5%"></i></div><div class="v"><b>268%</b><small><span class="nb">16,149 億美元</span></small></div></div>
+<div class="rr"><div class="nm">2026-⁠05</div><div class="tr"><i class="net" style="width:97.5%"></i></div><div class="v"><b>313%</b><small><span class="nb">18,956 億美元</span></small></div></div>
+<div class="rr"><div class="nm">2026-⁠06</div><div class="tr"><i class="net" style="width:98.4%"></i></div><div class="v"><b>316%</b><small><span class="nb">18,885 億美元</span></small></div></div>
+<div class="rr"><div class="nm">2026-⁠07</div><div class="tr"><i class="net" style="width:87.2%"></i></div><div class="v"><b>280%</b><small><span class="nb">16,631 億美元</span></small></div></div>
+<div class="rr"><div class="nm">2026-⁠08</div><div class="tr"><i class="net" style="width:96.3%"></i></div><div class="v"><b>309%</b><small><span class="nb">18,610 億美元</span></small></div></div>
+<div class="rr"><div class="nm">2026-⁠09</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>321%</b><small><span class="nb">19,272 億美元</span></small></div></div>
+<div class="rr"><div class="nm">2026-⁠10</div><div class="tr"><i class="net" style="width:91.0%"></i></div><div class="v"><b>292%</b><small><span class="nb">17,426 億美元</span></small></div></div>
+<div class="rr tw"><div class="nm">2026-⁠11</div><div class="tr"><i class="net" style="width:81.9%"></i></div><div class="v"><b>263%</b><small><span class="nb">15,527 億美元</span></small></div></div>
+<div class="rkey">
+<span><i style="background:var(--b-net)"></i>外資持有國內股債（按市價）加新臺幣存款約當外匯存底比率（官方原文 A）</span>
 </div>
+</div></div><div class="ff"><div class="fnote"><p>資料來源：央行歷月外匯存底新聞稿註記（A）；寬度＝比率÷321×100%。此為「持有部位市值」，數字從 9 月 19,272 億降至 11 月 15,527 億美元包含股票與債券價格變動，不是資金匯出流量，不能解讀為外資流失了 <span class="nb">3,745 億美元。<sup><a href="#fn1">1</a><a href="#fn4">4</a></sup></span></p></div></div></figure><figure class="fig w"><figcaption><h3 class="ft"><span class="ph">證交所<wbr>外資<wbr>及<wbr>陸<wbr>資<wbr>月<wbr>買賣超：</span><span class="ph">10、<wbr>11 月<wbr>連續<wbr>接近<wbr>或<wbr>超過 1 兆元</span></h3></figcaption><div class="plot2"><div aria-label="2025年11月至2026年11月證交所外資及陸資（不含自營商）月買賣差額（億元）：2025-11 賣超3,748.96、2025-12 賣超602.51、2026-01 買超87.71、2026-02 買超1,259.46、2026-03 賣超9,682.13、2026-04 買超2,481.19、2026-05 買超2,360.20、2026-06 賣超6,017.97、2026-07 賣超7,389.27、2026-08 買超3,568.17、2026-09 賣超417.25、2026-10 賣超9,943.17、2026-11 賣超10,873.80" class="card rates" role="img">
+<div class="rr"><div class="nm">2025-⁠11</div><div class="tr"><i class="bar-neg" style="width:34.5%"></i></div><div class="v"><b>−3,749.0 億</b><small><span class="nb">賣超</span></small></div></div>
+<div class="rr"><div class="nm">2025-⁠12</div><div class="tr"><i class="bar-neg" style="width:5.5%"></i></div><div class="v"><b>−602.5 億</b><small><span class="nb">賣超</span></small></div></div>
+<div class="rr"><div class="nm">2026-⁠01</div><div class="tr"><i class="bar-pos" style="width:0.8%"></i></div><div class="v"><b>+87.7 億</b><small><span class="nb">買超</span></small></div></div>
+<div class="rr"><div class="nm">2026-⁠02</div><div class="tr"><i class="bar-pos" style="width:11.6%"></i></div><div class="v"><b>+1,259.5 億</b><small><span class="nb">買超</span></small></div></div>
+<div class="rr"><div class="nm">2026-⁠03</div><div class="tr"><i class="bar-neg" style="width:89.0%"></i></div><div class="v"><b>−9,682.1 億</b><small><span class="nb">賣超</span></small></div></div>
+<div class="rr"><div class="nm">2026-⁠04</div><div class="tr"><i class="bar-pos" style="width:22.8%"></i></div><div class="v"><b>+2,481.2 億</b><small><span class="nb">買超</span></small></div></div>
+<div class="rr"><div class="nm">2026-⁠05</div><div class="tr"><i class="bar-pos" style="width:21.7%"></i></div><div class="v"><b>+2,360.2 億</b><small><span class="nb">買超</span></small></div></div>
+<div class="rr"><div class="nm">2026-⁠06</div><div class="tr"><i class="bar-neg" style="width:55.3%"></i></div><div class="v"><b>−6,018.0 億</b><small><span class="nb">賣超</span></small></div></div>
+<div class="rr"><div class="nm">2026-⁠07</div><div class="tr"><i class="bar-neg" style="width:68.0%"></i></div><div class="v"><b>−7,389.3 億</b><small><span class="nb">賣超</span></small></div></div>
+<div class="rr"><div class="nm">2026-⁠08</div><div class="tr"><i class="bar-pos" style="width:32.8%"></i></div><div class="v"><b>+3,568.2 億</b><small><span class="nb">買超</span></small></div></div>
+<div class="rr"><div class="nm">2026-⁠09</div><div class="tr"><i class="bar-neg" style="width:3.8%"></i></div><div class="v"><b>−417.3 億</b><small><span class="nb">賣超</span></small></div></div>
+<div class="rr"><div class="nm">2026-⁠10</div><div class="tr"><i class="bar-neg" style="width:91.4%"></i></div><div class="v"><b>−9,943.2 億</b><small><span class="nb">賣超</span></small></div></div>
+<div class="rr tw"><div class="nm">2026-⁠11</div><div class="tr"><i class="bar-neg" style="width:100%"></i></div><div class="v"><b>−10,873.8 億</b><small>13 個月<wbr/>最大<wbr/><span class="nb">賣超</span></small></div></div>
+<div class="rkey">
+<span><i style="background:var(--ok);color:var(--ink)"></i>買超（新台幣億元，證交所官方 A）</span>
+<span><i style="background:var(--bad)"></i>賣超（新台幣億元，證交所官方 A）</span>
+</div>
+</div></div><div class="ff"><div class="fnote"><p>資料來源：臺灣證券交易所〈三大法人買賣金額統計表〉月資料（A，不含外資自營商，含一般、零股、盤後定價、鉅額），數值四捨五入至小數第一位顯示；寬度＝|數值|÷10,873.8×100%。11 月比 10 月多賣超約 930.6 億元；進入 12 月後，12/1⁠～⁠12/4 四個交易日合計約賣超 53.5 億元（12/1 買超 17.6 億、12/2 賣超 2.7 億、12/3 買超 343.8 億、12/4 賣超 <span class="nb">412.2 億）。<span class="rj">研究者推算</span><sup><a href="#fn12">12</a></sup></span></p></div></div></figure><figure class="fig w"><figcaption><h3 class="ft"><span class="ph">新<wbr>台<wbr>幣<wbr>兌<wbr>美元<wbr>月內<wbr>收盤<wbr>區間：</span><span class="ph">11 月<wbr>移至 32.592～<wbr>33.126 元</span></h3></figcaption><div class="plot2"><div aria-label="2026年3月至11月新台幣兌美元銀行間收盤區間（元）：3月31.431至32.092、4月31.467至31.972、5月31.384至31.650、6月31.379至31.860、7月31.874至32.454、8月31.628至32.447、9月31.505至31.888、10月31.781至32.617（10/30收32.478）、11月32.592至33.126（11/30收32.946，11/25最弱33.126）" class="card band" role="img">
+<div class="rowlab">2026-⁠03（31.431～<wbr/>32.092⁠｜<wbr/>月底 31.980）</div>
+<div class="track"><div class="seg" style="width:6.9%"></div><div class="seg ask" style="width:34.8%"></div><div class="seg" style="width:58.3%"></div></div>
+<div class="rowlab">2026-⁠04（31.467～<wbr/>31.972⁠｜<wbr/>月底 31.648）</div>
+<div class="track"><div class="seg" style="width:8.8%"></div><div class="seg ask" style="width:26.6%"></div><div class="seg" style="width:64.6%"></div></div>
+<div class="rowlab">2026-⁠05（31.384～<wbr/>31.650⁠｜<wbr/>月底 31.384）</div>
+<div class="track"><div class="seg" style="width:4.4%"></div><div class="seg ask" style="width:14.0%"></div><div class="seg" style="width:81.6%"></div></div>
+<div class="rowlab">2026-⁠06（31.379～<wbr/>31.860⁠｜<wbr/>月底 31.837）</div>
+<div class="track"><div class="seg" style="width:4.2%"></div><div class="seg ask" style="width:25.3%"></div><div class="seg" style="width:70.5%"></div></div>
+<div class="rowlab">2026-⁠07（31.874～<wbr/>32.454⁠｜<wbr/>月底 32.292）</div>
+<div class="track"><div class="seg" style="width:30.2%"></div><div class="seg ask" style="width:30.5%"></div><div class="seg" style="width:39.3%"></div></div>
+<div class="rowlab">2026-⁠08（31.628～<wbr/>32.447⁠｜<wbr/>月底 31.666）</div>
+<div class="track"><div class="seg" style="width:17.3%"></div><div class="seg ask" style="width:43.1%"></div><div class="seg" style="width:39.6%"></div></div>
+<div class="rowlab">2026-⁠09（31.505～<wbr/>31.888⁠｜<wbr/>月底 31.852）</div>
+<div class="track"><div class="seg" style="width:10.8%"></div><div class="seg ask" style="width:20.2%"></div><div class="seg" style="width:69.0%"></div></div>
+<div class="rowlab">2026-⁠10（31.781～<wbr/>32.617⁠｜<wbr/>10/30 收 32.478）</div>
+<div class="track"><div class="seg" style="width:25.3%"></div><div class="seg num" style="width:44.0%"></div><div class="seg" style="width:30.7%"></div></div>
+<div class="rowlab">2026-⁠11（32.592～<wbr/>33.126⁠｜<wbr/>11/30 收 32.946，<wbr/>11/25 最弱）</div>
+<div class="track"><div class="seg" style="width:68.0%"></div><div class="seg num" style="width:28.1%"></div><div class="seg" style="width:3.9%"></div></div>
+<div class="ticks"><span style="left:0">31.30</span><span style="left:26.3%">31.80</span><span style="left:52.6%">32.30</span><span style="left:78.9%">32.80</span><span style="left:100%">33.20 元</span></div>
+<div class="keyl">
+<span><i style="background:var(--b-add);color:var(--ink)"></i>2026-⁠03⁠～⁠09 月內銀行間收盤高低範圍（越往右代表新台幣越弱，官方 <span class="nb">A）<sup><a href="#fn9">9</a></sup></span></span>
+<span><i style="background:var(--b-net)"></i>2026-⁠10⁠～⁠11 月內收盤範圍：月底收盤由 10/30 的 32.478 移至 11/30 的 32.946（貶 0.468 元，約 1.42%；12/4 收 32.981）<span class="nb"><span class="rj">研究者推算</span><sup><a href="#fn9">9</a></sup></span></span>
+</div>
+</div></div><div class="ff"><div class="fnote"><p>資料來源：央行轉載台北外匯經紀公司銀行間收盤匯率（A）；橫軸範圍 31.30⁠～⁠33.20 元（總寬 1.90 元），各段位置與寬度＝（數值−31.30）÷1.90×100%。<span class="rj">研究者推算</span></p></div></div></figure><figure class="fig w"><figcaption><h3 class="ft"><span class="ph">對照<wbr>歷年<wbr>規模：</span><span class="ph">11 月<wbr>單月<wbr>淨<wbr>匯出 82.78 億，</span><span class="ph">約<wbr>為 2022 全年的 61%</span></h3></figcaption><div class="plot2"><div aria-label="金管會外資及陸資年度淨匯出入變動（億美元）對照2026年11月單月：2018年減103.40、2019年增158.85、2020年減50.54、2021年增210.51、2022年減135.80、2023年增294.78、2024年增378.17、2025年增368.48；2026年11月單月減82.78" class="card rates" role="img">
+<div class="rr"><div class="nm">2018 全年</div><div class="tr"><i class="bar-neg" style="width:27.3%"></i></div><div class="v"><b>−103.40 億</b><small>淨<wbr/><span class="nb">匯出年</span></small></div></div>
+<div class="rr"><div class="nm">2019 全年</div><div class="tr"><i class="bar-pos" style="width:42.0%"></i></div><div class="v"><b>+158.85 億</b><small>淨<wbr/><span class="nb">匯入年</span></small></div></div>
+<div class="rr"><div class="nm">2020 全年</div><div class="tr"><i class="bar-neg" style="width:13.4%"></i></div><div class="v"><b>−50.54 億</b><small>淨<wbr/><span class="nb">匯出年</span></small></div></div>
+<div class="rr"><div class="nm">2021 全年</div><div class="tr"><i class="bar-pos" style="width:55.7%"></i></div><div class="v"><b>+210.51 億</b><small>淨<wbr/><span class="nb">匯入年</span></small></div></div>
+<div class="rr"><div class="nm">2022 全年</div><div class="tr"><i class="bar-neg" style="width:35.9%"></i></div><div class="v"><b>−135.80 億</b><small>近 8 年<wbr/>最大<wbr/>淨<wbr/><span class="nb">匯出年</span></small></div></div>
+<div class="rr"><div class="nm">2023 全年</div><div class="tr"><i class="bar-pos" style="width:78.0%"></i></div><div class="v"><b>+294.78 億</b><small>淨<wbr/><span class="nb">匯入年</span></small></div></div>
+<div class="rr"><div class="nm">2024 全年</div><div class="tr"><i class="bar-pos" style="width:100%"></i></div><div class="v"><b>+378.17 億</b><small>淨<wbr/><span class="nb">匯入年</span></small></div></div>
+<div class="rr"><div class="nm">2025 全年</div><div class="tr"><i class="bar-pos" style="width:97.4%"></i></div><div class="v"><b>+368.48 億</b><small>淨<wbr/><span class="nb">匯入年</span></small></div></div>
+<div class="rr tw"><div class="nm">2026-⁠11 單月</div><div class="tr"><i class="bar-neg" style="width:21.9%"></i></div><div class="v"><b>−82.78 億</b><small>單月，<wbr/>非<wbr/><span class="nb">全年</span></small></div></div>
+<div class="rkey">
+<span><i style="background:var(--ok);color:var(--ink)"></i>年度淨匯入（億美元，金管會 A 推算）</span>
+<span><i style="background:var(--bad)"></i>年度或單月淨匯出（億美元，金管會 A）</span>
+</div>
+</div></div><div class="ff"><div class="fnote"><p>2018⁠～⁠2025 年為金管會證期局年度概況表「總累積匯入淨額」逐年相減（如 2022 年 2,160.17−2,295.97＝−135.80 億美元），2026-⁠11 單月 82.78 億美元約為 2022 全年的 61%；寬度＝|數值|÷378.17×100%。<span class="nb"><span class="rj">研究者推算</span><sup><a href="#fn10">10</a><a href="#fn11">11</a></sup></span> 2026 年初至 11 月底累計仍是大幅淨匯入 <b>936.51 億美元</b>（上半年底累積 3,969.43 億，7⁠～⁠11 月合計仍淨匯入 <span class="nb">168.71 億）。<span class="rj">研究者推算</span><sup><a href="#fn10">10</a><a href="#fn11">11</a></sup></span> 至於央行外匯局局長口述的單月匯出紀錄（「先前約 270 億 → 10 月 280 億 → 11 月 350 億美元」）屬媒體轉述，口徑與金管會不同，故不混畫<span class="nb">於上圖。<span class="lv lvC">C</span><sup><a href="#fn14">14</a><a href="#fn19">19</a></sup></span></p></div></div></figure><figure class="fig w"><figcaption><h3 class="ft">接下來的<wbr>五個<wbr>關鍵<wbr>檢核<wbr>日<wbr>（距 2026-⁠12-⁠06 的<wbr>天數<wbr>與間隔）</h3></figcaption><div class="plot2"><div aria-label="未來五個檢核時點距2026-12-06的天數：12/08至09美東Fed會議（3天後）、12/17央行理監事會（11天後）、約01/05前金管會12月外資（30天後）、01/06央行12月底存底（31天後）、02/26央行第4季國際收支（82天後）" class="card ms" role="img">
+<div class="bars">
+<div><b>3 天後</b><i style="height:3.7%"></i></div>
+<div><b>11 天後</b><i style="height:13.4%"></i></div>
+<div><b>30 天後</b><i style="height:36.6%"></i></div>
+<div><b>31 天後</b><i style="height:37.8%"></i></div>
+<div><b>82 天後</b><i style="height:100%"></i></div>
+</div>
+<div class="lab">
+<div>12/08～<wbr/>09<small>Fed<wbr/><span class="nb">（美東）</span></small></div>
+<div>12/17<small>央行<wbr/>理<wbr/><span class="nb">監事會</span></small></div>
+<div>約 01/05 前<small>金管會<wbr/><span class="nb">（推估）</span></small></div>
+<div>01/06<small>12 月底<wbr/><span class="nb">存底</span></small></div>
+<div>02/26<small>Q4 國<span class="nb">際收支</span></small></div>
+</div>
+<div aria-hidden="true" class="ruler">
+<span class="wait" style="flex:11">11 天<wbr/>（Fed → 央行）</span><span style="flex:20">20 天<wbr/>（看 12 月<wbr/>外資<wbr/>與存底）</span><span style="flex:51">51 天<wbr/>（等<wbr/>第 4 季<wbr/>國際收支）</span>
+</div>
+</div></div><div class="ff"><div class="fnote"><p>柱高＝距 2026-⁠12-⁠06 之天數÷82×100%，下方時間尺按三段間隔天數（11、20、51 天）等比<span class="nb">例繪製。<span class="rj">研究者推算</span></span> Fed 決議依慣例於美東 12/9 下午 2 時公布，約為台灣時間 12/10 凌晨 3 時；另央行已預告 12/22 16:20（16 天後）發布 11 月份台北外匯<span class="nb">市場概況。<sup><a href="#fn1">1</a><a href="#fn5">5</a><a href="#fn8">8</a><a href="#fn13">13</a></sup></span></p></div></div></figure><h3 class="subh"><span class="ph">事件<wbr>完整<wbr>時間<wbr>線<wbr>（除<wbr>標註<wbr>美東外，</span><span class="ph">皆<wbr>為台灣<wbr>時間）</span></h3><ol class="tl w">
+<li class="tw"><div class="d">2026-⁠09-⁠17</div><div class="e">央行理監事會維持政策利率（重貼現率 2%）；決議文已提及外資淨匯出使市場利率走升，並重申失序時維持匯<span class="nb">市秩序。<span class="lv lvA">A</span><sup><a href="#fn6">6</a></sup></span></div></li>
+<li class="us"><div class="d">2026-⁠10-⁠28<small>美<span class="nb">東時間</span></small></div><div class="e">Fed FOMC 維持聯邦資金利率目標區間於 3.75%⁠～⁠4.00%，兩位委員主張升息 1/4 個<span class="nb">百分點。<span class="lv lvA">A</span><sup><a href="#fn13">13</a></sup></span></div></li>
+<li class="tw"><div class="d">2026-⁠11-⁠05</div><div class="e">央行公布 10 月底外匯存底 5,964.37 億美元（月減 <span class="nb">43.08 億美元）<span class="lv lvA">A</span>；</span>外匯局局長口述 10 月外資淨匯出 280 億美元創高，高於先前單月約 270 億美<span class="nb">元紀錄。<span class="lv lvC">C</span><sup><a href="#fn4">4</a><a href="#fn19">19</a></sup></span></div></li>
+<li class="tw"><div class="d">2026-⁠11-⁠20</div><div class="e">央行發布三份新聞參考資料與第 3 季國際收支，指出前 10 月外資股市賣超約 2.3 兆元併同股利匯出是近期新台幣貶<span class="nb">值主因。<span class="lv lvA">A</span><sup><a href="#fn3">3</a><a href="#fn8">8</a></sup></span></div></li>
+<li class="tw"><div class="d">2026-⁠11-⁠23</div><div class="e">央行發布 10 月份台北外匯市場概況，並預告 11 月份概況於 12/22 <span class="nb">16:20 發布。<span class="lv lvA">A</span><sup><a href="#fn8">8</a></sup></span></div></li>
+<li class="tw"><div class="d">2026-⁠11-⁠25</div><div class="e">新台幣兌美元銀行間收盤匯率跌至 33.126 元，為 11 月最<span class="nb">弱價位。<span class="lv lvA">A</span><sup><a href="#fn9">9</a></sup></span></div></li>
+<li class="tw"><div class="d">2026-⁠11-⁠30</div><div class="e">央行發布新聞稿重申匯率由市場供需決定、貶值非台美利差所致、無特定防守價位；同日證交所 11 月統計出爐，外資及陸資賣超 <span class="nb">10,873.8 億元。<span class="lv lvA">A</span><sup><a href="#fn2">2</a><a href="#fn12">12</a></sup></span></div></li>
+<li class="big"><div class="d">2026-⁠12-⁠04<small><span class="nb">週五</span></small></div><div class="e"><b>央行公布 11 月底存底 5,896.38 億美元（減 67.99 億）</b>；金管會公布 11 月外陸資淨匯出 <span class="nb">82.78 億美元 <span class="lv lvA">A</span>。</span>外匯局局長口頭說明 11 月外資匯出約 350 億美元創新高，媒體陸續換算為「逾 1 兆元」<span class="nb">報導。<span class="lv lvC">C</span></span> 同日新台幣收 32.981 元，證交所 12/1⁠～⁠12/4 四天外陸資合計約賣超 <span class="nb">53.5 億元。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a><a href="#fn9">9</a><a href="#fn10">10</a><a href="#fn12">12</a><a href="#fn14">14</a></sup></span></div></li>
+<li class="fut"><div class="d">2026-⁠12-⁠08⁠～<wbr>⁠09<small>美<span class="nb">東時間</span></small></div><div class="e">Fed FOMC 會議（含經濟預測），決議推算於台灣時間 12/10 凌晨 <span class="nb">3 時公布。<span class="lv lvA">A</span><sup><a href="#fn13">13</a></sup></span></div></li>
+<li class="fut"><div class="d">2026-⁠12-⁠17</div><div class="e">央行第 4 季理監事聯席會議及會後<span class="nb">記者會。<span class="lv lvA">A</span><sup><a href="#fn5">5</a></sup></span></div></li>
+<li class="fut"><div class="d">2026-⁠12-⁠22</div><div class="e">央行發布 11 月份台北外匯市場概況（16:20）。<span class="nb"><span class="lv lvA">A</span><sup><a href="#fn8">8</a></sup></span></div></li>
+<li class="fut"><div class="d">2027-⁠01-⁠06</div><div class="e">央行公布 12 月底外匯存底（16:20）；金管會 12 月外資新聞稿推估於 1/5 前<span class="nb">後發布。<span class="lv lvA">A</span><sup><a href="#fn1">1</a><a href="#fn7">7</a></sup></span></div></li>
+<li class="fut"><div class="d">2027-⁠02-⁠26</div><div class="e">央行公布 115 年第 4 季國際收支（16:20）。<span class="nb"><span class="lv lvA">A</span><sup><a href="#fn8">8</a></sup></span></div></li>
+</ol></div></section><section id="s4" class="tA"><div class="g"><h2 class="sec"><span class="k"><i>4</i>各方說法</span><span class="c"><span class="ph">六項<wbr>爭點<wbr>逐一<wbr>核對，</span><span class="ph">央行<wbr>書面<wbr>與口述<wbr>重點<wbr>並列</span></span></h2><p class="take">把 12/4 前後的六項主要說法回到原始文件比對：存底金額、金管會淨匯出與證交所賣超三組官方數字都成立，但「新聞稿寫了逾 1 兆元」不成立，口述的 350 億美元、0.94% 貶幅與「史上單月最大」都缺乏官方書面<span class="nb">原文佐證。<sup><a href="#fn1">1</a><a href="#fn10">10</a><a href="#fn12">12</a></sup></span></p><div class="rul w">
+<div class="r">
+<div class="issue">央行<wbr/>新聞稿寫了<wbr/>「外資<wbr/>匯出<wbr/>逾 1 兆元」<small>媒體標題常<span class="nb">見解讀</span></small></div>
+<span class="chip bad"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="currentColor" r="8"></circle><path d="M5.6 5.6l5.8 5.8M11.4 5.6l-5.8 5.8" stroke="var(--paper)" stroke-width="1.8"></path></svg>不成立</span>
+<div class="why">央行 12/4 新聞稿沒有任何外資匯出數字，350 億美元與換算逾 1 兆元均出自局長口述與<span class="nb">媒體換算。<sup><a href="#fn1">1</a><a href="#fn14">14</a></sup></span></div>
+</div>
+<div class="r">
+<div class="issue">外資 11 月<wbr/>匯出 350 億美元<small>央行外匯局局長 12/<span class="nb">4 說明</span></small></div>
+<span class="chip mid"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="none" r="7.2" stroke="currentColor" stroke-width="1.6"></circle><path d="M8.5 1.3a7.2 7.2 0 0 1 0 14.4z" fill="currentColor"></path></svg>僅媒體轉述</span>
+<div class="why">多家媒體一致轉述 350 億美元，但央行網站無逐字稿，亦未說明其定義與金管會數字的差異（等級 C<span class="nb">）。<sup><a href="#fn14">14</a><a href="#fn15">15</a><a href="#fn16">16</a></sup></span></div>
+</div>
+<div class="r">
+<div class="issue">外資 11 月<wbr/>賣<wbr/>超 1 兆 873 億元<small>11/30⁠～⁠12/1 媒<span class="nb">體報導</span></small></div>
+<span class="chip ok"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="currentColor" r="8"></circle><path d="M4.8 8.8l2.5 2.5 4.9-5.2" fill="none" stroke="var(--paper)" stroke-width="1.8"></path></svg>數字成立</span>
+<div class="why">證交所月統計外資及陸資（不含自營商）買賣差額為 −10,873.8 億元，但屬於股票賣超，不是<span class="nb">資金匯出。<sup><a href="#fn12">12</a></sup></span></div>
+</div>
+<div class="r">
+<div class="issue">外<wbr/>陸<wbr/>資 11 月<wbr/>淨<wbr/>匯出 82.78 億美元、<wbr/>史上<wbr/>最大<small>金管會 12/4 公告<span class="nb">與媒體</span></small></div>
+<span class="chip mid"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="none" r="7.2" stroke="currentColor" stroke-width="1.6"></circle><path d="M8.5 1.3a7.2 7.2 0 0 1 0 14.4z" fill="currentColor"></path></svg>部分成立</span>
+<div class="why">82.78 億美元見於金管會新聞稿 PDF（A）；「史上單月最大」與「連兩月淨匯出」僅見媒體轉述，PDF 無此句（C<span class="nb">）。<sup><a href="#fn10">10</a><a href="#fn18">18</a></sup></span></div>
+</div>
+<div class="r">
+<div class="issue">外匯存底<wbr/>降到<wbr/>逾 1 年<wbr/>半<wbr/>新低<small>鉅亨網 vs. <span class="nb">中央社</span></small></div>
+<span class="chip ok"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="currentColor" r="8"></circle><path d="M4.8 8.8l2.5 2.5 4.9-5.2" fill="none" stroke="var(--paper)" stroke-width="1.8"></path></svg>月底序列成立</span>
+<div class="why">11 月底 5,896.38 億是 2025-⁠04 底（5,828.32 億）以來最低；中央社寫「去年 5 月以來」與 5 月底 <span class="nb">5,929.48 億不符。<sup><a href="#fn1">1</a><a href="#fn4">4</a><a href="#fn15">15</a></sup></span></div>
+</div>
+<div class="r">
+<div class="issue">新<wbr/>台<wbr/>幣 11 月<wbr/>貶值 0.94%<small>局長口述（媒<span class="nb">體轉述）</span></small></div>
+<span class="chip out"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="none" r="7.2" stroke="currentColor" stroke-width="1.6"></circle><path d="M5 8.5h7" stroke="currentColor" stroke-width="1.8"></path></svg>口徑對不上</span>
+<div class="why">台北外匯經紀公司收盤匯率（32.478 → 32.946）算得貶幅約 1.42%，0.94% 所用基準日<span class="nb">未查到。<span class="rj">研究者推算</span><sup><a href="#fn9">9</a><a href="#fn17">17</a></sup></span></div>
+</div>
+</div><div class="cl w"><div class="cc"><div class="top"><span class="lv lvA">A 官方書面</span></div><p class="who">中央銀行<wbr>（新聞稿<wbr>與參<span class="nb">考資料）</span></p><p class="say">12/4 存底新聞稿列三項變動因素；11/20 與 11/30 書面文件指出，前 10 月外資賣超約 2.3 兆元併同股利匯出，以及全球科技股大幅修正後外資調節台股，是新台幣貶值主因，與台美利差無關；匯率由市場供需決定，「並無預設匯率目標或特定防<span class="nb">守價位」。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a></sup></span></p><p class="chk"><b>核對</b>9/17 理監事會決議文亦採相同匯市立場，2026 年 1⁠～⁠11 月除 5 月外，每月存底新聞稿皆列「進<span class="nb">場調節」。<sup><a href="#fn4">4</a><a href="#fn6">6</a></sup></span></p></div><div class="cc"><div class="top"><span class="lv lvC">C 媒體轉述</span></div><p class="who">央行<wbr>外匯局<wbr>局長<wbr>蔡<wbr>烱<wbr>民<wbr>（12/<span class="nb">4 口述）</span></p><p class="say">說明 11 月外資匯出（含股利、盈餘）約 350 億美元創新高，11 月雖為孳息大月，但美元指數上漲 2.46%、非美貨幣資產折算後縮水，加上 11 月下旬央行加大調節力道，使存底減少。局長亦口頭說明成因涵蓋外部政治、關稅與科技產業不確定性，並指出進入 12 月後匯市供需已<span class="nb">趨於平衡。<sup><a href="#fn14">14</a><a href="#fn15">15</a><a href="#fn16">16</a><a href="#fn17">17</a></sup></span></p><p class="chk"><b>核對</b>央行書面稱近期貶值與台美利差無關，局長口述另指「利差確實會影響資金流向，但匯率預期才是關鍵」；另對 Fed 明年升息空間有「至少 1 碼」（VOCO）與「1–2 碼」（鉅亨）兩種版本。官方逐字稿未找到，僅<span class="nb">並列供參。<sup><a href="#fn2">2</a><a href="#fn14">14</a><a href="#fn15">15</a><a href="#fn17">17</a></sup></span></p></div><div class="cc"><div class="top"><span class="lv lvA">A 官方書面</span><span class="lv lvC">C 媒體轉述</span></div><p class="who">金管會<wbr>證<wbr><span class="nb">期局</span></p><p class="say">12/4 新聞稿正式公布 11 月外資淨匯出 82.69 億美元、陸資 0.09 億美元，合計 82.78 億美元，年初累計仍淨匯入 936.51 億美元；年初至 11 月底上市櫃合計賣超 <span class="nb">32,853.16 億元。<sup><a href="#fn10">10</a></sup></span></p><p class="chk"><b>核對</b>媒體引述金管會稱 11 月為「史上單月最大淨匯出」、連兩月淨匯出合計 147.38 億美元（推算 10 月為 64.60 億，媒體另有 64.61⁠／65.02 億說法），以及 11 月單月賣超 9,906.06 億元，但這幾項數字均未見於 12/4 新聞稿 PDF <span class="nb">原文。<sup><a href="#fn10">10</a><a href="#fn18">18</a></sup></span></p></div><div class="cc"><div class="top"><span class="lv lvA">A 官方統計</span></div><p class="who">臺灣<wbr>證券<wbr><span class="nb">交易所</span></p><p class="say">11 月三大法人統計顯示，外資及陸資（不含外資自營商）買進 79,630.07 億元、賣出 90,503.87 億元，賣超 10,873.8 億元；12/1⁠～⁠12/4 四個交易日合計僅賣超約 <span class="nb">53.5 億元 <span class="rj">研究者推算</span>。</span><sup><a href="#fn12">12</a></sup></p><p class="chk"><b>核對</b>證交所附註明確說明此表為原始成交統計（含一般、零股、盤後定價、鉅額），並非資金跨境匯<span class="nb">出入統計。<sup><a href="#fn12">12</a></sup></span></p></div><div class="cc"><div class="top"><span class="lv lvC">C 媒體報導</span></div><p class="who">台灣<wbr>財經<wbr><span class="nb">媒體</span></p><p class="say">鉅亨、中央社、自由時報等媒體於 12/4 傍晚將局長口述的 350 億美元換算為新台幣「逾 1 兆元」或「逾 1.1 兆元」，與外匯存底減少 67.99 億美元並<span class="nb">列於標題。<sup><a href="#fn14">14</a><a href="#fn15">15</a><a href="#fn16">16</a></sup></span></p><p class="chk"><b>核對</b>換算量級本身合理（350×32.946＝<span class="nb">11,531 億元 <span class="rj">研究者推算</span>）</span>，但標題省略「局長口述」「美元換算」與「非新聞稿數字」，易讓讀者誤以為央行書面公布新台幣 <span class="nb">1 兆元匯出。<sup><a href="#fn1">1</a><a href="#fn9">9</a><a href="#fn14">14</a></sup></span></p></div></div></div></section><section id="s5" class="tB"><div class="g"><h2 class="sec"><span class="k"><i>5</i>對台灣的影響</span><span class="c">水位、<wbr>利率、<wbr>貿易順差<wbr>與官方<wbr>沒講的<wbr>部分</span></h2><p class="take">從官方文件看得到的結構條件出發，目前台灣外匯存底水位、商品貿易順差與銀行體系外幣供給仍具規模，但外資持股比重高、台美政策利率仍有差距，後續變化須看 12 月美台央行會議與實質匯<span class="nb">出入數據。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a><a href="#fn6">6</a><a href="#fn13">13</a></sup></span> 本文僅整理官方條件與日期，不討論個股、股價與大<span class="nb">盤指數。</span></p><div class="cl w"><div class="cc"><div class="top"><span class="lv lvA">A 官方數據</span></div><p class="who">1. 存底<wbr>與外資<wbr>持股<wbr><span class="nb">水位</span></p><p class="say">11 月底外匯存底 <b>5,896.38 億美元</b>；外資持有國內股債加新台幣存款折計 <b>15,527 億美元</b>，約當存底 <b>263%</b>，是今年 3 月底（211%）以來最低，但因按當日市價計算，下降反映價格與部位變動，不等於<span class="nb">等額匯出。<sup><a href="#fn1">1</a><a href="#fn4">4</a></sup></span> 央行另指出，截至 10 月底外資持股占上市櫃股票總市值約 <b>46%</b>，對國內股匯市具相<span class="nb">當影響力。<sup><a href="#fn3">3</a></sup></span></p><p class="chk">粗略對照進口規模：以媒體轉述財政部 10 月進口 688.9 億美元（歷年單月新高）粗算，11 月底存底約相當 <b>8.56 個月</b>進口額；官方口徑之進口月數與短期外債統計本次未取得，此數字僅<span class="nb">作粗算。<span class="lv lvC">C</span><span class="rj">研究者推算</span><sup><a href="#fn1">1</a><a href="#fn20">20</a></sup></span></p></div><div class="cc"><div class="top"><span class="lv lvA">A 官方利率</span></div><p class="who">2. 台<wbr>美<wbr>政策<wbr>利率<wbr>與市場<wbr><span class="nb">利率</span></p><p class="say">台灣央行 9/17 理監事會維持重貼現率 <b>2%</b>（擔保放款融通利率 2.375%、短期融通利率 <span class="nb">4.25%）<sup><a href="#fn6">6</a></sup></span>；美國 Fed 於 10/28 維持聯邦資金利率目標區間 <b>3.75%⁠～⁠4.00%</b>（兩位委員主張升息 <span class="nb">1/4 個百分點）<sup><a href="#fn13">13</a></sup></span>。兩者區間差約 <b>1.75⁠～⁠2.00 個百分點</b>（重貼現率與聯邦資金利率屬不同類利率，僅作粗<span class="nb">略對照）。<span class="rj">研究者推算</span></span></p><p class="chk">檢核重點：央行 9/17 決議文已寫「受國內資金需求大幅上升、外資淨匯出等影響，近月長短期市場<span class="nb">利率走升」<sup><a href="#fn6">6</a></sup></span>；12/8⁠～⁠9 Fed 會議與 12/17 央行理監事會決議文是否改寫對利率與外資匯出的描述，是直<span class="nb">接觀察點。<sup><a href="#fn5">5</a><a href="#fn13">13</a></sup></span></p></div><div class="cc"><div class="top"><span class="lv lvA">A 官方書面</span><span class="lv lvC">C 局長口述</span></div><p class="who">3. 貿易順差<wbr>與外匯<wbr><span class="nb">供給</span></p><p class="say">央行 11/20 與 11/30 文件指出，今年 1⁠～⁠10 月台灣商品貿易順差達 <b>1,886 億美元</b>（年增 58%），淨賣匯前 30 大廠商淨賣匯金額同步增加近 5 成，顯示出口大廠並未<span class="nb">惜售外匯。<sup><a href="#fn2">2</a><a href="#fn3">3</a></sup></span> 局長 12/4 口述也提到，11 月匯價貶至 33 元附近後，除出口大廠持續拋匯，個人與團體亦進場賣匯，帶動銀行外幣存款明<span class="nb">顯下降。<span class="lv lvC">C</span><sup><a href="#fn15">15</a></sup></span></p><p class="chk">匯率對照：央行 11/30 指出，年初至 11/27 新台幣對美元貶 4.55%、同期美元指數升 5.52%；以日平均匯率比，今年以來新台幣較去年同期貶 2.43%，貶幅小於日圓（−6.14%）、略大於韓元（−<span class="nb">1.67%）。<sup><a href="#fn2">2</a></sup></span></p></div><div class="cc"><div class="top"><span class="lv lvA">A 官方邊界</span></div><p class="who">4. 「錢去哪」<wbr>官方<wbr>能講到<wbr><span class="nb">哪裡</span></p><p class="say">官方書面與口述資料能確認的流向只有「外資基於全球資產配置與獲利了結賣超台股、併同股利換美元匯出，市場上由央行調節與出口商、民間賣<span class="nb">匯承接」。<sup><a href="#fn2">2</a><a href="#fn15">15</a></sup></span></p><p class="chk">邊界說明：央行與金管會文件均未揭露匯出資金進入哪個國家、市場或資產類別；台灣媒體將外資匯出與股市走勢連動報導，本文不延伸推估資金去向，也不討論個股或股<span class="nb">價表現。</span></p></div></div><div class="oqs"><details class="oq"><summary><span><b>原文</b>中央銀行 11/20 新聞<wbr>參考資料二，<wbr>第三點<wbr>（二）</span></summary><q>本年截至10⁠月底，外資持股占上市櫃股票總市值約46%，對國內股匯市具有相當影響力。本年前10⁠月外資股市賣超新台幣約2.3⁠兆元併同獲配股利匯出，為影響近期新台幣貶值的主因。</q></details><details class="oq"><summary><span><b>原文</b>中央銀行 2026-⁠09-⁠17 理監事<wbr>聯席會議<wbr>決議，<wbr>第二點<wbr>（三）<wbr>與第三點</span></summary><q>受國內資金需求大幅上升、外資淨匯出等影響，近月長短期市場利率走升。…本行重貼現率、擔保放款融通利率及短期融通利率，分別維持年息2%、2.375%及4.25%。</q></details><details class="oq"><summary><span><b>原文</b>美國<wbr>聯準會 FOMC 2026-⁠10-⁠28 聲明<wbr>第一段</span></summary><q>The Committee decided to maintain the target range for the federal funds rate at 3-⁠3/4 to 4 percent, in support of the Federal Reserve's dual mandate.</q></details></div></div></section><section id="s6" class=""><div class="g"><h2 class="sec"><span class="k"><i>6</i>接下來看什麼</span><span class="c">六個<wbr>日期<wbr>與改判<wbr>條件</span></h2><p class="take">判斷 11 月是短期集中調節還是連續趨勢，接下來兩個月有六份官方文件與會議結果會給出答案；其中 12/8⁠～⁠9 Fed、12/17 央行理監事會與 1 月初的外資、存底數<span class="nb">據最關鍵。<sup><a href="#fn1">1</a><a href="#fn5">5</a><a href="#fn13">13</a></sup></span></p><div class="nx w">
+<div class="nr">
+<div class="d">2026-⁠12-⁠08⁠～<wbr>⁠09<br/><small>美東（約台灣 12/10 凌晨 3 時）</small></div>
+<div class="t"><b>美國聯準會（Fed）FOMC 會議</b>（官方已排定，含<span class="nb">經濟預測）<sup><a href="#fn13">13</a></sup></span>：看是否升息及利率路徑表述。<b>改判條件：</b>若維持利率不變或路徑低於預期，與局長口述「12 月升息已成定局」不同，須回頭檢視市場對美元與利差的定價。</div>
+</div>
+<div class="nr">
+<div class="d">2026-⁠12-⁠17</div>
+<div class="t"><b>央行第 4 季理監事聯席會議＋會後記者會</b>（官<span class="nb">方已排定）<sup><a href="#fn5">5</a></sup></span>：看政策利率是否調整、決議文對匯率與市場利率的說法是否改寫，以及是否書面釐清 350 億美元口徑。<b>改判條件：</b>若決議文將外資匯出列為更明確的風險主因或調整匯市措辭，代表壓力評估升溫。</div>
+</div>
+<div class="nr">
+<div class="d">2026-⁠12-⁠22 16:20</div>
+<div class="t"><b>央行〈11 月份台北外匯市場概況〉</b>（10 月份新聞稿<span class="nb">預告日期）<sup><a href="#fn8">8</a></sup></span>：看 11 月台北外匯市場總交易量與新台幣對美元成交金額。<b>改判條件：</b>可核對 11 月匯市實際交投規模較 10 月（全體淨額 11,423.1 億美元）放大多少。</div>
+</div>
+<div class="nr">
+<div class="d u">2027-⁠01-⁠05 前後<br/><small>推估（依每月 5 日<span class="nb">前慣例）</span></small></div>
+<div class="t"><b>金管會證期局 12 月外資新聞稿</b><sup><a href="#fn7">7</a><a href="#fn10">10</a></sup>：看 12 月外資及陸資是否由淨匯出轉回淨匯入。<b>改判條件：</b>若轉為淨匯入，支持局長口述「12 月供需趨於平衡」；若再出現大額淨匯出，代表資金外流延續。</div>
+</div>
+<div class="nr">
+<div class="d">2027-⁠01-⁠06 16:20</div>
+<div class="t"><b>央行 12 月底外匯存底新聞稿</b>（11 月底新聞稿<span class="nb">預告日期）<sup><a href="#fn1">1</a></sup></span>：看存底是否止跌回升、新聞稿是否仍列「進場調節」。<b>改判條件：</b>若續減且續列進場調節，將成為連續第 4 個月減少。</div>
+</div>
+<div class="nr">
+<div class="d">2027-⁠02-⁠26 16:20</div>
+<div class="t"><b>央行〈115 年第 4 季國際收支〉</b>（第 3 季新聞稿<span class="nb">預告日期）<sup><a href="#fn8">8</a></sup></span>：看全年經常帳、金融帳、外資證券投資與央行準備資產變動。<b>改判條件：</b>這是完整季度帳面，能交叉核對第 4 季外資證券投資淨變動與準備資產增減。</div>
+</div>
+</div><div class="miss w">
+<h3>這篇<wbr/>沒涵蓋的</h3>
+<ul>
+<li>央行外匯局局長口述「350 億美元」的官方逐字稿與確切統計定義（央行新聞稿與網站未找到原文）。</li>
+<li>央行 11 月進場調節實際賣出的美元金額（官方未公布，無法以存底月減 67.99 億美元反推）。</li>
+<li>金管會歷月外資淨匯出入官方月度總表，以及媒體轉述「史上單月最大」的官方原句（本次僅取得 11 月與 6 月新聞稿及年度概況表）。</li>
+<li>官方口徑的外匯存底進口月數與短期外債覆蓋比率（本次未取得可用官方數字，僅以媒體轉述之 10 月進口額粗算）。</li>
+<li>外資匯出資金的最終去向（官方文件未揭露流向哪個國家或資產）。</li>
+<li>台股個股股價、大盤指數點數與漲跌，以及國安基金或限空令等股市措施（本專欄不討論個股與股價）。</li>
+</ul>
+</div><div class="related w">
+<h3>相關議題<small>這篇沒展開、值得再追的問題；之後做成解析會在這裡<span class="nb">加連結</span></small></h3>
+<ol>
+<li><span class="rq">新<wbr/>台<wbr/>幣 11 月<wbr/>貶 1.42%，<wbr/>扣掉<wbr/>美元<wbr/>全面<wbr/>走強後<wbr/>還剩<wbr/>多少<wbr/>是<wbr/>自己的？</span><span class="rw">若美元走強占大宗，「外資出走讓新台幣重貶」要打折，也能對照日圓與盧比。</span></li>
+<li><span class="rq">350 億與 82.78 億美元<wbr/>差 267 億，<wbr/>國際收支裡的<wbr/>外資股<wbr/>利<wbr/>支出<wbr/>能解釋<wbr/>多少？</span><span class="rw">官方沒拆解兩個口徑；若股利可解大半，「匯出創紀錄」多是配息季的效應。</span></li>
+<li><span class="rq">存底<wbr/>月<wbr/>減 67.99 億美元，<wbr/>有<wbr/>多少<wbr/>是<wbr/>央行<wbr/>賣<wbr/>美元、<wbr/>多少<wbr/>只是<wbr/>匯率<wbr/>估值？</span><span class="rw">官方不公布賣出金額；用過去幾季存底變動與準備資產交易的差，可抓估值占比。</span></li>
+<li><span class="rq">金管會<wbr/>月度<wbr/>序列中，<wbr/>11 月<wbr/>淨<wbr/>匯出 82.78 億美元<wbr/>真的<wbr/>是<wbr/>史上<wbr/>單月<wbr/>最大嗎？</span><span class="rw">「史上最大」只有媒體說，官方新聞稿沒這句；序列可確認或打折這個標題。</span></li>
+</ol>
+</div></div></section></main><section id="sources" class="src"><div class="g"><h2 class="sec"><span class="k"><i></i></span><span class="c">來源<wbr>與核對</span></h2><p class="trial"><b>這篇怎麼寫的：</b>所有核心數據與政策立場均回到央行、金管會、證交所與 Fed 的官方文件核對，引用的官方原文句逐字比對確認；僅見於媒體轉述的局長口述與未見於 PDF 原文的說法一律標註 C 級並與官方數字分開呈現。所有差額、百分比與倍數均標示「研究<span class="nb">者推算」。</span></p><div class="w"><svg class="dots" viewBox="0 0 884 30" role="img" aria-label="註腳 20 則：官方原文 13 則、單方說法 0 則、單一媒體 7 則" xmlns="http://www.w3.org/2000/svg"><circle class="sd sdA" cx="15" cy="15" r="12.5" data-t="第 1 則|官方原文" /><text class="sdt sdtA" x="15" y="19.6" text-anchor="middle" >1</text><circle class="sd sdA" cx="49" cy="15" r="12.5" data-t="第 2 則|官方原文" /><text class="sdt sdtA" x="49" y="19.6" text-anchor="middle" >2</text><circle class="sd sdA" cx="83" cy="15" r="12.5" data-t="第 3 則|官方原文" /><text class="sdt sdtA" x="83" y="19.6" text-anchor="middle" >3</text><circle class="sd sdA" cx="117" cy="15" r="12.5" data-t="第 4 則|官方原文" /><text class="sdt sdtA" x="117" y="19.6" text-anchor="middle" >4</text><circle class="sd sdA" cx="151" cy="15" r="12.5" data-t="第 5 則|官方原文" /><text class="sdt sdtA" x="151" y="19.6" text-anchor="middle" >5</text><circle class="sd sdA" cx="185" cy="15" r="12.5" data-t="第 6 則|官方原文" /><text class="sdt sdtA" x="185" y="19.6" text-anchor="middle" >6</text><circle class="sd sdA" cx="219" cy="15" r="12.5" data-t="第 7 則|官方原文" /><text class="sdt sdtA" x="219" y="19.6" text-anchor="middle" >7</text><circle class="sd sdA" cx="253" cy="15" r="12.5" data-t="第 8 則|官方原文" /><text class="sdt sdtA" x="253" y="19.6" text-anchor="middle" >8</text><circle class="sd sdA" cx="287" cy="15" r="12.5" data-t="第 9 則|官方原文" /><text class="sdt sdtA" x="287" y="19.6" text-anchor="middle" >9</text><circle class="sd sdA" cx="321" cy="15" r="12.5" data-t="第 10 則|官方原文" /><text class="sdt sdtA" x="321" y="19.6" text-anchor="middle" >10</text><circle class="sd sdA" cx="355" cy="15" r="12.5" data-t="第 11 則|官方原文" /><text class="sdt sdtA" x="355" y="19.6" text-anchor="middle" >11</text><circle class="sd sdA" cx="389" cy="15" r="12.5" data-t="第 12 則|官方原文" /><text class="sdt sdtA" x="389" y="19.6" text-anchor="middle" >12</text><circle class="sd sdA" cx="423" cy="15" r="12.5" data-t="第 13 則|官方原文" /><text class="sdt sdtA" x="423" y="19.6" text-anchor="middle" >13</text><circle class="sd sdC" cx="457" cy="15" r="12.5" data-t="第 14 則|單一媒體" /><text class="sdt sdtC" x="457" y="19.6" text-anchor="middle" >14</text><circle class="sd sdC" cx="491" cy="15" r="12.5" data-t="第 15 則|單一媒體" /><text class="sdt sdtC" x="491" y="19.6" text-anchor="middle" >15</text><circle class="sd sdC" cx="525" cy="15" r="12.5" data-t="第 16 則|單一媒體" /><text class="sdt sdtC" x="525" y="19.6" text-anchor="middle" >16</text><circle class="sd sdC" cx="559" cy="15" r="12.5" data-t="第 17 則|單一媒體" /><text class="sdt sdtC" x="559" y="19.6" text-anchor="middle" >17</text><circle class="sd sdC" cx="593" cy="15" r="12.5" data-t="第 18 則|單一媒體" /><text class="sdt sdtC" x="593" y="19.6" text-anchor="middle" >18</text><circle class="sd sdC" cx="627" cy="15" r="12.5" data-t="第 19 則|單一媒體" /><text class="sdt sdtC" x="627" y="19.6" text-anchor="middle" >19</text><circle class="sd sdC" cx="661" cy="15" r="12.5" data-t="第 20 則|單一媒體" /><text class="sdt sdtC" x="661" y="19.6" text-anchor="middle" >20</text></svg><ul class="lg srck"><li><i class="kA"></i>官方原文 13 則</li><li><i class="kC"></i>單一媒體 7 則</li></ul><p class="note srcn">圓點裡的數字就是註<span class="nb">腳編號。</span></p></div><div class="stats">
+<div class="stat"><b>9⁠／9</b><span>文中<wbr/>引用的<wbr/>官方<wbr/>原文句，<wbr/>均<wbr/>逐字<wbr/>核對</span></div>
+<div class="stat"><b>20</b><span>則<wbr/>註腳<wbr/>來源<wbr/>（A 級 13 則、<wbr/>C 級 7 則）</span></div>
+<div class="stat"><b>10 張</b><span>含<wbr/>真實<wbr/>數字<wbr/>或<wbr/>日期的<wbr/>視覺<wbr/>圖表</span></div>
+<div class="stat"><b>3 組</b><span>分開<wbr/>核對的<wbr/>官方⁠／<wbr/>口述<wbr/>口徑</span></div>
+</div><div class="fn full2"><ol>
+<li id="fn1"><span class="lv lvA">A</span>中央銀行，〈115⁠年11⁠月底外匯存底〉新聞稿（115新聞發布第196號），2026-⁠12-⁠04，<a href="https://www.cbc.gov.tw/tw/cp-302-195283-18c6a-1.html">cbc.gov.tw/tw/cp-302-⁠195283-⁠18c6a-1.html</a>。</li>
+<li id="fn2"><span class="lv lvA">A</span>中央銀行，〈新台幣匯率由市場供需決定；近期新台幣貶值並非台美利差所致〉新聞稿（115新聞發布第194號），2026-⁠11-⁠30，<a href="https://www.cbc.gov.tw/tw/cp-302-195262-83102-1.html">cbc.gov.tw/tw/cp-302-⁠195262-⁠83102-⁠1.html</a>。</li>
+<li id="fn3"><span class="lv lvA">A</span>中央銀行，新聞參考資料二〈近期台灣國際收支與外匯市場供需之說明〉，2026-⁠11-⁠20，<a href="https://www.cbc.gov.tw/tw/cp-302-194215-1e291-1.html">cbc.gov.tw/tw/cp-302-⁠194215-⁠1e291-⁠1.html</a>。</li>
+<li id="fn4"><span class="lv lvA">A</span>中央銀行，歷月外匯存底新聞稿（2025-⁠03 至 2026-⁠10 月底，2025-⁠04-⁠07 至 2026-⁠11-⁠05 發布），例如 2026-⁠10 底：<a href="https://www.cbc.gov.tw/tw/cp-302-194150-5dd50-1.html">cbc.gov.tw（10 月底）</a>、2026-⁠06 底：<a href="https://www.cbc.gov.tw/tw/cp-302-192552-e54df-1.html">cbc.gov.tw（6 月底）</a>、2026-⁠03 底：<a href="https://www.cbc.gov.tw/tw/cp-302-191086-13134-1.html">cbc.gov.tw（3 月底）</a>、2025-⁠04 底：<a href="https://www.cbc.gov.tw/tw/cp-302-181433-714ac-1.html">cbc.gov.tw（2025 年 4 月底）</a>。</li>
+<li id="fn5"><span class="lv lvA">A</span>中央銀行，〈115⁠年中央銀行理監事聯席會議預定日期〉新聞稿，2025-⁠12-⁠18，<a href="https://www.cbc.gov.tw/tw/cp-357-189514-82841-1.html">cbc.gov.tw/tw/cp-357-⁠189514-⁠82841-⁠1.html</a>。</li>
+<li id="fn6"><span class="lv lvA">A</span>中央銀行，〈中央銀行理監事聯席會議決議新聞稿〉（115新聞發布第149號），2026-⁠09-⁠17，<a href="https://www.cbc.gov.tw/tw/cp-302-192864-4319f-1.html">cbc.gov.tw/tw/cp-302-⁠192864-⁠4319f-1.html</a>。</li>
+<li id="fn7"><span class="lv lvA">A</span>中央銀行，常見問答〈如何查詢外資投資國內有價證券匯出入統計資料?〉，2019-⁠09-⁠19，<a href="https://www.cbc.gov.tw/tw/cp-2139-101131-ac17f-1.html">cbc.gov.tw/tw/cp-2139-⁠101131-ac17f-1.html</a>。</li>
+<li id="fn8"><span class="lv lvA">A</span>中央銀行，〈115⁠年10⁠月份台北外匯市場概況〉，2026-⁠11-⁠23，<a href="https://www.cbc.gov.tw/tw/cp-302-195214-b712a-1.html">cbc.gov.tw（10 月外匯概況）</a>；及〈115⁠年第3季國際收支〉，2026-⁠11-⁠20，<a href="https://www.cbc.gov.tw/tw/cp-302-194211-214bc-1.html">cbc.gov.tw（第 3 季國際收支）</a>。</li>
+<li id="fn9"><span class="lv lvA">A</span>中央銀行轉載台北外匯經紀股份有限公司，〈新臺幣對美元銀行間成交之收盤匯率〉（2025-⁠09 至 2026-⁠12-⁠04 日資料），<a href="https://www.cbc.gov.tw/tw/lp-645-1.html">cbc.gov.tw/tw/lp-645-⁠1.html</a>。</li>
+<li id="fn10"><span class="lv lvA">A</span>金融監督管理委員會證券期貨局，〈外資及陸資投資國內證券情形〉新聞稿（115⁠年11⁠月），2026-⁠12-⁠04，<a href="https://www.fsc.gov.tw/uploaddowndoc?file=news/202612041619530.pdf&amp;filedisplay=115%E5%B9%B411%E6%9C%88-%E5%A4%96%E8%B3%87%E6%96%B0%E8%81%9E%E7%A8%BF-%E4%B8%AD%E6%96%87.pdf&amp;flag=doc">fsc.gov.tw（115 年 11 月外資新聞稿 PDF）</a>。</li>
+<li id="fn11"><span class="lv lvA">A</span>金融監督管理委員會證券期貨局，〈外資及陸資投入我國股市概況表〉（2017–2025 年度，更新日期 2026-⁠03-⁠26），<a href="https://www.sfb.gov.tw/ch/home.jsp?id=1024&amp;parentpath=0%2C4%2C109">sfb.gov.tw（年度概況表）</a>；及 115 年 6 月外資新聞稿（2026-⁠07-⁠06），<a href="https://www.sfb.gov.tw/uploaddowndoc?file=news%2F202607061622130.pdf&amp;filedisplay=115%E5%B9%B46%E6%9C%88-%E5%A4%96%E8%B3%87%E6%96%B0%E8%81%9E%E7%A8%BF-%E4%B8%AD%E6%96%87.pdf&amp;flag=doc">sfb.gov.tw（115 年 6 月外資新聞稿 PDF）</a>。</li>
+<li id="fn12"><span class="lv lvA">A</span>臺灣證券交易所，〈三大法人買賣金額統計表〉（2025-⁠11 至 2026-⁠11 月資料及 2026-⁠12-⁠01 至 12-⁠04 日資料），2026-⁠11 月資料：<a href="https://www.twse.com.tw/fund/BFI82U?response=json&amp;type=month&amp;monthDate=20261101">twse.com.tw/fund/BFI82U（2026-⁠11）</a>。</li>
+<li id="fn13"><span class="lv lvA">A</span>美國聯邦準備理事會（Fed），2026-⁠10-⁠28 FOMC 聲明，<a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm">federalreserve.gov（10/28 聲明）</a>；及 2026 年 FOMC 會議日程，<a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm">federalreserve.gov（2026 日程）</a>。</li>
+<li id="fn14"><span class="lv lvC">C</span>鉅亨網，〈外匯存底降至逾1⁠年半低 央行：11⁠月外資匯出超過1⁠兆元〉，2026-⁠12-⁠04，<a href="https://news.cnyes.com/news/id/6680553">news.cnyes.com/news/id/6680553</a>（轉述外匯局局長 12/4 口頭說明，官方逐字稿未找到；此報導將局長名字寫為「蔡炯民」，其餘多數媒體寫為「蔡烱民」）。</li>
+<li id="fn15"><span class="lv lvC">C</span>聯合新聞網（轉載中央社），〈股災引爆外資匯出創紀錄〉，2026-⁠12-⁠04，<a href="https://udn.com/news/story/7239/9920890">udn.com/news/story/7239/9920890</a>（轉述局長口述 350 億美元、11 月貶 4.68 角、出口商與個人賣匯及利差說法；另稱存底為去年 5 月以來最低）。</li>
+<li id="fn16"><span class="lv lvC">C</span>Yahoo 新聞（轉載自由時報），〈外資匯出逾兆元創紀錄 央行拋匯穩市 11⁠月外匯存底大減67.99⁠億美元〉，2026-⁠12-⁠04，<a href="https://tw.news.yahoo.com/%E5%A4%96%E8%B3%87%E5%8C%AF%E5%87%BA%E9%80%BE%E5%85%86%E5%85%83%E5%89%B5%E7%B4%80%E9%8C%84-%E5%A4%AE%E8%A1%8C%E6%8B%8B%E5%8C%AF%E7%A9%A9%E5%B8%82-11%E6%9C%88%E5%A4%96%E5%8C%AF%E5%AD%98%E5%BA%95%E5%A4%A7%E6%B8%9B67-99%E5%84%84%E7%BE%8E%E5%85%83-093755978.html">tw.news.yahoo.com（轉載自由時報）</a>（轉述局長口述單月淨匯出約 350 億美元、另列賣超約 1 兆元與成因說明）。</li>
+<li id="fn17"><span class="lv lvC">C</span>VOCO News，〈11⁠月外資淨匯出350⁠億美元〉，2026-⁠12-⁠04，<a href="https://news.vocofm.com/%E8%B2%A1%E7%B6%93%E6%96%B0%E8%81%9E/215620">news.vocofm.com（215620）</a>（轉述局長談美元指數 105、Fed 明年至少 1 碼）；世界日報，〈外資11⁠月匯出350⁠億〉，2026-⁠12-⁠04，<a href="https://www.worldjournal.com/wj/story/121347/9921500">worldjournal.com（9921500）</a>（轉述局長稱 11 月美元指數漲 2.46%、新台幣同期貶 0.94%）。</li>
+<li id="fn18"><span class="lv lvC">C</span>經濟日報，〈外陸資11⁠月賣股9,906⁠億〉，2026-⁠12-⁠05，<a href="https://money.udn.com/money/story/5613/9921179">money.udn.com/money/story/5613/9921179</a>；中央社，〈外陸資11⁠月淨匯出82.78⁠億美元〉，2026-⁠12-⁠04，<a href="https://www.cna.com.tw/news/afe/202612040274.aspx">cna.com.tw/news/afe/202612040274.aspx</a>（轉述金管會「史上單月最大」「連兩月淨匯出」「單月賣超 9,906.06 億元」等說法，均未見於金管會新聞稿 PDF 原文）。</li>
+<li id="fn19"><span class="lv lvC">C</span>經濟日報，〈10⁠月外匯存底、外資匯出約280⁠億美元〉，2026-⁠11-⁠05，<a href="https://money.udn.com/money/story/5613/9860265">money.udn.com/money/story/5613/9860265</a>（轉述外匯局局長 11/5 口述：10 月外資淨匯出 280 億美元創高、先前紀錄約 270 億美元）。</li>
+<li id="fn20"><span class="lv lvC">C</span>科技新報，〈10⁠月出口967.6⁠億美元〉，2026-⁠11-⁠09，<a href="https://finance.technews.tw/2026/11/09/october-exports-hit-record-high-of-96760-million/">finance.technews.tw（10 月進出口）</a>（轉述財政部統計：10 月進口 688.9 億美元；財政部原始文件未取得）。</li>
+</ol></div><p class="foot">本文資料截至 2026-⁠12-⁠06 17:10（台灣時間）。央行、金管會、證交所與美國聯準會內容以官方原始文件為準；僅有媒體轉述之口頭說明均標示為 C 級。這頁是資訊整理，不是投<span class="nb">資建議。</span></p></div></section>
+<div id="tip" role="status"></div>
+<script>(function(){
+  var tip=document.getElementById('tip');
+  function show(parts,x,y,cls){
+    tip.className=cls||'';tip.textContent='';
+    parts.forEach(function(p,i){var e=document.createElement(i?'span':'b');e.textContent=p;e.style.display='block';tip.appendChild(e);});
+    tip.classList.add('on');
+    var w=tip.offsetWidth,h=tip.offsetHeight,X=x+16,Y=y+18;
+    if(X+w>innerWidth-10)X=Math.max(10,x-w-14);
+    if(Y+h>innerHeight-10)Y=y-h-14;
+    tip.style.left=X+'px';tip.style.top=Y+'px';
+  }
+  function hide(){tip.classList.remove('on');}
+  function look(ev){
+    var t=ev.target.closest&&ev.target.closest('[data-t]');
+    if(t){show(t.getAttribute('data-t').split('|'),ev.clientX,ev.clientY);return;}
+    var a=ev.target.closest&&ev.target.closest('sup a');
+    if(a){var li=document.querySelector(a.getAttribute('href'));
+      if(li){show(['來源 '+a.textContent,li.textContent.replace(/\s+/g,' ').trim().replace(/^(A|B|C|單方)/,'').slice(0,150)],ev.clientX,ev.clientY,'src');return;}}
+    hide();
+  }
+  document.addEventListener('pointermove',look,{passive:true});
+  document.addEventListener('pointerdown',look,{passive:true});   /* 手機：點一下也能看 */
+  document.addEventListener('pointerleave',hide);
+  addEventListener('scroll',hide,{passive:true});
+  var cur=document.querySelector('.site nav a[aria-current]'),nv=document.querySelector('.site nav');
+  if(cur&&nv&&nv.scrollWidth>nv.clientWidth)nv.scrollLeft=cur.offsetLeft-nv.offsetLeft-nv.clientWidth+cur.offsetWidth+20;
+  if(nv){var sc=function(){nv.classList.toggle('sc',nv.scrollLeft>4);};nv.addEventListener('scroll',sc,{passive:true});sc();}
+  var links=[].slice.call(document.querySelectorAll('.toc a'));
+  if(links.length&&'IntersectionObserver' in window){
+    var seen={};
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){seen[e.target.id]=e.isIntersecting;});
+      var cur=null;links.forEach(function(l){var id=l.getAttribute('href').slice(1);if(seen[id]&&!cur)cur=l;});
+      if(cur)links.forEach(function(l){l.classList.toggle('on',l===cur);});
+    },{rootMargin:'-18% 0px -70% 0px'});
+    links.forEach(function(l){var s=document.querySelector(l.getAttribute('href'));if(s)io.observe(s);});
+  }
+})();
+</script>
 </body>
 </html>

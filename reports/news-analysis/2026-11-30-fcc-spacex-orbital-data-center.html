@@ -1,659 +1,693 @@
 <!doctype html>
-<html lang="zh-Hant" data-theme="light">
+<html lang="zh-Hant" data-mode="light">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
-<meta name="robots" content="noindex, nofollow">
-<title>FCC 核准 SpaceX 軌道資料中心解析</title>
-<style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="robots" content="noindex, nofollow"><title>FCC 核准 SpaceX 軌道資料中心解析</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@300..900&amp;family=Noto+Sans+TC:wght@300..900&amp;family=Noto+Serif+TC:wght@400..900&amp;display=swap">
+<style>/* 新聞解析・新版樣式。顏色都在最上面的變數；每篇只要換 --hero 到 --gold 這一組，就是另一個主題色 */
 :root{
-  --bg:#f5f6f8; --card:#ffffff; --ink:#1b2230; --muted:#5a6577; --line:#dfe3ea; --soft:#eef1f5;
-  --acc:#1a5fd0; --acc-bg:#e1ecfd;
-  --tw:#c2410c; --tw-bg:#fdecdb;
-  --ok:#14804a; --ok-bg:#dcf3e6;
-  --mid:#a86b00; --mid-bg:#fbefd4;
-  --bad:#c0392b; --bad-bg:#fbe3df;
-  --b-net:#1a5fd0; --b-add:#8fb3ef; --b-oth:#7d8796;
-  --s-mfn:#7d8796; --s-old:#1a5fd0; --s-new:#c2410c;
-  --shadow:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.05);
+  --sans:"Libre Franklin","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --serif:"Noto Serif TC","Songti TC",serif;
+  --paper:#fff;--ink:#17211c;--ink2:#46524b;--ink3:#5f6b64;--rule:#d9e1db;--rule2:#ebf0ec;
+  --hero:#14392b;--hero2:#1b4837;--heroink:#f7f3e2;--heromut:#b3c7ba;--heroline:#2e5c49;
+  --acc:#1b6b48;--gold:#be7e0a;--goldtx:#8a5a00;--bright:#ffdc73;
+  --tintA:#f2f6f1;--tintB:#fbf5db;
+  --t5:#dda62b;--t10:#c0740f;--t15:#8c4409;--in5:#17211c;--in10:#fff;--in15:#fff;
+  --fed:#1e7e54;--fedsoft:#d3e6da;--over:#23694a;--under:#8dbb9f;
+  --dem:#2f62b5;--rep:#c8402f;--ctx:#b9c4bd;--bad:#b3382a;--tip:#17211c;--tipink:#fff;
+  /* 舊文章圖例用到的變數名稱，對應到新顏色 */
+  --b-net:var(--fed);--b-add:var(--under);--b-oth:var(--ctx);--s-mfn:var(--ink3);--s-old:var(--fed);--s-new:var(--gold);
+  --ok:var(--fedsoft);--mid:var(--gold);--tw:var(--gold);--soft:var(--rule2);--ok-bg:var(--fedsoft);--acc-bg:var(--fedsoft);--mid-bg:var(--tintB);--tw-bg:var(--tintB);--bad-bg:color-mix(in srgb,var(--bad) 14%,var(--paper));--bg:var(--paper);--shadow:none;--line:var(--rule);--card:var(--paper);--muted:var(--ink3);
 }
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
-    --acc:#86b4ff; --acc-bg:#172a4b;
-    --tw:#ffa06b; --tw-bg:#3e2815;
-    --ok:#4cc586; --ok-bg:#12341f;
-    --mid:#e8ab3c; --mid-bg:#3a2c0c;
-    --bad:#ff7b6e; --bad-bg:#3d1a16;
-    --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
-    --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
-    --shadow:none;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
-  --acc:#86b4ff; --acc-bg:#172a4b;
-  --tw:#ffa06b; --tw-bg:#3e2815;
-  --ok:#4cc586; --ok-bg:#12341f;
-  --mid:#e8ab3c; --mid-bg:#3a2c0c;
-  --bad:#ff7b6e; --bad-bg:#3d1a16;
-  --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
-  --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
-  --shadow:none;
+:root[data-mode="dark"]{
+  --paper:#0e1613;--ink:#edf2ee;--ink2:#b7c3bb;--ink3:#8b9891;--rule:#2b3832;--rule2:#1c2722;
+  --hero:#0b2a1e;--hero2:#113828;--heroink:#f7f3e2;--heromut:#a9beb1;--heroline:#275040;
+  --acc:#83d6ac;--gold:#c9921f;--goldtx:#f2ca62;--bright:#ffdc73;
+  --tintA:#131e19;--tintB:#1d1c11;
+  --t5:#7d6a2a;--t10:#c2962f;--t15:#ffd96b;--in5:#fff;--in10:#17211c;--in15:#17211c;
+  --fed:#2f9e6c;--fedsoft:#1d3b2e;--over:#3c7f5f;--under:#a7ddbe;
+  --dem:#6e9be8;--rep:#e8705e;--ctx:#56635b;--bad:#f0897b;--tip:#f4f7f5;--tipink:#101713;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;overflow-wrap:anywhere}
-.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 64px}
-h1,h2,h3,h4,p{margin:0}
-sup{font-size:.7em;line-height:0}
-sup a{color:var(--acc);text-decoration:none;padding:0 1px}
-sup a + a::before{content:",";color:var(--muted);padding-right:1px}
-.kicker{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.03em}
-h1{font-size:clamp(23px,3.3vw,33px);line-height:1.32;margin-top:4px}
-.trial{margin-top:12px;font-size:14px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
-.trial b{color:var(--ink)}
-.three{margin-top:16px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
-.three h2{font-size:17px}
-.three ol{margin:8px 0 0;padding-left:1.4em;display:grid;gap:8px;font-size:16px}
-.legend{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:14px;align-items:center;font-size:13px;color:var(--muted)}
-.lv{display:inline-flex;align-items:center;font-size:12px;font-weight:700;border-radius:6px;padding:0 7px;line-height:1.7;white-space:nowrap}
-.lvA{color:var(--ok);background:var(--ok-bg)}
-.lvB{color:var(--acc);background:var(--acc-bg)}
-.lvC{color:var(--mid);background:var(--mid-bg)}
-.lvU{color:var(--tw);background:var(--tw-bg)}
-.rj{background:var(--mid-bg);border-radius:4px;padding:0 4px;font-size:.92em;white-space:nowrap}
-.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.toc a{font-size:13.5px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:3px 11px}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:40px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.9 var(--sans);text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure,blockquote{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:inherit}
+b{font-weight:700}
+.ph{display:inline-block;text-wrap:balance}
+.h1a,.h1b,h2.sec .c,.ft,h3.subh,.vr .h,.rq,.gc h3,.fc h3,.chain li>b,.cc .who,.issue,.rr .nm,.rr .v small,.sr .nm,.pr .pn,.urow .nm,.rowlab,.ms .lab,.ms .ruler span{word-break:keep-all;overflow-wrap:anywhere}
+.vr .h small,.issue small{word-break:normal}.cc .who .ph{display:inline}.h1a,.issue,.rq,.vr .h,.rr .nm,.sr .nm,.pr .pn,.urow .nm,.rowlab,.ms .lab{text-wrap:balance}
+p,dd,li,.o,.why,.t,td>div{text-wrap:pretty}
+.h1a.long{font-size:clamp(32px,3.75vw,50px);line-height:1.32}
+.h1a.xlong{font-size:clamp(29px,3vw,40px);line-height:1.42}
+.site nav.sc{-webkit-mask-image:linear-gradient(90deg,transparent,#000 26px);mask-image:linear-gradient(90deg,transparent,#000 26px)}
+i{font-style:normal}
+svg{display:block;width:100%;height:auto}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
 
-section{margin-top:42px}
-h2.sec{font-size:clamp(20px,2.4vw,24px);line-height:1.35}
-.take{margin-top:8px;font-size:16px;max-width:54em}
-.note{margin-top:10px;font-size:13.5px;color:var(--muted)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+/* ---------- 封面 ---------- */
+.hero{position:relative;background:var(--hero);color:var(--heroink);overflow:hidden}
+.hero-bg{position:absolute;inset:0;pointer-events:none}
+.hero-bg svg{position:absolute;width:100%;height:100%}
+.hero-bg path{fill:none;stroke:var(--hero2);stroke-width:1.5}
+.site{position:relative;max-width:1248px;margin:0 auto;padding:22px 24px;display:flex;align-items:baseline;gap:40px;font-size:15px}
+.site .brand{font-weight:800;font-size:17px;text-decoration:none;letter-spacing:.01em;white-space:nowrap}
+.site nav{display:flex;flex-wrap:wrap;gap:4px 22px}
+.site nav a{text-decoration:none;color:var(--heromut);white-space:nowrap;border-bottom:2px solid transparent;padding-bottom:3px}
+.site nav a:hover{color:var(--heroink)}
+.site nav a[aria-current]{color:var(--heroink);border-bottom-color:var(--bright)}
+.hero-in{position:relative;max-width:1248px;margin:0 auto;padding:52px 24px 64px;display:grid;grid-template-columns:minmax(0,1fr) 622px;gap:56px;align-items:center}
+.kick{font-size:15px;color:var(--heromut)}
+.hero h1{font-family:var(--serif);margin-top:20px}
+.h1a{display:block;font-weight:900;font-size:clamp(38px,4.7vw,64px);line-height:1.24;letter-spacing:.01em}
+.h1b{display:block;font-weight:600;font-size:clamp(20px,1.95vw,26px);line-height:1.62;margin-top:26px;color:var(--heroink)}
+.asof{margin-top:30px;font-size:14px;color:var(--heromut)}
+.hero-v .cap{font-size:15px;color:var(--heromut);margin-top:18px;line-height:1.7}
+.m0{fill:none;stroke:#5f8a75;stroke-width:1.5}.m5{fill:#8a7a35}.m10{fill:#cfa23a}.m15{fill:#ffdc73}
+.mt{font:500 12.5px/1 var(--sans);pointer-events:none}.mts{font:700 11.5px/1 var(--sans)}
+.mt0{fill:#b3c7ba}.mt5{fill:#fff}.mt10,.mt15{fill:#1a2a1f}
+.map rect:hover{stroke:#fff;stroke-width:2}
+.mlg{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:10px 18px;margin-top:22px}
+.mlg li{display:grid;grid-template-columns:14px auto;column-gap:9px;align-items:baseline}
+.mlg i{width:14px;height:14px;border-radius:2px;transform:translateY(1px)}
+.mlg i.m0{background:none;border:1.5px solid #5f8a75}.mlg i.m5{background:#8a7a35}.mlg i.m10{background:#cfa23a}.mlg i.m15{background:#ffdc73}
+.mlg b{font-size:20px;line-height:1.3}.mlg span{grid-column:2;font-size:14px;color:var(--heromut);line-height:1.5}
+.map-n{display:none}
 
 /* 進度 */
-.ladder{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-.ladder li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 10px 12px;font-size:13px;line-height:1.5}
-.ladder li b{display:block;font-size:14.5px;line-height:1.35;margin-bottom:3px}
-.ladder li span{color:var(--muted)}
-.ladder li.done{border-top:5px solid var(--ok)}
-.ladder li.now{border:2px solid var(--tw);border-top-width:5px;background:var(--tw-bg)}
-.ladder li.now::before{content:"現在在這";position:absolute;top:-13px;left:8px;background:var(--tw);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:0 8px;line-height:1.8}
-.ladder li.next{border-top:5px dashed var(--line)}
+.prog-w{position:relative;border-top:1px solid var(--heroline)}
+.prog{max-width:1248px;margin:0 auto;padding:26px 24px 30px;display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
+.prog li{position:relative;padding-top:26px;font-size:14px;line-height:1.5;color:var(--heromut);font-variant-numeric:tabular-nums}
+.prog li b{display:block;font-size:17px;font-weight:700;color:var(--heroink);line-height:1.5}
+.prog li::before{content:"";position:absolute;left:0;top:5px;width:11px;height:11px;border-radius:50%;background:var(--heroink);z-index:1}
+.prog li::after{content:"";position:absolute;left:11px;right:0;top:10px;height:1px;background:var(--heroink)}
+.prog li.now::before{background:var(--bright);width:19px;height:19px;top:1px;box-shadow:0 0 0 5px rgba(255,220,115,.22)}
+.prog li.now b,.prog li.now{color:var(--bright)}
+.prog li.now::after,.prog li.next::after{left:19px;background:none;border-top:1px dashed var(--heromut);height:0}
+.prog li.next::before{background:var(--hero);border:1.5px solid var(--heromut)}
+.prog li.next::after{left:11px}
+.prog li:last-child::after{display:none}
+.prog li.next b{color:var(--heromut)}
 
-/* 稅率比較 */
-.rates{margin-top:16px;padding:14px 16px}
-.rr{display:grid;grid-template-columns:92px minmax(0,1fr) 128px;gap:10px;align-items:center;padding:4px 0}
-.rr .nm{font-size:14.5px;font-weight:700;text-align:right}
-.rr.tw .nm{color:var(--tw)}
-.rr .tr{position:relative;height:24px;background:var(--soft);border-radius:6px;overflow:hidden}
-.rr .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
-.rr .tr i.net{background:var(--b-net)}
-.rr .tr i.add{background:var(--b-add)}
-.rr .tr i.oth{background:var(--b-oth)}
-.rr.tw .tr{outline:2px solid var(--tw);outline-offset:1px}
-.rr .v{font-size:14px;line-height:1.35}
-.rr .v b{font-size:15.5px}
-.rr .v small{display:block;color:var(--muted);font-size:12px}
-.rkey{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13.5px}
-.rkey span{display:inline-flex;align-items:center;gap:6px}
-.rkey i{width:14px;height:12px;border-radius:3px;display:inline-block}
+/* ---------- 版面格線 ---------- */
+.g{max-width:1248px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:[rail] 188px 60px [text] minmax(0,664px) 40px [side] minmax(0,248px) [end]}
+.g>*{grid-column:text;min-width:0}
+.g>.w{grid-column:text/end}
+.g>.full{grid-column:rail/end}
+.g>.lab{grid-column:rail}
 
-/* 不疊加的算法 */
-.stk{margin-top:16px;padding:14px 16px;display:grid;gap:10px}
-.sr{display:grid;grid-template-columns:150px minmax(0,1fr) 58px;gap:10px;align-items:center}
-.sr .nm{font-size:14px;line-height:1.4;font-weight:700}
-.sr .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
-.sr .bar{display:flex;height:30px;border-radius:6px;overflow:hidden;background:var(--soft)}
-.sr .bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;min-width:0}
-.sr .bar .mfn{background:var(--s-mfn)}
-.sr .bar .old{background:var(--s-old)}
-.sr .bar .new{background:var(--s-new)}
-.sr .tot{font-size:18px;font-weight:800;text-align:right}
+/* 三個數字 */
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:64px 0 60px}
+.keys>div{padding:0 32px;border-left:1px solid var(--rule)}
+.keys>div:first-child{padding-left:0;border:0}
+.keys b{display:block;font-weight:700;font-size:clamp(34px,4vw,54px);line-height:1.1;letter-spacing:-.02em;white-space:nowrap}
+.keys b small{font-size:.42em;font-weight:700;letter-spacing:0;margin-left:.3em}
+.keys>div>span{display:block;margin-top:14px;font-size:16px;line-height:1.7;color:var(--ink2)}
 
-/* 時間線 */
-.tl{list-style:none;margin:16px 0 0;padding:0;position:relative}
-.tl::before{content:"";position:absolute;left:131px;top:6px;bottom:6px;width:2px;background:var(--line)}
-.tl li{position:relative;display:grid;grid-template-columns:118px minmax(0,1fr);gap:28px;padding:6px 0}
-.tl li::before{content:"";position:absolute;left:126px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--muted)}
-.tl li.us::before{border-color:var(--acc);background:var(--acc)}
-.tl li.tw::before{border-color:var(--tw);background:var(--tw)}
-.tl li.fut::before{border-style:dashed;background:var(--card)}
-.tl li.big::before{width:16px;height:16px;left:124px;top:12px;border-color:var(--tw);background:var(--tw);box-shadow:0 0 0 4px var(--tw-bg)}
-.tl .d{font-size:14px;font-weight:700;text-align:right;line-height:1.5;padding-top:4px}
-.tl .d small{display:block;font-weight:400;color:var(--muted);font-size:12px}
-.tl .e{font-size:15px;line-height:1.6;padding-top:3px}
-.tl .e .lv{margin-left:6px;vertical-align:1px}
+.kn{font-size:14.5px;line-height:1.75;color:var(--ink3);margin-top:-30px;padding-bottom:56px;max-width:820px}
+/* 先看結論 */
+.concl{border-top:1px solid var(--ink);padding-top:28px}
+.concl h2{font-family:var(--serif);font-weight:900;font-size:30px;line-height:1.3}
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:34px 56px}
+.qa h3{font-size:15px;font-weight:700;color:var(--acc);line-height:1.6}
+.qa p{font-size:18px;line-height:1.85;margin-top:4px}
+.qa .big{font-size:18px}
+.lead0{font-size:19px;line-height:1.85;margin-bottom:30px;max-width:664px}.how{margin-top:26px;max-width:664px}
+.c3{counter-reset:c3;border-top:1px solid var(--rule)}.c3>li{counter-increment:c3;position:relative;padding:16px 0 16px 40px;border-bottom:1px solid var(--rule);line-height:1.85}.c3>li::before{content:counter(c3);position:absolute;left:4px;top:14px;font:900 22px/1.5 var(--serif);color:var(--acc)}
+.know{margin-top:44px;border-top:1px solid var(--rule)}.clb>.know:first-child{margin-top:6px}
+.know>div{display:grid;grid-template-columns:168px minmax(0,1fr);gap:24px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.know dt{font-weight:700;font-size:16px;line-height:1.85}
+.know dd{font-size:16.5px;line-height:1.85;color:var(--ink2)}
+.jump{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:36px}
+.jump a{font-weight:700;font-size:16px;text-decoration:none;border-bottom:2px solid var(--gold);padding-bottom:2px}
+.jump a:hover{color:var(--acc)}
+.pop{margin-top:34px;font-size:15px}
+.pop summary{cursor:pointer;color:var(--ink2);font-weight:600}
 
-/* 豁免三欄 */
-.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
-.gc{padding:14px 16px;border-top:5px solid var(--c)}
-.gc h3{font-size:16px;color:var(--c);line-height:1.4}
-.gc p.sub{font-size:13px;color:var(--muted);margin-top:2px}
-.gc ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px}
-.gc li{font-size:14px;line-height:1.55;padding-left:12px;border-left:3px solid var(--line)}
-.gc li small{color:var(--muted)}
-.gok{--c:var(--ok)} .g232{--c:var(--acc)} .gno{--c:var(--bad)}
-.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
-.cnt div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
-.cnt b{display:block;font-size:22px;line-height:1.2}
-.cnt span{font-size:13px;color:var(--muted)}
+/* 左側目錄 */
+main{position:relative}
+.rail{position:absolute;top:0;bottom:0;left:0;right:0;max-width:1248px;margin:0 auto;padding:0 24px;pointer-events:none;z-index:2}
+.toc{position:sticky;top:56px;width:176px;padding:116px 0 80px;pointer-events:auto}
+.toc a{display:grid;grid-template-columns:20px 1fr;text-decoration:none;font-size:15px;line-height:1.55;color:var(--ink3);padding:7px 0}
+.toc a i{font-weight:700;font-variant-numeric:tabular-nums}
+.toc a:hover{color:var(--ink)}
+.toc a.on{color:var(--ink);font-weight:700}
+.toc a.on i{color:var(--gold)}
 
-/* 標題對原文 */
-.vs{display:grid;gap:10px;margin-top:16px}
-.vr{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
-.vr .h{background:var(--soft);padding:12px 14px;font-size:15px;font-weight:700;line-height:1.5}
-.vr .h small{display:block;font-size:12px;color:var(--muted);font-weight:400}
-.vr .o{padding:12px 16px;font-size:14.5px;line-height:1.65}
-.vr .o small{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
-.vr .o q{font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;color:var(--muted);quotes:"“" "”"}
+/* ---------- 章節 ---------- */
+section{padding:112px 0 116px}
+section.tA{background:var(--tintA)}
+section.tB{background:var(--tintB)}
+h2.sec{font-weight:400}
+h2.sec .k{display:flex;align-items:baseline;gap:10px;font:700 16px/1.6 var(--sans);color:var(--acc)}
+h2.sec .k i{font:900 26px/1 var(--serif);color:var(--gold)}
+h2.sec .c{display:block;font-family:var(--serif);font-weight:700;font-size:clamp(26px,2.75vw,37px);line-height:1.46;margin-top:14px;text-wrap:balance}
+.take{font-size:20px;line-height:1.9;margin-top:28px}
+.g>p:not([class]){margin-top:28px}
+.note{font-size:15.5px;line-height:1.85;color:var(--ink2);margin-top:18px}
+h3.subh{font-size:23px;line-height:1.5;font-weight:700;margin-top:76px;text-wrap:balance}
+sup{font-size:11.5px;line-height:0;margin-left:2px;font-weight:600;vertical-align:baseline;position:relative;top:-.55em}
+/* 封面時間軸裡的註腳；手機上一長串註腳要能換行 */
+.hero sup a{color:inherit!important}.nb sup:has(a:nth-of-type(5)){white-space:normal}.nb sup:has(a:nth-of-type(5)) a+a::before{content:"\200B·"!important}
+sup a{color:var(--acc);text-decoration:none;padding:2px 1.5px}
+sup a+a::before{content:"·";padding-right:3px;color:var(--ink3)}
+sup a:hover{background:var(--acc);color:var(--paper);border-radius:3px}
+.rj{font-size:.8em;color:var(--goldtx);border-bottom:1px dashed var(--gold);white-space:nowrap;padding-bottom:1px}
+q{quotes:none}
+p q,.o q{font-family:Georgia,var(--serif);font-size:.97em;color:var(--ink);background:linear-gradient(transparent 62%,color-mix(in srgb,var(--gold) 26%,transparent) 0)}
 
-/* 官方說法 */
-.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
-.cc{padding:12px 16px}
-.cc .top{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
-.cc p{font-size:14.5px;line-height:1.65}
-.cc p.chk{font-size:13px;color:var(--muted);margin-top:6px}
+/* ---------- 圖 ---------- */
+.fig{margin-top:80px;border-top:2px solid var(--ink);padding-top:18px}
+.fig.first{margin-top:56px}
+.ft{font-size:24px;line-height:1.48;font-weight:700;text-wrap:balance}
+.fs{font-size:16px;line-height:1.75;color:var(--ink2);margin-top:6px;max-width:664px}
+.plot{margin-top:26px}
+.plot-n{display:none;max-width:460px}
+.plot2{margin-top:24px}.fig>.plot2:first-child{margin-top:8px}.lvc>div{white-space:nowrap}
+.ff{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:baseline;justify-content:space-between;margin-top:18px;padding-top:12px;border-top:1px solid var(--rule);font-size:14.5px;line-height:1.8;color:var(--ink2)}
+.ff .fnote{flex:1 1 440px;max-width:690px}
+.ff .fnote p+p{margin-top:8px}
+.dt{flex:0 0 auto}
+.dt[open]{flex:1 1 100%}
+.dt summary{cursor:pointer;font-weight:700;color:var(--ink);list-style:none;white-space:nowrap;border-bottom:2px solid var(--rule);display:inline-block;line-height:1.6}
+.dt summary::-webkit-details-marker{display:none}
+.dt summary:hover{border-color:var(--gold)}
+.dt-w{max-height:340px;overflow:auto;margin-top:14px;border-top:1px solid var(--ink)}
+.dt table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
+.dt th,.dt td{text-align:left;padding:7px 16px 7px 0;border-bottom:1px solid var(--rule2);white-space:nowrap}
+.dt th{position:sticky;top:0;background:var(--paper);color:var(--ink3);font-weight:600}
+section.tA .dt th{background:var(--tintA)}section.tB .dt th{background:var(--tintB)}
+.lg{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:16px;font-size:14.5px;color:var(--ink2)}
+.lg li{display:flex;align-items:center;gap:8px}
+.lg i{width:13px;height:13px;border-radius:2px;flex:none}
+svg text{font-family:var(--sans);fill:var(--ink);font-variant-numeric:tabular-nums}
+.ax{font-size:14px;fill:var(--ink3)!important}.axs{font-size:12.5px;fill:var(--ink3)!important}.axv{font-size:12px;fill:var(--ink2)!important}
+.axb{font-size:14px;font-weight:700}text.axv.axb{font-size:12.5px;fill:var(--ink)!important}
+.axk{font-size:13.5px;fill:var(--ink3)!important}
+.lb{font-size:15px}.lbs{font-size:15px}.lbb{font-size:19px;font-weight:700}.lbb2{font-size:16px;font-weight:700}.lbh{font-weight:700}
+.lbg{font-size:16px;font-weight:700;fill:var(--goldtx)!important}.lbgs{font-size:13px;font-weight:700;fill:var(--goldtx)!important}
+.an{font-size:14.5px;fill:var(--ink2)!important}
+.vl{font-size:13.5px;font-weight:600}.vlm{font-size:17px;font-weight:600;fill:var(--ink2)!important}.vlb{font-size:16px;font-weight:700}
+.num20{font-size:20px;font-weight:700}.num26{font-size:27px;font-weight:700;letter-spacing:-.01em}.num32{font-size:34px;font-weight:700;letter-spacing:-.02em}.num40{font-size:44px;font-weight:700;letter-spacing:-.02em}
+.grid{stroke:var(--rule);stroke-width:1}.axis{stroke:var(--ink3);stroke-width:1}.tick{stroke:var(--rule);stroke-width:1}
+.ref{stroke:var(--gold);stroke-width:1.5;stroke-dasharray:5 4}.refs{stroke:var(--goldtx)}.lead{stroke:var(--goldtx);stroke-width:1}
+.hit{fill:transparent}.hit:hover{fill:color-mix(in srgb,var(--ink) 6%,transparent)}
+.zone{fill:var(--rule2);opacity:.55}.zdown{fill:color-mix(in srgb,var(--gold) 13%,transparent);opacity:1}
+.zbar{}
+.t0{fill:var(--paper);stroke:var(--ink3);stroke-width:1.5}.t5{fill:var(--t5)}.t10{fill:var(--t10)}.t15{fill:var(--t15)}
+.zbar.t0{fill:var(--ctx);stroke:none}
+.dot{stroke:var(--paper);stroke-width:1.5}.dot.t0{stroke:var(--ink3)}
+.dot:hover,.cell:hover{stroke:var(--ink);stroke-width:2.5}
+.in{font-size:15px;font-weight:700;pointer-events:none}.ins{font-size:12px}
+.in0{fill:var(--ink)!important}.in5{fill:var(--in5)!important}.in10{fill:var(--in10)!important}.in15{fill:var(--in15)!important}
+.tmnb{font-size:21px;font-weight:700;pointer-events:none}.tmn{font-size:14px;font-weight:600;pointer-events:none}
+.tmvb{font-size:18px;pointer-events:none}.tmv{font-size:13px;pointer-events:none}
+.ic-g{fill:var(--fed)}.ic-y{fill:var(--t5)}.ic-d{fill:var(--t15);opacity:.55}.ic-s{fill:none;stroke:var(--fed);stroke-width:2.4;stroke-linecap:round}
+.nb{white-space:nowrap}
+.brk{fill:none;stroke:var(--goldtx);stroke-width:1.5}
+.cf{fill:var(--fedsoft)}.cs{fill:var(--gold)}
+.ln{fill:none;stroke:var(--fed);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}.avg{stroke:var(--ink3);stroke-width:1.5;stroke-dasharray:2 3}
+.pt{fill:var(--fed);stroke:var(--paper);stroke-width:2}
+.over{fill:var(--over)}.under{fill:var(--under)}.us{fill:var(--gold)}.us2{fill:color-mix(in srgb,var(--gold) 45%,var(--paper))}
+.onbar{fill:var(--ink)!important}
+.fedb{fill:var(--fedsoft)}.stb{fill:var(--gold)}.gain{fill:none;stroke:var(--goldtx);stroke-width:2;stroke-dasharray:4 3}.adm{fill:var(--ctx)}
+.onst{font-size:14.5px;font-weight:700;fill:#fff!important}.onfed{font-size:14px;fill:var(--ink2)!important}.onadm{font-size:14px;fill:var(--ink)!important}
+.s-dy{fill:var(--dem)}.s-ry{fill:var(--rep)}.s-dn{fill:var(--paper);stroke:var(--dem);stroke-width:1.6}.s-rn{fill:var(--paper);stroke:var(--rep);stroke-width:1.6}
+.s-dx,.s-rx{fill:var(--ctx)}.s-iy{fill:var(--ink)}
+.tA .s-dn,.tA .s-rn{fill:var(--tintA)}
+.lbs.dem,.lbs.rep{font-weight:700}
+.k-dem{background:var(--dem)}.k-rep{background:var(--rep)}.lg i.ho{background:none;border:2px solid}.lg i.k-dem.ho{border-color:var(--dem)}.lg i.k-rep.ho{border-color:var(--rep)}.lg i.k-nv{background:var(--ctx);border-radius:50%;width:7px;height:7px}
+.lg i.k-dem,.lg i.k-rep,.seat{border-radius:50%}
+.yea{fill:var(--over)}.nay{fill:none;stroke:var(--over);stroke-width:1.4}
+.arh{fill:color-mix(in srgb,var(--fed) 14%,transparent)}.arc{fill:var(--rule2)}.tB .arc{fill:color-mix(in srgb,var(--ink) 6%,transparent)}
+.lnh{stroke:var(--fed);stroke-width:3}.lnc{stroke:var(--ctx);stroke-width:3}
+.ptc{fill:var(--ctx)}.ptc2{fill:var(--ink3)}.pth{fill:var(--fed)}.ptho{fill:var(--paper);stroke:var(--fed);stroke-width:2}.tB .ptho{fill:var(--tintB)}
+.dumb{stroke:var(--fed);stroke-width:3;opacity:.5}
+.vseg{fill:var(--fed)}.vrest{fill:color-mix(in srgb,var(--ink) 14%,transparent)}.onv{font-size:15px;font-weight:700;fill:#fff!important;pointer-events:none}.onr{font-size:15px;font-weight:600;pointer-events:none}text.onvs{font-size:12.5px}
+.mfn{fill:var(--fed)}.nw{fill:var(--gold)}.axe{fill:url(#hatch)}.onmfn{font-size:14px;font-weight:600;fill:#fff!important;pointer-events:none}.onaxe{font-size:14px;font-weight:600;pointer-events:none}
+.tB .grid,.tB .tick{stroke:color-mix(in srgb,var(--ink) 14%,transparent)}
+.k5{background:var(--t5)}.k10{background:var(--t10)}.k15{background:var(--t15)}.k-fed{background:var(--fedsoft)}.k-st{background:var(--gold)}.k-over{background:var(--over)}.k-under{background:var(--under)}.k-us{background:var(--gold)}
+.k-mfn{background:var(--fed)}.k-nw{background:var(--gold)}.k-axe{background:repeating-linear-gradient(45deg,var(--ink3) 0 1.5px,transparent 1.5px 5px);box-shadow:inset 0 0 0 1px var(--ink3)}
+.k-yea{background:var(--over)}.lg i.k-nay{border:1.5px solid var(--over)}.k-adm{background:var(--ctx)}
 
-/* 接下來 */
-.nx{display:grid;gap:8px;margin-top:16px}
-.nr{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
-.nr .d{font-weight:700;font-size:14.5px}
-.nr .d.u{color:var(--muted)}
-.nr .t{font-size:14.5px;line-height:1.6}
-.miss{margin-top:16px;background:var(--soft);border:1px dashed var(--muted);border-radius:12px;padding:12px 16px}
-.miss h3{font-size:15.5px}
-.miss ul{margin:6px 0 0;padding-left:1.2em;font-size:14.5px;display:grid;gap:4px}
+/* ---------- 各種版塊 ---------- */
+.card{background:none;border:0}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:80px}
+.gc{border-top:3px solid var(--c);padding-top:16px}
+.gok{--c:var(--fed)}.g232{--c:var(--gold)}.gno{--c:var(--ctx)}.gmid{--c:var(--gold)}
+.gc h3{font-size:22px;font-weight:700;line-height:1.5}
+.gc .sub{font-size:15px;color:var(--ink3);line-height:1.6}
+.gc ul{margin-top:14px}
+.gc li{font-size:16px;line-height:1.75;padding:12px 0;border-top:1px solid var(--rule)}
 
-/* 來源 */
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
-.stat b{display:block;font-size:clamp(19px,5vw,23px);line-height:1.25;white-space:nowrap}
-.stat span{display:block;font-size:13px;color:var(--muted)}
-.fn{margin-top:16px;padding:12px 16px}
-.fn ol{margin:0;padding-left:1.8em;display:grid;gap:7px;font-size:13.5px;line-height:1.6}
-.fn li .lv{margin-right:4px}
-.fn a{color:var(--acc);word-break:break-all}
-.foot{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.7}
+.oqs{margin-top:44px;border-top:1px solid var(--rule)}
+.oq{border-bottom:1px solid var(--rule)}
+.oq summary{display:grid;grid-template-columns:minmax(0,1fr) 20px;gap:16px;cursor:pointer;list-style:none;padding:13px 0;font-size:15.5px;line-height:1.7;color:var(--ink2)}
+.oq summary::-webkit-details-marker{display:none}
+.oq summary>span,.src .stat span{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}.oq summary b{color:var(--acc);margin-right:10px}
+.oq summary::after{content:"";width:13px;height:13px;margin-top:7px;justify-self:end;background:linear-gradient(var(--ink2),var(--ink2)) center/13px 1.5px no-repeat,linear-gradient(var(--ink2),var(--ink2)) center/1.5px 13px no-repeat}
+.oq[open] summary::after{background:linear-gradient(var(--ink2),var(--ink2)) center/13px 1.5px no-repeat}
+.oq summary:hover{color:var(--ink)}
+.oq q{display:block;background:none;font-family:Georgia,var(--serif);font-size:17px;line-height:1.75;padding:4px 36px 22px 20px;margin-left:0;border-left:2px solid var(--gold);margin-bottom:20px}
+.vr .oq,.cc .oq{border:0;margin-top:10px}.vr .oq summary,.cc .oq summary{padding:6px 0;font-size:14.5px;border-top:1px dotted var(--rule)}
 
-/* 新增：先搞懂背景與 17 項產品舉例 */
-.subh{margin-top:22px;font-size:16.5px;line-height:1.4}
-.bg-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
-.bgc{padding:14px 16px;display:grid;gap:8px;align-content:start}
-.bgc h3{font-size:16px;line-height:1.4}
-.bgc p{font-size:14.5px;line-height:1.65}
-.bgc ul{margin:0;padding-left:1.2em;display:grid;gap:5px;font-size:14px;line-height:1.55}
-.myth{margin-top:14px;background:var(--tw-bg);border:1px solid var(--tw);border-radius:12px;padding:12px 16px;font-size:14.5px;line-height:1.65}
-.myth h3{font-size:15.5px;color:var(--tw);margin-bottom:4px}
-.myth ul{margin:4px 0 0;padding-left:1.25em;display:grid;gap:5px}
+.tbl-wrap{margin-top:26px}
+.ctbl,.ptbl{width:100%;border-collapse:collapse;font-size:16px;line-height:1.75;border-top:2px solid var(--ink)}
+.ctbl th,.ptbl th{font-size:14px;font-weight:600;color:var(--ink3);text-align:left;padding:10px 28px 10px 0;border-bottom:1px solid var(--rule);white-space:nowrap}
+.ctbl td,.ptbl td{vertical-align:top;padding:15px 28px 15px 0;border-bottom:1px solid var(--rule);color:var(--ink2)}
+.ctbl td:first-child{color:var(--ink);width:25%}.ctbl.cw td:first-child{width:auto}
+.ctbl td:nth-child(2){color:var(--ink)}
 
-.tbl-wrap{margin-top:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
-.ctbl,.ptbl{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.55}
-.ctbl{min-width:540px}
-.ptbl{min-width:760px}
-.ctbl th,.ctbl td,.ptbl th,.ptbl td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-.ctbl thead th,.ptbl thead th{background:var(--soft);font-size:13px;font-weight:700;white-space:nowrap}
-.ctbl tbody tr:last-child td,.ptbl tbody tr:last-child td{border-bottom:none}
-.ptbl th.num,.ptbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.ptbl td.num b{font-size:14.5px}
-.ptbl tr.grp td{background:var(--soft);font-weight:700;font-size:13.5px;color:var(--ink);padding:7px 11px}
-.ptbl .code{display:block;font-size:12px;color:var(--muted);font-family:Consolas,"Cascadia Mono",monospace}
-.ptbl .subv{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
-.ptbl .hi{color:var(--tw)}
-.ptbl .ok{color:var(--ok)}
-.ptbl .bad{color:var(--bad)}
+.gloss-pop{margin-top:44px;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
+.gloss-pop>summary{display:flex;justify-content:space-between;align-items:baseline;cursor:pointer;list-style:none;padding:16px 0;font-weight:700;font-size:18px}
+.gloss-pop>summary small{font-weight:400;color:var(--ink3);font-size:15px;margin-left:12px}
+.gloss-pop>summary::-webkit-details-marker{display:none}
+.gloss-pop>summary::after{content:"展開";font-size:14.5px;color:var(--acc)}
+.gloss-pop[open]>summary::after{content:"收起"}
+.gloss-pop dl{display:grid;grid-template-columns:1fr 1fr;gap:26px 48px;padding:10px 0 32px}
+.gloss-pop .fold{padding:4px 0 32px}.gloss-pop .fold>:first-child{margin-top:0}
+.gloss-pop dt{font-weight:700;font-size:16.5px}
+.gloss-pop dd{font-size:15.5px;line-height:1.8;color:var(--ink2);margin-top:2px}
 
-.chain{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.chain li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;box-shadow:var(--shadow)}
-.chain li .step{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;font-size:12.5px;font-weight:700;color:var(--muted)}
-.chain li .num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;flex-shrink:0}
-.chain li.now-step{border:2px solid var(--tw);background:var(--tw-bg)}
-.chain li.now-step .num{background:var(--tw)}
-.chain li b{display:block;font-size:15px;line-height:1.4;margin-bottom:4px}
-.chain li .src{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:12px;color:var(--muted)}
+.vs{margin-top:48px}
+.vr{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:48px;padding:26px 0;border-top:1px solid var(--rule)}
+.vr:first-child{border-top:2px solid var(--ink)}
+.vr .h{font-family:var(--serif);font-weight:700;font-size:21px;line-height:1.65}
+.vr .h small{display:block;font:400 14px/1.6 var(--sans);color:var(--ink3);margin-top:8px}
+.vr .o{font-size:16.5px;line-height:1.85;color:var(--ink2)}
+.vr .o small{display:block;font-size:14px;font-weight:700;color:var(--acc);line-height:1.6;margin-bottom:2px}
 
-.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
-.gloss div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.6}
-.gloss b{display:block;font-size:14.5px;margin-bottom:2px}
+.rul{margin-top:44px;border-top:2px solid var(--ink)}
+.rul .r{display:grid;grid-template-columns:minmax(0,5fr) 124px minmax(0,6fr);gap:28px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--rule)}
+.issue{font-weight:700;font-size:17px;line-height:1.6}
+.issue small{display:block;font-weight:400;font-size:14.5px;color:var(--ink3)}
+.why{font-size:16px;line-height:1.75;color:var(--ink2)}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:15.5px;font-weight:700;white-space:nowrap}
+.chip svg{width:17px;height:17px;flex:none}
+.ctbl .chip{gap:5px;margin-right:14px}.chip.ok,.chip.new{color:var(--acc)}.chip.mid{color:var(--goldtx)}.chip.bad{color:var(--bad)}.chip.out{color:var(--ink3)}
 
-.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
-.fc{padding:12px 14px;border-top:4px solid var(--c)}
-.fc h3{font-size:15px;color:var(--c);line-height:1.35}
-.fc p{font-size:13.5px;line-height:1.6;margin-top:5px}
-.fc .eq{margin-top:6px;background:var(--soft);border-radius:8px;padding:6px 9px;font-size:13px;font-weight:700}
-.f-now{--c:var(--s-old)} .f-prop{--c:var(--tw)} .f-alt{--c:var(--bad)}
+.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin-top:26px}
+.cc{border-top:1px solid var(--rule);padding:22px 0 26px}
+.cc .who{font-family:var(--serif);font-weight:700;font-size:20px;line-height:1.5}
+.cc .role{font-size:14.5px;color:var(--ink3);line-height:1.6}
+.cc .say{font-size:16.5px;line-height:1.8;margin-top:10px}
+.cc .chk{font-size:15px;line-height:1.75;color:var(--ink2);margin-top:12px}
+.cc .chk b{color:var(--acc);margin-right:8px}
+.cc .top{float:right;display:flex;gap:6px;margin:4px 0 0 12px}
+.lv{font-family:var(--sans);display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;line-height:1;border-radius:10px;height:20px;min-width:20px;padding:0 6px;white-space:nowrap;vertical-align:2px}
+.lvA{background:var(--fed);color:var(--onfed,#fff)}.lvB{background:none;box-shadow:inset 0 0 0 1.5px var(--fed);color:var(--acc)}
+.lvC{background:var(--rule);color:var(--ink2)}.lvU{box-shadow:inset 0 0 0 1.5px var(--gold);color:var(--goldtx)}
+.tl .lv,.ctbl .lv{margin-left:8px}.nb>.lv+.rj,.nb>.lv+.lv{margin-left:5px}
 
-.assume{margin-top:14px;background:var(--mid-bg);border:1px dashed var(--mid);border-radius:12px;padding:11px 15px;font-size:14px;line-height:1.65}
-.assume b{color:var(--ink)}
+ol.tl{margin-top:34px;position:relative}
+ol.tl::before{content:"";position:absolute;left:151px;top:14px;bottom:20px;width:1.5px;background:var(--rule)}
+ol.tl li{position:relative;display:grid;grid-template-columns:130px minmax(0,1fr);gap:44px;padding:13px 0}
+ol.tl li::before{content:"";position:absolute;left:146px;top:25px;width:11px;height:11px;border-radius:50%;background:var(--paper);border:2px solid var(--ink3);box-shadow:0 0 0 4px var(--paper)}
+ol.tl li.us::before{background:var(--fed);border-color:var(--fed)}ol.tl li.tw::before{background:var(--gold);border-color:var(--gold)}
+ol.tl .d{font-size:15.5px;font-weight:600;color:var(--ink2);line-height:1.85;font-variant-numeric:tabular-nums}
+ol.tl .d small{display:block;font-weight:400;font-size:13.5px;color:var(--ink3);line-height:1.5}
+ol.tl .e{font-size:16.5px;line-height:1.8}
+ol.tl li.big{padding:20px 0}
+ol.tl li.big::before{width:19px;height:19px;left:142px;top:34px;background:var(--gold);border-color:var(--gold)}
+ol.tl li.big .e{font-size:22px;font-family:var(--serif);line-height:1.6}
+ol.tl li.big .d{font-size:18px;color:var(--ink);font-weight:700}
+ol.tl li.fut::before{background:var(--paper);border:1.5px dashed var(--ink3)}
 
-.pchart{margin-top:16px;padding:14px 16px;display:grid;gap:14px}
-.pr{display:grid;grid-template-columns:168px minmax(0,1fr);gap:12px;align-items:center}
-.pr .pn{font-size:14px;font-weight:700;line-height:1.4}
-.pr .pn small{display:block;font-weight:400;color:var(--muted);font-size:12px}
-.pr .bars{display:grid;gap:5px}
-.pr .br{display:grid;grid-template-columns:56px minmax(0,1fr) 48px;gap:8px;align-items:center;font-size:12.5px}
-.pr .br .lb{color:var(--muted);text-align:right;white-space:nowrap}
-.pr .br .tr{height:16px;background:var(--soft);border-radius:5px;overflow:hidden;position:relative}
-.pr .br .tr i{display:block;height:100%;border-radius:5px}
-.pr .br .tr i.c-now{background:var(--s-old)}
-.pr .br .tr i.c-prop{background:var(--s-new)}
-.pr .br .tr i.c-alt{background:var(--bad)}
-.pr .br .tr i.c-zero{background:var(--ok);min-width:4px}
-.pr .br .val{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-.scroll-hint{font-size:12.5px;color:var(--muted);margin-top:12px}
+.nx{margin-top:48px;border-top:2px solid var(--ink)}
+.nr{display:grid;grid-template-columns:232px minmax(0,1fr);gap:32px;padding:24px 0;border-bottom:1px solid var(--rule)}
+.nr .d{font-family:var(--serif);font-weight:700;font-size:22px;line-height:1.5}
+.nr .d.u{color:var(--ink3)}
+.nr .t{font-size:17px;line-height:1.85;color:var(--ink2)}
+.nr .t b:first-child{color:var(--ink)}
+.nr .turn{display:block;margin-top:8px;padding-left:22px;position:relative;color:var(--ink);font-size:16px}
+.nr .turn::before{content:"";position:absolute;left:0;top:.62em;width:11px;height:11px;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold)}
+.miss{margin-top:72px}
+.miss h3{font-size:22px}
+.miss ul{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin-top:14px}
+.miss li{font-size:16px;line-height:1.75;color:var(--ink2);padding:12px 0 12px 26px;border-top:1px solid var(--rule);position:relative}
+.miss li::before{content:"";position:absolute;left:0;top:22px;width:11px;height:11px;border:1.5px solid var(--ink3);border-radius:50%}
+.related{margin-top:72px}
+.related h3{font-size:22px}
+.related h3 small{display:block;font-weight:400;font-size:15px;color:var(--ink3)}
+.related ol{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin-top:14px}
+.related li{border-top:1px solid var(--rule);padding:16px 0 18px}
+.related .rq{display:block;font-family:var(--serif);font-weight:700;font-size:18px;line-height:1.6}
+.related .rw{display:block;font-size:15px;line-height:1.7;color:var(--ink2);margin-top:4px}
 
-@media (max-width:900px){
-  .ladder{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}
-  .g3,.cnt,.bg-cards,.chain,.f3{grid-template-columns:minmax(0,1fr)}
-  .cl,.gloss{grid-template-columns:minmax(0,1fr)}
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* ---------- 來源（深色底收尾） ---------- */
+section.src{background:var(--hero);color:var(--heroink);padding:96px 0 72px;--acc:var(--bright);--ink2:var(--heromut);--ink3:var(--heromut);--rule:var(--heroline);--ink:var(--heroink);--goldtx:var(--bright)}
+.src h2.sec .k{color:var(--bright)}.src h2.sec .c{font-size:30px}
+.src .trial{font-size:17px;line-height:1.9;margin-top:20px;color:var(--heromut)}
+.src .trial b{color:var(--heroink)}
+.src .dots{margin-top:36px;max-width:884px}
+.sdA{fill:var(--heroink)}.sdC{fill:none;stroke:var(--heromut);stroke-width:1.5}.sdU{fill:var(--srcu,var(--bright))}.sdB{fill:var(--hero2);stroke:var(--heroink);stroke-width:2.5}
+.sdt{font-size:12px!important;font-weight:700;pointer-events:none}.sdtA{fill:var(--hero)!important}.sdtU{fill:var(--srcut,var(--hero))!important}.sdtC,.sdtB{fill:var(--heroink)!important}
+.srck{margin-top:22px;color:var(--heromut)}.srck i{width:14px;height:14px;border-radius:50%}.srck .kA{background:var(--heroink)}.srck .kU{background:var(--srcu,var(--bright))}.srck .kC{box-shadow:inset 0 0 0 1.5px var(--heromut)}.srck .kB{background:var(--hero2);box-shadow:inset 0 0 0 2.5px var(--heroink)}.src .srcn{font-size:14px;margin-top:6px;color:var(--heromut)}
+.src .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 40px;margin-top:30px}.g>.stats{grid-column:text/end}
+.src .stat b{font-size:26px;line-height:1.4}.src .stat span{display:block;text-wrap:balance;font-size:15px;line-height:1.7;color:var(--heromut)}
+.src .fn{margin-top:44px}
+.g>.fn{grid-column:rail/end}
+.src .fn ol{columns:3;column-gap:52px;counter-reset:n}
+.src .fn li{break-inside:avoid;counter-increment:n;position:relative;padding:12px 0 14px 34px;border-top:1px solid var(--heroline);font-size:14px;line-height:1.75;color:var(--heromut);overflow-wrap:anywhere}
+.src .fn li::before{content:counter(n);position:absolute;left:0;top:12px;font-weight:700;color:var(--heroink)}
+.src .fn li a{color:var(--heroink);text-underline-offset:3px;text-decoration-color:var(--heroline)}
+.src .fn li .lv{margin-right:8px}.src .lvA{background:var(--heroink);color:var(--hero)}.src .lvB{box-shadow:inset 0 0 0 2px var(--heroink);color:var(--heroink)}.src .lvC{background:none;box-shadow:inset 0 0 0 1.5px var(--heromut);color:var(--heroink)}.src .lvU{background:var(--srcu,var(--bright));color:var(--srcut,var(--hero));box-shadow:none}
+.src .fn li:target{background:var(--hero2)}
+.src .foot{margin-top:40px;font-size:14px;line-height:1.85;color:var(--heromut)}
+
+/* ---------- 浮動提示 ---------- */
+#tip{position:fixed;z-index:50;pointer-events:none;background:var(--tip);color:var(--tipink);border-radius:4px;padding:9px 13px;font-size:14px;line-height:1.6;max-width:330px;opacity:0;transition:opacity .12s;box-shadow:0 6px 24px rgba(0,0,0,.22)}
+#tip.on{opacity:1}
+#tip b{display:block;font-size:15.5px}
+#tip.src{font-size:13.5px}
+
+/* ---------- 舊文章的 CSS 長條圖：沿用原本的標記，只換樣子 ---------- */
+.band .rowlab{font-size:15px;line-height:1.6;color:var(--ink2)}.band .track+.rowlab{margin-top:22px}.band .rowlab+.track{margin-top:7px}
+.track{position:relative;display:flex;gap:2px;height:40px;margin-top:12px}
+/* 顏色一律跟圖例同一個變數；沒有名字的段落是「剩下的部分」，用最淺的底 */
+.seg{height:100%;background:var(--rule2);box-shadow:inset 0 0 0 1px var(--rule)}.seg[class*=" "]{box-shadow:none}.seg.no{background:var(--b-oth)}.seg.ok{background:var(--ok)}.seg.ask{background:var(--b-add)}.seg.num{background:var(--b-net)}.seg.mid,.seg.hot{background:var(--gold)}.seg.bad{background:var(--bad)}
+.ticks{position:relative;height:26px;font-size:14px;color:var(--ink3)}.ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}.ticks span:first-child{transform:none}.ticks span:last-child{transform:translateX(-100%)}
+.keyl,.rkey{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14.5px;color:var(--ink2);margin-top:14px}
+.keyl span,.rkey span{display:inline-flex;align-items:center;gap:8px}.keyl i,.rkey i{width:13px;height:13px;border-radius:2px}
+.rr{display:grid;grid-template-columns:132px minmax(0,1fr) 150px;gap:16px;align-items:center;padding:7px 0}
+.rr .nm{font-size:16px;text-align:right}.rr.tw .nm{font-weight:700}
+.rr .tr{position:relative;height:22px}.rr .tr i{position:absolute;inset:0 auto 0 0;border-radius:0 4px 4px 0;background:var(--fed)}
+.rr .tr i.oth{background:var(--b-oth)}.rr .tr i.add{background:var(--b-add)}.rr.tw .tr i{background:var(--gold)}.card:has(.rkey) .rr.tw .tr i{background:var(--b-net);outline:2px solid var(--gold);outline-offset:2px}.card:has(.rkey) .rr.tw .tr i.add{background:var(--b-add)}.card:has(.rkey) .rr.tw .tr i.oth{background:var(--b-oth)}.rr .tr .thr{position:absolute;top:-7px;bottom:-7px;width:0;border-left:1.5px dashed var(--goldtx)}
+.rr .v b{font-size:17px}.rr .v small{display:block;text-wrap:balance;font-size:13.5px;color:var(--ink3);line-height:1.4}
+.sr{display:grid;grid-template-columns:210px minmax(0,1fr) 70px;gap:18px;align-items:center;padding:8px 0}
+.sr .nm{font-size:16px;font-weight:700;line-height:1.5}.sr .nm small{display:block;font-weight:400;font-size:14px;color:var(--ink3)}
+.sr .bar{display:flex;gap:2px;height:24px}.sr .bar i{display:flex;align-items:center;padding-left:8px;font-size:14px;font-weight:700;color:#fff;white-space:nowrap;min-width:0}
+.sr .bar i:last-child{border-radius:0 4px 4px 0}.bar .mfn{background:var(--s-mfn)}.bar .old{background:var(--s-old)}.sr .bar .old{color:var(--onfed,#fff)}.sr .bar .new{color:var(--onnew,#fff)}.bar .new{background:var(--s-new)}.sr .bar .sv-low{background:var(--rule);color:var(--ink)}.sr .bar i{overflow:hidden}
+.sr .tot{font-size:21px;font-weight:700;white-space:nowrap}
+.pr{display:grid;grid-template-columns:200px minmax(0,1fr);gap:22px;align-items:center;padding:12px 0}
+.pr .pn{font-size:18px;font-weight:700;line-height:1.5}.pr .pn.in{padding-left:18px}.pr .pn small{display:block;font-weight:400;font-size:14px;color:var(--ink3)}
+.pr .br{display:grid;grid-template-columns:70px minmax(0,1fr) 62px;gap:12px;align-items:center;padding:3px 0;font-size:14.5px}
+.pr .br .lb{font-size:14px;color:var(--ink3);text-align:right;fill:none}.pr .br .tr{height:18px}.pr .br .tr i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--ctx)}.pr .br .tr i.c-now{background:var(--s-old)}.pr .br .tr i.c-prop{background:var(--s-new)}.pr .br .tr i.c-alt{background:var(--bad)}.pr .br .tr i.c-zero{background:var(--fed);min-width:4px}.pr .br .val{font-weight:700}
+.ms .bars{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:20px;height:180px;align-items:end;border-bottom:1px solid var(--ink3)}
+.ms .bars>div{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.ms .bars b{font-size:19px}.ms .bars i{display:block;width:56px;background:var(--gold);border-radius:4px 4px 0 0}
+.ms .lab{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:20px;text-align:center;font-size:14.5px;margin-top:10px;line-height:1.5}.ms .lab small{display:block;color:var(--ink3);font-size:13.5px}
+.ms .ruler{display:flex;margin-top:14px;font-size:14px;color:var(--ink2)}.ms .ruler span{border-top:2px solid var(--rule);padding:6px 8px 0;text-align:center;text-wrap:balance}.ms .ruler .s{display:flex;justify-content:center;min-width:0;padding-left:0;padding-right:0;white-space:nowrap}.ms .ruler .wait{border-color:var(--gold);color:var(--goldtx);font-weight:700}
+
+.band .ticks .low{top:17px}.band .ticks:has(.low){height:44px}.ms .ruler .none-listed{border-color:var(--ctx);color:var(--ink3)}
+.units{display:grid;gap:20px}
+.urow{display:grid;grid-template-columns:190px minmax(0,1fr);gap:24px;align-items:start}
+.urow .nm{font-size:16px;font-weight:700;line-height:1.5}.urow .nm small{display:block;font-weight:400;font-size:14px;color:var(--ink3)}
+.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:3px;max-width:722px}
+.cells i{aspect-ratio:1;border-radius:2px;background:var(--fed)}.cells.plan i{background:var(--under)}.cells.real i{background:var(--ctx)}.cells.focus i{background:var(--gold)}
+.cells i.half{background:linear-gradient(90deg,var(--fed) 50%,var(--rule2) 50%)}.cells.plan i.half{background:linear-gradient(90deg,var(--under) 50%,var(--rule2) 50%)}.cells.real i.half{background:linear-gradient(90deg,var(--ctx) 50%,var(--rule2) 50%)}.cells.focus i.half{background:linear-gradient(90deg,var(--gold) 50%,var(--rule2) 50%)}
+
+/* 一步一步的流程、三欄說明、三個小數字、補充說明 */
+.chain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:40px}
+.chain li{position:relative;border-top:2px solid var(--fed);padding-top:16px;font-size:16px;line-height:1.75;color:var(--ink2)}
+.chain li::after{content:"";position:absolute;right:-25px;top:-6px;width:9px;height:9px;border-top:2px solid var(--fed);border-right:2px solid var(--fed);transform:rotate(45deg)}
+.chain li:last-child::after,.chain li:nth-child(3n)::after{display:none}
+.chain:has(>li:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr));gap:30px}.chain:has(>li:nth-child(4):last-child) li:nth-child(3)::after{display:block}.chain:has(>li:nth-child(4):last-child) li::after{right:-20px}
+.chain .step{display:flex;flex-direction:row-reverse;justify-content:flex-end;align-items:baseline;gap:10px;font-size:14.5px;color:var(--ink3)}
+.chain .num{font:900 28px/1 var(--serif);color:var(--fed)}
+.chain li b{display:block;font-size:18px;line-height:1.55;color:var(--ink);margin:8px 0 4px}
+.chain li.now-step{border-color:var(--gold)}.chain li.now-step .num,.chain li.now-step .step{color:var(--goldtx);font-weight:700}
+.srcs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13.5px;line-height:1.6;color:var(--ink3);margin-top:10px}.srcs sup{top:0;line-height:1}
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:48px}
+.fc{border-top:3px solid var(--c,var(--fed));padding-top:16px}.f-now{--c:var(--fed)}.g-mid{--c:var(--gold)}.g-out,.gout{--c:var(--ctx)}
+.fc h3{font-size:19px;line-height:1.6}.fc p{font-size:16px;line-height:1.8;color:var(--ink2);margin-top:10px}.fc p b{color:var(--ink)}
+.fc .eq{margin-top:16px;border-top:1px solid var(--rule);padding-top:10px;font-size:15px;font-weight:700}
+.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:32px}
+.cnt>div{border-top:1px solid var(--rule);padding-top:14px}.cnt>div>b{display:block;font-size:36px;line-height:1.2;letter-spacing:-.01em}.cnt>div>span{display:block;font-size:15px;line-height:1.7;color:var(--ink2);margin-top:6px}
+.assume{margin-top:32px;border-left:3px solid var(--gold);padding-left:22px;font-size:16px;line-height:1.85;color:var(--ink2)}.assume b{color:var(--ink)}
+.xlst,.pts{margin-top:20px;display:grid;gap:12px}.xlst li,.pts li{position:relative;padding-left:22px;font-size:16.5px;line-height:1.85;color:var(--ink2)}.xlst li::before,.pts li::before{content:"";position:absolute;left:2px;top:.82em;width:7px;height:7px;border-radius:50%;background:var(--fed)}.xlst b,.pts b{color:var(--ink)}
+.para,.txt{margin-top:24px}.tsub{display:block;font-size:14px;color:var(--ink3);line-height:1.6}
+.scroll-hint{display:none}
+.ptbl th.num,.ptbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.ptbl td:first-child{color:var(--ink);font-weight:700}
+.ptbl .code,.ptbl .subv{display:block;font-size:14px;color:var(--ink3);font-weight:400}.ptbl .hi{color:var(--goldtx)}.ptbl .grp td{font-weight:700;color:var(--ink);padding-top:26px}
+
+/* ---------- 窄螢幕 ---------- */
+@media (max-width:1180px){
+  .g{grid-template-columns:[rail text] minmax(0,1fr) [side end]}
+  .g>.w,.g>.full,.g>.lab{grid-column:text}
+  .g>p,.g>.take,.g>h2,.g>h3,.g>.oqs,.g>.gloss-pop{max-width:720px}
+  .rail{display:none}
+  .g>.fn{grid-column:text}.src .fn ol{columns:2}
+  .hero-in{grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:36px}
+  .concl .w{margin-top:20px}
 }
-@media (max-width:640px){
-  .ladder{grid-template-columns:minmax(0,1fr);row-gap:14px}
-  .ladder li.now{margin-top:6px}
-  .rr{grid-template-columns:64px minmax(0,1fr) 96px;gap:8px}
-  .rr .nm{font-size:13.5px}
-  .rr .v{font-size:13px}
-  .sr{grid-template-columns:minmax(0,1fr) 52px;row-gap:4px}
-  .sr .nm{grid-column:1 / -1}
-  .pr{grid-template-columns:minmax(0,1fr);gap:6px}
-  .pr .br{grid-template-columns:50px minmax(0,1fr) 46px;gap:6px}
-  .tl::before{left:7px}
-  .tl li{grid-template-columns:minmax(0,1fr);gap:2px;padding:6px 0 6px 28px}
-  .tl li::before{left:2px}
-  .tl li.big::before{left:0}
-  .tl .d{text-align:left}
-  .vr{grid-template-columns:minmax(0,1fr)}
-  .nr{grid-template-columns:minmax(0,1fr);gap:2px}
+@media (min-width:721px){.ctbl td.ponly{display:none}}
+@media (max-width:940px){
+  .hero-in{grid-template-columns:minmax(0,1fr);padding:28px 24px 44px}
+  .hero-v{max-width:600px}
+  .g3,.f3,.chain,.chain:has(>li:nth-child(4):last-child){grid-template-columns:1fr;gap:44px}
+  .chain li:nth-child(3n):not(:last-child)::after{display:block}.src .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .chain li::after,.chain:has(>li:nth-child(4):last-child) li::after{right:auto;left:8px;top:auto;bottom:-29px;transform:rotate(135deg)}
+  .cnt{gap:24px}
+  .cl,.gloss-pop dl,.miss ul,.related ol{grid-template-columns:1fr}
+  .src .fn ol{columns:1}
+  .g>.fn{grid-column:text}
 }
-/* ===== 共用追加樣式（301 那篇沒有、之後每篇都用）。init_template.py 會把這個檔併進 template\head.html ===== */
-
-/* 長引文自己一行 */
-.qline{display:block;margin-top:6px;font-family:Consolas,"Cascadia Mono",monospace;font-size:12.5px;line-height:1.6;color:var(--muted);quotes:"\201c" "\201d"}
-
-/* --- v2 結構：首屏四問、跳轉按鈕、收合的來源等級／名詞速查／原文 --- */
-.four{margin-top:14px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
-.four h2{font-size:17px}
-.four dl{margin:8px 0 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 12px}
-.four dt{font-size:13.5px;font-weight:800;color:var(--acc);padding-top:1px}
-.four dd{margin:0;font-size:15.5px;line-height:1.65}
-.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.jump a{flex:1 1 220px;display:block;text-decoration:none;font-size:14.5px;font-weight:700;color:var(--acc);background:var(--acc-bg);border:1px solid var(--acc);border-radius:10px;padding:9px 12px}
-.legend-pop,.gloss-pop{margin-top:12px;font-size:13.5px}
-.legend-pop summary,.gloss-pop summary{cursor:pointer;color:var(--acc);font-weight:700}
-.legend-pop>div,.legend-pop>ul,.gloss-pop>dl{margin:8px 0 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
-.legend-pop>div,.legend-pop>ul{display:grid;gap:6px;list-style:none}
-.gloss-pop dl{display:grid;gap:6px}
-.gloss-pop dt{font-weight:700}
-.gloss-pop dd{margin:0 0 4px;color:var(--muted)}
-.oq{margin:6px 0 2px;font-size:13px}
-.oq summary{cursor:pointer;color:var(--muted);font-weight:600}
-.oq q{display:block;margin-top:6px;padding:8px 12px;background:var(--soft);border-left:3px solid var(--acc);border-radius:6px;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.6;color:var(--ink);quotes:"\201c" "\201d"}
-
-/* --- v3 圖像元件（2026-12-01）。顏色語意固定：綠＝准或已確認、黃＝附條件或延後、紅＝駁回或沒准、灰＝不在權限或媒體說法、藍＝中性數字 --- */
-
-/* 1 首屏：三個大數字＋進度條 */
-.hero3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
-.hero3 div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow)}
-.hero3 b{display:block;font-size:clamp(19px,5.6vw,28px);line-height:1.2}
-.hero3 span{display:block;font-size:12.5px;color:var(--muted);line-height:1.45}
-.hero3 .ok b{color:var(--ok)} .hero3 .mid b{color:var(--mid)} .hero3 .bad b{color:var(--bad)} .hero3 .num b{color:var(--acc)}
-.steps{display:flex;gap:4px;margin:10px 0 0;padding:0;list-style:none}
-.steps li{flex:1 1 0;min-width:0;font-size:11.5px;line-height:1.35;text-align:center;padding:6px 3px;border-radius:8px;background:var(--soft);color:var(--muted)}
-.steps li b{display:block;font-size:12.5px}
-.steps li.done{background:var(--ok-bg);color:var(--ok)}
-.steps li.now{background:var(--tw);color:var(--card)}
-
-/* 2 範圍帶：把一段範圍（高度、金額、稅率區間）照比例切成幾段 */
-.band{margin-top:14px;padding:16px 16px 14px}
-.band .rowlab{font-size:13px;font-weight:700;margin:10px 0 4px}
-.band .rowlab:first-child{margin-top:0}
-.band .track{position:relative;display:flex;height:30px;border-radius:7px;overflow:hidden;background:var(--soft)}
-.band .seg{height:100%}
-.seg.ok{background:var(--ok)} .seg.mid{background:var(--mid)} .seg.bad{background:var(--bad)} .seg.ask{background:var(--b-add)} .seg.num{background:var(--b-net)}
-.seg.no{background:repeating-linear-gradient(45deg,var(--b-oth) 0 6px,transparent 6px 12px)}
-.band .ticks{position:relative;height:34px;font-size:11.5px;color:var(--muted)}
-.band .ticks span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
-.band .ticks span.low{top:17px}
-.band .ticks span:first-child{transform:none}
-.band .ticks span:last-child{transform:translateX(-100%)}
-.keyl{display:grid;gap:5px;margin-top:10px;font-size:13.5px}
-.keyl span{display:flex;gap:8px;align-items:baseline}
-.keyl i{flex:0 0 14px;height:12px;border-radius:3px;display:inline-block;transform:translateY(1px)}
-
-/* 3 單位圖：一格代表固定數量，量級差很多時用（橫條會細到看不見） */
-.units{margin-top:14px;padding:14px 16px;display:grid;gap:12px}
-.urow{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:start}
-.urow .nm{font-size:13.5px;font-weight:700;line-height:1.4}
-.urow .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
-.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:2px;max-width:560px}
-.cells i{aspect-ratio:1;border-radius:2px;background:var(--b-net)}
-.cells.plan i{background:var(--b-add)}
-.cells.real i{background:var(--b-oth)}
-.cells i.half{background:linear-gradient(90deg,var(--b-net) 50%,var(--soft) 50%)}
-.cells.plan i.half{background:linear-gradient(90deg,var(--b-add) 50%,var(--soft) 50%)}
-.cells.real i.half{background:linear-gradient(90deg,var(--b-oth) 50%,var(--soft) 50%)}
-
-/* 4 階梯圖＋時間尺：幾個期限各要做到多少、彼此隔多久 */
-.ms{margin-top:14px;padding:16px}
-.ms .bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;align-items:end;height:150px;border-bottom:2px solid var(--line)}
-.ms .bars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
-.ms .bars b{font-size:14px;margin-bottom:3px}
-.ms .bars i{display:block;background:var(--b-net);border-radius:6px 6px 0 0;min-height:4px}
-.ms .lab{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;text-align:center;font-size:12.5px;margin-top:6px}
-.ms .lab small{display:block;color:var(--muted);font-size:11.5px}
-.ruler{display:flex;margin-top:14px;font-size:11.5px;color:var(--muted);text-align:center}
-.ruler span{border-top:4px solid var(--b-add);padding-top:4px;min-width:0}
-.ruler span.wait{border-top-color:var(--mid)}
-
-/* 5 裁決列：一列一個爭點，中間的色塊是結果 */
-.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;white-space:nowrap}
-.chip.ok{background:var(--ok-bg);color:var(--ok)} .chip.mid{background:var(--mid-bg);color:var(--mid)}
-.chip.bad{background:var(--bad-bg);color:var(--bad)} .chip.out{background:var(--soft);color:var(--muted)}
-.rul{display:grid;gap:8px;margin-top:14px}
-.rul .r{display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(0,1.6fr);gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
-.rul .r .chip{justify-self:start}
-.rul .issue{font-size:14.5px;font-weight:700;line-height:1.4}
-.rul .issue small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
-.rul .why{font-size:13.5px;line-height:1.5;color:var(--muted)}
-
-/* 6 來源強度條：這篇有多少靠官方原文 */
-.srcbar{margin-top:14px;padding:14px 16px}
-.srcbar .track{display:flex;height:26px;border-radius:7px;overflow:hidden}
-.srcbar .track i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:var(--card);min-width:0;white-space:nowrap;overflow:hidden}
-.srcbar .track i.a{background:var(--ok)} .srcbar .track i.b{background:var(--acc)} .srcbar .track i.u{background:var(--tw)} .srcbar .track i.c{background:var(--mid)}
-
-@media (max-width:640px){
-  .four dl{grid-template-columns:minmax(0,1fr);gap:2px}
-  .four dd{margin-bottom:8px}
-  .hero3{grid-template-columns:minmax(0,1fr)}
-  .hero3 div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center}
-  .hero3 b{font-size:20px;line-height:1.25}
-  .steps li{font-size:10.5px}
-  .steps li b{font-size:11.5px}
-  .urow{grid-template-columns:minmax(0,1fr);gap:4px}
-  .rul .r{grid-template-columns:minmax(0,1fr);gap:4px}
+@media (max-width:720px){
+  body{font-size:17px;line-height:1.88}
+  .g,.hero-in,.site,.prog{padding-left:20px;padding-right:20px}
+  .site{gap:20px;overflow:hidden;padding-top:16px;padding-bottom:12px}
+  .site nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:18px}
+  .site nav::after{content:"";flex:0 0 12px}
+  .hero-in{padding-top:20px}
+  .h1a{font-size:38px}.h1a.xlong{font-size:30px}.h1b{font-size:19px;margin-top:18px}
+  .kn{margin-top:-8px;padding-bottom:34px}
+  .asof{margin-top:20px}
+  .map-w{display:none}.map-n{display:block}
+  .mlg{grid-template-columns:repeat(4,auto);gap:8px}.mlg li{grid-template-columns:11px auto;column-gap:6px}.mlg i{width:11px;height:11px}.mlg b{font-size:16px}.mlg span{font-size:12.5px;white-space:nowrap}
+  .prog{grid-auto-flow:row;grid-auto-columns:auto;padding-top:20px;padding-bottom:22px}
+  .prog li{padding:0 0 16px 30px;display:flex;gap:12px;align-items:baseline}
+  .prog li b{font-size:16px;min-width:5.2em}
+  .prog li::before{top:7px}.prog li.now::before{left:-4px;top:4px}
+  .prog li::after,.prog li.next::after{left:5px;right:auto;top:18px;bottom:-7px;width:1px;height:auto}
+  .prog li.now::after{left:5px;top:24px;border-top:0;border-left:1px dashed var(--heromut);height:auto}
+  .prog li:last-child{padding-bottom:0}
+  .keys{grid-template-columns:1fr;padding:36px 0 34px}
+  .keys>div{padding:20px 0;border-left:0;border-top:1px solid var(--rule)}
+  .keys>div:first-child{border-top:0;padding-top:0}
+  .keys b{font-size:40px}.keys>div>span{margin-top:8px;font-size:15.5px}
+  .qa{grid-template-columns:1fr;gap:24px}
+  .know>div{grid-template-columns:1fr;gap:2px;padding:16px 0}
+  section{padding:72px 0 76px}
+  h2.sec .c{font-size:26px}
+  .take{font-size:18px;margin-top:20px}
+  .fig{margin-top:60px}.ft{font-size:21px}.fs{font-size:15px}
+  .plot-w{display:none}.plot-n{display:block}
+  h3.subh{font-size:21px;margin-top:60px}
+  .ctbl,.ctbl tbody,.ctbl tr,.ctbl td{display:block;width:auto}
+  .ctbl thead{display:none}
+  .ctbl tr{padding:16px 0;border-bottom:1px solid var(--rule)}
+  .ctbl td,.ctbl td:first-child{border:0;padding:0;width:auto}
+  .ctbl td:first-child{font-size:17.5px;margin-bottom:8px}
+  .ctbl td[data-l]{display:grid;grid-template-columns:102px minmax(0,1fr);gap:10px;padding:5px 0}
+  .ctbl td.ponly{color:var(--ink3)}
+  .ctbl td[data-l]::before{content:attr(data-l);color:var(--ink3);font-size:14px;line-height:1.5;padding-top:.3em;white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere}
+  .vr{grid-template-columns:1fr;gap:12px;padding:22px 0}.vr .h{font-size:20px}
+  .rul .r{grid-template-columns:minmax(0,1fr) auto;gap:4px 14px}.rul .why{grid-column:1/-1}
+  .nr{grid-template-columns:1fr;gap:6px}.nr .d{font-size:20px}
+  ol.tl::before{left:5px}ol.tl li{grid-template-columns:1fr;gap:0;padding:12px 0 12px 30px}
+  ol.tl li.big{padding:16px 0 18px 30px}
+  ol.tl li::before{left:0;top:21px}ol.tl li.big::before{left:-4px;top:24px}
+  ol.tl li.big .e{font-size:20px}
+  ol.tl .d small{display:inline;margin-left:8px}
+  .oq q{padding-right:8px;font-size:16px}
+  .src .dots,.src .srcn{display:none}.src .stat span{font-size:14px}
+  .urow{grid-template-columns:1fr;gap:8px}.cnt{grid-template-columns:1fr}.tbl-wrap:has(.ptbl){overflow-x:auto}.ptbl{min-width:620px}.ptbl.fit{min-width:0;font-size:15px}.ptbl.fit th{white-space:normal;font-size:13.5px}.ptbl.fit th,.ptbl.fit td{padding-right:12px}.scroll-hint{display:block;font-size:14px;color:var(--ink3);margin-top:20px}
+  .rr{grid-template-columns:88px minmax(0,1fr) 104px;gap:10px}.rr .nm{font-size:14.5px}.rr .v b{font-size:15px}
+  .sr{grid-template-columns:minmax(0,1fr) auto;row-gap:6px;padding:10px 0}.sr .tot{grid-area:1/2;align-self:end;font-size:19px}.sr .bar{grid-area:2/1/3/-1;height:26px}.sr .bar i{padding-left:6px;font-size:13px}
+  .pr{grid-template-columns:1fr;gap:4px}
+  .ms .lab{font-size:12px;gap:4px;letter-spacing:-.01em}.ms .lab small{font-size:12px}.ms .lab:has(>:nth-child(6)){gap:2px;font-size:11.5px;letter-spacing:-.03em}.ms .bars{gap:4px}.ms .ruler{font-size:13px}.ms .ruler span{padding-left:3px;padding-right:3px}.ms .bars b{font-size:15px}.ms .bars i{width:38px}
 }
-/* 本篇追加 */
-/* 本篇全數使用共用樣式，無須新增自訂樣式。 */
-.backlink{margin:0 0 8px;font-size:14px}.backlink a{color:var(--acc);text-decoration:none}.backlink a:hover{text-decoration:underline}
-</style>
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#tip{transition:none}}
+@media print{.rail,#tip,.site nav{display:none}}
+
+/* D 級來源（匿名、社群）：虛線圈 */
+.lvD{background:none;box-shadow:none;border:1.5px dashed currentColor;color:var(--ink2)}.src .lvD{color:var(--heroink)}
+.sdD{fill:none;stroke:var(--heromut);stroke-width:1.5;stroke-dasharray:3 3}.sdtD{fill:var(--heroink)!important}.srck .kD{border:1.5px dashed var(--heromut);box-sizing:border-box}
+
+/* 對比補正（2026-12-20）：深色版主色偏亮，上面的字用深色 */
+:root[data-mode="dark"] .lvA{color:var(--paper)}:root[data-mode="dark"] .src .lvA{color:var(--hero)}
+:root[data-mode="dark"] .sr .bar i,:root[data-mode="dark"] .sr .bar .old,:root[data-mode="dark"] .sr .bar .new{color:var(--paper)}:root[data-mode="dark"] .sr .bar .sv-low{color:var(--ink)}
+
+/* 這篇自帶的圖表樣式 */
+
+/* 12/19 以前文章的圖表補充 */
+:root{--mid-bg:color-mix(in srgb,var(--gold) 15%,var(--paper));--tw-bg:var(--mid-bg)}:root[data-mode="dark"]{--mid-bg:color-mix(in srgb,var(--gold) 26%,var(--paper));--bad-bg:color-mix(in srgb,var(--bad) 26%,var(--paper))}
+.ms .bars i{background:var(--b-net)}.ms .bars i.wait{background:var(--mid)}
+.seg.no{background:repeating-linear-gradient(45deg,var(--b-oth) 0 6px,transparent 6px 12px)}.seg.no[class*=" "]{box-shadow:inset 0 0 0 1px var(--b-oth)}.seg.oth,.seg.real{background:var(--b-oth)}.keyl i.hatch{background:repeating-linear-gradient(45deg,var(--b-oth) 0 3px,transparent 3px 6px)!important;box-shadow:inset 0 0 0 1px var(--b-oth)}
+.ptbl .hi,.ctbl .hi{color:var(--goldtx)}.ptbl .ok,.ctbl .ok{color:var(--acc)}.ptbl .bad,.ctbl .bad{color:var(--bad)}.ptbl tr.flip small{margin-left:.6em}
+.rr .nm small{display:block;font-weight:400;font-size:13.5px;color:var(--ink3)}
+.pchart .br .tr i.out{background:var(--bad)}.pr.now .pn{color:var(--goldtx)}
+ol.tl li.big.us::before{background:var(--fed);border-color:var(--fed)}ol.tl .d{word-break:keep-all;overflow-wrap:normal}
+ol.ladder,section ol.steps{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--rule)}ol.ladder li,section ol.steps li{position:relative;padding:11px 0 11px 26px;border-bottom:1px solid var(--rule);line-height:1.6;color:var(--ink2)}ol.ladder li b,section ol.steps li b{display:inline-block;min-width:9.5em;margin-right:14px;color:var(--ink)}ol.ladder li::before,section ol.steps li::before{content:"";position:absolute;left:2px;top:18px;width:11px;height:11px;border-radius:50%;box-sizing:border-box;border:1.5px solid var(--ink3)}ol.ladder li.done::before,section ol.steps li.done::before{background:var(--fed);border-color:var(--fed)}ol.ladder li.now::before,section ol.steps li.now::before{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 4px var(--mid-bg)}ol.ladder li.now b,section ol.steps li.now b{color:var(--goldtx)}
+.ruler{display:flex;margin-top:14px;font-size:14px;color:var(--ink2)}.ruler>span{border-top:2px solid var(--b-add);padding:6px 8px 0;text-align:center;min-width:0;text-wrap:balance}.ruler>span.wait{border-top-color:var(--gold)}.ms .ruler>span:not(.wait){border-top-color:var(--rule)}
+.bg-cards,.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 48px;margin-top:18px}.gloss{font-size:16px;line-height:1.8;color:var(--ink2)}.gloss>div,.bgc{border-top:1px solid var(--rule);padding-top:14px}.gloss>div>b:first-child{display:block;color:var(--ink)}.bgc h3{font-size:19px;line-height:1.6}.bgc p,.bgc li{font-size:16px;line-height:1.8;color:var(--ink2);margin-top:8px}.bgc ul,.myth ul{padding-left:1.2em;margin:0}
+.myth{margin-top:26px;background:var(--mid-bg);padding:18px 22px;font-size:16px;line-height:1.8}.myth h3{font-size:18px;color:var(--goldtx)}.myth li{margin-top:8px}
+.aside-fig sup a{color:var(--ink2)}.cc .top.row{float:none;flex-wrap:wrap;margin:0 0 8px}.card.cc .top{float:none;flex-wrap:wrap;align-items:center;margin:0 0 8px;font-size:18px;line-height:1.5}
+.rkey i.net{background:var(--b-net)}.rkey i.add{background:var(--b-add)}.rkey i.oth{background:var(--b-oth)}
+.nr .d small{display:block;font-family:var(--sans);font-weight:400;font-size:14.5px;line-height:1.6;color:var(--ink3)}
+.ctbl caption,.ptbl caption{text-align:left;font-weight:700;font-size:17px;line-height:1.6;padding:0 0 12px;color:var(--ink)}.ctbl caption.note,.ptbl caption.note{font-weight:400;font-size:15px;color:var(--ink2)}
+.ctbl td:first-child{min-width:7.6em}.ctbl td:first-child div>small{display:block}.g:empty{height:64px}.g>.g2{grid-column:text/end;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 40px;margin-top:80px}.g>.bg-cards,.g>.gloss,.g>.myth{grid-column:text/end}.g>.bg-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.chip{margin-right:.5em}.rul .r .chip{margin-right:0}.seg.ok,i[style*="var(--ok)"]{box-shadow:inset 0 0 0 1.5px var(--fed)}
+.f-prop{--c:var(--gold)}.f-alt{--c:var(--bad)}.qline{display:block;margin-top:8px;font-size:15px;line-height:1.7;color:var(--ink3)}section .kicker{font-size:14px;font-weight:700;color:var(--ink3);margin:0}
+.pr .br .tr i.c-zero{background:var(--ok)!important;min-width:4px}
+@media(max-width:820px){.ctbl caption{display:block;width:auto;padding:14px 0 4px}.ctbl td:first-child small{display:block}.ctbl td:first-child{min-width:0}.g>.g2,.g>.bg-cards{grid-template-columns:1fr}.g>.g2,.g>.bg-cards,.g>.gloss,.g>.myth{grid-column:text}ol.ladder li b,section ol.steps li b{display:block;margin-right:0}.ptbl:not(.fit) td:last-child:not(.num){min-width:15em}.bg-cards,.gloss{grid-template-columns:1fr}.ruler{font-size:13px}.ruler>span{padding-left:3px;padding-right:3px}.ruler>span:not(.s){min-width:3.6em}.ptbl td:first-child{min-width:7em}}
+.tone-mid>.h,.tone-bad>.h{padding:10px 14px}
+.fnote p{overflow-wrap:anywhere}.note .hi{color:var(--goldtx)}.note .ok{color:var(--acc)}.note .bad{color:var(--bad)}
+.fig>.plot2:first-child>.rul{border-top:0;margin-top:0;padding-top:0}.fig>.plot2:first-child>:first-child>h4:first-child,.fig>.plot2:first-child>:first-child>:first-child>h4:first-child{margin-top:0}
+</style><style>:root{--hero:#4b2a78;--hero2:#5b388b;--heroink:#faf3ff;--heromut:#d4bdec;--heroline:#7b57ab;--bright:#ffc4e2;--acc:#6f47ad;--fed:#6f47ad;--fedsoft:#eae0f5;--gold:#cc5a12;--goldtx:#9c420a;--over:#6f47ad;--under:#bfa6df;--t5:#bfa6df;--t10:#6f47ad;--t15:#cc5a12;--tintA:#f8f5fc;--tintB:#fdf4ed;--onnew:#0a0f0d}</style>
 </head>
-<body>
-<div class="wrap">
-
-<header>
-  <p class="backlink"><a href="../../category.html?cat=news-analysis">← 新聞解析</a></p>
-  <p class="kicker">新聞解析｜資料截至 2026-11-30 17:00（台灣時間）</p>
-  <h1>FCC 核准 SpaceX「Starmind」：准的是備援無線電權限，600 公里以上處置還沒過</h1>
-
-  <div class="hero3" role="img" aria-label="三個重點：核准備援無線電上限 100 萬顆、高度 500 至 1,002 公里；第一道部署期限 2033-11-25，至少 1 顆入軌運作；600 公里以上處置豁免還沒過，部署前須另提修改申請">
-    <div class="ok"><b>100 萬顆</b><span>備援無線電上限<br>高度 500～1,002 公里</span></div>
-    <div class="mid"><b>2033-11-25</b><span>第一道部署期限<br>至少 1 顆入軌運作</span></div>
-    <div class="bad"><b>600 公里以上</b><span>處置豁免還沒過<br>須另提修改申請</span></div>
-  </div>
-  <ol class="steps" aria-label="程序進度：2026-01-30 遞件申請、2026-02-04 公告受理、2026-11-25 附條件核准（目前階段）、約 2026-12-25 前可拒絕、補提修改申請日期未定、2033 年起四道部署期限">
-    <li class="done"><b>遞件申請</b>01-30</li>
-    <li class="done"><b>公告受理</b>02-04</li>
-    <li class="now"><b>附條件核准</b>11-25</li>
-    <li><b>可拒絕</b>約 12-25 前</li>
-    <li><b>補提修改</b>未定</li>
-    <li><b>部署期限</b>2033 起</li>
-  </ol>
-
-  <div class="four">
-    <h2>先看結論</h2>
-    <dl>
-      <dt>之前已經知道的</dt>
-      <dd>SpaceX 在 2026-01-30 遞件申請最多 100 萬顆、高度 500～2,000 公里的軌道資料中心星座，FCC 太空局 02-04 公告受理；FCC 主席 03-26 的公開聲明也已點名這項 100 萬顆計畫。<sup><a href="#fn2">2</a><a href="#fn3">3</a></sup></dd>
-      <dt>這次新增的</dt>
-      <dd>2026-11-25（美東時間），FCC 太空局做成「部分核准、部分延後」的附條件授權並即生效：准的是 100 萬顆上限的備援與緊急 TT&amp;C（遙測、追蹤與指令，地面控制衛星用的通訊）無線電權限，高度上限降到 1,002 公里，並設下 2033～2040 年四道部署期限。<sup><a href="#fn1">1</a></sup></dd>
-      <dt>還沒定的</dt>
-      <dd>高度 600 公里以上衛星的除役處置豁免被延後，部署前須另提修改申請；透過關口地面站（gateway earth stations）與 Starmind 通訊前，也須另行取得地面站授權。<sup><a href="#fn1">1</a></sup></dd>
-      <dt>下一個驗證點</dt>
-      <dd>發布後 30 天內 SpaceX 可拒絕這份附條件授權（約 2026-12-25，美東時間）。<span class="rj">研究者推算</span> 之後看每年 1/1、7/1 的半年報，以及 2033-11-25 首顆衛星須入軌運作的第一道期限。<sup><a href="#fn1">1</a></sup></dd>
-    </dl>
-  </div>
-
-  <nav class="jump">
-    <a href="#s1">看原文准了什麼、沒准什麼 ↓</a>
-    <a href="#s2">媒體標題與原文差在哪 ↓</a>
-    <a href="#s3">規模對比與四道期限 ↓</a>
-  </nav>
-
-  <nav class="toc">
-    <a href="#s1">原文寫了什麼</a>
-    <a href="#s2">標題與原文差在哪</a>
-    <a href="#s3">規模與時間線</a>
-    <a href="#s4">各方說法</a>
-    <a href="#s5">對台灣的影響</a>
-    <a href="#s6">接下來看什麼</a>
-    <a href="#sources">來源與核對</a>
-  </nav>
-
-  <details class="legend-pop">
-    <summary>ⓘ 來源等級說明</summary>
-    <ul>
-      <li><span class="lv lvA">A</span> 當事機關或公司原始文件</li>
-      <li><span class="lv lvB">B</span> 兩個以上獨立來源一致</li>
-      <li><span class="lv lvC">C</span> 單一媒體，或多家媒體轉述同一份聲明</li>
-      <li><span class="lv lvU">單方說法</span> 當事人自己的主張或承諾</li>
-      <li><span class="rj">研究者推算</span> 依官方文件日期或數字自行換算、推算</li>
-    </ul>
-  </details>
-</header>
-
-<section id="s1">
-  <h2 class="sec">原文寫了什麼：准的是備援無線電權限，不是替算力或發射發照</h2>
-  <p class="take">FCC 太空局（Space Bureau）2026-11-25 通過並發布的核准文件（文號 DA 26-1273，案號 ICFS File No. SAT-LOA-20260108-00016，呼號 S00798），性質是「部分核准、部分延後」（附條件）。這份決定由太空局局長依授權規定（47 CFR § 0.261）直接作成，發布當天即生效，不是委員會全體表決；SpaceX 有 30 天可選擇拒絕，逾期未回覆就視為正式接受全部條件。<sup><a href="#fn1">1</a></sup></p>
-
-  <div class="card band" role="img" aria-label="軌道高度範圍對照：1 月 30 日申請（2 月 4 日公告）為 500 至 2,000 公里；11 月 25 日核准為 500 至 1,002 公里，其中 500 至 600 公里碎片減緩計畫符合規則，600 至 1,002 公里處置豁免延後、部署前須另提修改申請，1,002 至 2,000 公里不在核准範圍">
-    <div class="rowlab">1/30 申請（2/4 公告）</div>
-    <div class="track"><div class="seg ask" style="width:100%"></div></div>
-    <div class="rowlab">11/25 核准（DA 26-1273）</div>
-    <div class="track">
-      <div class="seg ok" style="width:6.67%"></div><div class="seg mid" style="width:26.8%"></div><div class="seg no" style="width:66.53%"></div>
-    </div>
-    <div class="ticks"><span style="left:0">500</span><span class="low" style="left:6.67%">600</span><span style="left:33.47%">1,002</span><span style="left:100%">2,000 公里</span></div>
-    <div class="keyl">
-      <span><i style="background:var(--ok)"></i>500～600 公里：在核准範圍內，碎片減緩計畫認定符合規則</span>
-      <span><i style="background:var(--mid)"></i>600～1,002 公里：在核准高度範圍內，但非大氣層再入處置豁免延後，部署前須另提修改申請</span>
-      <span><i style="background:var(--b-oth)"></i>1,002～2,000 公里：1/30 申請與 2/4 公告涵蓋、11/25 核准未納入（5/29 補充信上限已降為 1,002 公里）</span>
-    </div>
-  </div>
-  <p class="note">帶子以 500～2,000 公里（全長 1,500 公里）等比例換算：500～600 公里（100 公里）佔 6.67%、600～1,002 公里（402 公里）佔 26.8%、1,002～2,000 公里（998 公里）佔 66.53%。<span class="rj">研究者推算</span> 高度範圍與 600 公里分界依核准文件、受理公告與 SpaceX 補充信整理。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn6">6</a></sup></p>
-
-  <div class="g3">
-    <div class="card gc gok">
-      <h3>這次准了什麼</h3>
-      <p class="sub">限備援與緊急 TT&amp;C 無線電通訊</p>
-      <ul>
-        <li><b>授權範圍（Scope of Grant）：</b>准許 Space Exploration Holdings, LLC（SpaceX）為上限 1,000,000 顆非同步軌道（NGSO，不固定在單一上空的繞地軌道）衛星（「Starmind」軌道資料中心星座），使用備援與緊急 TT&amp;C 無線電通訊權限，不是替運算、發射或供電本身發照。<sup><a href="#fn1">1</a></sup></li>
-        <li><b>核准軌道高度：</b>涵蓋 500～1,002 公里，分成各厚 50 公里的軌道殼層，包含 30 度與太陽同步傾角；表列 6 組額定運作高度，最低 550–568 公里（傾角 26–32°）、最高 967–1,002 公里（傾角 99.4°）。<sup><a href="#fn1">1</a></sup></li>
-        <li><b>頻段與職權豁免：</b>限用 Ka 頻段 18.8–19.3 GHz（下行）與 28.6–29.1 GHz（上行）。太空局依職權豁免美國頻率分配表（47 CFR § 2.106(a)），僅准許在這兩段單獨做 TT&amp;C。<sup><a href="#fn1">1</a></sup></li>
-        <li><b>三項程序與財務豁免：</b>免走 NGSO 處理輪（processing round，分批協調頻譜的程序）；免繳履約保證金（surety bond）；免適用舊版里程碑，改用 FCC 2026 年 7 月新通過的部署里程碑。<sup><a href="#fn1">1</a></sup></li>
-        <li><b>600 公里以下碎片計畫過關：</b>太空局認定 600 公里以下運作的 Starmind 衛星，其軌道碎片減緩計畫符合 FCC 規則（含任務結束後 5 年內大氣層再入處置）。<sup><a href="#fn1">1</a></sup></li>
-      </ul>
-    </div>
-
-    <div class="card gc g232">
-      <h3>附帶條件與義務</h3>
-      <p class="sub">沒做到就停用或授權失效</p>
-      <ul>
-        <li><b>無保護、不得干擾：</b>Ka 頻段僅限無保護、不得干擾基礎使用，SpaceX 沒有處理輪優先權，不得向其他業者主張干擾保護；接獲具紀錄的有害干擾通報時，須立即停止該作業並書面通知 FCC。<sup><a href="#fn1">1</a></sup></li>
-        <li><b>與美國聯邦系統協調：</b>28.6–29.1 GHz 不得干擾現行或未來的美國聯邦系統；18.8–19.3 GHz 啟用前須先與涉國安或生命安全的聯邦機構完成協調，完成後 30 天內通報 FCC、NTIA（國家電信暨資訊管理局）及相關單位，啟用前兩週須提供 24 小時聯絡窗口。<sup><a href="#fn1">1</a></sup></li>
-        <li><b>每年兩次半年報：</b>每年 1/1、7/1 須申報前半年（6/1–11/30、12/1–5/31）的接近事件與閃避次數、除役或剔除部署衛星數、再入大氣層數、累計部署總數與軌道參數，以及曾動用 Ka 頻段與地面站通訊的衛星數。<sup><a href="#fn1">1</a></sup></li>
-        <li><b>四道期限與 15 年執照：</b>2033～2040 年四道部署期限任一未達標，授權即失效（<q>null and void</q>）；15 年執照自第一顆衛星入軌合規並向 FCC 證明日起算（詳見<a href="#s3">規模與時間線</a>）。<sup><a href="#fn1">1</a></sup></li>
-        <li><b>須與 ITU 申報一致：</b>部署與運作須符合國際電信聯盟（ITU）申報文件；調整配置前須先向 FCC 提交修改後的 ITU 申報。<sup><a href="#fn1">1</a></sup></li>
-      </ul>
-    </div>
-
-    <div class="card gc gno">
-      <h3>沒准與延後的項目</h3>
-      <p class="sub">部署前還有未過關卡</p>
-      <ul>
-        <li><b>600 公里以上處置豁免延後：</b>FCC 規則要求在 2,000 公里以下結束任務的衛星須於 5 年內大氣層再入處置；SpaceX 請求豁免、盼把 600 公里以上衛星送往地球處置軌道或太陽繞行軌道，但因佐證資料不足被裁定延後（<q>DEFERRED</q>）。<sup><a href="#fn1">1</a></sup></li>
-        <li><b>600 公里以上須另提修改申請：</b>在部署任何 600 公里以上、或非採大氣層再入處置的 Starmind 衛星前，SpaceX 必須另提修改申請，補齊最終碎片減緩計畫與豁免理由。<sup><a href="#fn1">1</a></sup></li>
-        <li><b>地面站授權尚未取得：</b>緊急情況下若 Starmind 需透過既有的 Starlink 關口地面站（gateway earth stations）通訊，SpaceX 在通訊前必須另行取得所需的地面站授權。<sup><a href="#fn1">1</a></sup></li>
-        <li><b>光學鏈路與火箭發射不在內：</b>衛星間主要靠光學星間鏈路（雷射通訊），不在無線電授權範圍；火箭發射與相關環評屬美國聯邦航空總署（FAA）權責，不在 FCC 管轄內。<sup><a href="#fn1">1</a></sup></li>
-      </ul>
-    </div>
-  </div>
-
-  <details class="oq">
-    <summary>原文：核准文件（DA 26-1273）第 2 頁，Scope of Grant</summary>
-    <q>Authority for radiofrequency communications for backup and emergency telemetry, tracking, &amp; command (TT&amp;C) for a constellation of 1,000,000 NGSO satellites to operate as data centers in space.</q>
-  </details>
-  <details class="oq">
-    <summary>原文：核准文件（DA 26-1273）第 4 頁，條件第 4 項（600 公里以上處置豁免延後）</summary>
-    <q>SpaceX’s request for waiver of the Commission’s rule requiring that satellites ending their mission below 2000 km be disposed of via atmospheric re-entry is DEFERRED. … Prior to deploying and operating any Starmind satellites that will not be disposed via atmospheric re-entry, SpaceX must file an application for modification of this authorization and provide sufficient justification for any requested waiver(s) of the Commission’s rules.</q>
-  </details>
-  <details class="oq">
-    <summary>原文：核准文件（DA 26-1273）第 3 頁，註腳 7（地面站授權前提）</summary>
-    <q>SpaceX must obtain the required earth station authorizations prior to communicating with any gateway earth stations with the Starmind satellites.</q>
-  </details>
-  <details class="oq">
-    <summary>原文：核准文件（DA 26-1273）第 5 頁，授權規定即生效與 30 天拒絕權</summary>
-    <q>Licensee/grantee is afforded thirty (30) days from the date of release of this action to decline the grant as conditioned. Failure to respond within this period will constitute formal acceptance of the grant as conditioned. This action is taken pursuant to Section 0.261 of the Commission’s rules on delegated authority, 47 CFR § 0.261, and is effective upon release.</q>
-  </details>
-
-  <h3 class="subh">從 1 月遞件到 11 月核准，哪些條件變了？</h3>
-  <div class="tbl-wrap">
-    <table class="ctbl">
-      <thead>
-        <tr>
-          <th>項目</th>
-          <th>11/25 核准結果（DA 26-1273）</th>
-          <th>1/30 申請與 2/4 公告原貌</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><b>軌道高度上限</b></td>
-          <td><b>500～1,002 公里</b>（表列 6 組額定高度，最高 967–1,002 公里）<sup><a href="#fn1">1</a></sup></td>
-          <td>2/4 受理公告寫 500～2,000 公里；SpaceX 在 5/29 補充信提出最新 6 組軌道表，上限即為 1,002 公里<sup><a href="#fn2">2</a><a href="#fn6">6</a></sup></td>
-        </tr>
-        <tr>
-          <td><b>部署里程碑</b></td>
-          <td><b>適用新制四道期限（2033～2040）</b><sup><a href="#fn1">1</a></sup></td>
-          <td>原申請要求完全豁免里程碑（47 CFR § 25.164）；SpaceX 於 10/19 自行撤回完全豁免，改申請適用 FCC 7 月新通過的里程碑規則<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></td>
-        </tr>
-        <tr>
-          <td><b>下行頻段下緣</b></td>
-          <td><b>18.8–19.3 GHz</b>（SpaceX 5/29 補充信與 FCC 11/25 新聞稿亦寫 18.8）<sup><a href="#fn1">1</a><a href="#fn4">4</a><a href="#fn6">6</a></sup></td>
-          <td>2/4 受理公告（DA 26-113）寫 18.3–19.3 GHz；兩份 FCC 官方文件頻段下緣不一致<sup><a href="#fn2">2</a></sup></td>
-        </tr>
-        <tr>
-          <td><b>600 公里以上處置</b></td>
-          <td><b>豁免延後，部署前須另提修改申請</b><sup><a href="#fn1">1</a></sup></td>
-          <td>SpaceX 在 5/29 補充信請求豁免大氣層再入規則，爭取改送地球處置軌道或太陽繞行軌道<sup><a href="#fn1">1</a><a href="#fn6">6</a></sup></td>
-        </tr>
-        <tr>
-          <td><b>FSS 頻段單獨做 TT&amp;C</b></td>
-          <td><b>太空局依職權給予規則豁免</b>（不預作通案認定）<sup><a href="#fn1">1</a></sup></td>
-          <td>SpaceX 主張依既有 FSS 定義不需豁免；因委員會另有規則制定案徵求意見中，太空局改以個案職權豁免處理<sup><a href="#fn1">1</a><a href="#fn6">6</a></sup></td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <details class="gloss-pop">
-    <summary>名詞速查（本文術語一句話看懂）</summary>
-    <dl>
-      <dt>TT&amp;C（遙測、追蹤與指令）</dt>
-      <dd>Telemetry, Tracking, &amp; Command。地面監控衛星狀態、追蹤位置並下達控制指令的通訊鏈路，是衛星安全運作的基本控制通道。<sup><a href="#fn1">1</a><a href="#fn3">3</a></sup></dd>
-      <dt>NGSO（非同步軌道）</dt>
-      <dd>Non-Geostationary Satellite Orbit。不固定在地球赤道上空單一位置的軌道（包含低地球軌道 LEO），衛星會持續繞行地球。<sup><a href="#fn1">1</a></sup></dd>
-      <dt>Ka 頻段與 FSS（固定衛星業務）</dt>
-      <dd>本案核准的 18.8–19.3 GHz 與 28.6–29.1 GHz 屬 Ka 頻段，在美國頻率分配表原主要分配給固定地點間的衛星通訊（Fixed-Satellite Service）。<sup><a href="#fn1">1</a></sup></dd>
-      <dt>光學星間鏈路（Optical ISLs）</dt>
-      <dd>衛星之間以雷射光傳輸資料，不佔用無線電頻譜；SpaceX 表示 Starmind 平常主要靠光學鏈路互連並串接第一、二代 Starlink。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></dd>
-      <dt>處理輪（Processing Round）</dt>
-      <dd>FCC 把申請同一頻段的 NGSO 系統分批截收、讓同輪業者協調共享頻譜的程序；豁免不走處理輪者通常沒有頻譜優先權。<sup><a href="#fn1">1</a></sup></dd>
-      <dt>履約保證金（Surety Bond）</dt>
-      <dd>原規定衛星業者拿照後 30 天內須向美國財政部繳交的保證金，用來防止囤積頻譜與軌道資源；FCC 2026 年新制放寬非處理輪業者的保證金要求。<sup><a href="#fn1">1</a></sup></dd>
-      <dt>授權規定（Delegated Authority，47 CFR § 0.261）</dt>
-      <dd>FCC 規則授權太空局局長直接核發特定衛星執照，不需全體委員表決，且文件發布當天即生效。<sup><a href="#fn1">1</a></sup></dd>
-      <dt>NEPA（《國家環境政策法》）</dt>
-      <dd>要求美國聯邦機構評估重大聯邦行動環境影響的法律；FCC 2026 年 10 月新令認定太空營運屬美國境外「域外活動」，不觸發 FCC 環評義務。<sup><a href="#fn1">1</a></sup></dd>
-      <dt>卡爾達肖夫二級文明（Kardashev II civilization）</dt>
-      <dd>1964 年提出的假設性文明能量分級，二級指能完全運用母恆星能量的文明；本案中僅為 SpaceX 申請書與 FCC 新聞稿引用的願景修辭，非核准條件。<sup><a href="#fn2">2</a><a href="#fn4">4</a></sup></dd>
-    </dl>
-  </details>
-</section>
-
-<section id="s2">
-  <h2 class="sec">標題與原文差在哪：媒體與新聞稿講「部署 100 萬顆」，核准文件只准備援無線電且部分延後</h2>
-  <p class="take">11/26 台灣媒體與前一日外媒標題多直接寫成「批准部署 100 萬顆衛星」；不只媒體如此，連 FCC 自己的 11/25 新聞稿都寫得比 14 頁核准文件寬鬆許多。把常見說法和核准文件原文並排，六處落差最影響判斷。<sup><a href="#fn1">1</a><a href="#fn4">4</a></sup></p>
-
-  <div class="vs">
-    <div class="vr">
-      <div class="h">「美批准 SpaceX 部署 100 萬顆衛星」<small>台灣與外媒常見標題；FCC 新聞稿稱核准部署 100 萬個「軌道運算模組」</small></div>
-      <div class="o">
-        <small>核准文件原文 vs. FCC 新聞稿</small>
-        FCC 11/25 新聞稿確實寫了核准 <q>deploy 1,000,000 orbital compute modules</q>，但 14 頁核准文件（DA 26-1273）的授權範圍（Scope of Grant）只涵蓋「備援與緊急 TT&amp;C 無線電通訊權限」，並未替太空運算、火箭發射或電力系統發照；文件也明寫 FCC 依《通訊法》僅管轄無線電通訊，火箭發射歸 FAA 主管。<sup><a href="#fn1">1</a><a href="#fn4">4</a><a href="#fn7">7</a><a href="#fn8">8</a><a href="#fn10">10</a></sup>
-        <details class="oq">
-          <summary>原文：FCC 2026-11-25 新聞稿，第 1 段（對照上節 Scope of Grant）</summary>
-          <q>Today, the Federal Communications Commission granted the first authorization in U.S. history for a constellation of data centers in space. … the FCC is granting SpaceX authorization to deploy 1,000,000 orbital compute modules to process massive amounts of data to be used back here on Earth.</q>
-        </details>
-      </div>
-    </div>
-
-    <div class="vr">
-      <div class="h">「全案過關，符合軌道碎片規則」<small>FCC 新聞稿寫「系統運作符合 FCC 軌道碎片規則」</small></div>
-      <div class="o">
-        <small>核准文件原文</small>
-        兩份官方文件粗細不同：新聞稿只寫系統符合軌道碎片規則，但核准文件明寫是「部分核准、部分延後（附條件）」。太空局只認定 <b>600 公里以下</b>衛星符合碎片規則；<b>600 公里以上</b>改用非大氣層再入處置的豁免請求被延後，部署前須另提修改申請。<sup><a href="#fn1">1</a><a href="#fn4">4</a></sup>
-        <details class="oq">
-          <summary>原文：核准文件（DA 26-1273）第 11 頁，第 11 段</summary>
-          <q>We find that SpaceX’s orbital debris mitigation plan for Starmind satellites that will operate below 600 km complies with the Commission’s orbital debris mitigation rules.</q>
-        </details>
-      </div>
-    </div>
-
-    <div class="vr">
-      <div class="h">「軌道高度 500～2,000 公里」<small>沿用 1 月遞件與 2 月受理公告的舊規格</small></div>
-      <div class="o">
-        <small>核准文件原文</small>
-        核准文件將高度上限壓低近半，改為 <q>altitudes from 500 to 1,002 km</q>（表列 6 組額定高度最高為 967–1,002 公里）；2,000 公里是 2/4 受理公告時的申請範圍，已不是核准後的運作高度。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup>
-      </div>
-    </div>
-
-    <div class="vr">
-      <div class="h">「拿照就能馬上部署、連回地面」<small>讀者常見誤解</small></div>
-      <div class="o">
-        <small>核准文件原文</small>
-        即便先做 600 公里以下，18.8–19.3 GHz 啟用前須先完成與美國聯邦機構的協調、啟用前兩週提供 24 小時聯絡窗口，且與關口地面站通訊前必須另行取得地面站授權。此外，100 萬顆是「最高上限」，四道強制期限橫跨到 2040 年，核准文件並未記載 SpaceX 預計何時首發。<sup><a href="#fn1">1</a></sup>
-      </div>
-    </div>
-
-    <div class="vr">
-      <div class="h">「FCC 全體委員會表決通過」<small>容易誤以為經全體委員投票</small></div>
-      <div class="o">
-        <small>核准文件原文</small>
-        這份命令由太空局局長 Courtney Reinhard 依授權規定（47 CFR § 0.261）簽發，發布當天即生效，沒有經過委員會全體表決；且 SpaceX 在發布起 30 天內仍可拒絕這份附條件授權。<sup><a href="#fn1">1</a></sup>
-      </div>
-    </div>
-
-    <div class="vr">
-      <div class="h">「超級智慧、卡爾達肖夫二級文明」<small>FCC 新聞稿與 SpaceX 申請書用語</small></div>
-      <div class="o">
-        <small>原文脈絡</small>
-        <q>Kardashev II civilization</q> 最早出自 SpaceX 申請書序言、由 2/4 受理公告引述；<q>super intelligence</q> 與上述說法則出現在 11/25 FCC 新聞稿與主席聲明。兩者都是願景修辭，不是核准文件條文裡的審查門檻或技術規格。<sup><a href="#fn2">2</a><a href="#fn4">4</a></sup>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="s3">
-  <h2 class="sec">規模與時間線：核准上限是現有 Starlink 在軌數的約 89 倍，四道期限拉到 2040 年</h2>
-  <p class="take">把 100 萬顆核准上限放到現有星座與其他業者計畫裡對照，量級差距極大：它是 SpaceX 第二代 Starlink 已核准總數（15,000 顆）的約 66.7 倍、目前在軌 Starlink（近 11,200 顆）的約 89 倍。<span class="rj">研究者推算</span> 但這只是紙面核准上限，實際部署被拉長成 2033～2040 年四道關卡。<sup><a href="#fn1">1</a><a href="#fn3">3</a><a href="#fn5">5</a><a href="#fn8">8</a></sup></p>
-
-  <h3 class="subh">規模對比：核准上限、競爭者計畫與現有 Starlink</h3>
-  <div class="card units" role="img" aria-label="衛星規模單位圖，一格代表 5,000 顆：Starmind 本次部分核准上限 1,000,000 顆為 200 格；Starcloud 僅為計畫、未核准 88,000 顆約 17.6 格；Blue Origin 僅為計畫、未核准 51,000 顆約 10.2 格；Gen2 Starlink 1 月 9 日已核准總數 15,000 顆為 3 格；Starlink 目前在軌近 11,200 顆約 2.24 格">
-    <div class="urow"><div class="nm">Starmind<small>1,000,000 顆｜200 格｜本次部分核准上限（備援 TT&amp;C）</small></div><div class="cells" data-n="200"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="hatch" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="var(--rule)"/><line x1="0" y1="0" x2="0" y2="7" stroke="var(--ink3)" stroke-width="2"/></pattern></defs></svg>
+<header class="hero">
+<div class="site"><a class="brand" href="../../index.html">charles16888</a><nav aria-label="網站"><a href="../../category.html?cat=sectors">族群</a><a href="../../category.html?cat=taiex">大盤</a><a href="../../category.html?cat=calendar">行事曆</a><a href="../../category.html?cat=txo">選擇權</a><a href="../../category.html?cat=chips">籌碼</a><a href="../../category.html?cat=stocks">個股</a><a href="../../category.html?cat=research">研報統計</a><a href="../../category.html?cat=us-watch">美股觀察</a><a href="../../category.html?cat=ai-research">AI 研析</a><a href="../../category.html?cat=news-analysis" aria-current=page>新聞解析</a></nav></div>
+<div class="hero-in"><div class="hero-t"><p class="kick">新<span class="nb">聞解析</span></p>
+<h1><span class="h1a long">FCC 核准 SpaceX<wbr>「Starmind」</span><span class="h1b"><span class="ph">准的<wbr>是<wbr>備<wbr>援<wbr>無線電<wbr>權限，</span><span class="ph">600 公里以上<wbr>處置<wbr>還沒過</span></span></h1><p class="asof">資料截至 2026-⁠11-⁠30 17:00（台<span class="nb">灣時間）</span></p></div>
+<div class="hero-v"><svg viewBox="0 0 600 400" role="img" aria-label="核准上限 100 萬顆" preserveAspectRatio="xMidYMid slice"><rect width="600" height="400" fill="#4b2a78"/><text x="40" y="78" style="font-size:38px;font-weight:500;fill:#ffc4e2">核准上限</text><text x="34" y="300" style="font-weight:700;fill:#ffc4e2"><tspan style="font-size:188px">100</tspan><tspan dx="16" style="font-size:58px">萬顆</tspan></text></svg></div></div><div class="prog-w"><ol class="prog" aria-label="程序進度：2026-01-30 遞件申請、2026-02-04 公告受理、2026-11-25 附條件核准（目前階段）、約 2026-12-25 前可拒絕、補提修改申請日期未定、2033 年起四道部署期限"><li class="done"><b>遞件申請</b><span class="pd">01-⁠30</span></li><li class="done"><b>公告受理</b><span class="pd">02-⁠04</span></li><li class="now"><b>附條件核准</b><span class="pd">11-⁠25</span></li><li class="next"><b>可拒絕</b><span class="pd">約 12-⁠25 前</span></li><li class="next"><b>補提修改</b><span class="pd">未定</span></li><li class="next"><b>部署期限</b><span class="pd">2033 起</span></li></ol></div></header>
+<div class="g"><div class="keys full" role="group" aria-label="三個重點：核准備援無線電上限 100 萬顆、高度 500 至 1,002 公里；第一道部署期限 2033-11-25，至少 1 顆入軌運作；600 公里以上處置豁免還沒過，部署前須另提修改申請"><div><b>100<small><span class="nb">萬顆</span></small></b><span>備援無線電上限<br/>高度 500⁠～⁠1,002 公里</span></div><div><b>2033-⁠11-⁠25</b><span>第一道部署期限<br/>至少 1 顆入軌運作</span></div><div><b>600<small>公<span class="nb">里以上</span></small></b><span>處置豁免還沒過<br/>須另提修改申請</span></div></div></div>
+<div class="g concl-w"><div class="full concl-r"></div><h2 class="lab clh">先看結論</h2><div class="w clb"><dl class="know"><div><dt>之前已經知道的</dt><dd>SpaceX 在 2026-⁠01-⁠30 遞件申請最多 100 萬顆、高度 500⁠～⁠2,000 公里的軌道資料中心星座，FCC 太空局 02-⁠04 公告受理；FCC 主席 03-⁠26 的公開聲明也已點名這項 <span class="nb">100 萬顆計畫。<sup><a href="#fn2">2</a><a href="#fn3">3</a></sup></span></dd></div><div><dt>這次新增的</dt><dd>2026-⁠11-⁠25（美東時間），FCC 太空局做成「部分核准、部分延後」的附條件授權並即生效：准的是 100 萬顆上限的備援與緊急 TT&C（遙測、追蹤與指令，地面控制衛星用的通訊）無線電權限，高度上限降到 1,002 公里，並設下 2033⁠～⁠2040 年四道<span class="nb">部署期限。<sup><a href="#fn1">1</a></sup></span></dd></div><div><dt>還沒定的</dt><dd>高度 600 公里以上衛星的除役處置豁免被延後，部署前須另提修改申請；透過關口地面站（gateway earth stations）與 Starmind 通訊前，也須另行取得地<span class="nb">面站授權。<sup><a href="#fn1">1</a></sup></span></dd></div><div><dt>下一個驗證點</dt><dd>發布後 30 天內 SpaceX 可拒絕這份附條件授權（約 2026-⁠12-⁠25，美<span class="nb">東時間）。<span class="rj">研究者推算</span></span> 之後看每年 1/1、7/1 的半年報，以及 2033-⁠11-⁠25 首顆衛星須入軌運作的第<span class="nb">一道期限。<sup><a href="#fn1">1</a></sup></span></dd></div></dl><nav class="jump">
+<a href="#s1">看原文准了什麼、沒准什麼 ↓</a>
+<a href="#s2">媒體標題與原文差在哪 ↓</a>
+<a href="#s3">規模對比與四道期限 ↓</a>
+</nav><details class="pop">
+<summary>來源等級說明</summary>
+<ul>
+<li><span class="lv lvA">A</span> 當事機關或公司原始文件</li>
+<li><span class="lv lvB">B</span> 兩個以上獨立來源一致</li>
+<li><span class="lv lvC">C</span> 單一媒體，或多家媒體轉述同一份聲明</li>
+<li><span class="lv lvU">單方說法</span> 當事人自己的主張或承諾</li>
+<li><span class="rj">研究者推算</span> 依官方文件日期或數字自行換算、推算</li>
+</ul>
+</details></div></div>
+<main><div class="rail"><nav class="toc" aria-label="這篇的章節"><a href="#s1"><i>1</i><span>原文寫了什麼</span></a><a href="#s2"><i>2</i><span>標題與原文差在哪</span></a><a href="#s3"><i>3</i><span>規模與時間線</span></a><a href="#s4"><i>4</i><span>各方說法</span></a><a href="#s5"><i>5</i><span>對台灣的影響</span></a><a href="#s6"><i>6</i><span>接下來看什麼</span></a><a href="#sources"><i>·</i><span>來源與核對</span></a></nav></div><section id="s1" class=""><div class="g"><h2 class="sec"><span class="k"><i>1</i>原文寫了什麼</span><span class="c"><span class="ph">准的<wbr>是<wbr>備<wbr>援<wbr>無線電<wbr>權限，</span><span class="ph">不是<wbr>替<wbr>算<wbr>力<wbr>或<wbr>發射<wbr>發照</span></span></h2><p class="take">FCC 太空局（Space Bureau）2026-⁠11-⁠25 通過並發布的核准文件（文號 DA 26-⁠1273，案號 ICFS File No. SAT-LOA-⁠20260108-⁠00016，呼號 S00798），性質是「部分核准、部分延後」（附條件）。這份決定由太空局局長依授權規定（47 CFR § 0.261）直接作成，發布當天即生效，不是委員會全體表決；SpaceX 有 30 天可選擇拒絕，逾期未回覆就視為正式接受<span class="nb">全部條件。<sup><a href="#fn1">1</a></sup></span></p><figure class="fig w"><div class="plot2"><div aria-label="軌道高度範圍對照：1 月 30 日申請（2 月 4 日公告）為 500 至 2,000 公里；11 月 25 日核准為 500 至 1,002 公里，其中 500 至 600 公里碎片減緩計畫符合規則，600 至 1,002 公里處置豁免延後、部署前須另提修改申請，1,002 至 2,000 公里不在核准範圍" class="card band" role="img">
+<div class="rowlab">1/30 申請<wbr/>（2/4 公告）</div>
+<div class="track"><div class="seg ask" style="width:100%"></div></div>
+<div class="rowlab">11/25 核准<wbr/>（DA 26-⁠1273）</div>
+<div class="track">
+<div class="seg ok" style="width:6.67%"></div><div class="seg mid" style="width:26.8%"></div><div class="seg no" style="width:66.53%"></div>
+</div>
+<div class="ticks"><span style="left:0">500</span><span class="low" style="left:6.67%">600</span><span style="left:33.47%">1,002</span><span style="left:100%">2,000 公里</span></div>
+<div class="keyl">
+<span><i style="background:var(--ok);color:var(--ink)"></i>500⁠～⁠600 公里：在核准範圍內，碎片減緩計畫認定符合規則</span>
+<span><i style="background:var(--mid)"></i>600⁠～⁠1,002 公里：在核准高度範圍內，但非大氣層再入處置豁免延後，部署前須另提修改申請</span>
+<span><i style="background:var(--b-oth);color:var(--ink)"></i>1,002⁠～⁠2,000 公里：1/30 申請與 2/4 公告涵蓋、11/25 核准未納入（5/29 補充信上限已降為 1,002 公里）</span>
+</div>
+</div></div></figure><p class="note">帶子以 500⁠～⁠2,000 公里（全長 1,500 公里）等比例換算：500⁠～⁠600 公里（100 公里）佔 6.67%、600⁠～⁠1,002 公里（402 公里）佔 26.8%、1,002⁠～⁠2,000 公里（998 公里）佔 66.53%。<span class="rj">研究者推算</span> 高度範圍與 600 公里分界依核准文件、受理公告與 SpaceX 補<span class="nb">充信整理。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn6">6</a></sup></span></p><div class="g3 w">
+<div class="card gc gok">
+<h3>這次准了<wbr/>什麼</h3>
+<p class="sub">限備援與緊急 TT&amp;C 無線<span class="nb">電通訊</span></p>
+<ul>
+<li><b>授權範圍（Scope of Grant）：</b>准許 Space Exploration Holdings, LLC（SpaceX）為上限 1,000,000 顆非同步軌道（NGSO，不固定在單一上空的繞地軌道）衛星（「Starmind」軌道資料中心星座），使用備援與緊急 TT&amp;C 無線電通訊權限，不是替運算、發射或供電<span class="nb">本身發照。<sup><a href="#fn1">1</a></sup></span></li>
+<li><b>核准軌道高度：</b>涵蓋 500⁠～⁠1,002 公里，分成各厚 50 公里的軌道殼層，包含 30 度與太陽同步傾角；表列 6 組額定運作高度，最低 550–568 公里（傾角 26–32°）、最高 967–1,002 公里（傾角 99.4°<span class="nb">）。<sup><a href="#fn1">1</a></sup></span></li>
+<li><b>頻段與職權豁免：</b>限用 Ka 頻段 18.8–19.3 GHz（下行）與 28.6–29.1 GHz（上行）。太空局依職權豁免美國頻率分配表（47 CFR § 2.106(a)），僅准許在這兩段單獨做 TT&amp;<span class="nb">C。<sup><a href="#fn1">1</a></sup></span></li>
+<li><b>三項程序與財務豁免：</b>免走 NGSO 處理輪（processing round，分批協調頻譜的程序）；免繳履約保證金（surety bond）；免適用舊版里程碑，改用 FCC 2026 年 7 月新通過的部<span class="nb">署里程碑。<sup><a href="#fn1">1</a></sup></span></li>
+<li><b>600 公里以下碎片計畫過關：</b>太空局認定 600 公里以下運作的 Starmind 衛星，其軌道碎片減緩計畫符合 FCC 規則（含任務結束後 5 年內大氣層再<span class="nb">入處置）。<sup><a href="#fn1">1</a></sup></span></li>
+</ul>
+</div>
+<div class="card gc g232">
+<h3>附帶條件<wbr/>與義務</h3>
+<p class="sub">沒做到就停用或授<span class="nb">權失效</span></p>
+<ul>
+<li><b>無保護、不得干擾：</b>Ka 頻段僅限無保護、不得干擾基礎使用，SpaceX 沒有處理輪優先權，不得向其他業者主張干擾保護；接獲具紀錄的有害干擾通報時，須立即停止該作業並書面通知 FC<span class="nb">C。<sup><a href="#fn1">1</a></sup></span></li>
+<li><b>與美國聯邦系統協調：</b>28.6–29.1 GHz 不得干擾現行或未來的美國聯邦系統；18.8–19.3 GHz 啟用前須先與涉國安或生命安全的聯邦機構完成協調，完成後 30 天內通報 FCC、NTIA（國家電信暨資訊管理局）及相關單位，啟用前兩週須提供 24 小時<span class="nb">聯絡窗口。<sup><a href="#fn1">1</a></sup></span></li>
+<li><b>每年兩次半年報：</b>每年 1/1、7/1 須申報前半年（6/1–11/30、12/1–5/31）的接近事件與閃避次數、除役或剔除部署衛星數、再入大氣層數、累計部署總數與軌道參數，以及曾動用 Ka 頻段與地面站通訊<span class="nb">的衛星數。<sup><a href="#fn1">1</a></sup></span></li>
+<li><b>四道期限與 15 年執照：</b>2033⁠～⁠2040 年四道部署期限任一未達標，授權即失效（<q>null and void</q>）；15 年執照自第一顆衛星入軌合規並向 FCC 證明日起算（詳見<a href="#s3">規模與時間線</a><span class="nb">）。<sup><a href="#fn1">1</a></sup></span></li>
+<li><b>須與 ITU 申報一致：</b>部署與運作須符合國際電信聯盟（ITU）申報文件；調整配置前須先向 FCC 提交修改後的 ITU <span class="nb">申報。<sup><a href="#fn1">1</a></sup></span></li>
+</ul>
+</div>
+<div class="card gc gno">
+<h3>沒准<wbr/>與延後的<wbr/>項目</h3>
+<p class="sub">部署前還有未<span class="nb">過關卡</span></p>
+<ul>
+<li><b>600 公里以上處置豁免延後：</b>FCC 規則要求在 2,000 公里以下結束任務的衛星須於 5 年內大氣層再入處置；SpaceX 請求豁免、盼把 600 公里以上衛星送往地球處置軌道或太陽繞行軌道，但因佐證資料不足被裁定延後（<q>DEFERRED</q><span class="nb">）。<sup><a href="#fn1">1</a></sup></span></li>
+<li><b>600 公里以上須另提修改申請：</b>在部署任何 600 公里以上、或非採大氣層再入處置的 Starmind 衛星前，SpaceX 必須另提修改申請，補齊最終碎片減緩計畫與<span class="nb">豁免理由。<sup><a href="#fn1">1</a></sup></span></li>
+<li><b>地面站授權尚未取得：</b>緊急情況下若 Starmind 需透過既有的 Starlink 關口地面站（gateway earth stations）通訊，SpaceX 在通訊前必須另行取得所需的地<span class="nb">面站授權。<sup><a href="#fn1">1</a></sup></span></li>
+<li><b>光學鏈路與火箭發射不在內：</b>衛星間主要靠光學星間鏈路（雷射通訊），不在無線電授權範圍；火箭發射與相關環評屬美國聯邦航空總署（FAA）權責，不在 FCC <span class="nb">管轄內。<sup><a href="#fn1">1</a></sup></span></li>
+</ul>
+</div>
+</div><div class="oqs"><details class="oq"><summary><span><b>原文</b>核准<wbr>文件<wbr>（DA 26-⁠1273）<wbr>第 2 頁，<wbr>Scope of Grant</span></summary><q>Authority for radiofrequency communications for backup and emergency telemetry, tracking, &amp; command (TT&amp;C) for a constellation of 1,000,000 NGSO satellites to operate as data centers in space.</q></details><details class="oq"><summary><span><b>原文</b>核准<wbr>文件<wbr>（DA 26-⁠1273）<wbr>第 4 頁，<wbr>條件<wbr>第 4 項<wbr>（600 公里以上<wbr>處置<wbr>豁免<wbr>延後）</span></summary><q>SpaceX’s request for waiver of the Commission’s rule requiring that satellites ending their mission below 2000 km be disposed of via atmospheric re-entry is DEFERRED. … Prior to deploying and operating any Starmind satellites that will not be disposed via atmospheric re-entry, SpaceX must file an application for modification of this authorization and provide sufficient justification for any requested waiver(s) of the Commission’s rules.</q></details><details class="oq"><summary><span><b>原文</b>核准<wbr>文件<wbr>（DA 26-⁠1273）<wbr>第 3 頁，<wbr>註腳 7（地面站<wbr>授權<wbr>前提）</span></summary><q>SpaceX must obtain the required earth station authorizations prior to communicating with any gateway earth stations with the Starmind satellites.</q></details><details class="oq"><summary><span><b>原文</b>核准<wbr>文件<wbr>（DA 26-⁠1273）<wbr>第 5 頁，<wbr>授權<wbr>規定<wbr>即<wbr>生效<wbr>與 30 天<wbr>拒絕權</span></summary><q>Licensee/grantee is afforded thirty (30) days from the date of release of this action to decline the grant as conditioned. Failure to respond within this period will constitute formal acceptance of the grant as conditioned. This action is taken pursuant to Section 0.261 of the Commission’s rules on delegated authority, 47 CFR § 0.261, and is effective upon release.</q></details></div><h3 class="subh"><span class="ph">從 1 月<wbr>遞<wbr>件<wbr>到 11 月<wbr>核准，</span><span class="ph">哪些<wbr>條件變了？</span></h3><div class="tbl-wrap w">
+<table class="ctbl cw"><colgroup><col style="width:21.3%"/><col style="width:33.8%"/><col style="width:44.9%"/></colgroup>
+<thead>
+<tr>
+<th>項目</th>
+<th>11/25 核准結果（DA 26-⁠1273）</th>
+<th>1/30 申請與 2/4 公告原貌</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div><b>軌道高度上限</b></div></td>
+<td data-l="11/25 核准​結果​（DA 26-⁠1273）"><div><b>500⁠～⁠1,002 公里</b>（表列 6 組額定高度，最高 967–<span class="nb">1,002 公里）<sup><a href="#fn1">1</a></sup></span></div></td>
+<td data-l="1/30 申請​與 2/4 公告​原貌"><div>2/4 受理公告寫 500⁠～⁠2,000 公里；SpaceX 在 5/29 補充信提出最新 6 組軌道表，上限即為 <span class="nb">1,002 公里<sup><a href="#fn2">2</a><a href="#fn6">6</a></sup></span></div></td>
+</tr>
+<tr>
+<td><div><b>部署里程碑</b></div></td>
+<td data-l="11/25 核准​結果​（DA 26-⁠1273）"><div><b>適用新制四道期限（2033⁠～⁠2040）</b><sup><a href="#fn1">1</a></sup></div></td>
+<td data-l="1/30 申請​與 2/4 公告​原貌"><div>原申請要求完全豁免里程碑（47 CFR § 25.164）；SpaceX 於 10/19 自行撤回完全豁免，改申請適用 FCC 7 月新通過的<span class="nb">里程碑規則<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></span></div></td>
+</tr>
+<tr>
+<td><div><b>下行頻段下緣</b></div></td>
+<td data-l="11/25 核准​結果​（DA 26-⁠1273）"><div><b>18.8–19.3 GHz</b>（SpaceX 5/29 補充信與 FCC 11/25 新聞稿亦寫 <span class="nb">18.8）<sup><a href="#fn1">1</a><a href="#fn4">4</a><a href="#fn6">6</a></sup></span></div></td>
+<td data-l="1/30 申請​與 2/4 公告​原貌"><div>2/4 受理公告（DA 26-⁠113）寫 18.3–19.3 GHz；兩份 FCC 官方文件頻段<span class="nb">下緣不一致<sup><a href="#fn2">2</a></sup></span></div></td>
+</tr>
+<tr>
+<td><div><b>600 公里以上處置</b></div></td>
+<td data-l="11/25 核准​結果​（DA 26-⁠1273）"><div><b>豁免延後，部署前須另提修改申請</b><sup><a href="#fn1">1</a></sup></div></td>
+<td data-l="1/30 申請​與 2/4 公告​原貌"><div>SpaceX 在 5/29 補充信請求豁免大氣層再入規則，爭取改送地球處置軌道或太<span class="nb">陽繞行軌道<sup><a href="#fn1">1</a><a href="#fn6">6</a></sup></span></div></td>
+</tr>
+<tr>
+<td><div><b>FSS 頻段單獨做 TT&amp;C</b></div></td>
+<td data-l="11/25 核准​結果​（DA 26-⁠1273）"><div><b>太空局依職權給予規則豁免</b>（不預作<span class="nb">通案認定）<sup><a href="#fn1">1</a></sup></span></div></td>
+<td data-l="1/30 申請​與 2/4 公告​原貌"><div>SpaceX 主張依既有 FSS 定義不需豁免；因委員會另有規則制定案徵求意見中，太空局改以個案職<span class="nb">權豁免處理<sup><a href="#fn1">1</a><a href="#fn6">6</a></sup></span></div></td>
+</tr>
+</tbody>
+</table>
+</div><details class="gloss-pop w"><summary><span>名詞速查（本文術語一句話看懂）<small>9 個</small></span></summary><dl><div><dt>TT&C（遙測、追蹤與指令）</dt><dd>Telemetry, Tracking, & Command。地面監控衛星狀態、追蹤位置並下達控制指令的通訊鏈路，是衛星安全運作的基本<span class="nb">控制通道。<sup><a href="#fn1">1</a><a href="#fn3">3</a></sup></span></dd></div><div><dt>NGSO（非同步軌道）</dt><dd>Non-Geostationary Satellite Orbit。不固定在地球赤道上空單一位置的軌道（包含低地球軌道 LEO），衛星會持續<span class="nb">繞行地球。<sup><a href="#fn1">1</a></sup></span></dd></div><div><dt>Ka 頻段與 FSS（固定衛星業務）</dt><dd>本案核准的 18.8–19.3 GHz 與 28.6–29.1 GHz 屬 Ka 頻段，在美國頻率分配表原主要分配給固定地點間的衛星通訊（Fixed-Satellite Service<span class="nb">）。<sup><a href="#fn1">1</a></sup></span></dd></div><div><dt>光學星間鏈路（Optical ISLs）</dt><dd>衛星之間以雷射光傳輸資料，不佔用無線電頻譜；SpaceX 表示 Starmind 平常主要靠光學鏈路互連並串接第一、二代 Starlin<span class="nb">k。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></span></dd></div><div><dt>處理輪（Processing Round）</dt><dd>FCC 把申請同一頻段的 NGSO 系統分批截收、讓同輪業者協調共享頻譜的程序；豁免不走處理輪者通常沒有頻<span class="nb">譜優先權。<sup><a href="#fn1">1</a></sup></span></dd></div><div><dt>履約保證金（Surety Bond）</dt><dd>原規定衛星業者拿照後 30 天內須向美國財政部繳交的保證金，用來防止囤積頻譜與軌道資源；FCC 2026 年新制放寬非處理輪業者的保<span class="nb">證金要求。<sup><a href="#fn1">1</a></sup></span></dd></div><div><dt>授權規定（Delegated Authority，47 CFR § 0.261）</dt><dd>FCC 規則授權太空局局長直接核發特定衛星執照，不需全體委員表決，且文件發布當<span class="nb">天即生效。<sup><a href="#fn1">1</a></sup></span></dd></div><div><dt>NEPA（《國家環境政策法》）</dt><dd>要求美國聯邦機構評估重大聯邦行動環境影響的法律；FCC 2026 年 10 月新令認定太空營運屬美國境外「域外活動」，不觸發 FCC <span class="nb">環評義務。<sup><a href="#fn1">1</a></sup></span></dd></div><div><dt>卡爾達肖夫二級文明（Kardashev II civilization）</dt><dd>1964 年提出的假設性文明能量分級，二級指能完全運用母恆星能量的文明；本案中僅為 SpaceX 申請書與 FCC 新聞稿引用的願景修辭，非<span class="nb">核准條件。<sup><a href="#fn2">2</a><a href="#fn4">4</a></sup></span></dd></div></dl></details></div></section><section id="s2" class="tA"><div class="g"><h2 class="sec"><span class="k"><i>2</i>標題與原文差在哪</span><span class="c"><span class="ph">媒體<wbr>與新聞稿<wbr>講<wbr>「部署 100 萬顆」，</span><span class="ph">核准<wbr>文件<wbr>只准<wbr>備<wbr>援<wbr>無線電<wbr>且<wbr>部分<wbr>延後</span></span></h2><p class="take">11/26 台灣媒體與前一日外媒標題多直接寫成「批准部署 100 萬顆衛星」；不只媒體如此，連 FCC 自己的 11/25 新聞稿都寫得比 14 頁核准文件寬鬆許多。把常見說法和核准文件原文並排，六處落差最<span class="nb">影響判斷。<sup><a href="#fn1">1</a><a href="#fn4">4</a></sup></span></p><div class="vs w">
+<div class="vr">
+<div class="h">「美<wbr/>批准 SpaceX 部署 100 萬顆衛星」<small>台灣與外媒常見標題；FCC 新聞稿稱核准部署 100 萬個「軌道運<span class="nb">算模組」</span></small></div>
+<div class="o">
+<small>核准文件原文 vs. FCC <span class="nb">新聞稿</span></small>
+        FCC 11/25 新聞稿確實寫了核准 <q>deploy 1,000,000 orbital compute modules</q>，但 14 頁核准文件（DA 26-⁠1273）的授權範圍（Scope of Grant）只涵蓋「備援與緊急 TT&amp;C 無線電通訊權限」，並未替太空運算、火箭發射或電力系統發照；文件也明寫 FCC 依《通訊法》僅管轄無線電通訊，火箭發射歸 FAA <span class="nb">主管。<sup><a href="#fn1">1</a><a href="#fn4">4</a><a href="#fn7">7</a><a href="#fn8">8</a><a href="#fn10">10</a></sup></span>
+<details class="oq"><summary><span><b>原文</b>FCC 2026-⁠11-⁠25 新聞稿，<wbr/>第 1 段<wbr/>（對照上<wbr/>節 Scope of Grant）</span></summary><q>Today, the Federal Communications Commission granted the first authorization in U.S. history for a constellation of data centers in space. … the FCC is granting SpaceX authorization to deploy 1,000,000 orbital compute modules to process massive amounts of data to be used back here on Earth.</q></details>
+</div>
+</div>
+<div class="vr">
+<div class="h">「全案<wbr/>過關，<wbr/>符合<wbr/>軌道<wbr/>碎片<wbr/>規則」<small>FCC 新聞稿寫「系統運作符合 FCC 軌道碎<span class="nb">片規則」</span></small></div>
+<div class="o">
+<small>核准文<span class="nb">件原文</span></small>
+        兩份官方文件粗細不同：新聞稿只寫系統符合軌道碎片規則，但核准文件明寫是「部分核准、部分延後（附條件）」。太空局只認定 <b>600 公里以下</b>衛星符合碎片規則；<b>600 公里以上</b>改用非大氣層再入處置的豁免請求被延後，部署前須另提<span class="nb">修改申請。<sup><a href="#fn1">1</a><a href="#fn4">4</a></sup></span>
+<details class="oq"><summary><span><b>原文</b>核准<wbr/>文件<wbr/>（DA 26-⁠1273）<wbr/>第 11 頁，<wbr/>第 11 段</span></summary><q>We find that SpaceX’s orbital debris mitigation plan for Starmind satellites that will operate below 600 km complies with the Commission’s orbital debris mitigation rules.</q></details>
+</div>
+</div>
+<div class="vr">
+<div class="h">「軌道<wbr/>高度 500～<wbr/>2,000 公里」<small>沿用 1 月遞件與 2 月受理公告的<span class="nb">舊規格</span></small></div>
+<div class="o">
+<small>核准文<span class="nb">件原文</span></small>
+        核准文件將高度上限壓低近半，改為 <q>altitudes from 500 to 1,002 km</q>（表列 6 組額定高度最高為 967–1,002 公里）；2,000 公里是 2/4 受理公告時的申請範圍，已不是核准後的<span class="nb">運作高度。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></span>
+</div>
+</div>
+<div class="vr">
+<div class="h">「拿<wbr/>照<wbr/>就能馬上<wbr/>部署、<wbr/>連回<wbr/>地面」<small>讀者常<span class="nb">見誤解</span></small></div>
+<div class="o">
+<small>核准文<span class="nb">件原文</span></small>
+        即便先做 600 公里以下，18.8–19.3 GHz 啟用前須先完成與美國聯邦機構的協調、啟用前兩週提供 24 小時聯絡窗口，且與關口地面站通訊前必須另行取得地面站授權。此外，100 萬顆是「最高上限」，四道強制期限橫跨到 2040 年，核准文件並未記載 SpaceX 預計<span class="nb">何時首發。<sup><a href="#fn1">1</a></sup></span>
+</div>
+</div>
+<div class="vr">
+<div class="h">「FCC 全體<wbr/>委員會<wbr/>表決<wbr/>通過」<small>容易誤以為經全體委<span class="nb">員投票</span></small></div>
+<div class="o">
+<small>核准文<span class="nb">件原文</span></small>
+        這份命令由太空局局長 Courtney Reinhard 依授權規定（47 CFR § 0.261）簽發，發布當天即生效，沒有經過委員會全體表決；且 SpaceX 在發布起 30 天內仍可拒絕這份附<span class="nb">條件授權。<sup><a href="#fn1">1</a></sup></span>
+</div>
+</div>
+<div class="vr">
+<div class="h">「超級<wbr/>智慧、<wbr/>卡爾達<wbr/>肖<wbr/>夫<wbr/>二級<wbr/>文明」<small>FCC 新聞稿與 SpaceX 申請<span class="nb">書用語</span></small></div>
+<div class="o">
+<small>原<span class="nb">文脈絡</span></small>
+<q>Kardashev II civilization</q> 最早出自 SpaceX 申請書序言、由 2/4 受理公告引述；<q>super intelligence</q> 與上述說法則出現在 11/25 FCC 新聞稿與主席聲明。兩者都是願景修辭，不是核准文件條文裡的審查門檻或<span class="nb">技術規格。<sup><a href="#fn2">2</a><a href="#fn4">4</a></sup></span>
+</div>
+</div>
+</div></div></section><section id="s3" class=""><div class="g"><h2 class="sec"><span class="k"><i>3</i>規模與時間線</span><span class="c"><span class="ph">核准<wbr>上限<wbr>是<wbr>現有 Starlink 在軌數的<wbr>約 89 倍，</span><span class="ph">四道<wbr>期限<wbr>拉<wbr>到 2040 年</span></span></h2><p class="take">把 100 萬顆核准上限放到現有星座與其他業者計畫裡對照，量級差距極大：它是 SpaceX 第二代 Starlink 已核准總數（15,000 顆）的約 66.7 倍、目前在軌 Starlink（近 11,200 顆）的約 <span class="nb">89 倍。<span class="rj">研究者推算</span></span> 但這只是紙面核准上限，實際部署被拉長成 2033⁠～⁠2040 年<span class="nb">四道關卡。<sup><a href="#fn1">1</a><a href="#fn3">3</a><a href="#fn5">5</a><a href="#fn8">8</a></sup></span></p><figure class="fig w first"><figcaption><h3 class="ft"><span class="ph">規模<wbr>對比：</span><span class="ph">核准<wbr>上限、<wbr>競爭者<wbr>計畫<wbr>與現有 Starlink</span></h3></figcaption><div class="plot2"><div aria-label="衛星規模單位圖，一格代表 5,000 顆：Starmind 本次部分核准上限 1,000,000 顆為 200 格；Starcloud 僅為計畫、未核准 88,000 顆約 17.6 格；Blue Origin 僅為計畫、未核准 51,000 顆約 10.2 格；Gen2 Starlink 1 月 9 日已核准總數 15,000 顆為 3 格；Starlink 目前在軌近 11,200 顆約 2.24 格" class="card units" role="img">
+<div class="urow"><div class="nm">Starmind<small>1,000,000 顆⁠｜200 格⁠｜本次部分核准上限（備援 TT&amp;C）</small></div><div class="cells" data-n="200"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
 <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
 <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
 <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
@@ -661,261 +695,183 @@ h2.sec{font-size:clamp(20px,2.4vw,24px);line-height:1.35}
 <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
 <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
 <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-    <div class="urow"><div class="nm">Starcloud<small>88,000 顆｜約 17.6 格｜僅為計畫，未核准</small></div><div class="cells plan" data-n="17.6"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="half"></i></div></div>
-    <div class="urow"><div class="nm">Blue Origin<small>51,000 顆｜約 10.2 格｜僅為計畫，未核准</small></div><div class="cells plan" data-n="10.2"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-    <div class="urow"><div class="nm">Gen2 Starlink<small>15,000 顆｜3 格｜1/9 已核准總數</small></div><div class="cells" data-n="3"><i></i><i></i><i></i></div></div>
-    <div class="urow"><div class="nm">Starlink 在軌<small>近 11,200 顆｜約 2.24 格｜軌道追蹤者統計（C）</small></div><div class="cells real" data-n="2.24"><i></i><i></i></div></div>
-    <div class="keyl">
-      <span><i style="background:var(--b-net)"></i>深藍：官方已核准上限（Starmind 為本次部分核准上限、限備援 TT&amp;C；Gen2 Starlink 為 SpaceX 既有 1/9 核准總數）</span>
-      <span><i style="background:var(--b-add)"></i>淺藍：FCC 主席 3/26 聲明提及的計畫（僅為計畫，非核准數）</span>
-      <span><i style="background:var(--b-oth)"></i>灰：SpaceX 既有 Starlink 目前在軌實際數（軌道追蹤者統計，C）</span>
-    </div>
-  </div>
-  <p class="note">一格代表 5,000 顆，格數＝衛星數÷5,000（Starmind 200 格、Starcloud 約 17.6 格、Blue Origin 約 10.2 格、Gen2 Starlink 3 格、Starlink 在軌約 2.24 格），滿半格畫半格，不足半格不畫。<span class="rj">研究者推算</span> 三種數字性質不同（官方核准上限、未核准計畫、實際在軌數），放在一起只為了看量級。<sup><a href="#fn1">1</a><a href="#fn3">3</a><a href="#fn5">5</a><a href="#fn8">8</a></sup></p>
-  <p class="note">口徑提醒：Starcloud（88,000）與 Blue Origin（51,000）出自 FCC 主席 Brendan Carr 2026-03-26 聲明，原文皆稱「計畫」（<q>Starcloud followed with a plan for 88,000 orbital data centers.</q>），不是已核准數字。<sup><a href="#fn3">3</a></sup> Gen2 Starlink 15,000 顆是 FCC 2026-01-09 核准第二批 7,500 顆後的累計核准上限。<sup><a href="#fn5">5</a></sup> 「近 11,200 顆」是天文學家兼軌道追蹤者 Jonathan McDowell 的在軌統計，由 Spaceflight Now 引述（非 FCC 官方數字，且「在軌數」與「核准上限」不可混為一談）。<span class="lv lvC">C</span><sup><a href="#fn8">8</a></sup></p>
-
-  <h3 class="subh">四道部署期限與 15 年執照起算點</h3>
-  <div class="card ms" role="img" aria-label="四道部署期限階梯圖與時間尺：2033-11-25 前至少 1 顆入軌；2035-11-25 前達 10%（換算 10 萬顆）；2038-11-25 前達 50%（換算 50 萬顆）；2040-11-25 前達 100%（100 萬顆）。2026-11-25 核准後至第一道期限相隔 7 年，之後依序間隔 2 年、3 年、2 年">
-    <div class="bars">
-      <div><b>1 顆</b><i style="height:0%"></i></div>
-      <div><b>10%</b><i style="height:10%"></i></div>
-      <div><b>50%</b><i style="height:50%"></i></div>
-      <div><b>100%</b><i style="height:100%"></i></div>
-    </div>
-    <div class="lab">
-      <div>2033-11-25<small>至少 1 顆入軌</small></div><div>2035-11-25<small>換算 10 萬顆</small></div><div>2038-11-25<small>換算 50 萬顆</small></div><div>2040-11-25<small>全部 100 萬顆</small></div>
-    </div>
-    <div class="ruler" aria-hidden="true">
-      <span class="wait" style="flex:7">核准後 7 年沒有硬性期限</span><span style="flex:2">2 年</span><span style="flex:3">3 年</span><span style="flex:2">2 年</span>
-    </div>
-  </div>
-  <p class="note">柱高照各道門檻佔核准上限比例計算：1 顆約 0.0001%（以最低細條顯示）、10%（換算 10 萬顆）、50%（換算 50 萬顆）、100%（100 萬顆）；時間尺依 2026-11-25 核准日起算間隔年數比例繪製（7 年、2 年、3 年、2 年，共 14 年）。<span class="rj">研究者推算</span> 任一道未達標，授權即失效。<sup><a href="#fn1">1</a></sup></p>
-  <div class="tbl-wrap">
-    <table class="ctbl">
-      <thead>
-        <tr>
-          <th>里程碑</th>
-          <th>期限</th>
-          <th>核准文件要求</th>
-          <th>以 100 萬顆上限換算</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><b>第一道</b></td>
-          <td>2033-11-25 前</td>
-          <td>至少 1 顆核准衛星入軌並合規運作<sup><a href="#fn1">1</a></sup></td>
-          <td>至少 1 顆（0.0001%）<span class="rj">研究者推算</span></td>
-        </tr>
-        <tr>
-          <td><b>第二道</b></td>
-          <td>2035-11-25 前</td>
-          <td>部署核准最大數量的 10% 並運作<sup><a href="#fn1">1</a></sup></td>
-          <td>100,000 顆 <span class="rj">研究者推算</span></td>
-        </tr>
-        <tr>
-          <td><b>第三道</b></td>
-          <td>2038-11-25 前</td>
-          <td>部署核准最大數量的 50% 並運作<sup><a href="#fn1">1</a></sup></td>
-          <td>500,000 顆 <span class="rj">研究者推算</span></td>
-        </tr>
-        <tr>
-          <td><b>第四道</b></td>
-          <td>2040-11-25 前</td>
-          <td>剩餘衛星全數發射、就位並運作<sup><a href="#fn1">1</a></sup></td>
-          <td>1,000,000 顆 <span class="rj">研究者推算</span></td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="note">條件第 10 項明定，上述任一道里程碑未達標，授權即失效（<q>null and void</q>）。條件第 11 項另規定，15 年執照期從 SpaceX 向 FCC 證明第一顆 Starmind 衛星已成功入軌且完全合規運作當天美東時間凌晨 3 點起算（SpaceX 須於運作後 5 個工作日內提交證明），不是從 2026-11-25 核准日起算。<sup><a href="#fn1">1</a></sup></p>
-  <details class="oq">
-    <summary>原文：核准文件（DA 26-1273）第 5 頁，條件第 11 項（15 年執照起算）</summary>
-    <q>The license term is 15 years and will begin at 3 a.m. EST on the date SpaceX certifies to the Commission that the first Starmind satellite has been successfully placed into orbit and its operations fully conform to the terms and conditions of this authorization.</q>
-  </details>
-
-  <h3 class="subh">時間線：從 1 月遞件到 2040 年部署期限</h3>
-  <ol class="tl">
-    <li class="us"><div class="d">2026-01-09</div><div class="e">FCC 太空局核准第二批 7,500 顆 Gen2 Starlink（DA 26-36），累計已核准數達 15,000 顆。<span class="lv lvA">A</span><sup><a href="#fn5">5</a></sup></div></li>
-    <li class="us"><div class="d">2026-01-30</div><div class="e">SpaceX 遞件申請 Starmind 軌道資料中心星座（最多 100 萬顆、高度 500～2,000 公里）。<span class="lv lvA">A</span><sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></div></li>
-    <li class="us"><div class="d">2026-02-04</div><div class="e">太空局發布受理公告（DA 26-113）徵求意見；公告載明下行頻段為 18.3–19.3 GHz。<span class="lv lvA">A</span><sup><a href="#fn2">2</a></sup></div></li>
-    <li class="us"><div class="d">2026-03-06</div><div class="e">意見與請願截止；Kuiper（亞馬遜 Leo）、Viasat、美國天文學會（AAS）同日提交駁回請願。<span class="lv lvA">A</span><sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></div></li>
-    <li class="us"><div class="d">2026-03-16</div><div class="e">SpaceX 提交綜合反駁意見回覆請願與公眾意見。<span class="lv lvA">A</span><sup><a href="#fn1">1</a></sup></div></li>
-    <li class="us"><div class="d">2026-03-26</div><div class="e">FCC 主席 Brendan Carr 就非常規太空業務頻譜提案（FCC 26-13）發聲明，點名 SpaceX（100 萬）、Starcloud（88,000）、Blue Origin（51,000）的計畫。<span class="lv lvA">A</span><sup><a href="#fn3">3</a></sup></div></li>
-    <li class="us"><div class="d">2026-05-29</div><div class="e">SpaceX 回覆 FCC 補件：列出 6 組高度上限 1,002 公里的軌道表，說明 Ka 頻段為冷備援，並請求 600 公里以上處置豁免。<span class="lv lvU">單方說法</span><sup><a href="#fn6">6</a></sup></div></li>
-    <li class="us"><div class="d">2026-07～10</div><div class="e">FCC 07-23 通過新部署里程碑規則、10-01 通過新 NEPA 環評令；SpaceX 於 10-19 撤回完全豁免里程碑請求，改申請適用新制。<span class="lv lvA">A</span><sup><a href="#fn1">1</a></sup></div></li>
-    <li class="big"><div class="d">2026-11-25<small>美東時間</small></div><div class="e"><b>太空局發布 DA 26-1273「部分核准、部分延後」並即生效</b>，駁回三份反對請願；FCC 同日發新聞稿稱首度核准 100 萬個軌道運算模組。<span class="lv lvA">A</span><sup><a href="#fn1">1</a><a href="#fn4">4</a></sup></div></li>
-    <li class="tw"><div class="d">2026-11-26<small>台灣時間</small></div><div class="e">台灣媒體多以「美批准 SpaceX 部署 100 萬顆衛星」報導（詳見上節對照）。</div></li>
-    <li class="fut"><div class="d">約 2026-12-25<small>美東時間</small></div><div class="e">發布起 30 天屆滿，SpaceX 拒絕附條件授權的期限；逾期不回應即視為正式接受。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a></sup></div></li>
-    <li class="fut"><div class="d">每年 1/1、7/1</div><div class="e">SpaceX 須提交半年報，揭露接近事件、再入數、累計部署數與 Ka 頻段使用數。<span class="lv lvA">A</span><sup><a href="#fn1">1</a></sup></div></li>
-    <li class="fut"><div class="d">2033-11-25</div><div class="e">第一道部署期限：至少 1 顆核准衛星入軌並運作。<span class="lv lvA">A</span><sup><a href="#fn1">1</a></sup></div></li>
-    <li class="fut"><div class="d">2035～2040</div><div class="e">後續三道部署期限：2035-11-25 達 10%、2038-11-25 達 50%、2040-11-25 完成其餘部署。<span class="lv lvA">A</span><sup><a href="#fn1">1</a></sup></div></li>
-  </ol>
-</section>
-
-<section id="s4">
-  <h2 class="sec">各方說法：三份駁回請願全遭太空局否決，軌道擁擠、環評與天文觀測各有回應</h2>
-  <p class="take">3/6 截止前，競爭對手 Kuiper（亞馬遜 Leo）、Viasat 與美國天文學會（AAS）各提一份駁回請願，核准文件已將三份全部駁回。太空局把無線電干擾與 600 公里以下碎片留在審查核心，其餘多歸為「現行規則未設上限」或「不在 FCC 權限內」。<sup><a href="#fn1">1</a></sup></p>
-
-  <div class="rul" role="region" aria-label="各方爭點與太空局裁決總覽：共 7 項爭點，Ka 頻段干擾與管理能力請願駁回；豁免部署里程碑由 SpaceX 自行撤回；600 公里以上處置豁免延後；100 萬顆軌道擁擠與豁免過多不採納；NEPA 環境審查駁回；光學天文與紅外線廢熱不另加條件；散熱與商業可行性不在權限">
-    <div class="r"><div class="issue">Ka 頻段干擾與星座管理<small>Viasat 3/6 駁回請願</small></div><span class="chip bad">駁回請願</span><div class="why">以無保護、不得干擾與半年報控管；管理能力質疑缺乏具體證據。<sup><a href="#fn1">1</a></sup></div></div>
-    <div class="r"><div class="issue">豁免部署里程碑<small>Kuiper 3/6 駁回請願反對</small></div><span class="chip out">已撤回</span><div class="why">SpaceX 10/19 自行撤回完全豁免，改適用 FCC 7 月新通過的里程碑規則。<sup><a href="#fn1">1</a></sup></div></div>
-    <div class="r"><div class="issue">600 公里以上處置豁免<small>SpaceX 請求；Kuiper、Viasat 質疑碎片</small></div><span class="chip mid">延後</span><div class="why">佐證資料不足，部署 600 公里以上或非大氣層再入衛星前須另提修改申請。<sup><a href="#fn1">1</a><a href="#fn6">6</a></sup></div></div>
-    <div class="r"><div class="issue">100 萬顆擁擠與豁免過多<small>Secure World Foundation 等意見</small></div><span class="chip bad">不採納</span><div class="why">現行規則未設衛星或豁免數量上限，太空局拒絕在個案中發明新規則。<sup><a href="#fn1">1</a></sup></div></div>
-    <div class="r"><div class="issue">NEPA 環境審查與發射<small>AAS、Dark Sky 等主張</small></div><span class="chip bad">駁回</span><div class="why">依 10/1 新 NEPA 命令，太空營運屬域外活動不觸發 FCC 環評；火箭發射歸 FAA 主管。<sup><a href="#fn1">1</a></sup></div></div>
-    <div class="r"><div class="issue">光學天文與紅外線廢熱<small>美國天文學會 3/6 駁回請願</small></div><span class="chip out">不另加條件</span><div class="why">請願駁回；光學天文認定與 NSF 協調已足夠，紅外線廢熱屬非頻譜影響、不在審查範圍。<sup><a href="#fn1">1</a></sup></div></div>
-    <div class="r"><div class="issue">散熱與商業可行性<small>公眾意見質疑</small></div><span class="chip out">不在權限</span><div class="why">太空局拒絕以政府判斷取代民間企業的商業決定。<sup><a href="#fn1">1</a></sup></div></div>
-  </div>
-  <p class="note">本表依核准文件（DA 26-1273）彙整太空局對各項爭點的處置結果；各方完整主張與原文見下方卡片。<sup><a href="#fn1">1</a><a href="#fn6">6</a></sup></p>
-
-  <div class="cl">
-    <div class="card cc">
-      <div class="top"><span class="lv lvU">單方說法</span><span class="lv lvA">見 5/29 補充信</span></div>
-      <p><b>SpaceX（申請人）：</b>Ka 頻段只是「冷備援」，只在光學星間鏈路故障時啟用，因此同一時間透過無線電發射的衛星標稱數量是零。另在紀錄中承諾採受控離軌、瞄準海洋再入，且設計使衛星再入時完全燒毀。<sup><a href="#fn1">1</a><a href="#fn6">6</a></sup></p>
-      <details class="oq">
-        <summary>原文：SpaceX 2026-05-29 補充信，第 1 頁</summary>
-        <q>Because SpaceX will only transmit in the Ka-band to address an issue with its optical intersatellite links, the nominal number of space stations transmitting via radiofrequency at any one time is zero.</q>
-      </details>
-      <p class="chk">核對：太空局採信不會 100 萬顆同時以 Ka 頻段發射，但仍規定半年報必須申報「實際以 Ka 頻段與地面站通訊的衛星數」。<sup><a href="#fn1">1</a></sup> 馬斯克 11/25 在 X 回覆主席貼文僅寫「Much appreciated」（CNBC 報導）。<span class="lv lvC">C</span><sup><a href="#fn7">7</a></sup></p>
-    </div>
-
-    <div class="card cc">
-      <div class="top"><span class="lv lvA">A 官方聲明</span></div>
-      <p><b>FCC 主席 Brendan Carr：</b>在 11/25 新聞稿聲明稱，這是美國史上首度核准部署 100 萬個軌道運算模組，支援美國在「超級智慧」時代的領先，SpaceX 與其他競爭者「正順應這個時刻」（<q>are meeting the moment</q>）。<sup><a href="#fn4">4</a></sup> CNBC 另報導他在 X 稱 Starmind 與競爭者將以太陽能擴大美國 AI 領先。<span class="lv lvC">C</span><sup><a href="#fn7">7</a></sup></p>
-      <p class="chk">核對：14 頁核准文件本體未提「超級智慧」或「太陽能」，且性質為「部分核准、部分延後」，新聞稿說法比核准文件樂觀簡化。<sup><a href="#fn1">1</a><a href="#fn4">4</a></sup></p>
-    </div>
-
-    <div class="card cc">
-      <div class="top"><span class="lv lvA">A 載於核准文件</span></div>
-      <p><b>Kuiper（亞馬遜 Leo）與 Viasat（3/6 駁回請願）：</b>Viasat 擔憂 100 萬顆衛星造成 Ka 頻段累積干擾，並質疑 SpaceX 能否同時管理新舊星座；兩家皆提出軌道碎片、碰撞與處置失敗風險；Kuiper 另反對豁免部署里程碑，指這會干擾其他業者規劃未來任務。<sup><a href="#fn1">1</a></sup></p>
-      <p class="chk">太空局回應：兩份請願全部駁回。干擾風險以「無保護、不得干擾」與半年報控管；里程碑因 SpaceX 10/19 改採新制而使反對論點失其依據；對管理能力的質疑則認為缺乏具體證據。<sup><a href="#fn1">1</a></sup></p>
-    </div>
-
-    <div class="card cc">
-      <div class="top"><span class="lv lvA">請願載於核准文件</span><span class="lv lvC">C 事後回應僅媒體轉述</span></div>
-      <p><b>美國天文學會（AAS，3/6 駁回請願）：</b>主張須做環境審查、憂心衝擊光學與無線電天文，並指大量衛星廢熱形成的「熱特徵」（<q>thermal signature</q>）恐拉高天空紅外線背景、威脅科學觀測。11/25 核准後，AAS 聲明對決定「失望且沮喪」，指此星座與合作善意背道而馳並擔憂缺乏正式協調要求——此段為 Spaceflight Now 與 GeekWire 轉述同一份聲明，本文未查得 AAS 原始聲明頁，故標 C 級。<sup><a href="#fn1">1</a><a href="#fn8">8</a><a href="#fn9">9</a></sup></p>
-      <p class="chk">太空局回應：請願駁回；光學天文認定 SpaceX 承諾與美國國家科學基金會（NSF）協調已足夠，不另加條件；紅外線廢熱屬「非頻譜相關影響」，不在無線電作業審查範圍內。<sup><a href="#fn1">1</a></sup></p>
-    </div>
-
-    <div class="card cc">
-      <div class="top"><span class="lv lvA">A 載於核准文件</span></div>
-      <p><b>軌道擁擠與豁免過多的質疑：</b>多位公眾與組織（含 Secure World Foundation、Dark Sky International）質疑 100 萬顆衛星將導致低軌擁擠，並稱疊加多項豁免等於移除對未驗證技術的監管護欄；另有意見質疑軌道資料中心的散熱與商業可行性。<sup><a href="#fn1">1</a></sup></p>
-      <details class="oq">
-        <summary>原文：核准文件（DA 26-1273）第 11 頁，註腳 29（回應軌道擁擠）</summary>
-        <q>In addition, comments also express concern about orbital congestion posed by one million ODCs, … but the Commission’s rules do not place limits on the number of space stations that can be authorized with similar orbital parameters and the Space Bureau declines to invent a de facto rule in this adjudicatory licensing proceeding.</q>
-      </details>
-      <p class="chk">太空局回應：現行規則未設衛星數量上限，不在個案裁決中「發明」事實上的新規則；規則也未限制申請案的豁免數量；商業可行性則拒絕以政府判斷取代民間企業。<sup><a href="#fn1">1</a></sup></p>
-    </div>
-
-    <div class="card cc">
-      <div class="top"><span class="lv lvA">A 官方原文</span></div>
-      <p><b>環境審查（NEPA）爭議：</b>AAS 與 Dark Sky 等主張 FCC 應依《國家環境政策法》（NEPA）審查頻繁發射廢氣與衛星再入燒毀對大氣的影響。<sup><a href="#fn1">1</a></sup></p>
-      <details class="oq">
-        <summary>原文：核准文件（DA 26-1273）第 12 頁，第 14 段（駁回環評主張）</summary>
-        <q>Consistent with the NEPA Order, we dismiss arguments on the record that the Commission must conduct an environmental review of the proposed ODC system pursuant to its NEPA obligations.</q>
-      </details>
-      <p class="chk">太空局回應：依 FCC 2026-10-01 新 NEPA 命令，太空營運屬美國境外「域外活動」，不觸發 FCC 環評義務；火箭發射環境影響歸 FAA 主管，衛星再入燒毀的大氣影響則被認定仍屬推測、缺乏紀錄支持。<sup><a href="#fn1">1</a></sup></p>
-    </div>
-  </div>
-</section>
-
-<section id="s5">
-  <h2 class="sec">對台灣的影響：官方文件未提台灣或供應商，實際部署還有長時程與未過關卡</h2>
-  <p class="take">台灣媒體 11/26 多以「美批准 SpaceX 部署 100 萬顆衛星」為題，並將消息與個別公司、股價表現連結；但回頭核對本次六份官方文件，內文沒有提到台灣、供應商或任何採購名單，本文也不討論個股與股價。<sup><a href="#fn1">1</a></sup></p>
-
-  <div class="g3">
-    <div class="card gc g232">
-      <h3>官方文件沒有提到供應商</h3>
-      <p class="sub">未涉製造與採購細節</p>
-      <ul>
-        <li>核准文件（DA 26-1273）規範的是 SpaceX 在美國管轄下的 TT&amp;C 無線電頻譜權限與碎片減緩條件，全文沒有出現台灣，也沒有記載任何衛星製造商、零組件供應商、採購金額或資本支出計畫。<sup><a href="#fn1">1</a></sup></li>
-      </ul>
-    </div>
-
-    <div class="card gc gno">
-      <h3>長時程與尚未通過的關卡</h3>
-      <p class="sub">文件載明的現實限制</p>
-      <ul>
-        <li>100 萬顆只是上限，四道部署期限拉長到 <b>2033～2040 年</b>（首顆入軌期限是 2033-11-25）。<sup><a href="#fn1">1</a></sup></li>
-        <li>高度 <b>600 公里以上</b>衛星的除役處置豁免被延後、部署前須另提修改申請；連回關口地面站須另取授權；18.8–19.3 GHz 須先完成聯邦機構協調。<sup><a href="#fn1">1</a></sup></li>
-      </ul>
-    </div>
-
-    <div class="card gc g232">
-      <h3>本地報導與本文的界線</h3>
-      <p class="sub">資訊整理，不涉個股</p>
-      <ul>
-        <li>台灣媒體 11/26 多以「美批准 100 萬顆衛星」為題並延伸談論個別公司與股價；相關內容均不在 FCC 官方文件中，本文只核對官方文件看得到的事，不列公司名單，也不討論個股與股價。</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section id="s6">
-  <h2 class="sec">接下來看什麼：30 天內看 SpaceX 是否接受條件，中長期看 600 公里以上修改案與半年報</h2>
-  <p class="take">這份授權已經生效，但真正決定 Starmind 能不能從紙上 100 萬顆走向實際部署的，是下面七個時間點與文件。<sup><a href="#fn1">1</a></sup></p>
-
-  <div class="nx">
-    <div class="nr"><div class="d">約 2026-12-25</div><div class="t">美東時間。看 FCC 國際通訊申報系統（ICFS，案號 SAT-LOA-20260108-00016）。發布起 30 天內 SpaceX 可拒絕這份附條件授權；若未遞件拒絕即視為正式接受，若拒絕則本案授權生變。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a></sup></div></div>
-    <div class="nr"><div class="d">每年 1/1、7/1</div><div class="t">看 SpaceX 依條件第 6 項提交至 ICFS 的半年報。報告會揭露累計已部署衛星數、軌道參數、再入大氣層數、接近事件與閃避次數，以及動用 Ka 頻段的衛星數；數字若長期掛零或異常攀升，都是檢驗部署進度與干擾風險的直接依據。<sup><a href="#fn1">1</a></sup></div></div>
-    <div class="nr"><div class="d">2033-11-25</div><div class="t">看 ICFS 的首顆衛星入軌合規證明（須於運作後 5 個工作日內申報，15 年執照從該日美東時間凌晨 3 點起算）。若 2033 年未能有至少 1 顆入軌運作，或後續 2035（10%）、2038（50%）、2040（全部）任一期限未達標，授權將直接失效。<sup><a href="#fn1">1</a></sup></div></div>
-    <div class="nr"><div class="d u">日期未定</div><div class="t">看 SpaceX 針對 <b>600 公里以上衛星</b>提交的修改申請（application for modification）與 FCC 裁定。在此案核准前，SpaceX 不能部署任何 600 公里以上或非採大氣層再入處置的 Starmind 衛星。<sup><a href="#fn1">1</a></sup></div></div>
-    <div class="nr"><div class="d u">日期未定</div><div class="t">看 SpaceX 的<b>關口地面站授權申請</b>，以及 18.8–19.3 GHz 完成聯邦機構協調後的 30 日內 ICFS 通報（抄送 NTIA）。這兩項未到位前，備援 Ka 頻段無法實際啟用。<sup><a href="#fn1">1</a></sup></div></div>
-    <div class="nr"><div class="d u">日期未定</div><div class="t">看 FCC 兩項關聯案：一是「非常規太空業務頻譜規則制定案」（FCC 26-13，討論 FSS 頻段能否常態做單獨 TT&amp;C）；二是新聞稿提到 FCC 正續審的其他軌道資料中心申請（如主席 3/26 聲明點名的 Starcloud、Blue Origin 計畫）。<sup><a href="#fn1">1</a><a href="#fn3">3</a><a href="#fn4">4</a></sup></div></div>
-    <div class="nr"><div class="d u">日期未定</div><div class="t">看 Kuiper（亞馬遜 Leo）、Viasat、AAS 等反對者是否對這份太空局決定提出覆議或委員會審查，以及 FAA 對相關火箭發射所做的許可與環評審查。<sup><a href="#fn1">1</a></sup></div></div>
-  </div>
-
-  <div class="miss">
-    <h3>這篇沒涵蓋的</h3>
-    <ul>
-      <li>台灣個股、供應鏈名單、股價與大盤走勢（官方文件未提及，本文不討論）</li>
-      <li>Starmind 衛星的量產重量、算力、散熱細節、建置成本、發射次數、SpaceX 營收與預計首發時間（核准文件未記載）</li>
-      <li>Kuiper（亞馬遜 Leo）、Viasat、美國天文學會 3/6 駁回請願書全文，以及美國天文學會 11/25 事後聲明原始網頁（本文僅引用核准文件內記載的反對要點，與兩家媒體轉述的同一份事後聲明）</li>
-      <li>Starcloud（88,000 顆）與 Blue Origin（51,000 顆）兩項軌道資料中心計畫的個別申請書全文與審查進度</li>
-    </ul>
-  </div>
-</section>
-
-<section id="sources">
-  <h2 class="sec">來源與核對</h2>
-  <p class="trial"><b>這篇怎麼寫的：</b>重要事實與條件均回到 FCC 太空局 14 頁核准文件、受理公告、主席聲明、新聞稿、第二代 Starlink 核准文件與 SpaceX 補充信等六份原始文件核對，文中引用的每一段英文原文均逐字比對過；媒體報導僅用於標題對照與官方文件未載之外部統計或轉述，並標明來源等級。本文不討論個別股票與股價。</p>
-
-  <div class="card srcbar" role="img" aria-label="註腳 10 則：A 官方原文 5 則（50%）、當事人單方說法 1 則（10%）、C 單一媒體 4 則（40%）">
-    <div class="track">
-      <i class="a" style="width:50%">官方原文 5</i><i class="u" style="width:10%">1</i><i class="c" style="width:40%">媒體 4</i>
-    </div>
-    <div class="keyl">
-      <span><i style="background:var(--ok)"></i>A 當事機關原文：5 則（50%）</span>
-      <span><i style="background:var(--tw)"></i>當事人單方說法：1 則（10%）</span>
-      <span><i style="background:var(--mid)"></i>C 單一媒體：4 則（40%）</span>
-    </div>
-  </div>
-  <p class="note">各段寬度依文末 10 則註腳的等級佔比計算：A 級 5 則（50%）、單方說法 1 則（10%）、C 級 4 則（40%），無 B 級來源。<span class="rj">研究者推算</span></p>
-
-  <div class="stats">
-    <div class="stat"><b>20／20</b><span>文中引用的官方原文，逐字核對過</span></div>
-    <div class="stat"><b>6 份</b><span>官方與當事人原始文件（A／單方說法）</span></div>
-    <div class="stat"><b>4 則</b><span>媒體來源（標題對照與外部轉述，標 C）</span></div>
-    <div class="stat"><b>0 次</b><span>未另以搜尋摘要作為事實來源</span></div>
-  </div>
-
-  <div class="card fn">
-    <ol>
-      <li id="fn1"><span class="lv lvA">A</span>FCC 太空局，《Memorandum Opinion and Order and Authorization》（文號 DA 26-1273，案號 ICFS File No. SAT-LOA-20260108-00016，呼號 S00798，14 頁），2026-11-25 通過並發布，<a href="https://docs.fcc.gov/public/attachments/DA-26-1273A1.pdf">docs.fcc.gov/…/DA-26-1273A1.pdf</a>。</li>
-      <li id="fn2"><span class="lv lvA">A</span>FCC 太空局受理公告，《Space Bureau Accepts for Filing SpaceX’s Application for Orbital Data Centers》（文號 DA 26-113，2 頁），2026-02-04 發布，<a href="https://docs.fcc.gov/public/attachments/DA-26-113A1.pdf">docs.fcc.gov/…/DA-26-113A1.pdf</a>。</li>
-      <li id="fn3"><span class="lv lvA">A</span>FCC 主席 Brendan Carr 聲明，《Statement of Chairman Brendan Carr, Re: Spectrum Abundance for Weird Space Stuff, Notice of Proposed Rulemaking》（FCC 26-13，SB Docket No. 26-54，1 頁），2026-03-26，<a href="https://docs.fcc.gov/public/attachments/DOC-420134A2.pdf">docs.fcc.gov/…/DOC-420134A2.pdf</a>。提及 Starcloud（88,000）與 Blue Origin（51,000）計畫。</li>
-      <li id="fn4"><span class="lv lvA">A</span>FCC 新聞稿，《FCC Authorizes 1 Million Satellites for Data Centers in Space》（DOC-427572A1，含主席 Brendan Carr 聲明），2026-11-25，<a href="https://docs.fcc.gov/public/attachments/DOC-427572A1.txt">docs.fcc.gov/…/DOC-427572A1.txt</a>。</li>
-      <li id="fn5"><span class="lv lvA">A</span>FCC 太空局，SpaceX 第二代 Starlink 升級核准文件（文號 DA 26-36，34 頁），2026-01-09 通過並發布，<a href="https://docs.fcc.gov/public/attachments/DA-26-36A1.pdf">docs.fcc.gov/…/DA-26-36A1.pdf</a>。核准第二批 7,500 顆，累計已核准 15,000 顆。</li>
-      <li id="fn6"><span class="lv lvU">單方說法</span>SpaceX 致 FCC 秘書長補充信（案號 ICFS File No. SAT-LOA-20260108-00016，7 頁），2026-05-29 遞交，<a href="https://api-prod.fcc.gov/icfs-attachment/exp/api/v1/52755717cf894b1068ecb8a42f851ce9">api-prod.fcc.gov/icfs-attachment/…</a>。含 6 組高度上限 1,002 公里軌道表、Ka 頻段冷備援說明與 600 公里以上處置豁免請求。</li>
-      <li id="fn7"><span class="lv lvC">C</span>CNBC，〈SpaceX wins FCC approval to deploy 1 million orbital data center satellites〉，2026-11-25（美東），<a href="https://www.cnbc.com/2026/11/25/spacex-fcc-satellite-approval.html">cnbc.com</a>。標題對照，並引述主席 Carr 在 X 的貼文與馬斯克回覆。</li>
-      <li id="fn8"><span class="lv lvC">C</span>Spaceflight Now，〈FCC green lights SpaceX’s plan to launch 1 million ‘Starmind’ data center satellites〉，2026-11-26，<a href="https://spaceflightnow.com/2026/11/26/fcc-green-lights-spacexs-plan-to-launch-1-million-starmind-data-center-satellites/">spaceflightnow.com</a>。標題對照、引述軌道追蹤者 Jonathan McDowell 統計目前在軌 Starlink 近 11,200 顆，並轉述美國天文學會（AAS）事後聲明。</li>
-      <li id="fn9"><span class="lv lvC">C</span>GeekWire，〈FCC clears SpaceX to put up to a million satellites in orbit for Starmind data center network〉，2026-11-25／26，<a href="https://www.geekwire.com/2026/fcc-clears-spacex-million-satellites-starmind-data-center/">geekwire.com</a>。與 [8] 轉述同一份美國天文學會事後聲明，不重複計為獨立來源。</li>
-      <li id="fn10"><span class="lv lvC">C</span>Via Satellite，〈FCC Approves SpaceX’s 1-Million Satellite Orbital Data Center Constellation〉，2026-11-25，<a href="https://www.satellitetoday.com/connectivity/2026/11/25/fcc-approves-spacexs-1-million-satellite-orbital-data-center-constellation/">satellitetoday.com</a>。產業媒體標題對照。</li>
-    </ol>
-  </div>
-  <p class="foot">本文官方文件內容均以 FCC 與當事人原始公開文本為準；媒體報導僅做標題對照與短述並附連結。這頁是資訊整理，不是投資建議。</p>
-</section>
-
+<div class="urow"><div class="nm">Starcloud<small>88,000 顆⁠｜<wbr/>約 17.6 格⁠｜<wbr/>僅<wbr/>為計畫，<wbr/><span class="nb">未核准</span></small></div><div class="cells plan" data-n="17.6"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="half"></i></div></div>
+<div class="urow"><div class="nm">Blue Origin<small>51,000 顆⁠｜<wbr/>約 10.2 格⁠｜<wbr/>僅<wbr/>為計畫，<wbr/><span class="nb">未核准</span></small></div><div class="cells plan" data-n="10.2"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="urow"><div class="nm">Gen2 Starlink<small>15,000 顆⁠｜<wbr/>3 格⁠｜<wbr/>1/9 已核准<wbr/><span class="nb">總數</span></small></div><div class="cells" data-n="3"><i></i><i></i><i></i></div></div>
+<div class="urow"><div class="nm">Starlink 在軌<small>近 11,200 顆⁠｜<wbr/>約 2.24 格⁠｜<wbr/>軌道<wbr/>追蹤者<wbr/>統計<wbr/>（C）</small></div><div class="cells real" data-n="2.24"><i></i><i></i></div></div>
+<div class="keyl">
+<span><i style="background:var(--b-net)"></i>深藍：官方已核准上限（Starmind 為本次部分核准上限、限備援 TT&amp;C；Gen2 Starlink 為 SpaceX 既有 1/9 核准總數）</span>
+<span><i style="background:var(--b-add);color:var(--ink)"></i>淺藍：FCC 主席 3/26 聲明提及的計畫（僅為計畫，非核准數）</span>
+<span><i style="background:var(--b-oth);color:var(--ink)"></i>灰：SpaceX 既有 Starlink 目前在軌實際數（軌道追蹤者統計，C）</span>
 </div>
+</div></div><div class="ff"><div class="fnote"><p>一格代表 5,000 顆，格數＝衛星數÷5,000（Starmind 200 格、Starcloud 約 17.6 格、Blue Origin 約 10.2 格、Gen2 Starlink 3 格、Starlink 在軌約 2.24 格），滿半格畫半格，不足半<span class="nb">格不畫。<span class="rj">研究者推算</span></span> 三種數字性質不同（官方核准上限、未核准計畫、實際在軌數），放在一起只為<span class="nb">了看量級。<sup><a href="#fn1">1</a><a href="#fn3">3</a><a href="#fn5">5</a><a href="#fn8">8</a></sup></span></p><p>口徑提醒：Starcloud（88,000）與 Blue Origin（51,000）出自 FCC 主席 Brendan Carr 2026-⁠03-⁠26 聲明，原文皆稱「計畫」（<q>Starcloud followed with a plan for 88,000 orbital data centers.</q>），不是已<span class="nb">核准數字。<sup><a href="#fn3">3</a></sup></span> Gen2 Starlink 15,000 顆是 FCC 2026-⁠01-⁠09 核准第二批 7,500 顆後的累計<span class="nb">核准上限。<sup><a href="#fn5">5</a></sup></span> 「近 11,200 顆」是天文學家兼軌道追蹤者 Jonathan McDowell 的在軌統計，由 Spaceflight Now 引述（非 FCC 官方數字，且「在軌數」與「核准上限」不可混<span class="nb">為一談）。<span class="lv lvC">C</span><sup><a href="#fn8">8</a></sup></span></p></div></div></figure><figure class="fig w"><figcaption><h3 class="ft">四道<wbr>部署<wbr>期限<wbr>與 15 年<wbr>執照<wbr>起算點</h3></figcaption><div class="plot2"><div aria-label="四道部署期限階梯圖與時間尺：2033-11-25 前至少 1 顆入軌；2035-11-25 前達 10%（換算 10 萬顆）；2038-11-25 前達 50%（換算 50 萬顆）；2040-11-25 前達 100%（100 萬顆）。2026-11-25 核准後至第一道期限相隔 7 年，之後依序間隔 2 年、3 年、2 年" class="card ms" role="img">
+<div class="bars">
+<div><b>1 顆</b><i style="height:0%"></i></div>
+<div><b>10%</b><i style="height:10%"></i></div>
+<div><b>50%</b><i style="height:50%"></i></div>
+<div><b>100%</b><i style="height:100%"></i></div>
+</div>
+<div class="lab">
+<div>2033-<wbr/>11-⁠25<small>至少 1 顆<wbr/><span class="nb">入軌</span></small></div><div>2035-<wbr/>11-⁠25<small>換算 <span class="nb">10 萬顆</span></small></div><div>2038-<wbr/>11-⁠25<small>換算 <span class="nb">50 萬顆</span></small></div><div>2040-<wbr/>11-⁠25<small>全部 <span class="nb">100 萬顆</span></small></div>
+</div>
+<div aria-hidden="true" class="ruler">
+<span class="wait" style="flex:7">核准後 7 年<wbr/>沒有<wbr/>硬性<wbr/>期限</span><span class="s" style="flex:2">2 年</span><span class="s" style="flex:3">3 年</span><span class="s" style="flex:2">2 年</span>
+</div>
+</div></div><div class="ff"><div class="fnote"><p>柱高照各道門檻佔核准上限比例計算：1 顆約 0.0001%（以最低細條顯示）、10%（換算 10 萬顆）、50%（換算 50 萬顆）、100%（100 萬顆）；時間尺依 2026-⁠11-⁠25 核准日起算間隔年數比例繪製（7 年、2 年、3 年、2 年，共 <span class="nb">14 年）。<span class="rj">研究者推算</span></span> 任一道未達標，授<span class="nb">權即失效。<sup><a href="#fn1">1</a></sup></span></p></div></div></figure><div class="tbl-wrap w">
+<table class="ctbl">
+<thead>
+<tr>
+<th>里程碑</th>
+<th>期限</th>
+<th>核准文件要求</th>
+<th>以 100 萬顆上限換算</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div><b>第一道</b></div></td>
+<td data-l="期限"><div>2033-⁠11-⁠25 前</div></td>
+<td data-l="核准​文件​要求"><div>至少 1 顆核准衛星入軌<span class="nb">並合規運作<sup><a href="#fn1">1</a></sup></span></div></td>
+<td data-l="以 100 萬顆​上限​換算"><div>至少 1 顆（0.0001%）<span class="rj">研究者推算</span></div></td>
+</tr>
+<tr>
+<td><div><b>第二道</b></div></td>
+<td data-l="期限"><div>2035-⁠11-⁠25 前</div></td>
+<td data-l="核准​文件​要求"><div>部署核准最大數量的 <span class="nb">10% 並運作<sup><a href="#fn1">1</a></sup></span></div></td>
+<td data-l="以 100 萬顆​上限​換算"><div><span class="nb">100,000 顆 <span class="rj">研究者推算</span></span></div></td>
+</tr>
+<tr>
+<td><div><b>第三道</b></div></td>
+<td data-l="期限"><div>2038-⁠11-⁠25 前</div></td>
+<td data-l="核准​文件​要求"><div>部署核准最大數量的 <span class="nb">50% 並運作<sup><a href="#fn1">1</a></sup></span></div></td>
+<td data-l="以 100 萬顆​上限​換算"><div><span class="nb">500,000 顆 <span class="rj">研究者推算</span></span></div></td>
+</tr>
+<tr>
+<td><div><b>第四道</b></div></td>
+<td data-l="期限"><div>2040-⁠11-⁠25 前</div></td>
+<td data-l="核准​文件​要求"><div>剩餘衛星全數發射、<span class="nb">就位並運作<sup><a href="#fn1">1</a></sup></span></div></td>
+<td data-l="以 100 萬顆​上限​換算"><div><span class="nb">1,000,000 顆 <span class="rj">研究者推算</span></span></div></td>
+</tr>
+</tbody>
+</table>
+</div><p class="note">條件第 10 項明定，上述任一道里程碑未達標，授權即失效（<q>null and void</q>）。條件第 11 項另規定，15 年執照期從 SpaceX 向 FCC 證明第一顆 Starmind 衛星已成功入軌且完全合規運作當天美東時間凌晨 3 點起算（SpaceX 須於運作後 5 個工作日內提交證明），不是從 2026-⁠11-⁠25 核<span class="nb">准日起算。<sup><a href="#fn1">1</a></sup></span></p><div class="oqs"><details class="oq"><summary><span><b>原文</b>核准<wbr>文件<wbr>（DA 26-⁠1273）<wbr>第 5 頁，<wbr>條件<wbr>第 11 項<wbr>（15 年<wbr>執照<wbr>起算）</span></summary><q>The license term is 15 years and will begin at 3 a.m. EST on the date SpaceX certifies to the Commission that the first Starmind satellite has been successfully placed into orbit and its operations fully conform to the terms and conditions of this authorization.</q></details></div><h3 class="subh"><span class="ph">時間線：</span><span class="ph">從 1 月<wbr>遞<wbr>件<wbr>到 2040 年<wbr>部署<wbr>期限</span></h3><ol class="tl w">
+<li class="us"><div class="d">2026-⁠01-⁠09</div><div class="e">FCC 太空局核准第二批 7,500 顆 Gen2 Starlink（DA 26-⁠36），累計已核准數達 <span class="nb">15,000 顆。<span class="lv lvA">A</span><sup><a href="#fn5">5</a></sup></span></div></li>
+<li class="us"><div class="d">2026-⁠01-⁠30</div><div class="e">SpaceX 遞件申請 Starmind 軌道資料中心星座（最多 100 萬顆、高度 <span class="nb">500⁠～⁠2,000 公里）。<span class="lv lvA">A</span><sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></span></div></li>
+<li class="us"><div class="d">2026-⁠02-⁠04</div><div class="e">太空局發布受理公告（DA 26-⁠113）徵求意見；公告載明下行頻段為 18.3–19.3 GHz。<span class="nb"><span class="lv lvA">A</span><sup><a href="#fn2">2</a></sup></span></div></li>
+<li class="us"><div class="d">2026-⁠03-⁠06</div><div class="e">意見與請願截止；Kuiper（亞馬遜 Leo）、Viasat、美國天文學會（AAS）同日提交駁<span class="nb">回請願。<span class="lv lvA">A</span><sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></span></div></li>
+<li class="us"><div class="d">2026-⁠03-⁠16</div><div class="e">SpaceX 提交綜合反駁意見回覆請願與公<span class="nb">眾意見。<span class="lv lvA">A</span><sup><a href="#fn1">1</a></sup></span></div></li>
+<li class="us"><div class="d">2026-⁠03-⁠26</div><div class="e">FCC 主席 Brendan Carr 就非常規太空業務頻譜提案（FCC 26-⁠13）發聲明，點名 SpaceX（100 萬）、Starcloud（88,000）、Blue Origin（51,000）<span class="nb">的計畫。<span class="lv lvA">A</span><sup><a href="#fn3">3</a></sup></span></div></li>
+<li class="us"><div class="d">2026-⁠05-⁠29</div><div class="e">SpaceX 回覆 FCC 補件：列出 6 組高度上限 1,002 公里的軌道表，說明 Ka 頻段為冷備援，並請求 600 公里以上處<span class="nb">置豁免。<span class="lv lvU">單方說法</span><sup><a href="#fn6">6</a></sup></span></div></li>
+<li class="us"><div class="d">2026-⁠07⁠～<wbr>⁠10</div><div class="e">FCC 07-⁠23 通過新部署里程碑規則、10-⁠01 通過新 NEPA 環評令；SpaceX 於 10-⁠19 撤回完全豁免里程碑請求，改申請適<span class="nb">用新制。<span class="lv lvA">A</span><sup><a href="#fn1">1</a></sup></span></div></li>
+<li class="big"><div class="d">2026-⁠11-⁠25<small>美<span class="nb">東時間</span></small></div><div class="e"><b>太空局發布 DA 26-⁠1273「部分核准、部分延後」並即生效</b>，駁回三份反對請願；FCC 同日發新聞稿稱首度核准 100 萬個軌道運<span class="nb">算模組。<span class="lv lvA">A</span><sup><a href="#fn1">1</a><a href="#fn4">4</a></sup></span></div></li>
+<li class="tw"><div class="d">2026-⁠11-⁠26<small>台<span class="nb">灣時間</span></small></div><div class="e">台灣媒體多以「美批准 SpaceX 部署 100 萬顆衛星」報導（詳見上<span class="nb">節對照）。</span></div></li>
+<li class="fut"><div class="d">約 2026-⁠12-⁠25<small>美<span class="nb">東時間</span></small></div><div class="e">發布起 30 天屆滿，SpaceX 拒絕附條件授權的期限；逾期不回應即視為正<span class="nb">式接受。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a></sup></span></div></li>
+<li class="fut"><div class="d">每年 1/1、7/1</div><div class="e">SpaceX 須提交半年報，揭露接近事件、再入數、累計部署數與 Ka 頻段<span class="nb">使用數。<span class="lv lvA">A</span><sup><a href="#fn1">1</a></sup></span></div></li>
+<li class="fut"><div class="d">2033-⁠11-⁠25</div><div class="e">第一道部署期限：至少 1 顆核准衛星入軌<span class="nb">並運作。<span class="lv lvA">A</span><sup><a href="#fn1">1</a></sup></span></div></li>
+<li class="fut"><div class="d">2035⁠～<wbr>⁠2040</div><div class="e">後續三道部署期限：2035-⁠11-⁠25 達 10%、2038-⁠11-⁠25 達 50%、2040-⁠11-⁠25 完成其<span class="nb">餘部署。<span class="lv lvA">A</span><sup><a href="#fn1">1</a></sup></span></div></li>
+</ol></div></section><section id="s4" class="tA"><div class="g"><h2 class="sec"><span class="k"><i>4</i>各方說法</span><span class="c"><span class="ph">三份<wbr>駁回<wbr>請願<wbr>全<wbr>遭<wbr>太空<wbr>局<wbr>否決，</span><span class="ph">軌道<wbr>擁擠、<wbr>環評<wbr>與天文<wbr>觀測<wbr>各有<wbr>回應</span></span></h2><p class="take">3/6 截止前，競爭對手 Kuiper（亞馬遜 Leo）、Viasat 與美國天文學會（AAS）各提一份駁回請願，核准文件已將三份全部駁回。太空局把無線電干擾與 600 公里以下碎片留在審查核心，其餘多歸為「現行規則未設上限」或「不在 FCC <span class="nb">權限內」。<sup><a href="#fn1">1</a></sup></span></p><div aria-label="各方爭點與太空局裁決總覽：共 7 項爭點，Ka 頻段干擾與管理能力請願駁回；豁免部署里程碑由 SpaceX 自行撤回；600 公里以上處置豁免延後；100 萬顆軌道擁擠與豁免過多不採納；NEPA 環境審查駁回；光學天文與紅外線廢熱不另加條件；散熱與商業可行性不在權限" class="rul w" role="region">
+<div class="r"><div class="issue">Ka 頻段<wbr/>干擾<wbr/>與星座<wbr/>管理<small>Viasat 3/6 駁<span class="nb">回請願</span></small></div><span class="chip bad"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="currentColor" r="8"></circle><path d="M5.6 5.6l5.8 5.8M11.4 5.6l-5.8 5.8" stroke="var(--paper)" stroke-width="1.8"></path></svg>駁回請願</span><div class="why">以無保護、不得干擾與半年報控管；管理能力質疑缺乏<span class="nb">具體證據。<sup><a href="#fn1">1</a></sup></span></div></div>
+<div class="r"><div class="issue">豁免<wbr/>部署<wbr/>里程碑<small>Kuiper 3/6 駁回請<span class="nb">願反對</span></small></div><span class="chip out"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="none" r="7.2" stroke="currentColor" stroke-width="1.6"></circle><path d="M5 8.5h7" stroke="currentColor" stroke-width="1.8"></path></svg>已撤回</span><div class="why">SpaceX 10/19 自行撤回完全豁免，改適用 FCC 7 月新通過的里<span class="nb">程碑規則。<sup><a href="#fn1">1</a></sup></span></div></div>
+<div class="r"><div class="issue">600 公里以上<wbr/>處置<wbr/>豁免<small>SpaceX 請求；Kuiper、Viasat 質<span class="nb">疑碎片</span></small></div><span class="chip mid"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="none" r="7.2" stroke="currentColor" stroke-width="1.6"></circle><path d="M8.5 1.3a7.2 7.2 0 0 1 0 14.4z" fill="currentColor"></path></svg>延後</span><div class="why">佐證資料不足，部署 600 公里以上或非大氣層再入衛星前須另提<span class="nb">修改申請。<sup><a href="#fn1">1</a><a href="#fn6">6</a></sup></span></div></div>
+<div class="r"><div class="issue">100 萬顆<wbr/>擁擠<wbr/>與豁免<wbr/>過多<small>Secure World Foundation <span class="nb">等意見</span></small></div><span class="chip bad"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="currentColor" r="8"></circle><path d="M5.6 5.6l5.8 5.8M11.4 5.6l-5.8 5.8" stroke="var(--paper)" stroke-width="1.8"></path></svg>不採納</span><div class="why">現行規則未設衛星或豁免數量上限，太空局拒絕在個案中發<span class="nb">明新規則。<sup><a href="#fn1">1</a></sup></span></div></div>
+<div class="r"><div class="issue">NEPA 環境<wbr/>審查<wbr/>與發射<small>AAS、Dark Sky <span class="nb">等主張</span></small></div><span class="chip bad"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="currentColor" r="8"></circle><path d="M5.6 5.6l5.8 5.8M11.4 5.6l-5.8 5.8" stroke="var(--paper)" stroke-width="1.8"></path></svg>駁回</span><div class="why">依 10/1 新 NEPA 命令，太空營運屬域外活動不觸發 FCC 環評；火箭發射歸 FAA <span class="nb">主管。<sup><a href="#fn1">1</a></sup></span></div></div>
+<div class="r"><div class="issue">光學<wbr/>天文<wbr/>與紅外線<wbr/>廢熱<small>美國天文學會 3/6 駁<span class="nb">回請願</span></small></div><span class="chip out"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="none" r="7.2" stroke="currentColor" stroke-width="1.6"></circle><path d="M5 8.5h7" stroke="currentColor" stroke-width="1.8"></path></svg>不另加條件</span><div class="why">請願駁回；光學天文認定與 NSF 協調已足夠，紅外線廢熱屬非頻譜影響、不在<span class="nb">審查範圍。<sup><a href="#fn1">1</a></sup></span></div></div>
+<div class="r"><div class="issue">散熱<wbr/>與商業<wbr/>可行性<small>公眾意<span class="nb">見質疑</span></small></div><span class="chip out"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="none" r="7.2" stroke="currentColor" stroke-width="1.6"></circle><path d="M5 8.5h7" stroke="currentColor" stroke-width="1.8"></path></svg>不在權限</span><div class="why">太空局拒絕以政府判斷取代民間企業的<span class="nb">商業決定。<sup><a href="#fn1">1</a></sup></span></div></div>
+</div><p class="note">本表依核准文件（DA 26-⁠1273）彙整太空局對各項爭點的處置結果；各方完整主張與原文見<span class="nb">下方卡片。<sup><a href="#fn1">1</a><a href="#fn6">6</a></sup></span></p><div class="cl w"><div class="cc"><div class="top"><span class="lv lvU">單方說法</span><span class="lv lvA">見 5/29 補充信</span></div><p class="who">SpaceX<wbr>（<span class="nb">申請人）</span></p><p class="say">Ka 頻段只是「冷備援」，只在光學星間鏈路故障時啟用，因此同一時間透過無線電發射的衛星標稱數量是零。另在紀錄中承諾採受控離軌、瞄準海洋再入，且設計使衛星再入時<span class="nb">完全燒毀。<sup><a href="#fn1">1</a><a href="#fn6">6</a></sup></span></p><details class="oq"><summary><span><b>原文</b>SpaceX 2026-⁠05-⁠29 補充信，<wbr>第 1 頁</span></summary><q>Because SpaceX will only transmit in the Ka-band to address an issue with its optical intersatellite links, the nominal number of space stations transmitting via radiofrequency at any one time is zero.</q></details><p class="chk"><b>核對</b>太空局採信不會 100 萬顆同時以 Ka 頻段發射，但仍規定半年報必須申報「實際以 Ka 頻段與地面站通訊的<span class="nb">衛星數」。<sup><a href="#fn1">1</a></sup></span> 馬斯克 11/25 在 X 回覆主席貼文僅寫「Much appreciated」（CNBC <span class="nb">報導）。<span class="lv lvC">C</span><sup><a href="#fn7">7</a></sup></span></p></div><div class="cc"><div class="top"><span class="lv lvA">A 官方聲明</span></div><p class="who">FCC 主席 Brendan Carr</p><p class="say">在 11/25 新聞稿聲明稱，這是美國史上首度核准部署 100 萬個軌道運算模組，支援美國在「超級智慧」時代的領先，SpaceX 與其他競爭者「正順應這個時刻」（<q>are meeting the moment</q><span class="nb">）。<sup><a href="#fn4">4</a></sup></span> CNBC 另報導他在 X 稱 Starmind 與競爭者將以太陽能擴大美國 AI <span class="nb">領先。<span class="lv lvC">C</span><sup><a href="#fn7">7</a></sup></span></p><p class="chk"><b>核對</b>14 頁核准文件本體未提「超級智慧」或「太陽能」，且性質為「部分核准、部分延後」，新聞稿說法比核准文件<span class="nb">樂觀簡化。<sup><a href="#fn1">1</a><a href="#fn4">4</a></sup></span></p></div><div class="cc"><div class="top"><span class="lv lvA">A 載於核准文件</span></div><p class="who">Kuiper<wbr>（亞馬遜 Leo）<wbr>與 Viasat<wbr>（3/6 駁回<wbr><span class="nb">請願）</span></p><p class="say">Viasat 擔憂 100 萬顆衛星造成 Ka 頻段累積干擾，並質疑 SpaceX 能否同時管理新舊星座；兩家皆提出軌道碎片、碰撞與處置失敗風險；Kuiper 另反對豁免部署里程碑，指這會干擾其他業者規劃<span class="nb">未來任務。<sup><a href="#fn1">1</a></sup></span></p><p class="chk">太空局回應：兩份請願全部駁回。干擾風險以「無保護、不得干擾」與半年報控管；里程碑因 SpaceX 10/19 改採新制而使反對論點失其依據；對管理能力的質疑則認為缺乏<span class="nb">具體證據。<sup><a href="#fn1">1</a></sup></span></p></div><div class="cc"><div class="top"><span class="lv lvA">請願載於核准文件</span><span class="lv lvC">C 事後回應僅媒體轉述</span></div><p class="who"><span class="ph">美國<wbr>天文學<wbr>會（AAS，</span><span class="ph">3/6 駁回<wbr>請願）</span></p><p class="say">主張須做環境審查、憂心衝擊光學與無線電天文，並指大量衛星廢熱形成的「熱特徵」（<q>thermal signature</q>）恐拉高天空紅外線背景、威脅科學觀測。11/25 核准後，AAS 聲明對決定「失望且沮喪」，指此星座與合作善意背道而馳並擔憂缺乏正式協調要求——此段為 Spaceflight Now 與 GeekWire 轉述同一份聲明，本文未查得 AAS 原始聲明頁，故標 C <span class="nb">級。<sup><a href="#fn1">1</a><a href="#fn8">8</a><a href="#fn9">9</a></sup></span></p><p class="chk">太空局回應：請願駁回；光學天文認定 SpaceX 承諾與美國國家科學基金會（NSF）協調已足夠，不另加條件；紅外線廢熱屬「非頻譜相關影響」，不在無線電作業審<span class="nb">查範圍內。<sup><a href="#fn1">1</a></sup></span></p></div><div class="cc"><div class="top"><span class="lv lvA">A 載於核准文件</span></div><p class="who">軌道<wbr>擁擠<wbr>與豁免<wbr>過多的<wbr><span class="nb">質疑</span></p><p class="say">多位公眾與組織（含 Secure World Foundation、Dark Sky International）質疑 100 萬顆衛星將導致低軌擁擠，並稱疊加多項豁免等於移除對未驗證技術的監管護欄；另有意見質疑軌道資料中心的散熱與商<span class="nb">業可行性。<sup><a href="#fn1">1</a></sup></span></p><details class="oq"><summary><span><b>原文</b>核准<wbr>文件<wbr>（DA 26-⁠1273）<wbr>第 11 頁，<wbr>註腳 29（回<wbr>應<wbr>軌道<wbr>擁擠）</span></summary><q>In addition, comments also express concern about orbital congestion posed by one million ODCs, … but the Commission’s rules do not place limits on the number of space stations that can be authorized with similar orbital parameters and the Space Bureau declines to invent a de facto rule in this adjudicatory licensing proceeding.</q></details><p class="chk">太空局回應：現行規則未設衛星數量上限，不在個案裁決中「發明」事實上的新規則；規則也未限制申請案的豁免數量；商業可行性則拒絕以政府判斷取代<span class="nb">民間企業。<sup><a href="#fn1">1</a></sup></span></p></div><div class="cc"><div class="top"><span class="lv lvA">A 官方原文</span></div><p class="who">環境<wbr>審查<wbr>（NEPA）<wbr><span class="nb">爭議</span></p><p class="say">AAS 與 Dark Sky 等主張 FCC 應依《國家環境政策法》（NEPA）審查頻繁發射廢氣與衛星再入燒毀對大<span class="nb">氣的影響。<sup><a href="#fn1">1</a></sup></span></p><details class="oq"><summary><span><b>原文</b>核准<wbr>文件<wbr>（DA 26-⁠1273）<wbr>第 12 頁，<wbr>第 14 段<wbr>（駁回<wbr>環評<wbr>主張）</span></summary><q>Consistent with the NEPA Order, we dismiss arguments on the record that the Commission must conduct an environmental review of the proposed ODC system pursuant to its NEPA obligations.</q></details><p class="chk">太空局回應：依 FCC 2026-⁠10-⁠01 新 NEPA 命令，太空營運屬美國境外「域外活動」，不觸發 FCC 環評義務；火箭發射環境影響歸 FAA 主管，衛星再入燒毀的大氣影響則被認定仍屬推測、缺乏<span class="nb">紀錄支持。<sup><a href="#fn1">1</a></sup></span></p></div></div></div></section><section id="s5" class="tB"><div class="g"><h2 class="sec"><span class="k"><i>5</i>對台灣的影響</span><span class="c"><span class="ph">官方<wbr>文件<wbr>未提<wbr>台灣<wbr>或<wbr>供應商，</span><span class="ph">實際<wbr>部署<wbr>還有<wbr>長<wbr>時程<wbr>與未過<wbr>關卡</span></span></h2><p class="take">台灣媒體 11/26 多以「美批准 SpaceX 部署 100 萬顆衛星」為題，並將消息與個別公司、股價表現連結；但回頭核對本次六份官方文件，內文沒有提到台灣、供應商或任何採購名單，本文也不討論個<span class="nb">股與股價。<sup><a href="#fn1">1</a></sup></span></p><div class="g3 w">
+<div class="card gc g232">
+<h3>官方<wbr/>文件<wbr/>沒有<wbr/>提到<wbr/>供應商</h3>
+<p class="sub">未涉製造與採<span class="nb">購細節</span></p>
+<ul>
+<li>核准文件（DA 26-⁠1273）規範的是 SpaceX 在美國管轄下的 TT&amp;C 無線電頻譜權限與碎片減緩條件，全文沒有出現台灣，也沒有記載任何衛星製造商、零組件供應商、採購金額或資本<span class="nb">支出計畫。<sup><a href="#fn1">1</a></sup></span></li>
+</ul>
+</div>
+<div class="card gc gno">
+<h3>長<wbr/>時程<wbr/>與尚未<wbr/>通過的<wbr/>關卡</h3>
+<p class="sub">文件載明的現<span class="nb">實限制</span></p>
+<ul>
+<li>100 萬顆只是上限，四道部署期限拉長到 <b>2033⁠～⁠2040 年</b>（首顆入軌期限是 <span class="nb">2033-⁠11-⁠25）。<sup><a href="#fn1">1</a></sup></span></li>
+<li>高度 <b>600 公里以上</b>衛星的除役處置豁免被延後、部署前須另提修改申請；連回關口地面站須另取授權；18.8–19.3 GHz 須先完成聯邦<span class="nb">機構協調。<sup><a href="#fn1">1</a></sup></span></li>
+</ul>
+</div>
+<div class="card gc g232">
+<h3>本地<wbr/>報導<wbr/>與本文的<wbr/>界線</h3>
+<p class="sub">資訊整理，不<span class="nb">涉個股</span></p>
+<ul>
+<li>台灣媒體 11/26 多以「美批准 100 萬顆衛星」為題並延伸談論個別公司與股價；相關內容均不在 FCC 官方文件中，本文只核對官方文件看得到的事，不列公司名單，也不討論個股與股價。</li>
+</ul>
+</div>
+</div></div></section><section id="s6" class=""><div class="g"><h2 class="sec"><span class="k"><i>6</i>接下來看什麼</span><span class="c"><span class="ph">30 天內<wbr>看 SpaceX 是否<wbr>接受<wbr>條件，</span><span class="ph">中長期<wbr>看 600 公里以上<wbr>修改案<wbr>與半年報</span></span></h2><p class="take">這份授權已經生效，但真正決定 Starmind 能不能從紙上 100 萬顆走向實際部署的，是下面七個時間<span class="nb">點與文件。<sup><a href="#fn1">1</a></sup></span></p><div class="nx w">
+<div class="nr"><div class="d">約 2026-⁠12-⁠25</div><div class="t">美東時間。看 FCC 國際通訊申報系統（ICFS，案號 SAT-LOA-⁠20260108-⁠00016）。發布起 30 天內 SpaceX 可拒絕這份附條件授權；若未遞件拒絕即視為正式接受，若拒絕則本案授<span class="nb">權生變。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a></sup></span></div></div>
+<div class="nr"><div class="d">每年 1/1、7/1</div><div class="t">看 SpaceX 依條件第 6 項提交至 ICFS 的半年報。報告會揭露累計已部署衛星數、軌道參數、再入大氣層數、接近事件與閃避次數，以及動用 Ka 頻段的衛星數；數字若長期掛零或異常攀升，都是檢驗部署進度與干擾風險的<span class="nb">直接依據。<sup><a href="#fn1">1</a></sup></span></div></div>
+<div class="nr"><div class="d">2033-⁠11-⁠25</div><div class="t">看 ICFS 的首顆衛星入軌合規證明（須於運作後 5 個工作日內申報，15 年執照從該日美東時間凌晨 3 點起算）。若 2033 年未能有至少 1 顆入軌運作，或後續 2035（10%）、2038（50%）、2040（全部）任一期限未達標，授權將<span class="nb">直接失效。<sup><a href="#fn1">1</a></sup></span></div></div>
+<div class="nr"><div class="d u">日期未定</div><div class="t">看 SpaceX 針對 <b>600 公里以上衛星</b>提交的修改申請（application for modification）與 FCC 裁定。在此案核准前，SpaceX 不能部署任何 600 公里以上或非採大氣層再入處置的 Starmind <span class="nb">衛星。<sup><a href="#fn1">1</a></sup></span></div></div>
+<div class="nr"><div class="d u">日期未定</div><div class="t">看 SpaceX 的<b>關口地面站授權申請</b>，以及 18.8–19.3 GHz 完成聯邦機構協調後的 30 日內 ICFS 通報（抄送 NTIA）。這兩項未到位前，備援 Ka 頻段無法<span class="nb">實際啟用。<sup><a href="#fn1">1</a></sup></span></div></div>
+<div class="nr"><div class="d u">日期未定</div><div class="t">看 FCC 兩項關聯案：一是「非常規太空業務頻譜規則制定案」（FCC 26-⁠13，討論 FSS 頻段能否常態做單獨 TT&amp;C）；二是新聞稿提到 FCC 正續審的其他軌道資料中心申請（如主席 3/26 聲明點名的 Starcloud、Blue Origin <span class="nb">計畫）。<sup><a href="#fn1">1</a><a href="#fn3">3</a><a href="#fn4">4</a></sup></span></div></div>
+<div class="nr"><div class="d u">日期未定</div><div class="t">看 Kuiper（亞馬遜 Leo）、Viasat、AAS 等反對者是否對這份太空局決定提出覆議或委員會審查，以及 FAA 對相關火箭發射所做的許可與<span class="nb">環評審查。<sup><a href="#fn1">1</a></sup></span></div></div>
+</div><div class="miss w">
+<h3>這篇<wbr/>沒涵蓋的</h3>
+<ul>
+<li>台灣個股、供應鏈名單、股價與大盤走勢（官方文件未提及，本文不討論）</li>
+<li>Starmind 衛星的量產重量、算力、散熱細節、建置成本、發射次數、SpaceX 營收與預計首發時間（核准文件未記載）</li>
+<li>Kuiper（亞馬遜 Leo）、Viasat、美國天文學會 3/6 駁回請願書全文，以及美國天文學會 11/25 事後聲明原始網頁（本文僅引用核准文件內記載的反對要點，與兩家媒體轉述的同一份事後聲明）</li>
+<li>Starcloud（88,000 顆）與 Blue Origin（51,000 顆）兩項軌道資料中心計畫的個別申請書全文與審查進度</li>
+</ul>
+</div></div></section></main><section id="sources" class="src"><div class="g"><h2 class="sec"><span class="k"><i></i></span><span class="c">來源<wbr>與核對</span></h2><p class="trial"><b>這篇怎麼寫的：</b>重要事實與條件均回到 FCC 太空局 14 頁核准文件、受理公告、主席聲明、新聞稿、第二代 Starlink 核准文件與 SpaceX 補充信等六份原始文件核對，文中引用的每一段英文原文均逐字比對過；媒體報導僅用於標題對照與官方文件未載之外部統計或轉述，並標明來源等級。本文不討論個別股票<span class="nb">與股價。</span></p><div class="w"><svg class="dots" viewBox="0 0 884 30" role="img" aria-label="註腳 10 則：官方原文 5 則、單方說法 1 則、單一媒體 4 則" xmlns="http://www.w3.org/2000/svg"><circle class="sd sdA" cx="15" cy="15" r="12.5" data-t="第 1 則|官方原文" /><text class="sdt sdtA" x="15" y="19.6" text-anchor="middle" >1</text><circle class="sd sdA" cx="49" cy="15" r="12.5" data-t="第 2 則|官方原文" /><text class="sdt sdtA" x="49" y="19.6" text-anchor="middle" >2</text><circle class="sd sdA" cx="83" cy="15" r="12.5" data-t="第 3 則|官方原文" /><text class="sdt sdtA" x="83" y="19.6" text-anchor="middle" >3</text><circle class="sd sdA" cx="117" cy="15" r="12.5" data-t="第 4 則|官方原文" /><text class="sdt sdtA" x="117" y="19.6" text-anchor="middle" >4</text><circle class="sd sdA" cx="151" cy="15" r="12.5" data-t="第 5 則|官方原文" /><text class="sdt sdtA" x="151" y="19.6" text-anchor="middle" >5</text><circle class="sd sdU" cx="185" cy="15" r="12.5" data-t="第 6 則|單方說法" /><text class="sdt sdtU" x="185" y="19.6" text-anchor="middle" >6</text><circle class="sd sdC" cx="219" cy="15" r="12.5" data-t="第 7 則|單一媒體" /><text class="sdt sdtC" x="219" y="19.6" text-anchor="middle" >7</text><circle class="sd sdC" cx="253" cy="15" r="12.5" data-t="第 8 則|單一媒體" /><text class="sdt sdtC" x="253" y="19.6" text-anchor="middle" >8</text><circle class="sd sdC" cx="287" cy="15" r="12.5" data-t="第 9 則|單一媒體" /><text class="sdt sdtC" x="287" y="19.6" text-anchor="middle" >9</text><circle class="sd sdC" cx="321" cy="15" r="12.5" data-t="第 10 則|單一媒體" /><text class="sdt sdtC" x="321" y="19.6" text-anchor="middle" >10</text></svg><ul class="lg srck"><li><i class="kA"></i>官方原文 5 則</li><li><i class="kU"></i>單方說法 1 則</li><li><i class="kC"></i>單一媒體 4 則</li></ul><p class="note srcn">圓點裡的數字就是註<span class="nb">腳編號。</span></p></div><p class="note">各段寬度依文末 10 則註腳的等級佔比計算：A 級 5 則（50%）、單方說法 1 則（10%）、C 級 4 則（40%），無 B <span class="nb">級來源。<span class="rj">研究者推算</span></span></p><div class="stats">
+<div class="stat"><b>20⁠／20</b><span>文中<wbr/>引用的<wbr/>官方<wbr/>原文，<wbr/>逐字<wbr/>核<wbr/>對過</span></div>
+<div class="stat"><b>6 份</b><span>官方<wbr/>與當事人<wbr/>原始<wbr/>文件<wbr/>（A／<wbr/>單方<wbr/>說法）</span></div>
+<div class="stat"><b>4 則</b><span>媒體<wbr/>來源<wbr/>（標題<wbr/>對照<wbr/>與外部<wbr/>轉述，<wbr/>標 C）</span></div>
+<div class="stat"><b>0 次</b><span>未另<wbr/>以<wbr/>搜尋<wbr/>摘要<wbr/>作<wbr/>為事實<wbr/>來源</span></div>
+</div><div class="fn full2"><ol>
+<li id="fn1"><span class="lv lvA">A</span>FCC 太空局，《Memorandum Opinion and Order and Authorization》（文號 DA 26-⁠1273，案號 ICFS File No. SAT-LOA-⁠20260108-⁠00016，呼號 S00798，14 頁），2026-⁠11-⁠25 通過並發布，<a href="https://docs.fcc.gov/public/attachments/DA-26-1273A1.pdf">docs.fcc.gov/…/DA-⁠26-⁠1273A1.pdf</a>。</li>
+<li id="fn2"><span class="lv lvA">A</span>FCC 太空局受理公告，《Space Bureau Accepts for Filing SpaceX’s Application for Orbital Data Centers》（文號 DA 26-⁠113，2 頁），2026-⁠02-⁠04 發布，<a href="https://docs.fcc.gov/public/attachments/DA-26-113A1.pdf">docs.fcc.gov/…/DA-⁠26-⁠113A1.pdf</a>。</li>
+<li id="fn3"><span class="lv lvA">A</span>FCC 主席 Brendan Carr 聲明，《Statement of Chairman Brendan Carr, Re: Spectrum Abundance for Weird Space Stuff, Notice of Proposed Rulemaking》（FCC 26-⁠13，SB Docket No. 26-⁠54，1 頁），2026-⁠03-⁠26，<a href="https://docs.fcc.gov/public/attachments/DOC-420134A2.pdf">docs.fcc.gov/…/DOC-⁠420134A2.pdf</a>。提及 Starcloud（88,000）與 Blue Origin（51,000）計畫。</li>
+<li id="fn4"><span class="lv lvA">A</span>FCC 新聞稿，《FCC Authorizes 1 Million Satellites for Data Centers in Space》（DOC-⁠427572A1，含主席 Brendan Carr 聲明），2026-⁠11-⁠25，<a href="https://docs.fcc.gov/public/attachments/DOC-427572A1.txt">docs.fcc.gov/…/DOC-⁠427572A1.txt</a>。</li>
+<li id="fn5"><span class="lv lvA">A</span>FCC 太空局，SpaceX 第二代 Starlink 升級核准文件（文號 DA 26-⁠36，34 頁），2026-⁠01-⁠09 通過並發布，<a href="https://docs.fcc.gov/public/attachments/DA-26-36A1.pdf">docs.fcc.gov/…/DA-⁠26-⁠36A1.pdf</a>。核准第二批 7,500 顆，累計已核准 15,000 顆。</li>
+<li id="fn6"><span class="lv lvU">單方說法</span>SpaceX 致 FCC 秘書長補充信（案號 ICFS File No. SAT-LOA-⁠20260108-⁠00016，7 頁），2026-⁠05-⁠29 遞交，<a href="https://api-prod.fcc.gov/icfs-attachment/exp/api/v1/52755717cf894b1068ecb8a42f851ce9">api-prod.fcc.gov/icfs-attachment/…</a>。含 6 組高度上限 1,002 公里軌道表、Ka 頻段冷備援說明與 600 公里以上處置豁免請求。</li>
+<li id="fn7"><span class="lv lvC">C</span>CNBC，〈SpaceX wins FCC approval to deploy 1 million orbital data center satellites〉，2026-⁠11-⁠25（美東），<a href="https://www.cnbc.com/2026/11/25/spacex-fcc-satellite-approval.html">cnbc.com</a>。標題對照，並引述主席 Carr 在 X 的貼文與馬斯克回覆。</li>
+<li id="fn8"><span class="lv lvC">C</span>Spaceflight Now，〈FCC green lights SpaceX’s plan to launch 1 million ‘Starmind’ data center satellites〉，2026-⁠11-⁠26，<a href="https://spaceflightnow.com/2026/11/26/fcc-green-lights-spacexs-plan-to-launch-1-million-starmind-data-center-satellites/">spaceflightnow.com</a>。標題對照、引述軌道追蹤者 Jonathan McDowell 統計目前在軌 Starlink 近 11,200 顆，並轉述美國天文學會（AAS）事後聲明。</li>
+<li id="fn9"><span class="lv lvC">C</span>GeekWire，〈FCC clears SpaceX to put up to a million satellites in orbit for Starmind data center network〉，2026-⁠11-⁠25⁠／26，<a href="https://www.geekwire.com/2026/fcc-clears-spacex-million-satellites-starmind-data-center/">geekwire.com</a>。與 [8] 轉述同一份美國天文學會事後聲明，不重複計為獨立來源。</li>
+<li id="fn10"><span class="lv lvC">C</span>Via Satellite，〈FCC Approves SpaceX’s 1-Million Satellite Orbital Data Center Constellation〉，2026-⁠11-⁠25，<a href="https://www.satellitetoday.com/connectivity/2026/11/25/fcc-approves-spacexs-1-million-satellite-orbital-data-center-constellation/">satellitetoday.com</a>。產業媒體標題對照。</li>
+</ol></div><p class="foot">本文官方文件內容均以 FCC 與當事人原始公開文本為準；媒體報導僅做標題對照與短述並附連結。這頁是資訊整理，不是投<span class="nb">資建議。</span></p></div></section>
+<div id="tip" role="status"></div>
+<script>(function(){
+  var tip=document.getElementById('tip');
+  function show(parts,x,y,cls){
+    tip.className=cls||'';tip.textContent='';
+    parts.forEach(function(p,i){var e=document.createElement(i?'span':'b');e.textContent=p;e.style.display='block';tip.appendChild(e);});
+    tip.classList.add('on');
+    var w=tip.offsetWidth,h=tip.offsetHeight,X=x+16,Y=y+18;
+    if(X+w>innerWidth-10)X=Math.max(10,x-w-14);
+    if(Y+h>innerHeight-10)Y=y-h-14;
+    tip.style.left=X+'px';tip.style.top=Y+'px';
+  }
+  function hide(){tip.classList.remove('on');}
+  function look(ev){
+    var t=ev.target.closest&&ev.target.closest('[data-t]');
+    if(t){show(t.getAttribute('data-t').split('|'),ev.clientX,ev.clientY);return;}
+    var a=ev.target.closest&&ev.target.closest('sup a');
+    if(a){var li=document.querySelector(a.getAttribute('href'));
+      if(li){show(['來源 '+a.textContent,li.textContent.replace(/\s+/g,' ').trim().replace(/^(A|B|C|單方)/,'').slice(0,150)],ev.clientX,ev.clientY,'src');return;}}
+    hide();
+  }
+  document.addEventListener('pointermove',look,{passive:true});
+  document.addEventListener('pointerdown',look,{passive:true});   /* 手機：點一下也能看 */
+  document.addEventListener('pointerleave',hide);
+  addEventListener('scroll',hide,{passive:true});
+  var cur=document.querySelector('.site nav a[aria-current]'),nv=document.querySelector('.site nav');
+  if(cur&&nv&&nv.scrollWidth>nv.clientWidth)nv.scrollLeft=cur.offsetLeft-nv.offsetLeft-nv.clientWidth+cur.offsetWidth+20;
+  if(nv){var sc=function(){nv.classList.toggle('sc',nv.scrollLeft>4);};nv.addEventListener('scroll',sc,{passive:true});sc();}
+  var links=[].slice.call(document.querySelectorAll('.toc a'));
+  if(links.length&&'IntersectionObserver' in window){
+    var seen={};
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){seen[e.target.id]=e.isIntersecting;});
+      var cur=null;links.forEach(function(l){var id=l.getAttribute('href').slice(1);if(seen[id]&&!cur)cur=l;});
+      if(cur)links.forEach(function(l){l.classList.toggle('on',l===cur);});
+    },{rootMargin:'-18% 0px -70% 0px'});
+    links.forEach(function(l){var s=document.querySelector(l.getAttribute('href'));if(s)io.observe(s);});
+  }
+})();
+</script>
 </body>
 </html>

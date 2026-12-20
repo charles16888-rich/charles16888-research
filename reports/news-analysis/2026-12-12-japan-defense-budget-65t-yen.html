@@ -1,635 +1,701 @@
 <!doctype html>
-<html lang="zh-Hant" data-theme="light">
+<html lang="zh-Hant" data-mode="light">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
-<meta name="robots" content="noindex, nofollow">
-<title>日本防衛預算</title>
-<style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="robots" content="noindex, nofollow"><title>日本防衛預算</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@300..900&amp;family=Noto+Sans+TC:wght@300..900&amp;family=Noto+Serif+TC:wght@400..900&amp;display=swap">
+<style>/* 新聞解析・新版樣式。顏色都在最上面的變數；每篇只要換 --hero 到 --gold 這一組，就是另一個主題色 */
 :root{
-  --bg:#f5f6f8; --card:#ffffff; --ink:#1b2230; --muted:#5a6577; --line:#dfe3ea; --soft:#eef1f5;
-  --acc:#1a5fd0; --acc-bg:#e1ecfd;
-  --tw:#c2410c; --tw-bg:#fdecdb;
-  --ok:#14804a; --ok-bg:#dcf3e6;
-  --mid:#a86b00; --mid-bg:#fbefd4;
-  --bad:#c0392b; --bad-bg:#fbe3df;
-  --b-net:#1a5fd0; --b-add:#8fb3ef; --b-oth:#7d8796;
-  --s-mfn:#7d8796; --s-old:#1a5fd0; --s-new:#c2410c;
-  --shadow:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.05);
+  --sans:"Libre Franklin","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --serif:"Noto Serif TC","Songti TC",serif;
+  --paper:#fff;--ink:#17211c;--ink2:#46524b;--ink3:#5f6b64;--rule:#d9e1db;--rule2:#ebf0ec;
+  --hero:#14392b;--hero2:#1b4837;--heroink:#f7f3e2;--heromut:#b3c7ba;--heroline:#2e5c49;
+  --acc:#1b6b48;--gold:#be7e0a;--goldtx:#8a5a00;--bright:#ffdc73;
+  --tintA:#f2f6f1;--tintB:#fbf5db;
+  --t5:#dda62b;--t10:#c0740f;--t15:#8c4409;--in5:#17211c;--in10:#fff;--in15:#fff;
+  --fed:#1e7e54;--fedsoft:#d3e6da;--over:#23694a;--under:#8dbb9f;
+  --dem:#2f62b5;--rep:#c8402f;--ctx:#b9c4bd;--bad:#b3382a;--tip:#17211c;--tipink:#fff;
+  /* 舊文章圖例用到的變數名稱，對應到新顏色 */
+  --b-net:var(--fed);--b-add:var(--under);--b-oth:var(--ctx);--s-mfn:var(--ink3);--s-old:var(--fed);--s-new:var(--gold);
+  --ok:var(--fedsoft);--mid:var(--gold);--tw:var(--gold);--soft:var(--rule2);--ok-bg:var(--fedsoft);--acc-bg:var(--fedsoft);--mid-bg:var(--tintB);--tw-bg:var(--tintB);--bad-bg:color-mix(in srgb,var(--bad) 14%,var(--paper));--bg:var(--paper);--shadow:none;--line:var(--rule);--card:var(--paper);--muted:var(--ink3);
 }
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
-    --acc:#86b4ff; --acc-bg:#172a4b;
-    --tw:#ffa06b; --tw-bg:#3e2815;
-    --ok:#4cc586; --ok-bg:#12341f;
-    --mid:#e8ab3c; --mid-bg:#3a2c0c;
-    --bad:#ff7b6e; --bad-bg:#3d1a16;
-    --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
-    --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
-    --shadow:none;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
-  --acc:#86b4ff; --acc-bg:#172a4b;
-  --tw:#ffa06b; --tw-bg:#3e2815;
-  --ok:#4cc586; --ok-bg:#12341f;
-  --mid:#e8ab3c; --mid-bg:#3a2c0c;
-  --bad:#ff7b6e; --bad-bg:#3d1a16;
-  --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
-  --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
-  --shadow:none;
+:root[data-mode="dark"]{
+  --paper:#0e1613;--ink:#edf2ee;--ink2:#b7c3bb;--ink3:#8b9891;--rule:#2b3832;--rule2:#1c2722;
+  --hero:#0b2a1e;--hero2:#113828;--heroink:#f7f3e2;--heromut:#a9beb1;--heroline:#275040;
+  --acc:#83d6ac;--gold:#c9921f;--goldtx:#f2ca62;--bright:#ffdc73;
+  --tintA:#131e19;--tintB:#1d1c11;
+  --t5:#7d6a2a;--t10:#c2962f;--t15:#ffd96b;--in5:#fff;--in10:#17211c;--in15:#17211c;
+  --fed:#2f9e6c;--fedsoft:#1d3b2e;--over:#3c7f5f;--under:#a7ddbe;
+  --dem:#6e9be8;--rep:#e8705e;--ctx:#56635b;--bad:#f0897b;--tip:#f4f7f5;--tipink:#101713;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;overflow-wrap:anywhere}
-.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 64px}
-h1,h2,h3,h4,p{margin:0}
-sup{font-size:.7em;line-height:0}
-sup a{color:var(--acc);text-decoration:none;padding:0 1px}
-sup a + a::before{content:",";color:var(--muted);padding-right:1px}
-.kicker{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.03em}
-h1{font-size:clamp(23px,3.3vw,33px);line-height:1.32;margin-top:4px}
-.trial{margin-top:12px;font-size:14px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
-.trial b{color:var(--ink)}
-.three{margin-top:16px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
-.three h2{font-size:17px}
-.three ol{margin:8px 0 0;padding-left:1.4em;display:grid;gap:8px;font-size:16px}
-.legend{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:14px;align-items:center;font-size:13px;color:var(--muted)}
-.lv{display:inline-flex;align-items:center;font-size:12px;font-weight:700;border-radius:6px;padding:0 7px;line-height:1.7;white-space:nowrap}
-.lvA{color:var(--ok);background:var(--ok-bg)}
-.lvB{color:var(--acc);background:var(--acc-bg)}
-.lvC{color:var(--mid);background:var(--mid-bg)}
-.lvU{color:var(--tw);background:var(--tw-bg)}
-.rj{background:var(--mid-bg);border-radius:4px;padding:0 4px;font-size:.92em;white-space:nowrap}
-.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.toc a{font-size:13.5px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:3px 11px}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:40px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.9 var(--sans);text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure,blockquote{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:inherit}
+b{font-weight:700}
+.ph{display:inline-block;text-wrap:balance}
+.h1a,.h1b,h2.sec .c,.ft,h3.subh,.vr .h,.rq,.gc h3,.fc h3,.chain li>b,.cc .who,.issue,.rr .nm,.rr .v small,.sr .nm,.pr .pn,.urow .nm,.rowlab,.ms .lab,.ms .ruler span{word-break:keep-all;overflow-wrap:anywhere}
+.vr .h small,.issue small{word-break:normal}.cc .who .ph{display:inline}.h1a,.issue,.rq,.vr .h,.rr .nm,.sr .nm,.pr .pn,.urow .nm,.rowlab,.ms .lab{text-wrap:balance}
+p,dd,li,.o,.why,.t,td>div{text-wrap:pretty}
+.h1a.long{font-size:clamp(32px,3.75vw,50px);line-height:1.32}
+.h1a.xlong{font-size:clamp(29px,3vw,40px);line-height:1.42}
+.site nav.sc{-webkit-mask-image:linear-gradient(90deg,transparent,#000 26px);mask-image:linear-gradient(90deg,transparent,#000 26px)}
+i{font-style:normal}
+svg{display:block;width:100%;height:auto}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
 
-section{margin-top:42px}
-h2.sec{font-size:clamp(20px,2.4vw,24px);line-height:1.35}
-.take{margin-top:8px;font-size:16px;max-width:54em}
-.note{margin-top:10px;font-size:13.5px;color:var(--muted)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+/* ---------- 封面 ---------- */
+.hero{position:relative;background:var(--hero);color:var(--heroink);overflow:hidden}
+.hero-bg{position:absolute;inset:0;pointer-events:none}
+.hero-bg svg{position:absolute;width:100%;height:100%}
+.hero-bg path{fill:none;stroke:var(--hero2);stroke-width:1.5}
+.site{position:relative;max-width:1248px;margin:0 auto;padding:22px 24px;display:flex;align-items:baseline;gap:40px;font-size:15px}
+.site .brand{font-weight:800;font-size:17px;text-decoration:none;letter-spacing:.01em;white-space:nowrap}
+.site nav{display:flex;flex-wrap:wrap;gap:4px 22px}
+.site nav a{text-decoration:none;color:var(--heromut);white-space:nowrap;border-bottom:2px solid transparent;padding-bottom:3px}
+.site nav a:hover{color:var(--heroink)}
+.site nav a[aria-current]{color:var(--heroink);border-bottom-color:var(--bright)}
+.hero-in{position:relative;max-width:1248px;margin:0 auto;padding:52px 24px 64px;display:grid;grid-template-columns:minmax(0,1fr) 622px;gap:56px;align-items:center}
+.kick{font-size:15px;color:var(--heromut)}
+.hero h1{font-family:var(--serif);margin-top:20px}
+.h1a{display:block;font-weight:900;font-size:clamp(38px,4.7vw,64px);line-height:1.24;letter-spacing:.01em}
+.h1b{display:block;font-weight:600;font-size:clamp(20px,1.95vw,26px);line-height:1.62;margin-top:26px;color:var(--heroink)}
+.asof{margin-top:30px;font-size:14px;color:var(--heromut)}
+.hero-v .cap{font-size:15px;color:var(--heromut);margin-top:18px;line-height:1.7}
+.m0{fill:none;stroke:#5f8a75;stroke-width:1.5}.m5{fill:#8a7a35}.m10{fill:#cfa23a}.m15{fill:#ffdc73}
+.mt{font:500 12.5px/1 var(--sans);pointer-events:none}.mts{font:700 11.5px/1 var(--sans)}
+.mt0{fill:#b3c7ba}.mt5{fill:#fff}.mt10,.mt15{fill:#1a2a1f}
+.map rect:hover{stroke:#fff;stroke-width:2}
+.mlg{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:10px 18px;margin-top:22px}
+.mlg li{display:grid;grid-template-columns:14px auto;column-gap:9px;align-items:baseline}
+.mlg i{width:14px;height:14px;border-radius:2px;transform:translateY(1px)}
+.mlg i.m0{background:none;border:1.5px solid #5f8a75}.mlg i.m5{background:#8a7a35}.mlg i.m10{background:#cfa23a}.mlg i.m15{background:#ffdc73}
+.mlg b{font-size:20px;line-height:1.3}.mlg span{grid-column:2;font-size:14px;color:var(--heromut);line-height:1.5}
+.map-n{display:none}
 
 /* 進度 */
-.ladder{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-.ladder li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 10px 12px;font-size:13px;line-height:1.5}
-.ladder li b{display:block;font-size:14.5px;line-height:1.35;margin-bottom:3px}
-.ladder li span{color:var(--muted)}
-.ladder li.done{border-top:5px solid var(--ok)}
-.ladder li.now{border:2px solid var(--tw);border-top-width:5px;background:var(--tw-bg)}
-.ladder li.now::before{content:"現在在這";position:absolute;top:-13px;left:8px;background:var(--tw);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:0 8px;line-height:1.8}
-.ladder li.next{border-top:5px dashed var(--line)}
+.prog-w{position:relative;border-top:1px solid var(--heroline)}
+.prog{max-width:1248px;margin:0 auto;padding:26px 24px 30px;display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
+.prog li{position:relative;padding-top:26px;font-size:14px;line-height:1.5;color:var(--heromut);font-variant-numeric:tabular-nums}
+.prog li b{display:block;font-size:17px;font-weight:700;color:var(--heroink);line-height:1.5}
+.prog li::before{content:"";position:absolute;left:0;top:5px;width:11px;height:11px;border-radius:50%;background:var(--heroink);z-index:1}
+.prog li::after{content:"";position:absolute;left:11px;right:0;top:10px;height:1px;background:var(--heroink)}
+.prog li.now::before{background:var(--bright);width:19px;height:19px;top:1px;box-shadow:0 0 0 5px rgba(255,220,115,.22)}
+.prog li.now b,.prog li.now{color:var(--bright)}
+.prog li.now::after,.prog li.next::after{left:19px;background:none;border-top:1px dashed var(--heromut);height:0}
+.prog li.next::before{background:var(--hero);border:1.5px solid var(--heromut)}
+.prog li.next::after{left:11px}
+.prog li:last-child::after{display:none}
+.prog li.next b{color:var(--heromut)}
 
-/* 稅率比較 */
-.rates{margin-top:16px;padding:14px 16px}
-.rr{display:grid;grid-template-columns:92px minmax(0,1fr) 128px;gap:10px;align-items:center;padding:4px 0}
-.rr .nm{font-size:14.5px;font-weight:700;text-align:right}
-.rr.tw .nm{color:var(--tw)}
-.rr .tr{position:relative;height:24px;background:var(--soft);border-radius:6px;overflow:hidden}
-.rr .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
-.rr .tr i.net{background:var(--b-net)}
-.rr .tr i.add{background:var(--b-add)}
-.rr .tr i.oth{background:var(--b-oth)}
-.rr.tw .tr{outline:2px solid var(--tw);outline-offset:1px}
-.rr .v{font-size:14px;line-height:1.35}
-.rr .v b{font-size:15.5px}
-.rr .v small{display:block;color:var(--muted);font-size:12px}
-.rkey{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13.5px}
-.rkey span{display:inline-flex;align-items:center;gap:6px}
-.rkey i{width:14px;height:12px;border-radius:3px;display:inline-block}
+/* ---------- 版面格線 ---------- */
+.g{max-width:1248px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:[rail] 188px 60px [text] minmax(0,664px) 40px [side] minmax(0,248px) [end]}
+.g>*{grid-column:text;min-width:0}
+.g>.w{grid-column:text/end}
+.g>.full{grid-column:rail/end}
+.g>.lab{grid-column:rail}
 
-/* 不疊加的算法 */
-.stk{margin-top:16px;padding:14px 16px;display:grid;gap:10px}
-.sr{display:grid;grid-template-columns:150px minmax(0,1fr) 58px;gap:10px;align-items:center}
-.sr .nm{font-size:14px;line-height:1.4;font-weight:700}
-.sr .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
-.sr .bar{display:flex;height:30px;border-radius:6px;overflow:hidden;background:var(--soft)}
-.sr .bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;min-width:0}
-.sr .bar .mfn{background:var(--s-mfn)}
-.sr .bar .old{background:var(--s-old)}
-.sr .bar .new{background:var(--s-new)}
-.sr .tot{font-size:18px;font-weight:800;text-align:right}
+/* 三個數字 */
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:64px 0 60px}
+.keys>div{padding:0 32px;border-left:1px solid var(--rule)}
+.keys>div:first-child{padding-left:0;border:0}
+.keys b{display:block;font-weight:700;font-size:clamp(34px,4vw,54px);line-height:1.1;letter-spacing:-.02em;white-space:nowrap}
+.keys b small{font-size:.42em;font-weight:700;letter-spacing:0;margin-left:.3em}
+.keys>div>span{display:block;margin-top:14px;font-size:16px;line-height:1.7;color:var(--ink2)}
 
-/* 時間線 */
-.tl{list-style:none;margin:16px 0 0;padding:0;position:relative}
-.tl::before{content:"";position:absolute;left:131px;top:6px;bottom:6px;width:2px;background:var(--line)}
-.tl li{position:relative;display:grid;grid-template-columns:118px minmax(0,1fr);gap:28px;padding:6px 0}
-.tl li::before{content:"";position:absolute;left:126px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--muted)}
-.tl li.us::before{border-color:var(--acc);background:var(--acc)}
-.tl li.tw::before{border-color:var(--tw);background:var(--tw)}
-.tl li.fut::before{border-style:dashed;background:var(--card)}
-.tl li.big::before{width:16px;height:16px;left:124px;top:12px;border-color:var(--tw);background:var(--tw);box-shadow:0 0 0 4px var(--tw-bg)}
-.tl .d{font-size:14px;font-weight:700;text-align:right;line-height:1.5;padding-top:4px}
-.tl .d small{display:block;font-weight:400;color:var(--muted);font-size:12px}
-.tl .e{font-size:15px;line-height:1.6;padding-top:3px}
-.tl .e .lv{margin-left:6px;vertical-align:1px}
+.kn{font-size:14.5px;line-height:1.75;color:var(--ink3);margin-top:-30px;padding-bottom:56px;max-width:820px}
+/* 先看結論 */
+.concl{border-top:1px solid var(--ink);padding-top:28px}
+.concl h2{font-family:var(--serif);font-weight:900;font-size:30px;line-height:1.3}
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:34px 56px}
+.qa h3{font-size:15px;font-weight:700;color:var(--acc);line-height:1.6}
+.qa p{font-size:18px;line-height:1.85;margin-top:4px}
+.qa .big{font-size:18px}
+.lead0{font-size:19px;line-height:1.85;margin-bottom:30px;max-width:664px}.how{margin-top:26px;max-width:664px}
+.c3{counter-reset:c3;border-top:1px solid var(--rule)}.c3>li{counter-increment:c3;position:relative;padding:16px 0 16px 40px;border-bottom:1px solid var(--rule);line-height:1.85}.c3>li::before{content:counter(c3);position:absolute;left:4px;top:14px;font:900 22px/1.5 var(--serif);color:var(--acc)}
+.know{margin-top:44px;border-top:1px solid var(--rule)}.clb>.know:first-child{margin-top:6px}
+.know>div{display:grid;grid-template-columns:168px minmax(0,1fr);gap:24px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.know dt{font-weight:700;font-size:16px;line-height:1.85}
+.know dd{font-size:16.5px;line-height:1.85;color:var(--ink2)}
+.jump{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:36px}
+.jump a{font-weight:700;font-size:16px;text-decoration:none;border-bottom:2px solid var(--gold);padding-bottom:2px}
+.jump a:hover{color:var(--acc)}
+.pop{margin-top:34px;font-size:15px}
+.pop summary{cursor:pointer;color:var(--ink2);font-weight:600}
 
-/* 豁免三欄 */
-.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
-.gc{padding:14px 16px;border-top:5px solid var(--c)}
-.gc h3{font-size:16px;color:var(--c);line-height:1.4}
-.gc p.sub{font-size:13px;color:var(--muted);margin-top:2px}
-.gc ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px}
-.gc li{font-size:14px;line-height:1.55;padding-left:12px;border-left:3px solid var(--line)}
-.gc li small{color:var(--muted)}
-.gok{--c:var(--ok)} .g232{--c:var(--acc)} .gno{--c:var(--bad)}
-.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
-.cnt div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
-.cnt b{display:block;font-size:22px;line-height:1.2}
-.cnt span{font-size:13px;color:var(--muted)}
+/* 左側目錄 */
+main{position:relative}
+.rail{position:absolute;top:0;bottom:0;left:0;right:0;max-width:1248px;margin:0 auto;padding:0 24px;pointer-events:none;z-index:2}
+.toc{position:sticky;top:56px;width:176px;padding:116px 0 80px;pointer-events:auto}
+.toc a{display:grid;grid-template-columns:20px 1fr;text-decoration:none;font-size:15px;line-height:1.55;color:var(--ink3);padding:7px 0}
+.toc a i{font-weight:700;font-variant-numeric:tabular-nums}
+.toc a:hover{color:var(--ink)}
+.toc a.on{color:var(--ink);font-weight:700}
+.toc a.on i{color:var(--gold)}
 
-/* 標題對原文 */
-.vs{display:grid;gap:10px;margin-top:16px}
-.vr{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
-.vr .h{background:var(--soft);padding:12px 14px;font-size:15px;font-weight:700;line-height:1.5}
-.vr .h small{display:block;font-size:12px;color:var(--muted);font-weight:400}
-.vr .o{padding:12px 16px;font-size:14.5px;line-height:1.65}
-.vr .o small{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
-.vr .o q{font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;color:var(--muted);quotes:"“" "”"}
+/* ---------- 章節 ---------- */
+section{padding:112px 0 116px}
+section.tA{background:var(--tintA)}
+section.tB{background:var(--tintB)}
+h2.sec{font-weight:400}
+h2.sec .k{display:flex;align-items:baseline;gap:10px;font:700 16px/1.6 var(--sans);color:var(--acc)}
+h2.sec .k i{font:900 26px/1 var(--serif);color:var(--gold)}
+h2.sec .c{display:block;font-family:var(--serif);font-weight:700;font-size:clamp(26px,2.75vw,37px);line-height:1.46;margin-top:14px;text-wrap:balance}
+.take{font-size:20px;line-height:1.9;margin-top:28px}
+.g>p:not([class]){margin-top:28px}
+.note{font-size:15.5px;line-height:1.85;color:var(--ink2);margin-top:18px}
+h3.subh{font-size:23px;line-height:1.5;font-weight:700;margin-top:76px;text-wrap:balance}
+sup{font-size:11.5px;line-height:0;margin-left:2px;font-weight:600;vertical-align:baseline;position:relative;top:-.55em}
+/* 封面時間軸裡的註腳；手機上一長串註腳要能換行 */
+.hero sup a{color:inherit!important}.nb sup:has(a:nth-of-type(5)){white-space:normal}.nb sup:has(a:nth-of-type(5)) a+a::before{content:"\200B·"!important}
+sup a{color:var(--acc);text-decoration:none;padding:2px 1.5px}
+sup a+a::before{content:"·";padding-right:3px;color:var(--ink3)}
+sup a:hover{background:var(--acc);color:var(--paper);border-radius:3px}
+.rj{font-size:.8em;color:var(--goldtx);border-bottom:1px dashed var(--gold);white-space:nowrap;padding-bottom:1px}
+q{quotes:none}
+p q,.o q{font-family:Georgia,var(--serif);font-size:.97em;color:var(--ink);background:linear-gradient(transparent 62%,color-mix(in srgb,var(--gold) 26%,transparent) 0)}
 
-/* 官方說法 */
-.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
-.cc{padding:12px 16px}
-.cc .top{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
-.cc p{font-size:14.5px;line-height:1.65}
-.cc p.chk{font-size:13px;color:var(--muted);margin-top:6px}
+/* ---------- 圖 ---------- */
+.fig{margin-top:80px;border-top:2px solid var(--ink);padding-top:18px}
+.fig.first{margin-top:56px}
+.ft{font-size:24px;line-height:1.48;font-weight:700;text-wrap:balance}
+.fs{font-size:16px;line-height:1.75;color:var(--ink2);margin-top:6px;max-width:664px}
+.plot{margin-top:26px}
+.plot-n{display:none;max-width:460px}
+.plot2{margin-top:24px}.fig>.plot2:first-child{margin-top:8px}.lvc>div{white-space:nowrap}
+.ff{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:baseline;justify-content:space-between;margin-top:18px;padding-top:12px;border-top:1px solid var(--rule);font-size:14.5px;line-height:1.8;color:var(--ink2)}
+.ff .fnote{flex:1 1 440px;max-width:690px}
+.ff .fnote p+p{margin-top:8px}
+.dt{flex:0 0 auto}
+.dt[open]{flex:1 1 100%}
+.dt summary{cursor:pointer;font-weight:700;color:var(--ink);list-style:none;white-space:nowrap;border-bottom:2px solid var(--rule);display:inline-block;line-height:1.6}
+.dt summary::-webkit-details-marker{display:none}
+.dt summary:hover{border-color:var(--gold)}
+.dt-w{max-height:340px;overflow:auto;margin-top:14px;border-top:1px solid var(--ink)}
+.dt table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
+.dt th,.dt td{text-align:left;padding:7px 16px 7px 0;border-bottom:1px solid var(--rule2);white-space:nowrap}
+.dt th{position:sticky;top:0;background:var(--paper);color:var(--ink3);font-weight:600}
+section.tA .dt th{background:var(--tintA)}section.tB .dt th{background:var(--tintB)}
+.lg{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:16px;font-size:14.5px;color:var(--ink2)}
+.lg li{display:flex;align-items:center;gap:8px}
+.lg i{width:13px;height:13px;border-radius:2px;flex:none}
+svg text{font-family:var(--sans);fill:var(--ink);font-variant-numeric:tabular-nums}
+.ax{font-size:14px;fill:var(--ink3)!important}.axs{font-size:12.5px;fill:var(--ink3)!important}.axv{font-size:12px;fill:var(--ink2)!important}
+.axb{font-size:14px;font-weight:700}text.axv.axb{font-size:12.5px;fill:var(--ink)!important}
+.axk{font-size:13.5px;fill:var(--ink3)!important}
+.lb{font-size:15px}.lbs{font-size:15px}.lbb{font-size:19px;font-weight:700}.lbb2{font-size:16px;font-weight:700}.lbh{font-weight:700}
+.lbg{font-size:16px;font-weight:700;fill:var(--goldtx)!important}.lbgs{font-size:13px;font-weight:700;fill:var(--goldtx)!important}
+.an{font-size:14.5px;fill:var(--ink2)!important}
+.vl{font-size:13.5px;font-weight:600}.vlm{font-size:17px;font-weight:600;fill:var(--ink2)!important}.vlb{font-size:16px;font-weight:700}
+.num20{font-size:20px;font-weight:700}.num26{font-size:27px;font-weight:700;letter-spacing:-.01em}.num32{font-size:34px;font-weight:700;letter-spacing:-.02em}.num40{font-size:44px;font-weight:700;letter-spacing:-.02em}
+.grid{stroke:var(--rule);stroke-width:1}.axis{stroke:var(--ink3);stroke-width:1}.tick{stroke:var(--rule);stroke-width:1}
+.ref{stroke:var(--gold);stroke-width:1.5;stroke-dasharray:5 4}.refs{stroke:var(--goldtx)}.lead{stroke:var(--goldtx);stroke-width:1}
+.hit{fill:transparent}.hit:hover{fill:color-mix(in srgb,var(--ink) 6%,transparent)}
+.zone{fill:var(--rule2);opacity:.55}.zdown{fill:color-mix(in srgb,var(--gold) 13%,transparent);opacity:1}
+.zbar{}
+.t0{fill:var(--paper);stroke:var(--ink3);stroke-width:1.5}.t5{fill:var(--t5)}.t10{fill:var(--t10)}.t15{fill:var(--t15)}
+.zbar.t0{fill:var(--ctx);stroke:none}
+.dot{stroke:var(--paper);stroke-width:1.5}.dot.t0{stroke:var(--ink3)}
+.dot:hover,.cell:hover{stroke:var(--ink);stroke-width:2.5}
+.in{font-size:15px;font-weight:700;pointer-events:none}.ins{font-size:12px}
+.in0{fill:var(--ink)!important}.in5{fill:var(--in5)!important}.in10{fill:var(--in10)!important}.in15{fill:var(--in15)!important}
+.tmnb{font-size:21px;font-weight:700;pointer-events:none}.tmn{font-size:14px;font-weight:600;pointer-events:none}
+.tmvb{font-size:18px;pointer-events:none}.tmv{font-size:13px;pointer-events:none}
+.ic-g{fill:var(--fed)}.ic-y{fill:var(--t5)}.ic-d{fill:var(--t15);opacity:.55}.ic-s{fill:none;stroke:var(--fed);stroke-width:2.4;stroke-linecap:round}
+.nb{white-space:nowrap}
+.brk{fill:none;stroke:var(--goldtx);stroke-width:1.5}
+.cf{fill:var(--fedsoft)}.cs{fill:var(--gold)}
+.ln{fill:none;stroke:var(--fed);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}.avg{stroke:var(--ink3);stroke-width:1.5;stroke-dasharray:2 3}
+.pt{fill:var(--fed);stroke:var(--paper);stroke-width:2}
+.over{fill:var(--over)}.under{fill:var(--under)}.us{fill:var(--gold)}.us2{fill:color-mix(in srgb,var(--gold) 45%,var(--paper))}
+.onbar{fill:var(--ink)!important}
+.fedb{fill:var(--fedsoft)}.stb{fill:var(--gold)}.gain{fill:none;stroke:var(--goldtx);stroke-width:2;stroke-dasharray:4 3}.adm{fill:var(--ctx)}
+.onst{font-size:14.5px;font-weight:700;fill:#fff!important}.onfed{font-size:14px;fill:var(--ink2)!important}.onadm{font-size:14px;fill:var(--ink)!important}
+.s-dy{fill:var(--dem)}.s-ry{fill:var(--rep)}.s-dn{fill:var(--paper);stroke:var(--dem);stroke-width:1.6}.s-rn{fill:var(--paper);stroke:var(--rep);stroke-width:1.6}
+.s-dx,.s-rx{fill:var(--ctx)}.s-iy{fill:var(--ink)}
+.tA .s-dn,.tA .s-rn{fill:var(--tintA)}
+.lbs.dem,.lbs.rep{font-weight:700}
+.k-dem{background:var(--dem)}.k-rep{background:var(--rep)}.lg i.ho{background:none;border:2px solid}.lg i.k-dem.ho{border-color:var(--dem)}.lg i.k-rep.ho{border-color:var(--rep)}.lg i.k-nv{background:var(--ctx);border-radius:50%;width:7px;height:7px}
+.lg i.k-dem,.lg i.k-rep,.seat{border-radius:50%}
+.yea{fill:var(--over)}.nay{fill:none;stroke:var(--over);stroke-width:1.4}
+.arh{fill:color-mix(in srgb,var(--fed) 14%,transparent)}.arc{fill:var(--rule2)}.tB .arc{fill:color-mix(in srgb,var(--ink) 6%,transparent)}
+.lnh{stroke:var(--fed);stroke-width:3}.lnc{stroke:var(--ctx);stroke-width:3}
+.ptc{fill:var(--ctx)}.ptc2{fill:var(--ink3)}.pth{fill:var(--fed)}.ptho{fill:var(--paper);stroke:var(--fed);stroke-width:2}.tB .ptho{fill:var(--tintB)}
+.dumb{stroke:var(--fed);stroke-width:3;opacity:.5}
+.vseg{fill:var(--fed)}.vrest{fill:color-mix(in srgb,var(--ink) 14%,transparent)}.onv{font-size:15px;font-weight:700;fill:#fff!important;pointer-events:none}.onr{font-size:15px;font-weight:600;pointer-events:none}text.onvs{font-size:12.5px}
+.mfn{fill:var(--fed)}.nw{fill:var(--gold)}.axe{fill:url(#hatch)}.onmfn{font-size:14px;font-weight:600;fill:#fff!important;pointer-events:none}.onaxe{font-size:14px;font-weight:600;pointer-events:none}
+.tB .grid,.tB .tick{stroke:color-mix(in srgb,var(--ink) 14%,transparent)}
+.k5{background:var(--t5)}.k10{background:var(--t10)}.k15{background:var(--t15)}.k-fed{background:var(--fedsoft)}.k-st{background:var(--gold)}.k-over{background:var(--over)}.k-under{background:var(--under)}.k-us{background:var(--gold)}
+.k-mfn{background:var(--fed)}.k-nw{background:var(--gold)}.k-axe{background:repeating-linear-gradient(45deg,var(--ink3) 0 1.5px,transparent 1.5px 5px);box-shadow:inset 0 0 0 1px var(--ink3)}
+.k-yea{background:var(--over)}.lg i.k-nay{border:1.5px solid var(--over)}.k-adm{background:var(--ctx)}
 
-/* 接下來 */
-.nx{display:grid;gap:8px;margin-top:16px}
-.nr{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
-.nr .d{font-weight:700;font-size:14.5px}
-.nr .d.u{color:var(--muted)}
-.nr .t{font-size:14.5px;line-height:1.6}
-.miss{margin-top:16px;background:var(--soft);border:1px dashed var(--muted);border-radius:12px;padding:12px 16px}
-.miss h3{font-size:15.5px}
-.miss ul{margin:6px 0 0;padding-left:1.2em;font-size:14.5px;display:grid;gap:4px}
+/* ---------- 各種版塊 ---------- */
+.card{background:none;border:0}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:80px}
+.gc{border-top:3px solid var(--c);padding-top:16px}
+.gok{--c:var(--fed)}.g232{--c:var(--gold)}.gno{--c:var(--ctx)}.gmid{--c:var(--gold)}
+.gc h3{font-size:22px;font-weight:700;line-height:1.5}
+.gc .sub{font-size:15px;color:var(--ink3);line-height:1.6}
+.gc ul{margin-top:14px}
+.gc li{font-size:16px;line-height:1.75;padding:12px 0;border-top:1px solid var(--rule)}
 
-/* 來源 */
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
-.stat b{display:block;font-size:clamp(19px,5vw,23px);line-height:1.25;white-space:nowrap}
-.stat span{display:block;font-size:13px;color:var(--muted)}
-.fn{margin-top:16px;padding:12px 16px}
-.fn ol{margin:0;padding-left:1.8em;display:grid;gap:7px;font-size:13.5px;line-height:1.6}
-.fn li .lv{margin-right:4px}
-.fn a{color:var(--acc);word-break:break-all}
-.foot{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.7}
+.oqs{margin-top:44px;border-top:1px solid var(--rule)}
+.oq{border-bottom:1px solid var(--rule)}
+.oq summary{display:grid;grid-template-columns:minmax(0,1fr) 20px;gap:16px;cursor:pointer;list-style:none;padding:13px 0;font-size:15.5px;line-height:1.7;color:var(--ink2)}
+.oq summary::-webkit-details-marker{display:none}
+.oq summary>span,.src .stat span{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}.oq summary b{color:var(--acc);margin-right:10px}
+.oq summary::after{content:"";width:13px;height:13px;margin-top:7px;justify-self:end;background:linear-gradient(var(--ink2),var(--ink2)) center/13px 1.5px no-repeat,linear-gradient(var(--ink2),var(--ink2)) center/1.5px 13px no-repeat}
+.oq[open] summary::after{background:linear-gradient(var(--ink2),var(--ink2)) center/13px 1.5px no-repeat}
+.oq summary:hover{color:var(--ink)}
+.oq q{display:block;background:none;font-family:Georgia,var(--serif);font-size:17px;line-height:1.75;padding:4px 36px 22px 20px;margin-left:0;border-left:2px solid var(--gold);margin-bottom:20px}
+.vr .oq,.cc .oq{border:0;margin-top:10px}.vr .oq summary,.cc .oq summary{padding:6px 0;font-size:14.5px;border-top:1px dotted var(--rule)}
 
-/* 新增：先搞懂背景與 17 項產品舉例 */
-.subh{margin-top:22px;font-size:16.5px;line-height:1.4}
-.bg-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
-.bgc{padding:14px 16px;display:grid;gap:8px;align-content:start}
-.bgc h3{font-size:16px;line-height:1.4}
-.bgc p{font-size:14.5px;line-height:1.65}
-.bgc ul{margin:0;padding-left:1.2em;display:grid;gap:5px;font-size:14px;line-height:1.55}
-.myth{margin-top:14px;background:var(--tw-bg);border:1px solid var(--tw);border-radius:12px;padding:12px 16px;font-size:14.5px;line-height:1.65}
-.myth h3{font-size:15.5px;color:var(--tw);margin-bottom:4px}
-.myth ul{margin:4px 0 0;padding-left:1.25em;display:grid;gap:5px}
+.tbl-wrap{margin-top:26px}
+.ctbl,.ptbl{width:100%;border-collapse:collapse;font-size:16px;line-height:1.75;border-top:2px solid var(--ink)}
+.ctbl th,.ptbl th{font-size:14px;font-weight:600;color:var(--ink3);text-align:left;padding:10px 28px 10px 0;border-bottom:1px solid var(--rule);white-space:nowrap}
+.ctbl td,.ptbl td{vertical-align:top;padding:15px 28px 15px 0;border-bottom:1px solid var(--rule);color:var(--ink2)}
+.ctbl td:first-child{color:var(--ink);width:25%}.ctbl.cw td:first-child{width:auto}
+.ctbl td:nth-child(2){color:var(--ink)}
 
-.tbl-wrap{margin-top:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
-.ctbl,.ptbl{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.55}
-.ctbl{min-width:540px}
-.ptbl{min-width:760px}
-.ctbl th,.ctbl td,.ptbl th,.ptbl td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-.ctbl thead th,.ptbl thead th{background:var(--soft);font-size:13px;font-weight:700;white-space:nowrap}
-.ctbl tbody tr:last-child td,.ptbl tbody tr:last-child td{border-bottom:none}
-.ptbl th.num,.ptbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.ptbl td.num b{font-size:14.5px}
-.ptbl tr.grp td{background:var(--soft);font-weight:700;font-size:13.5px;color:var(--ink);padding:7px 11px}
-.ptbl .code{display:block;font-size:12px;color:var(--muted);font-family:Consolas,"Cascadia Mono",monospace}
-.ptbl .subv{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
-.ptbl .hi{color:var(--tw)}
-.ptbl .ok{color:var(--ok)}
-.ptbl .bad{color:var(--bad)}
+.gloss-pop{margin-top:44px;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
+.gloss-pop>summary{display:flex;justify-content:space-between;align-items:baseline;cursor:pointer;list-style:none;padding:16px 0;font-weight:700;font-size:18px}
+.gloss-pop>summary small{font-weight:400;color:var(--ink3);font-size:15px;margin-left:12px}
+.gloss-pop>summary::-webkit-details-marker{display:none}
+.gloss-pop>summary::after{content:"展開";font-size:14.5px;color:var(--acc)}
+.gloss-pop[open]>summary::after{content:"收起"}
+.gloss-pop dl{display:grid;grid-template-columns:1fr 1fr;gap:26px 48px;padding:10px 0 32px}
+.gloss-pop .fold{padding:4px 0 32px}.gloss-pop .fold>:first-child{margin-top:0}
+.gloss-pop dt{font-weight:700;font-size:16.5px}
+.gloss-pop dd{font-size:15.5px;line-height:1.8;color:var(--ink2);margin-top:2px}
 
-.chain{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.chain li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;box-shadow:var(--shadow)}
-.chain li .step{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;font-size:12.5px;font-weight:700;color:var(--muted)}
-.chain li .num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;flex-shrink:0}
-.chain li.now-step{border:2px solid var(--tw);background:var(--tw-bg)}
-.chain li.now-step .num{background:var(--tw)}
-.chain li b{display:block;font-size:15px;line-height:1.4;margin-bottom:4px}
-.chain li .src{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:12px;color:var(--muted)}
+.vs{margin-top:48px}
+.vr{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:48px;padding:26px 0;border-top:1px solid var(--rule)}
+.vr:first-child{border-top:2px solid var(--ink)}
+.vr .h{font-family:var(--serif);font-weight:700;font-size:21px;line-height:1.65}
+.vr .h small{display:block;font:400 14px/1.6 var(--sans);color:var(--ink3);margin-top:8px}
+.vr .o{font-size:16.5px;line-height:1.85;color:var(--ink2)}
+.vr .o small{display:block;font-size:14px;font-weight:700;color:var(--acc);line-height:1.6;margin-bottom:2px}
 
-.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
-.gloss div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.6}
-.gloss b{display:block;font-size:14.5px;margin-bottom:2px}
+.rul{margin-top:44px;border-top:2px solid var(--ink)}
+.rul .r{display:grid;grid-template-columns:minmax(0,5fr) 124px minmax(0,6fr);gap:28px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--rule)}
+.issue{font-weight:700;font-size:17px;line-height:1.6}
+.issue small{display:block;font-weight:400;font-size:14.5px;color:var(--ink3)}
+.why{font-size:16px;line-height:1.75;color:var(--ink2)}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:15.5px;font-weight:700;white-space:nowrap}
+.chip svg{width:17px;height:17px;flex:none}
+.ctbl .chip{gap:5px;margin-right:14px}.chip.ok,.chip.new{color:var(--acc)}.chip.mid{color:var(--goldtx)}.chip.bad{color:var(--bad)}.chip.out{color:var(--ink3)}
 
-.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
-.fc{padding:12px 14px;border-top:4px solid var(--c)}
-.fc h3{font-size:15px;color:var(--c);line-height:1.35}
-.fc p{font-size:13.5px;line-height:1.6;margin-top:5px}
-.fc .eq{margin-top:6px;background:var(--soft);border-radius:8px;padding:6px 9px;font-size:13px;font-weight:700}
-.f-now{--c:var(--s-old)} .f-prop{--c:var(--tw)} .f-alt{--c:var(--bad)}
+.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin-top:26px}
+.cc{border-top:1px solid var(--rule);padding:22px 0 26px}
+.cc .who{font-family:var(--serif);font-weight:700;font-size:20px;line-height:1.5}
+.cc .role{font-size:14.5px;color:var(--ink3);line-height:1.6}
+.cc .say{font-size:16.5px;line-height:1.8;margin-top:10px}
+.cc .chk{font-size:15px;line-height:1.75;color:var(--ink2);margin-top:12px}
+.cc .chk b{color:var(--acc);margin-right:8px}
+.cc .top{float:right;display:flex;gap:6px;margin:4px 0 0 12px}
+.lv{font-family:var(--sans);display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;line-height:1;border-radius:10px;height:20px;min-width:20px;padding:0 6px;white-space:nowrap;vertical-align:2px}
+.lvA{background:var(--fed);color:var(--onfed,#fff)}.lvB{background:none;box-shadow:inset 0 0 0 1.5px var(--fed);color:var(--acc)}
+.lvC{background:var(--rule);color:var(--ink2)}.lvU{box-shadow:inset 0 0 0 1.5px var(--gold);color:var(--goldtx)}
+.tl .lv,.ctbl .lv{margin-left:8px}.nb>.lv+.rj,.nb>.lv+.lv{margin-left:5px}
 
-.assume{margin-top:14px;background:var(--mid-bg);border:1px dashed var(--mid);border-radius:12px;padding:11px 15px;font-size:14px;line-height:1.65}
-.assume b{color:var(--ink)}
+ol.tl{margin-top:34px;position:relative}
+ol.tl::before{content:"";position:absolute;left:151px;top:14px;bottom:20px;width:1.5px;background:var(--rule)}
+ol.tl li{position:relative;display:grid;grid-template-columns:130px minmax(0,1fr);gap:44px;padding:13px 0}
+ol.tl li::before{content:"";position:absolute;left:146px;top:25px;width:11px;height:11px;border-radius:50%;background:var(--paper);border:2px solid var(--ink3);box-shadow:0 0 0 4px var(--paper)}
+ol.tl li.us::before{background:var(--fed);border-color:var(--fed)}ol.tl li.tw::before{background:var(--gold);border-color:var(--gold)}
+ol.tl .d{font-size:15.5px;font-weight:600;color:var(--ink2);line-height:1.85;font-variant-numeric:tabular-nums}
+ol.tl .d small{display:block;font-weight:400;font-size:13.5px;color:var(--ink3);line-height:1.5}
+ol.tl .e{font-size:16.5px;line-height:1.8}
+ol.tl li.big{padding:20px 0}
+ol.tl li.big::before{width:19px;height:19px;left:142px;top:34px;background:var(--gold);border-color:var(--gold)}
+ol.tl li.big .e{font-size:22px;font-family:var(--serif);line-height:1.6}
+ol.tl li.big .d{font-size:18px;color:var(--ink);font-weight:700}
+ol.tl li.fut::before{background:var(--paper);border:1.5px dashed var(--ink3)}
 
-.pchart{margin-top:16px;padding:14px 16px;display:grid;gap:14px}
-.pr{display:grid;grid-template-columns:168px minmax(0,1fr);gap:12px;align-items:center}
-.pr .pn{font-size:14px;font-weight:700;line-height:1.4}
-.pr .pn small{display:block;font-weight:400;color:var(--muted);font-size:12px}
-.pr .bars{display:grid;gap:5px}
-.pr .br{display:grid;grid-template-columns:56px minmax(0,1fr) 48px;gap:8px;align-items:center;font-size:12.5px}
-.pr .br .lb{color:var(--muted);text-align:right;white-space:nowrap}
-.pr .br .tr{height:16px;background:var(--soft);border-radius:5px;overflow:hidden;position:relative}
-.pr .br .tr i{display:block;height:100%;border-radius:5px}
-.pr .br .tr i.c-now{background:var(--s-old)}
-.pr .br .tr i.c-prop{background:var(--s-new)}
-.pr .br .tr i.c-alt{background:var(--bad)}
-.pr .br .tr i.c-zero{background:var(--ok);min-width:4px}
-.pr .br .val{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-.scroll-hint{font-size:12.5px;color:var(--muted);margin-top:12px}
+.nx{margin-top:48px;border-top:2px solid var(--ink)}
+.nr{display:grid;grid-template-columns:232px minmax(0,1fr);gap:32px;padding:24px 0;border-bottom:1px solid var(--rule)}
+.nr .d{font-family:var(--serif);font-weight:700;font-size:22px;line-height:1.5}
+.nr .d.u{color:var(--ink3)}
+.nr .t{font-size:17px;line-height:1.85;color:var(--ink2)}
+.nr .t b:first-child{color:var(--ink)}
+.nr .turn{display:block;margin-top:8px;padding-left:22px;position:relative;color:var(--ink);font-size:16px}
+.nr .turn::before{content:"";position:absolute;left:0;top:.62em;width:11px;height:11px;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold)}
+.miss{margin-top:72px}
+.miss h3{font-size:22px}
+.miss ul{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin-top:14px}
+.miss li{font-size:16px;line-height:1.75;color:var(--ink2);padding:12px 0 12px 26px;border-top:1px solid var(--rule);position:relative}
+.miss li::before{content:"";position:absolute;left:0;top:22px;width:11px;height:11px;border:1.5px solid var(--ink3);border-radius:50%}
+.related{margin-top:72px}
+.related h3{font-size:22px}
+.related h3 small{display:block;font-weight:400;font-size:15px;color:var(--ink3)}
+.related ol{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin-top:14px}
+.related li{border-top:1px solid var(--rule);padding:16px 0 18px}
+.related .rq{display:block;font-family:var(--serif);font-weight:700;font-size:18px;line-height:1.6}
+.related .rw{display:block;font-size:15px;line-height:1.7;color:var(--ink2);margin-top:4px}
 
-@media (max-width:900px){
-  .ladder{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}
-  .g3,.cnt,.bg-cards,.chain,.f3{grid-template-columns:minmax(0,1fr)}
-  .cl,.gloss{grid-template-columns:minmax(0,1fr)}
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* ---------- 來源（深色底收尾） ---------- */
+section.src{background:var(--hero);color:var(--heroink);padding:96px 0 72px;--acc:var(--bright);--ink2:var(--heromut);--ink3:var(--heromut);--rule:var(--heroline);--ink:var(--heroink);--goldtx:var(--bright)}
+.src h2.sec .k{color:var(--bright)}.src h2.sec .c{font-size:30px}
+.src .trial{font-size:17px;line-height:1.9;margin-top:20px;color:var(--heromut)}
+.src .trial b{color:var(--heroink)}
+.src .dots{margin-top:36px;max-width:884px}
+.sdA{fill:var(--heroink)}.sdC{fill:none;stroke:var(--heromut);stroke-width:1.5}.sdU{fill:var(--srcu,var(--bright))}.sdB{fill:var(--hero2);stroke:var(--heroink);stroke-width:2.5}
+.sdt{font-size:12px!important;font-weight:700;pointer-events:none}.sdtA{fill:var(--hero)!important}.sdtU{fill:var(--srcut,var(--hero))!important}.sdtC,.sdtB{fill:var(--heroink)!important}
+.srck{margin-top:22px;color:var(--heromut)}.srck i{width:14px;height:14px;border-radius:50%}.srck .kA{background:var(--heroink)}.srck .kU{background:var(--srcu,var(--bright))}.srck .kC{box-shadow:inset 0 0 0 1.5px var(--heromut)}.srck .kB{background:var(--hero2);box-shadow:inset 0 0 0 2.5px var(--heroink)}.src .srcn{font-size:14px;margin-top:6px;color:var(--heromut)}
+.src .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 40px;margin-top:30px}.g>.stats{grid-column:text/end}
+.src .stat b{font-size:26px;line-height:1.4}.src .stat span{display:block;text-wrap:balance;font-size:15px;line-height:1.7;color:var(--heromut)}
+.src .fn{margin-top:44px}
+.g>.fn{grid-column:rail/end}
+.src .fn ol{columns:3;column-gap:52px;counter-reset:n}
+.src .fn li{break-inside:avoid;counter-increment:n;position:relative;padding:12px 0 14px 34px;border-top:1px solid var(--heroline);font-size:14px;line-height:1.75;color:var(--heromut);overflow-wrap:anywhere}
+.src .fn li::before{content:counter(n);position:absolute;left:0;top:12px;font-weight:700;color:var(--heroink)}
+.src .fn li a{color:var(--heroink);text-underline-offset:3px;text-decoration-color:var(--heroline)}
+.src .fn li .lv{margin-right:8px}.src .lvA{background:var(--heroink);color:var(--hero)}.src .lvB{box-shadow:inset 0 0 0 2px var(--heroink);color:var(--heroink)}.src .lvC{background:none;box-shadow:inset 0 0 0 1.5px var(--heromut);color:var(--heroink)}.src .lvU{background:var(--srcu,var(--bright));color:var(--srcut,var(--hero));box-shadow:none}
+.src .fn li:target{background:var(--hero2)}
+.src .foot{margin-top:40px;font-size:14px;line-height:1.85;color:var(--heromut)}
+
+/* ---------- 浮動提示 ---------- */
+#tip{position:fixed;z-index:50;pointer-events:none;background:var(--tip);color:var(--tipink);border-radius:4px;padding:9px 13px;font-size:14px;line-height:1.6;max-width:330px;opacity:0;transition:opacity .12s;box-shadow:0 6px 24px rgba(0,0,0,.22)}
+#tip.on{opacity:1}
+#tip b{display:block;font-size:15.5px}
+#tip.src{font-size:13.5px}
+
+/* ---------- 舊文章的 CSS 長條圖：沿用原本的標記，只換樣子 ---------- */
+.band .rowlab{font-size:15px;line-height:1.6;color:var(--ink2)}.band .track+.rowlab{margin-top:22px}.band .rowlab+.track{margin-top:7px}
+.track{position:relative;display:flex;gap:2px;height:40px;margin-top:12px}
+/* 顏色一律跟圖例同一個變數；沒有名字的段落是「剩下的部分」，用最淺的底 */
+.seg{height:100%;background:var(--rule2);box-shadow:inset 0 0 0 1px var(--rule)}.seg[class*=" "]{box-shadow:none}.seg.no{background:var(--b-oth)}.seg.ok{background:var(--ok)}.seg.ask{background:var(--b-add)}.seg.num{background:var(--b-net)}.seg.mid,.seg.hot{background:var(--gold)}.seg.bad{background:var(--bad)}
+.ticks{position:relative;height:26px;font-size:14px;color:var(--ink3)}.ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}.ticks span:first-child{transform:none}.ticks span:last-child{transform:translateX(-100%)}
+.keyl,.rkey{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14.5px;color:var(--ink2);margin-top:14px}
+.keyl span,.rkey span{display:inline-flex;align-items:center;gap:8px}.keyl i,.rkey i{width:13px;height:13px;border-radius:2px}
+.rr{display:grid;grid-template-columns:132px minmax(0,1fr) 150px;gap:16px;align-items:center;padding:7px 0}
+.rr .nm{font-size:16px;text-align:right}.rr.tw .nm{font-weight:700}
+.rr .tr{position:relative;height:22px}.rr .tr i{position:absolute;inset:0 auto 0 0;border-radius:0 4px 4px 0;background:var(--fed)}
+.rr .tr i.oth{background:var(--b-oth)}.rr .tr i.add{background:var(--b-add)}.rr.tw .tr i{background:var(--gold)}.card:has(.rkey) .rr.tw .tr i{background:var(--b-net);outline:2px solid var(--gold);outline-offset:2px}.card:has(.rkey) .rr.tw .tr i.add{background:var(--b-add)}.card:has(.rkey) .rr.tw .tr i.oth{background:var(--b-oth)}.rr .tr .thr{position:absolute;top:-7px;bottom:-7px;width:0;border-left:1.5px dashed var(--goldtx)}
+.rr .v b{font-size:17px}.rr .v small{display:block;text-wrap:balance;font-size:13.5px;color:var(--ink3);line-height:1.4}
+.sr{display:grid;grid-template-columns:210px minmax(0,1fr) 70px;gap:18px;align-items:center;padding:8px 0}
+.sr .nm{font-size:16px;font-weight:700;line-height:1.5}.sr .nm small{display:block;font-weight:400;font-size:14px;color:var(--ink3)}
+.sr .bar{display:flex;gap:2px;height:24px}.sr .bar i{display:flex;align-items:center;padding-left:8px;font-size:14px;font-weight:700;color:#fff;white-space:nowrap;min-width:0}
+.sr .bar i:last-child{border-radius:0 4px 4px 0}.bar .mfn{background:var(--s-mfn)}.bar .old{background:var(--s-old)}.sr .bar .old{color:var(--onfed,#fff)}.sr .bar .new{color:var(--onnew,#fff)}.bar .new{background:var(--s-new)}.sr .bar .sv-low{background:var(--rule);color:var(--ink)}.sr .bar i{overflow:hidden}
+.sr .tot{font-size:21px;font-weight:700;white-space:nowrap}
+.pr{display:grid;grid-template-columns:200px minmax(0,1fr);gap:22px;align-items:center;padding:12px 0}
+.pr .pn{font-size:18px;font-weight:700;line-height:1.5}.pr .pn.in{padding-left:18px}.pr .pn small{display:block;font-weight:400;font-size:14px;color:var(--ink3)}
+.pr .br{display:grid;grid-template-columns:70px minmax(0,1fr) 62px;gap:12px;align-items:center;padding:3px 0;font-size:14.5px}
+.pr .br .lb{font-size:14px;color:var(--ink3);text-align:right;fill:none}.pr .br .tr{height:18px}.pr .br .tr i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--ctx)}.pr .br .tr i.c-now{background:var(--s-old)}.pr .br .tr i.c-prop{background:var(--s-new)}.pr .br .tr i.c-alt{background:var(--bad)}.pr .br .tr i.c-zero{background:var(--fed);min-width:4px}.pr .br .val{font-weight:700}
+.ms .bars{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:20px;height:180px;align-items:end;border-bottom:1px solid var(--ink3)}
+.ms .bars>div{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.ms .bars b{font-size:19px}.ms .bars i{display:block;width:56px;background:var(--gold);border-radius:4px 4px 0 0}
+.ms .lab{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:20px;text-align:center;font-size:14.5px;margin-top:10px;line-height:1.5}.ms .lab small{display:block;color:var(--ink3);font-size:13.5px}
+.ms .ruler{display:flex;margin-top:14px;font-size:14px;color:var(--ink2)}.ms .ruler span{border-top:2px solid var(--rule);padding:6px 8px 0;text-align:center;text-wrap:balance}.ms .ruler .s{display:flex;justify-content:center;min-width:0;padding-left:0;padding-right:0;white-space:nowrap}.ms .ruler .wait{border-color:var(--gold);color:var(--goldtx);font-weight:700}
+
+.band .ticks .low{top:17px}.band .ticks:has(.low){height:44px}.ms .ruler .none-listed{border-color:var(--ctx);color:var(--ink3)}
+.units{display:grid;gap:20px}
+.urow{display:grid;grid-template-columns:190px minmax(0,1fr);gap:24px;align-items:start}
+.urow .nm{font-size:16px;font-weight:700;line-height:1.5}.urow .nm small{display:block;font-weight:400;font-size:14px;color:var(--ink3)}
+.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:3px;max-width:722px}
+.cells i{aspect-ratio:1;border-radius:2px;background:var(--fed)}.cells.plan i{background:var(--under)}.cells.real i{background:var(--ctx)}.cells.focus i{background:var(--gold)}
+.cells i.half{background:linear-gradient(90deg,var(--fed) 50%,var(--rule2) 50%)}.cells.plan i.half{background:linear-gradient(90deg,var(--under) 50%,var(--rule2) 50%)}.cells.real i.half{background:linear-gradient(90deg,var(--ctx) 50%,var(--rule2) 50%)}.cells.focus i.half{background:linear-gradient(90deg,var(--gold) 50%,var(--rule2) 50%)}
+
+/* 一步一步的流程、三欄說明、三個小數字、補充說明 */
+.chain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:40px}
+.chain li{position:relative;border-top:2px solid var(--fed);padding-top:16px;font-size:16px;line-height:1.75;color:var(--ink2)}
+.chain li::after{content:"";position:absolute;right:-25px;top:-6px;width:9px;height:9px;border-top:2px solid var(--fed);border-right:2px solid var(--fed);transform:rotate(45deg)}
+.chain li:last-child::after,.chain li:nth-child(3n)::after{display:none}
+.chain:has(>li:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr));gap:30px}.chain:has(>li:nth-child(4):last-child) li:nth-child(3)::after{display:block}.chain:has(>li:nth-child(4):last-child) li::after{right:-20px}
+.chain .step{display:flex;flex-direction:row-reverse;justify-content:flex-end;align-items:baseline;gap:10px;font-size:14.5px;color:var(--ink3)}
+.chain .num{font:900 28px/1 var(--serif);color:var(--fed)}
+.chain li b{display:block;font-size:18px;line-height:1.55;color:var(--ink);margin:8px 0 4px}
+.chain li.now-step{border-color:var(--gold)}.chain li.now-step .num,.chain li.now-step .step{color:var(--goldtx);font-weight:700}
+.srcs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13.5px;line-height:1.6;color:var(--ink3);margin-top:10px}.srcs sup{top:0;line-height:1}
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:48px}
+.fc{border-top:3px solid var(--c,var(--fed));padding-top:16px}.f-now{--c:var(--fed)}.g-mid{--c:var(--gold)}.g-out,.gout{--c:var(--ctx)}
+.fc h3{font-size:19px;line-height:1.6}.fc p{font-size:16px;line-height:1.8;color:var(--ink2);margin-top:10px}.fc p b{color:var(--ink)}
+.fc .eq{margin-top:16px;border-top:1px solid var(--rule);padding-top:10px;font-size:15px;font-weight:700}
+.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:32px}
+.cnt>div{border-top:1px solid var(--rule);padding-top:14px}.cnt>div>b{display:block;font-size:36px;line-height:1.2;letter-spacing:-.01em}.cnt>div>span{display:block;font-size:15px;line-height:1.7;color:var(--ink2);margin-top:6px}
+.assume{margin-top:32px;border-left:3px solid var(--gold);padding-left:22px;font-size:16px;line-height:1.85;color:var(--ink2)}.assume b{color:var(--ink)}
+.xlst,.pts{margin-top:20px;display:grid;gap:12px}.xlst li,.pts li{position:relative;padding-left:22px;font-size:16.5px;line-height:1.85;color:var(--ink2)}.xlst li::before,.pts li::before{content:"";position:absolute;left:2px;top:.82em;width:7px;height:7px;border-radius:50%;background:var(--fed)}.xlst b,.pts b{color:var(--ink)}
+.para,.txt{margin-top:24px}.tsub{display:block;font-size:14px;color:var(--ink3);line-height:1.6}
+.scroll-hint{display:none}
+.ptbl th.num,.ptbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.ptbl td:first-child{color:var(--ink);font-weight:700}
+.ptbl .code,.ptbl .subv{display:block;font-size:14px;color:var(--ink3);font-weight:400}.ptbl .hi{color:var(--goldtx)}.ptbl .grp td{font-weight:700;color:var(--ink);padding-top:26px}
+
+/* ---------- 窄螢幕 ---------- */
+@media (max-width:1180px){
+  .g{grid-template-columns:[rail text] minmax(0,1fr) [side end]}
+  .g>.w,.g>.full,.g>.lab{grid-column:text}
+  .g>p,.g>.take,.g>h2,.g>h3,.g>.oqs,.g>.gloss-pop{max-width:720px}
+  .rail{display:none}
+  .g>.fn{grid-column:text}.src .fn ol{columns:2}
+  .hero-in{grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:36px}
+  .concl .w{margin-top:20px}
 }
-@media (max-width:640px){
-  .ladder{grid-template-columns:minmax(0,1fr);row-gap:14px}
-  .ladder li.now{margin-top:6px}
-  .rr{grid-template-columns:64px minmax(0,1fr) 96px;gap:8px}
-  .rr .nm{font-size:13.5px}
-  .rr .v{font-size:13px}
-  .sr{grid-template-columns:minmax(0,1fr) 52px;row-gap:4px}
-  .sr .nm{grid-column:1 / -1}
-  .pr{grid-template-columns:minmax(0,1fr);gap:6px}
-  .pr .br{grid-template-columns:50px minmax(0,1fr) 46px;gap:6px}
-  .tl::before{left:7px}
-  .tl li{grid-template-columns:minmax(0,1fr);gap:2px;padding:6px 0 6px 28px}
-  .tl li::before{left:2px}
-  .tl li.big::before{left:0}
-  .tl .d{text-align:left}
-  .vr{grid-template-columns:minmax(0,1fr)}
-  .nr{grid-template-columns:minmax(0,1fr);gap:2px}
+@media (min-width:721px){.ctbl td.ponly{display:none}}
+@media (max-width:940px){
+  .hero-in{grid-template-columns:minmax(0,1fr);padding:28px 24px 44px}
+  .hero-v{max-width:600px}
+  .g3,.f3,.chain,.chain:has(>li:nth-child(4):last-child){grid-template-columns:1fr;gap:44px}
+  .chain li:nth-child(3n):not(:last-child)::after{display:block}.src .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .chain li::after,.chain:has(>li:nth-child(4):last-child) li::after{right:auto;left:8px;top:auto;bottom:-29px;transform:rotate(135deg)}
+  .cnt{gap:24px}
+  .cl,.gloss-pop dl,.miss ul,.related ol{grid-template-columns:1fr}
+  .src .fn ol{columns:1}
+  .g>.fn{grid-column:text}
 }
-/* ===== 共用追加樣式（301 那篇沒有、之後每篇都用）。init_template.py 會把這個檔併進 template\head.html ===== */
-
-/* 長引文自己一行 */
-.qline{display:block;margin-top:6px;font-family:Consolas,"Cascadia Mono",monospace;font-size:12.5px;line-height:1.6;color:var(--muted);quotes:"\201c" "\201d"}
-
-/* --- v2 結構：首屏四問、跳轉按鈕、收合的來源等級／名詞速查／原文 --- */
-.four{margin-top:14px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
-.four h2{font-size:17px}
-.four dl{margin:8px 0 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 12px}
-.four dt{font-size:13.5px;font-weight:800;color:var(--acc);padding-top:1px}
-.four dd{margin:0;font-size:15.5px;line-height:1.65}
-.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.jump a{flex:1 1 220px;display:block;text-decoration:none;font-size:14.5px;font-weight:700;color:var(--acc);background:var(--acc-bg);border:1px solid var(--acc);border-radius:10px;padding:9px 12px}
-.legend-pop,.gloss-pop{margin-top:12px;font-size:13.5px}
-.legend-pop summary,.gloss-pop summary{cursor:pointer;color:var(--acc);font-weight:700}
-.legend-pop>div,.legend-pop>ul,.gloss-pop>dl{margin:8px 0 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
-.legend-pop>div,.legend-pop>ul{display:grid;gap:6px;list-style:none}
-.gloss-pop dl{display:grid;gap:6px}
-.gloss-pop dt{font-weight:700}
-.gloss-pop dd{margin:0 0 4px;color:var(--muted)}
-.oq{margin:6px 0 2px;font-size:13px}
-.oq summary{cursor:pointer;color:var(--muted);font-weight:600}
-.oq q{display:block;margin-top:6px;padding:8px 12px;background:var(--soft);border-left:3px solid var(--acc);border-radius:6px;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.6;color:var(--ink);quotes:"\201c" "\201d"}
-
-/* --- v3 圖像元件（2026-12-01）。顏色語意固定：綠＝准或已確認、黃＝附條件或延後、紅＝駁回或沒准、灰＝不在權限或媒體說法、藍＝中性數字 --- */
-
-/* 1 首屏：三個大數字＋進度條 */
-.hero3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
-.hero3 div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow)}
-.hero3 b{display:block;font-size:clamp(19px,5.6vw,28px);line-height:1.2}
-.hero3 span{display:block;font-size:12.5px;color:var(--muted);line-height:1.45}
-.hero3 .ok b{color:var(--ok)} .hero3 .mid b{color:var(--mid)} .hero3 .bad b{color:var(--bad)} .hero3 .num b{color:var(--acc)}
-.steps{display:flex;gap:4px;margin:10px 0 0;padding:0;list-style:none}
-.steps li{flex:1 1 0;min-width:0;font-size:11.5px;line-height:1.35;text-align:center;padding:6px 3px;border-radius:8px;background:var(--soft);color:var(--muted)}
-.steps li b{display:block;font-size:12.5px}
-.steps li.done{background:var(--ok-bg);color:var(--ok)}
-.steps li.now{background:var(--tw);color:var(--card)}
-
-/* 2 範圍帶：把一段範圍（高度、金額、稅率區間）照比例切成幾段 */
-.band{margin-top:14px;padding:16px 16px 14px}
-.band .rowlab{font-size:13px;font-weight:700;margin:10px 0 4px}
-.band .rowlab:first-child{margin-top:0}
-.band .track{position:relative;display:flex;height:30px;border-radius:7px;overflow:hidden;background:var(--soft)}
-.band .seg{height:100%}
-.seg.ok{background:var(--ok)} .seg.mid{background:var(--mid)} .seg.bad{background:var(--bad)} .seg.ask{background:var(--b-add)} .seg.num{background:var(--b-net)}
-.seg.no{background:repeating-linear-gradient(45deg,var(--b-oth) 0 6px,transparent 6px 12px)}
-.band .ticks{position:relative;height:34px;font-size:11.5px;color:var(--muted)}
-.band .ticks span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
-.band .ticks span.low{top:17px}
-.band .ticks span:first-child{transform:none}
-.band .ticks span:last-child{transform:translateX(-100%)}
-.keyl{display:grid;gap:5px;margin-top:10px;font-size:13.5px}
-.keyl span{display:flex;gap:8px;align-items:baseline}
-.keyl i{flex:0 0 14px;height:12px;border-radius:3px;display:inline-block;transform:translateY(1px)}
-
-/* 3 單位圖：一格代表固定數量，量級差很多時用（橫條會細到看不見） */
-.units{margin-top:14px;padding:14px 16px;display:grid;gap:12px}
-.urow{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:start}
-.urow .nm{font-size:13.5px;font-weight:700;line-height:1.4}
-.urow .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
-.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:2px;max-width:560px}
-.cells i{aspect-ratio:1;border-radius:2px;background:var(--b-net)}
-.cells.plan i{background:var(--b-add)}
-.cells.real i{background:var(--b-oth)}
-.cells i.half{background:linear-gradient(90deg,var(--b-net) 50%,var(--soft) 50%)}
-.cells.plan i.half{background:linear-gradient(90deg,var(--b-add) 50%,var(--soft) 50%)}
-.cells.real i.half{background:linear-gradient(90deg,var(--b-oth) 50%,var(--soft) 50%)}
-
-/* 4 階梯圖＋時間尺：幾個期限各要做到多少、彼此隔多久 */
-.ms{margin-top:14px;padding:16px}
-.ms .bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;align-items:end;height:150px;border-bottom:2px solid var(--line)}
-.ms .bars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
-.ms .bars b{font-size:14px;margin-bottom:3px}
-.ms .bars i{display:block;background:var(--b-net);border-radius:6px 6px 0 0;min-height:4px}
-.ms .lab{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;text-align:center;font-size:12.5px;margin-top:6px}
-.ms .lab small{display:block;color:var(--muted);font-size:11.5px}
-.ruler{display:flex;margin-top:14px;font-size:11.5px;color:var(--muted);text-align:center}
-.ruler span{border-top:4px solid var(--b-add);padding-top:4px;min-width:0}
-.ruler span.wait{border-top-color:var(--mid)}
-
-/* 5 裁決列：一列一個爭點，中間的色塊是結果 */
-.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;white-space:nowrap}
-.chip.ok{background:var(--ok-bg);color:var(--ok)} .chip.mid{background:var(--mid-bg);color:var(--mid)}
-.chip.bad{background:var(--bad-bg);color:var(--bad)} .chip.out{background:var(--soft);color:var(--muted)}
-.rul{display:grid;gap:8px;margin-top:14px}
-.rul .r{display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(0,1.6fr);gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
-.rul .r .chip{justify-self:start}
-.rul .issue{font-size:14.5px;font-weight:700;line-height:1.4}
-.rul .issue small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
-.rul .why{font-size:13.5px;line-height:1.5;color:var(--muted)}
-
-/* 6 來源強度條：這篇有多少靠官方原文 */
-.srcbar{margin-top:14px;padding:14px 16px}
-.srcbar .track{display:flex;height:26px;border-radius:7px;overflow:hidden}
-.srcbar .track i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:var(--card);min-width:0;white-space:nowrap;overflow:hidden}
-.srcbar .track i.a{background:var(--ok)} .srcbar .track i.b{background:var(--acc)} .srcbar .track i.u{background:var(--tw)} .srcbar .track i.c{background:var(--mid)}
-
-@media (max-width:640px){
-  .four dl{grid-template-columns:minmax(0,1fr);gap:2px}
-  .four dd{margin-bottom:8px}
-  .hero3{grid-template-columns:minmax(0,1fr)}
-  .hero3 div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center}
-  .hero3 b{font-size:20px;line-height:1.25}
-  .steps li{font-size:10.5px}
-  .steps li b{font-size:11.5px}
-  .urow{grid-template-columns:minmax(0,1fr);gap:4px}
-  .rul .r{grid-template-columns:minmax(0,1fr);gap:4px}
+@media (max-width:720px){
+  body{font-size:17px;line-height:1.88}
+  .g,.hero-in,.site,.prog{padding-left:20px;padding-right:20px}
+  .site{gap:20px;overflow:hidden;padding-top:16px;padding-bottom:12px}
+  .site nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:18px}
+  .site nav::after{content:"";flex:0 0 12px}
+  .hero-in{padding-top:20px}
+  .h1a{font-size:38px}.h1a.xlong{font-size:30px}.h1b{font-size:19px;margin-top:18px}
+  .kn{margin-top:-8px;padding-bottom:34px}
+  .asof{margin-top:20px}
+  .map-w{display:none}.map-n{display:block}
+  .mlg{grid-template-columns:repeat(4,auto);gap:8px}.mlg li{grid-template-columns:11px auto;column-gap:6px}.mlg i{width:11px;height:11px}.mlg b{font-size:16px}.mlg span{font-size:12.5px;white-space:nowrap}
+  .prog{grid-auto-flow:row;grid-auto-columns:auto;padding-top:20px;padding-bottom:22px}
+  .prog li{padding:0 0 16px 30px;display:flex;gap:12px;align-items:baseline}
+  .prog li b{font-size:16px;min-width:5.2em}
+  .prog li::before{top:7px}.prog li.now::before{left:-4px;top:4px}
+  .prog li::after,.prog li.next::after{left:5px;right:auto;top:18px;bottom:-7px;width:1px;height:auto}
+  .prog li.now::after{left:5px;top:24px;border-top:0;border-left:1px dashed var(--heromut);height:auto}
+  .prog li:last-child{padding-bottom:0}
+  .keys{grid-template-columns:1fr;padding:36px 0 34px}
+  .keys>div{padding:20px 0;border-left:0;border-top:1px solid var(--rule)}
+  .keys>div:first-child{border-top:0;padding-top:0}
+  .keys b{font-size:40px}.keys>div>span{margin-top:8px;font-size:15.5px}
+  .qa{grid-template-columns:1fr;gap:24px}
+  .know>div{grid-template-columns:1fr;gap:2px;padding:16px 0}
+  section{padding:72px 0 76px}
+  h2.sec .c{font-size:26px}
+  .take{font-size:18px;margin-top:20px}
+  .fig{margin-top:60px}.ft{font-size:21px}.fs{font-size:15px}
+  .plot-w{display:none}.plot-n{display:block}
+  h3.subh{font-size:21px;margin-top:60px}
+  .ctbl,.ctbl tbody,.ctbl tr,.ctbl td{display:block;width:auto}
+  .ctbl thead{display:none}
+  .ctbl tr{padding:16px 0;border-bottom:1px solid var(--rule)}
+  .ctbl td,.ctbl td:first-child{border:0;padding:0;width:auto}
+  .ctbl td:first-child{font-size:17.5px;margin-bottom:8px}
+  .ctbl td[data-l]{display:grid;grid-template-columns:102px minmax(0,1fr);gap:10px;padding:5px 0}
+  .ctbl td.ponly{color:var(--ink3)}
+  .ctbl td[data-l]::before{content:attr(data-l);color:var(--ink3);font-size:14px;line-height:1.5;padding-top:.3em;white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere}
+  .vr{grid-template-columns:1fr;gap:12px;padding:22px 0}.vr .h{font-size:20px}
+  .rul .r{grid-template-columns:minmax(0,1fr) auto;gap:4px 14px}.rul .why{grid-column:1/-1}
+  .nr{grid-template-columns:1fr;gap:6px}.nr .d{font-size:20px}
+  ol.tl::before{left:5px}ol.tl li{grid-template-columns:1fr;gap:0;padding:12px 0 12px 30px}
+  ol.tl li.big{padding:16px 0 18px 30px}
+  ol.tl li::before{left:0;top:21px}ol.tl li.big::before{left:-4px;top:24px}
+  ol.tl li.big .e{font-size:20px}
+  ol.tl .d small{display:inline;margin-left:8px}
+  .oq q{padding-right:8px;font-size:16px}
+  .src .dots,.src .srcn{display:none}.src .stat span{font-size:14px}
+  .urow{grid-template-columns:1fr;gap:8px}.cnt{grid-template-columns:1fr}.tbl-wrap:has(.ptbl){overflow-x:auto}.ptbl{min-width:620px}.ptbl.fit{min-width:0;font-size:15px}.ptbl.fit th{white-space:normal;font-size:13.5px}.ptbl.fit th,.ptbl.fit td{padding-right:12px}.scroll-hint{display:block;font-size:14px;color:var(--ink3);margin-top:20px}
+  .rr{grid-template-columns:88px minmax(0,1fr) 104px;gap:10px}.rr .nm{font-size:14.5px}.rr .v b{font-size:15px}
+  .sr{grid-template-columns:minmax(0,1fr) auto;row-gap:6px;padding:10px 0}.sr .tot{grid-area:1/2;align-self:end;font-size:19px}.sr .bar{grid-area:2/1/3/-1;height:26px}.sr .bar i{padding-left:6px;font-size:13px}
+  .pr{grid-template-columns:1fr;gap:4px}
+  .ms .lab{font-size:12px;gap:4px;letter-spacing:-.01em}.ms .lab small{font-size:12px}.ms .lab:has(>:nth-child(6)){gap:2px;font-size:11.5px;letter-spacing:-.03em}.ms .bars{gap:4px}.ms .ruler{font-size:13px}.ms .ruler span{padding-left:3px;padding-right:3px}.ms .bars b{font-size:15px}.ms .bars i{width:38px}
 }
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#tip{transition:none}}
+@media print{.rail,#tip,.site nav{display:none}}
 
-/* 相關議題（2026-12-06）：文末延伸問題，像 Perplexity；related.md 由 assemble_page.py 放進第 6 節最後 */
-.related{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 4px;box-shadow:var(--shadow)}
-.related h3{font-size:15.5px;margin:0}
-.related h3 small{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:2px}
-.related ol{list-style:none;margin:8px 0 0;padding:0}
-.related li{position:relative;border-top:1px solid var(--line);padding:9px 56px 9px 0}
-.related li::after{content:"\5F85\89E3\6790";position:absolute;right:0;top:11px;font-size:11.5px;line-height:1.4;padding:1px 6px;border-radius:8px;background:var(--soft);color:var(--muted)}
-.related li.done::after{content:"\2192";background:none;font-size:16px;top:8px;font-weight:700;color:var(--tw)}
-.related .rq{display:block;font-weight:600;line-height:1.5}
-.related .rw{display:block;font-size:13px;line-height:1.5;color:var(--muted);margin-top:2px}
-.related li.done a{display:block;color:inherit;text-decoration:none}
-.related li.done .rq{color:var(--tw)}
-/* 本篇追加 */
-/* 沿用共用元件，無需新增樣式。 */
-.backlink{margin:0 0 8px;font-size:14px}.backlink a{color:var(--acc);text-decoration:none}.backlink a:hover{text-decoration:underline}
-</style>
+/* D 級來源（匿名、社群）：虛線圈 */
+.lvD{background:none;box-shadow:none;border:1.5px dashed currentColor;color:var(--ink2)}.src .lvD{color:var(--heroink)}
+.sdD{fill:none;stroke:var(--heromut);stroke-width:1.5;stroke-dasharray:3 3}.sdtD{fill:var(--heroink)!important}.srck .kD{border:1.5px dashed var(--heromut);box-sizing:border-box}
+
+/* 對比補正（2026-12-20）：深色版主色偏亮，上面的字用深色 */
+:root[data-mode="dark"] .lvA{color:var(--paper)}:root[data-mode="dark"] .src .lvA{color:var(--hero)}
+:root[data-mode="dark"] .sr .bar i,:root[data-mode="dark"] .sr .bar .old,:root[data-mode="dark"] .sr .bar .new{color:var(--paper)}:root[data-mode="dark"] .sr .bar .sv-low{color:var(--ink)}
+
+/* 這篇自帶的圖表樣式 */
+
+/* 12/19 以前文章的圖表補充 */
+:root{--mid-bg:color-mix(in srgb,var(--gold) 15%,var(--paper));--tw-bg:var(--mid-bg)}:root[data-mode="dark"]{--mid-bg:color-mix(in srgb,var(--gold) 26%,var(--paper));--bad-bg:color-mix(in srgb,var(--bad) 26%,var(--paper))}
+.ms .bars i{background:var(--b-net)}.ms .bars i.wait{background:var(--mid)}
+.seg.no{background:repeating-linear-gradient(45deg,var(--b-oth) 0 6px,transparent 6px 12px)}.seg.no[class*=" "]{box-shadow:inset 0 0 0 1px var(--b-oth)}.seg.oth,.seg.real{background:var(--b-oth)}.keyl i.hatch{background:repeating-linear-gradient(45deg,var(--b-oth) 0 3px,transparent 3px 6px)!important;box-shadow:inset 0 0 0 1px var(--b-oth)}
+.ptbl .hi,.ctbl .hi{color:var(--goldtx)}.ptbl .ok,.ctbl .ok{color:var(--acc)}.ptbl .bad,.ctbl .bad{color:var(--bad)}.ptbl tr.flip small{margin-left:.6em}
+.rr .nm small{display:block;font-weight:400;font-size:13.5px;color:var(--ink3)}
+.pchart .br .tr i.out{background:var(--bad)}.pr.now .pn{color:var(--goldtx)}
+ol.tl li.big.us::before{background:var(--fed);border-color:var(--fed)}ol.tl .d{word-break:keep-all;overflow-wrap:normal}
+ol.ladder,section ol.steps{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--rule)}ol.ladder li,section ol.steps li{position:relative;padding:11px 0 11px 26px;border-bottom:1px solid var(--rule);line-height:1.6;color:var(--ink2)}ol.ladder li b,section ol.steps li b{display:inline-block;min-width:9.5em;margin-right:14px;color:var(--ink)}ol.ladder li::before,section ol.steps li::before{content:"";position:absolute;left:2px;top:18px;width:11px;height:11px;border-radius:50%;box-sizing:border-box;border:1.5px solid var(--ink3)}ol.ladder li.done::before,section ol.steps li.done::before{background:var(--fed);border-color:var(--fed)}ol.ladder li.now::before,section ol.steps li.now::before{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 4px var(--mid-bg)}ol.ladder li.now b,section ol.steps li.now b{color:var(--goldtx)}
+.ruler{display:flex;margin-top:14px;font-size:14px;color:var(--ink2)}.ruler>span{border-top:2px solid var(--b-add);padding:6px 8px 0;text-align:center;min-width:0;text-wrap:balance}.ruler>span.wait{border-top-color:var(--gold)}.ms .ruler>span:not(.wait){border-top-color:var(--rule)}
+.bg-cards,.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 48px;margin-top:18px}.gloss{font-size:16px;line-height:1.8;color:var(--ink2)}.gloss>div,.bgc{border-top:1px solid var(--rule);padding-top:14px}.gloss>div>b:first-child{display:block;color:var(--ink)}.bgc h3{font-size:19px;line-height:1.6}.bgc p,.bgc li{font-size:16px;line-height:1.8;color:var(--ink2);margin-top:8px}.bgc ul,.myth ul{padding-left:1.2em;margin:0}
+.myth{margin-top:26px;background:var(--mid-bg);padding:18px 22px;font-size:16px;line-height:1.8}.myth h3{font-size:18px;color:var(--goldtx)}.myth li{margin-top:8px}
+.aside-fig sup a{color:var(--ink2)}.cc .top.row{float:none;flex-wrap:wrap;margin:0 0 8px}.card.cc .top{float:none;flex-wrap:wrap;align-items:center;margin:0 0 8px;font-size:18px;line-height:1.5}
+.rkey i.net{background:var(--b-net)}.rkey i.add{background:var(--b-add)}.rkey i.oth{background:var(--b-oth)}
+.nr .d small{display:block;font-family:var(--sans);font-weight:400;font-size:14.5px;line-height:1.6;color:var(--ink3)}
+.ctbl caption,.ptbl caption{text-align:left;font-weight:700;font-size:17px;line-height:1.6;padding:0 0 12px;color:var(--ink)}.ctbl caption.note,.ptbl caption.note{font-weight:400;font-size:15px;color:var(--ink2)}
+.ctbl td:first-child{min-width:7.6em}.ctbl td:first-child div>small{display:block}.g:empty{height:64px}.g>.g2{grid-column:text/end;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 40px;margin-top:80px}.g>.bg-cards,.g>.gloss,.g>.myth{grid-column:text/end}.g>.bg-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.chip{margin-right:.5em}.rul .r .chip{margin-right:0}.seg.ok,i[style*="var(--ok)"]{box-shadow:inset 0 0 0 1.5px var(--fed)}
+.f-prop{--c:var(--gold)}.f-alt{--c:var(--bad)}.qline{display:block;margin-top:8px;font-size:15px;line-height:1.7;color:var(--ink3)}section .kicker{font-size:14px;font-weight:700;color:var(--ink3);margin:0}
+.pr .br .tr i.c-zero{background:var(--ok)!important;min-width:4px}
+@media(max-width:820px){.ctbl caption{display:block;width:auto;padding:14px 0 4px}.ctbl td:first-child small{display:block}.ctbl td:first-child{min-width:0}.g>.g2,.g>.bg-cards{grid-template-columns:1fr}.g>.g2,.g>.bg-cards,.g>.gloss,.g>.myth{grid-column:text}ol.ladder li b,section ol.steps li b{display:block;margin-right:0}.ptbl:not(.fit) td:last-child:not(.num){min-width:15em}.bg-cards,.gloss{grid-template-columns:1fr}.ruler{font-size:13px}.ruler>span{padding-left:3px;padding-right:3px}.ruler>span:not(.s){min-width:3.6em}.ptbl td:first-child{min-width:7em}}
+.tone-mid>.h,.tone-bad>.h{padding:10px 14px}
+.fnote p{overflow-wrap:anywhere}.note .hi{color:var(--goldtx)}.note .ok{color:var(--acc)}.note .bad{color:var(--bad)}
+.fig>.plot2:first-child>.rul{border-top:0;margin-top:0;padding-top:0}.fig>.plot2:first-child>:first-child>h4:first-child,.fig>.plot2:first-child>:first-child>:first-child>h4:first-child{margin-top:0}
+</style><style>:root{--hero:#1d3799;--hero2:#2745b0;--heroink:#f3f6ff;--heromut:#c0ccf7;--heroline:#4561c6;--bright:#ffd84d;--acc:#2a50c8;--fed:#2a50c8;--fedsoft:#dce4fb;--gold:#bb8500;--goldtx:#7f5b00;--over:#2a50c8;--under:#9fb3ee;--t5:#9fb3ee;--t10:#2a50c8;--t15:#bb8500;--tintA:#f3f6fe;--tintB:#fcf7e4;--onnew:#0a0f0d}</style>
 </head>
-<body>
-<div class="wrap">
-
-<header>
-  <p class="backlink"><a href="../../category.html?cat=news-analysis">← 新聞解析</a></p>
-  <p class="kicker">新聞解析｜資料截至 2026-12-12 10:23（台灣時間）</p>
-  <h1>五年防衛費66.3兆方針、北海道配備落地，為何仍要看財源與採購</h1>
-  <div class="hero3" role="img" aria-label="日本首相12月11日表明：2027至2031年度計畫對象經費約66.3兆日圓，2031年度歲出約13.5兆日圓，均為方針；12月11日北海道上富良野已完成25式高速滑空彈部隊配備。">
-    <div class="num"><b>66.3兆日圓</b><span>2027～2031年度<br>計畫對象經費方針　<span class="lv lvA">A</span></span></div>
-    <div class="num"><b>13.5兆日圓</b><span>2031年度歲出方針<br>尚非實際支出　<span class="lv lvA">A</span></span></div>
-    <div class="ok"><b>12/11</b><span>北海道上富良野<br>已完成部隊配備　<span class="lv lvA">A</span></span></div>
-  </div>
-  <p class="note">前兩格是首相12/11會見速報版的規模方針；第三格是防衛大臣確認的配備實績，進度不同。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a></sup></p>
-  <ol class="steps" role="img" aria-label="預算政策進度：2022年12月16日舊三文件已決定；2026年12月11日首相表明新規模方針，為目前進度；2026年底是三文件修訂目標，尚未完成確認；年度預算編成及議決確切日期未取得。各格依程序排列，不按時間長短縮放。">
-    <li class="done"><b>舊版決定</b>2022/12/16</li>
-    <li class="now"><b>新額方針</b>2026/12/11</li>
-    <li><b>正式修訂</b>2026年底目標</li>
-    <li><b>預算議決</b>確切日未取得</li>
-  </ol>
-  <p class="note">進度格依程序排列，不代表時間間隔。正式新版全文與確切決定日尚未取得；年度預算仍須分年核對。<sup><a href="#fn1">1</a><a href="#fn4">4</a><a href="#fn5">5</a><a href="#fn6">6</a><a href="#fn7">7</a></sup></p>
-  <div class="four">
-    <h2>先看結論</h2>
-    <dl>
-      <dt>之前已經知道的</dt><dd>2022年舊計畫列五年約43兆日圓；2026/3/31富士已配備同型滑空彈。增額與飛彈整備都有既有路線。<sup><a href="#fn5">5</a><a href="#fn11">11</a></sup></dd>
-      <dt>這次新增的</dt><dd>12/11首相表明新五年約66.3兆方針，同日北海道配備完成。值得注意的是規模擴大與既有路線落地。<sup><a href="#fn1">1</a><a href="#fn3">3</a></sup></dd>
-      <dt>還沒定的</dt><dd>截至12/12，正式新版全文、具體稅制與後續交付規模仍待核對，不能把五年方針當成全部撥款。<sup><a href="#fn1">1</a><a href="#fn7">7</a></sup></dd>
-      <dt>下一個驗證點</dt><dd>看官方2026年底修訂目標、2027年度預算，以及2027年底稅制檢討；後者是檢討目標，並非增稅生效日。<sup><a href="#fn1">1</a><a href="#fn5">5</a><a href="#fn7">7</a></sup></dd>
-    </dl>
-  </div>
-  <nav class="jump"><a href="#s1">66.3、70、90兆怎麼分 ↓</a><a href="#s3">看預算、財源與部署 ↓</a><a href="#s6">下一步用什麼驗證 ↓</a></nav>
-  <nav class="toc"><a href="#s1">原文寫了什麼</a><a href="#s2">標題與原文</a><a href="#s3">規模與時間線</a><a href="#s4">各方說法</a><a href="#s5">對台灣的影響</a><a href="#s6">接下來看什麼</a></nav>
-  <details class="legend-pop"><summary>ⓘ 來源等級說明</summary><ul>
-    <li><span class="lv lvA">A</span> 當事機關原文，證明機關公開了什麼，不保證方案已執行。</li>
-    <li><span class="lv lvB">B</span> 兩個以上獨立來源一致；轉述同一聲明不算獨立核實。</li>
-    <li><span class="lv lvC">C</span> 單一媒體；匿名預估另外註明來源未交代。</li>
-    <li><span class="lv lvU">單方說法</span> 當事人的主張、指控或效果判斷，須保留歸屬。</li>
-    <li><span class="rj">研究者推算</span> 本文依列明數值換算，並非官方新增數字。</li>
-  </ul></details>
-</header>
-
-<section id="s1">
-  <h2 class="sec">1　66.3、70、90兆各有口徑，不能相加</h2>
-  <p class="take">最新已有官方數字：高市早苗首相12/11晚間表明2027～2031年度計畫對象經費約66.3兆日圓、2031年度歲出約13.5兆日圓。這是首相方針；取得的會見標示「速報版」，尚不能寫成新三文件全文已定案或五年預算已議決。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn7">7</a></sup></p>
-  <div class="tbl-wrap"><table class="ptbl">
-    <thead><tr><th>項目</th><th class="num">官方所列金額</th><th>期間與進度</th><th>應怎麼讀</th></tr></thead>
-    <tbody>
-      <tr><td>防衛力整備計畫對象經費</td><td class="num"><b>約66.3兆日圓</b></td><td>2027～2031年度；首相方針</td><td>五年計畫規模，不是已花費。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></td></tr>
-      <tr><td>防衛力整備契約</td><td class="num"><b>約70兆日圓</b></td><td>同一五年；首相方針</td><td>採購等契約規模，不加在66.3兆之上。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></td></tr>
-      <tr><td>防衛產業基盤投融資等</td><td class="num">約2～3兆日圓</td><td>同一五年；精查中</td><td>包括對新法人的財政投融資，與一般歲出不同。<sup><a href="#fn2">2</a></sup></td></tr>
-      <tr><td>安全保障基盤強化</td><td class="num">約20兆日圓</td><td>同一五年；精查中</td><td>其中約3兆是SACO、美軍整編，已含在20兆內。<sup><a href="#fn2">2</a></sup></td></tr>
-      <tr><td>安全保障相關經費</td><td class="num"><b>約90兆日圓</b></td><td>同一五年；廣口徑約數、精查中</td><td>涵蓋上述較廣領域，不是另一筆可相加的軍費。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></td></tr>
-    </tbody>
-  </table></div>
-  <p class="note">SACO是沖繩相關特別行動委員會，這裡涉及相關事業經費。各項仍有精查中的約數，不以相加未恰等於90兆推論「財源缺口」。<sup><a href="#fn2">2</a><a href="#fn5">5</a></sup></p>
-  <p class="take">日圓相同，計量的事情卻不同：歲出看某年度支付多少，契約看當年度簽下多少承諾。首相另說2031年度廣口徑安保經費約20兆，相當於「目前GDP估計值」約3%；這不是13.5兆的比例，也不是先訂3%目標，更不是已達成的實績。舊戰略2%所涵蓋的措施與GDP基準不同，不能用兩個比例直接算軍費增幅。<sup><a href="#fn1">1</a><a href="#fn9">9</a><a href="#fn17">17</a></sup></p>
-  <details class="oq"><summary>原文：12/11首相會見速報版，回答產經新聞的規模問題</summary><q lang="ja">その結果として、資料にございますとおり、２０２７年度から２０３１年度までの防衛力整備計画対象経費は６６．３兆円程度、２０３１年度の歳出は１３兆５，０００億円程度の規模とすることとしました。</q><sup><a href="#fn1">1</a></sup></details>
-  <div class="g3">
-    <div class="card gc gok"><h3>已表明的方針</h3><ul><li>五年規模、契約與2031年度歲出已有首相公開說明。<sup><a href="#fn1">1</a></sup></li></ul></div>
-    <div class="card gc g232"><h3>附帶的財源工作</h3><ul><li>追加財源採逐步籌措，稅制措施包含法人課稅檢討選項，具體內容未決。<sup><a href="#fn1">1</a></sup></li></ul></div>
-    <div class="card gc g232"><h3>尚待正式程序</h3><ul><li>新版全文、分年預算與採購執行仍須分別核對；顧問報告不等於政府決定。<sup><a href="#fn5">5</a><a href="#fn7">7</a><a href="#fn13">13</a></sup></li></ul></div>
-  </div>
-  <details class="gloss-pop"><summary>名詞速查</summary><dl>
-    <dt>歲出／契約</dt><dd>歲出是當年度支付額；契約是當年度簽訂的契約額，付款可涉及後續年度。<sup><a href="#fn5">5</a><a href="#fn9">9</a></sup></dd>
-    <dt>當初預算／補正預算</dt><dd>當初預算是年度最初編列；補正是年度中追加或調整。本文年度圖只採當初預算，不混入補正後總額。<sup><a href="#fn8">8</a><a href="#fn18">18</a></sup></dd>
-    <dt>財政投融資</dt><dd>本文指政府透過投資、融資等方式支援產業的工具；新法人方案仍在精查，不能視為已付的裝備款。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></dd>
-    <dt>三文件</dt><dd>《國家安全保障戰略》、《國家防衛戰略》、《防衛力整備計畫》；舊版於2022/12/16經國家安全保障會議及閣議決定。<sup><a href="#fn4">4</a></sup></dd>
-    <dt>遠距防衛能力</dt><dd>日方所稱「スタンド・オフ防衛能力」，意指從侵攻部隊威脅範圍外應對的能力；這是日方政策用語。<sup><a href="#fn3">3</a></sup></dd>
-  </dl></details>
-</section>
-
-<section id="s2">
-  <h2 class="sec">2　消息已從預估走到官方方針，部署也有先例</h2>
-  <p class="take">從12/6上看60兆，到12/11早間65～70兆，再到當晚官方66.3兆，消息已更新。金額、配備與文件程序要分別對照，才不會把早期預告當成最新進度。<sup><a href="#fn19">19</a><a href="#fn20">20</a><a href="#fn1">1</a></sup></p>
-  <div class="vs">
-    <div class="vr"><div class="h">「美國施壓日本提高國防支出！高市早苗擬公布新方案、5年預算上看60兆日元」<small>鉅亨，12/6 18:10</small></div><div class="o">這是較早的50～60兆討論；12/11晚間已有66.3兆官方方針。「美國施壓」仍屬報導的歸因，不能拿標題證明美方造成此一金額。<sup><a href="#fn19">19</a><a href="#fn1">1</a></sup></div></div>
-    <div class="vr"><div class="h">「據媒體報導，日本政府5年防衛預算預計達65兆至70兆日圓區間」<small>新浪，12/11 07:39；標題節錄、轉繁體</small></div><div class="o">原頁明說未交代消息來源，應視為匿名預估。當晚官邸的70兆是「契約」，66.3兆是「計畫對象經費」；不能把早間範圍上緣當成官方採用的同一口徑。<sup><a href="#fn20">20</a><a href="#fn1">1</a><a href="#fn2">2</a></sup></div></div>
-    <div class="vr"><div class="h">「日本正式在北海道部署遠程導彈」<small>新浪，12/11 04:49；標題轉繁體</small></div><div class="o">官方確認的是當日上富良野配備25式高速滑空彈；3/31富士已有同型配備。北海道新增地點成立，日本首次擁有此型裝備則不成立。快訊時間也不能當成裝備運抵時間。<sup><a href="#fn21">21</a><a href="#fn3">3</a><a href="#fn11">11</a></sup></div></div>
-    <div class="vr"><div class="h">「日本將召開修訂安保三文件專家會議」<small>新浪，12/11 14:32；標題轉繁體</small></div><div class="o">截止本文時間，官方已公布第6次會議議事次第與12/11報告，不宜停留在會議預告。但顧問報告仍不是三文件正式修訂決定，更不是年度預算議決。<sup><a href="#fn22">22</a><a href="#fn14">14</a><a href="#fn13">13</a></sup></div></div>
-    <div class="vr"><div class="h">「美國防長期待防衛費增額」／「高市早苗：在國防開支問題上未受到美國施壓」<small>朝日電視台12/6報導／新浪12/11 14:15快訊；中文短譯</small></div><div class="o">美方促增額採日媒轉述，高市否認句只有單句快訊，兩者均須保留來源限制。官方可核對的是防衛大臣12/8與首相12/11強調自主判斷；它們不是14:15那句的逐字紀錄，也不足以證明沒有美方影響。<sup><a href="#fn24">24</a><a href="#fn23">23</a><a href="#fn15">15</a><a href="#fn1">1</a></sup></div></div>
-  </div>
-  <p class="note">新浪上述頁面未明列時區，本文保留頁面時間，不據此排列精確事件時刻。<sup><a href="#fn20">20</a><a href="#fn21">21</a><a href="#fn22">22</a><a href="#fn23">23</a></sup></p>
-</section>
-
-<section id="s3">
-  <h2 class="sec">3　增額早在2023年加速，北海道是部署延伸</h2>
-  <p class="take">這次的變化有兩層：計畫從2023～2027年度轉向2027～2031年度的新規模，並提出產業投融資等工具；實體配備則由富士先例延伸到北海道。年度序列顯示，增額路線在2023年已加速，不能把12/11寫成起點。<sup><a href="#fn5">5</a><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn8">8</a><a href="#fn10">10</a><a href="#fn11">11</a><a href="#fn3">3</a></sup></p>
-  <h3 class="subh">年度整體當初預算：先看名目金額的基線</h3>
-  <div class="card rates" role="img" aria-label="2019至2026年度日本整體防衛當初預算，單位億日圓：2019年52,574；2020年53,133；2021年53,422；2022年54,005；2023年68,219，官方年增26.3%；2024年79,496；2025年87,005；2026年90,353，官方年增3.8%。橫條最大值90,353。">
-    <div class="rr"><div class="nm">2019年度</div><div class="tr"><i class="net" style="width:58.19%"></i></div><div class="v"><b>52,574億</b><small>年增1.3%</small></div></div>
-    <div class="rr"><div class="nm">2020年度</div><div class="tr"><i class="net" style="width:58.81%"></i></div><div class="v"><b>53,133億</b><small>年增1.1%</small></div></div>
-    <div class="rr"><div class="nm">2021年度</div><div class="tr"><i class="net" style="width:59.13%"></i></div><div class="v"><b>53,422億</b><small>年增0.5%</small></div></div>
-    <div class="rr"><div class="nm">2022年度</div><div class="tr"><i class="net" style="width:59.77%"></i></div><div class="v"><b>54,005億</b><small>年增1.1%</small></div></div>
-    <div class="rr"><div class="nm">2023年度</div><div class="tr"><i class="net" style="width:75.50%"></i></div><div class="v"><b>68,219億</b><small>年增26.3%</small></div></div>
-    <div class="rr"><div class="nm">2024年度</div><div class="tr"><i class="net" style="width:87.98%"></i></div><div class="v"><b>79,496億</b><small>年增16.5%</small></div></div>
-    <div class="rr"><div class="nm">2025年度</div><div class="tr"><i class="net" style="width:96.29%"></i></div><div class="v"><b>87,005億</b><small>年增9.4%</small></div></div>
-    <div class="rr"><div class="nm">2026年度</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>90,353億</b><small>年增3.8%</small></div></div>
-  </div>
-  <p class="note">單位為名目日圓、當初預算，含SACO及美軍整編等；2021年度起含數位廳所管列計，2019、2020年度含消費稅影響。不是補正後總額，也不是決算。寬度＝各年金額÷90,353×100%，取小數點後2位；年增率沿用官方值。<span class="rj">研究者推算</span><sup><a href="#fn8">8</a></sup></p>
-  <p class="take">2023年度整體當初預算年增26.3%，2026年度年增3.8%。這組資料支持「規模持續增加」，卻不支持「這次突然加速」；金額也沒有扣除物價或換算成軍事能力。<sup><a href="#fn8">8</a><a href="#fn18">18</a></sup></p>
-  <h3 class="subh">舊43兆不能直接當成新66.3兆的比較分母</h3>
-  <div class="tbl-wrap"><table class="ctbl">
-    <thead><tr><th>比較項目</th><th>新方針：2027～2031年度</th><th>舊正式計畫：2023～2027年度</th><th>限制</th></tr></thead>
-    <tbody>
-      <tr><td>五年規模</td><td>計畫對象經費約66.3兆</td><td>整備水準約43兆；年度預算編列防衛關係費約40.5兆</td><td>新舊完整對照尚缺，不能直接視為同口徑增幅。<sup><a href="#fn1">1</a><a href="#fn5">5</a></sup></td></tr>
-      <tr><td>契約</td><td>五年約70兆</td><td>新事業契約額約43.5兆</td><td>舊數有維持整備等效率化契約的期間外支付排除條件，不能忽略。<sup><a href="#fn1">1</a><a href="#fn5">5</a></sup></td></tr>
-      <tr><td>年度歲出</td><td>2031年度約13.5兆</td><td>2027年度約8.9兆</td><td>均為所屬方案的年度規模，不是兩年的決算。<sup><a href="#fn1">1</a><a href="#fn5">5</a></sup></td></tr>
-    </tbody>
-  </table></div>
-  <p class="note">表內金額單位均為兆日圓。舊40.5兆另附設施加速約1.6兆、決算剩餘金增加時活用約0.9兆等前提。首相被問及新舊對照時未提供完整對應；兩段五年還重疊2027年度，不能加成十年總額。<sup><a href="#fn5">5</a><a href="#fn1">1</a></sup></p>
-  <h3 class="subh">財源圖只畫2031年度端點，不推填中間年度</h3>
-  <div class="card stk" role="img" aria-label="2031年度追加財源方針約4.6兆日圓：預算編成改革、既有稅制收入超額、歲出改革延續及臨時非稅收入等約3.7兆，占換算80.43%；內容未定的稅制措施約0.9兆，占換算19.57%。不是五年累計。">
-    <div class="sr"><div class="nm">2031年度追加財源<small>方針；單位：兆日圓</small></div><div class="bar"><i class="old" style="width:80.43%">3.7</i><i class="mfn" style="width:19.57%">0.9</i></div><div class="tot">4.6</div></div>
-    <div class="rkey"><span><i style="background:var(--s-old)"></i>改革、既有稅制收入超額及非稅收入等</span><span><i style="background:var(--s-mfn)"></i>稅制措施；內容未定</span></div>
-  </div>
-  <p class="note">比例以3.7÷4.6、0.9÷4.6換算為80.43%、19.57%；首相說的是「約五分之四／五分之一」。4.6兆是13.5−8.9的年度端點差額，不能視為同口徑軍力增幅。<span class="rj">研究者推算</span> 官邸簡報第2頁明示為示意圖；本文不依斜線推填2028～2030年度金額。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></p>
-  <p class="take">3.7兆一側也包括既有稅制收入超額，不能簡稱「全是非稅」或「全靠刪支出」。0.9兆一側的具體稅目與施行日未定；2027年底是檢討目標。首相並援引現行計畫曾用國有財產出售收入等臨時財源，說明取得穩定財源前的過渡安排；這使持續籌資能力仍有待驗證。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></p>
-  <h3 class="subh">配備時間線：公告、排程、完成要分開</h3>
-  <ol class="tl" role="img" aria-label="部署歷程，日期均為日本日期，節點不按間隔縮放：2025年8月29日公告2026年度上富良野與蝦野配備計畫；2026年3月31日富士完成25式高速滑空彈配備；11月25日預告北海道12月配備；12月3日公告配備日定為12月11日；12月11日防衛大臣確認上富良野完成配備。">
-    <li class="us"><div class="d">2025-08-29<small>年度計畫公告</small></div><div class="e">公告2026年度在上富良野、蝦野新編運用部隊並配備；當時仍是計畫。<sup><a href="#fn10">10</a></sup></div></li>
-    <li class="us"><div class="d">2026-03-31<small>先例已完成</small></div><div class="e">富士配備25式高速滑空彈；同日健軍配備的是25式地對艦誘導彈，為不同裝備。<sup><a href="#fn11">11</a></sup></div></li>
-    <li class="us"><div class="d">2026-11-25<small>月份預告</small></div><div class="e">北海道防衛局公告預定12月配備，尚未給確切日。<sup><a href="#fn10">10</a></sup></div></li>
-    <li class="us"><div class="d">2026-12-03<small>日期確定</small></div><div class="e">公告上富良野配備日為12/11。<sup><a href="#fn12">12</a></sup></div></li>
-    <li class="big"><div class="d">2026-12-11<small>完成配備</small></div><div class="e">小泉進次郎防衛大臣確認，25式高速滑空彈已在上富良野部隊配備。<sup><a href="#fn3">3</a></sup></div></li>
-  </ol>
-  <p class="note">日期均採日本日期；節點依先後排列、不按間隔縮放。公告日、會見日與配備完成日是不同概念，會見時間不代表運抵時刻。<sup><a href="#fn10">10</a><a href="#fn11">11</a><a href="#fn12">12</a><a href="#fn3">3</a></sup></p>
-  <details class="oq"><summary>原文：12/11防衛大臣會見，北海道配備問題的回答首句</summary><q lang="ja">本日、２５式高速滑空弾を陸上自衛隊上富良野駐屯地に部隊配備しました。</q><sup><a href="#fn3">3</a></sup></details>
-  <p class="take">配備完成能確認型號、地點與日期，仍不等於已發射、全面戰備或攻擊命令。本次資料未提供彈數、發射車數、精確射程及戰備指標；也不能把同日公布的12式能力提升型「艦射型」試射進展，套成北海道裝備規格或配備成果。<sup><a href="#fn3">3</a><a href="#fn10">10</a><a href="#fn11">11</a></sup></p>
-  <p class="note">未來期限與驗證文件統一列在<a href="#s6">第6節檢核表</a>，避免和已完成的配備節點混讀。</p>
-</section>
-
-<section id="s4">
-  <h2 class="sec">4　各方立場不同，穩定財源與採購仍是限制</h2>
-  <p class="take">日本政府把方案定位為自主判斷與嚇阻整備；日媒轉述美方促增額，中方則指控軍事擴張。這些是各方說法，不能由本文裁定因果或效果；有識者會議對穩定財源的要求，也仍是建議。<sup><a href="#fn1">1</a><a href="#fn3">3</a><a href="#fn15">15</a><a href="#fn24">24</a><a href="#fn16">16</a><a href="#fn13">13</a></sup></p>
-  <div class="cl">
-    <div class="card cc"><div class="top"><b>高市早苗｜日本首相</b><span class="lv lvA">A</span><span class="lv lvU">單方說法</span></div><p>主張從所需項目累積規模，並以改革等方式籌措財源；法人課稅包含在檢討選項。<sup><a href="#fn1">1</a></sup></p><details class="oq"><summary>原文：12/11會見速報版，回答東京新聞的稅制問題</summary><q lang="ja">それから税制措置でございますが、この防衛力の変革に向けた財源確保のための具体的な税制措置の内容については、現時点で何か決まっているわけではございません。</q><sup><a href="#fn1">1</a></sup></details><p class="chk">核對：首相明說具體措施未定，不能寫成已確定新增某種稅。<sup><a href="#fn1">1</a></sup></p></div>
-    <div class="card cc"><div class="top"><b>小泉進次郎｜日本防衛大臣</b><span class="lv lvA">A</span><span class="lv lvU">單方說法</span></div><p>12/8強調依日本自主判斷累積需求；12/11主張配備有助嚇阻，並承認收到俄方抗議，但否認俄方憂慮適當。<sup><a href="#fn15">15</a><a href="#fn3">3</a></sup></p><p class="chk">核對：抗議僅由日方承認收到；俄方原文未取得，不代俄方補引文。日方自主立場也不是沒有美方影響的獨立證明。<sup><a href="#fn3">3</a><a href="#fn15">15</a></sup></p></div>
-    <div class="card cc"><div class="top"><b>赫格塞斯｜美方防務首長</b><span class="lv lvC">C 日媒轉述</span><span class="lv lvU">單方說法</span></div><p>朝日電視台12/6報導，其12/5加州演說期待日本負起與自身利益相稱的責任、增加防衛支出。<sup><a href="#fn24">24</a></sup></p><p class="chk">核對：美方官方逐字稿未取得，沒有資料證明美方指定66.3兆；新浪所述高市否認受壓句也未取得對應官方原話。<sup><a href="#fn24">24</a><a href="#fn23">23</a><a href="#fn1">1</a></sup></p></div>
-    <div class="card cc"><div class="top"><b>毛寧｜中國外交部發言人</b><span class="lv lvA">A</span><span class="lv lvU">單方說法</span></div><p>12/11指控日方部署超出專守防衛、以防衛名義進行軍事擴張。<sup><a href="#fn16">16</a></sup></p><p class="chk">核對：採駐日使館轉載的外交部會見原文；這證明中方提出指控，不能直接當成對武器性質或政策合法性的裁決。日方答辯見前卡。<sup><a href="#fn16">16</a><a href="#fn3">3</a></sup></p></div>
-    <div class="card cc"><div class="top"><b>有識者會議｜顧問報告</b><span class="lv lvA">A</span><span class="lv lvU">單方說法</span></div><p>12/11報告要求保留財政餘力，反對以發債作為增加計畫經費的前提。<sup><a href="#fn13">13</a></sup></p><details class="oq"><summary>原文：有識者報告PDF第23頁／內文第22頁，財源段落</summary><q lang="ja">有事における財政需要の拡大に備えた余力を持たせるため、今後の整備計画対象経費の増額についても、国債発行が前提となることがあってはならない。</q><sup><a href="#fn13">13</a></sup></details><p class="chk">核對：第6次會議列報告彙整，但報告的建議不等於政府稅制決定。<sup><a href="#fn14">14</a><a href="#fn13">13</a><a href="#fn1">1</a></sup></p></div>
-    <div class="card cc"><div class="top"><b>札幌集會參與者</b><span class="lv lvC">C 媒體轉述</span></div><p>新浪轉述12/8傍晚札幌集會，參與者反對部署並擔心地方安全風險。<sup><a href="#fn25">25</a></sup></p><p class="chk">核對：活動日是12/8，12/9是報導日期；沒有可靠人數。防衛大臣12/11說當時無本次配備的居民說明會計畫，也無具體裝備展示計畫。<sup><a href="#fn25">25</a><a href="#fn3">3</a></sup></p></div>
-  </div>
-  <h3 class="subh">為何還不能宣告「持續加速」已成立？</h3>
-  <div class="tbl-wrap"><table class="ctbl">
-    <thead><tr><th>限制證據</th><th>對判斷的意義</th><th>核對位置</th></tr></thead>
-    <tbody>
-      <tr><td>具體稅制未定、臨時收入過渡有先例</td><td>規模方針與穩定經常財源仍有距離，須看具體措施與執行。</td><td>12/11首相會見財源問答。<sup><a href="#fn1">1</a></sup></td></tr>
-      <tr><td>2026年度計畫歲出8.8093兆日圓，年增3.9%；契約8.2607兆，年減2.0%</td><td>支付額增加不代表當年新契約同幅增加；兩數不能相減當作「未花完」。</td><td>防衛白書年度概要；兆數由億日圓除以10,000。<span class="rj">研究者推算</span><sup><a href="#fn9">9</a></sup></td></tr>
-      <tr><td>舊計畫本有依進度、實效性、可行性修訂條款</td><td>計畫規模仍受年度精查，不等於不可變動的全部採購承諾。</td><td>舊《防衛力整備計畫》第XIII節。<sup><a href="#fn5">5</a></sup></td></tr>
-      <tr><td>顧問報告反對增額預設依賴發債</td><td>財源選擇受財政餘力考量，但建議本身未解決籌資。</td><td>報告財源段落。<sup><a href="#fn13">13</a></sup></td></tr>
-    </tbody>
-  </table></div>
-  <p class="take">這些限制沒有證明方案只此一次，也不是取消66.3兆方針的證據。富士與上富良野的跨年度配備反而顯示既有路線持續落地；更完整的判斷仍須看後續預算、新契約、交付與穩定財源能否接上。<sup><a href="#fn1">1</a><a href="#fn5">5</a><a href="#fn9">9</a><a href="#fn11">11</a><a href="#fn3">3</a></sup></p>
-</section>
-
-<section id="s5">
-  <h2 class="sec">5　台灣可看政策與採購條件，還看不到新增訂單</h2>
-  <p class="take">日本2022年國安戰略已表述台海和平穩定的重要性，並期待兩岸問題和平解決；這是既有立場，不能當成本次新增承諾。產業面目前可確認的是日本預算項目與國內生產基盤方針，未有台灣接單證據。<sup><a href="#fn17">17</a><a href="#fn18">18</a><a href="#fn1">1</a><a href="#fn2">2</a></sup></p>
-  <div class="tbl-wrap"><table class="ctbl">
-    <thead><tr><th>政策或產品類別</th><th>文件能確認什麼</th><th>台灣仍須查什麼</th></tr></thead>
-    <tbody>
-      <tr><td>無人載具、沿岸防衛</td><td>2026年度預算列空中、水面、水下無人載具組成的多層沿岸防衛體系SHIELD，建構經費1,001億日圓。<sup><a href="#fn18">18</a></sup></td><td>境外供應、共同研發及交付資格；此項日本預算不等於台灣訂單。</td></tr>
-      <tr><td>感測、資訊與通訊</td><td>既有年度說明列偵察、目標掌握、衛星通訊等能力項目。<sup><a href="#fn18">18</a></sup></td><td>採購規格、供應鏈安全要求、出口或技術移轉條件。</td></tr>
-      <tr><td>生產基盤與創新</td><td>新方案提出對新法人投融資等工具，首相定位為強化日本國內生產基盤與防衛創新。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></td><td>是否開放境外參與、適用對象及實際資金安排。</td></tr>
-    </tbody>
-  </table></div>
-  <p class="note">上述台灣欄是後續查核條件。本次規模簡報與預算說明未提供台灣供應商名單、台灣採購額或新增貿易額，也沒有足夠資料量化安全效果；本文不推算產業收入。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn18">18</a></sup></p>
-</section>
-
-<section id="s6">
-  <h2 class="sec">6　下一道門檻是正式文件、年度執行與稅制具體化</h2>
-  <p class="take">先看方針是否寫入正式文件，再看年度預算、契約與交付能否支持持續變化。官方已說明年底修訂及2027年底稅制檢討目標；沒有確切日期的項目，只列程序與判斷條件。<sup><a href="#fn6">6</a><a href="#fn7">7</a><a href="#fn1">1</a><a href="#fn5">5</a><a href="#fn9">9</a></sup></p>
-  <div class="nx">
-    <div class="nr"><div class="d">2026年底目標<br>確切日未公布</div><div class="t"><b>看三文件正式版、國家安全保障會議及閣議決定。</b>66.3兆、70兆與分類寫入正式文件，才升格為正式計畫；若金額或範圍不同，就修正本文對首相方針的描述。<sup><a href="#fn6">6</a><a href="#fn7">7</a></sup></div></div>
-    <div class="nr"><div class="d u">2027年度預算<br>公布、審議日未取得</div><div class="t"><b>看政府案、國會議決及採購明細。</b>分開當初、補正、歲出、契約與後年度負擔；預算議決及交付明細才能補強執行判斷。若只有五年總額，不能推定當年已撥款。<sup><a href="#fn5">5</a><a href="#fn9">9</a></sup></div></div>
-    <div class="nr"><div class="d">2027年底<br>稅制檢討目標</div><div class="t"><b>看執政黨稅制調查會與政府具體方案。</b>核對0.9兆來源、稅目、金額與施行日；具體化才能調整「財源內容未定」的判斷，只有檢討目標仍不能寫成增稅生效。<sup><a href="#fn1">1</a></sup></div></div>
-    <div class="nr"><div class="d u">2026年度內<br>既有計畫、日未定</div><div class="t"><b>分開看蝦野配備與12式艦射型開發公告。</b>蝦野完成日期未確認；艦射型是開發進展。只有官方完成紀錄才能改寫為完成，開發完成也不等於部隊配備。<sup><a href="#fn10">10</a><a href="#fn3">3</a></sup></div></div>
-    <div class="nr"><div class="d u">隨年度公布<br>無單一指定日</div><div class="t"><b>看契約執行、交付、決算與經常財源。</b>可交付裝備、產能與人員持續落實，才能補強持續增強的判斷；若增額只反映分類或成本變化，就不能宣稱能力按相同比例增加。<sup><a href="#fn5">5</a><a href="#fn9">9</a><a href="#fn1">1</a></sup></div></div>
-  </div>
-  <div class="miss"><h3>這篇沒涵蓋的</h3><ul>
-    <li>新三文件正式全文與確切決定日；官方現有目標不等於完成紀錄。</li>
-    <li>新舊五年、廣口徑安保經費及GDP基準的完整同口徑對照。</li>
-    <li>此次部署彈數、發射車數、精確射程、戰備與可用率指標。</li>
-    <li>美方演說官方逐字稿、高市否認受壓快訊的對應原句，以及美方影響金額的證據。</li>
-    <li>台灣採購、供應資格與新增貿易額，及可量化的安全效果。</li>
-  </ul></div>
-
-  <div class="related">
-    <h3>相關議題<small>這篇沒展開、值得再追的問題；之後做成解析會在這裡加連結</small></h3>
-    <ol>
-      <li><span class="rq">日本防衛歲出增加，為何新契約額反而減少？</span><span class="rw">拆開支付與採購，才能判斷增額有多少轉為新裝備。</span></li>
-      <li><span class="rq">日本90兆安保相關經費，哪些是新支出、哪些是改分類？</span><span class="rw">同口徑對照能修正增額幅度與產業需求的判斷。</span></li>
-      <li><span class="rq">日本防衛財源使用臨時收入，與長期支付承諾差多少？</span><span class="rw">補上五年規模之外，穩定財源是否足夠的缺口。</span></li>
-      <li><span class="rq">北海道與富士的滑空彈配備，在教育與運用任務上差在哪？</span><span class="rw">部署地點增加，不等於同等增加可立即運用的兵力。</span></li>
-    </ol>
-  </div>
-</section>
-
-<section id="sources">
-  <h2 class="sec">來源與核對</h2>
-  <p class="trial"><b>這篇怎麼寫的：</b>本文以官邸會見速報版、簡報、年度預算及防衛省配備公告為主，逐項區分方針、正式計畫、年度預算與配備實績。媒體只用標題與短述呈現消息演變；官方立場仍保留單方說法標示，圖表換算另列算式。</p>
-  <div class="card srcbar" role="img" aria-label="本文實際採用25則註腳來源：A級當事機關原文18則，占72%；C級單一媒體7則，占28%。不以主張數或引用次數重複計數。官方原文中的立場仍屬單方說法。">
-    <div class="track"><i class="a" style="width:72%">官方原文18</i><i class="c" style="width:28%">媒體7</i></div>
-    <div class="keyl"><span><i style="background:var(--ok)"></i>A：18則當事機關原文</span><span><i style="background:var(--mid)"></i>C：7則媒體來源；匿名預估仍為未證實消息</span></div>
-  </div>
-  <p class="note">以註腳來源逐則計：18÷25＝72%、7÷25＝28%。<span class="rj">研究者推算</span> 同一來源重複引用不重算；A表示來源身分，首相財源承諾、日中政策主張與顧問建議不因此成為已證實效果。</p>
-  <div class="stats"><div class="stat"><b>66.3兆日圓</b><span>新五年計畫方針<sup><a href="#fn1">1</a></sup></span></div><div class="stat"><b>4.6兆日圓</b><span>2031年度追加財源方針<sup><a href="#fn1">1</a></sup></span></div><div class="stat"><b>2026-12-11</b><span>上富良野完成配備<sup><a href="#fn3">3</a></sup></span></div></div>
-  <div class="card fn"><ol>
-    <li id="fn1"><span class="lv lvA">A</span>日本首相官邸，〈｢安保関連三文書策定｣に向けた今後の対応についての会見〉，2026-12-11，速報版；規模、GDP基準、財源問答及新舊比較。首相方針與效果主張屬單方說法。<a href="https://www.kantei.go.jp/jp/105/statement/2026/1211kaiken.html">會見原文</a>。</li>
-    <li id="fn2"><span class="lv lvA">A</span>日本首相官邸，12/11記者會簡報，2026-12-11，第1頁規模與分類、第2頁財源示意。各金額為方針或精查中約數。<a href="https://www.kantei.go.jp/contents/pdf/20261211shiryo.pdf">兩頁簡報</a>。</li>
-    <li id="fn3"><span class="lv lvA">A</span>日本防衛省，〈防衛大臣記者会見〉，2026-12-11；上富良野配備問答、俄方抗議回應、居民說明及艦射型開發。嚇阻效果與政策答辯屬日方單方說法。<a href="https://www.mod.go.jp/j/press/kisha/2026/1211a.html">會見原文</a>。</li>
-    <li id="fn4"><span class="lv lvA">A</span>日本內閣官房，〈国家安全保障戦略について〉，記載2022-12-16國家安全保障會議及閣議決定與三文件。<a href="https://www.cas.go.jp/jp/siryou/221216anzenhoshou.html">決定與文件索引</a>。</li>
-    <li id="fn5"><span class="lv lvA">A</span>日本政府，《防衛力整備計画》，2022-12-16，第XIII節「所要經費等」（PDF第35～36頁／內文第30～31頁）；43、40.5、43.5兆、年度編列及修訂條款。<a href="https://www.cas.go.jp/jp/siryou/221216anzenhoshou/boueiryokuseibi.pdf">正式計畫</a>。</li>
-    <li id="fn6"><span class="lv lvA">A</span>日本首相官邸，所信表明演說，2026-10-05；年底檢討三文件的官方目標，並非完成紀錄。<a href="https://www.kantei.go.jp/jp/105/statement/2026/1005shoshinhyomei.html">演說原文</a>。</li>
-    <li id="fn7"><span class="lv lvA">A</span>日本防衛省，〈三文書改定に向けた検討状況〉，2026-11-12更新；本年內改定目標。<a href="https://www.mod.go.jp/j/policy/agenda/guideline/review/index.html">檢討進度</a>。</li>
-    <li id="fn8"><span class="lv lvA">A</span>日本財務省，2026年度政府預算案防衛關係資料，年度資料；PDF第12頁／內文第10頁「防衛関係費の推移」。2019～2026年度整體當初預算與官方年增率。<a href="https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2026/seifuan2026/19.pdf">預算序列</a>。</li>
-    <li id="fn9"><span class="lv lvA">A</span>日本防衛省，《令和8年版防衛白書》，2026年版，第II部第2章第4節第1項；計畫對象經費歲出、契約與定義。<a href="https://www.mod.go.jp/j/press/wp/wp2026/html/n220401000.html">年度概要</a>。</li>
-    <li id="fn10"><span class="lv lvA">A</span>日本北海道防衛局，上富良野25式高速滑空彈配備說明；2025-08-29、2026-11-25及2026-12-03公告。<a href="https://www.mod.go.jp/rdb/hokkaido/torikumi/kakkuudan/index.html">配備公告彙整</a>。</li>
-    <li id="fn11"><span class="lv lvA">A</span>日本防衛省，〈防衛大臣記者会見〉，2026-03-31，開場發表；富士與健軍兩種25式裝備首次部隊配備。<a href="https://www.mod.go.jp/j/press/kisha/2026/0331a.html">會見原文</a>。</li>
-    <li id="fn12"><span class="lv lvA">A</span>日本北海道防衛局，〈上富良野駐屯地25式高速滑空彈部隊配備日〉，2026-12-03；1頁公告，配備日定為12/11。<a href="https://www.mod.go.jp/rdb/hokkaido/torikumi/kakkuudan/pdf/081203_haibibi.pdf">日期公告</a>。</li>
-    <li id="fn13"><span class="lv lvA">A</span>日本有識者會議，〈総合的な国力から安全保障を考える有識者会議 報告書〉，2026-12-11，財源段落PDF第23頁／內文第22頁。屬顧問建議，非預算議決。<a href="https://www.cas.go.jp/jp/seisaku/boueiryoku_kaigi/sogoteki_dai6/houkokusyo.pdf">報告書</a>。</li>
-    <li id="fn14"><span class="lv lvA">A</span>日本內閣官房，〈総合的な国力から安全保障を考える有識者会議（第6回）議事次第〉，2026-12-11，日本時間18:00～18:40；列報告彙整。<a href="https://www.cas.go.jp/jp/seisaku/boueiryoku_kaigi/sogoteki_dai6/index.html">會議資料</a>。</li>
-    <li id="fn15"><span class="lv lvA">A</span>日本防衛省，〈防衛大臣記者会見〉，2026-12-08；美方促增額問題的回答，主張自主判斷、不先定金額。屬日方單方說法。<a href="https://www.mod.go.jp/j/press/kisha/2026/1208a.html">會見原文</a>。</li>
-    <li id="fn16"><span class="lv lvA">A</span>中國駐日使館轉載外交部，〈2026年12月11日外交部發言人毛寧主持例行記者會〉，2026-12-11，法新社北海道部署問答。軍事擴張為中方指控。<a href="https://jp.china-embassy.gov.cn/chn/lcbt/wjbfyr/202612/t20261211_12077954.htm">中方會見原文</a>。</li>
-    <li id="fn17"><span class="lv lvA">A</span>日本政府，《国家安全保障戦略》，2022-12-16；台海立場PDF第16頁／內文第14頁，另列2027年度2%目標及基準。<a href="https://www.cas.go.jp/jp/siryou/221216anzenhoshou/nss-j.pdf">戰略全文</a>。</li>
-    <li id="fn18"><span class="lv lvA">A</span>日本財務省，〈令和8年度防衛関係予算について〉，《ファイナンス》2026年5月號；整體預算、計畫對象經費、無人載具、SHIELD及通訊等項目。<a href="https://www.mof.go.jp/public_relations/finance/202605/202605g.html">年度預算說明</a>。</li>
-    <li id="fn19"><span class="lv lvC">C</span>鉅亨，〈美國施壓日本提高國防支出！高市早苗擬公布新方案、5年預算上看60兆日元〉，2026-12-06 18:10；僅採標題與早期討論短述。<a href="https://news.cnyes.com/news/id/6681889">報導</a>。</li>
-    <li id="fn20"><span class="lv lvC">C</span>新浪，五年防衛預算65～70兆日圓快訊，2026-12-11 07:39，原頁未明列時區；原頁自述消息來源未交代，屬未證實預估。<a href="https://finance.sina.cn/7x24/2026-12-11/detail-inkctemz6399245.d.html">快訊</a>。</li>
-    <li id="fn21"><span class="lv lvC">C</span>新浪，〈日本正式在北海道部署遠程導彈〉，2026-12-11 04:49，原頁未明列時區；標題轉繁體，配備事實以註腳3核對。<a href="https://finance.sina.cn/7x24/2026-12-11/detail-inkcsyec6429939.d.html">快訊</a>。</li>
-    <li id="fn22"><span class="lv lvC">C</span>新浪，〈日本將召開修訂安保三文件專家會議〉，2026-12-11 14:32，原頁未明列時區；標題轉繁體，進度以註腳13、14更新。<a href="https://finance.sina.cn/7x24/2026-12-11/detail-inkctvii3399384.d.html">快訊</a>。</li>
-    <li id="fn23"><span class="lv lvC">C</span>新浪，高市否認國防開支受到美國施壓單句快訊，2026-12-11 14:15，原頁未明列時區；對應官方原句未取得。<a href="https://finance.sina.cn/7x24/2026-12-11/detail-inkctvin5969628.d.html">快訊</a>。</li>
-    <li id="fn24"><span class="lv lvC">C</span>朝日電視台，〈米国防長官が防衛費増額に期待感 安保3文書の改定前に日本に「責任を果たすように」〉，2026-12-06 09:42（日本）；12/5加州演說的媒體轉述，美方官方逐字稿未取得。<a href="https://news.tv-asahi.co.jp/news_international/articles/000553129.html">報導</a>。</li>
-    <li id="fn25"><span class="lv lvC">C</span>新浪轉述央視，〈日本北海道民眾集會，要求停止部署長射程導彈〉，2026-12-09 18:15；內文活動日為當地12/8傍晚，未提供人數。<a href="https://finance.sina.cn/7x24/2026-12-09/detail-inkcpttk6871181.d.html">報導</a>。</li>
-  </ol></div>
-  <p class="foot">金額以名目日圓及各文件所列口徑為準；政策方針、顧問建議、年度預算與配備實績分別標示。這頁是資訊整理，不是投資建議。</p>
-</section>
-
-</div>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="hatch" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="var(--rule)"/><line x1="0" y1="0" x2="0" y2="7" stroke="var(--ink3)" stroke-width="2"/></pattern></defs></svg>
+<header class="hero">
+<div class="site"><a class="brand" href="../../index.html">charles16888</a><nav aria-label="網站"><a href="../../category.html?cat=sectors">族群</a><a href="../../category.html?cat=taiex">大盤</a><a href="../../category.html?cat=calendar">行事曆</a><a href="../../category.html?cat=txo">選擇權</a><a href="../../category.html?cat=chips">籌碼</a><a href="../../category.html?cat=stocks">個股</a><a href="../../category.html?cat=research">研報統計</a><a href="../../category.html?cat=us-watch">美股觀察</a><a href="../../category.html?cat=ai-research">AI 研析</a><a href="../../category.html?cat=news-analysis" aria-current=page>新聞解析</a></nav></div>
+<div class="hero-in"><div class="hero-t"><p class="kick">新<span class="nb">聞解析</span></p>
+<h1><span class="h1a long">五年<wbr>防衛費<wbr>66.3⁠兆方針、<wbr>北海道<wbr>配備<wbr>落地</span><span class="h1b">為何<wbr>仍<wbr>要看<wbr>財源<wbr>與採購</span></h1><p class="asof">資料截至 2026-⁠12-⁠12 10:23（台<span class="nb">灣時間）</span></p></div>
+<div class="hero-v"><svg viewBox="0 0 600 400" role="img" aria-label="新五年計畫方針 66.3兆日圓" preserveAspectRatio="xMidYMid slice"><rect width="600" height="400" fill="#1d3799"/><text x="40" y="78" style="font-size:38px;font-weight:500;fill:#ffd84d">新五年計畫方針</text><text x="34" y="300" style="font-weight:700;fill:#ffd84d"><tspan style="font-size:134px">66.3</tspan><tspan dx="16" style="font-size:58px">兆日圓</tspan></text></svg></div></div><div class="prog-w"><ol class="prog" aria-label="預算政策進度：2022年12月16日舊三文件已決定；2026年12月11日首相表明新規模方針，為目前進度；2026年底是三文件修訂目標，尚未完成確認；年度預算編成及議決確切日期未取得。各格依程序排列，不按時間長短縮放。"><li class="done"><b>舊版決定</b><span class="pd">2022/12/16</span></li><li class="now"><b>新額方針</b><span class="pd">2026/12/11</span></li><li class="next"><b>正式修訂</b><span class="pd">2026⁠年底目標</span></li><li class="next"><b>預算議決</b><span class="pd">確切日未取得</span></li></ol></div></header>
+<div class="g"><div class="keys full" role="group" aria-label="日本首相12月11日表明：2027至2031年度計畫對象經費約66.3兆日圓，2031年度歲出約13.5兆日圓，均為方針；12月11日北海道上富良野已完成25式高速滑空彈部隊配備。"><div><b>66.3<small><span class="nb">兆日圓</span></small></b><span>2027⁠～⁠2031⁠年度<br/>計畫對象經<span class="nb">費方針　<span class="lv lvA">A</span></span></span></div><div><b>13.5<small><span class="nb">兆日圓</span></small></b><span>2031⁠年度歲出方針<br/>尚非實<span class="nb">際支出　<span class="lv lvA">A</span></span></span></div><div><b>12/11</b><span>北海道上富良野<br/>已完成部<span class="nb">隊配備　<span class="lv lvA">A</span></span></span></div></div><p class="kn full">前兩格是首相12/11會見速報版的規模方針；第三格是防衛大臣確認的配備實績，<span class="nb">進度不同。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a></sup></span></p><p class="kn full">進度格依程序排列，不代表時間間隔。正式新版全文與確切決定日尚未取得；年度預算仍須<span class="nb">分年核對。<sup><a href="#fn1">1</a><a href="#fn4">4</a><a href="#fn5">5</a><a href="#fn6">6</a><a href="#fn7">7</a></sup></span></p></div>
+<div class="g concl-w"><div class="full concl-r"></div><h2 class="lab clh">先看結論</h2><div class="w clb"><dl class="know"><div><dt>之前已經知道的</dt><dd>2022⁠年舊計畫列五年約43⁠兆日圓；2026/3/31富士已配備同型滑空彈。增額與飛彈整備都有<span class="nb">既有路線。<sup><a href="#fn5">5</a><a href="#fn11">11</a></sup></span></dd></div><div><dt>這次新增的</dt><dd>12/11首相表明新五年約66.3⁠兆方針，同日北海道配備完成。值得注意的是規模擴大與既有<span class="nb">路線落地。<sup><a href="#fn1">1</a><a href="#fn3">3</a></sup></span></dd></div><div><dt>還沒定的</dt><dd>截至12/12，正式新版全文、具體稅制與後續交付規模仍待核對，不能把五年方針當成<span class="nb">全部撥款。<sup><a href="#fn1">1</a><a href="#fn7">7</a></sup></span></dd></div><div><dt>下一個驗證點</dt><dd>看官方2026⁠年底修訂目標、2027⁠年度預算，以及2027⁠年底稅制檢討；後者是檢討目標，並非增<span class="nb">稅生效日。<sup><a href="#fn1">1</a><a href="#fn5">5</a><a href="#fn7">7</a></sup></span></dd></div></dl><nav class="jump"><a href="#s1">66.3、70、90⁠兆怎麼分 ↓</a><a href="#s3">看預算、財源與部署 ↓</a><a href="#s6">下一步用什麼驗證 ↓</a></nav><details class="pop"><summary>來源等級說明</summary><ul>
+<li><span class="lv lvA">A</span> 當事機關原文，證明機關公開了什麼，不保證方案已執行。</li>
+<li><span class="lv lvB">B</span> 兩個以上獨立來源一致；轉述同一聲明不算獨立核實。</li>
+<li><span class="lv lvC">C</span> 單一媒體；匿名預估另外註明來源未交代。</li>
+<li><span class="lv lvU">單方說法</span> 當事人的主張、指控或效果判斷，須保留歸屬。</li>
+<li><span class="rj">研究者推算</span> 本文依列明數值換算，並非官方新增數字。</li>
+</ul></details></div></div>
+<main><div class="rail"><nav class="toc" aria-label="這篇的章節"><a href="#s1"><i>1</i><span>原文寫了什麼</span></a><a href="#s2"><i>2</i><span>標題與原文</span></a><a href="#s3"><i>3</i><span>規模與時間線</span></a><a href="#s4"><i>4</i><span>各方說法</span></a><a href="#s5"><i>5</i><span>對台灣的影響</span></a><a href="#s6"><i>6</i><span>接下來看什麼</span></a></nav></div><section id="s1" class=""><div class="g"><h2 class="sec"><span class="k"><i>1</i>原文寫了什麼</span><span class="c"><span class="ph">66.3、<wbr>70、<wbr>90⁠兆各有<wbr>口徑，</span><span class="ph">不能<wbr>相加</span></span></h2><p class="take">最新已有官方數字：高市早苗首相12/11晚間表明2027⁠～⁠2031⁠年度計畫對象經費約66.3⁠兆日圓、2031⁠年度歲出約13.5⁠兆日圓。這是首相方針；取得的會見標示「速報版」，尚不能寫成新三文件全文已定案或五年預<span class="nb">算已議決。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn7">7</a></sup></span></p><div class="tbl-wrap w"><table class="ptbl">
+<thead><tr><th>項目</th><th class="num">官方所列金額</th><th>期間與進度</th><th>應怎麼讀</th></tr></thead>
+<tbody>
+<tr><td>防衛力整備計畫對象經費</td><td class="num"><b>約66.3⁠兆日圓</b></td><td>2027⁠～⁠2031⁠年度；首相方針</td><td>五年計畫規模，不<span class="nb">是已花費。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></span></td></tr>
+<tr><td>防衛力整備契約</td><td class="num"><b>約70⁠兆日圓</b></td><td>同一五年；首相方針</td><td>採購等契約規模，不加在<span class="nb">66.3⁠兆之上。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></span></td></tr>
+<tr><td>防衛產業基盤投融資等</td><td class="num">約2⁠～⁠3⁠兆日圓</td><td>同一五年；精查中</td><td>包括對新法人的財政投融資，與一般<span class="nb">歲出不同。<sup><a href="#fn2">2</a></sup></span></td></tr>
+<tr><td>安全保障基盤強化</td><td class="num">約20⁠兆日圓</td><td>同一五年；精查中</td><td>其中約3⁠兆是SACO、美軍整編，已含在<span class="nb">20⁠兆內。<sup><a href="#fn2">2</a></sup></span></td></tr>
+<tr><td>安全保障相關經費</td><td class="num"><b>約90⁠兆日圓</b></td><td>同一五年；廣口徑約數、精查中</td><td>涵蓋上述較廣領域，不是另一筆可相<span class="nb">加的軍費。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></span></td></tr>
+</tbody>
+</table></div><p class="note">SACO是沖繩相關特別行動委員會，這裡涉及相關事業經費。各項仍有精查中的約數，不以相加未恰等於90⁠兆推論「財<span class="nb">源缺口」。<sup><a href="#fn2">2</a><a href="#fn5">5</a></sup></span></p><p class="take">日圓相同，計量的事情卻不同：歲出看某年度支付多少，契約看當年度簽下多少承諾。首相另說2031⁠年度廣口徑安保經費約20⁠兆，相當於「目前GDP估計值」約3%；這不是13.5⁠兆的比例，也不是先訂3%目標，更不是已達成的實績。舊戰略2%所涵蓋的措施與GDP基準不同，不能用兩個比例直接算<span class="nb">軍費增幅。<sup><a href="#fn1">1</a><a href="#fn9">9</a><a href="#fn17">17</a></sup></span></p><div class="oqs"><details class="oq"><summary><span><b>原文</b>12/11首相<wbr>會見<wbr>速報版，<wbr>回答<wbr>產經新聞的<wbr>規模<wbr>問題</span></summary><q lang="ja">その結果として、資料にございますとおり、２０２７⁠年度から２０３１⁠年度までの防衛力整備計画対象経費は６６．３⁠兆円程度、２０３１⁠年度の歳出は１３⁠兆５，０００⁠億円程度の規模とすることとしました。</q><sup><a href="#fn1">1</a></sup></details></div><div class="g3 w">
+<div class="card gc gok"><h3>已表明的<wbr/>方針</h3><ul><li>五年規模、契約與2031⁠年度歲出已有首相<span class="nb">公開說明。<sup><a href="#fn1">1</a></sup></span></li></ul></div>
+<div class="card gc g232"><h3>附帶的<wbr/>財源<wbr/>工作</h3><ul><li>追加財源採逐步籌措，稅制措施包含法人課稅檢討選項，具體<span class="nb">內容未決。<sup><a href="#fn1">1</a></sup></span></li></ul></div>
+<div class="card gc g232"><h3>尚待<wbr/>正式<wbr/>程序</h3><ul><li>新版全文、分年預算與採購執行仍須分別核對；顧問報告不等於<span class="nb">政府決定。<sup><a href="#fn5">5</a><a href="#fn7">7</a><a href="#fn13">13</a></sup></span></li></ul></div>
+</div><details class="gloss-pop w"><summary><span>名詞速查<small>5 個</small></span></summary><dl><div><dt>歲出⁠／契約</dt><dd>歲出是當年度支付額；契約是當年度簽訂的契約額，付款可涉及<span class="nb">後續年度。<sup><a href="#fn5">5</a><a href="#fn9">9</a></sup></span></dd></div><div><dt>當初預算⁠／補正預算</dt><dd>當初預算是年度最初編列；補正是年度中追加或調整。本文年度圖只採當初預算，不混入補<span class="nb">正後總額。<sup><a href="#fn8">8</a><a href="#fn18">18</a></sup></span></dd></div><div><dt>財政投融資</dt><dd>本文指政府透過投資、融資等方式支援產業的工具；新法人方案仍在精查，不能視為已付<span class="nb">的裝備款。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></span></dd></div><div><dt>三文件</dt><dd>《國家安全保障戰略》、《國家防衛戰略》、《防衛力整備計畫》；舊版於2022/12/16經國家安全保障會議及<span class="nb">閣議決定。<sup><a href="#fn4">4</a></sup></span></dd></div><div><dt>遠距防衛能力</dt><dd>日方所稱「スタンド・オフ防衛能力」，意指從侵攻部隊威脅範圍外應對的能力；這是日方<span class="nb">政策用語。<sup><a href="#fn3">3</a></sup></span></dd></div></dl></details></div></section><section id="s2" class="tA"><div class="g"><h2 class="sec"><span class="k"><i>2</i>標題與原文</span><span class="c"><span class="ph">消息<wbr>已從預估<wbr>走<wbr>到官方<wbr>方針，</span><span class="ph">部署<wbr>也有<wbr>先例</span></span></h2><p class="take">從12/6上看60⁠兆，到12/11早間65⁠～⁠70⁠兆，再到當晚官方66.3⁠兆，消息已更新。金額、配備與文件程序要分別對照，才不會把早期預告當成<span class="nb">最新進度。<sup><a href="#fn19">19</a><a href="#fn20">20</a><a href="#fn1">1</a></sup></span></p><div class="vs w">
+<div class="vr"><div class="h">「美國<wbr/>施壓<wbr/>日本<wbr/>提高<wbr/>國防<wbr/>支出！<wbr/>高<wbr/>市<wbr/>早<wbr/>苗<wbr/>擬<wbr/>公布<wbr/>新<wbr/>方案、<wbr/>5⁠年<wbr/>預算上<wbr/>看<wbr/>60⁠兆日元」<small>鉅亨，12/6 18:10</small></div><div class="o">這是較早的50⁠～⁠60⁠兆討論；12/11晚間已有66.3⁠兆官方方針。「美國施壓」仍屬報導的歸因，不能拿標題證明美方造成<span class="nb">此一金額。<sup><a href="#fn19">19</a><a href="#fn1">1</a></sup></span></div></div>
+<div class="vr"><div class="h">「據<wbr/>媒體<wbr/>報導，<wbr/>日本政府<wbr/>5⁠年<wbr/>防衛<wbr/>預算<wbr/>預計<wbr/>達<wbr/>65⁠兆至<wbr/>70⁠兆日圓<wbr/>區間」<small>新浪，12/11 07:39；標題節錄、<span class="nb">轉繁體</span></small></div><div class="o">原頁明說未交代消息來源，應視為匿名預估。當晚官邸的70⁠兆是「契約」，66.3⁠兆是「計畫對象經費」；不能把早間範圍上緣當成官方採用的<span class="nb">同一口徑。<sup><a href="#fn20">20</a><a href="#fn1">1</a><a href="#fn2">2</a></sup></span></div></div>
+<div class="vr"><div class="h">「日本<wbr/>正式<wbr/>在北海道<wbr/>部署<wbr/>遠程<wbr/>導彈」<small>新浪，12/11 04:49；標題<span class="nb">轉繁體</span></small></div><div class="o">官方確認的是當日上富良野配備25式高速滑空彈；3/31富士已有同型配備。北海道新增地點成立，日本首次擁有此型裝備則不成立。快訊時間也不能當成裝備<span class="nb">運抵時間。<sup><a href="#fn21">21</a><a href="#fn3">3</a><a href="#fn11">11</a></sup></span></div></div>
+<div class="vr"><div class="h">「日本<wbr/>將召開<wbr/>修訂<wbr/>安保<wbr/>三<wbr/>文件<wbr/>專家<wbr/>會議」<small>新浪，12/11 14:32；標題<span class="nb">轉繁體</span></small></div><div class="o">截止本文時間，官方已公布第6⁠次會議議事次第與12/11報告，不宜停留在會議預告。但顧問報告仍不是三文件正式修訂決定，更不是年度<span class="nb">預算議決。<sup><a href="#fn22">22</a><a href="#fn14">14</a><a href="#fn13">13</a></sup></span></div></div>
+<div class="vr"><div class="h">「美國防<wbr/>長期<wbr/>待<wbr/>防衛費<wbr/>增額」／<wbr/>「高<wbr/>市<wbr/>早苗：<wbr/>在國防<wbr/>開支<wbr/>問題上<wbr/>未受到<wbr/>美國<wbr/>施壓」<small>朝日電視台12/6報導⁠／新浪12/11 14:15快訊；中<span class="nb">文短譯</span></small></div><div class="o">美方促增額採日媒轉述，高市否認句只有單句快訊，兩者均須保留來源限制。官方可核對的是防衛大臣12/8與首相12/11強調自主判斷；它們不是14:15那句的逐字紀錄，也不足以證明沒有<span class="nb">美方影響。<sup><a href="#fn24">24</a><a href="#fn23">23</a><a href="#fn15">15</a><a href="#fn1">1</a></sup></span></div></div>
+</div><p class="note">新浪上述頁面未明列時區，本文保留頁面時間，不據此排列精確<span class="nb">事件時刻。<sup><a href="#fn20">20</a><a href="#fn21">21</a><a href="#fn22">22</a><a href="#fn23">23</a></sup></span></p></div></section><section id="s3" class=""><div class="g"><h2 class="sec"><span class="k"><i>3</i>規模與時間線</span><span class="c"><span class="ph">增<wbr>額<wbr>早<wbr>在2023⁠年<wbr>加速，</span><span class="ph">北海道<wbr>是<wbr>部署<wbr>延伸</span></span></h2><p class="take">這次的變化有兩層：計畫從2023⁠～⁠2027⁠年度轉向2027⁠～⁠2031⁠年度的新規模，並提出產業投融資等工具；實體配備則由富士先例延伸到北海道。年度序列顯示，增額路線在2023⁠年已加速，不能把<span class="nb">12/11寫成起點。<sup><a href="#fn5">5</a><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn8">8</a><a href="#fn10">10</a><a href="#fn11">11</a><a href="#fn3">3</a></sup></span></p><figure class="fig w first"><figcaption><h3 class="ft"><span class="ph">年度<wbr>整體<wbr>當初<wbr>預算：</span><span class="ph">先看<wbr>名目<wbr>金額的<wbr>基線</span></h3></figcaption><div class="plot2"><div aria-label="2019至2026年度日本整體防衛當初預算，單位億日圓：2019年52,574；2020年53,133；2021年53,422；2022年54,005；2023年68,219，官方年增26.3%；2024年79,496；2025年87,005；2026年90,353，官方年增3.8%。橫條最大值90,353。" class="card rates" role="img">
+<div class="rr"><div class="nm">2019⁠年度</div><div class="tr"><i class="net" style="width:58.19%"></i></div><div class="v"><b>52,574⁠億</b><small>年<wbr/>增<wbr/>1.3%</small></div></div>
+<div class="rr"><div class="nm">2020⁠年度</div><div class="tr"><i class="net" style="width:58.81%"></i></div><div class="v"><b>53,133⁠億</b><small>年<wbr/>增<wbr/>1.1%</small></div></div>
+<div class="rr"><div class="nm">2021⁠年度</div><div class="tr"><i class="net" style="width:59.13%"></i></div><div class="v"><b>53,422⁠億</b><small>年<wbr/>增<wbr/>0.5%</small></div></div>
+<div class="rr"><div class="nm">2022⁠年度</div><div class="tr"><i class="net" style="width:59.77%"></i></div><div class="v"><b>54,005⁠億</b><small>年<wbr/>增<wbr/>1.1%</small></div></div>
+<div class="rr"><div class="nm">2023⁠年度</div><div class="tr"><i class="net" style="width:75.50%"></i></div><div class="v"><b>68,219⁠億</b><small>年<wbr/>增<wbr/>26.3%</small></div></div>
+<div class="rr"><div class="nm">2024⁠年度</div><div class="tr"><i class="net" style="width:87.98%"></i></div><div class="v"><b>79,496⁠億</b><small>年<wbr/>增<wbr/>16.5%</small></div></div>
+<div class="rr"><div class="nm">2025⁠年度</div><div class="tr"><i class="net" style="width:96.29%"></i></div><div class="v"><b>87,005⁠億</b><small>年<wbr/>增<wbr/>9.4%</small></div></div>
+<div class="rr"><div class="nm">2026⁠年度</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>90,353⁠億</b><small>年<wbr/>增<wbr/>3.8%</small></div></div>
+</div></div><div class="ff"><div class="fnote"><p>單位為名目日圓、當初預算，含SACO及美軍整編等；2021⁠年度起含數位廳所管列計，2019、2020⁠年度含消費稅影響。不是補正後總額，也不是決算。寬度＝各年金額÷90,353×100%，取小數點後2位；年增率沿用<span class="nb">官方值。<span class="rj">研究者推算</span><sup><a href="#fn8">8</a></sup></span></p></div></div></figure><p class="take">2023⁠年度整體當初預算年增26.3%，2026⁠年度年增3.8%。這組資料支持「規模持續增加」，卻不支持「這次突然加速」；金額也沒有扣除物價或換算成<span class="nb">軍事能力。<sup><a href="#fn8">8</a><a href="#fn18">18</a></sup></span></p><h3 class="subh">舊<wbr>43⁠兆不能<wbr>直接<wbr>當成<wbr>新<wbr>66.3⁠兆的<wbr>比較<wbr>分母</h3><div class="tbl-wrap w"><table class="ctbl cw"><colgroup><col style="width:11.6%"/><col style="width:22.1%"/><col style="width:31.5%"/><col style="width:34.9%"/></colgroup>
+<thead><tr><th>比較項目</th><th>新方針：2027⁠～⁠2031⁠年度</th><th>舊正式計畫：2023⁠～⁠2027⁠年度</th><th>限制</th></tr></thead>
+<tbody>
+<tr><td><div>五<span class="nb">年規模</span></div></td><td data-l="新​方針：​2027～​2031⁠年度"><div>計畫對象經費約66.3⁠兆</div></td><td data-l="舊​正式​計畫：​2023～​2027⁠年度"><div>整備水準約43⁠兆；年度預算編列防衛關係費約40.5⁠兆</div></td><td data-l="限制"><div>新舊完整對照尚缺，不能直接視為同<span class="nb">口徑增幅。<sup><a href="#fn1">1</a><a href="#fn5">5</a></sup></span></div></td></tr>
+<tr><td><div><span class="nb">契約</span></div></td><td data-l="新​方針：​2027～​2031⁠年度"><div>五年約70⁠兆</div></td><td data-l="舊​正式​計畫：​2023～​2027⁠年度"><div>新事業契約額約43.5⁠兆</div></td><td data-l="限制"><div>舊數有維持整備等效率化契約的期間外支付排除條件，<span class="nb">不能忽略。<sup><a href="#fn1">1</a><a href="#fn5">5</a></sup></span></div></td></tr>
+<tr><td><div>年<span class="nb">度歲出</span></div></td><td data-l="新​方針：​2027～​2031⁠年度"><div>2031⁠年度約13.5⁠兆</div></td><td data-l="舊​正式​計畫：​2023～​2027⁠年度"><div>2027⁠年度約8.9⁠兆</div></td><td data-l="限制"><div>均為所屬方案的年度規模，不是兩<span class="nb">年的決算。<sup><a href="#fn1">1</a><a href="#fn5">5</a></sup></span></div></td></tr>
+</tbody>
+</table></div><p class="note">表內金額單位均為兆日圓。舊40.5⁠兆另附設施加速約1.6⁠兆、決算剩餘金增加時活用約0.9⁠兆等前提。首相被問及新舊對照時未提供完整對應；兩段五年還重疊2027⁠年度，不能加成<span class="nb">十年總額。<sup><a href="#fn5">5</a><a href="#fn1">1</a></sup></span></p><figure class="fig w"><figcaption><h3 class="ft"><span class="ph">財源<wbr>圖<wbr>只畫<wbr>2031⁠年度<wbr>端點，</span><span class="ph">不推<wbr>填<wbr>中間<wbr>年度</span></h3></figcaption><div class="plot2"><div aria-label="2031年度追加財源方針約4.6兆日圓：預算編成改革、既有稅制收入超額、歲出改革延續及臨時非稅收入等約3.7兆，占換算80.43%；內容未定的稅制措施約0.9兆，占換算19.57%。不是五年累計。" class="card stk" role="img">
+<div class="sr"><div class="nm">2031⁠年度<wbr/>追加<wbr/>財源<small>方針；<wbr/>單位：<wbr/>兆<wbr/><span class="nb">日圓</span></small></div><div class="bar"><i class="old" style="width:80.43%">3.7</i><i class="mfn" style="width:19.57%">0.9</i></div><div class="tot">4.6</div></div>
+<div class="rkey"><span><i style="background:var(--s-old)"></i>改革、既有稅制收入超額及非稅收入等</span><span><i style="background:var(--s-mfn)"></i>稅制措施；內容未定</span></div>
+</div></div><div class="ff"><div class="fnote"><p>比例以3.7÷4.6、0.9÷4.6換算為80.43%、19.57%；首相說的是「約五分之四⁠／五分之一」。4.6⁠兆是13.5−8.9的年度端點差額，不能視為同口徑軍<span class="nb">力增幅。<span class="rj">研究者推算</span></span> 官邸簡報第2頁明示為示意圖；本文不依斜線推填<span class="nb">2028⁠～⁠2030⁠年度金額。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></span></p></div></div></figure><p class="take">3.7⁠兆一側也包括既有稅制收入超額，不能簡稱「全是非稅」或「全靠刪支出」。0.9⁠兆一側的具體稅目與施行日未定；2027⁠年底是檢討目標。首相並援引現行計畫曾用國有財產出售收入等臨時財源，說明取得穩定財源前的過渡安排；這使持續籌資能力仍<span class="nb">有待驗證。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></span></p><figure class="fig w"><figcaption><h3 class="ft"><span class="ph">配備<wbr>時間線：</span><span class="ph">公告、<wbr>排程、<wbr>完成<wbr>要分開</span></h3></figcaption><div class="plot2"><ol aria-label="部署歷程，日期均為日本日期，節點不按間隔縮放：2025年8月29日公告2026年度上富良野與蝦野配備計畫；2026年3月31日富士完成25式高速滑空彈配備；11月25日預告北海道12月配備；12月3日公告配備日定為12月11日；12月11日防衛大臣確認上富良野完成配備。" class="tl" role="img">
+<li class="us"><div class="d">2025-⁠08-⁠29<small>年度計<span class="nb">畫公告</span></small></div><div class="e">公告2026⁠年度在上富良野、蝦野新編運用部隊並配備；當時<span class="nb">仍是計畫。<sup><a href="#fn10">10</a></sup></span></div></li>
+<li class="us"><div class="d">2026-⁠03-⁠31<small>先例<span class="nb">已完成</span></small></div><div class="e">富士配備25式高速滑空彈；同日健軍配備的是25式地對艦誘導彈，為<span class="nb">不同裝備。<sup><a href="#fn11">11</a></sup></span></div></li>
+<li class="us"><div class="d">2026-⁠11-⁠25<small>月<span class="nb">份預告</span></small></div><div class="e">北海道防衛局公告預定12⁠月配備，尚未<span class="nb">給確切日。<sup><a href="#fn10">10</a></sup></span></div></li>
+<li class="us"><div class="d">2026-⁠12-⁠03<small>日<span class="nb">期確定</span></small></div><div class="e">公告上富良野配備日為<span class="nb">12/11。<sup><a href="#fn12">12</a></sup></span></div></li>
+<li class="big"><div class="d">2026-⁠12-⁠11<small>完<span class="nb">成配備</span></small></div><div class="e">小泉進次郎防衛大臣確認，25式高速滑空彈已在上富良野<span class="nb">部隊配備。<sup><a href="#fn3">3</a></sup></span></div></li>
+</ol></div><div class="ff"><div class="fnote"><p>日期均採日本日期；節點依先後排列、不按間隔縮放。公告日、會見日與配備完成日是不同概念，會見時間不代表<span class="nb">運抵時刻。<sup><a href="#fn10">10</a><a href="#fn11">11</a><a href="#fn12">12</a><a href="#fn3">3</a></sup></span></p></div></div></figure><div class="oqs"><details class="oq"><summary><span><b>原文</b>12/11防衛<wbr>大臣<wbr>會見，<wbr>北海道<wbr>配備<wbr>問題的<wbr>回答<wbr>首句</span></summary><q lang="ja">本日、２５式高速滑空弾を陸上自衛隊上富良野駐屯地に部隊配備しました。</q><sup><a href="#fn3">3</a></sup></details></div><p class="take">配備完成能確認型號、地點與日期，仍不等於已發射、全面戰備或攻擊命令。本次資料未提供彈數、發射車數、精確射程及戰備指標；也不能把同日公布的12式能力提升型「艦射型」試射進展，套成北海道裝備規格或<span class="nb">配備成果。<sup><a href="#fn3">3</a><a href="#fn10">10</a><a href="#fn11">11</a></sup></span></p><p class="note">未來期限與驗證文件統一列在<a href="#s6">第6節檢核表</a>，避免和已完成的配備節<span class="nb">點混讀。</span></p></div></section><section id="s4" class="tA"><div class="g"><h2 class="sec"><span class="k"><i>4</i>各方說法</span><span class="c"><span class="ph">各方<wbr>立場<wbr>不同，</span><span class="ph">穩定<wbr>財源<wbr>與採購<wbr>仍<wbr>是<wbr>限制</span></span></h2><p class="take">日本政府把方案定位為自主判斷與嚇阻整備；日媒轉述美方促增額，中方則指控軍事擴張。這些是各方說法，不能由本文裁定因果或效果；有識者會議對穩定財源的要求，也<span class="nb">仍是建議。<sup><a href="#fn1">1</a><a href="#fn3">3</a><a href="#fn15">15</a><a href="#fn24">24</a><a href="#fn16">16</a><a href="#fn13">13</a></sup></span></p><div class="cl w"><div class="cc"><div class="top"><span class="lv lvA">A</span><span class="lv lvU">單方說法</span></div><p class="who">高<wbr>市<wbr>早苗⁠｜<wbr>日<span class="nb">本首相</span></p><p class="say">主張從所需項目累積規模，並以改革等方式籌措財源；法人課稅包含在<span class="nb">檢討選項。<sup><a href="#fn1">1</a></sup></span></p><details class="oq"><summary><span><b>原文</b>12/11會見<wbr>速報版，<wbr>回答<wbr>東京<wbr>新聞的<wbr>稅制<wbr>問題</span></summary><q lang="ja">それから税制措置でございますが、この防衛力の変革に向けた財源確保のための具体的な税制措置の内容については、現時点で何か決まっているわけではございません。</q><sup><a href="#fn1">1</a></sup></details><p class="chk"><b>核對</b>首相明說具體措施未定，不能寫成已確定新<span class="nb">增某種稅。<sup><a href="#fn1">1</a></sup></span></p></div><div class="cc"><div class="top"><span class="lv lvA">A</span><span class="lv lvU">單方說法</span></div><p class="who">小泉<wbr>進<wbr>次郎⁠｜<wbr>日本<wbr>防衛<wbr><span class="nb">大臣</span></p><p class="say">12/8強調依日本自主判斷累積需求；12/11主張配備有助嚇阻，並承認收到俄方抗議，但否認俄方<span class="nb">憂慮適當。<sup><a href="#fn15">15</a><a href="#fn3">3</a></sup></span></p><p class="chk"><b>核對</b>抗議僅由日方承認收到；俄方原文未取得，不代俄方補引文。日方自主立場也不是沒有美方影響的<span class="nb">獨立證明。<sup><a href="#fn3">3</a><a href="#fn15">15</a></sup></span></p></div><div class="cc"><div class="top"><span class="lv lvC">C 日媒轉述</span><span class="lv lvU">單方說法</span></div><p class="who">赫<wbr>格<wbr>塞斯⁠｜<wbr>美方<wbr>防務<wbr><span class="nb">首長</span></p><p class="say">朝日電視台12/6報導，其12/5加州演說期待日本負起與自身利益相稱的責任、增加<span class="nb">防衛支出。<sup><a href="#fn24">24</a></sup></span></p><p class="chk"><b>核對</b>美方官方逐字稿未取得，沒有資料證明美方指定66.3⁠兆；新浪所述高市否認受壓句也未取得對應<span class="nb">官方原話。<sup><a href="#fn24">24</a><a href="#fn23">23</a><a href="#fn1">1</a></sup></span></p></div><div class="cc"><div class="top"><span class="lv lvA">A</span><span class="lv lvU">單方說法</span></div><p class="who">毛寧⁠｜<wbr>中國外交部<wbr><span class="nb">發言人</span></p><p class="say">12/11指控日方部署超出專守防衛、以防衛名義進行<span class="nb">軍事擴張。<sup><a href="#fn16">16</a></sup></span></p><p class="chk"><b>核對</b>採駐日使館轉載的外交部會見原文；這證明中方提出指控，不能直接當成對武器性質或政策合法性的裁決。日方答<span class="nb">辯見前卡。<sup><a href="#fn16">16</a><a href="#fn3">3</a></sup></span></p></div><div class="cc"><div class="top"><span class="lv lvA">A</span><span class="lv lvU">單方說法</span></div><p class="who">有識者<wbr>會議⁠｜<wbr>顧問<wbr><span class="nb">報告</span></p><p class="say">12/11報告要求保留財政餘力，反對以發債作為增加計畫經<span class="nb">費的前提。<sup><a href="#fn13">13</a></sup></span></p><details class="oq"><summary><span><b>原文</b>有識者<wbr>報告<wbr>PDF<wbr>第23頁⁠／<wbr>內文<wbr>第22頁，<wbr>財源<wbr>段落</span></summary><q lang="ja">有事における財政需要の拡大に備えた余力を持たせるため、今後の整備計画対象経費の増額についても、国債発行が前提となることがあってはならない。</q><sup><a href="#fn13">13</a></sup></details><p class="chk"><b>核對</b>第6⁠次會議列報告彙整，但報告的建議不等於政府<span class="nb">稅制決定。<sup><a href="#fn14">14</a><a href="#fn13">13</a><a href="#fn1">1</a></sup></span></p></div><div class="cc"><div class="top"><span class="lv lvC">C 媒體轉述</span></div><p class="who">札幌<wbr>集會<wbr><span class="nb">參與者</span></p><p class="say">新浪轉述12/8傍晚札幌集會，參與者反對部署並擔心地方<span class="nb">安全風險。<sup><a href="#fn25">25</a></sup></span></p><p class="chk"><b>核對</b>活動日是12/8，12/9是報導日期；沒有可靠人數。防衛大臣12/11說當時無本次配備的居民說明會計畫，也無具體裝備<span class="nb">展示計畫。<sup><a href="#fn25">25</a><a href="#fn3">3</a></sup></span></p></div></div><h3 class="subh">為何<wbr>還不能<wbr>宣告<wbr>「持續加速」<wbr>已成立？</h3><div class="tbl-wrap w"><table class="ctbl cw"><colgroup><col style="width:25.0%"/><col style="width:39.2%"/><col style="width:35.8%"/></colgroup>
+<thead><tr><th>限制證據</th><th>對判斷的意義</th><th>核對位置</th></tr></thead>
+<tbody>
+<tr><td><div>具體稅制未定、臨時收入過渡<span class="nb">有先例</span></div></td><td data-l="對判斷的​意義"><div>規模方針與穩定經常財源仍有距離，須看具體措施<span class="nb">與執行。</span></div></td><td data-l="核​對位置"><div>12/11首相會見<span class="nb">財源問答。<sup><a href="#fn1">1</a></sup></span></div></td></tr>
+<tr><td><div>2026⁠年度計畫歲出8.8093⁠兆日圓，年增3.9%；契約8.2607⁠兆，年減2.0%</div></td><td data-l="對判斷的​意義"><div>支付額增加不代表當年新契約同幅增加；兩數不能相減當作「<span class="nb">未花完」。</span></div></td><td data-l="核​對位置"><div>防衛白書年度概要；兆數由億日圓除以10,000。<span class="nb"><span class="rj">研究者推算</span><sup><a href="#fn9">9</a></sup></span></div></td></tr>
+<tr><td><div>舊計畫本有依進度、實效性、可行性修<span class="nb">訂條款</span></div></td><td data-l="對判斷的​意義"><div>計畫規模仍受年度精查，不等於不可變動的全部採<span class="nb">購承諾。</span></div></td><td data-l="核​對位置"><div>舊《防衛力整備計畫》第XIII<span class="nb">節。<sup><a href="#fn5">5</a></sup></span></div></td></tr>
+<tr><td><div>顧問報告反對增額預設依<span class="nb">賴發債</span></div></td><td data-l="對判斷的​意義"><div>財源選擇受財政餘力考量，但建議本身未解<span class="nb">決籌資。</span></div></td><td data-l="核​對位置"><div>報告<span class="nb">財源段落。<sup><a href="#fn13">13</a></sup></span></div></td></tr>
+</tbody>
+</table></div><p class="take">這些限制沒有證明方案只此一次，也不是取消66.3⁠兆方針的證據。富士與上富良野的跨年度配備反而顯示既有路線持續落地；更完整的判斷仍須看後續預算、新契約、交付與穩定財源<span class="nb">能否接上。<sup><a href="#fn1">1</a><a href="#fn5">5</a><a href="#fn9">9</a><a href="#fn11">11</a><a href="#fn3">3</a></sup></span></p></div></section><section id="s5" class="tB"><div class="g"><h2 class="sec"><span class="k"><i>5</i>對台灣的影響</span><span class="c"><span class="ph">台灣<wbr>可看<wbr>政策<wbr>與採購<wbr>條件，</span><span class="ph">還看不到<wbr>新增<wbr>訂單</span></span></h2><p class="take">日本2022⁠年國安戰略已表述台海和平穩定的重要性，並期待兩岸問題和平解決；這是既有立場，不能當成本次新增承諾。產業面目前可確認的是日本預算項目與國內生產基盤方針，未有台灣<span class="nb">接單證據。<sup><a href="#fn17">17</a><a href="#fn18">18</a><a href="#fn1">1</a><a href="#fn2">2</a></sup></span></p><div class="tbl-wrap w"><table class="ctbl cw"><colgroup><col style="width:20.3%"/><col style="width:44.0%"/><col style="width:35.7%"/></colgroup>
+<thead><tr><th>政策或產品類別</th><th>文件能確認什麼</th><th>台灣仍須查什麼</th></tr></thead>
+<tbody>
+<tr><td><div>無人載具、沿<span class="nb">岸防衛</span></div></td><td data-l="文件​能確認​什麼"><div>2026⁠年度預算列空中、水面、水下無人載具組成的多層沿岸防衛體系SHIELD，建構經費<span class="nb">1,001⁠億日圓。<sup><a href="#fn18">18</a></sup></span></div></td><td data-l="台灣​仍須​查​什麼"><div>境外供應、共同研發及交付資格；此項日本預算不等於台<span class="nb">灣訂單。</span></div></td></tr>
+<tr><td><div>感測、資訊<span class="nb">與通訊</span></div></td><td data-l="文件​能確認​什麼"><div>既有年度說明列偵察、目標掌握、衛星通訊等<span class="nb">能力項目。<sup><a href="#fn18">18</a></sup></span></div></td><td data-l="台灣​仍須​查​什麼"><div>採購規格、供應鏈安全要求、出口或技術移<span class="nb">轉條件。</span></div></td></tr>
+<tr><td><div>生產基盤<span class="nb">與創新</span></div></td><td data-l="文件​能確認​什麼"><div>新方案提出對新法人投融資等工具，首相定位為強化日本國內生產基盤與<span class="nb">防衛創新。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></span></div></td><td data-l="台灣​仍須​查​什麼"><div>是否開放境外參與、適用對象及實際資<span class="nb">金安排。</span></div></td></tr>
+</tbody>
+</table></div><p class="note">上述台灣欄是後續查核條件。本次規模簡報與預算說明未提供台灣供應商名單、台灣採購額或新增貿易額，也沒有足夠資料量化安全效果；本文不推算<span class="nb">產業收入。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn18">18</a></sup></span></p></div></section><section id="s6" class=""><div class="g"><h2 class="sec"><span class="k"><i>6</i>接下來看什麼</span><span class="c">下<wbr>一道<wbr>門檻<wbr>是<wbr>正式<wbr>文件、<wbr>年度<wbr>執行<wbr>與稅制<wbr>具體化</span></h2><p class="take">先看方針是否寫入正式文件，再看年度預算、契約與交付能否支持持續變化。官方已說明年底修訂及2027⁠年底稅制檢討目標；沒有確切日期的項目，只列程序與<span class="nb">判斷條件。<sup><a href="#fn6">6</a><a href="#fn7">7</a><a href="#fn1">1</a><a href="#fn5">5</a><a href="#fn9">9</a></sup></span></p><div class="nx w">
+<div class="nr"><div class="d">2026⁠年底目標<br/>確切日未公布</div><div class="t"><b>看三文件正式版、國家安全保障會議及閣議決定。</b>66.3⁠兆、70⁠兆與分類寫入正式文件，才升格為正式計畫；若金額或範圍不同，就修正本文對首相方<span class="nb">針的描述。<sup><a href="#fn6">6</a><a href="#fn7">7</a></sup></span></div></div>
+<div class="nr"><div class="d u">2027⁠年度預算<br/>公布、審議日未取得</div><div class="t"><b>看政府案、國會議決及採購明細。</b>分開當初、補正、歲出、契約與後年度負擔；預算議決及交付明細才能補強執行判斷。若只有五年總額，不能推定當<span class="nb">年已撥款。<sup><a href="#fn5">5</a><a href="#fn9">9</a></sup></span></div></div>
+<div class="nr"><div class="d">2027⁠年底<br/>稅制檢討目標</div><div class="t"><b>看執政黨稅制調查會與政府具體方案。</b>核對0.9⁠兆來源、稅目、金額與施行日；具體化才能調整「財源內容未定」的判斷，只有檢討目標仍不能寫成<span class="nb">增稅生效。<sup><a href="#fn1">1</a></sup></span></div></div>
+<div class="nr"><div class="d u">2026⁠年度內<br/>既有計畫、日未定</div><div class="t"><b>分開看蝦野配備與12式艦射型開發公告。</b>蝦野完成日期未確認；艦射型是開發進展。只有官方完成紀錄才能改寫為完成，開發完成也不等於<span class="nb">部隊配備。<sup><a href="#fn10">10</a><a href="#fn3">3</a></sup></span></div></div>
+<div class="nr"><div class="d u">隨年度公布<br/>無單一指定日</div><div class="t"><b>看契約執行、交付、決算與經常財源。</b>可交付裝備、產能與人員持續落實，才能補強持續增強的判斷；若增額只反映分類或成本變化，就不能宣稱能力按相同<span class="nb">比例增加。<sup><a href="#fn5">5</a><a href="#fn9">9</a><a href="#fn1">1</a></sup></span></div></div>
+</div><div class="miss w"><h3>這篇<wbr/>沒涵蓋的</h3><ul>
+<li>新三文件正式全文與確切決定日；官方現有目標不等於完成紀錄。</li>
+<li>新舊五年、廣口徑安保經費及GDP基準的完整同口徑對照。</li>
+<li>此次部署彈數、發射車數、精確射程、戰備與可用率指標。</li>
+<li>美方演說官方逐字稿、高市否認受壓快訊的對應原句，以及美方影響金額的證據。</li>
+<li>台灣採購、供應資格與新增貿易額，及可量化的安全效果。</li>
+</ul></div><div class="related w">
+<h3>相關議題<small>這篇沒展開、值得再追的問題；之後做成解析會在這裡<span class="nb">加連結</span></small></h3>
+<ol>
+<li><span class="rq">日本<wbr/>防衛<wbr/>歲出<wbr/>增加，<wbr/>為何新<wbr/>契約<wbr/>額<wbr/>反而<wbr/>減少？</span><span class="rw">拆開支付與採購，才能判斷增額有多少轉為新裝備。</span></li>
+<li><span class="rq">日本<wbr/>90⁠兆安保<wbr/>相關<wbr/>經費，<wbr/>哪些<wbr/>是<wbr/>新<wbr/>支出、<wbr/>哪些<wbr/>是<wbr/>改<wbr/>分類？</span><span class="rw">同口徑對照能修正增額幅度與產業需求的判斷。</span></li>
+<li><span class="rq">日本<wbr/>防衛<wbr/>財源<wbr/>使用<wbr/>臨時<wbr/>收入，<wbr/>與長期<wbr/>支付<wbr/>承諾<wbr/>差<wbr/>多少？</span><span class="rw">補上五年規模之外，穩定財源是否足夠的缺口。</span></li>
+<li><span class="rq">北海道<wbr/>與富士的<wbr/>滑<wbr/>空彈<wbr/>配備，<wbr/>在教育<wbr/>與運用<wbr/>任務上<wbr/>差<wbr/>在哪？</span><span class="rw">部署地點增加，不等於同等增加可立即運用的兵力。</span></li>
+</ol>
+</div></div></section></main><section id="sources" class="src"><div class="g"><h2 class="sec"><span class="k"><i></i></span><span class="c">來源<wbr>與核對</span></h2><p class="trial"><b>這篇怎麼寫的：</b>本文以官邸會見速報版、簡報、年度預算及防衛省配備公告為主，逐項區分方針、正式計畫、年度預算與配備實績。媒體只用標題與短述呈現消息演變；官方立場仍保留單方說法標示，圖表換算另<span class="nb">列算式。</span></p><div class="w"><svg class="dots" viewBox="0 0 884 30" role="img" aria-label="註腳 25 則：官方原文 18 則、單方說法 0 則、單一媒體 7 則" xmlns="http://www.w3.org/2000/svg"><circle class="sd sdA" cx="15" cy="15" r="12.5" data-t="第 1 則|官方原文" /><text class="sdt sdtA" x="15" y="19.6" text-anchor="middle" >1</text><circle class="sd sdA" cx="49" cy="15" r="12.5" data-t="第 2 則|官方原文" /><text class="sdt sdtA" x="49" y="19.6" text-anchor="middle" >2</text><circle class="sd sdA" cx="83" cy="15" r="12.5" data-t="第 3 則|官方原文" /><text class="sdt sdtA" x="83" y="19.6" text-anchor="middle" >3</text><circle class="sd sdA" cx="117" cy="15" r="12.5" data-t="第 4 則|官方原文" /><text class="sdt sdtA" x="117" y="19.6" text-anchor="middle" >4</text><circle class="sd sdA" cx="151" cy="15" r="12.5" data-t="第 5 則|官方原文" /><text class="sdt sdtA" x="151" y="19.6" text-anchor="middle" >5</text><circle class="sd sdA" cx="185" cy="15" r="12.5" data-t="第 6 則|官方原文" /><text class="sdt sdtA" x="185" y="19.6" text-anchor="middle" >6</text><circle class="sd sdA" cx="219" cy="15" r="12.5" data-t="第 7 則|官方原文" /><text class="sdt sdtA" x="219" y="19.6" text-anchor="middle" >7</text><circle class="sd sdA" cx="253" cy="15" r="12.5" data-t="第 8 則|官方原文" /><text class="sdt sdtA" x="253" y="19.6" text-anchor="middle" >8</text><circle class="sd sdA" cx="287" cy="15" r="12.5" data-t="第 9 則|官方原文" /><text class="sdt sdtA" x="287" y="19.6" text-anchor="middle" >9</text><circle class="sd sdA" cx="321" cy="15" r="12.5" data-t="第 10 則|官方原文" /><text class="sdt sdtA" x="321" y="19.6" text-anchor="middle" >10</text><circle class="sd sdA" cx="355" cy="15" r="12.5" data-t="第 11 則|官方原文" /><text class="sdt sdtA" x="355" y="19.6" text-anchor="middle" >11</text><circle class="sd sdA" cx="389" cy="15" r="12.5" data-t="第 12 則|官方原文" /><text class="sdt sdtA" x="389" y="19.6" text-anchor="middle" >12</text><circle class="sd sdA" cx="423" cy="15" r="12.5" data-t="第 13 則|官方原文" /><text class="sdt sdtA" x="423" y="19.6" text-anchor="middle" >13</text><circle class="sd sdA" cx="457" cy="15" r="12.5" data-t="第 14 則|官方原文" /><text class="sdt sdtA" x="457" y="19.6" text-anchor="middle" >14</text><circle class="sd sdA" cx="491" cy="15" r="12.5" data-t="第 15 則|官方原文" /><text class="sdt sdtA" x="491" y="19.6" text-anchor="middle" >15</text><circle class="sd sdA" cx="525" cy="15" r="12.5" data-t="第 16 則|官方原文" /><text class="sdt sdtA" x="525" y="19.6" text-anchor="middle" >16</text><circle class="sd sdA" cx="559" cy="15" r="12.5" data-t="第 17 則|官方原文" /><text class="sdt sdtA" x="559" y="19.6" text-anchor="middle" >17</text><circle class="sd sdA" cx="593" cy="15" r="12.5" data-t="第 18 則|官方原文" /><text class="sdt sdtA" x="593" y="19.6" text-anchor="middle" >18</text><circle class="sd sdC" cx="627" cy="15" r="12.5" data-t="第 19 則|單一媒體" /><text class="sdt sdtC" x="627" y="19.6" text-anchor="middle" >19</text><circle class="sd sdC" cx="661" cy="15" r="12.5" data-t="第 20 則|單一媒體" /><text class="sdt sdtC" x="661" y="19.6" text-anchor="middle" >20</text><circle class="sd sdC" cx="695" cy="15" r="12.5" data-t="第 21 則|單一媒體" /><text class="sdt sdtC" x="695" y="19.6" text-anchor="middle" >21</text><circle class="sd sdC" cx="729" cy="15" r="12.5" data-t="第 22 則|單一媒體" /><text class="sdt sdtC" x="729" y="19.6" text-anchor="middle" >22</text><circle class="sd sdC" cx="763" cy="15" r="12.5" data-t="第 23 則|單一媒體" /><text class="sdt sdtC" x="763" y="19.6" text-anchor="middle" >23</text><circle class="sd sdC" cx="797" cy="15" r="12.5" data-t="第 24 則|單一媒體" /><text class="sdt sdtC" x="797" y="19.6" text-anchor="middle" >24</text><circle class="sd sdC" cx="831" cy="15" r="12.5" data-t="第 25 則|單一媒體" /><text class="sdt sdtC" x="831" y="19.6" text-anchor="middle" >25</text></svg><ul class="lg srck"><li><i class="kA"></i>官方原文 18 則</li><li><i class="kC"></i>單一媒體 7 則</li></ul><p class="note srcn">圓點裡的數字就是註<span class="nb">腳編號。</span></p></div><p class="note">以註腳來源逐則計：18÷25＝72%、7÷25＝28%。<span class="rj">研究者推算</span> 同一來源重複引用不重算；A表示來源身分，首相財源承諾、日中政策主張與顧問建議不因此成為已證<span class="nb">實效果。</span></p><div class="stats"><div class="stat"><b>66.3⁠兆日圓</b><span>新<wbr/>五年<wbr/>計畫<wbr/><span class="nb">方針<sup><a href="#fn1">1</a></sup></span></span></div><div class="stat"><b>4.6⁠兆日圓</b><span>2031⁠年度<wbr/>追加<wbr/>財源<wbr/><span class="nb">方針<sup><a href="#fn1">1</a></sup></span></span></div><div class="stat"><b>2026-⁠12-⁠11</b><span>上<wbr/>富<wbr/>良<wbr/>野<wbr/>完成<wbr/><span class="nb">配備<sup><a href="#fn3">3</a></sup></span></span></div></div><div class="fn full2"><ol>
+<li id="fn1"><span class="lv lvA">A</span>日本首相官邸，〈｢安保関連三文書策定｣に向けた今後の対応についての会見〉，2026-⁠12-⁠11，速報版；規模、GDP基準、財源問答及新舊比較。首相方針與效果主張屬單方說法。<a href="https://www.kantei.go.jp/jp/105/statement/2026/1211kaiken.html">會見原文</a>。</li>
+<li id="fn2"><span class="lv lvA">A</span>日本首相官邸，12/11記者會簡報，2026-⁠12-⁠11，第1頁規模與分類、第2頁財源示意。各金額為方針或精查中約數。<a href="https://www.kantei.go.jp/contents/pdf/20261211shiryo.pdf">兩頁簡報</a>。</li>
+<li id="fn3"><span class="lv lvA">A</span>日本防衛省，〈防衛大臣記者会見〉，2026-⁠12-⁠11；上富良野配備問答、俄方抗議回應、居民說明及艦射型開發。嚇阻效果與政策答辯屬日方單方說法。<a href="https://www.mod.go.jp/j/press/kisha/2026/1211a.html">會見原文</a>。</li>
+<li id="fn4"><span class="lv lvA">A</span>日本內閣官房，〈国家安全保障戦略について〉，記載2022-⁠12-⁠16國家安全保障會議及閣議決定與三文件。<a href="https://www.cas.go.jp/jp/siryou/221216anzenhoshou.html">決定與文件索引</a>。</li>
+<li id="fn5"><span class="lv lvA">A</span>日本政府，《防衛力整備計画》，2022-⁠12-⁠16，第XIII節「所要經費等」（PDF第35⁠～⁠36頁⁠／內文第30⁠～⁠31頁）；43、40.5、43.5⁠兆、年度編列及修訂條款。<a href="https://www.cas.go.jp/jp/siryou/221216anzenhoshou/boueiryokuseibi.pdf">正式計畫</a>。</li>
+<li id="fn6"><span class="lv lvA">A</span>日本首相官邸，所信表明演說，2026-⁠10-⁠05；年底檢討三文件的官方目標，並非完成紀錄。<a href="https://www.kantei.go.jp/jp/105/statement/2026/1005shoshinhyomei.html">演說原文</a>。</li>
+<li id="fn7"><span class="lv lvA">A</span>日本防衛省，〈三文書改定に向けた検討状況〉，2026-⁠11-⁠12更新；本年內改定目標。<a href="https://www.mod.go.jp/j/policy/agenda/guideline/review/index.html">檢討進度</a>。</li>
+<li id="fn8"><span class="lv lvA">A</span>日本財務省，2026⁠年度政府預算案防衛關係資料，年度資料；PDF第12頁⁠／內文第10頁「防衛関係費の推移」。2019⁠～⁠2026⁠年度整體當初預算與官方年增率。<a href="https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2026/seifuan2026/19.pdf">預算序列</a>。</li>
+<li id="fn9"><span class="lv lvA">A</span>日本防衛省，《令和8⁠年版防衛白書》，2026⁠年版，第II部第2章第4節第1⁠項；計畫對象經費歲出、契約與定義。<a href="https://www.mod.go.jp/j/press/wp/wp2026/html/n220401000.html">年度概要</a>。</li>
+<li id="fn10"><span class="lv lvA">A</span>日本北海道防衛局，上富良野25式高速滑空彈配備說明；2025-⁠08-⁠29、2026-⁠11-⁠25及2026-⁠12-⁠03公告。<a href="https://www.mod.go.jp/rdb/hokkaido/torikumi/kakkuudan/index.html">配備公告彙整</a>。</li>
+<li id="fn11"><span class="lv lvA">A</span>日本防衛省，〈防衛大臣記者会見〉，2026-⁠03-⁠31，開場發表；富士與健軍兩種25式裝備首次部隊配備。<a href="https://www.mod.go.jp/j/press/kisha/2026/0331a.html">會見原文</a>。</li>
+<li id="fn12"><span class="lv lvA">A</span>日本北海道防衛局，〈上富良野駐屯地25式高速滑空彈部隊配備日〉，2026-⁠12-⁠03；1頁公告，配備日定為12/11。<a href="https://www.mod.go.jp/rdb/hokkaido/torikumi/kakkuudan/pdf/081203_haibibi.pdf">日期公告</a>。</li>
+<li id="fn13"><span class="lv lvA">A</span>日本有識者會議，〈総合的な国力から安全保障を考える有識者会議 報告書〉，2026-⁠12-⁠11，財源段落PDF第23頁⁠／內文第22頁。屬顧問建議，非預算議決。<a href="https://www.cas.go.jp/jp/seisaku/boueiryoku_kaigi/sogoteki_dai6/houkokusyo.pdf">報告書</a>。</li>
+<li id="fn14"><span class="lv lvA">A</span>日本內閣官房，〈総合的な国力から安全保障を考える有識者会議（第6回）議事次第〉，2026-⁠12-⁠11，日本時間18:00⁠～⁠18:40；列報告彙整。<a href="https://www.cas.go.jp/jp/seisaku/boueiryoku_kaigi/sogoteki_dai6/index.html">會議資料</a>。</li>
+<li id="fn15"><span class="lv lvA">A</span>日本防衛省，〈防衛大臣記者会見〉，2026-⁠12-⁠08；美方促增額問題的回答，主張自主判斷、不先定金額。屬日方單方說法。<a href="https://www.mod.go.jp/j/press/kisha/2026/1208a.html">會見原文</a>。</li>
+<li id="fn16"><span class="lv lvA">A</span>中國駐日使館轉載外交部，〈2026⁠年12⁠月11⁠日外交部發言人毛寧主持例行記者會〉，2026-⁠12-⁠11，法新社北海道部署問答。軍事擴張為中方指控。<a href="https://jp.china-embassy.gov.cn/chn/lcbt/wjbfyr/202612/t20261211_12077954.htm">中方會見原文</a>。</li>
+<li id="fn17"><span class="lv lvA">A</span>日本政府，《国家安全保障戦略》，2022-⁠12-⁠16；台海立場PDF第16頁⁠／內文第14頁，另列2027⁠年度2%目標及基準。<a href="https://www.cas.go.jp/jp/siryou/221216anzenhoshou/nss-j.pdf">戰略全文</a>。</li>
+<li id="fn18"><span class="lv lvA">A</span>日本財務省，〈令和8⁠年度防衛関係予算について〉，《ファイナンス》2026⁠年5⁠月號；整體預算、計畫對象經費、無人載具、SHIELD及通訊等項目。<a href="https://www.mof.go.jp/public_relations/finance/202605/202605g.html">年度預算說明</a>。</li>
+<li id="fn19"><span class="lv lvC">C</span>鉅亨，〈美國施壓日本提高國防支出！高市早苗擬公布新方案、5⁠年預算上看60⁠兆日元〉，2026-⁠12-⁠06 18:10；僅採標題與早期討論短述。<a href="https://news.cnyes.com/news/id/6681889">報導</a>。</li>
+<li id="fn20"><span class="lv lvC">C</span>新浪，五年防衛預算65⁠～⁠70⁠兆日圓快訊，2026-⁠12-⁠11 07:39，原頁未明列時區；原頁自述消息來源未交代，屬未證實預估。<a href="https://finance.sina.cn/7x24/2026-12-11/detail-inkctemz6399245.d.html">快訊</a>。</li>
+<li id="fn21"><span class="lv lvC">C</span>新浪，〈日本正式在北海道部署遠程導彈〉，2026-⁠12-⁠11 04:49，原頁未明列時區；標題轉繁體，配備事實以註腳3核對。<a href="https://finance.sina.cn/7x24/2026-12-11/detail-inkcsyec6429939.d.html">快訊</a>。</li>
+<li id="fn22"><span class="lv lvC">C</span>新浪，〈日本將召開修訂安保三文件專家會議〉，2026-⁠12-⁠11 14:32，原頁未明列時區；標題轉繁體，進度以註腳13、14更新。<a href="https://finance.sina.cn/7x24/2026-12-11/detail-inkctvii3399384.d.html">快訊</a>。</li>
+<li id="fn23"><span class="lv lvC">C</span>新浪，高市否認國防開支受到美國施壓單句快訊，2026-⁠12-⁠11 14:15，原頁未明列時區；對應官方原句未取得。<a href="https://finance.sina.cn/7x24/2026-12-11/detail-inkctvin5969628.d.html">快訊</a>。</li>
+<li id="fn24"><span class="lv lvC">C</span>朝日電視台，〈米国防長官が防衛費増額に期待感 安保3文書の改定前に日本に「責任を果たすように」〉，2026-⁠12-⁠06 09:42（日本）；12/5加州演說的媒體轉述，美方官方逐字稿未取得。<a href="https://news.tv-asahi.co.jp/news_international/articles/000553129.html">報導</a>。</li>
+<li id="fn25"><span class="lv lvC">C</span>新浪轉述央視，〈日本北海道民眾集會，要求停止部署長射程導彈〉，2026-⁠12-⁠09 18:15；內文活動日為當地12/8傍晚，未提供人數。<a href="https://finance.sina.cn/7x24/2026-12-09/detail-inkcpttk6871181.d.html">報導</a>。</li>
+</ol></div><p class="foot">金額以名目日圓及各文件所列口徑為準；政策方針、顧問建議、年度預算與配備實績分別標示。這頁是資訊整理，不是投<span class="nb">資建議。</span></p></div></section>
+<div id="tip" role="status"></div>
+<script>(function(){
+  var tip=document.getElementById('tip');
+  function show(parts,x,y,cls){
+    tip.className=cls||'';tip.textContent='';
+    parts.forEach(function(p,i){var e=document.createElement(i?'span':'b');e.textContent=p;e.style.display='block';tip.appendChild(e);});
+    tip.classList.add('on');
+    var w=tip.offsetWidth,h=tip.offsetHeight,X=x+16,Y=y+18;
+    if(X+w>innerWidth-10)X=Math.max(10,x-w-14);
+    if(Y+h>innerHeight-10)Y=y-h-14;
+    tip.style.left=X+'px';tip.style.top=Y+'px';
+  }
+  function hide(){tip.classList.remove('on');}
+  function look(ev){
+    var t=ev.target.closest&&ev.target.closest('[data-t]');
+    if(t){show(t.getAttribute('data-t').split('|'),ev.clientX,ev.clientY);return;}
+    var a=ev.target.closest&&ev.target.closest('sup a');
+    if(a){var li=document.querySelector(a.getAttribute('href'));
+      if(li){show(['來源 '+a.textContent,li.textContent.replace(/\s+/g,' ').trim().replace(/^(A|B|C|單方)/,'').slice(0,150)],ev.clientX,ev.clientY,'src');return;}}
+    hide();
+  }
+  document.addEventListener('pointermove',look,{passive:true});
+  document.addEventListener('pointerdown',look,{passive:true});   /* 手機：點一下也能看 */
+  document.addEventListener('pointerleave',hide);
+  addEventListener('scroll',hide,{passive:true});
+  var cur=document.querySelector('.site nav a[aria-current]'),nv=document.querySelector('.site nav');
+  if(cur&&nv&&nv.scrollWidth>nv.clientWidth)nv.scrollLeft=cur.offsetLeft-nv.offsetLeft-nv.clientWidth+cur.offsetWidth+20;
+  if(nv){var sc=function(){nv.classList.toggle('sc',nv.scrollLeft>4);};nv.addEventListener('scroll',sc,{passive:true});sc();}
+  var links=[].slice.call(document.querySelectorAll('.toc a'));
+  if(links.length&&'IntersectionObserver' in window){
+    var seen={};
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){seen[e.target.id]=e.isIntersecting;});
+      var cur=null;links.forEach(function(l){var id=l.getAttribute('href').slice(1);if(seen[id]&&!cur)cur=l;});
+      if(cur)links.forEach(function(l){l.classList.toggle('on',l===cur);});
+    },{rootMargin:'-18% 0px -70% 0px'});
+    links.forEach(function(l){var s=document.querySelector(l.getAttribute('href'));if(s)io.observe(s);});
+  }
+})();
+</script>
 </body>
 </html>

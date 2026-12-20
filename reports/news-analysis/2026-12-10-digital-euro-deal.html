@@ -1,693 +1,724 @@
 <!doctype html>
-<html lang="zh-Hant" data-theme="light">
+<html lang="zh-Hant" data-mode="light">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
-<meta name="robots" content="noindex, nofollow">
-<title>數位歐元與現金保障協議</title>
-<style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="robots" content="noindex, nofollow"><title>數位歐元與現金保障協議</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@300..900&amp;family=Noto+Sans+TC:wght@300..900&amp;family=Noto+Serif+TC:wght@400..900&amp;display=swap">
+<style>/* 新聞解析・新版樣式。顏色都在最上面的變數；每篇只要換 --hero 到 --gold 這一組，就是另一個主題色 */
 :root{
-  --bg:#f5f6f8; --card:#ffffff; --ink:#1b2230; --muted:#5a6577; --line:#dfe3ea; --soft:#eef1f5;
-  --acc:#1a5fd0; --acc-bg:#e1ecfd;
-  --tw:#c2410c; --tw-bg:#fdecdb;
-  --ok:#14804a; --ok-bg:#dcf3e6;
-  --mid:#a86b00; --mid-bg:#fbefd4;
-  --bad:#c0392b; --bad-bg:#fbe3df;
-  --b-net:#1a5fd0; --b-add:#8fb3ef; --b-oth:#7d8796;
-  --s-mfn:#7d8796; --s-old:#1a5fd0; --s-new:#c2410c;
-  --shadow:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.05);
+  --sans:"Libre Franklin","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --serif:"Noto Serif TC","Songti TC",serif;
+  --paper:#fff;--ink:#17211c;--ink2:#46524b;--ink3:#5f6b64;--rule:#d9e1db;--rule2:#ebf0ec;
+  --hero:#14392b;--hero2:#1b4837;--heroink:#f7f3e2;--heromut:#b3c7ba;--heroline:#2e5c49;
+  --acc:#1b6b48;--gold:#be7e0a;--goldtx:#8a5a00;--bright:#ffdc73;
+  --tintA:#f2f6f1;--tintB:#fbf5db;
+  --t5:#dda62b;--t10:#c0740f;--t15:#8c4409;--in5:#17211c;--in10:#fff;--in15:#fff;
+  --fed:#1e7e54;--fedsoft:#d3e6da;--over:#23694a;--under:#8dbb9f;
+  --dem:#2f62b5;--rep:#c8402f;--ctx:#b9c4bd;--bad:#b3382a;--tip:#17211c;--tipink:#fff;
+  /* 舊文章圖例用到的變數名稱，對應到新顏色 */
+  --b-net:var(--fed);--b-add:var(--under);--b-oth:var(--ctx);--s-mfn:var(--ink3);--s-old:var(--fed);--s-new:var(--gold);
+  --ok:var(--fedsoft);--mid:var(--gold);--tw:var(--gold);--soft:var(--rule2);--ok-bg:var(--fedsoft);--acc-bg:var(--fedsoft);--mid-bg:var(--tintB);--tw-bg:var(--tintB);--bad-bg:color-mix(in srgb,var(--bad) 14%,var(--paper));--bg:var(--paper);--shadow:none;--line:var(--rule);--card:var(--paper);--muted:var(--ink3);
 }
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
-    --acc:#86b4ff; --acc-bg:#172a4b;
-    --tw:#ffa06b; --tw-bg:#3e2815;
-    --ok:#4cc586; --ok-bg:#12341f;
-    --mid:#e8ab3c; --mid-bg:#3a2c0c;
-    --bad:#ff7b6e; --bad-bg:#3d1a16;
-    --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
-    --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
-    --shadow:none;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
-  --acc:#86b4ff; --acc-bg:#172a4b;
-  --tw:#ffa06b; --tw-bg:#3e2815;
-  --ok:#4cc586; --ok-bg:#12341f;
-  --mid:#e8ab3c; --mid-bg:#3a2c0c;
-  --bad:#ff7b6e; --bad-bg:#3d1a16;
-  --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
-  --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
-  --shadow:none;
+:root[data-mode="dark"]{
+  --paper:#0e1613;--ink:#edf2ee;--ink2:#b7c3bb;--ink3:#8b9891;--rule:#2b3832;--rule2:#1c2722;
+  --hero:#0b2a1e;--hero2:#113828;--heroink:#f7f3e2;--heromut:#a9beb1;--heroline:#275040;
+  --acc:#83d6ac;--gold:#c9921f;--goldtx:#f2ca62;--bright:#ffdc73;
+  --tintA:#131e19;--tintB:#1d1c11;
+  --t5:#7d6a2a;--t10:#c2962f;--t15:#ffd96b;--in5:#fff;--in10:#17211c;--in15:#17211c;
+  --fed:#2f9e6c;--fedsoft:#1d3b2e;--over:#3c7f5f;--under:#a7ddbe;
+  --dem:#6e9be8;--rep:#e8705e;--ctx:#56635b;--bad:#f0897b;--tip:#f4f7f5;--tipink:#101713;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;overflow-wrap:anywhere}
-.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 64px}
-h1,h2,h3,h4,p{margin:0}
-sup{font-size:.7em;line-height:0}
-sup a{color:var(--acc);text-decoration:none;padding:0 1px}
-sup a + a::before{content:",";color:var(--muted);padding-right:1px}
-.kicker{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.03em}
-h1{font-size:clamp(23px,3.3vw,33px);line-height:1.32;margin-top:4px}
-.trial{margin-top:12px;font-size:14px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
-.trial b{color:var(--ink)}
-.three{margin-top:16px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
-.three h2{font-size:17px}
-.three ol{margin:8px 0 0;padding-left:1.4em;display:grid;gap:8px;font-size:16px}
-.legend{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:14px;align-items:center;font-size:13px;color:var(--muted)}
-.lv{display:inline-flex;align-items:center;font-size:12px;font-weight:700;border-radius:6px;padding:0 7px;line-height:1.7;white-space:nowrap}
-.lvA{color:var(--ok);background:var(--ok-bg)}
-.lvB{color:var(--acc);background:var(--acc-bg)}
-.lvC{color:var(--mid);background:var(--mid-bg)}
-.lvU{color:var(--tw);background:var(--tw-bg)}
-.rj{background:var(--mid-bg);border-radius:4px;padding:0 4px;font-size:.92em;white-space:nowrap}
-.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.toc a{font-size:13.5px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:3px 11px}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:40px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.9 var(--sans);text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure,blockquote{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:inherit}
+b{font-weight:700}
+.ph{display:inline-block;text-wrap:balance}
+.h1a,.h1b,h2.sec .c,.ft,h3.subh,.vr .h,.rq,.gc h3,.fc h3,.chain li>b,.cc .who,.issue,.rr .nm,.rr .v small,.sr .nm,.pr .pn,.urow .nm,.rowlab,.ms .lab,.ms .ruler span{word-break:keep-all;overflow-wrap:anywhere}
+.vr .h small,.issue small{word-break:normal}.cc .who .ph{display:inline}.h1a,.issue,.rq,.vr .h,.rr .nm,.sr .nm,.pr .pn,.urow .nm,.rowlab,.ms .lab{text-wrap:balance}
+p,dd,li,.o,.why,.t,td>div{text-wrap:pretty}
+.h1a.long{font-size:clamp(32px,3.75vw,50px);line-height:1.32}
+.h1a.xlong{font-size:clamp(29px,3vw,40px);line-height:1.42}
+.site nav.sc{-webkit-mask-image:linear-gradient(90deg,transparent,#000 26px);mask-image:linear-gradient(90deg,transparent,#000 26px)}
+i{font-style:normal}
+svg{display:block;width:100%;height:auto}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
 
-section{margin-top:42px}
-h2.sec{font-size:clamp(20px,2.4vw,24px);line-height:1.35}
-.take{margin-top:8px;font-size:16px;max-width:54em}
-.note{margin-top:10px;font-size:13.5px;color:var(--muted)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+/* ---------- 封面 ---------- */
+.hero{position:relative;background:var(--hero);color:var(--heroink);overflow:hidden}
+.hero-bg{position:absolute;inset:0;pointer-events:none}
+.hero-bg svg{position:absolute;width:100%;height:100%}
+.hero-bg path{fill:none;stroke:var(--hero2);stroke-width:1.5}
+.site{position:relative;max-width:1248px;margin:0 auto;padding:22px 24px;display:flex;align-items:baseline;gap:40px;font-size:15px}
+.site .brand{font-weight:800;font-size:17px;text-decoration:none;letter-spacing:.01em;white-space:nowrap}
+.site nav{display:flex;flex-wrap:wrap;gap:4px 22px}
+.site nav a{text-decoration:none;color:var(--heromut);white-space:nowrap;border-bottom:2px solid transparent;padding-bottom:3px}
+.site nav a:hover{color:var(--heroink)}
+.site nav a[aria-current]{color:var(--heroink);border-bottom-color:var(--bright)}
+.hero-in{position:relative;max-width:1248px;margin:0 auto;padding:52px 24px 64px;display:grid;grid-template-columns:minmax(0,1fr) 622px;gap:56px;align-items:center}
+.kick{font-size:15px;color:var(--heromut)}
+.hero h1{font-family:var(--serif);margin-top:20px}
+.h1a{display:block;font-weight:900;font-size:clamp(38px,4.7vw,64px);line-height:1.24;letter-spacing:.01em}
+.h1b{display:block;font-weight:600;font-size:clamp(20px,1.95vw,26px);line-height:1.62;margin-top:26px;color:var(--heroink)}
+.asof{margin-top:30px;font-size:14px;color:var(--heromut)}
+.hero-v .cap{font-size:15px;color:var(--heromut);margin-top:18px;line-height:1.7}
+.m0{fill:none;stroke:#5f8a75;stroke-width:1.5}.m5{fill:#8a7a35}.m10{fill:#cfa23a}.m15{fill:#ffdc73}
+.mt{font:500 12.5px/1 var(--sans);pointer-events:none}.mts{font:700 11.5px/1 var(--sans)}
+.mt0{fill:#b3c7ba}.mt5{fill:#fff}.mt10,.mt15{fill:#1a2a1f}
+.map rect:hover{stroke:#fff;stroke-width:2}
+.mlg{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:10px 18px;margin-top:22px}
+.mlg li{display:grid;grid-template-columns:14px auto;column-gap:9px;align-items:baseline}
+.mlg i{width:14px;height:14px;border-radius:2px;transform:translateY(1px)}
+.mlg i.m0{background:none;border:1.5px solid #5f8a75}.mlg i.m5{background:#8a7a35}.mlg i.m10{background:#cfa23a}.mlg i.m15{background:#ffdc73}
+.mlg b{font-size:20px;line-height:1.3}.mlg span{grid-column:2;font-size:14px;color:var(--heromut);line-height:1.5}
+.map-n{display:none}
 
 /* 進度 */
-.ladder{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-.ladder li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 10px 12px;font-size:13px;line-height:1.5}
-.ladder li b{display:block;font-size:14.5px;line-height:1.35;margin-bottom:3px}
-.ladder li span{color:var(--muted)}
-.ladder li.done{border-top:5px solid var(--ok)}
-.ladder li.now{border:2px solid var(--tw);border-top-width:5px;background:var(--tw-bg)}
-.ladder li.now::before{content:"現在在這";position:absolute;top:-13px;left:8px;background:var(--tw);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:0 8px;line-height:1.8}
-.ladder li.next{border-top:5px dashed var(--line)}
+.prog-w{position:relative;border-top:1px solid var(--heroline)}
+.prog{max-width:1248px;margin:0 auto;padding:26px 24px 30px;display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
+.prog li{position:relative;padding-top:26px;font-size:14px;line-height:1.5;color:var(--heromut);font-variant-numeric:tabular-nums}
+.prog li b{display:block;font-size:17px;font-weight:700;color:var(--heroink);line-height:1.5}
+.prog li::before{content:"";position:absolute;left:0;top:5px;width:11px;height:11px;border-radius:50%;background:var(--heroink);z-index:1}
+.prog li::after{content:"";position:absolute;left:11px;right:0;top:10px;height:1px;background:var(--heroink)}
+.prog li.now::before{background:var(--bright);width:19px;height:19px;top:1px;box-shadow:0 0 0 5px rgba(255,220,115,.22)}
+.prog li.now b,.prog li.now{color:var(--bright)}
+.prog li.now::after,.prog li.next::after{left:19px;background:none;border-top:1px dashed var(--heromut);height:0}
+.prog li.next::before{background:var(--hero);border:1.5px solid var(--heromut)}
+.prog li.next::after{left:11px}
+.prog li:last-child::after{display:none}
+.prog li.next b{color:var(--heromut)}
 
-/* 稅率比較 */
-.rates{margin-top:16px;padding:14px 16px}
-.rr{display:grid;grid-template-columns:92px minmax(0,1fr) 128px;gap:10px;align-items:center;padding:4px 0}
-.rr .nm{font-size:14.5px;font-weight:700;text-align:right}
-.rr.tw .nm{color:var(--tw)}
-.rr .tr{position:relative;height:24px;background:var(--soft);border-radius:6px;overflow:hidden}
-.rr .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
-.rr .tr i.net{background:var(--b-net)}
-.rr .tr i.add{background:var(--b-add)}
-.rr .tr i.oth{background:var(--b-oth)}
-.rr.tw .tr{outline:2px solid var(--tw);outline-offset:1px}
-.rr .v{font-size:14px;line-height:1.35}
-.rr .v b{font-size:15.5px}
-.rr .v small{display:block;color:var(--muted);font-size:12px}
-.rkey{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13.5px}
-.rkey span{display:inline-flex;align-items:center;gap:6px}
-.rkey i{width:14px;height:12px;border-radius:3px;display:inline-block}
+/* ---------- 版面格線 ---------- */
+.g{max-width:1248px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:[rail] 188px 60px [text] minmax(0,664px) 40px [side] minmax(0,248px) [end]}
+.g>*{grid-column:text;min-width:0}
+.g>.w{grid-column:text/end}
+.g>.full{grid-column:rail/end}
+.g>.lab{grid-column:rail}
 
-/* 不疊加的算法 */
-.stk{margin-top:16px;padding:14px 16px;display:grid;gap:10px}
-.sr{display:grid;grid-template-columns:150px minmax(0,1fr) 58px;gap:10px;align-items:center}
-.sr .nm{font-size:14px;line-height:1.4;font-weight:700}
-.sr .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
-.sr .bar{display:flex;height:30px;border-radius:6px;overflow:hidden;background:var(--soft)}
-.sr .bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;min-width:0}
-.sr .bar .mfn{background:var(--s-mfn)}
-.sr .bar .old{background:var(--s-old)}
-.sr .bar .new{background:var(--s-new)}
-.sr .tot{font-size:18px;font-weight:800;text-align:right}
+/* 三個數字 */
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:64px 0 60px}
+.keys>div{padding:0 32px;border-left:1px solid var(--rule)}
+.keys>div:first-child{padding-left:0;border:0}
+.keys b{display:block;font-weight:700;font-size:clamp(34px,4vw,54px);line-height:1.1;letter-spacing:-.02em;white-space:nowrap}
+.keys b small{font-size:.42em;font-weight:700;letter-spacing:0;margin-left:.3em}
+.keys>div>span{display:block;margin-top:14px;font-size:16px;line-height:1.7;color:var(--ink2)}
 
-/* 時間線 */
-.tl{list-style:none;margin:16px 0 0;padding:0;position:relative}
-.tl::before{content:"";position:absolute;left:131px;top:6px;bottom:6px;width:2px;background:var(--line)}
-.tl li{position:relative;display:grid;grid-template-columns:118px minmax(0,1fr);gap:28px;padding:6px 0}
-.tl li::before{content:"";position:absolute;left:126px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--muted)}
-.tl li.us::before{border-color:var(--acc);background:var(--acc)}
-.tl li.tw::before{border-color:var(--tw);background:var(--tw)}
-.tl li.fut::before{border-style:dashed;background:var(--card)}
-.tl li.big::before{width:16px;height:16px;left:124px;top:12px;border-color:var(--tw);background:var(--tw);box-shadow:0 0 0 4px var(--tw-bg)}
-.tl .d{font-size:14px;font-weight:700;text-align:right;line-height:1.5;padding-top:4px}
-.tl .d small{display:block;font-weight:400;color:var(--muted);font-size:12px}
-.tl .e{font-size:15px;line-height:1.6;padding-top:3px}
-.tl .e .lv{margin-left:6px;vertical-align:1px}
+.kn{font-size:14.5px;line-height:1.75;color:var(--ink3);margin-top:-30px;padding-bottom:56px;max-width:820px}
+/* 先看結論 */
+.concl{border-top:1px solid var(--ink);padding-top:28px}
+.concl h2{font-family:var(--serif);font-weight:900;font-size:30px;line-height:1.3}
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:34px 56px}
+.qa h3{font-size:15px;font-weight:700;color:var(--acc);line-height:1.6}
+.qa p{font-size:18px;line-height:1.85;margin-top:4px}
+.qa .big{font-size:18px}
+.lead0{font-size:19px;line-height:1.85;margin-bottom:30px;max-width:664px}.how{margin-top:26px;max-width:664px}
+.c3{counter-reset:c3;border-top:1px solid var(--rule)}.c3>li{counter-increment:c3;position:relative;padding:16px 0 16px 40px;border-bottom:1px solid var(--rule);line-height:1.85}.c3>li::before{content:counter(c3);position:absolute;left:4px;top:14px;font:900 22px/1.5 var(--serif);color:var(--acc)}
+.know{margin-top:44px;border-top:1px solid var(--rule)}.clb>.know:first-child{margin-top:6px}
+.know>div{display:grid;grid-template-columns:168px minmax(0,1fr);gap:24px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.know dt{font-weight:700;font-size:16px;line-height:1.85}
+.know dd{font-size:16.5px;line-height:1.85;color:var(--ink2)}
+.jump{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:36px}
+.jump a{font-weight:700;font-size:16px;text-decoration:none;border-bottom:2px solid var(--gold);padding-bottom:2px}
+.jump a:hover{color:var(--acc)}
+.pop{margin-top:34px;font-size:15px}
+.pop summary{cursor:pointer;color:var(--ink2);font-weight:600}
 
-/* 豁免三欄 */
-.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
-.gc{padding:14px 16px;border-top:5px solid var(--c)}
-.gc h3{font-size:16px;color:var(--c);line-height:1.4}
-.gc p.sub{font-size:13px;color:var(--muted);margin-top:2px}
-.gc ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px}
-.gc li{font-size:14px;line-height:1.55;padding-left:12px;border-left:3px solid var(--line)}
-.gc li small{color:var(--muted)}
-.gok{--c:var(--ok)} .g232{--c:var(--acc)} .gno{--c:var(--bad)}
-.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
-.cnt div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
-.cnt b{display:block;font-size:22px;line-height:1.2}
-.cnt span{font-size:13px;color:var(--muted)}
+/* 左側目錄 */
+main{position:relative}
+.rail{position:absolute;top:0;bottom:0;left:0;right:0;max-width:1248px;margin:0 auto;padding:0 24px;pointer-events:none;z-index:2}
+.toc{position:sticky;top:56px;width:176px;padding:116px 0 80px;pointer-events:auto}
+.toc a{display:grid;grid-template-columns:20px 1fr;text-decoration:none;font-size:15px;line-height:1.55;color:var(--ink3);padding:7px 0}
+.toc a i{font-weight:700;font-variant-numeric:tabular-nums}
+.toc a:hover{color:var(--ink)}
+.toc a.on{color:var(--ink);font-weight:700}
+.toc a.on i{color:var(--gold)}
 
-/* 標題對原文 */
-.vs{display:grid;gap:10px;margin-top:16px}
-.vr{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
-.vr .h{background:var(--soft);padding:12px 14px;font-size:15px;font-weight:700;line-height:1.5}
-.vr .h small{display:block;font-size:12px;color:var(--muted);font-weight:400}
-.vr .o{padding:12px 16px;font-size:14.5px;line-height:1.65}
-.vr .o small{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
-.vr .o q{font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;color:var(--muted);quotes:"“" "”"}
+/* ---------- 章節 ---------- */
+section{padding:112px 0 116px}
+section.tA{background:var(--tintA)}
+section.tB{background:var(--tintB)}
+h2.sec{font-weight:400}
+h2.sec .k{display:flex;align-items:baseline;gap:10px;font:700 16px/1.6 var(--sans);color:var(--acc)}
+h2.sec .k i{font:900 26px/1 var(--serif);color:var(--gold)}
+h2.sec .c{display:block;font-family:var(--serif);font-weight:700;font-size:clamp(26px,2.75vw,37px);line-height:1.46;margin-top:14px;text-wrap:balance}
+.take{font-size:20px;line-height:1.9;margin-top:28px}
+.g>p:not([class]){margin-top:28px}
+.note{font-size:15.5px;line-height:1.85;color:var(--ink2);margin-top:18px}
+h3.subh{font-size:23px;line-height:1.5;font-weight:700;margin-top:76px;text-wrap:balance}
+sup{font-size:11.5px;line-height:0;margin-left:2px;font-weight:600;vertical-align:baseline;position:relative;top:-.55em}
+/* 封面時間軸裡的註腳；手機上一長串註腳要能換行 */
+.hero sup a{color:inherit!important}.nb sup:has(a:nth-of-type(5)){white-space:normal}.nb sup:has(a:nth-of-type(5)) a+a::before{content:"\200B·"!important}
+sup a{color:var(--acc);text-decoration:none;padding:2px 1.5px}
+sup a+a::before{content:"·";padding-right:3px;color:var(--ink3)}
+sup a:hover{background:var(--acc);color:var(--paper);border-radius:3px}
+.rj{font-size:.8em;color:var(--goldtx);border-bottom:1px dashed var(--gold);white-space:nowrap;padding-bottom:1px}
+q{quotes:none}
+p q,.o q{font-family:Georgia,var(--serif);font-size:.97em;color:var(--ink);background:linear-gradient(transparent 62%,color-mix(in srgb,var(--gold) 26%,transparent) 0)}
 
-/* 官方說法 */
-.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
-.cc{padding:12px 16px}
-.cc .top{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
-.cc p{font-size:14.5px;line-height:1.65}
-.cc p.chk{font-size:13px;color:var(--muted);margin-top:6px}
+/* ---------- 圖 ---------- */
+.fig{margin-top:80px;border-top:2px solid var(--ink);padding-top:18px}
+.fig.first{margin-top:56px}
+.ft{font-size:24px;line-height:1.48;font-weight:700;text-wrap:balance}
+.fs{font-size:16px;line-height:1.75;color:var(--ink2);margin-top:6px;max-width:664px}
+.plot{margin-top:26px}
+.plot-n{display:none;max-width:460px}
+.plot2{margin-top:24px}.fig>.plot2:first-child{margin-top:8px}.lvc>div{white-space:nowrap}
+.ff{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:baseline;justify-content:space-between;margin-top:18px;padding-top:12px;border-top:1px solid var(--rule);font-size:14.5px;line-height:1.8;color:var(--ink2)}
+.ff .fnote{flex:1 1 440px;max-width:690px}
+.ff .fnote p+p{margin-top:8px}
+.dt{flex:0 0 auto}
+.dt[open]{flex:1 1 100%}
+.dt summary{cursor:pointer;font-weight:700;color:var(--ink);list-style:none;white-space:nowrap;border-bottom:2px solid var(--rule);display:inline-block;line-height:1.6}
+.dt summary::-webkit-details-marker{display:none}
+.dt summary:hover{border-color:var(--gold)}
+.dt-w{max-height:340px;overflow:auto;margin-top:14px;border-top:1px solid var(--ink)}
+.dt table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
+.dt th,.dt td{text-align:left;padding:7px 16px 7px 0;border-bottom:1px solid var(--rule2);white-space:nowrap}
+.dt th{position:sticky;top:0;background:var(--paper);color:var(--ink3);font-weight:600}
+section.tA .dt th{background:var(--tintA)}section.tB .dt th{background:var(--tintB)}
+.lg{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:16px;font-size:14.5px;color:var(--ink2)}
+.lg li{display:flex;align-items:center;gap:8px}
+.lg i{width:13px;height:13px;border-radius:2px;flex:none}
+svg text{font-family:var(--sans);fill:var(--ink);font-variant-numeric:tabular-nums}
+.ax{font-size:14px;fill:var(--ink3)!important}.axs{font-size:12.5px;fill:var(--ink3)!important}.axv{font-size:12px;fill:var(--ink2)!important}
+.axb{font-size:14px;font-weight:700}text.axv.axb{font-size:12.5px;fill:var(--ink)!important}
+.axk{font-size:13.5px;fill:var(--ink3)!important}
+.lb{font-size:15px}.lbs{font-size:15px}.lbb{font-size:19px;font-weight:700}.lbb2{font-size:16px;font-weight:700}.lbh{font-weight:700}
+.lbg{font-size:16px;font-weight:700;fill:var(--goldtx)!important}.lbgs{font-size:13px;font-weight:700;fill:var(--goldtx)!important}
+.an{font-size:14.5px;fill:var(--ink2)!important}
+.vl{font-size:13.5px;font-weight:600}.vlm{font-size:17px;font-weight:600;fill:var(--ink2)!important}.vlb{font-size:16px;font-weight:700}
+.num20{font-size:20px;font-weight:700}.num26{font-size:27px;font-weight:700;letter-spacing:-.01em}.num32{font-size:34px;font-weight:700;letter-spacing:-.02em}.num40{font-size:44px;font-weight:700;letter-spacing:-.02em}
+.grid{stroke:var(--rule);stroke-width:1}.axis{stroke:var(--ink3);stroke-width:1}.tick{stroke:var(--rule);stroke-width:1}
+.ref{stroke:var(--gold);stroke-width:1.5;stroke-dasharray:5 4}.refs{stroke:var(--goldtx)}.lead{stroke:var(--goldtx);stroke-width:1}
+.hit{fill:transparent}.hit:hover{fill:color-mix(in srgb,var(--ink) 6%,transparent)}
+.zone{fill:var(--rule2);opacity:.55}.zdown{fill:color-mix(in srgb,var(--gold) 13%,transparent);opacity:1}
+.zbar{}
+.t0{fill:var(--paper);stroke:var(--ink3);stroke-width:1.5}.t5{fill:var(--t5)}.t10{fill:var(--t10)}.t15{fill:var(--t15)}
+.zbar.t0{fill:var(--ctx);stroke:none}
+.dot{stroke:var(--paper);stroke-width:1.5}.dot.t0{stroke:var(--ink3)}
+.dot:hover,.cell:hover{stroke:var(--ink);stroke-width:2.5}
+.in{font-size:15px;font-weight:700;pointer-events:none}.ins{font-size:12px}
+.in0{fill:var(--ink)!important}.in5{fill:var(--in5)!important}.in10{fill:var(--in10)!important}.in15{fill:var(--in15)!important}
+.tmnb{font-size:21px;font-weight:700;pointer-events:none}.tmn{font-size:14px;font-weight:600;pointer-events:none}
+.tmvb{font-size:18px;pointer-events:none}.tmv{font-size:13px;pointer-events:none}
+.ic-g{fill:var(--fed)}.ic-y{fill:var(--t5)}.ic-d{fill:var(--t15);opacity:.55}.ic-s{fill:none;stroke:var(--fed);stroke-width:2.4;stroke-linecap:round}
+.nb{white-space:nowrap}
+.brk{fill:none;stroke:var(--goldtx);stroke-width:1.5}
+.cf{fill:var(--fedsoft)}.cs{fill:var(--gold)}
+.ln{fill:none;stroke:var(--fed);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}.avg{stroke:var(--ink3);stroke-width:1.5;stroke-dasharray:2 3}
+.pt{fill:var(--fed);stroke:var(--paper);stroke-width:2}
+.over{fill:var(--over)}.under{fill:var(--under)}.us{fill:var(--gold)}.us2{fill:color-mix(in srgb,var(--gold) 45%,var(--paper))}
+.onbar{fill:var(--ink)!important}
+.fedb{fill:var(--fedsoft)}.stb{fill:var(--gold)}.gain{fill:none;stroke:var(--goldtx);stroke-width:2;stroke-dasharray:4 3}.adm{fill:var(--ctx)}
+.onst{font-size:14.5px;font-weight:700;fill:#fff!important}.onfed{font-size:14px;fill:var(--ink2)!important}.onadm{font-size:14px;fill:var(--ink)!important}
+.s-dy{fill:var(--dem)}.s-ry{fill:var(--rep)}.s-dn{fill:var(--paper);stroke:var(--dem);stroke-width:1.6}.s-rn{fill:var(--paper);stroke:var(--rep);stroke-width:1.6}
+.s-dx,.s-rx{fill:var(--ctx)}.s-iy{fill:var(--ink)}
+.tA .s-dn,.tA .s-rn{fill:var(--tintA)}
+.lbs.dem,.lbs.rep{font-weight:700}
+.k-dem{background:var(--dem)}.k-rep{background:var(--rep)}.lg i.ho{background:none;border:2px solid}.lg i.k-dem.ho{border-color:var(--dem)}.lg i.k-rep.ho{border-color:var(--rep)}.lg i.k-nv{background:var(--ctx);border-radius:50%;width:7px;height:7px}
+.lg i.k-dem,.lg i.k-rep,.seat{border-radius:50%}
+.yea{fill:var(--over)}.nay{fill:none;stroke:var(--over);stroke-width:1.4}
+.arh{fill:color-mix(in srgb,var(--fed) 14%,transparent)}.arc{fill:var(--rule2)}.tB .arc{fill:color-mix(in srgb,var(--ink) 6%,transparent)}
+.lnh{stroke:var(--fed);stroke-width:3}.lnc{stroke:var(--ctx);stroke-width:3}
+.ptc{fill:var(--ctx)}.ptc2{fill:var(--ink3)}.pth{fill:var(--fed)}.ptho{fill:var(--paper);stroke:var(--fed);stroke-width:2}.tB .ptho{fill:var(--tintB)}
+.dumb{stroke:var(--fed);stroke-width:3;opacity:.5}
+.vseg{fill:var(--fed)}.vrest{fill:color-mix(in srgb,var(--ink) 14%,transparent)}.onv{font-size:15px;font-weight:700;fill:#fff!important;pointer-events:none}.onr{font-size:15px;font-weight:600;pointer-events:none}text.onvs{font-size:12.5px}
+.mfn{fill:var(--fed)}.nw{fill:var(--gold)}.axe{fill:url(#hatch)}.onmfn{font-size:14px;font-weight:600;fill:#fff!important;pointer-events:none}.onaxe{font-size:14px;font-weight:600;pointer-events:none}
+.tB .grid,.tB .tick{stroke:color-mix(in srgb,var(--ink) 14%,transparent)}
+.k5{background:var(--t5)}.k10{background:var(--t10)}.k15{background:var(--t15)}.k-fed{background:var(--fedsoft)}.k-st{background:var(--gold)}.k-over{background:var(--over)}.k-under{background:var(--under)}.k-us{background:var(--gold)}
+.k-mfn{background:var(--fed)}.k-nw{background:var(--gold)}.k-axe{background:repeating-linear-gradient(45deg,var(--ink3) 0 1.5px,transparent 1.5px 5px);box-shadow:inset 0 0 0 1px var(--ink3)}
+.k-yea{background:var(--over)}.lg i.k-nay{border:1.5px solid var(--over)}.k-adm{background:var(--ctx)}
 
-/* 接下來 */
-.nx{display:grid;gap:8px;margin-top:16px}
-.nr{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
-.nr .d{font-weight:700;font-size:14.5px}
-.nr .d.u{color:var(--muted)}
-.nr .t{font-size:14.5px;line-height:1.6}
-.miss{margin-top:16px;background:var(--soft);border:1px dashed var(--muted);border-radius:12px;padding:12px 16px}
-.miss h3{font-size:15.5px}
-.miss ul{margin:6px 0 0;padding-left:1.2em;font-size:14.5px;display:grid;gap:4px}
+/* ---------- 各種版塊 ---------- */
+.card{background:none;border:0}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:80px}
+.gc{border-top:3px solid var(--c);padding-top:16px}
+.gok{--c:var(--fed)}.g232{--c:var(--gold)}.gno{--c:var(--ctx)}.gmid{--c:var(--gold)}
+.gc h3{font-size:22px;font-weight:700;line-height:1.5}
+.gc .sub{font-size:15px;color:var(--ink3);line-height:1.6}
+.gc ul{margin-top:14px}
+.gc li{font-size:16px;line-height:1.75;padding:12px 0;border-top:1px solid var(--rule)}
 
-/* 來源 */
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
-.stat b{display:block;font-size:clamp(19px,5vw,23px);line-height:1.25;white-space:nowrap}
-.stat span{display:block;font-size:13px;color:var(--muted)}
-.fn{margin-top:16px;padding:12px 16px}
-.fn ol{margin:0;padding-left:1.8em;display:grid;gap:7px;font-size:13.5px;line-height:1.6}
-.fn li .lv{margin-right:4px}
-.fn a{color:var(--acc);word-break:break-all}
-.foot{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.7}
+.oqs{margin-top:44px;border-top:1px solid var(--rule)}
+.oq{border-bottom:1px solid var(--rule)}
+.oq summary{display:grid;grid-template-columns:minmax(0,1fr) 20px;gap:16px;cursor:pointer;list-style:none;padding:13px 0;font-size:15.5px;line-height:1.7;color:var(--ink2)}
+.oq summary::-webkit-details-marker{display:none}
+.oq summary>span,.src .stat span{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}.oq summary b{color:var(--acc);margin-right:10px}
+.oq summary::after{content:"";width:13px;height:13px;margin-top:7px;justify-self:end;background:linear-gradient(var(--ink2),var(--ink2)) center/13px 1.5px no-repeat,linear-gradient(var(--ink2),var(--ink2)) center/1.5px 13px no-repeat}
+.oq[open] summary::after{background:linear-gradient(var(--ink2),var(--ink2)) center/13px 1.5px no-repeat}
+.oq summary:hover{color:var(--ink)}
+.oq q{display:block;background:none;font-family:Georgia,var(--serif);font-size:17px;line-height:1.75;padding:4px 36px 22px 20px;margin-left:0;border-left:2px solid var(--gold);margin-bottom:20px}
+.vr .oq,.cc .oq{border:0;margin-top:10px}.vr .oq summary,.cc .oq summary{padding:6px 0;font-size:14.5px;border-top:1px dotted var(--rule)}
 
-/* 新增：先搞懂背景與 17 項產品舉例 */
-.subh{margin-top:22px;font-size:16.5px;line-height:1.4}
-.bg-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
-.bgc{padding:14px 16px;display:grid;gap:8px;align-content:start}
-.bgc h3{font-size:16px;line-height:1.4}
-.bgc p{font-size:14.5px;line-height:1.65}
-.bgc ul{margin:0;padding-left:1.2em;display:grid;gap:5px;font-size:14px;line-height:1.55}
-.myth{margin-top:14px;background:var(--tw-bg);border:1px solid var(--tw);border-radius:12px;padding:12px 16px;font-size:14.5px;line-height:1.65}
-.myth h3{font-size:15.5px;color:var(--tw);margin-bottom:4px}
-.myth ul{margin:4px 0 0;padding-left:1.25em;display:grid;gap:5px}
+.tbl-wrap{margin-top:26px}
+.ctbl,.ptbl{width:100%;border-collapse:collapse;font-size:16px;line-height:1.75;border-top:2px solid var(--ink)}
+.ctbl th,.ptbl th{font-size:14px;font-weight:600;color:var(--ink3);text-align:left;padding:10px 28px 10px 0;border-bottom:1px solid var(--rule);white-space:nowrap}
+.ctbl td,.ptbl td{vertical-align:top;padding:15px 28px 15px 0;border-bottom:1px solid var(--rule);color:var(--ink2)}
+.ctbl td:first-child{color:var(--ink);width:25%}.ctbl.cw td:first-child{width:auto}
+.ctbl td:nth-child(2){color:var(--ink)}
 
-.tbl-wrap{margin-top:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
-.ctbl,.ptbl{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.55}
-.ctbl{min-width:540px}
-.ptbl{min-width:760px}
-.ctbl th,.ctbl td,.ptbl th,.ptbl td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-.ctbl thead th,.ptbl thead th{background:var(--soft);font-size:13px;font-weight:700;white-space:nowrap}
-.ctbl tbody tr:last-child td,.ptbl tbody tr:last-child td{border-bottom:none}
-.ptbl th.num,.ptbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.ptbl td.num b{font-size:14.5px}
-.ptbl tr.grp td{background:var(--soft);font-weight:700;font-size:13.5px;color:var(--ink);padding:7px 11px}
-.ptbl .code{display:block;font-size:12px;color:var(--muted);font-family:Consolas,"Cascadia Mono",monospace}
-.ptbl .subv{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
-.ptbl .hi{color:var(--tw)}
-.ptbl .ok{color:var(--ok)}
-.ptbl .bad{color:var(--bad)}
+.gloss-pop{margin-top:44px;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
+.gloss-pop>summary{display:flex;justify-content:space-between;align-items:baseline;cursor:pointer;list-style:none;padding:16px 0;font-weight:700;font-size:18px}
+.gloss-pop>summary small{font-weight:400;color:var(--ink3);font-size:15px;margin-left:12px}
+.gloss-pop>summary::-webkit-details-marker{display:none}
+.gloss-pop>summary::after{content:"展開";font-size:14.5px;color:var(--acc)}
+.gloss-pop[open]>summary::after{content:"收起"}
+.gloss-pop dl{display:grid;grid-template-columns:1fr 1fr;gap:26px 48px;padding:10px 0 32px}
+.gloss-pop .fold{padding:4px 0 32px}.gloss-pop .fold>:first-child{margin-top:0}
+.gloss-pop dt{font-weight:700;font-size:16.5px}
+.gloss-pop dd{font-size:15.5px;line-height:1.8;color:var(--ink2);margin-top:2px}
 
-.chain{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.chain li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;box-shadow:var(--shadow)}
-.chain li .step{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;font-size:12.5px;font-weight:700;color:var(--muted)}
-.chain li .num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;flex-shrink:0}
-.chain li.now-step{border:2px solid var(--tw);background:var(--tw-bg)}
-.chain li.now-step .num{background:var(--tw)}
-.chain li b{display:block;font-size:15px;line-height:1.4;margin-bottom:4px}
-.chain li .src{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:12px;color:var(--muted)}
+.vs{margin-top:48px}
+.vr{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:48px;padding:26px 0;border-top:1px solid var(--rule)}
+.vr:first-child{border-top:2px solid var(--ink)}
+.vr .h{font-family:var(--serif);font-weight:700;font-size:21px;line-height:1.65}
+.vr .h small{display:block;font:400 14px/1.6 var(--sans);color:var(--ink3);margin-top:8px}
+.vr .o{font-size:16.5px;line-height:1.85;color:var(--ink2)}
+.vr .o small{display:block;font-size:14px;font-weight:700;color:var(--acc);line-height:1.6;margin-bottom:2px}
 
-.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
-.gloss div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.6}
-.gloss b{display:block;font-size:14.5px;margin-bottom:2px}
+.rul{margin-top:44px;border-top:2px solid var(--ink)}
+.rul .r{display:grid;grid-template-columns:minmax(0,5fr) 124px minmax(0,6fr);gap:28px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--rule)}
+.issue{font-weight:700;font-size:17px;line-height:1.6}
+.issue small{display:block;font-weight:400;font-size:14.5px;color:var(--ink3)}
+.why{font-size:16px;line-height:1.75;color:var(--ink2)}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:15.5px;font-weight:700;white-space:nowrap}
+.chip svg{width:17px;height:17px;flex:none}
+.ctbl .chip{gap:5px;margin-right:14px}.chip.ok,.chip.new{color:var(--acc)}.chip.mid{color:var(--goldtx)}.chip.bad{color:var(--bad)}.chip.out{color:var(--ink3)}
 
-.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
-.fc{padding:12px 14px;border-top:4px solid var(--c)}
-.fc h3{font-size:15px;color:var(--c);line-height:1.35}
-.fc p{font-size:13.5px;line-height:1.6;margin-top:5px}
-.fc .eq{margin-top:6px;background:var(--soft);border-radius:8px;padding:6px 9px;font-size:13px;font-weight:700}
-.f-now{--c:var(--s-old)} .f-prop{--c:var(--tw)} .f-alt{--c:var(--bad)}
+.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin-top:26px}
+.cc{border-top:1px solid var(--rule);padding:22px 0 26px}
+.cc .who{font-family:var(--serif);font-weight:700;font-size:20px;line-height:1.5}
+.cc .role{font-size:14.5px;color:var(--ink3);line-height:1.6}
+.cc .say{font-size:16.5px;line-height:1.8;margin-top:10px}
+.cc .chk{font-size:15px;line-height:1.75;color:var(--ink2);margin-top:12px}
+.cc .chk b{color:var(--acc);margin-right:8px}
+.cc .top{float:right;display:flex;gap:6px;margin:4px 0 0 12px}
+.lv{font-family:var(--sans);display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;line-height:1;border-radius:10px;height:20px;min-width:20px;padding:0 6px;white-space:nowrap;vertical-align:2px}
+.lvA{background:var(--fed);color:var(--onfed,#fff)}.lvB{background:none;box-shadow:inset 0 0 0 1.5px var(--fed);color:var(--acc)}
+.lvC{background:var(--rule);color:var(--ink2)}.lvU{box-shadow:inset 0 0 0 1.5px var(--gold);color:var(--goldtx)}
+.tl .lv,.ctbl .lv{margin-left:8px}.nb>.lv+.rj,.nb>.lv+.lv{margin-left:5px}
 
-.assume{margin-top:14px;background:var(--mid-bg);border:1px dashed var(--mid);border-radius:12px;padding:11px 15px;font-size:14px;line-height:1.65}
-.assume b{color:var(--ink)}
+ol.tl{margin-top:34px;position:relative}
+ol.tl::before{content:"";position:absolute;left:151px;top:14px;bottom:20px;width:1.5px;background:var(--rule)}
+ol.tl li{position:relative;display:grid;grid-template-columns:130px minmax(0,1fr);gap:44px;padding:13px 0}
+ol.tl li::before{content:"";position:absolute;left:146px;top:25px;width:11px;height:11px;border-radius:50%;background:var(--paper);border:2px solid var(--ink3);box-shadow:0 0 0 4px var(--paper)}
+ol.tl li.us::before{background:var(--fed);border-color:var(--fed)}ol.tl li.tw::before{background:var(--gold);border-color:var(--gold)}
+ol.tl .d{font-size:15.5px;font-weight:600;color:var(--ink2);line-height:1.85;font-variant-numeric:tabular-nums}
+ol.tl .d small{display:block;font-weight:400;font-size:13.5px;color:var(--ink3);line-height:1.5}
+ol.tl .e{font-size:16.5px;line-height:1.8}
+ol.tl li.big{padding:20px 0}
+ol.tl li.big::before{width:19px;height:19px;left:142px;top:34px;background:var(--gold);border-color:var(--gold)}
+ol.tl li.big .e{font-size:22px;font-family:var(--serif);line-height:1.6}
+ol.tl li.big .d{font-size:18px;color:var(--ink);font-weight:700}
+ol.tl li.fut::before{background:var(--paper);border:1.5px dashed var(--ink3)}
 
-.pchart{margin-top:16px;padding:14px 16px;display:grid;gap:14px}
-.pr{display:grid;grid-template-columns:168px minmax(0,1fr);gap:12px;align-items:center}
-.pr .pn{font-size:14px;font-weight:700;line-height:1.4}
-.pr .pn small{display:block;font-weight:400;color:var(--muted);font-size:12px}
-.pr .bars{display:grid;gap:5px}
-.pr .br{display:grid;grid-template-columns:56px minmax(0,1fr) 48px;gap:8px;align-items:center;font-size:12.5px}
-.pr .br .lb{color:var(--muted);text-align:right;white-space:nowrap}
-.pr .br .tr{height:16px;background:var(--soft);border-radius:5px;overflow:hidden;position:relative}
-.pr .br .tr i{display:block;height:100%;border-radius:5px}
-.pr .br .tr i.c-now{background:var(--s-old)}
-.pr .br .tr i.c-prop{background:var(--s-new)}
-.pr .br .tr i.c-alt{background:var(--bad)}
-.pr .br .tr i.c-zero{background:var(--ok);min-width:4px}
-.pr .br .val{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-.scroll-hint{font-size:12.5px;color:var(--muted);margin-top:12px}
+.nx{margin-top:48px;border-top:2px solid var(--ink)}
+.nr{display:grid;grid-template-columns:232px minmax(0,1fr);gap:32px;padding:24px 0;border-bottom:1px solid var(--rule)}
+.nr .d{font-family:var(--serif);font-weight:700;font-size:22px;line-height:1.5}
+.nr .d.u{color:var(--ink3)}
+.nr .t{font-size:17px;line-height:1.85;color:var(--ink2)}
+.nr .t b:first-child{color:var(--ink)}
+.nr .turn{display:block;margin-top:8px;padding-left:22px;position:relative;color:var(--ink);font-size:16px}
+.nr .turn::before{content:"";position:absolute;left:0;top:.62em;width:11px;height:11px;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold)}
+.miss{margin-top:72px}
+.miss h3{font-size:22px}
+.miss ul{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin-top:14px}
+.miss li{font-size:16px;line-height:1.75;color:var(--ink2);padding:12px 0 12px 26px;border-top:1px solid var(--rule);position:relative}
+.miss li::before{content:"";position:absolute;left:0;top:22px;width:11px;height:11px;border:1.5px solid var(--ink3);border-radius:50%}
+.related{margin-top:72px}
+.related h3{font-size:22px}
+.related h3 small{display:block;font-weight:400;font-size:15px;color:var(--ink3)}
+.related ol{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin-top:14px}
+.related li{border-top:1px solid var(--rule);padding:16px 0 18px}
+.related .rq{display:block;font-family:var(--serif);font-weight:700;font-size:18px;line-height:1.6}
+.related .rw{display:block;font-size:15px;line-height:1.7;color:var(--ink2);margin-top:4px}
 
-@media (max-width:900px){
-  .ladder{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}
-  .g3,.cnt,.bg-cards,.chain,.f3{grid-template-columns:minmax(0,1fr)}
-  .cl,.gloss{grid-template-columns:minmax(0,1fr)}
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* ---------- 來源（深色底收尾） ---------- */
+section.src{background:var(--hero);color:var(--heroink);padding:96px 0 72px;--acc:var(--bright);--ink2:var(--heromut);--ink3:var(--heromut);--rule:var(--heroline);--ink:var(--heroink);--goldtx:var(--bright)}
+.src h2.sec .k{color:var(--bright)}.src h2.sec .c{font-size:30px}
+.src .trial{font-size:17px;line-height:1.9;margin-top:20px;color:var(--heromut)}
+.src .trial b{color:var(--heroink)}
+.src .dots{margin-top:36px;max-width:884px}
+.sdA{fill:var(--heroink)}.sdC{fill:none;stroke:var(--heromut);stroke-width:1.5}.sdU{fill:var(--srcu,var(--bright))}.sdB{fill:var(--hero2);stroke:var(--heroink);stroke-width:2.5}
+.sdt{font-size:12px!important;font-weight:700;pointer-events:none}.sdtA{fill:var(--hero)!important}.sdtU{fill:var(--srcut,var(--hero))!important}.sdtC,.sdtB{fill:var(--heroink)!important}
+.srck{margin-top:22px;color:var(--heromut)}.srck i{width:14px;height:14px;border-radius:50%}.srck .kA{background:var(--heroink)}.srck .kU{background:var(--srcu,var(--bright))}.srck .kC{box-shadow:inset 0 0 0 1.5px var(--heromut)}.srck .kB{background:var(--hero2);box-shadow:inset 0 0 0 2.5px var(--heroink)}.src .srcn{font-size:14px;margin-top:6px;color:var(--heromut)}
+.src .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 40px;margin-top:30px}.g>.stats{grid-column:text/end}
+.src .stat b{font-size:26px;line-height:1.4}.src .stat span{display:block;text-wrap:balance;font-size:15px;line-height:1.7;color:var(--heromut)}
+.src .fn{margin-top:44px}
+.g>.fn{grid-column:rail/end}
+.src .fn ol{columns:3;column-gap:52px;counter-reset:n}
+.src .fn li{break-inside:avoid;counter-increment:n;position:relative;padding:12px 0 14px 34px;border-top:1px solid var(--heroline);font-size:14px;line-height:1.75;color:var(--heromut);overflow-wrap:anywhere}
+.src .fn li::before{content:counter(n);position:absolute;left:0;top:12px;font-weight:700;color:var(--heroink)}
+.src .fn li a{color:var(--heroink);text-underline-offset:3px;text-decoration-color:var(--heroline)}
+.src .fn li .lv{margin-right:8px}.src .lvA{background:var(--heroink);color:var(--hero)}.src .lvB{box-shadow:inset 0 0 0 2px var(--heroink);color:var(--heroink)}.src .lvC{background:none;box-shadow:inset 0 0 0 1.5px var(--heromut);color:var(--heroink)}.src .lvU{background:var(--srcu,var(--bright));color:var(--srcut,var(--hero));box-shadow:none}
+.src .fn li:target{background:var(--hero2)}
+.src .foot{margin-top:40px;font-size:14px;line-height:1.85;color:var(--heromut)}
+
+/* ---------- 浮動提示 ---------- */
+#tip{position:fixed;z-index:50;pointer-events:none;background:var(--tip);color:var(--tipink);border-radius:4px;padding:9px 13px;font-size:14px;line-height:1.6;max-width:330px;opacity:0;transition:opacity .12s;box-shadow:0 6px 24px rgba(0,0,0,.22)}
+#tip.on{opacity:1}
+#tip b{display:block;font-size:15.5px}
+#tip.src{font-size:13.5px}
+
+/* ---------- 舊文章的 CSS 長條圖：沿用原本的標記，只換樣子 ---------- */
+.band .rowlab{font-size:15px;line-height:1.6;color:var(--ink2)}.band .track+.rowlab{margin-top:22px}.band .rowlab+.track{margin-top:7px}
+.track{position:relative;display:flex;gap:2px;height:40px;margin-top:12px}
+/* 顏色一律跟圖例同一個變數；沒有名字的段落是「剩下的部分」，用最淺的底 */
+.seg{height:100%;background:var(--rule2);box-shadow:inset 0 0 0 1px var(--rule)}.seg[class*=" "]{box-shadow:none}.seg.no{background:var(--b-oth)}.seg.ok{background:var(--ok)}.seg.ask{background:var(--b-add)}.seg.num{background:var(--b-net)}.seg.mid,.seg.hot{background:var(--gold)}.seg.bad{background:var(--bad)}
+.ticks{position:relative;height:26px;font-size:14px;color:var(--ink3)}.ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}.ticks span:first-child{transform:none}.ticks span:last-child{transform:translateX(-100%)}
+.keyl,.rkey{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14.5px;color:var(--ink2);margin-top:14px}
+.keyl span,.rkey span{display:inline-flex;align-items:center;gap:8px}.keyl i,.rkey i{width:13px;height:13px;border-radius:2px}
+.rr{display:grid;grid-template-columns:132px minmax(0,1fr) 150px;gap:16px;align-items:center;padding:7px 0}
+.rr .nm{font-size:16px;text-align:right}.rr.tw .nm{font-weight:700}
+.rr .tr{position:relative;height:22px}.rr .tr i{position:absolute;inset:0 auto 0 0;border-radius:0 4px 4px 0;background:var(--fed)}
+.rr .tr i.oth{background:var(--b-oth)}.rr .tr i.add{background:var(--b-add)}.rr.tw .tr i{background:var(--gold)}.card:has(.rkey) .rr.tw .tr i{background:var(--b-net);outline:2px solid var(--gold);outline-offset:2px}.card:has(.rkey) .rr.tw .tr i.add{background:var(--b-add)}.card:has(.rkey) .rr.tw .tr i.oth{background:var(--b-oth)}.rr .tr .thr{position:absolute;top:-7px;bottom:-7px;width:0;border-left:1.5px dashed var(--goldtx)}
+.rr .v b{font-size:17px}.rr .v small{display:block;text-wrap:balance;font-size:13.5px;color:var(--ink3);line-height:1.4}
+.sr{display:grid;grid-template-columns:210px minmax(0,1fr) 70px;gap:18px;align-items:center;padding:8px 0}
+.sr .nm{font-size:16px;font-weight:700;line-height:1.5}.sr .nm small{display:block;font-weight:400;font-size:14px;color:var(--ink3)}
+.sr .bar{display:flex;gap:2px;height:24px}.sr .bar i{display:flex;align-items:center;padding-left:8px;font-size:14px;font-weight:700;color:#fff;white-space:nowrap;min-width:0}
+.sr .bar i:last-child{border-radius:0 4px 4px 0}.bar .mfn{background:var(--s-mfn)}.bar .old{background:var(--s-old)}.sr .bar .old{color:var(--onfed,#fff)}.sr .bar .new{color:var(--onnew,#fff)}.bar .new{background:var(--s-new)}.sr .bar .sv-low{background:var(--rule);color:var(--ink)}.sr .bar i{overflow:hidden}
+.sr .tot{font-size:21px;font-weight:700;white-space:nowrap}
+.pr{display:grid;grid-template-columns:200px minmax(0,1fr);gap:22px;align-items:center;padding:12px 0}
+.pr .pn{font-size:18px;font-weight:700;line-height:1.5}.pr .pn.in{padding-left:18px}.pr .pn small{display:block;font-weight:400;font-size:14px;color:var(--ink3)}
+.pr .br{display:grid;grid-template-columns:70px minmax(0,1fr) 62px;gap:12px;align-items:center;padding:3px 0;font-size:14.5px}
+.pr .br .lb{font-size:14px;color:var(--ink3);text-align:right;fill:none}.pr .br .tr{height:18px}.pr .br .tr i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--ctx)}.pr .br .tr i.c-now{background:var(--s-old)}.pr .br .tr i.c-prop{background:var(--s-new)}.pr .br .tr i.c-alt{background:var(--bad)}.pr .br .tr i.c-zero{background:var(--fed);min-width:4px}.pr .br .val{font-weight:700}
+.ms .bars{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:20px;height:180px;align-items:end;border-bottom:1px solid var(--ink3)}
+.ms .bars>div{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.ms .bars b{font-size:19px}.ms .bars i{display:block;width:56px;background:var(--gold);border-radius:4px 4px 0 0}
+.ms .lab{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:20px;text-align:center;font-size:14.5px;margin-top:10px;line-height:1.5}.ms .lab small{display:block;color:var(--ink3);font-size:13.5px}
+.ms .ruler{display:flex;margin-top:14px;font-size:14px;color:var(--ink2)}.ms .ruler span{border-top:2px solid var(--rule);padding:6px 8px 0;text-align:center;text-wrap:balance}.ms .ruler .s{display:flex;justify-content:center;min-width:0;padding-left:0;padding-right:0;white-space:nowrap}.ms .ruler .wait{border-color:var(--gold);color:var(--goldtx);font-weight:700}
+
+.band .ticks .low{top:17px}.band .ticks:has(.low){height:44px}.ms .ruler .none-listed{border-color:var(--ctx);color:var(--ink3)}
+.units{display:grid;gap:20px}
+.urow{display:grid;grid-template-columns:190px minmax(0,1fr);gap:24px;align-items:start}
+.urow .nm{font-size:16px;font-weight:700;line-height:1.5}.urow .nm small{display:block;font-weight:400;font-size:14px;color:var(--ink3)}
+.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:3px;max-width:722px}
+.cells i{aspect-ratio:1;border-radius:2px;background:var(--fed)}.cells.plan i{background:var(--under)}.cells.real i{background:var(--ctx)}.cells.focus i{background:var(--gold)}
+.cells i.half{background:linear-gradient(90deg,var(--fed) 50%,var(--rule2) 50%)}.cells.plan i.half{background:linear-gradient(90deg,var(--under) 50%,var(--rule2) 50%)}.cells.real i.half{background:linear-gradient(90deg,var(--ctx) 50%,var(--rule2) 50%)}.cells.focus i.half{background:linear-gradient(90deg,var(--gold) 50%,var(--rule2) 50%)}
+
+/* 一步一步的流程、三欄說明、三個小數字、補充說明 */
+.chain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:40px}
+.chain li{position:relative;border-top:2px solid var(--fed);padding-top:16px;font-size:16px;line-height:1.75;color:var(--ink2)}
+.chain li::after{content:"";position:absolute;right:-25px;top:-6px;width:9px;height:9px;border-top:2px solid var(--fed);border-right:2px solid var(--fed);transform:rotate(45deg)}
+.chain li:last-child::after,.chain li:nth-child(3n)::after{display:none}
+.chain:has(>li:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr));gap:30px}.chain:has(>li:nth-child(4):last-child) li:nth-child(3)::after{display:block}.chain:has(>li:nth-child(4):last-child) li::after{right:-20px}
+.chain .step{display:flex;flex-direction:row-reverse;justify-content:flex-end;align-items:baseline;gap:10px;font-size:14.5px;color:var(--ink3)}
+.chain .num{font:900 28px/1 var(--serif);color:var(--fed)}
+.chain li b{display:block;font-size:18px;line-height:1.55;color:var(--ink);margin:8px 0 4px}
+.chain li.now-step{border-color:var(--gold)}.chain li.now-step .num,.chain li.now-step .step{color:var(--goldtx);font-weight:700}
+.srcs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13.5px;line-height:1.6;color:var(--ink3);margin-top:10px}.srcs sup{top:0;line-height:1}
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:48px}
+.fc{border-top:3px solid var(--c,var(--fed));padding-top:16px}.f-now{--c:var(--fed)}.g-mid{--c:var(--gold)}.g-out,.gout{--c:var(--ctx)}
+.fc h3{font-size:19px;line-height:1.6}.fc p{font-size:16px;line-height:1.8;color:var(--ink2);margin-top:10px}.fc p b{color:var(--ink)}
+.fc .eq{margin-top:16px;border-top:1px solid var(--rule);padding-top:10px;font-size:15px;font-weight:700}
+.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:32px}
+.cnt>div{border-top:1px solid var(--rule);padding-top:14px}.cnt>div>b{display:block;font-size:36px;line-height:1.2;letter-spacing:-.01em}.cnt>div>span{display:block;font-size:15px;line-height:1.7;color:var(--ink2);margin-top:6px}
+.assume{margin-top:32px;border-left:3px solid var(--gold);padding-left:22px;font-size:16px;line-height:1.85;color:var(--ink2)}.assume b{color:var(--ink)}
+.xlst,.pts{margin-top:20px;display:grid;gap:12px}.xlst li,.pts li{position:relative;padding-left:22px;font-size:16.5px;line-height:1.85;color:var(--ink2)}.xlst li::before,.pts li::before{content:"";position:absolute;left:2px;top:.82em;width:7px;height:7px;border-radius:50%;background:var(--fed)}.xlst b,.pts b{color:var(--ink)}
+.para,.txt{margin-top:24px}.tsub{display:block;font-size:14px;color:var(--ink3);line-height:1.6}
+.scroll-hint{display:none}
+.ptbl th.num,.ptbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.ptbl td:first-child{color:var(--ink);font-weight:700}
+.ptbl .code,.ptbl .subv{display:block;font-size:14px;color:var(--ink3);font-weight:400}.ptbl .hi{color:var(--goldtx)}.ptbl .grp td{font-weight:700;color:var(--ink);padding-top:26px}
+
+/* ---------- 窄螢幕 ---------- */
+@media (max-width:1180px){
+  .g{grid-template-columns:[rail text] minmax(0,1fr) [side end]}
+  .g>.w,.g>.full,.g>.lab{grid-column:text}
+  .g>p,.g>.take,.g>h2,.g>h3,.g>.oqs,.g>.gloss-pop{max-width:720px}
+  .rail{display:none}
+  .g>.fn{grid-column:text}.src .fn ol{columns:2}
+  .hero-in{grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:36px}
+  .concl .w{margin-top:20px}
 }
-@media (max-width:640px){
-  .ladder{grid-template-columns:minmax(0,1fr);row-gap:14px}
-  .ladder li.now{margin-top:6px}
-  .rr{grid-template-columns:64px minmax(0,1fr) 96px;gap:8px}
-  .rr .nm{font-size:13.5px}
-  .rr .v{font-size:13px}
-  .sr{grid-template-columns:minmax(0,1fr) 52px;row-gap:4px}
-  .sr .nm{grid-column:1 / -1}
-  .pr{grid-template-columns:minmax(0,1fr);gap:6px}
-  .pr .br{grid-template-columns:50px minmax(0,1fr) 46px;gap:6px}
-  .tl::before{left:7px}
-  .tl li{grid-template-columns:minmax(0,1fr);gap:2px;padding:6px 0 6px 28px}
-  .tl li::before{left:2px}
-  .tl li.big::before{left:0}
-  .tl .d{text-align:left}
-  .vr{grid-template-columns:minmax(0,1fr)}
-  .nr{grid-template-columns:minmax(0,1fr);gap:2px}
+@media (min-width:721px){.ctbl td.ponly{display:none}}
+@media (max-width:940px){
+  .hero-in{grid-template-columns:minmax(0,1fr);padding:28px 24px 44px}
+  .hero-v{max-width:600px}
+  .g3,.f3,.chain,.chain:has(>li:nth-child(4):last-child){grid-template-columns:1fr;gap:44px}
+  .chain li:nth-child(3n):not(:last-child)::after{display:block}.src .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .chain li::after,.chain:has(>li:nth-child(4):last-child) li::after{right:auto;left:8px;top:auto;bottom:-29px;transform:rotate(135deg)}
+  .cnt{gap:24px}
+  .cl,.gloss-pop dl,.miss ul,.related ol{grid-template-columns:1fr}
+  .src .fn ol{columns:1}
+  .g>.fn{grid-column:text}
 }
-/* ===== 共用追加樣式（301 那篇沒有、之後每篇都用）。init_template.py 會把這個檔併進 template\head.html ===== */
-
-/* 長引文自己一行 */
-.qline{display:block;margin-top:6px;font-family:Consolas,"Cascadia Mono",monospace;font-size:12.5px;line-height:1.6;color:var(--muted);quotes:"\201c" "\201d"}
-
-/* --- v2 結構：首屏四問、跳轉按鈕、收合的來源等級／名詞速查／原文 --- */
-.four{margin-top:14px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
-.four h2{font-size:17px}
-.four dl{margin:8px 0 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 12px}
-.four dt{font-size:13.5px;font-weight:800;color:var(--acc);padding-top:1px}
-.four dd{margin:0;font-size:15.5px;line-height:1.65}
-.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.jump a{flex:1 1 220px;display:block;text-decoration:none;font-size:14.5px;font-weight:700;color:var(--acc);background:var(--acc-bg);border:1px solid var(--acc);border-radius:10px;padding:9px 12px}
-.legend-pop,.gloss-pop{margin-top:12px;font-size:13.5px}
-.legend-pop summary,.gloss-pop summary{cursor:pointer;color:var(--acc);font-weight:700}
-.legend-pop>div,.legend-pop>ul,.gloss-pop>dl{margin:8px 0 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
-.legend-pop>div,.legend-pop>ul{display:grid;gap:6px;list-style:none}
-.gloss-pop dl{display:grid;gap:6px}
-.gloss-pop dt{font-weight:700}
-.gloss-pop dd{margin:0 0 4px;color:var(--muted)}
-.oq{margin:6px 0 2px;font-size:13px}
-.oq summary{cursor:pointer;color:var(--muted);font-weight:600}
-.oq q{display:block;margin-top:6px;padding:8px 12px;background:var(--soft);border-left:3px solid var(--acc);border-radius:6px;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.6;color:var(--ink);quotes:"\201c" "\201d"}
-
-/* --- v3 圖像元件（2026-12-01）。顏色語意固定：綠＝准或已確認、黃＝附條件或延後、紅＝駁回或沒准、灰＝不在權限或媒體說法、藍＝中性數字 --- */
-
-/* 1 首屏：三個大數字＋進度條 */
-.hero3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
-.hero3 div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow)}
-.hero3 b{display:block;font-size:clamp(19px,5.6vw,28px);line-height:1.2}
-.hero3 span{display:block;font-size:12.5px;color:var(--muted);line-height:1.45}
-.hero3 .ok b{color:var(--ok)} .hero3 .mid b{color:var(--mid)} .hero3 .bad b{color:var(--bad)} .hero3 .num b{color:var(--acc)}
-.steps{display:flex;gap:4px;margin:10px 0 0;padding:0;list-style:none}
-.steps li{flex:1 1 0;min-width:0;font-size:11.5px;line-height:1.35;text-align:center;padding:6px 3px;border-radius:8px;background:var(--soft);color:var(--muted)}
-.steps li b{display:block;font-size:12.5px}
-.steps li.done{background:var(--ok-bg);color:var(--ok)}
-.steps li.now{background:var(--tw);color:var(--card)}
-
-/* 2 範圍帶：把一段範圍（高度、金額、稅率區間）照比例切成幾段 */
-.band{margin-top:14px;padding:16px 16px 14px}
-.band .rowlab{font-size:13px;font-weight:700;margin:10px 0 4px}
-.band .rowlab:first-child{margin-top:0}
-.band .track{position:relative;display:flex;height:30px;border-radius:7px;overflow:hidden;background:var(--soft)}
-.band .seg{height:100%}
-.seg.ok{background:var(--ok)} .seg.mid{background:var(--mid)} .seg.bad{background:var(--bad)} .seg.ask{background:var(--b-add)} .seg.num{background:var(--b-net)}
-.seg.no{background:repeating-linear-gradient(45deg,var(--b-oth) 0 6px,transparent 6px 12px)}
-.band .ticks{position:relative;height:34px;font-size:11.5px;color:var(--muted)}
-.band .ticks span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
-.band .ticks span.low{top:17px}
-.band .ticks span:first-child{transform:none}
-.band .ticks span:last-child{transform:translateX(-100%)}
-.keyl{display:grid;gap:5px;margin-top:10px;font-size:13.5px}
-.keyl span{display:flex;gap:8px;align-items:baseline}
-.keyl i{flex:0 0 14px;height:12px;border-radius:3px;display:inline-block;transform:translateY(1px)}
-
-/* 3 單位圖：一格代表固定數量，量級差很多時用（橫條會細到看不見） */
-.units{margin-top:14px;padding:14px 16px;display:grid;gap:12px}
-.urow{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:start}
-.urow .nm{font-size:13.5px;font-weight:700;line-height:1.4}
-.urow .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
-.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:2px;max-width:560px}
-.cells i{aspect-ratio:1;border-radius:2px;background:var(--b-net)}
-.cells.plan i{background:var(--b-add)}
-.cells.real i{background:var(--b-oth)}
-.cells i.half{background:linear-gradient(90deg,var(--b-net) 50%,var(--soft) 50%)}
-.cells.plan i.half{background:linear-gradient(90deg,var(--b-add) 50%,var(--soft) 50%)}
-.cells.real i.half{background:linear-gradient(90deg,var(--b-oth) 50%,var(--soft) 50%)}
-
-/* 4 階梯圖＋時間尺：幾個期限各要做到多少、彼此隔多久 */
-.ms{margin-top:14px;padding:16px}
-.ms .bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;align-items:end;height:150px;border-bottom:2px solid var(--line)}
-.ms .bars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
-.ms .bars b{font-size:14px;margin-bottom:3px}
-.ms .bars i{display:block;background:var(--b-net);border-radius:6px 6px 0 0;min-height:4px}
-.ms .lab{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;text-align:center;font-size:12.5px;margin-top:6px}
-.ms .lab small{display:block;color:var(--muted);font-size:11.5px}
-.ruler{display:flex;margin-top:14px;font-size:11.5px;color:var(--muted);text-align:center}
-.ruler span{border-top:4px solid var(--b-add);padding-top:4px;min-width:0}
-.ruler span.wait{border-top-color:var(--mid)}
-
-/* 5 裁決列：一列一個爭點，中間的色塊是結果 */
-.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;white-space:nowrap}
-.chip.ok{background:var(--ok-bg);color:var(--ok)} .chip.mid{background:var(--mid-bg);color:var(--mid)}
-.chip.bad{background:var(--bad-bg);color:var(--bad)} .chip.out{background:var(--soft);color:var(--muted)}
-.rul{display:grid;gap:8px;margin-top:14px}
-.rul .r{display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(0,1.6fr);gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
-.rul .r .chip{justify-self:start}
-.rul .issue{font-size:14.5px;font-weight:700;line-height:1.4}
-.rul .issue small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
-.rul .why{font-size:13.5px;line-height:1.5;color:var(--muted)}
-
-/* 6 來源強度條：這篇有多少靠官方原文 */
-.srcbar{margin-top:14px;padding:14px 16px}
-.srcbar .track{display:flex;height:26px;border-radius:7px;overflow:hidden}
-.srcbar .track i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:var(--card);min-width:0;white-space:nowrap;overflow:hidden}
-.srcbar .track i.a{background:var(--ok)} .srcbar .track i.b{background:var(--acc)} .srcbar .track i.u{background:var(--tw)} .srcbar .track i.c{background:var(--mid)}
-
-@media (max-width:640px){
-  .four dl{grid-template-columns:minmax(0,1fr);gap:2px}
-  .four dd{margin-bottom:8px}
-  .hero3{grid-template-columns:minmax(0,1fr)}
-  .hero3 div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center}
-  .hero3 b{font-size:20px;line-height:1.25}
-  .steps li{font-size:10.5px}
-  .steps li b{font-size:11.5px}
-  .urow{grid-template-columns:minmax(0,1fr);gap:4px}
-  .rul .r{grid-template-columns:minmax(0,1fr);gap:4px}
+@media (max-width:720px){
+  body{font-size:17px;line-height:1.88}
+  .g,.hero-in,.site,.prog{padding-left:20px;padding-right:20px}
+  .site{gap:20px;overflow:hidden;padding-top:16px;padding-bottom:12px}
+  .site nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:18px}
+  .site nav::after{content:"";flex:0 0 12px}
+  .hero-in{padding-top:20px}
+  .h1a{font-size:38px}.h1a.xlong{font-size:30px}.h1b{font-size:19px;margin-top:18px}
+  .kn{margin-top:-8px;padding-bottom:34px}
+  .asof{margin-top:20px}
+  .map-w{display:none}.map-n{display:block}
+  .mlg{grid-template-columns:repeat(4,auto);gap:8px}.mlg li{grid-template-columns:11px auto;column-gap:6px}.mlg i{width:11px;height:11px}.mlg b{font-size:16px}.mlg span{font-size:12.5px;white-space:nowrap}
+  .prog{grid-auto-flow:row;grid-auto-columns:auto;padding-top:20px;padding-bottom:22px}
+  .prog li{padding:0 0 16px 30px;display:flex;gap:12px;align-items:baseline}
+  .prog li b{font-size:16px;min-width:5.2em}
+  .prog li::before{top:7px}.prog li.now::before{left:-4px;top:4px}
+  .prog li::after,.prog li.next::after{left:5px;right:auto;top:18px;bottom:-7px;width:1px;height:auto}
+  .prog li.now::after{left:5px;top:24px;border-top:0;border-left:1px dashed var(--heromut);height:auto}
+  .prog li:last-child{padding-bottom:0}
+  .keys{grid-template-columns:1fr;padding:36px 0 34px}
+  .keys>div{padding:20px 0;border-left:0;border-top:1px solid var(--rule)}
+  .keys>div:first-child{border-top:0;padding-top:0}
+  .keys b{font-size:40px}.keys>div>span{margin-top:8px;font-size:15.5px}
+  .qa{grid-template-columns:1fr;gap:24px}
+  .know>div{grid-template-columns:1fr;gap:2px;padding:16px 0}
+  section{padding:72px 0 76px}
+  h2.sec .c{font-size:26px}
+  .take{font-size:18px;margin-top:20px}
+  .fig{margin-top:60px}.ft{font-size:21px}.fs{font-size:15px}
+  .plot-w{display:none}.plot-n{display:block}
+  h3.subh{font-size:21px;margin-top:60px}
+  .ctbl,.ctbl tbody,.ctbl tr,.ctbl td{display:block;width:auto}
+  .ctbl thead{display:none}
+  .ctbl tr{padding:16px 0;border-bottom:1px solid var(--rule)}
+  .ctbl td,.ctbl td:first-child{border:0;padding:0;width:auto}
+  .ctbl td:first-child{font-size:17.5px;margin-bottom:8px}
+  .ctbl td[data-l]{display:grid;grid-template-columns:102px minmax(0,1fr);gap:10px;padding:5px 0}
+  .ctbl td.ponly{color:var(--ink3)}
+  .ctbl td[data-l]::before{content:attr(data-l);color:var(--ink3);font-size:14px;line-height:1.5;padding-top:.3em;white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere}
+  .vr{grid-template-columns:1fr;gap:12px;padding:22px 0}.vr .h{font-size:20px}
+  .rul .r{grid-template-columns:minmax(0,1fr) auto;gap:4px 14px}.rul .why{grid-column:1/-1}
+  .nr{grid-template-columns:1fr;gap:6px}.nr .d{font-size:20px}
+  ol.tl::before{left:5px}ol.tl li{grid-template-columns:1fr;gap:0;padding:12px 0 12px 30px}
+  ol.tl li.big{padding:16px 0 18px 30px}
+  ol.tl li::before{left:0;top:21px}ol.tl li.big::before{left:-4px;top:24px}
+  ol.tl li.big .e{font-size:20px}
+  ol.tl .d small{display:inline;margin-left:8px}
+  .oq q{padding-right:8px;font-size:16px}
+  .src .dots,.src .srcn{display:none}.src .stat span{font-size:14px}
+  .urow{grid-template-columns:1fr;gap:8px}.cnt{grid-template-columns:1fr}.tbl-wrap:has(.ptbl){overflow-x:auto}.ptbl{min-width:620px}.ptbl.fit{min-width:0;font-size:15px}.ptbl.fit th{white-space:normal;font-size:13.5px}.ptbl.fit th,.ptbl.fit td{padding-right:12px}.scroll-hint{display:block;font-size:14px;color:var(--ink3);margin-top:20px}
+  .rr{grid-template-columns:88px minmax(0,1fr) 104px;gap:10px}.rr .nm{font-size:14.5px}.rr .v b{font-size:15px}
+  .sr{grid-template-columns:minmax(0,1fr) auto;row-gap:6px;padding:10px 0}.sr .tot{grid-area:1/2;align-self:end;font-size:19px}.sr .bar{grid-area:2/1/3/-1;height:26px}.sr .bar i{padding-left:6px;font-size:13px}
+  .pr{grid-template-columns:1fr;gap:4px}
+  .ms .lab{font-size:12px;gap:4px;letter-spacing:-.01em}.ms .lab small{font-size:12px}.ms .lab:has(>:nth-child(6)){gap:2px;font-size:11.5px;letter-spacing:-.03em}.ms .bars{gap:4px}.ms .ruler{font-size:13px}.ms .ruler span{padding-left:3px;padding-right:3px}.ms .bars b{font-size:15px}.ms .bars i{width:38px}
 }
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#tip{transition:none}}
+@media print{.rail,#tip,.site nav{display:none}}
 
-/* 相關議題（2026-12-06）：文末延伸問題，像 Perplexity；related.md 由 assemble_page.py 放進第 6 節最後 */
-.related{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 4px;box-shadow:var(--shadow)}
-.related h3{font-size:15.5px;margin:0}
-.related h3 small{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:2px}
-.related ol{list-style:none;margin:8px 0 0;padding:0}
-.related li{position:relative;border-top:1px solid var(--line);padding:9px 56px 9px 0}
-.related li::after{content:"\5F85\89E3\6790";position:absolute;right:0;top:11px;font-size:11.5px;line-height:1.4;padding:1px 6px;border-radius:8px;background:var(--soft);color:var(--muted)}
-.related li.done::after{content:"\2192";background:none;font-size:16px;top:8px;font-weight:700;color:var(--tw)}
-.related .rq{display:block;font-weight:600;line-height:1.5}
-.related .rw{display:block;font-size:13px;line-height:1.5;color:var(--muted);margin-top:2px}
-.related li.done a{display:block;color:inherit;text-decoration:none}
-.related li.done .rq{color:var(--tw)}
-/* 本篇追加 */
-/* 尚待條件或決定的分類卡，沿用既有色彩變數。 */
-.euro-pending { --c: var(--mid); }
-.backlink{margin:0 0 8px;font-size:14px}.backlink a{color:var(--acc);text-decoration:none}.backlink a:hover{text-decoration:underline}
-</style>
+/* D 級來源（匿名、社群）：虛線圈 */
+.lvD{background:none;box-shadow:none;border:1.5px dashed currentColor;color:var(--ink2)}.src .lvD{color:var(--heroink)}
+.sdD{fill:none;stroke:var(--heromut);stroke-width:1.5;stroke-dasharray:3 3}.sdtD{fill:var(--heroink)!important}.srck .kD{border:1.5px dashed var(--heromut);box-sizing:border-box}
+
+/* 對比補正（2026-12-20）：深色版主色偏亮，上面的字用深色 */
+:root[data-mode="dark"] .lvA{color:var(--paper)}:root[data-mode="dark"] .src .lvA{color:var(--hero)}
+:root[data-mode="dark"] .sr .bar i,:root[data-mode="dark"] .sr .bar .old,:root[data-mode="dark"] .sr .bar .new{color:var(--paper)}:root[data-mode="dark"] .sr .bar .sv-low{color:var(--ink)}
+
+/* 這篇自帶的圖表樣式 */
+
+/* 12/19 以前文章的圖表補充 */
+:root{--mid-bg:color-mix(in srgb,var(--gold) 15%,var(--paper));--tw-bg:var(--mid-bg)}:root[data-mode="dark"]{--mid-bg:color-mix(in srgb,var(--gold) 26%,var(--paper));--bad-bg:color-mix(in srgb,var(--bad) 26%,var(--paper))}
+.ms .bars i{background:var(--b-net)}.ms .bars i.wait{background:var(--mid)}
+.seg.no{background:repeating-linear-gradient(45deg,var(--b-oth) 0 6px,transparent 6px 12px)}.seg.no[class*=" "]{box-shadow:inset 0 0 0 1px var(--b-oth)}.seg.oth,.seg.real{background:var(--b-oth)}.keyl i.hatch{background:repeating-linear-gradient(45deg,var(--b-oth) 0 3px,transparent 3px 6px)!important;box-shadow:inset 0 0 0 1px var(--b-oth)}
+.ptbl .hi,.ctbl .hi{color:var(--goldtx)}.ptbl .ok,.ctbl .ok{color:var(--acc)}.ptbl .bad,.ctbl .bad{color:var(--bad)}.ptbl tr.flip small{margin-left:.6em}
+.rr .nm small{display:block;font-weight:400;font-size:13.5px;color:var(--ink3)}
+.pchart .br .tr i.out{background:var(--bad)}.pr.now .pn{color:var(--goldtx)}
+ol.tl li.big.us::before{background:var(--fed);border-color:var(--fed)}ol.tl .d{word-break:keep-all;overflow-wrap:normal}
+ol.ladder,section ol.steps{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--rule)}ol.ladder li,section ol.steps li{position:relative;padding:11px 0 11px 26px;border-bottom:1px solid var(--rule);line-height:1.6;color:var(--ink2)}ol.ladder li b,section ol.steps li b{display:inline-block;min-width:9.5em;margin-right:14px;color:var(--ink)}ol.ladder li::before,section ol.steps li::before{content:"";position:absolute;left:2px;top:18px;width:11px;height:11px;border-radius:50%;box-sizing:border-box;border:1.5px solid var(--ink3)}ol.ladder li.done::before,section ol.steps li.done::before{background:var(--fed);border-color:var(--fed)}ol.ladder li.now::before,section ol.steps li.now::before{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 4px var(--mid-bg)}ol.ladder li.now b,section ol.steps li.now b{color:var(--goldtx)}
+.ruler{display:flex;margin-top:14px;font-size:14px;color:var(--ink2)}.ruler>span{border-top:2px solid var(--b-add);padding:6px 8px 0;text-align:center;min-width:0;text-wrap:balance}.ruler>span.wait{border-top-color:var(--gold)}.ms .ruler>span:not(.wait){border-top-color:var(--rule)}
+.bg-cards,.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 48px;margin-top:18px}.gloss{font-size:16px;line-height:1.8;color:var(--ink2)}.gloss>div,.bgc{border-top:1px solid var(--rule);padding-top:14px}.gloss>div>b:first-child{display:block;color:var(--ink)}.bgc h3{font-size:19px;line-height:1.6}.bgc p,.bgc li{font-size:16px;line-height:1.8;color:var(--ink2);margin-top:8px}.bgc ul,.myth ul{padding-left:1.2em;margin:0}
+.myth{margin-top:26px;background:var(--mid-bg);padding:18px 22px;font-size:16px;line-height:1.8}.myth h3{font-size:18px;color:var(--goldtx)}.myth li{margin-top:8px}
+.aside-fig sup a{color:var(--ink2)}.cc .top.row{float:none;flex-wrap:wrap;margin:0 0 8px}.card.cc .top{float:none;flex-wrap:wrap;align-items:center;margin:0 0 8px;font-size:18px;line-height:1.5}
+.rkey i.net{background:var(--b-net)}.rkey i.add{background:var(--b-add)}.rkey i.oth{background:var(--b-oth)}
+.nr .d small{display:block;font-family:var(--sans);font-weight:400;font-size:14.5px;line-height:1.6;color:var(--ink3)}
+.ctbl caption,.ptbl caption{text-align:left;font-weight:700;font-size:17px;line-height:1.6;padding:0 0 12px;color:var(--ink)}.ctbl caption.note,.ptbl caption.note{font-weight:400;font-size:15px;color:var(--ink2)}
+.ctbl td:first-child{min-width:7.6em}.ctbl td:first-child div>small{display:block}.g:empty{height:64px}.g>.g2{grid-column:text/end;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 40px;margin-top:80px}.g>.bg-cards,.g>.gloss,.g>.myth{grid-column:text/end}.g>.bg-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.chip{margin-right:.5em}.rul .r .chip{margin-right:0}.seg.ok,i[style*="var(--ok)"]{box-shadow:inset 0 0 0 1.5px var(--fed)}
+.f-prop{--c:var(--gold)}.f-alt{--c:var(--bad)}.qline{display:block;margin-top:8px;font-size:15px;line-height:1.7;color:var(--ink3)}section .kicker{font-size:14px;font-weight:700;color:var(--ink3);margin:0}
+.pr .br .tr i.c-zero{background:var(--ok)!important;min-width:4px}
+@media(max-width:820px){.ctbl caption{display:block;width:auto;padding:14px 0 4px}.ctbl td:first-child small{display:block}.ctbl td:first-child{min-width:0}.g>.g2,.g>.bg-cards{grid-template-columns:1fr}.g>.g2,.g>.bg-cards,.g>.gloss,.g>.myth{grid-column:text}ol.ladder li b,section ol.steps li b{display:block;margin-right:0}.ptbl:not(.fit) td:last-child:not(.num){min-width:15em}.bg-cards,.gloss{grid-template-columns:1fr}.ruler{font-size:13px}.ruler>span{padding-left:3px;padding-right:3px}.ruler>span:not(.s){min-width:3.6em}.ptbl td:first-child{min-width:7em}}
+.tone-mid>.h,.tone-bad>.h{padding:10px 14px}
+.fnote p{overflow-wrap:anywhere}.note .hi{color:var(--goldtx)}.note .ok{color:var(--acc)}.note .bad{color:var(--bad)}
+.fig>.plot2:first-child>.rul{border-top:0;margin-top:0;padding-top:0}.fig>.plot2:first-child>:first-child>h4:first-child,.fig>.plot2:first-child>:first-child>:first-child>h4:first-child{margin-top:0}
+.euro-pending{--c: var(--mid);}
+</style><style>:root{--hero:#7a1f2f;--hero2:#8a2a3b;--heroink:#fff3ec;--heromut:#eebfba;--heroline:#a14a58;--bright:#ffd27a;--acc:#a3324a;--fed:#a3324a;--fedsoft:#f5dde0;--gold:#bd7d08;--goldtx:#8a5a00;--over:#a3324a;--under:#dba0aa;--t5:#dba0aa;--t10:#a3324a;--t15:#bd7d08;--tintA:#fbf4f3;--tintB:#fbf5e6;--onnew:#0a0f0d}</style>
 </head>
-<body>
-<div class="wrap">
-
-<header>
-  <p class="backlink"><a href="../../category.html?cat=news-analysis">← 新聞解析</a></p>
-  <p class="kicker">新聞解析｜資料截至 2026-12-10 13:54（台灣時間）</p>
-  <h1>數位歐元與現金保障達成協議，發行日期與持有金額仍待決定</h1>
-  <div class="hero3" role="img" aria-label="協議與計畫三個數字：ECB 決定發行後至少 24 個月準備期；不超過 10 歐元小額支付免特定商家費用；預定 2027 下半年開始試驗">
-    <div class="mid"><b>至少24月</b><span>發行準備期<br>ECB 決定發行後起算</span></div>
-    <div class="ok"><b>10歐元</b><span>小額費用豁免門檻<br>單筆不超過此金額</span></div>
-    <div class="mid"><b>2027下半年</b><span>預定試驗開始<br>不是全面發行</span></div>
-  </div>
-  <ol class="steps" role="img" aria-label="程序六階段：2023-06-28 提案；2025 年 12 月與 2026 年 7 月雙方立場；2026-12-10 政治協議為目前階段；正式通過、ECB 決定與可能發行日期均未定">
-    <li class="done"><b>提案</b>2023/6/28</li>
-    <li class="done"><b>雙方立場</b>2025/12<br>2026/7</li>
-    <li class="now"><b>政治協議</b>12/10<br>現在</li>
-    <li><b>正式通過</b>未定</li>
-    <li><b>ECB決定</b>未定</li>
-    <li><b>可能發行</b>未定</li>
-  </ol>
-  <p class="note">三格分別是協議準備期、協議費用門檻與 ECB 試驗計畫，無共同量尺；10 歐元不是錢包上限。程序目前停在政治協議，正式通過後仍須刊登、生效及 ECB 決定。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn5">5</a><a href="#fn6">6</a></sup></p>
-  <div class="four">
-    <h2>先看結論</h2>
-    <dl>
-      <dt>之前已經知道的</dt>
-      <dd>理事會在 2025 年 12 月採談判立場，議會在 2026/7/9 同意進入協商；當時都還不是最終法規通過。<sup><a href="#fn2">2</a><a href="#fn6">6</a></sup></dd>
-      <dt>這次新增的</dt>
-      <dd>12/10 雙方就數位歐元與現金保障達成政治協議，納入基本服務免費、持有上限分工與現金支付保障。<sup><a href="#fn1">1</a></sup></dd>
-      <dt>還沒定的</dt>
-      <dd>正式通過、生效與發行日期仍未定；約 3,000 歐元是媒體轉述的拉加德說法，議會公告沒有訂這個金額。<sup><a href="#fn1">1</a><a href="#fn13">13</a></sup></dd>
-      <dt>下一個驗證點</dt>
-      <dd>先看日期未定的正式通過文件與定稿法條。2027 下半年另有預定試驗，不能當成已承諾發行。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></dd>
-    </dl>
-  </div>
-  <nav class="jump" aria-label="重點跳轉"><a href="#s1">現金、錢包與上限怎麼規定 ↓</a><a href="#s3">不同期限從哪裡起算 ↓</a><a href="#s4">誰免費、誰可能付費 ↓</a></nav>
-  <nav class="toc" aria-label="文章六節"><a href="#s1">原文寫了什麼</a><a href="#s2">標題與原文</a><a href="#s3">規模與時間線</a><a href="#s4">各方說法</a><a href="#s5">對台灣的影響</a><a href="#s6">接下來看什麼</a></nav>
-  <details class="legend-pop">
-    <summary>ⓘ 來源等級說明</summary>
-    <ul>
-      <li><span class="lv lvA">A</span> 當事機關或公司原文；公告計畫不代表計畫已實現。</li>
-      <li><span class="lv lvB">B</span> 兩個以上獨立來源一致；轉述同一聲明不算獨立證據。</li>
-      <li><span class="lv lvC">C</span> 單一媒體或事務所；本文對未取得可逐字核對原文的內容保留此限制。</li>
-      <li><span class="lv lvU">單方說法</span> 當事人的目標、主張或預測，另行註明歸屬。</li>
-      <li><span class="rj">研究者推算</span> 依已列數值換算，圖下揭露算式。</li>
-    </ul>
-  </details>
-</header>
-
-<section id="s1">
-  <h2 class="sec">原文寫了什麼：法律框架談成，正式通過與發行仍有關卡</h2>
-  <p class="take">歐洲議會 12/10 公告確認雙方談成規則，卻也明寫：協議須由議會與理事會正式通過才能生效，ECB（歐洲中央銀行）仍須決定是否發行。這次確定的是協議內容，尚不能把它寫成民眾已可使用的新貨幣。<sup><a href="#fn1">1</a></sup></p>
-  <div class="g3">
-    <div class="card gc gok">
-      <h3>已談成的框架</h3>
-      <ul>
-        <li>數位歐元是由 ECB 發行的公共貨幣電子形式，規劃支援線上與離線支付。<sup><a href="#fn1">1</a></sup></li>
-        <li>消費者基本服務免費；個人持有金額受限，由理事會與 ECB 分工訂上限。<sup><a href="#fn1">1</a></sup></li>
-        <li>套案並列現金保障、數位歐元框架，以及非歐元區歐盟支付服務業者的分銷規則。<sup><a href="#fn1">1</a></sup></li>
-      </ul>
-    </div>
-    <div class="card gc euro-pending">
-      <h3>仍要符合的條件</h3>
-      <ul>
-        <li>協議還要正式通過、刊登歐盟公報並生效；ECB 才能依完成的法律框架決定是否發行。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></li>
-        <li>發行前須完成規則手冊、基礎設施與實際試驗；決定發行後另有至少 24 個月準備期。<sup><a href="#fn1">1</a></sup></li>
-        <li>商家受理義務有例外；免費範圍也依消費者服務、商家交易與離線支付分別處理。<sup><a href="#fn1">1</a></sup></li>
-      </ul>
-    </div>
-    <div class="card gc euro-pending">
-      <h3>尚未決定的部分</h3>
-      <ul>
-        <li>正式生效日、ECB 發行決定與首次發行日期，現有公告尚未給定。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></li>
-        <li>議會公告只寫持有上限的權責，沒有列出個人最終金額。<sup><a href="#fn1">1</a></sup></li>
-        <li>實際使用成本仍未知，初期先採以可比較數位支付成本為基準的過渡費用模型。<sup><a href="#fn1">1</a></sup></li>
-      </ul>
-    </div>
-  </div>
-  <details class="oq"><summary>原文：議會協議公告（S13），Next steps 全段</summary><q>The deal now needs to be formally adopted by Parliament and Council before it can enter into force. Before the digital euro can be issued, if the ECB decides so, the ECB must finalise a rulebook, build the infrastructure and run real-life pilot tests. Once the ECB will decide on its issuance a preparatory phase of at least 24 months will follow, giving banks, providers, and users time to prepare.</q><sup><a href="#fn1">1</a></sup></details>
-
-  <h3 class="subh">現金繼續保留，拒收限制也有例外</h3>
-  <p class="take">議會公告要求歐元區國家維持民眾可取得現金，企業不能用「不收現金」告示拒收顧客的現金；但企業間交易可經雙方同意不收現金。會員國定義的家庭關鍵消費必要服務，則須始終保留現金支付選項。<sup><a href="#fn1">1</a></sup></p>
-  <p class="note">各國還須定期評估現金取得與供應，特別照顧高齡者、低所得者與無銀行帳戶者。這是保障現金與增加數位選擇並行的安排；ECB 也把數位歐元定位為紙鈔、硬幣的補充。<sup><a href="#fn1">1</a><a href="#fn3">3</a></sup></p>
-  <details class="oq"><summary>原文：議會協議公告（S13），The single currency package 現金段</summary><q>The third regulation, on legal tender of euro banknotes and coins, will oblige euro area countries to keep cash accessible and available to citizens. Businesses will not be allowed to refuse cash from their customers, for example through "no cash" signs. They may decide not to accept cash payments in their business-to-business transactions based on a mutual agreement.</q><sup><a href="#fn1">1</a></sup></details>
-  <p class="note">地域範圍須保留：理事會公告的中文核對摘要採「歐盟境內」，議會此段則寫「歐元區國家」。定稿法條尚缺，本文採較窄的歐元現金支付場景，不推論非歐元區所有商店、任何交易都無條件必收歐元。已核對理事會公告，原文下載未成功；其內容不作英文逐字引述。<sup><a href="#fn1">1</a><a href="#fn14">14</a></sup></p>
-
-  <h3 class="subh">錢從銀行帳戶轉入；持有上限管餘額，不是每次付款額</h3>
-  <p class="take">依 ECB 使用說明，一般銀行帳戶裡的錢可以轉成數位歐元，帳戶設於銀行或公共中介機構；「免費」指服務價格，並非另外發送一筆資金。線上支付採帳戶系統，離線支付透過本地儲存裝置直接進行。<sup><a href="#fn3">3</a><a href="#fn4">4</a><a href="#fn1">1</a></sup></p>
-  <p class="take">持有上限的意思是錢包同時能留下多少數位歐元：理事會先定歐盟最大總上限，ECB 再於其中訂持有上限。付款超過持有上限時，ECB 說可連結銀行帳戶完成；因此不能把媒體所說的約 3,000 歐元當成單筆或每日消費上限。<sup><a href="#fn1">1</a><a href="#fn4">4</a><a href="#fn13">13</a></sup></p>
-  <p class="take">企業的持有上限可能不同，ECB 甚至可選擇設為 0 歐元；這尚未決定。即使採 0 歐元，企業仍能受理，再把款項自動轉到非數位歐元帳戶。協議也安排自動轉出功能來執行持有上限。<sup><a href="#fn1">1</a></sup></p>
-  <details class="oq"><summary>原文：議會協議公告（S13），Financial stability and holding limits 首段</summary><q>To protect the financial system, the amount of digital euros that any one individual can hold will be limited. This limit will be defined by the ECB based on a maximum EU ceiling defined by the Council. For companies, the limit may be different and could be set at zero by the ECB, meaning they could not hold digital euro but could still accept it and defund it automatically.</q><sup><a href="#fn1">1</a></sup></details>
-  <details class="oq"><summary>原文：ECB 使用說明，How many digital euro can I have in my wallet? 末句</summary><q>Users wishing to pay more than the set limit would be able to do so by linking their digital wallet to their bank account.</q><sup><a href="#fn4">4</a></sup></details>
-  <p class="note">分銷者規劃包含銀行、電子貨幣業者、郵局與受監管加密資產業者等支付服務提供者。多數企業須受理，但自營工作者、只收現金的微型企業有例外；只靠銀行轉帳或直接扣款營運的企業，須藉由接受線上數位歐元轉帳履行義務。這些數位受理例外與前述企業間現金交易的雙方同意例外，適用對象不同。<sup><a href="#fn1">1</a></sup></p>
-  <details class="gloss-pop">
-    <summary>名詞速查</summary>
-    <dl>
-      <dt>政治協議</dt><dd>談判代表談成規則內容，後面仍有兩機關正式通過與生效程序。<sup><a href="#fn1">1</a></sup></dd>
-      <dt>公共貨幣的電子形式</dt><dd>本文指規劃由 ECB 發行、可供線上與離線支付的數位歐元。<sup><a href="#fn1">1</a></sup></dd>
-      <dt>PSP（支付服務提供者）</dt><dd>提供支付服務的機構；這次分銷規劃包括銀行等受規範業者。<sup><a href="#fn1">1</a></sup></dd>
-      <dt>持有上限與自動轉出</dt><dd>前者限制同時留下的餘額；後者把數位歐元帳戶款項轉到非數位歐元帳戶。<sup><a href="#fn1">1</a></sup></dd>
-      <dt>POS（實體銷售點）</dt><dd>例如商店、餐廳與自動販賣機等實體付款地點。<sup><a href="#fn8">8</a></sup></dd>
-      <dt>SPACE（歐元區消費者支付態度調查）</dt><dd>ECB 調查民眾使用支付工具的行為、偏好與取得情況。<sup><a href="#fn7">7</a></sup></dd>
-    </dl>
-  </details>
-</section>
-
-<section id="s2">
-  <h2 class="sec">標題與原文差在哪：省掉程序、例外與起點，意思就會變</h2>
-  <p class="take">協議成立有官方公告支持，但「已生效」「全都免費」「3,000 歐元已定案」都超過現有證據。以下依已核對的快訊與標題節錄對照；簡體標題節錄轉為繁體，保留原意。<sup><a href="#fn1">1</a><a href="#fn9">9</a><a href="#fn11">11</a><a href="#fn13">13</a></sup></p>
-  <div class="vs">
-    <div class="vr"><div class="h">「理事會與歐洲議會就數位歐元及現金保障措施達成協議」<small>新浪，12/10 09:41；標題節錄<sup><a href="#fn9">9</a></sup></small></div><div class="o"><b>成立的是政治協議。</b>議會的 Next steps 明列正式通過仍待辦理；接著還有生效與 ECB 發行決定，不能直接讀成已上路。<sup><a href="#fn1">1</a></sup></div></div>
-    <div class="vr"><div class="h">「歐盟境內的商店和企業必須接受歐元紙幣和硬幣」<small>新浪，12/10 09:42；標題節錄<sup><a href="#fn10">10</a></sup></small></div><div class="o"><b>現金義務要連同地域與例外看。</b>議會現金段採歐元區表述，並列企業間雙方同意例外；兩公告的範圍用語差異，須待定稿法條釐清。完整規定見<a href="#s1">前節現金保障</a>。<sup><a href="#fn1">1</a><a href="#fn14">14</a></sup></div></div>
-    <div class="vr"><div class="h">「消費者可免費獲得基礎服務」<small>新浪，12/10 09:44；標題節錄<sup><a href="#fn11">11</a></sup></small></div><div class="o"><b>基本服務免費有依據，附加服務仍可收費。</b>商家費用則另有不超過 10 歐元、離線最初至少 2 年等規則，不能用一個「免費」包住全部服務。<sup><a href="#fn1">1</a></sup></div></div>
-    <div class="vr"><div class="h">「可同時持有的數位歐元數額設有上限」＋「3,000 歐元左右」<small>新浪，12/10 09:44、12/9 17:25；兩則分開的說法<sup><a href="#fn12">12</a><a href="#fn13">13</a></sup></small></div><div class="o"><b>有上限，與金額已定，是兩件事。</b>前一則可由議會的權責分工核對；後一則是媒體轉述拉加德受訪說法。今日議會公告沒有 3,000 歐元數字，也未取得官方訪談文字稿。<sup><a href="#fn1">1</a><a href="#fn13">13</a><a href="#fn16">16</a></sup></div></div>
-    <div class="vr"><div class="h">「企業將有 18 個月的時間開始在實體銷售點接受數位歐元」<small>新浪，12/10 09:46；標題節錄<sup><a href="#fn14">14</a></sup></small></div><div class="o"><b>省略的是起點。</b>依理事會公告的線上核對紀錄，是首次向公眾推出後的企業實體受理過渡期，不能從 12/10 或自行改從法規生效日倒數。已核對理事會公告，原文下載未成功；18 個月的可逐字核對文字來自新浪，起點僅依中文核對摘要交代，不提供官方英文引句。<sup><a href="#fn14">14</a></sup></div></div>
-    <div class="vr"><div class="h">「數位歐元闖最後協商 ECB總裁拉加德：會比美元穩定幣好得多」<small>鉅亨，12/9 23:49；標題<sup><a href="#fn15">15</a></sup></small></div><div class="o"><b>「好得多」屬拉加德被媒體轉引的觀點。</b>鉅亨引述《金融時報》報導；ECB 行事曆只確認訪談安排，並註明不提供文字稿，無法用它驗證受訪原句。本文不據此判定支付工具優劣或競爭結果。<span class="lv lvU">單方說法</span><sup><a href="#fn15">15</a><a href="#fn16">16</a></sup></div></div>
-  </div>
-  <p class="note">新浪時間依材料標示採台灣時間，快訊頁未明列 UTC 偏移；此限制不影響「有無起算點、金額是否入法」的內容對照。<sup><a href="#fn9">9</a><a href="#fn13">13</a><a href="#fn14">14</a></sup></p>
-</section>
-
-<section id="s3">
-  <h2 class="sec">規模與時間線：卡片與現金都常用，三段期間不能接成倒數</h2>
-  <p class="take">SPACE 2026 顯示，歐元區實體銷售點交易筆數中，卡片占 45%、現金占 44%。這組調查背景有助理解為何套案同時談數位支付與現金保障；它並非數位歐元的使用成績。<sup><a href="#fn2">2</a><a href="#fn7">7</a><a href="#fn8">8</a></sup></p>
-  <div class="card rates" role="img" aria-label="SPACE 2026 歐元區實體銷售點交易筆數占比：卡片 45%、現金 44%；同一比例尺以最大值 45 為基準，橫條寬度分別 100% 與 97.78%">
-    <div class="rr"><div class="nm">卡片</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>45%</b><small>交易筆數占比</small></div></div>
-    <div class="rr"><div class="nm">現金</div><div class="tr"><i class="oth" style="width:97.78%"></i></div><div class="v"><b>44%</b><small>交易筆數占比</small></div></div>
-    <div class="rkey"><span><i style="background:var(--b-net)"></i>卡片</span><span><i style="background:var(--b-oth)"></i>現金</span></div>
-  </div>
-  <p class="note">口徑是同一母體的實體銷售點支付「筆數」，不是交易金額，也不是所有線上與線下支付。兩輪調查期間為 2025/9–11、2026/3–5；11 月是報告版本，不能稱為 2026 年 11 月單月實績。圖只列這兩項，不自行替其他工具補上標籤。<sup><a href="#fn2">2</a><a href="#fn7">7</a><a href="#fn8">8</a></sup></p>
-  <p class="note">橫條共用最大值 45 作比例尺：45÷45×100%＝100%；44÷45×100%＝97.78%（四捨五入至小數點後 2 位）。寬度是換算，標籤仍為原始占比 45%／44%。<span class="rj">研究者推算</span><sup><a href="#fn8">8</a></sup></p>
-
-  <h3 class="subh">有日期的排時間線；沒有起點的保留未定</h3>
-  <ol class="tl" role="img" aria-label="時間線：2023-06-28 提案；2025 年 12 月理事會立場；2026-07-09 議會協商授權；2026-12-02 進度報告；12-09 訪談；12-10 政治協議；預定 2027 下半年試驗 12 個月；2029 是以 2026 年完成必要立法為前提的準備目標；ECB 決定發行後至少 24 個月，起點未定">
-    <li class="us"><div class="d">2023-06-28</div><div class="e">數位歐元立法提案公布，開始法律程序。<sup><a href="#fn5">5</a></sup></div></li>
-    <li class="us"><div class="d">2025 年 12 月</div><div class="e">理事會採談判立場，與今日兩機關政治協議不同。<sup><a href="#fn2">2</a></sup></div></li>
-    <li class="us"><div class="d">2026-07-09</div><div class="e">議會同意進入協商階段；這次投票不是最終法規表決。<sup><a href="#fn6">6</a></sup></div></li>
-    <li class="us"><div class="d">2026-12-02</div><div class="e">ECB 進度報告列出試驗計畫，以及正式通過、刊登、生效後才能決定發行的程序。<sup><a href="#fn2">2</a></sup></div></li>
-    <li class="us"><div class="d">2026-12-09</div><div class="e">ECB 行事曆列拉加德的《金融時報》訪談，並註明不提供文字稿；約 3,000 歐元說法來自媒體。<sup><a href="#fn16">16</a><a href="#fn13">13</a></sup></div></li>
-    <li class="big"><div class="d">2026-12-10<small>本次事件</small></div><div class="e"><b>議會與理事會達成政治協議。</b>正式通過與 ECB 是否發行仍待決。<sup><a href="#fn1">1</a></sup></div></li>
-    <li class="us fut"><div class="d">2027 下半年<small>預定</small></div><div class="e">ECB 計畫啟動為期 12 個月的試驗，驗證線上、離線、個人間及商家支付；使用測試版本，並非全面發行。<span class="lv lvU">單方計畫</span><sup><a href="#fn2">2</a></sup></div></li>
-    <li class="us fut"><div class="d">2029 年<small>有條件目標</small></div><div class="e">ECB 目標是為可能首次發行做好準備，前提為必要歐盟立法在 2026 年通過；尚非發行承諾。<span class="lv lvU">單方目標</span><sup><a href="#fn3">3</a></sup></div></li>
-    <li class="fut"><div class="d">起點未定<small>另列相對期間</small></div><div class="e">議會列 ECB 決定發行後至少 24 個月準備期，不能由今天推算到期日。此列不表示必須排在 2029 年之後。<sup><a href="#fn1">1</a></sup></div></li>
-  </ol>
-  <p class="note">時間線按已知日期排列；最後一列是起點未定的相對期間，節點間距不代表時間長度。2027／12 個月為 ECB 計畫，2029 為附條件目標，至少 24 個月為議會協議所列準備期，三者不相加。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a></sup></p>
-  <div class="tbl-wrap">
-    <table class="ctbl">
-      <thead><tr><th scope="col">項目</th><th scope="col">期限與狀態</th><th scope="col">起點或前提</th><th scope="col">依據與限制</th></tr></thead>
-      <tbody>
-        <tr><td>正式通過、刊登、生效</td><td>各日期未定；尚待完成</td><td>政治協議後，由兩機關完成正式程序</td><td>議會 Next steps、ECB §6.2；三個階段須分別確認。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></td></tr>
-        <tr><td>ECB 是否發行</td><td>日期未定；待決</td><td>法律通過程序完成，ECB 才能決定</td><td>尚無確定首次發行日。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></td></tr>
-        <tr><td>發行準備期</td><td>至少 24 個月；協議規劃</td><td>ECB 決定發行後</td><td>不從 12/10 起算。<sup><a href="#fn1">1</a></sup></td></tr>
-        <tr><td>試驗開始</td><td>2027 下半年；預定</td><td>依 ECB 試驗計畫</td><td>須另核對實際啟動公告。<sup><a href="#fn2">2</a></sup></td></tr>
-        <tr><td>試驗期間</td><td>12 個月；預定</td><td>試驗啟動後</td><td>不自動接在至少 24 個月後。<sup><a href="#fn2">2</a></sup></td></tr>
-        <tr><td>可能首次發行的準備目標</td><td>2029 年；附條件目標</td><td>必要歐盟立法在 2026 年通過</td><td>ECB 目標，不是確定發行日。<sup><a href="#fn3">3</a></sup></td></tr>
-        <tr><td>企業實體受理過渡期</td><td>18 個月；保留原文下載限制</td><td>依線上核對摘要：首次向公眾推出後</td><td>已核對理事會公告，原文下載未成功；數字可核對文字為新浪，未有可逐字引用的官方句子。<sup><a href="#fn14">14</a></sup></td></tr>
-        <tr><td>離線特定費用豁免</td><td>最初至少 2 年；協議規劃</td><td>數位歐元啟用後</td><td>這是費用安排，不是發行準備期；見<a href="#s4">費用規則</a>。<sup><a href="#fn1">1</a></sup></td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<section id="s4">
-  <h2 class="sec">各方說法：免費與上限是制度安排，成效仍待驗證</h2>
-  <p class="take">議會協議把消費者基本服務、商家費用與持有金額分開處理。下圖是協議的費用規則總覽；「0 費用」表示服務不收費，「10 歐元」是單筆門檻，「至少 2 年」是離線費用豁免期間，三者單位不同。<sup><a href="#fn1">1</a></sup></p>
-  <div class="rul" role="img" aria-label="議會協議規則：消費者基本服務 0 費用；個人對個人支付 0 費用；單筆不超過 10 歐元免商家服務費與業者間費用；啟用後最初至少 2 年離線免商家與業者間費用；個人持有金額未定">
-    <div class="r"><div class="issue">消費者基本服務<small>開戶、持有、管理等</small></div><span class="chip ok">0 費用</span><div class="why">包括至少一種支付工具；附加服務另計。<sup><a href="#fn1">1</a></sup></div></div>
-    <div class="r"><div class="issue">個人對個人支付<small>P2P</small></div><span class="chip ok">0 費用</span><div class="why">協議明列完全免手續費。<sup><a href="#fn1">1</a></sup></div></div>
-    <div class="r"><div class="issue">不超過 10 歐元<small>單筆小額支付</small></div><span class="chip ok">特定費用免收</span><div class="why">免商家服務費、支付服務業者間費用。<sup><a href="#fn1">1</a></sup></div></div>
-    <div class="r"><div class="issue">最初至少 2 年<small>啟用後的離線支付</small></div><span class="chip ok">特定費用免收</span><div class="why">免商家與業者間費用；不能推成期滿必收。<sup><a href="#fn1">1</a></sup></div></div>
-    <div class="r"><div class="issue">個人持有金額<small>錢包餘額限制</small></div><span class="chip mid">金額未定</span><div class="why">議會公告定權責，沒有列約 3,000 歐元。<sup><a href="#fn1">1</a></sup></div></div>
-  </div>
-  <p class="note">圖中「0」是把原文免費表成數字，單位為費用，並非錢包餘額；各列不以長度比較，也不是本文對產品的評分。全部是協議規劃，仍待正式法律程序。<sup><a href="#fn1">1</a></sup></p>
-  <p class="take">消費者基本服務不能改用帳戶維護費、閒置罰款或強制綁售來間接收費，支付服務業者仍可對附加服務收費。對其他商家交易，協議規劃歐元區平均費用上限；國家上限較低時採較低者，並設與國際消費者簽帳金融卡相比不致更差的保護原則。<sup><a href="#fn1">1</a></sup></p>
-  <p class="note">初期過渡模型參照可比較數位支付的成本；轉為最終成本模型，須證明費用不會顯著高於過渡模型。公告未給商家實際費率，不能據此計算全面使用後可省多少錢。<sup><a href="#fn1">1</a></sup></p>
-  <details class="oq"><summary>原文：議會協議公告（S13），Fees and charges 消費者服務段</summary><q>Basic services, such as opening an account, holding and managing funds, and access to at least one payment instrument, will be free of charge. Indirect ways of imposing charges on basic services, such as account maintenance, inactivity penalties or mandatory bundling with additional services, will be forbidden, while PSPs will be able to charge for additional services. Person to person payments will be entirely fee-free.</q><sup><a href="#fn1">1</a></sup></details>
-  <details class="oq"><summary>原文：議會協議公告（S13），Fees and charges 小額支付句與末段</summary><q>Digital euro micropayments, up to €10, will be free of merchant service charges and inter-PSP fees. … For at least the first two years after the digital euro launches, offline paymentswill be free of merchant and inter-PSP fees.</q><sup><a href="#fn1">1</a></sup></details>
-  <p class="note">上列英文的 paymentswill 連字依公告原樣保留。<sup><a href="#fn1">1</a></sup></p>
-
-  <div class="cl">
-    <div class="card cc">
-      <div class="top"><span class="lv lvA">A</span><b>歐洲議會／談判代表</b><span class="lv lvU">設計主張</span></div>
-      <p>公告將套案定位為增加支付選擇、保護隱私與金融穩定；報告人 Fernando Navarrete Rojas 主張現金與數位歐元並行。公告描述交易驗證不暴露個資、ECB 無法取得使用者身分，是方案的隱私設計。<sup><a href="#fn1">1</a></sup></p>
-      <details class="oq"><summary>原文：議會協議公告（S13），Quote 首句</summary><q>Cash and the digital euro go hand in hand, giving Europeans more freedom to choose how they pay.</q><sup><a href="#fn1">1</a></sup></details>
-      <p class="chk">核對：可確認議會如此說明；支付韌性、隱私保障與減少外部依賴尚不能寫成已實現的使用成效。<sup><a href="#fn1">1</a></sup></p>
-    </div>
-    <div class="card cc">
-      <div class="top"><span class="lv lvC">轉述限制</span><b>歐盟理事會</b></div>
-      <p>中文核對摘要記載，理事會將數位歐元與現金保障並列，強調現金選擇與支付韌性，並列企業實體受理過渡安排。<sup><a href="#fn14">14</a></sup></p>
-      <p class="chk">核對：已核對理事會公告，原文下載未成功。本文以摘要交代、不製作英文引句；協議成立本身另由議會全文支持。<sup><a href="#fn14">14</a><a href="#fn1">1</a></sup></p>
-    </div>
-    <div class="card cc">
-      <div class="top"><span class="lv lvA">A</span><b>ECB</b><span class="lv lvU">計畫與目標</span></div>
-      <p>12/2 報告把工作重點放在技術、規則與試驗準備；2027 下半年試驗、2029 可能首次發行的準備目標，條件見<a href="#s3">時間線與期限表</a>。<sup><a href="#fn2">2</a><a href="#fn3">3</a></sup></p>
-      <details class="oq"><summary>原文：ECB 進度報告（S05），§6.2 發行決策句</summary><q>Only once this adoption process has been completed will the Regulation be in place, enabling the ECB’s Governing Council to decide whether to issue a digital euro and announce the envisaged first issuance date.</q><sup><a href="#fn2">2</a></sup></details>
-      <p class="chk">核對：官方文件能證明計畫與決策條件；尚無可把目標改寫成確定發行日的決定。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></p>
-    </div>
-    <div class="card cc">
-      <div class="top"><span class="lv lvC">C</span><b>拉加德／媒體轉引</b><span class="lv lvU">單方說法</span></div>
-      <p>新浪轉述約 3,000 歐元持有上限；鉅亨轉引其對美元穩定幣「好得多」的比較。兩項都保留說話者歸屬與媒體轉述層級。<sup><a href="#fn13">13</a><a href="#fn15">15</a></sup></p>
-      <p class="chk">核對：ECB 行事曆確認 12/9 有這場訪談安排且不提供文字稿，不能拿來證明訪談內容；也未取得足以補上英文原句的官方文字。<sup><a href="#fn16">16</a></sup></p>
-    </div>
-  </div>
-  <p class="note">銀行的存款流失疑慮在媒體報導中出現，但本次沒有銀行協會原文可供獨立引用。本文只說明議會已列的持有上限與自動轉出機制，不把風險擔憂寫成已發生的資金外流。<sup><a href="#fn15">15</a><a href="#fn1">1</a></sup></p>
-</section>
-
-<section id="s5">
-  <h2 class="sec">對台灣的影響：可辨識規格與適用條件，尚無訂單證據</h2>
-  <p class="take">歐洲文件直接涉及支付服務、電子錢包、實體受理端、離線儲存與金融無障礙服務。它們提供的是制度與產品準備方向；本次材料沒有台灣訂單、供應商、進出口數字，無法據此估算台灣受益幅度。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></p>
-  <div class="tbl-wrap">
-    <table class="ctbl">
-      <thead><tr><th scope="col">涉及類別</th><th scope="col">文件能確認的內容</th><th scope="col">適用條件與判讀邊界</th></tr></thead>
-      <tbody>
-        <tr><td>支付服務</td><td>規劃由銀行等 PSP 分銷；非歐元區歐盟業者另有套案規則。<sup><a href="#fn1">1</a></sup></td><td>在歐元區營運須按所在地、角色及定稿規定判斷；不能推成台灣業者自動取得資格。<sup><a href="#fn1">1</a></sup></td></tr>
-        <tr><td>電子錢包</td><td>銀行帳戶轉入、連結帳戶付款，以及執行持有上限的自動轉出。<sup><a href="#fn1">1</a><a href="#fn4">4</a></sup></td><td>議會保障歐元區自然人可取得使用，沒有據此確認所有台灣居民的跨境開戶或付款權。<sup><a href="#fn1">1</a></sup></td></tr>
-        <tr><td>實體受理端</td><td>ECB 工作涉及支付終端標準、測試與認證；企業受理規劃另有例外。<sup><a href="#fn2">2</a><a href="#fn1">1</a></sup></td><td>是否須調整設備，須看最終規格、服務角色與適用範圍；公告沒有台灣廠商清單。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></td></tr>
-        <tr><td>離線儲存</td><td>離線支付經本地儲存裝置進行；ECB 仍在推進相關技術標準。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></td><td>產品須符合後續規則與驗證；不能由此認定特定供應商已獲採用。<sup><a href="#fn2">2</a><a href="#fn17">17</a></sup></td></tr>
-        <tr><td>金融無障礙服務</td><td>無一般支付帳戶、身心障礙或數位技能有限者，可依請求由指定業者協助；應用程式可近用設計仍須測試。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></td><td>這是歐洲方案的服務要求，尚無實際覆蓋率與台灣需求量可供換算。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="note">對在歐元區營運的零售或支付服務，後續應核對最終義務與例外；歐洲區內受理規則不等於台灣商家已承擔相同義務。本文也不由外國時間表推估台灣政策時程。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></p>
-</section>
-
-<section id="s6">
-  <h2 class="sec">接下來看什麼：正式法條與 ECB 決定，才能把協議改寫成實施</h2>
-  <p class="take">下一步不能只找另一個發行年份。應分別查正式法律文件、持有金額決定、試驗實際啟動與費率；每一種文件，只能更新它所能證明的階段。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></p>
-  <div class="nx">
-    <div class="nr"><div class="d u">日期未定<br>正式通過時</div><div class="t"><b>看議會與理事會正式通過文件、三份定稿法規及歐盟公報。</b>確認通過、刊登與生效日期後，才逐項更新法律階段；同時核對現金義務的地域與例外。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></div></div>
-    <div class="nr"><div class="d u">日期未定<br>ECB 決策時</div><div class="t"><b>看 ECB 理事會發行決定與預定首次發行日期。</b>有正式決定，才能將「可能發行」改為決定發行，並確認至少 24 個月準備期的起點；不能用協議日代替。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></div></div>
-    <div class="nr"><div class="d u">日期未定<br>上限公布時</div><div class="t"><b>看理事會最大總上限與 ECB 持有上限決定。</b>正式文件列出金額後，才把約 3,000 歐元的媒體轉述改為已決額度，並分清個人與企業。<sup><a href="#fn1">1</a><a href="#fn13">13</a></sup></div></div>
-    <div class="nr"><div class="d">2027 下半年<br>預定試驗</div><div class="t"><b>看 ECB 啟動公告、12 個月試驗計畫與規則手冊更新。</b>實際開始或計畫變動時更新狀態；目前手冊專頁列的是草案 v0.91，測試版本不等於全面發行。<sup><a href="#fn2">2</a><a href="#fn17">17</a></sup></div></div>
-    <div class="nr"><div class="d">2029 年<br>有條件目標</div><div class="t"><b>看 ECB 後續時程及必要立法是否於 2026 年通過。</b>前提未達或目標更改，就不能沿用既有年份當承諾；目前仍只表示為可能首次發行做準備。<sup><a href="#fn3">3</a></sup></div></div>
-    <div class="nr"><div class="d u">日期未定<br>首次向公眾推出時</div><div class="t"><b>看理事會 18 個月實體受理安排的可完整核對原文與定稿條文。</b>確認實際推出日、起點與例外後，才填商家到期日。已核對理事會公告，原文下載未成功，這一項目前仍保留摘要與媒體轉述限制。<sup><a href="#fn14">14</a></sup></div></div>
-    <div class="nr"><div class="d u">啟用日未定<br>最初至少 2 年</div><div class="t"><b>看正式費率、10 歐元小額豁免與離線費用條款。</b>定稿或費率改變才更新免費範圍；「至少」不代表期間結束後必然收費。<sup><a href="#fn1">1</a></sup></div></div>
-  </div>
-  <div class="miss">
-    <h3>這篇沒涵蓋的</h3>
-    <ul>
-      <li>三份定稿法條逐條內容、正式通過與生效日期、ECB 正式發行決定及確定首次發行日：現有材料尚未提供。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></li>
-      <li>理事會可完整下載的公告原文：已完成線上核對，但下載回應為 HTTP 403，不能補造英文引句。<sup><a href="#fn14">14</a></sup></li>
-      <li>拉加德官方訪談文字稿：行事曆註明不提供，約 3,000 歐元與穩定幣比較維持媒體轉述層級。<sup><a href="#fn13">13</a><a href="#fn15">15</a><a href="#fn16">16</a></sup></li>
-      <li>足供引用的台灣現況官方材料，以及台灣產業訂單、廠商與進出口影響數字；本文不補寫相關政策進度。</li>
-      <li>數位歐元全面使用後的實際成本與商家受理率；目前文件提供的是協議安排與試驗計畫。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></li>
-    </ul>
-  </div>
-
-  <div class="related">
-    <h3>相關議題<small>這篇沒展開、值得再追的問題；之後做成解析會在這裡加連結</small></h3>
-    <ol>
-      <li><span class="rq">企業間交易與一般消費，現金保障的例外差在哪？</span><span class="rw">補上「商店必須收現金」的適用邊界。</span></li>
-      <li><span class="rq">免費基本服務之外，商家究竟要付哪些數位歐元費用？</span><span class="rw">區分消費者免費與商家成本，避免把兩者畫上等號。</span></li>
-      <li><span class="rq">卡片已超過現金，歐元區不同族群的現金依賴差多少？</span><span class="rw">檢驗平均支付占比能否反映現金保障的實際需求。</span></li>
-    </ol>
-  </div>
-</section>
-
-<section id="sources">
-  <h2 class="sec">來源與核對</h2>
-  <p class="trial"><b>這篇怎麼寫的：</b>以議會協議公告與 ECB 文件核對程序、使用方式、費用及期限；媒體只取標題和短述。材料所列 39 條原文句均通過逐字核對，其中 36 條來自官方文字、3 條來自媒體；這不表示所有消息都獲官方證實，尤其理事會公告已線上核對、原文下載未成功，正式法條與訪談文字仍有缺口。</p>
-  <div class="card srcbar" role="img" aria-label="本文實際註腳共 17 則：A 當事機關原文 10 則，占 58.82%；C 媒體或保留轉述限制 7 則，占 41.18%；不以 39 條核對項目或下載次數計算">
-    <div class="track"><i class="a" style="width:58.82%">官方原文 10</i><i class="c" style="width:41.18%">轉述限制 7</i></div>
-    <div class="keyl"><span><i style="background:var(--ok)"></i>A：當事機關原文 10 則</span><span><i style="background:var(--mid)"></i>C：媒體或保留轉述限制 7 則</span></div>
-  </div>
-  <p class="note">按下列不重複註腳計數，同一公告引用多次仍算 1 則。寬度＝該級則數÷17×100%，A 為 58.82%、C 為 41.18%；B 與另列的單方說法來源均為 0 則，未畫。官方文件中的計畫與主張已在文內另標性質，A 級不代表預測必然實現。<span class="rj">研究者推算</span></p>
-  <div class="stats">
-    <div class="stat"><b>39／39</b><span>材料原文句逐字核對通過</span></div>
-    <div class="stat"><b>17 則</b><span>本文實際來源註腳</span></div>
-    <div class="stat"><b>10 則</b><span>A 級當事機關原文</span></div>
-    <div class="stat"><b>7 則</b><span>C 級與轉述限制</span></div>
-  </div>
-  <div class="card fn">
-    <ol>
-      <li id="fn1"><span class="lv lvA">A</span>歐洲議會，Digital euro deal: innovation to secure sovereignty, privacy and stability，2026-12-10。<a href="https://www.europarl.europa.eu/news/en/press-room/20261116IPR48916/digital-euro-deal-innovation-to-secure-sovereignty-privacy-and-stability">協議公告全文</a>。本文主要依據；使用導言、Distribution、Access、Fees and charges、Financial stability and holding limits、The single currency package、Quote 及 Next steps。公告不等於已生效法條。</li>
-      <li id="fn2"><span class="lv lvA">A</span>ECB，Digital euro progress report – From vision to readiness，2026-12-02。<a href="https://www.ecb.europa.eu/euro/digital_euro/progress/html/ecb.depro261202.en.html">進度報告</a>。§1 與註 1：支付調查；§2：2027 下半年、12 個月試驗；§2.2、§3、§5：標準、規則與可近用設計；§6.2：正式通過、刊登、生效與發行決策。</li>
-      <li id="fn3"><span class="lv lvA">A</span>ECB，Digital euro，動態專頁，2026-12-10 讀取。<a href="https://www.ecb.europa.eu/euro/digital_euro/html/index.en.html">數位歐元專頁</a>。2029 是以必要立法於 2026 年通過為前提的準備目標，屬當事機關目標；另支持銀行或公共中介帳戶及補充現金的定位。</li>
-      <li id="fn4"><span class="lv lvA">A</span>ECB，How would the digital euro work?，動態專頁，2026-12-10 讀取。<a href="https://www.ecb.europa.eu/euro/digital_euro/how-it-works/html/index.en.html">使用方式</a>。銀行帳戶資金轉換、錢包與銀行帳戶連結；持有上限不等於單筆付款上限。</li>
-      <li id="fn5"><span class="lv lvA">A</span>歐洲議會，Establishment of the digital euro，程序 2023/0212(COD)，2026-12-10 讀取。<a href="https://oeil.europarl.europa.eu/oeil/en/procedure-file/pdf?reference=2023%2F0212%28COD%29&amp;section=KEY_EVENTS">程序事件表，第 1 頁</a>。僅用於 2023-06-28 提案背景；此版本最後事件停在 7/9，不拿更新落後的登錄狀態否定 12/10 協議公告。</li>
-      <li id="fn6"><span class="lv lvA">A</span>歐洲議會，Digital euro: MEPs ready to start negotiations，2026-07-09。<a href="https://www.europarl.europa.eu/news/en/press-room/20260708IPR46377/">協商授權公告</a>。證明同意進入下一立法階段，不是今日表決或最終法規通過。</li>
-      <li id="fn7"><span class="lv lvA">A</span>ECB，Study on the payment attitudes of consumers in the euro area (SPACE)，2026 年版，2026-12-10 讀取。<a href="https://www.ecb.europa.eu/stats/ecb_surveys/space/html/index.en.html">調查專頁，Survey background</a>。兩輪調查為 2025/9–11、2026/3–5，不能把出版月份當成單月支付實績。</li>
-      <li id="fn8"><span class="lv lvA">A</span>ECB，Study on the payment attitudes of consumers in the euro area (SPACE) 2026，2026 年 11 月版，2026-12-10 讀取。<a href="https://www.ecb.europa.eu/stats/ecb_surveys/space/html/ecb.space2026.en.html">完整報告，§2.3、圖 5</a>。卡片 45%、現金 44% 為實體銷售點交易筆數占比；交叉核對進度報告所引數字。</li>
-      <li id="fn9"><span class="lv lvC">C</span>新浪財經，理事會與議會就數位歐元及現金保障達成協議快訊，2026-12-10 09:41。<a href="https://finance.sina.cn/7x24/2026-12-10/detail-inkcrfuq9660241.d.html">原快訊</a>。僅作標題比較，協議成立另依議會公告。</li>
-      <li id="fn10"><span class="lv lvC">C</span>新浪財經，商店與企業須接受歐元紙幣、硬幣快訊，2026-12-10 09:42。<a href="https://finance.sina.cn/7x24/2026-12-10/detail-inkcrfuq9660920.d.html">原快訊</a>。其「歐盟境內」用語與議會現金段「歐元區國家」並列保留，不自行擴大適用。</li>
-      <li id="fn11"><span class="lv lvC">C</span>新浪財經，消費者可免費獲得基本服務快訊，2026-12-10 09:44。<a href="https://finance.sina.cn/7x24/2026-12-10/detail-inkcrfup3682759.d.html">原快訊</a>。僅作標題比較，免費範圍依議會公告。</li>
-      <li id="fn12"><span class="lv lvC">C</span>新浪財經，數位錢包同時持有數額設限快訊，2026-12-10 09:44。<a href="https://finance.sina.cn/7x24/2026-12-10/detail-inkcrfum5975857.d.html">原快訊</a>。不能與前一日受訪說法合成已定法律金額。</li>
-      <li id="fn13"><span class="lv lvC">C</span>新浪財經，拉加德稱持有上限約 3,000 歐元快訊，2026-12-09 17:25。<a href="https://finance.sina.cn/7x24/2026-12-09/detail-inkcppki2792347.d.html">原快訊</a>。媒體轉述、說話者預期；本次未取得官方訪談文字稿，非議會公告所訂金額。</li>
-      <li id="fn14"><span class="lv lvC">C</span>新浪財經，企業有 18 個月開始於實體銷售點受理快訊，2026-12-10 09:46，<a href="https://finance.sina.cn/7x24/2026-12-10/detail-inkcrfum5977621.d.html">原快訊</a>。18 個月的可逐字核對證據為此媒體文字；起點及理事會立場依公告中文線上核對摘要。理事會，Single currency package: Council and Parliament secure agreement on digital euro and cash safeguards，2026-12-10，<a href="https://www.consilium.europa.eu/en/press/press-releases/2026/12/10/single-currency-package-council-and-parliament-secure-agreement-on-digital-euro-and-cash-safeguards/">官方公告網址</a>，The digital euro in detail 最後一段記首次向公眾推出後起算。已核對理事會公告，原文下載未成功，HTML／PDF 等請求回應 HTTP 403；本文不提供官方英文引文、不把摘要當逐字原文，整則保留 C 級限制。地域用語及現金保障摘要見該公告 Strengthening of cash。</li>
-      <li id="fn15"><span class="lv lvC">C</span>鉅亨網，〈數位歐元闖最後協商 ECB總裁拉加德：會比美元穩定幣好得多〉，2026-12-09 23:49（台灣時間）。<a href="https://news.cnyes.com/news/id/6686574">原報導</a>。轉引《金融時報》訪談，僅作標題比較與說話者觀點；不回譯英文、不據此判定優劣。銀行疑慮未另有協會原文。</li>
-      <li id="fn16"><span class="lv lvA">A</span>ECB，Weekly schedule，最後更新 2026-12-08，2026-12-10 讀取。<a href="https://www.ecb.europa.eu/press/calendars/weekly/html/index.en.html">週行事曆，12/9 拉加德訪談條目</a>。僅確認 FT Global Boardroom 訪談安排與不提供文字稿註記，不證明訪談中說了什麼。</li>
-      <li id="fn17"><span class="lv lvA">A</span>ECB，Digital euro scheme rulebook，動態專頁，2026-12-10 讀取。<a href="https://www.ecb.europa.eu/euro/digital_euro/timeline/rulebook/html/index.en.html">規則手冊專頁</a>。當時列草案 v0.91，仍須依法律框架完成檢視，不是定稿法條。</li>
-    </ol>
-  </div>
-  <p class="foot">資料截至頁首所列時間；協議內容以正式法條與後續決定為準。本文保留官方原文下載缺口、媒體轉述與當事人目標的差別。這頁是資訊整理，不是投資建議。</p>
-</section>
-
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="hatch" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="var(--rule)"/><line x1="0" y1="0" x2="0" y2="7" stroke="var(--ink3)" stroke-width="2"/></pattern></defs></svg>
+<header class="hero">
+<div class="site"><a class="brand" href="../../index.html">charles16888</a><nav aria-label="網站"><a href="../../category.html?cat=sectors">族群</a><a href="../../category.html?cat=taiex">大盤</a><a href="../../category.html?cat=calendar">行事曆</a><a href="../../category.html?cat=txo">選擇權</a><a href="../../category.html?cat=chips">籌碼</a><a href="../../category.html?cat=stocks">個股</a><a href="../../category.html?cat=research">研報統計</a><a href="../../category.html?cat=us-watch">美股觀察</a><a href="../../category.html?cat=ai-research">AI 研析</a><a href="../../category.html?cat=news-analysis" aria-current=page>新聞解析</a></nav></div>
+<div class="hero-in"><div class="hero-t"><p class="kick">新<span class="nb">聞解析</span></p>
+<h1><span class="h1a long">數位<wbr>歐元<wbr>與現金<wbr>保障<wbr>達成協議</span><span class="h1b">發行<wbr>日期<wbr>與持有<wbr>金額<wbr>仍<wbr>待<wbr>決定</span></h1><p class="asof">資料截至 2026-⁠12-⁠10 13:54（台<span class="nb">灣時間）</span></p></div>
+<div class="hero-v"><svg viewBox="0 0 600 400" role="img" aria-label="發行準備期，至少 至少 24 個月" preserveAspectRatio="xMidYMid slice"><rect width="600" height="400" fill="#7a1f2f"/><text x="40" y="78" style="font-size:38px;font-weight:500;fill:#ffd27a">發行準備期，至少</text><text x="34" y="300" style="font-weight:700;fill:#ffd27a"><tspan style="font-size:190px">24</tspan><tspan dx="16" style="font-size:58px">個月</tspan></text></svg></div></div><div class="prog-w"><ol class="prog" aria-label="程序六階段：2023-06-28 提案；2025 年 12 月與 2026 年 7 月雙方立場；2026-12-10 政治協議為目前階段；正式通過、ECB 決定與可能發行日期均未定"><li class="done"><b>提案</b><span class="pd">2023/6/28</span></li><li class="done"><b>雙方立場</b><span class="pd">2025/12<br/>2026/7</span></li><li class="now"><b>政治協議</b><span class="pd">12/10<br/>現在</span></li><li class="next"><b>正式通過</b><span class="pd">未定</span></li><li class="next"><b>ECB決定</b><span class="pd">未定</span></li><li class="next"><b>可能發行</b><span class="pd">未定</span></li></ol></div></header>
+<div class="g"><div class="keys full" role="group" aria-label="協議與計畫三個數字：ECB 決定發行後至少 24 個月準備期；不超過 10 歐元小額支付免特定商家費用；預定 2027 下半年開始試驗"><div><b>至少24⁠月</b><span>發行準備期<br/>ECB 決定發行後起算</span></div><div><b>10<small><span class="nb">歐元</span></small></b><span>小額費用豁免門檻<br/>單筆不超過此金額</span></div><div><b>2027<small><span class="nb">下半年</span></small></b><span>預定試驗開始<br/>不是全面發行</span></div></div><p class="kn full">三格分別是協議準備期、協議費用門檻與 ECB 試驗計畫，無共同量尺；10 歐元不是錢包上限。程序目前停在政治協議，正式通過後仍須刊登、生效及 ECB <span class="nb">決定。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn5">5</a><a href="#fn6">6</a></sup></span></p></div>
+<div class="g concl-w"><div class="full concl-r"></div><h2 class="lab clh">先看結論</h2><div class="w clb"><dl class="know"><div><dt>之前已經知道的</dt><dd>理事會在 2025 年 12 月採談判立場，議會在 2026/7/9 同意進入協商；當時都還不是最終<span class="nb">法規通過。<sup><a href="#fn2">2</a><a href="#fn6">6</a></sup></span></dd></div><div><dt>這次新增的</dt><dd>12/10 雙方就數位歐元與現金保障達成政治協議，納入基本服務免費、持有上限分工與現金<span class="nb">支付保障。<sup><a href="#fn1">1</a></sup></span></dd></div><div><dt>還沒定的</dt><dd>正式通過、生效與發行日期仍未定；約 3,000 歐元是媒體轉述的拉加德說法，議會公告沒有訂<span class="nb">這個金額。<sup><a href="#fn1">1</a><a href="#fn13">13</a></sup></span></dd></div><div><dt>下一個驗證點</dt><dd>先看日期未定的正式通過文件與定稿法條。2027 下半年另有預定試驗，不能當成已<span class="nb">承諾發行。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></span></dd></div></dl><nav aria-label="重點跳轉" class="jump"><a href="#s1">現金、錢包與上限怎麼規定 ↓</a><a href="#s3">不同期限從哪裡起算 ↓</a><a href="#s4">誰免費、誰可能付費 ↓</a></nav><details class="pop">
+<summary>來源等級說明</summary>
+<ul>
+<li><span class="lv lvA">A</span> 當事機關或公司原文；公告計畫不代表計畫已實現。</li>
+<li><span class="lv lvB">B</span> 兩個以上獨立來源一致；轉述同一聲明不算獨立證據。</li>
+<li><span class="lv lvC">C</span> 單一媒體或事務所；本文對未取得可逐字核對原文的內容保留此限制。</li>
+<li><span class="lv lvU">單方說法</span> 當事人的目標、主張或預測，另行註明歸屬。</li>
+<li><span class="rj">研究者推算</span> 依已列數值換算，圖下揭露算式。</li>
+</ul>
+</details></div></div>
+<main><div class="rail"><nav class="toc" aria-label="這篇的章節"><a href="#s1"><i>1</i><span>原文寫了什麼</span></a><a href="#s2"><i>2</i><span>標題與原文</span></a><a href="#s3"><i>3</i><span>規模與時間線</span></a><a href="#s4"><i>4</i><span>各方說法</span></a><a href="#s5"><i>5</i><span>對台灣的影響</span></a><a href="#s6"><i>6</i><span>接下來看什麼</span></a></nav></div><section id="s1" class=""><div class="g"><h2 class="sec"><span class="k"><i>1</i>原文寫了什麼</span><span class="c"><span class="ph">法律<wbr>框架<wbr>談成，</span><span class="ph">正式<wbr>通過<wbr>與發行<wbr>仍<wbr>有關卡</span></span></h2><p class="take">歐洲議會 12/10 公告確認雙方談成規則，卻也明寫：協議須由議會與理事會正式通過才能生效，ECB（歐洲中央銀行）仍須決定是否發行。這次確定的是協議內容，尚不能把它寫成民眾已可使用<span class="nb">的新貨幣。<sup><a href="#fn1">1</a></sup></span></p><div class="g3 w">
+<div class="card gc gok">
+<h3>已談成的<wbr/>框架</h3>
+<ul>
+<li>數位歐元是由 ECB 發行的公共貨幣電子形式，規劃支援線上與<span class="nb">離線支付。<sup><a href="#fn1">1</a></sup></span></li>
+<li>消費者基本服務免費；個人持有金額受限，由理事會與 ECB 分<span class="nb">工訂上限。<sup><a href="#fn1">1</a></sup></span></li>
+<li>套案並列現金保障、數位歐元框架，以及非歐元區歐盟支付服務業者的<span class="nb">分銷規則。<sup><a href="#fn1">1</a></sup></span></li>
+</ul>
 </div>
+<div class="card gc euro-pending">
+<h3>仍<wbr/>要符合的<wbr/>條件</h3>
+<ul>
+<li>協議還要正式通過、刊登歐盟公報並生效；ECB 才能依完成的法律框架決定<span class="nb">是否發行。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></span></li>
+<li>發行前須完成規則手冊、基礎設施與實際試驗；決定發行後另有至少 24 個<span class="nb">月準備期。<sup><a href="#fn1">1</a></sup></span></li>
+<li>商家受理義務有例外；免費範圍也依消費者服務、商家交易與離線支付<span class="nb">分別處理。<sup><a href="#fn1">1</a></sup></span></li>
+</ul>
+</div>
+<div class="card gc euro-pending">
+<h3>尚未<wbr/>決定的<wbr/>部分</h3>
+<ul>
+<li>正式生效日、ECB 發行決定與首次發行日期，現有公告<span class="nb">尚未給定。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></span></li>
+<li>議會公告只寫持有上限的權責，沒有列出個人<span class="nb">最終金額。<sup><a href="#fn1">1</a></sup></span></li>
+<li>實際使用成本仍未知，初期先採以可比較數位支付成本為基準的過渡<span class="nb">費用模型。<sup><a href="#fn1">1</a></sup></span></li>
+</ul>
+</div>
+</div><div class="oqs"><details class="oq"><summary><span><b>原文</b>議會<wbr>協議<wbr>公告<wbr>（S13），<wbr>Next steps 全段</span></summary><q>The deal now needs to be formally adopted by Parliament and Council before it can enter into force. Before the digital euro can be issued, if the ECB decides so, the ECB must finalise a rulebook, build the infrastructure and run real-life pilot tests. Once the ECB will decide on its issuance a preparatory phase of at least 24 months will follow, giving banks, providers, and users time to prepare.</q><sup><a href="#fn1">1</a></sup></details></div><h3 class="subh"><span class="ph">現金<wbr>繼續<wbr>保留，</span><span class="ph">拒收<wbr>限制<wbr>也有<wbr>例外</span></h3><p class="take">議會公告要求歐元區國家維持民眾可取得現金，企業不能用「不收現金」告示拒收顧客的現金；但企業間交易可經雙方同意不收現金。會員國定義的家庭關鍵消費必要服務，則須始終保留現金<span class="nb">支付選項。<sup><a href="#fn1">1</a></sup></span></p><p class="note">各國還須定期評估現金取得與供應，特別照顧高齡者、低所得者與無銀行帳戶者。這是保障現金與增加數位選擇並行的安排；ECB 也把數位歐元定位為紙鈔、硬<span class="nb">幣的補充。<sup><a href="#fn1">1</a><a href="#fn3">3</a></sup></span></p><div class="oqs"><details class="oq"><summary><span><b>原文</b>議會<wbr>協議<wbr>公告<wbr>（S13），<wbr>The single currency package 現金段</span></summary><q>The third regulation, on legal tender of euro banknotes and coins, will oblige euro area countries to keep cash accessible and available to citizens. Businesses will not be allowed to refuse cash from their customers, for example through "no cash" signs. They may decide not to accept cash payments in their business-to-business transactions based on a mutual agreement.</q><sup><a href="#fn1">1</a></sup></details></div><p class="note">地域範圍須保留：理事會公告的中文核對摘要採「歐盟境內」，議會此段則寫「歐元區國家」。定稿法條尚缺，本文採較窄的歐元現金支付場景，不推論非歐元區所有商店、任何交易都無條件必收歐元。已核對理事會公告，原文下載未成功；其內容不作英文<span class="nb">逐字引述。<sup><a href="#fn1">1</a><a href="#fn14">14</a></sup></span></p><h3 class="subh"><span class="ph">錢<wbr>從銀行帳戶<wbr>轉入；</span><span class="ph">持有<wbr>上限<wbr>管<wbr>餘額，</span><span class="ph">不是<wbr>每次<wbr>付款額</span></h3><p class="take">依 ECB 使用說明，一般銀行帳戶裡的錢可以轉成數位歐元，帳戶設於銀行或公共中介機構；「免費」指服務價格，並非另外發送一筆資金。線上支付採帳戶系統，離線支付透過本地儲存裝置<span class="nb">直接進行。<sup><a href="#fn3">3</a><a href="#fn4">4</a><a href="#fn1">1</a></sup></span></p><p class="take">持有上限的意思是錢包同時能留下多少數位歐元：理事會先定歐盟最大總上限，ECB 再於其中訂持有上限。付款超過持有上限時，ECB 說可連結銀行帳戶完成；因此不能把媒體所說的約 3,000 歐元當成單筆或每日<span class="nb">消費上限。<sup><a href="#fn1">1</a><a href="#fn4">4</a><a href="#fn13">13</a></sup></span></p><p class="take">企業的持有上限可能不同，ECB 甚至可選擇設為 0 歐元；這尚未決定。即使採 0 歐元，企業仍能受理，再把款項自動轉到非數位歐元帳戶。協議也安排自動轉出功能來執行<span class="nb">持有上限。<sup><a href="#fn1">1</a></sup></span></p><div class="oqs"><details class="oq"><summary><span><b>原文</b>議會<wbr>協議<wbr>公告<wbr>（S13），<wbr>Financial stability and holding limits 首段</span></summary><q>To protect the financial system, the amount of digital euros that any one individual can hold will be limited. This limit will be defined by the ECB based on a maximum EU ceiling defined by the Council. For companies, the limit may be different and could be set at zero by the ECB, meaning they could not hold digital euro but could still accept it and defund it automatically.</q><sup><a href="#fn1">1</a></sup></details><details class="oq"><summary><span><b>原文</b>ECB 使用<wbr>說明，<wbr>How many digital euro can I have in my wallet? 末句</span></summary><q>Users wishing to pay more than the set limit would be able to do so by linking their digital wallet to their bank account.</q><sup><a href="#fn4">4</a></sup></details></div><p class="note">分銷者規劃包含銀行、電子貨幣業者、郵局與受監管加密資產業者等支付服務提供者。多數企業須受理，但自營工作者、只收現金的微型企業有例外；只靠銀行轉帳或直接扣款營運的企業，須藉由接受線上數位歐元轉帳履行義務。這些數位受理例外與前述企業間現金交易的雙方同意例外，適用<span class="nb">對象不同。<sup><a href="#fn1">1</a></sup></span></p><details class="gloss-pop w"><summary><span>名詞速查<small>6 個</small></span></summary><dl><div><dt>政治協議</dt><dd>談判代表談成規則內容，後面仍有兩機關正式通過與<span class="nb">生效程序。<sup><a href="#fn1">1</a></sup></span></dd></div><div><dt>公共貨幣的電子形式</dt><dd>本文指規劃由 ECB 發行、可供線上與離線支付的<span class="nb">數位歐元。<sup><a href="#fn1">1</a></sup></span></dd></div><div><dt>PSP（支付服務提供者）</dt><dd>提供支付服務的機構；這次分銷規劃包括銀行等受<span class="nb">規範業者。<sup><a href="#fn1">1</a></sup></span></dd></div><div><dt>持有上限與自動轉出</dt><dd>前者限制同時留下的餘額；後者把數位歐元帳戶款項轉到非數位<span class="nb">歐元帳戶。<sup><a href="#fn1">1</a></sup></span></dd></div><div><dt>POS（實體銷售點）</dt><dd>例如商店、餐廳與自動販賣機等實體<span class="nb">付款地點。<sup><a href="#fn8">8</a></sup></span></dd></div><div><dt>SPACE（歐元區消費者支付態度調查）</dt><dd>ECB 調查民眾使用支付工具的行為、偏好與<span class="nb">取得情況。<sup><a href="#fn7">7</a></sup></span></dd></div></dl></details></div></section><section id="s2" class="tA"><div class="g"><h2 class="sec"><span class="k"><i>2</i>標題與原文</span><span class="c"><span class="ph">標題<wbr>與原文<wbr>差<wbr>在哪：</span><span class="ph">省掉<wbr>程序、<wbr>例外<wbr>與起點，</span><span class="ph">意思<wbr>就會變</span></span></h2><p class="take">協議成立有官方公告支持，但「已生效」「全都免費」「3,000 歐元已定案」都超過現有證據。以下依已核對的快訊與標題節錄對照；簡體標題節錄轉為繁體，<span class="nb">保留原意。<sup><a href="#fn1">1</a><a href="#fn9">9</a><a href="#fn11">11</a><a href="#fn13">13</a></sup></span></p><div class="vs w">
+<div class="vr"><div class="h">「理事會<wbr/>與歐洲議會<wbr/>就數位<wbr/>歐元<wbr/>及<wbr/>現金<wbr/>保障<wbr/>措施<wbr/>達成協議」<small>新浪，12/10 09:41；<span class="nb">標題節錄<sup><a href="#fn9">9</a></sup></span></small></div><div class="o"><b>成立的是政治協議。</b>議會的 Next steps 明列正式通過仍待辦理；接著還有生效與 ECB 發行決定，不能直接讀<span class="nb">成已上路。<sup><a href="#fn1">1</a></sup></span></div></div>
+<div class="vr"><div class="h">「歐盟<wbr/>境內的<wbr/>商店<wbr/>和企業<wbr/>必須<wbr/>接受<wbr/>歐元<wbr/>紙幣<wbr/>和硬幣」<small>新浪，12/10 09:42；<span class="nb">標題節錄<sup><a href="#fn10">10</a></sup></span></small></div><div class="o"><b>現金義務要連同地域與例外看。</b>議會現金段採歐元區表述，並列企業間雙方同意例外；兩公告的範圍用語差異，須待定稿法條釐清。完整規定見<a href="#s1">前節現金保障</a><span class="nb">。<sup><a href="#fn1">1</a><a href="#fn14">14</a></sup></span></div></div>
+<div class="vr"><div class="h">「消費者<wbr/>可免費<wbr/>獲得<wbr/>基礎<wbr/>服務」<small>新浪，12/10 09:44；<span class="nb">標題節錄<sup><a href="#fn11">11</a></sup></span></small></div><div class="o"><b>基本服務免費有依據，附加服務仍可收費。</b>商家費用則另有不超過 10 歐元、離線最初至少 2 年等規則，不能用一個「免費」包住<span class="nb">全部服務。<sup><a href="#fn1">1</a></sup></span></div></div>
+<div class="vr"><div class="h">「可同時<wbr/>持有的<wbr/>數位<wbr/>歐元<wbr/>數額<wbr/>設有<wbr/>上限」<wbr/>＋<wbr/>「3,000 歐元左右」<small>新浪，12/10 09:44、12/9 17:25；兩則<span class="nb">分開的說法<sup><a href="#fn12">12</a><a href="#fn13">13</a></sup></span></small></div><div class="o"><b>有上限，與金額已定，是兩件事。</b>前一則可由議會的權責分工核對；後一則是媒體轉述拉加德受訪說法。今日議會公告沒有 3,000 歐元數字，也未取得官方訪<span class="nb">談文字稿。<sup><a href="#fn1">1</a><a href="#fn13">13</a><a href="#fn16">16</a></sup></span></div></div>
+<div class="vr"><div class="h">「企業<wbr/>將有 18 個月的<wbr/>時間<wbr/>開始<wbr/>在實體<wbr/>銷售點<wbr/>接受<wbr/>數位<wbr/>歐元」<small>新浪，12/10 09:46；<span class="nb">標題節錄<sup><a href="#fn14">14</a></sup></span></small></div><div class="o"><b>省略的是起點。</b>依理事會公告的線上核對紀錄，是首次向公眾推出後的企業實體受理過渡期，不能從 12/10 或自行改從法規生效日倒數。已核對理事會公告，原文下載未成功；18 個月的可逐字核對文字來自新浪，起點僅依中文核對摘要交代，不提供官方<span class="nb">英文引句。<sup><a href="#fn14">14</a></sup></span></div></div>
+<div class="vr"><div class="h">「數位<wbr/>歐元<wbr/>闖<wbr/>最後<wbr/>協商 ECB<wbr/>總裁<wbr/>拉加德：<wbr/>會比<wbr/>美元<wbr/>穩定<wbr/>幣<wbr/>好得多」<small>鉅亨，12/9 23:49；<span class="nb">標題<sup><a href="#fn15">15</a></sup></span></small></div><div class="o"><b>「好得多」屬拉加德被媒體轉引的觀點。</b>鉅亨引述《金融時報》報導；ECB 行事曆只確認訪談安排，並註明不提供文字稿，無法用它驗證受訪原句。本文不據此判定支付工具優劣或競<span class="nb">爭結果。<span class="lv lvU">單方說法</span><sup><a href="#fn15">15</a><a href="#fn16">16</a></sup></span></div></div>
+</div><p class="note">新浪時間依材料標示採台灣時間，快訊頁未明列 UTC 偏移；此限制不影響「有無起算點、金額是否入法」的<span class="nb">內容對照。<sup><a href="#fn9">9</a><a href="#fn13">13</a><a href="#fn14">14</a></sup></span></p></div></section><section id="s3" class=""><div class="g"><h2 class="sec"><span class="k"><i>3</i>規模與時間線</span><span class="c"><span class="ph">卡片<wbr>與現金<wbr>都常用，</span><span class="ph">三段<wbr>期間<wbr>不能<wbr>接<wbr>成<wbr>倒數</span></span></h2><p class="take">SPACE 2026 顯示，歐元區實體銷售點交易筆數中，卡片占 45%、現金占 44%。這組調查背景有助理解為何套案同時談數位支付與現金保障；它並非數位歐元的<span class="nb">使用成績。<sup><a href="#fn2">2</a><a href="#fn7">7</a><a href="#fn8">8</a></sup></span></p><figure class="fig w"><div class="plot2"><div aria-label="SPACE 2026 歐元區實體銷售點交易筆數占比：卡片 45%、現金 44%；同一比例尺以最大值 45 為基準，橫條寬度分別 100% 與 97.78%" class="card rates" role="img">
+<div class="rr"><div class="nm">卡片</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>45%</b><small>交易<wbr/>筆數<wbr/><span class="nb">占比</span></small></div></div>
+<div class="rr"><div class="nm">現金</div><div class="tr"><i class="oth" style="width:97.78%"></i></div><div class="v"><b>44%</b><small>交易<wbr/>筆數<wbr/><span class="nb">占比</span></small></div></div>
+<div class="rkey"><span><i style="background:var(--b-net)"></i>卡片</span><span><i style="background:var(--b-oth);color:var(--ink)"></i>現金</span></div>
+</div></div></figure><p class="note">口徑是同一母體的實體銷售點支付「筆數」，不是交易金額，也不是所有線上與線下支付。兩輪調查期間為 2025/9–11、2026/3–5；11 月是報告版本，不能稱為 2026 年 11 月單月實績。圖只列這兩項，不自行替其他工具<span class="nb">補上標籤。<sup><a href="#fn2">2</a><a href="#fn7">7</a><a href="#fn8">8</a></sup></span></p><p class="note">橫條共用最大值 45 作比例尺：45÷45×100%＝100%；44÷45×100%＝97.78%（四捨五入至小數點後 2 位）。寬度是換算，標籤仍為原始占比 45%／44%。<span class="nb"><span class="rj">研究者推算</span><sup><a href="#fn8">8</a></sup></span></p><figure class="fig w"><figcaption><h3 class="ft"><span class="ph">有<wbr>日期的<wbr>排<wbr>時間線；</span><span class="ph">沒有<wbr>起點的<wbr>保留<wbr>未定</span></h3></figcaption><div class="plot2"><ol aria-label="時間線：2023-06-28 提案；2025 年 12 月理事會立場；2026-07-09 議會協商授權；2026-12-02 進度報告；12-09 訪談；12-10 政治協議；預定 2027 下半年試驗 12 個月；2029 是以 2026 年完成必要立法為前提的準備目標；ECB 決定發行後至少 24 個月，起點未定" class="tl" role="img">
+<li class="us"><div class="d">2023-⁠06-⁠28</div><div class="e">數位歐元立法提案公布，開始<span class="nb">法律程序。<sup><a href="#fn5">5</a></sup></span></div></li>
+<li class="us"><div class="d">2025 年 12 月</div><div class="e">理事會採談判立場，與今日兩機關政治<span class="nb">協議不同。<sup><a href="#fn2">2</a></sup></span></div></li>
+<li class="us"><div class="d">2026-⁠07-⁠09</div><div class="e">議會同意進入協商階段；這次投票不是最終<span class="nb">法規表決。<sup><a href="#fn6">6</a></sup></span></div></li>
+<li class="us"><div class="d">2026-⁠12-⁠02</div><div class="e">ECB 進度報告列出試驗計畫，以及正式通過、刊登、生效後才能決定發<span class="nb">行的程序。<sup><a href="#fn2">2</a></sup></span></div></li>
+<li class="us"><div class="d">2026-⁠12-⁠09</div><div class="e">ECB 行事曆列拉加德的《金融時報》訪談，並註明不提供文字稿；約 3,000 歐元說法<span class="nb">來自媒體。<sup><a href="#fn16">16</a><a href="#fn13">13</a></sup></span></div></li>
+<li class="big"><div class="d">2026-⁠12-⁠10<small>本<span class="nb">次事件</span></small></div><div class="e"><b>議會與理事會達成政治協議。</b>正式通過與 ECB 是否發<span class="nb">行仍待決。<sup><a href="#fn1">1</a></sup></span></div></li>
+<li class="us fut"><div class="d">2027 下半年<small><span class="nb">預定</span></small></div><div class="e">ECB 計畫啟動為期 12 個月的試驗，驗證線上、離線、個人間及商家支付；使用測試版本，並非全<span class="nb">面發行。<span class="lv lvU">單方計畫</span><sup><a href="#fn2">2</a></sup></span></div></li>
+<li class="us fut"><div class="d">2029 年<small>有條<span class="nb">件目標</span></small></div><div class="e">ECB 目標是為可能首次發行做好準備，前提為必要歐盟立法在 2026 年通過；尚非發<span class="nb">行承諾。<span class="lv lvU">單方目標</span><sup><a href="#fn3">3</a></sup></span></div></li>
+<li class="fut"><div class="d">起點未定<small>另列相<span class="nb">對期間</span></small></div><div class="e">議會列 ECB 決定發行後至少 24 個月準備期，不能由今天推算到期日。此列不表示必須排在 <span class="nb">2029 年之後。<sup><a href="#fn1">1</a></sup></span></div></li>
+</ol></div><div class="ff"><div class="fnote"><p>時間線按已知日期排列；最後一列是起點未定的相對期間，節點間距不代表時間長度。2027⁠／12 個月為 ECB 計畫，2029 為附條件目標，至少 24 個月為議會協議所列準備期，三<span class="nb">者不相加。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a></sup></span></p></div></div></figure><div class="tbl-wrap w">
+<table class="ctbl cw"><colgroup><col style="width:23.8%"/><col style="width:20.0%"/><col style="width:22.2%"/><col style="width:34.0%"/></colgroup>
+<thead><tr><th scope="col">項目</th><th scope="col">期限與狀態</th><th scope="col">起點或前提</th><th scope="col">依據與限制</th></tr></thead>
+<tbody>
+<tr><td><div>正式通過、刊登、<span class="nb">生效</span></div></td><td data-l="期限​與狀態"><div>各日期未定；尚<span class="nb">待完成</span></div></td><td data-l="起點​或​前提"><div>政治協議後，由兩機關完成正<span class="nb">式程序</span></div></td><td data-l="依據​與限制"><div>議會 Next steps、ECB §6.2；三個階段須<span class="nb">分別確認。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></span></div></td></tr>
+<tr><td><div>ECB 是<span class="nb">否發行</span></div></td><td data-l="期限​與狀態"><div>日期未定；<span class="nb">待決</span></div></td><td data-l="起點​或​前提"><div>法律通過程序完成，ECB 才<span class="nb">能決定</span></div></td><td data-l="依據​與限制"><div>尚無確定首<span class="nb">次發行日。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></span></div></td></tr>
+<tr><td><div>發行<span class="nb">準備期</span></div></td><td data-l="期限​與狀態"><div>至少 24 個月；協<span class="nb">議規劃</span></div></td><td data-l="起點​或​前提"><div>ECB 決定<span class="nb">發行後</span></div></td><td data-l="依據​與限制"><div>不從 <span class="nb">12/10 起算。<sup><a href="#fn1">1</a></sup></span></div></td></tr>
+<tr><td><div>試<span class="nb">驗開始</span></div></td><td data-l="期限​與狀態"><div>2027 下半年；<span class="nb">預定</span></div></td><td data-l="起點​或​前提"><div>依 ECB 試<span class="nb">驗計畫</span></div></td><td data-l="依據​與限制"><div>須另核對實際<span class="nb">啟動公告。<sup><a href="#fn2">2</a></sup></span></div></td></tr>
+<tr><td><div>試<span class="nb">驗期間</span></div></td><td data-l="期限​與狀態"><div>12 個月；<span class="nb">預定</span></div></td><td data-l="起點​或​前提"><div>試驗<span class="nb">啟動後</span></div></td><td data-l="依據​與限制"><div>不自動接在至少 <span class="nb">24 個月後。<sup><a href="#fn2">2</a></sup></span></div></td></tr>
+<tr><td><div>可能首次發行的準<span class="nb">備目標</span></div></td><td data-l="期限​與狀態"><div>2029 年；附條<span class="nb">件目標</span></div></td><td data-l="起點​或​前提"><div>必要歐盟立法在 <span class="nb">2026 年通過</span></div></td><td data-l="依據​與限制"><div>ECB 目標，不是確<span class="nb">定發行日。<sup><a href="#fn3">3</a></sup></span></div></td></tr>
+<tr><td><div>企業實體受理<span class="nb">過渡期</span></div></td><td data-l="期限​與狀態"><div>18 個月；保留原文下<span class="nb">載限制</span></div></td><td data-l="起點​或​前提"><div>依線上核對摘要：首次向公眾<span class="nb">推出後</span></div></td><td data-l="依據​與限制"><div>已核對理事會公告，原文下載未成功；數字可核對文字為新浪，未有可逐字引用的<span class="nb">官方句子。<sup><a href="#fn14">14</a></sup></span></div></td></tr>
+<tr><td><div>離線特定費<span class="nb">用豁免</span></div></td><td data-l="期限​與狀態"><div>最初至少 2 年；協<span class="nb">議規劃</span></div></td><td data-l="起點​或​前提"><div>數位歐元<span class="nb">啟用後</span></div></td><td data-l="依據​與限制"><div>這是費用安排，不是發行準備期；見<a href="#s4">費用規則</a><span class="nb">。<sup><a href="#fn1">1</a></sup></span></div></td></tr>
+</tbody>
+</table>
+</div></div></section><section id="s4" class="tA"><div class="g"><h2 class="sec"><span class="k"><i>4</i>各方說法</span><span class="c"><span class="ph">免費<wbr>與上限<wbr>是<wbr>制度<wbr>安排，</span><span class="ph">成效<wbr>仍<wbr>待<wbr>驗證</span></span></h2><p class="take">議會協議把消費者基本服務、商家費用與持有金額分開處理。下圖是協議的費用規則總覽；「0 費用」表示服務不收費，「10 歐元」是單筆門檻，「至少 2 年」是離線費用豁免期間，三者<span class="nb">單位不同。<sup><a href="#fn1">1</a></sup></span></p><figure class="fig w"><div class="plot2"><div aria-label="議會協議規則：消費者基本服務 0 費用；個人對個人支付 0 費用；單筆不超過 10 歐元免商家服務費與業者間費用；啟用後最初至少 2 年離線免商家與業者間費用；個人持有金額未定" class="rul" role="img">
+<div class="r"><div class="issue">消費者基本服務<small>開戶、持有、<span class="nb">管理等</span></small></div><span class="chip ok">0 費用</span><div class="why">包括至少一種支付工具；附加<span class="nb">服務另計。<sup><a href="#fn1">1</a></sup></span></div></div>
+<div class="r"><div class="issue">個人對個人支付<small>P2P</small></div><span class="chip ok">0 費用</span><div class="why">協議明列完全<span class="nb">免手續費。<sup><a href="#fn1">1</a></sup></span></div></div>
+<div class="r"><div class="issue">不超過 10 歐元<small>單筆小<span class="nb">額支付</span></small></div><span class="chip ok">特定費用免收</span><div class="why">免商家服務費、支付服務業<span class="nb">者間費用。<sup><a href="#fn1">1</a></sup></span></div></div>
+<div class="r"><div class="issue">最初至少 2 年<small>啟用後的離<span class="nb">線支付</span></small></div><span class="chip ok">特定費用免收</span><div class="why">免商家與業者間費用；不能推成<span class="nb">期滿必收。<sup><a href="#fn1">1</a></sup></span></div></div>
+<div class="r"><div class="issue">個人持有金額<small>錢包餘<span class="nb">額限制</span></small></div><span class="chip mid">金額未定</span><div class="why">議會公告定權責，沒有列約 <span class="nb">3,000 歐元。<sup><a href="#fn1">1</a></sup></span></div></div>
+</div></div></figure><p class="note">圖中「0」是把原文免費表成數字，單位為費用，並非錢包餘額；各列不以長度比較，也不是本文對產品的評分。全部是協議規劃，仍待正式<span class="nb">法律程序。<sup><a href="#fn1">1</a></sup></span></p><p class="take">消費者基本服務不能改用帳戶維護費、閒置罰款或強制綁售來間接收費，支付服務業者仍可對附加服務收費。對其他商家交易，協議規劃歐元區平均費用上限；國家上限較低時採較低者，並設與國際消費者簽帳金融卡相比不致更差的<span class="nb">保護原則。<sup><a href="#fn1">1</a></sup></span></p><p class="note">初期過渡模型參照可比較數位支付的成本；轉為最終成本模型，須證明費用不會顯著高於過渡模型。公告未給商家實際費率，不能據此計算全面使用後可<span class="nb">省多少錢。<sup><a href="#fn1">1</a></sup></span></p><div class="oqs"><details class="oq"><summary><span><b>原文</b>議會<wbr>協議<wbr>公告<wbr>（S13），<wbr>Fees and charges 消費者<wbr>服務段</span></summary><q>Basic services, such as opening an account, holding and managing funds, and access to at least one payment instrument, will be free of charge. Indirect ways of imposing charges on basic services, such as account maintenance, inactivity penalties or mandatory bundling with additional services, will be forbidden, while PSPs will be able to charge for additional services. Person to person payments will be entirely fee-free.</q><sup><a href="#fn1">1</a></sup></details><details class="oq"><summary><span><b>原文</b>議會<wbr>協議<wbr>公告<wbr>（S13），<wbr>Fees and charges 小額<wbr>支付<wbr>句<wbr>與末段</span></summary><q>Digital euro micropayments, up to €10, will be free of merchant service charges and inter-PSP fees. … For at least the first two years after the digital euro launches, offline paymentswill be free of merchant and inter-PSP fees.</q><sup><a href="#fn1">1</a></sup></details></div><p class="note">上列英文的 paymentswill 連字依公告<span class="nb">原樣保留。<sup><a href="#fn1">1</a></sup></span></p><div class="cl w"><div class="cc"><div class="top"><span class="lv lvA">A</span><span class="lv lvU">設計主張</span></div><p class="who">歐洲議會⁠／<wbr>談<span class="nb">判代表</span></p><p class="say">公告將套案定位為增加支付選擇、保護隱私與金融穩定；報告人 Fernando Navarrete Rojas 主張現金與數位歐元並行。公告描述交易驗證不暴露個資、ECB 無法取得使用者身分，是方案的<span class="nb">隱私設計。<sup><a href="#fn1">1</a></sup></span></p><details class="oq"><summary><span><b>原文</b>議會<wbr>協議<wbr>公告<wbr>（S13），<wbr>Quote 首句</span></summary><q>Cash and the digital euro go hand in hand, giving Europeans more freedom to choose how they pay.</q><sup><a href="#fn1">1</a></sup></details><p class="chk"><b>核對</b>可確認議會如此說明；支付韌性、隱私保障與減少外部依賴尚不能寫成已實現的<span class="nb">使用成效。<sup><a href="#fn1">1</a></sup></span></p></div><div class="cc"><div class="top"><span class="lv lvC">轉述限制</span></div><p class="who">歐盟<wbr><span class="nb">理事會</span></p><p class="say">中文核對摘要記載，理事會將數位歐元與現金保障並列，強調現金選擇與支付韌性，並列企業實體受理<span class="nb">過渡安排。<sup><a href="#fn14">14</a></sup></span></p><p class="chk"><b>核對</b>已核對理事會公告，原文下載未成功。本文以摘要交代、不製作英文引句；協議成立本身另由議會<span class="nb">全文支持。<sup><a href="#fn14">14</a><a href="#fn1">1</a></sup></span></p></div><div class="cc"><div class="top"><span class="lv lvA">A</span><span class="lv lvU">計畫與目標</span></div><p class="who">ECB</p><p class="say">12/2 報告把工作重點放在技術、規則與試驗準備；2027 下半年試驗、2029 可能首次發行的準備目標，條件見<a href="#s3">時間線與期限表</a><span class="nb">。<sup><a href="#fn2">2</a><a href="#fn3">3</a></sup></span></p><details class="oq"><summary><span><b>原文</b>ECB 進度<wbr>報告<wbr>（S05），<wbr>§<wbr>6.2 發行<wbr>決策句</span></summary><q>Only once this adoption process has been completed will the Regulation be in place, enabling the ECB’s Governing Council to decide whether to issue a digital euro and announce the envisaged first issuance date.</q><sup><a href="#fn2">2</a></sup></details><p class="chk"><b>核對</b>官方文件能證明計畫與決策條件；尚無可把目標改寫成確定發行<span class="nb">日的決定。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></span></p></div><div class="cc"><div class="top"><span class="lv lvC">C</span><span class="lv lvU">單方說法</span></div><p class="who">拉加德⁠／<wbr>媒體<wbr><span class="nb">轉引</span></p><p class="say">新浪轉述約 3,000 歐元持有上限；鉅亨轉引其對美元穩定幣「好得多」的比較。兩項都保留說話者歸屬與媒體<span class="nb">轉述層級。<sup><a href="#fn13">13</a><a href="#fn15">15</a></sup></span></p><p class="chk"><b>核對</b>ECB 行事曆確認 12/9 有這場訪談安排且不提供文字稿，不能拿來證明訪談內容；也未取得足以補上英文原句的<span class="nb">官方文字。<sup><a href="#fn16">16</a></sup></span></p></div></div><p class="note">銀行的存款流失疑慮在媒體報導中出現，但本次沒有銀行協會原文可供獨立引用。本文只說明議會已列的持有上限與自動轉出機制，不把風險擔憂寫成已發生的<span class="nb">資金外流。<sup><a href="#fn15">15</a><a href="#fn1">1</a></sup></span></p></div></section><section id="s5" class="tB"><div class="g"><h2 class="sec"><span class="k"><i>5</i>對台灣的影響</span><span class="c"><span class="ph">可辨識<wbr>規格<wbr>與適用<wbr>條件，</span><span class="ph">尚無<wbr>訂單<wbr>證據</span></span></h2><p class="take">歐洲文件直接涉及支付服務、電子錢包、實體受理端、離線儲存與金融無障礙服務。它們提供的是制度與產品準備方向；本次材料沒有台灣訂單、供應商、進出口數字，無法據此估算台灣<span class="nb">受益幅度。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></span></p><div class="tbl-wrap w">
+<table class="ctbl cw"><colgroup><col style="width:16.8%"/><col style="width:43.7%"/><col style="width:39.5%"/></colgroup>
+<thead><tr><th scope="col">涉及類別</th><th scope="col">文件能確認的內容</th><th scope="col">適用條件與判讀邊界</th></tr></thead>
+<tbody>
+<tr><td><div>支<span class="nb">付服務</span></div></td><td data-l="文件​能確認的​內容"><div>規劃由銀行等 PSP 分銷；非歐元區歐盟業者另有<span class="nb">套案規則。<sup><a href="#fn1">1</a></sup></span></div></td><td data-l="適用​條件​與判讀​邊界"><div>在歐元區營運須按所在地、角色及定稿規定判斷；不能推成台灣業者自動<span class="nb">取得資格。<sup><a href="#fn1">1</a></sup></span></div></td></tr>
+<tr><td><div>電<span class="nb">子錢包</span></div></td><td data-l="文件​能確認的​內容"><div>銀行帳戶轉入、連結帳戶付款，以及執行持有上限的<span class="nb">自動轉出。<sup><a href="#fn1">1</a><a href="#fn4">4</a></sup></span></div></td><td data-l="適用​條件​與判讀​邊界"><div>議會保障歐元區自然人可取得使用，沒有據此確認所有台灣居民的跨境開戶<span class="nb">或付款權。<sup><a href="#fn1">1</a></sup></span></div></td></tr>
+<tr><td><div>實體<span class="nb">受理端</span></div></td><td data-l="文件​能確認的​內容"><div>ECB 工作涉及支付終端標準、測試與認證；企業受理規劃<span class="nb">另有例外。<sup><a href="#fn2">2</a><a href="#fn1">1</a></sup></span></div></td><td data-l="適用​條件​與判讀​邊界"><div>是否須調整設備，須看最終規格、服務角色與適用範圍；公告沒有台灣<span class="nb">廠商清單。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></span></div></td></tr>
+<tr><td><div>離<span class="nb">線儲存</span></div></td><td data-l="文件​能確認的​內容"><div>離線支付經本地儲存裝置進行；ECB 仍在推進相關<span class="nb">技術標準。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></span></div></td><td data-l="適用​條件​與判讀​邊界"><div>產品須符合後續規則與驗證；不能由此認定特定供應商<span class="nb">已獲採用。<sup><a href="#fn2">2</a><a href="#fn17">17</a></sup></span></div></td></tr>
+<tr><td><div>金融無障<span class="nb">礙服務</span></div></td><td data-l="文件​能確認的​內容"><div>無一般支付帳戶、身心障礙或數位技能有限者，可依請求由指定業者協助；應用程式可近用設計<span class="nb">仍須測試。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></span></div></td><td data-l="適用​條件​與判讀​邊界"><div>這是歐洲方案的服務要求，尚無實際覆蓋率與台灣需求量<span class="nb">可供換算。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></span></div></td></tr>
+</tbody>
+</table>
+</div><p class="note">對在歐元區營運的零售或支付服務，後續應核對最終義務與例外；歐洲區內受理規則不等於台灣商家已承擔相同義務。本文也不由外國時間表推估台灣<span class="nb">政策時程。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></span></p></div></section><section id="s6" class=""><div class="g"><h2 class="sec"><span class="k"><i>6</i>接下來看什麼</span><span class="c"><span class="ph">正式<wbr>法<wbr>條<wbr>與 ECB 決定，</span><span class="ph">才能<wbr>把協議<wbr>改寫<wbr>成<wbr>實施</span></span></h2><p class="take">下一步不能只找另一個發行年份。應分別查正式法律文件、持有金額決定、試驗實際啟動與費率；每一種文件，只能更新它所能證<span class="nb">明的階段。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></span></p><div class="nx w">
+<div class="nr"><div class="d u">日期未定<br/>正式通過時</div><div class="t"><b>看議會與理事會正式通過文件、三份定稿法規及歐盟公報。</b>確認通過、刊登與生效日期後，才逐項更新法律階段；同時核對現金義務的地<span class="nb">域與例外。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></span></div></div>
+<div class="nr"><div class="d u">日期未定<br/>ECB 決策時</div><div class="t"><b>看 ECB 理事會發行決定與預定首次發行日期。</b>有正式決定，才能將「可能發行」改為決定發行，並確認至少 24 個月準備期的起點；不能用協<span class="nb">議日代替。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></span></div></div>
+<div class="nr"><div class="d u">日期未定<br/>上限公布時</div><div class="t"><b>看理事會最大總上限與 ECB 持有上限決定。</b>正式文件列出金額後，才把約 3,000 歐元的媒體轉述改為已決額度，並分清個<span class="nb">人與企業。<sup><a href="#fn1">1</a><a href="#fn13">13</a></sup></span></div></div>
+<div class="nr"><div class="d">2027 下半年<br/>預定試驗</div><div class="t"><b>看 ECB 啟動公告、12 個月試驗計畫與規則手冊更新。</b>實際開始或計畫變動時更新狀態；目前手冊專頁列的是草案 v0.91，測試版本不等於<span class="nb">全面發行。<sup><a href="#fn2">2</a><a href="#fn17">17</a></sup></span></div></div>
+<div class="nr"><div class="d">2029 年<br/>有條件目標</div><div class="t"><b>看 ECB 後續時程及必要立法是否於 2026 年通過。</b>前提未達或目標更改，就不能沿用既有年份當承諾；目前仍只表示為可能首次發<span class="nb">行做準備。<sup><a href="#fn3">3</a></sup></span></div></div>
+<div class="nr"><div class="d u">日期未定<br/>首次向公眾推出時</div><div class="t"><b>看理事會 18 個月實體受理安排的可完整核對原文與定稿條文。</b>確認實際推出日、起點與例外後，才填商家到期日。已核對理事會公告，原文下載未成功，這一項目前仍保留摘要與媒體<span class="nb">轉述限制。<sup><a href="#fn14">14</a></sup></span></div></div>
+<div class="nr"><div class="d u">啟用日未定<br/>最初至少 2 年</div><div class="t"><b>看正式費率、10 歐元小額豁免與離線費用條款。</b>定稿或費率改變才更新免費範圍；「至少」不代表期間結束後<span class="nb">必然收費。<sup><a href="#fn1">1</a></sup></span></div></div>
+</div><div class="miss w">
+<h3>這篇<wbr/>沒涵蓋的</h3>
+<ul>
+<li>三份定稿法條逐條內容、正式通過與生效日期、ECB 正式發行決定及確定首次發行日：現有材料<span class="nb">尚未提供。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></span></li>
+<li>理事會可完整下載的公告原文：已完成線上核對，但下載回應為 HTTP 403，不能補造<span class="nb">英文引句。<sup><a href="#fn14">14</a></sup></span></li>
+<li>拉加德官方訪談文字稿：行事曆註明不提供，約 3,000 歐元與穩定幣比較維持媒體<span class="nb">轉述層級。<sup><a href="#fn13">13</a><a href="#fn15">15</a><a href="#fn16">16</a></sup></span></li>
+<li>足供引用的台灣現況官方材料，以及台灣產業訂單、廠商與進出口影響數字；本文不補寫相關政策進度。</li>
+<li>數位歐元全面使用後的實際成本與商家受理率；目前文件提供的是協議安排與<span class="nb">試驗計畫。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></span></li>
+</ul>
+</div><div class="related w">
+<h3>相關議題<small>這篇沒展開、值得再追的問題；之後做成解析會在這裡<span class="nb">加連結</span></small></h3>
+<ol>
+<li><span class="rq">企業<wbr/>間<wbr/>交易<wbr/>與一般<wbr/>消費，<wbr/>現金<wbr/>保障的<wbr/>例外<wbr/>差<wbr/>在哪？</span><span class="rw">補上「商店必須收現金」的適用邊界。</span></li>
+<li><span class="rq">免費<wbr/>基本<wbr/>服務<wbr/>之外，<wbr/>商家<wbr/>究竟<wbr/>要付<wbr/>哪些<wbr/>數位<wbr/>歐元<wbr/>費用？</span><span class="rw">區分消費者免費與商家成本，避免把兩者畫上等號。</span></li>
+<li><span class="rq">卡片<wbr/>已超過<wbr/>現金，<wbr/>歐元區<wbr/>不同<wbr/>族群的<wbr/>現金<wbr/>依賴<wbr/>差<wbr/>多少？</span><span class="rw">檢驗平均支付占比能否反映現金保障的實際需求。</span></li>
+</ol>
+</div></div></section></main><section id="sources" class="src"><div class="g"><h2 class="sec"><span class="k"><i></i></span><span class="c">來源<wbr>與核對</span></h2><p class="trial"><b>這篇怎麼寫的：</b>以議會協議公告與 ECB 文件核對程序、使用方式、費用及期限；媒體只取標題和短述。材料所列 39 條原文句均通過逐字核對，其中 36 條來自官方文字、3 條來自媒體；這不表示所有消息都獲官方證實，尤其理事會公告已線上核對、原文下載未成功，正式法條與訪談文字仍<span class="nb">有缺口。</span></p><div class="w"><svg class="dots" viewBox="0 0 884 30" role="img" aria-label="註腳 17 則：官方原文 10 則、單方說法 0 則、單一媒體 7 則" xmlns="http://www.w3.org/2000/svg"><circle class="sd sdA" cx="15" cy="15" r="12.5" data-t="第 1 則|官方原文" /><text class="sdt sdtA" x="15" y="19.6" text-anchor="middle" >1</text><circle class="sd sdA" cx="49" cy="15" r="12.5" data-t="第 2 則|官方原文" /><text class="sdt sdtA" x="49" y="19.6" text-anchor="middle" >2</text><circle class="sd sdA" cx="83" cy="15" r="12.5" data-t="第 3 則|官方原文" /><text class="sdt sdtA" x="83" y="19.6" text-anchor="middle" >3</text><circle class="sd sdA" cx="117" cy="15" r="12.5" data-t="第 4 則|官方原文" /><text class="sdt sdtA" x="117" y="19.6" text-anchor="middle" >4</text><circle class="sd sdA" cx="151" cy="15" r="12.5" data-t="第 5 則|官方原文" /><text class="sdt sdtA" x="151" y="19.6" text-anchor="middle" >5</text><circle class="sd sdA" cx="185" cy="15" r="12.5" data-t="第 6 則|官方原文" /><text class="sdt sdtA" x="185" y="19.6" text-anchor="middle" >6</text><circle class="sd sdA" cx="219" cy="15" r="12.5" data-t="第 7 則|官方原文" /><text class="sdt sdtA" x="219" y="19.6" text-anchor="middle" >7</text><circle class="sd sdA" cx="253" cy="15" r="12.5" data-t="第 8 則|官方原文" /><text class="sdt sdtA" x="253" y="19.6" text-anchor="middle" >8</text><circle class="sd sdC" cx="287" cy="15" r="12.5" data-t="第 9 則|單一媒體" /><text class="sdt sdtC" x="287" y="19.6" text-anchor="middle" >9</text><circle class="sd sdC" cx="321" cy="15" r="12.5" data-t="第 10 則|單一媒體" /><text class="sdt sdtC" x="321" y="19.6" text-anchor="middle" >10</text><circle class="sd sdC" cx="355" cy="15" r="12.5" data-t="第 11 則|單一媒體" /><text class="sdt sdtC" x="355" y="19.6" text-anchor="middle" >11</text><circle class="sd sdC" cx="389" cy="15" r="12.5" data-t="第 12 則|單一媒體" /><text class="sdt sdtC" x="389" y="19.6" text-anchor="middle" >12</text><circle class="sd sdC" cx="423" cy="15" r="12.5" data-t="第 13 則|單一媒體" /><text class="sdt sdtC" x="423" y="19.6" text-anchor="middle" >13</text><circle class="sd sdC" cx="457" cy="15" r="12.5" data-t="第 14 則|單一媒體" /><text class="sdt sdtC" x="457" y="19.6" text-anchor="middle" >14</text><circle class="sd sdC" cx="491" cy="15" r="12.5" data-t="第 15 則|單一媒體" /><text class="sdt sdtC" x="491" y="19.6" text-anchor="middle" >15</text><circle class="sd sdA" cx="525" cy="15" r="12.5" data-t="第 16 則|官方原文" /><text class="sdt sdtA" x="525" y="19.6" text-anchor="middle" >16</text><circle class="sd sdA" cx="559" cy="15" r="12.5" data-t="第 17 則|官方原文" /><text class="sdt sdtA" x="559" y="19.6" text-anchor="middle" >17</text></svg><ul class="lg srck"><li><i class="kA"></i>官方原文 10 則</li><li><i class="kC"></i>單一媒體 7 則</li></ul><p class="note srcn">圓點裡的數字就是註<span class="nb">腳編號。</span></p></div><p class="note">按下列不重複註腳計數，同一公告引用多次仍算 1 則。寬度＝該級則數÷17×100%，A 為 58.82%、C 為 41.18%；B 與另列的單方說法來源均為 0 則，未畫。官方文件中的計畫與主張已在文內另標性質，A 級不代表預測必<span class="nb">然實現。<span class="rj">研究者推算</span></span></p><div class="stats">
+<div class="stat"><b>39⁠／39</b><span>材料<wbr/>原文<wbr/>句<wbr/>逐字<wbr/>核<wbr/>對通過</span></div>
+<div class="stat"><b>17 則</b><span>本文<wbr/>實際<wbr/>來源<wbr/>註腳</span></div>
+<div class="stat"><b>10 則</b><span>A 級<wbr/>當事<wbr/>機關<wbr/>原文</span></div>
+<div class="stat"><b>7 則</b><span>C 級<wbr/>與轉述<wbr/>限制</span></div>
+</div><div class="fn full2"><ol>
+<li id="fn1"><span class="lv lvA">A</span>歐洲議會，Digital euro deal: innovation to secure sovereignty, privacy and stability，2026-⁠12-⁠10。<a href="https://www.europarl.europa.eu/news/en/press-room/20261116IPR48916/digital-euro-deal-innovation-to-secure-sovereignty-privacy-and-stability">協議公告全文</a>。本文主要依據；使用導言、Distribution、Access、Fees and charges、Financial stability and holding limits、The single currency package、Quote 及 Next steps。公告不等於已生效法條。</li>
+<li id="fn2"><span class="lv lvA">A</span>ECB，Digital euro progress report – From vision to readiness，2026-⁠12-⁠02。<a href="https://www.ecb.europa.eu/euro/digital_euro/progress/html/ecb.depro261202.en.html">進度報告</a>。§1 與註 1：支付調查；§2：2027 下半年、12 個月試驗；§2.2、§3、§5：標準、規則與可近用設計；§6.2：正式通過、刊登、生效與發行決策。</li>
+<li id="fn3"><span class="lv lvA">A</span>ECB，Digital euro，動態專頁，2026-⁠12-⁠10 讀取。<a href="https://www.ecb.europa.eu/euro/digital_euro/html/index.en.html">數位歐元專頁</a>。2029 是以必要立法於 2026 年通過為前提的準備目標，屬當事機關目標；另支持銀行或公共中介帳戶及補充現金的定位。</li>
+<li id="fn4"><span class="lv lvA">A</span>ECB，How would the digital euro work?，動態專頁，2026-⁠12-⁠10 讀取。<a href="https://www.ecb.europa.eu/euro/digital_euro/how-it-works/html/index.en.html">使用方式</a>。銀行帳戶資金轉換、錢包與銀行帳戶連結；持有上限不等於單筆付款上限。</li>
+<li id="fn5"><span class="lv lvA">A</span>歐洲議會，Establishment of the digital euro，程序 2023/0212(COD)，2026-⁠12-⁠10 讀取。<a href="https://oeil.europarl.europa.eu/oeil/en/procedure-file/pdf?reference=2023%2F0212%28COD%29&amp;section=KEY_EVENTS">程序事件表，第 1 頁</a>。僅用於 2023-⁠06-⁠28 提案背景；此版本最後事件停在 7/9，不拿更新落後的登錄狀態否定 12/10 協議公告。</li>
+<li id="fn6"><span class="lv lvA">A</span>歐洲議會，Digital euro: MEPs ready to start negotiations，2026-⁠07-⁠09。<a href="https://www.europarl.europa.eu/news/en/press-room/20260708IPR46377/">協商授權公告</a>。證明同意進入下一立法階段，不是今日表決或最終法規通過。</li>
+<li id="fn7"><span class="lv lvA">A</span>ECB，Study on the payment attitudes of consumers in the euro area (SPACE)，2026 年版，2026-⁠12-⁠10 讀取。<a href="https://www.ecb.europa.eu/stats/ecb_surveys/space/html/index.en.html">調查專頁，Survey background</a>。兩輪調查為 2025/9–11、2026/3–5，不能把出版月份當成單月支付實績。</li>
+<li id="fn8"><span class="lv lvA">A</span>ECB，Study on the payment attitudes of consumers in the euro area (SPACE) 2026，2026 年 11 月版，2026-⁠12-⁠10 讀取。<a href="https://www.ecb.europa.eu/stats/ecb_surveys/space/html/ecb.space2026.en.html">完整報告，§2.3、圖 5</a>。卡片 45%、現金 44% 為實體銷售點交易筆數占比；交叉核對進度報告所引數字。</li>
+<li id="fn9"><span class="lv lvC">C</span>新浪財經，理事會與議會就數位歐元及現金保障達成協議快訊，2026-⁠12-⁠10 09:41。<a href="https://finance.sina.cn/7x24/2026-12-10/detail-inkcrfuq9660241.d.html">原快訊</a>。僅作標題比較，協議成立另依議會公告。</li>
+<li id="fn10"><span class="lv lvC">C</span>新浪財經，商店與企業須接受歐元紙幣、硬幣快訊，2026-⁠12-⁠10 09:42。<a href="https://finance.sina.cn/7x24/2026-12-10/detail-inkcrfuq9660920.d.html">原快訊</a>。其「歐盟境內」用語與議會現金段「歐元區國家」並列保留，不自行擴大適用。</li>
+<li id="fn11"><span class="lv lvC">C</span>新浪財經，消費者可免費獲得基本服務快訊，2026-⁠12-⁠10 09:44。<a href="https://finance.sina.cn/7x24/2026-12-10/detail-inkcrfup3682759.d.html">原快訊</a>。僅作標題比較，免費範圍依議會公告。</li>
+<li id="fn12"><span class="lv lvC">C</span>新浪財經，數位錢包同時持有數額設限快訊，2026-⁠12-⁠10 09:44。<a href="https://finance.sina.cn/7x24/2026-12-10/detail-inkcrfum5975857.d.html">原快訊</a>。不能與前一日受訪說法合成已定法律金額。</li>
+<li id="fn13"><span class="lv lvC">C</span>新浪財經，拉加德稱持有上限約 3,000 歐元快訊，2026-⁠12-⁠09 17:25。<a href="https://finance.sina.cn/7x24/2026-12-09/detail-inkcppki2792347.d.html">原快訊</a>。媒體轉述、說話者預期；本次未取得官方訪談文字稿，非議會公告所訂金額。</li>
+<li id="fn14"><span class="lv lvC">C</span>新浪財經，企業有 18 個月開始於實體銷售點受理快訊，2026-⁠12-⁠10 09:46，<a href="https://finance.sina.cn/7x24/2026-12-10/detail-inkcrfum5977621.d.html">原快訊</a>。18 個月的可逐字核對證據為此媒體文字；起點及理事會立場依公告中文線上核對摘要。理事會，Single currency package: Council and Parliament secure agreement on digital euro and cash safeguards，2026-⁠12-⁠10，<a href="https://www.consilium.europa.eu/en/press/press-releases/2026/12/10/single-currency-package-council-and-parliament-secure-agreement-on-digital-euro-and-cash-safeguards/">官方公告網址</a>，The digital euro in detail 最後一段記首次向公眾推出後起算。已核對理事會公告，原文下載未成功，HTML／PDF 等請求回應 HTTP 403；本文不提供官方英文引文、不把摘要當逐字原文，整則保留 C 級限制。地域用語及現金保障摘要見該公告 Strengthening of cash。</li>
+<li id="fn15"><span class="lv lvC">C</span>鉅亨網，〈數位歐元闖最後協商 ECB總裁拉加德：會比美元穩定幣好得多〉，2026-⁠12-⁠09 23:49（台灣時間）。<a href="https://news.cnyes.com/news/id/6686574">原報導</a>。轉引《金融時報》訪談，僅作標題比較與說話者觀點；不回譯英文、不據此判定優劣。銀行疑慮未另有協會原文。</li>
+<li id="fn16"><span class="lv lvA">A</span>ECB，Weekly schedule，最後更新 2026-⁠12-⁠08，2026-⁠12-⁠10 讀取。<a href="https://www.ecb.europa.eu/press/calendars/weekly/html/index.en.html">週行事曆，12/9 拉加德訪談條目</a>。僅確認 FT Global Boardroom 訪談安排與不提供文字稿註記，不證明訪談中說了什麼。</li>
+<li id="fn17"><span class="lv lvA">A</span>ECB，Digital euro scheme rulebook，動態專頁，2026-⁠12-⁠10 讀取。<a href="https://www.ecb.europa.eu/euro/digital_euro/timeline/rulebook/html/index.en.html">規則手冊專頁</a>。當時列草案 v0.91，仍須依法律框架完成檢視，不是定稿法條。</li>
+</ol></div><p class="foot">資料截至頁首所列時間；協議內容以正式法條與後續決定為準。本文保留官方原文下載缺口、媒體轉述與當事人目標的差別。這頁是資訊整理，不是投<span class="nb">資建議。</span></p></div></section>
+<div id="tip" role="status"></div>
+<script>(function(){
+  var tip=document.getElementById('tip');
+  function show(parts,x,y,cls){
+    tip.className=cls||'';tip.textContent='';
+    parts.forEach(function(p,i){var e=document.createElement(i?'span':'b');e.textContent=p;e.style.display='block';tip.appendChild(e);});
+    tip.classList.add('on');
+    var w=tip.offsetWidth,h=tip.offsetHeight,X=x+16,Y=y+18;
+    if(X+w>innerWidth-10)X=Math.max(10,x-w-14);
+    if(Y+h>innerHeight-10)Y=y-h-14;
+    tip.style.left=X+'px';tip.style.top=Y+'px';
+  }
+  function hide(){tip.classList.remove('on');}
+  function look(ev){
+    var t=ev.target.closest&&ev.target.closest('[data-t]');
+    if(t){show(t.getAttribute('data-t').split('|'),ev.clientX,ev.clientY);return;}
+    var a=ev.target.closest&&ev.target.closest('sup a');
+    if(a){var li=document.querySelector(a.getAttribute('href'));
+      if(li){show(['來源 '+a.textContent,li.textContent.replace(/\s+/g,' ').trim().replace(/^(A|B|C|單方)/,'').slice(0,150)],ev.clientX,ev.clientY,'src');return;}}
+    hide();
+  }
+  document.addEventListener('pointermove',look,{passive:true});
+  document.addEventListener('pointerdown',look,{passive:true});   /* 手機：點一下也能看 */
+  document.addEventListener('pointerleave',hide);
+  addEventListener('scroll',hide,{passive:true});
+  var cur=document.querySelector('.site nav a[aria-current]'),nv=document.querySelector('.site nav');
+  if(cur&&nv&&nv.scrollWidth>nv.clientWidth)nv.scrollLeft=cur.offsetLeft-nv.offsetLeft-nv.clientWidth+cur.offsetWidth+20;
+  if(nv){var sc=function(){nv.classList.toggle('sc',nv.scrollLeft>4);};nv.addEventListener('scroll',sc,{passive:true});sc();}
+  var links=[].slice.call(document.querySelectorAll('.toc a'));
+  if(links.length&&'IntersectionObserver' in window){
+    var seen={};
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){seen[e.target.id]=e.isIntersecting;});
+      var cur=null;links.forEach(function(l){var id=l.getAttribute('href').slice(1);if(seen[id]&&!cur)cur=l;});
+      if(cur)links.forEach(function(l){l.classList.toggle('on',l===cur);});
+    },{rootMargin:'-18% 0px -70% 0px'});
+    links.forEach(function(l){var s=document.querySelector(l.getAttribute('href'));if(s)io.observe(s);});
+  }
+})();
+</script>
 </body>
 </html>
