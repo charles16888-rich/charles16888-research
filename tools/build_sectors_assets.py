@@ -1110,6 +1110,13 @@ def main() -> int:
     if entries:
         update_manifest(entries)
 
+    # Homepage data ships with this family. It must never stop the sector reports.
+    try:
+        import build_home_data
+        build_home_data.main()
+    except Exception as e:  # noqa: BLE001
+        print(f"[WARN] home_data.json not updated: {type(e).__name__}: {e}")
+
     return 0 if failed == 0 else 2
 
 
