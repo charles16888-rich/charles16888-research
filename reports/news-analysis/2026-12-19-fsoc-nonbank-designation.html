@@ -1,842 +1,785 @@
 <!doctype html>
-<html lang="zh-Hant" data-theme="light">
+<html lang="zh-Hant" data-mode="light">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
-<meta name="robots" content="noindex, nofollow">
-<title>大到不能倒新門檻</title>
-<style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="robots" content="noindex, nofollow"><title>大到不能倒新門檻</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@300..900&amp;family=Noto+Sans+TC:wght@300..900&amp;family=Noto+Serif+TC:wght@400..900&amp;display=swap">
+<style>/* 新聞解析・新版樣式。顏色都在最上面的變數；每篇只要換 --hero 到 --gold 這一組，就是另一個主題色 */
 :root{
-  --bg:#f5f6f8; --card:#ffffff; --ink:#1b2230; --muted:#5a6577; --line:#dfe3ea; --soft:#eef1f5;
-  --acc:#1a5fd0; --acc-bg:#e1ecfd;
-  --tw:#c2410c; --tw-bg:#fdecdb;
-  --ok:#14804a; --ok-bg:#dcf3e6;
-  --mid:#a86b00; --mid-bg:#fbefd4;
-  --bad:#c0392b; --bad-bg:#fbe3df;
-  --b-net:#1a5fd0; --b-add:#8fb3ef; --b-oth:#7d8796;
-  --s-mfn:#7d8796; --s-old:#1a5fd0; --s-new:#c2410c;
-  --shadow:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.05);
+  --sans:"Libre Franklin","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --serif:"Noto Serif TC","Songti TC",serif;
+  --paper:#fff;--ink:#17211c;--ink2:#46524b;--ink3:#5f6b64;--rule:#d9e1db;--rule2:#ebf0ec;
+  --hero:#14392b;--hero2:#1b4837;--heroink:#f7f3e2;--heromut:#b3c7ba;--heroline:#2e5c49;
+  --acc:#1b6b48;--gold:#be7e0a;--goldtx:#8a5a00;--bright:#ffdc73;
+  --tintA:#f2f6f1;--tintB:#fbf5db;
+  --t5:#dda62b;--t10:#c0740f;--t15:#8c4409;--in5:#17211c;--in10:#fff;--in15:#fff;
+  --fed:#1e7e54;--fedsoft:#d3e6da;--over:#23694a;--under:#8dbb9f;
+  --dem:#2f62b5;--rep:#c8402f;--ctx:#b9c4bd;--bad:#b3382a;--tip:#17211c;--tipink:#fff;
+  /* 舊文章圖例用到的變數名稱，對應到新顏色 */
+  --b-net:var(--fed);--b-add:var(--under);--b-oth:var(--ctx);--s-mfn:var(--ink3);--s-old:var(--fed);--s-new:var(--gold);
+  --ok:var(--fedsoft);--mid:var(--gold);--tw:var(--gold);--soft:var(--rule2);--line:var(--rule);--card:var(--paper);--muted:var(--ink3);
 }
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
-    --acc:#86b4ff; --acc-bg:#172a4b;
-    --tw:#ffa06b; --tw-bg:#3e2815;
-    --ok:#4cc586; --ok-bg:#12341f;
-    --mid:#e8ab3c; --mid-bg:#3a2c0c;
-    --bad:#ff7b6e; --bad-bg:#3d1a16;
-    --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
-    --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
-    --shadow:none;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
-  --acc:#86b4ff; --acc-bg:#172a4b;
-  --tw:#ffa06b; --tw-bg:#3e2815;
-  --ok:#4cc586; --ok-bg:#12341f;
-  --mid:#e8ab3c; --mid-bg:#3a2c0c;
-  --bad:#ff7b6e; --bad-bg:#3d1a16;
-  --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
-  --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
-  --shadow:none;
+:root[data-mode="dark"]{
+  --paper:#0e1613;--ink:#edf2ee;--ink2:#b7c3bb;--ink3:#8b9891;--rule:#2b3832;--rule2:#1c2722;
+  --hero:#0b2a1e;--hero2:#113828;--heroink:#f7f3e2;--heromut:#a9beb1;--heroline:#275040;
+  --acc:#83d6ac;--gold:#c9921f;--goldtx:#f2ca62;--bright:#ffdc73;
+  --tintA:#131e19;--tintB:#1d1c11;
+  --t5:#7d6a2a;--t10:#c2962f;--t15:#ffd96b;--in5:#fff;--in10:#17211c;--in15:#17211c;
+  --fed:#2f9e6c;--fedsoft:#1d3b2e;--over:#3c7f5f;--under:#a7ddbe;
+  --dem:#6e9be8;--rep:#e8705e;--ctx:#56635b;--bad:#f0897b;--tip:#f4f7f5;--tipink:#101713;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;overflow-wrap:anywhere}
-.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 64px}
-h1,h2,h3,h4,p{margin:0}
-sup{font-size:.7em;line-height:0}
-sup a{color:var(--acc);text-decoration:none;padding:0 1px}
-sup a + a::before{content:",";color:var(--muted);padding-right:1px}
-.kicker{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.03em}
-h1{font-size:clamp(23px,3.3vw,33px);line-height:1.32;margin-top:4px}
-.trial{margin-top:12px;font-size:14px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
-.trial b{color:var(--ink)}
-.three{margin-top:16px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
-.three h2{font-size:17px}
-.three ol{margin:8px 0 0;padding-left:1.4em;display:grid;gap:8px;font-size:16px}
-.legend{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:14px;align-items:center;font-size:13px;color:var(--muted)}
-.lv{display:inline-flex;align-items:center;font-size:12px;font-weight:700;border-radius:6px;padding:0 7px;line-height:1.7;white-space:nowrap}
-.lvA{color:var(--ok);background:var(--ok-bg)}
-.lvB{color:var(--acc);background:var(--acc-bg)}
-.lvC{color:var(--mid);background:var(--mid-bg)}
-.lvU{color:var(--tw);background:var(--tw-bg)}
-.rj{background:var(--mid-bg);border-radius:4px;padding:0 4px;font-size:.92em;white-space:nowrap}
-.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.toc a{font-size:13.5px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:3px 11px}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:40px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.9 var(--sans);text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure,blockquote{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:inherit}
+b{font-weight:700}
+.ph{display:inline-block;text-wrap:balance}
+.h1a,.h1b,h2.sec .c,.ft,h3.subh,.vr .h,.rq,.gc h3,.fc h3,.chain li>b,.cc .who,.issue,.rr .nm,.rr .v small,.sr .nm,.pr .pn,.urow .nm,.rowlab,.ms .lab,.ms .ruler span{word-break:keep-all;overflow-wrap:anywhere}
+.vr .h small,.issue small{word-break:normal}.cc .who .ph{display:inline}.h1a,.issue,.rq,.vr .h,.rr .nm,.sr .nm,.pr .pn,.urow .nm,.rowlab,.ms .lab{text-wrap:balance}
+p,dd,li,.o,.why,.t,td>div{text-wrap:pretty}
+.h1a.long{font-size:clamp(32px,3.75vw,50px);line-height:1.32}
+.h1a.xlong{font-size:clamp(29px,3vw,40px);line-height:1.42}
+.site nav.sc{-webkit-mask-image:linear-gradient(90deg,transparent,#000 26px);mask-image:linear-gradient(90deg,transparent,#000 26px)}
+i{font-style:normal}
+svg{display:block;width:100%;height:auto}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
 
-section{margin-top:42px}
-h2.sec{font-size:clamp(20px,2.4vw,24px);line-height:1.35}
-.take{margin-top:8px;font-size:16px;max-width:54em}
-.note{margin-top:10px;font-size:13.5px;color:var(--muted)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+/* ---------- 封面 ---------- */
+.hero{position:relative;background:var(--hero);color:var(--heroink);overflow:hidden}
+.hero-bg{position:absolute;inset:0;pointer-events:none}
+.hero-bg svg{position:absolute;width:100%;height:100%}
+.hero-bg path{fill:none;stroke:var(--hero2);stroke-width:1.5}
+.site{position:relative;max-width:1248px;margin:0 auto;padding:22px 24px;display:flex;align-items:baseline;gap:40px;font-size:15px}
+.site .brand{font-weight:800;font-size:17px;text-decoration:none;letter-spacing:.01em;white-space:nowrap}
+.site nav{display:flex;flex-wrap:wrap;gap:4px 22px}
+.site nav a{text-decoration:none;color:var(--heromut);white-space:nowrap;border-bottom:2px solid transparent;padding-bottom:3px}
+.site nav a:hover{color:var(--heroink)}
+.site nav a[aria-current]{color:var(--heroink);border-bottom-color:var(--bright)}
+.hero-in{position:relative;max-width:1248px;margin:0 auto;padding:52px 24px 64px;display:grid;grid-template-columns:minmax(0,1fr) 622px;gap:56px;align-items:center}
+.kick{font-size:15px;color:var(--heromut)}
+.hero h1{font-family:var(--serif);margin-top:20px}
+.h1a{display:block;font-weight:900;font-size:clamp(38px,4.7vw,64px);line-height:1.24;letter-spacing:.01em}
+.h1b{display:block;font-weight:600;font-size:clamp(20px,1.95vw,26px);line-height:1.62;margin-top:26px;color:var(--heroink)}
+.asof{margin-top:30px;font-size:14px;color:var(--heromut)}
+.hero-v .cap{font-size:15px;color:var(--heromut);margin-top:18px;line-height:1.7}
+.m0{fill:none;stroke:#5f8a75;stroke-width:1.5}.m5{fill:#8a7a35}.m10{fill:#cfa23a}.m15{fill:#ffdc73}
+.mt{font:500 12.5px/1 var(--sans);pointer-events:none}.mts{font:700 11.5px/1 var(--sans)}
+.mt0{fill:#b3c7ba}.mt5{fill:#fff}.mt10,.mt15{fill:#1a2a1f}
+.map rect:hover{stroke:#fff;stroke-width:2}
+.mlg{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:10px 18px;margin-top:22px}
+.mlg li{display:grid;grid-template-columns:14px auto;column-gap:9px;align-items:baseline}
+.mlg i{width:14px;height:14px;border-radius:2px;transform:translateY(1px)}
+.mlg i.m0{background:none;border:1.5px solid #5f8a75}.mlg i.m5{background:#8a7a35}.mlg i.m10{background:#cfa23a}.mlg i.m15{background:#ffdc73}
+.mlg b{font-size:20px;line-height:1.3}.mlg span{grid-column:2;font-size:14px;color:var(--heromut);line-height:1.5}
+.map-n{display:none}
 
 /* 進度 */
-.ladder{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-.ladder li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 10px 12px;font-size:13px;line-height:1.5}
-.ladder li b{display:block;font-size:14.5px;line-height:1.35;margin-bottom:3px}
-.ladder li span{color:var(--muted)}
-.ladder li.done{border-top:5px solid var(--ok)}
-.ladder li.now{border:2px solid var(--tw);border-top-width:5px;background:var(--tw-bg)}
-.ladder li.now::before{content:"現在在這";position:absolute;top:-13px;left:8px;background:var(--tw);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:0 8px;line-height:1.8}
-.ladder li.next{border-top:5px dashed var(--line)}
+.prog-w{position:relative;border-top:1px solid var(--heroline)}
+.prog{max-width:1248px;margin:0 auto;padding:26px 24px 30px;display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
+.prog li{position:relative;padding-top:26px;font-size:14px;line-height:1.5;color:var(--heromut);font-variant-numeric:tabular-nums}
+.prog li b{display:block;font-size:17px;font-weight:700;color:var(--heroink);line-height:1.5}
+.prog li::before{content:"";position:absolute;left:0;top:5px;width:11px;height:11px;border-radius:50%;background:var(--heroink);z-index:1}
+.prog li::after{content:"";position:absolute;left:11px;right:0;top:10px;height:1px;background:var(--heroink)}
+.prog li.now::before{background:var(--bright);width:19px;height:19px;top:1px;box-shadow:0 0 0 5px rgba(255,220,115,.22)}
+.prog li.now b,.prog li.now{color:var(--bright)}
+.prog li.now::after,.prog li.next::after{left:19px;background:none;border-top:1px dashed var(--heromut);height:0}
+.prog li.next::before{background:var(--hero);border:1.5px solid var(--heromut)}
+.prog li.next::after{left:11px}
+.prog li:last-child::after{display:none}
+.prog li.next b{color:var(--heromut)}
 
-/* 稅率比較 */
-.rates{margin-top:16px;padding:14px 16px}
-.rr{display:grid;grid-template-columns:92px minmax(0,1fr) 128px;gap:10px;align-items:center;padding:4px 0}
-.rr .nm{font-size:14.5px;font-weight:700;text-align:right}
-.rr.tw .nm{color:var(--tw)}
-.rr .tr{position:relative;height:24px;background:var(--soft);border-radius:6px;overflow:hidden}
-.rr .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
-.rr .tr i.net{background:var(--b-net)}
-.rr .tr i.add{background:var(--b-add)}
-.rr .tr i.oth{background:var(--b-oth)}
-.rr.tw .tr{outline:2px solid var(--tw);outline-offset:1px}
-.rr .v{font-size:14px;line-height:1.35}
-.rr .v b{font-size:15.5px}
-.rr .v small{display:block;color:var(--muted);font-size:12px}
-.rkey{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13.5px}
-.rkey span{display:inline-flex;align-items:center;gap:6px}
-.rkey i{width:14px;height:12px;border-radius:3px;display:inline-block}
+/* ---------- 版面格線 ---------- */
+.g{max-width:1248px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:[rail] 188px 60px [text] minmax(0,664px) 40px [side] minmax(0,248px) [end]}
+.g>*{grid-column:text;min-width:0}
+.g>.w{grid-column:text/end}
+.g>.full{grid-column:rail/end}
+.g>.lab{grid-column:rail}
 
-/* 不疊加的算法 */
-.stk{margin-top:16px;padding:14px 16px;display:grid;gap:10px}
-.sr{display:grid;grid-template-columns:150px minmax(0,1fr) 58px;gap:10px;align-items:center}
-.sr .nm{font-size:14px;line-height:1.4;font-weight:700}
-.sr .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
-.sr .bar{display:flex;height:30px;border-radius:6px;overflow:hidden;background:var(--soft)}
-.sr .bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;min-width:0}
-.sr .bar .mfn{background:var(--s-mfn)}
-.sr .bar .old{background:var(--s-old)}
-.sr .bar .new{background:var(--s-new)}
-.sr .tot{font-size:18px;font-weight:800;text-align:right}
+/* 三個數字 */
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:64px 0 60px}
+.keys>div{padding:0 32px;border-left:1px solid var(--rule)}
+.keys>div:first-child{padding-left:0;border:0}
+.keys b{display:block;font-weight:700;font-size:clamp(34px,4vw,54px);line-height:1.1;letter-spacing:-.02em;white-space:nowrap}
+.keys b small{font-size:.42em;font-weight:700;letter-spacing:0;margin-left:.3em}
+.keys>div>span{display:block;margin-top:14px;font-size:16px;line-height:1.7;color:var(--ink2)}
 
-/* 時間線 */
-.tl{list-style:none;margin:16px 0 0;padding:0;position:relative}
-.tl::before{content:"";position:absolute;left:131px;top:6px;bottom:6px;width:2px;background:var(--line)}
-.tl li{position:relative;display:grid;grid-template-columns:118px minmax(0,1fr);gap:28px;padding:6px 0}
-.tl li::before{content:"";position:absolute;left:126px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--muted)}
-.tl li.us::before{border-color:var(--acc);background:var(--acc)}
-.tl li.tw::before{border-color:var(--tw);background:var(--tw)}
-.tl li.fut::before{border-style:dashed;background:var(--card)}
-.tl li.big::before{width:16px;height:16px;left:124px;top:12px;border-color:var(--tw);background:var(--tw);box-shadow:0 0 0 4px var(--tw-bg)}
-.tl .d{font-size:14px;font-weight:700;text-align:right;line-height:1.5;padding-top:4px}
-.tl .d small{display:block;font-weight:400;color:var(--muted);font-size:12px}
-.tl .e{font-size:15px;line-height:1.6;padding-top:3px}
-.tl .e .lv{margin-left:6px;vertical-align:1px}
+.kn{font-size:14.5px;line-height:1.75;color:var(--ink3);margin-top:-30px;padding-bottom:56px;max-width:820px}
+/* 先看結論 */
+.concl{border-top:1px solid var(--ink);padding-top:28px}
+.concl h2{font-family:var(--serif);font-weight:900;font-size:30px;line-height:1.3}
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:34px 56px}
+.qa h3{font-size:15px;font-weight:700;color:var(--acc);line-height:1.6}
+.qa p{font-size:18px;line-height:1.85;margin-top:4px}
+.qa .big{font-size:18px}
+.know{margin-top:44px;border-top:1px solid var(--rule)}.clb>.know:first-child{margin-top:6px}
+.know>div{display:grid;grid-template-columns:168px minmax(0,1fr);gap:24px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.know dt{font-weight:700;font-size:16px;line-height:1.85}
+.know dd{font-size:16.5px;line-height:1.85;color:var(--ink2)}
+.jump{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:36px}
+.jump a{font-weight:700;font-size:16px;text-decoration:none;border-bottom:2px solid var(--gold);padding-bottom:2px}
+.jump a:hover{color:var(--acc)}
+.pop{margin-top:34px;font-size:15px}
+.pop summary{cursor:pointer;color:var(--ink2);font-weight:600}
 
-/* 豁免三欄 */
-.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
-.gc{padding:14px 16px;border-top:5px solid var(--c)}
-.gc h3{font-size:16px;color:var(--c);line-height:1.4}
-.gc p.sub{font-size:13px;color:var(--muted);margin-top:2px}
-.gc ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px}
-.gc li{font-size:14px;line-height:1.55;padding-left:12px;border-left:3px solid var(--line)}
-.gc li small{color:var(--muted)}
-.gok{--c:var(--ok)} .g232{--c:var(--acc)} .gno{--c:var(--bad)}
-.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
-.cnt div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
-.cnt b{display:block;font-size:22px;line-height:1.2}
-.cnt span{font-size:13px;color:var(--muted)}
+/* 左側目錄 */
+main{position:relative}
+.rail{position:absolute;top:0;bottom:0;left:0;right:0;max-width:1248px;margin:0 auto;padding:0 24px;pointer-events:none;z-index:2}
+.toc{position:sticky;top:56px;width:176px;padding:116px 0 80px;pointer-events:auto}
+.toc a{display:grid;grid-template-columns:20px 1fr;text-decoration:none;font-size:15px;line-height:1.55;color:var(--ink3);padding:7px 0}
+.toc a i{font-weight:700;font-variant-numeric:tabular-nums}
+.toc a:hover{color:var(--ink)}
+.toc a.on{color:var(--ink);font-weight:700}
+.toc a.on i{color:var(--gold)}
 
-/* 標題對原文 */
-.vs{display:grid;gap:10px;margin-top:16px}
-.vr{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
-.vr .h{background:var(--soft);padding:12px 14px;font-size:15px;font-weight:700;line-height:1.5}
-.vr .h small{display:block;font-size:12px;color:var(--muted);font-weight:400}
-.vr .o{padding:12px 16px;font-size:14.5px;line-height:1.65}
-.vr .o small{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
-.vr .o q{font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;color:var(--muted);quotes:"“" "”"}
+/* ---------- 章節 ---------- */
+section{padding:112px 0 116px}
+section.tA{background:var(--tintA)}
+section.tB{background:var(--tintB)}
+h2.sec{font-weight:400}
+h2.sec .k{display:flex;align-items:baseline;gap:10px;font:700 16px/1.6 var(--sans);color:var(--acc)}
+h2.sec .k i{font:900 26px/1 var(--serif);color:var(--gold)}
+h2.sec .c{display:block;font-family:var(--serif);font-weight:700;font-size:clamp(26px,2.75vw,37px);line-height:1.46;margin-top:14px;text-wrap:balance}
+.take{font-size:20px;line-height:1.9;margin-top:28px}
+.g>p:not([class]){margin-top:28px}
+.note{font-size:15.5px;line-height:1.85;color:var(--ink2);margin-top:18px}
+h3.subh{font-size:23px;line-height:1.5;font-weight:700;margin-top:76px;text-wrap:balance}
+sup{font-size:11.5px;line-height:0;margin-left:2px;font-weight:600;vertical-align:baseline;position:relative;top:-.55em}
+sup a{color:var(--acc);text-decoration:none;padding:2px 1.5px}
+sup a+a::before{content:"·";padding-right:3px;color:var(--ink3)}
+sup a:hover{background:var(--acc);color:var(--paper);border-radius:3px}
+.rj{font-size:.8em;color:var(--goldtx);border-bottom:1px dashed var(--gold);white-space:nowrap;padding-bottom:1px}
+q{quotes:none}
+p q,.o q{font-family:Georgia,var(--serif);font-size:.97em;color:var(--ink);background:linear-gradient(transparent 62%,color-mix(in srgb,var(--gold) 26%,transparent) 0)}
 
-/* 官方說法 */
-.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
-.cc{padding:12px 16px}
-.cc .top{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
-.cc p{font-size:14.5px;line-height:1.65}
-.cc p.chk{font-size:13px;color:var(--muted);margin-top:6px}
+/* ---------- 圖 ---------- */
+.fig{margin-top:80px;border-top:2px solid var(--ink);padding-top:18px}
+.fig.first{margin-top:56px}
+.ft{font-size:24px;line-height:1.48;font-weight:700;text-wrap:balance}
+.fs{font-size:16px;line-height:1.75;color:var(--ink2);margin-top:6px;max-width:664px}
+.plot{margin-top:26px}
+.plot-n{display:none;max-width:460px}
+.plot2{margin-top:24px}.fig>.plot2:first-child{margin-top:8px}.lvc>div{white-space:nowrap}
+.ff{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:baseline;justify-content:space-between;margin-top:18px;padding-top:12px;border-top:1px solid var(--rule);font-size:14.5px;line-height:1.8;color:var(--ink2)}
+.ff .fnote{flex:1 1 440px;max-width:690px}
+.ff .fnote p+p{margin-top:8px}
+.dt{flex:0 0 auto}
+.dt[open]{flex:1 1 100%}
+.dt summary{cursor:pointer;font-weight:700;color:var(--ink);list-style:none;white-space:nowrap;border-bottom:2px solid var(--rule);display:inline-block;line-height:1.6}
+.dt summary::-webkit-details-marker{display:none}
+.dt summary:hover{border-color:var(--gold)}
+.dt-w{max-height:340px;overflow:auto;margin-top:14px;border-top:1px solid var(--ink)}
+.dt table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
+.dt th,.dt td{text-align:left;padding:7px 16px 7px 0;border-bottom:1px solid var(--rule2);white-space:nowrap}
+.dt th{position:sticky;top:0;background:var(--paper);color:var(--ink3);font-weight:600}
+section.tA .dt th{background:var(--tintA)}section.tB .dt th{background:var(--tintB)}
+.lg{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:16px;font-size:14.5px;color:var(--ink2)}
+.lg li{display:flex;align-items:center;gap:8px}
+.lg i{width:13px;height:13px;border-radius:2px;flex:none}
+svg text{font-family:var(--sans);fill:var(--ink);font-variant-numeric:tabular-nums}
+.ax{font-size:14px;fill:var(--ink3)!important}.axs{font-size:12.5px;fill:var(--ink3)!important}.axv{font-size:12px;fill:var(--ink2)!important}
+.axb{font-size:14px;font-weight:700}text.axv.axb{font-size:12.5px;fill:var(--ink)!important}
+.axk{font-size:13.5px;fill:var(--ink3)!important}
+.lb{font-size:15px}.lbs{font-size:15px}.lbb{font-size:19px;font-weight:700}.lbb2{font-size:16px;font-weight:700}.lbh{font-weight:700}
+.lbg{font-size:16px;font-weight:700;fill:var(--goldtx)!important}.lbgs{font-size:13px;font-weight:700;fill:var(--goldtx)!important}
+.an{font-size:14.5px;fill:var(--ink2)!important}
+.vl{font-size:13.5px;font-weight:600}.vlm{font-size:17px;font-weight:600;fill:var(--ink2)!important}.vlb{font-size:16px;font-weight:700}
+.num20{font-size:20px;font-weight:700}.num26{font-size:27px;font-weight:700;letter-spacing:-.01em}.num32{font-size:34px;font-weight:700;letter-spacing:-.02em}.num40{font-size:44px;font-weight:700;letter-spacing:-.02em}
+.grid{stroke:var(--rule);stroke-width:1}.axis{stroke:var(--ink3);stroke-width:1}.tick{stroke:var(--rule);stroke-width:1}
+.ref{stroke:var(--gold);stroke-width:1.5;stroke-dasharray:5 4}.refs{stroke:var(--goldtx)}.lead{stroke:var(--goldtx);stroke-width:1}
+.hit{fill:transparent}.hit:hover{fill:color-mix(in srgb,var(--ink) 6%,transparent)}
+.zone{fill:var(--rule2);opacity:.55}.zdown{fill:color-mix(in srgb,var(--gold) 13%,transparent);opacity:1}
+.zbar{}
+.t0{fill:var(--paper);stroke:var(--ink3);stroke-width:1.5}.t5{fill:var(--t5)}.t10{fill:var(--t10)}.t15{fill:var(--t15)}
+.zbar.t0{fill:var(--ctx);stroke:none}
+.dot{stroke:var(--paper);stroke-width:1.5}.dot.t0{stroke:var(--ink3)}
+.dot:hover,.cell:hover{stroke:var(--ink);stroke-width:2.5}
+.in{font-size:15px;font-weight:700;pointer-events:none}.ins{font-size:12px}
+.in0{fill:var(--ink)!important}.in5{fill:var(--in5)!important}.in10{fill:var(--in10)!important}.in15{fill:var(--in15)!important}
+.tmnb{font-size:21px;font-weight:700;pointer-events:none}.tmn{font-size:14px;font-weight:600;pointer-events:none}
+.tmvb{font-size:18px;pointer-events:none}.tmv{font-size:13px;pointer-events:none}
+.ic-g{fill:var(--fed)}.ic-y{fill:var(--t5)}.ic-d{fill:var(--t15);opacity:.55}.ic-s{fill:none;stroke:var(--fed);stroke-width:2.4;stroke-linecap:round}
+.nb{white-space:nowrap}
+.brk{fill:none;stroke:var(--goldtx);stroke-width:1.5}
+.cf{fill:var(--fedsoft)}.cs{fill:var(--gold)}
+.ln{fill:none;stroke:var(--fed);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}.avg{stroke:var(--ink3);stroke-width:1.5;stroke-dasharray:2 3}
+.pt{fill:var(--fed);stroke:var(--paper);stroke-width:2}
+.over{fill:var(--over)}.under{fill:var(--under)}.us{fill:var(--gold)}.us2{fill:color-mix(in srgb,var(--gold) 45%,var(--paper))}
+.onbar{fill:var(--ink)!important}
+.fedb{fill:var(--fedsoft)}.stb{fill:var(--gold)}.gain{fill:none;stroke:var(--goldtx);stroke-width:2;stroke-dasharray:4 3}.adm{fill:var(--ctx)}
+.onst{font-size:14.5px;font-weight:700;fill:#fff!important}.onfed{font-size:14px;fill:var(--ink2)!important}.onadm{font-size:14px;fill:var(--ink)!important}
+.s-dy{fill:var(--dem)}.s-ry{fill:var(--rep)}.s-dn{fill:var(--paper);stroke:var(--dem);stroke-width:1.6}.s-rn{fill:var(--paper);stroke:var(--rep);stroke-width:1.6}
+.s-dx,.s-rx{fill:var(--ctx)}.s-iy{fill:var(--ink)}
+.tA .s-dn,.tA .s-rn{fill:var(--tintA)}
+.lbs.dem,.lbs.rep{font-weight:700}
+.k-dem{background:var(--dem)}.k-rep{background:var(--rep)}.lg i.ho{background:none;border:2px solid}.lg i.k-dem.ho{border-color:var(--dem)}.lg i.k-rep.ho{border-color:var(--rep)}.lg i.k-nv{background:var(--ctx);border-radius:50%;width:7px;height:7px}
+.lg i.k-dem,.lg i.k-rep,.seat{border-radius:50%}
+.yea{fill:var(--over)}.nay{fill:none;stroke:var(--over);stroke-width:1.4}
+.arh{fill:color-mix(in srgb,var(--fed) 14%,transparent)}.arc{fill:var(--rule2)}.tB .arc{fill:color-mix(in srgb,var(--ink) 6%,transparent)}
+.lnh{stroke:var(--fed);stroke-width:3}.lnc{stroke:var(--ctx);stroke-width:3}
+.ptc{fill:var(--ctx)}.ptc2{fill:var(--ink3)}.pth{fill:var(--fed)}.ptho{fill:var(--paper);stroke:var(--fed);stroke-width:2}.tB .ptho{fill:var(--tintB)}
+.dumb{stroke:var(--fed);stroke-width:3;opacity:.5}
+.vseg{fill:var(--fed)}.vrest{fill:color-mix(in srgb,var(--ink) 14%,transparent)}.onv{font-size:15px;font-weight:700;fill:#fff!important;pointer-events:none}.onr{font-size:15px;font-weight:600;pointer-events:none}text.onvs{font-size:12.5px}
+.mfn{fill:var(--fed)}.nw{fill:var(--gold)}.axe{fill:url(#hatch)}.onmfn{font-size:14px;font-weight:600;fill:#fff!important;pointer-events:none}.onaxe{font-size:14px;font-weight:600;pointer-events:none}
+.tB .grid,.tB .tick{stroke:color-mix(in srgb,var(--ink) 14%,transparent)}
+.k5{background:var(--t5)}.k10{background:var(--t10)}.k15{background:var(--t15)}.k-fed{background:var(--fedsoft)}.k-st{background:var(--gold)}.k-over{background:var(--over)}.k-under{background:var(--under)}.k-us{background:var(--gold)}
+.k-mfn{background:var(--fed)}.k-nw{background:var(--gold)}.k-axe{background:repeating-linear-gradient(45deg,var(--ink3) 0 1.5px,transparent 1.5px 5px);box-shadow:inset 0 0 0 1px var(--ink3)}
+.k-yea{background:var(--over)}.lg i.k-nay{border:1.5px solid var(--over)}.k-adm{background:var(--ctx)}
 
-/* 接下來 */
-.nx{display:grid;gap:8px;margin-top:16px}
-.nr{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
-.nr .d{font-weight:700;font-size:14.5px}
-.nr .d.u{color:var(--muted)}
-.nr .t{font-size:14.5px;line-height:1.6}
-.miss{margin-top:16px;background:var(--soft);border:1px dashed var(--muted);border-radius:12px;padding:12px 16px}
-.miss h3{font-size:15.5px}
-.miss ul{margin:6px 0 0;padding-left:1.2em;font-size:14.5px;display:grid;gap:4px}
+/* ---------- 各種版塊 ---------- */
+.card{background:none;border:0}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:80px}
+.gc{border-top:3px solid var(--c);padding-top:16px}
+.gok{--c:var(--fed)}.g232{--c:var(--gold)}.gno{--c:var(--ctx)}.gmid{--c:var(--gold)}
+.gc h3{font-size:22px;font-weight:700;line-height:1.5}
+.gc .sub{font-size:15px;color:var(--ink3);line-height:1.6}
+.gc ul{margin-top:14px}
+.gc li{font-size:16px;line-height:1.75;padding:12px 0;border-top:1px solid var(--rule)}
 
-/* 來源 */
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
-.stat b{display:block;font-size:clamp(19px,5vw,23px);line-height:1.25;white-space:nowrap}
-.stat span{display:block;font-size:13px;color:var(--muted)}
-.fn{margin-top:16px;padding:12px 16px}
-.fn ol{margin:0;padding-left:1.8em;display:grid;gap:7px;font-size:13.5px;line-height:1.6}
-.fn li .lv{margin-right:4px}
-.fn a{color:var(--acc);word-break:break-all}
-.foot{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.7}
+.oqs{margin-top:44px;border-top:1px solid var(--rule)}
+.oq{border-bottom:1px solid var(--rule)}
+.oq summary{display:grid;grid-template-columns:minmax(0,1fr) 20px;gap:16px;cursor:pointer;list-style:none;padding:13px 0;font-size:15.5px;line-height:1.7;color:var(--ink2)}
+.oq summary::-webkit-details-marker{display:none}
+.oq summary>span,.src .stat span{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}.oq summary b{color:var(--acc);margin-right:10px}
+.oq summary::after{content:"";width:13px;height:13px;margin-top:7px;justify-self:end;background:linear-gradient(var(--ink2),var(--ink2)) center/13px 1.5px no-repeat,linear-gradient(var(--ink2),var(--ink2)) center/1.5px 13px no-repeat}
+.oq[open] summary::after{background:linear-gradient(var(--ink2),var(--ink2)) center/13px 1.5px no-repeat}
+.oq summary:hover{color:var(--ink)}
+.oq q{display:block;font-family:Georgia,var(--serif);font-size:17px;line-height:1.75;padding:4px 36px 22px 20px;margin-left:0;border-left:2px solid var(--gold);margin-bottom:20px}
+.vr .oq,.cc .oq{border:0;margin-top:10px}.vr .oq summary,.cc .oq summary{padding:6px 0;font-size:14.5px;border-top:1px dotted var(--rule)}
 
-/* 新增：先搞懂背景與 17 項產品舉例 */
-.subh{margin-top:22px;font-size:16.5px;line-height:1.4}
-.bg-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
-.bgc{padding:14px 16px;display:grid;gap:8px;align-content:start}
-.bgc h3{font-size:16px;line-height:1.4}
-.bgc p{font-size:14.5px;line-height:1.65}
-.bgc ul{margin:0;padding-left:1.2em;display:grid;gap:5px;font-size:14px;line-height:1.55}
-.myth{margin-top:14px;background:var(--tw-bg);border:1px solid var(--tw);border-radius:12px;padding:12px 16px;font-size:14.5px;line-height:1.65}
-.myth h3{font-size:15.5px;color:var(--tw);margin-bottom:4px}
-.myth ul{margin:4px 0 0;padding-left:1.25em;display:grid;gap:5px}
+.tbl-wrap{margin-top:26px}
+.ctbl,.ptbl{width:100%;border-collapse:collapse;font-size:16px;line-height:1.75;border-top:2px solid var(--ink)}
+.ctbl th,.ptbl th{font-size:14px;font-weight:600;color:var(--ink3);text-align:left;padding:10px 28px 10px 0;border-bottom:1px solid var(--rule);white-space:nowrap}
+.ctbl td,.ptbl td{vertical-align:top;padding:15px 28px 15px 0;border-bottom:1px solid var(--rule);color:var(--ink2)}
+.ctbl td:first-child{color:var(--ink);width:25%}.ctbl.cw td:first-child{width:auto}
+.ctbl td:nth-child(2){color:var(--ink)}
 
-.tbl-wrap{margin-top:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
-.ctbl,.ptbl{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.55}
-.ctbl{min-width:540px}
-.ptbl{min-width:760px}
-.ctbl th,.ctbl td,.ptbl th,.ptbl td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-.ctbl thead th,.ptbl thead th{background:var(--soft);font-size:13px;font-weight:700;white-space:nowrap}
-.ctbl tbody tr:last-child td,.ptbl tbody tr:last-child td{border-bottom:none}
-.ptbl th.num,.ptbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.ptbl td.num b{font-size:14.5px}
-.ptbl tr.grp td{background:var(--soft);font-weight:700;font-size:13.5px;color:var(--ink);padding:7px 11px}
-.ptbl .code{display:block;font-size:12px;color:var(--muted);font-family:Consolas,"Cascadia Mono",monospace}
-.ptbl .subv{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
-.ptbl .hi{color:var(--tw)}
-.ptbl .ok{color:var(--ok)}
-.ptbl .bad{color:var(--bad)}
+.gloss-pop{margin-top:44px;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
+.gloss-pop>summary{display:flex;justify-content:space-between;align-items:baseline;cursor:pointer;list-style:none;padding:16px 0;font-weight:700;font-size:18px}
+.gloss-pop>summary small{font-weight:400;color:var(--ink3);font-size:15px;margin-left:12px}
+.gloss-pop>summary::-webkit-details-marker{display:none}
+.gloss-pop>summary::after{content:"展開";font-size:14.5px;color:var(--acc)}
+.gloss-pop[open]>summary::after{content:"收起"}
+.gloss-pop dl{display:grid;grid-template-columns:1fr 1fr;gap:26px 48px;padding:10px 0 32px}
+.gloss-pop dt{font-weight:700;font-size:16.5px}
+.gloss-pop dd{font-size:15.5px;line-height:1.8;color:var(--ink2);margin-top:2px}
 
-.chain{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.chain li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;box-shadow:var(--shadow)}
-.chain li .step{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;font-size:12.5px;font-weight:700;color:var(--muted)}
-.chain li .num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;flex-shrink:0}
-.chain li.now-step{border:2px solid var(--tw);background:var(--tw-bg)}
-.chain li.now-step .num{background:var(--tw)}
-.chain li b{display:block;font-size:15px;line-height:1.4;margin-bottom:4px}
-.chain li .src{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:12px;color:var(--muted)}
+.vs{margin-top:48px}
+.vr{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:48px;padding:26px 0;border-top:1px solid var(--rule)}
+.vr:first-child{border-top:2px solid var(--ink)}
+.vr .h{font-family:var(--serif);font-weight:700;font-size:21px;line-height:1.65}
+.vr .h small{display:block;font:400 14px/1.6 var(--sans);color:var(--ink3);margin-top:8px}
+.vr .o{font-size:16.5px;line-height:1.85;color:var(--ink2)}
+.vr .o small{display:block;font-size:14px;font-weight:700;color:var(--acc);line-height:1.6;margin-bottom:2px}
 
-.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
-.gloss div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.6}
-.gloss b{display:block;font-size:14.5px;margin-bottom:2px}
+.rul{margin-top:44px;border-top:2px solid var(--ink)}
+.rul .r{display:grid;grid-template-columns:minmax(0,5fr) 124px minmax(0,6fr);gap:28px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--rule)}
+.issue{font-weight:700;font-size:17px;line-height:1.6}
+.issue small{display:block;font-weight:400;font-size:14.5px;color:var(--ink3)}
+.why{font-size:16px;line-height:1.75;color:var(--ink2)}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:15.5px;font-weight:700;white-space:nowrap}
+.chip svg{width:17px;height:17px;flex:none}
+.ctbl .chip{gap:5px;margin-right:14px}.chip.ok,.chip.new{color:var(--acc)}.chip.mid{color:var(--goldtx)}.chip.bad{color:var(--bad)}.chip.out{color:var(--ink3)}
 
-.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
-.fc{padding:12px 14px;border-top:4px solid var(--c)}
-.fc h3{font-size:15px;color:var(--c);line-height:1.35}
-.fc p{font-size:13.5px;line-height:1.6;margin-top:5px}
-.fc .eq{margin-top:6px;background:var(--soft);border-radius:8px;padding:6px 9px;font-size:13px;font-weight:700}
-.f-now{--c:var(--s-old)} .f-prop{--c:var(--tw)} .f-alt{--c:var(--bad)}
+.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin-top:26px}
+.cc{border-top:1px solid var(--rule);padding:22px 0 26px}
+.cc .who{font-family:var(--serif);font-weight:700;font-size:20px;line-height:1.5}
+.cc .role{font-size:14.5px;color:var(--ink3);line-height:1.6}
+.cc .say{font-size:16.5px;line-height:1.8;margin-top:10px}
+.cc .chk{font-size:15px;line-height:1.75;color:var(--ink2);margin-top:12px}
+.cc .chk b{color:var(--acc);margin-right:8px}
+.cc .top{float:right;display:flex;gap:6px;margin:4px 0 0 12px}
+.lv{font-family:var(--sans);display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;line-height:1;border-radius:10px;height:20px;min-width:20px;padding:0 6px;white-space:nowrap;vertical-align:2px}
+.lvA{background:var(--fed);color:var(--onfed,#fff)}.lvB{background:none;box-shadow:inset 0 0 0 1.5px var(--fed);color:var(--acc)}
+.lvC{background:var(--rule);color:var(--ink2)}.lvU{box-shadow:inset 0 0 0 1.5px var(--gold);color:var(--goldtx)}
+.tl .lv,.ctbl .lv{margin-left:8px}.nb>.lv+.rj,.nb>.lv+.lv{margin-left:5px}
 
-.assume{margin-top:14px;background:var(--mid-bg);border:1px dashed var(--mid);border-radius:12px;padding:11px 15px;font-size:14px;line-height:1.65}
-.assume b{color:var(--ink)}
+ol.tl{margin-top:34px;position:relative}
+ol.tl::before{content:"";position:absolute;left:151px;top:14px;bottom:20px;width:1.5px;background:var(--rule)}
+ol.tl li{position:relative;display:grid;grid-template-columns:130px minmax(0,1fr);gap:44px;padding:13px 0}
+ol.tl li::before{content:"";position:absolute;left:146px;top:25px;width:11px;height:11px;border-radius:50%;background:var(--paper);border:2px solid var(--ink3);box-shadow:0 0 0 4px var(--paper)}
+ol.tl li.us::before{background:var(--fed);border-color:var(--fed)}ol.tl li.tw::before{background:var(--gold);border-color:var(--gold)}
+ol.tl .d{font-size:15.5px;font-weight:600;color:var(--ink2);line-height:1.85;font-variant-numeric:tabular-nums}
+ol.tl .d small{display:block;font-weight:400;font-size:13.5px;color:var(--ink3);line-height:1.5}
+ol.tl .e{font-size:16.5px;line-height:1.8}
+ol.tl li.big{padding:20px 0}
+ol.tl li.big::before{width:19px;height:19px;left:142px;top:34px;background:var(--gold);border-color:var(--gold)}
+ol.tl li.big .e{font-size:22px;font-family:var(--serif);line-height:1.6}
+ol.tl li.big .d{font-size:18px;color:var(--ink);font-weight:700}
+ol.tl li.fut::before{background:var(--paper);border:1.5px dashed var(--ink3)}
 
-.pchart{margin-top:16px;padding:14px 16px;display:grid;gap:14px}
-.pr{display:grid;grid-template-columns:168px minmax(0,1fr);gap:12px;align-items:center}
-.pr .pn{font-size:14px;font-weight:700;line-height:1.4}
-.pr .pn small{display:block;font-weight:400;color:var(--muted);font-size:12px}
-.pr .bars{display:grid;gap:5px}
-.pr .br{display:grid;grid-template-columns:56px minmax(0,1fr) 48px;gap:8px;align-items:center;font-size:12.5px}
-.pr .br .lb{color:var(--muted);text-align:right;white-space:nowrap}
-.pr .br .tr{height:16px;background:var(--soft);border-radius:5px;overflow:hidden;position:relative}
-.pr .br .tr i{display:block;height:100%;border-radius:5px}
-.pr .br .tr i.c-now{background:var(--s-old)}
-.pr .br .tr i.c-prop{background:var(--s-new)}
-.pr .br .tr i.c-alt{background:var(--bad)}
-.pr .br .tr i.c-zero{background:var(--ok);min-width:4px}
-.pr .br .val{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-.scroll-hint{font-size:12.5px;color:var(--muted);margin-top:12px}
+.nx{margin-top:48px;border-top:2px solid var(--ink)}
+.nr{display:grid;grid-template-columns:232px minmax(0,1fr);gap:32px;padding:24px 0;border-bottom:1px solid var(--rule)}
+.nr .d{font-family:var(--serif);font-weight:700;font-size:22px;line-height:1.5}
+.nr .d.u{color:var(--ink3)}
+.nr .t{font-size:17px;line-height:1.85;color:var(--ink2)}
+.nr .t b:first-child{color:var(--ink)}
+.nr .turn{display:block;margin-top:8px;padding-left:22px;position:relative;color:var(--ink);font-size:16px}
+.nr .turn::before{content:"";position:absolute;left:0;top:.62em;width:11px;height:11px;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold)}
+.miss{margin-top:72px}
+.miss h3{font-size:22px}
+.miss ul{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin-top:14px}
+.miss li{font-size:16px;line-height:1.75;color:var(--ink2);padding:12px 0 12px 26px;border-top:1px solid var(--rule);position:relative}
+.miss li::before{content:"";position:absolute;left:0;top:22px;width:11px;height:11px;border:1.5px solid var(--ink3);border-radius:50%}
+.related{margin-top:72px}
+.related h3{font-size:22px}
+.related h3 small{display:block;font-weight:400;font-size:15px;color:var(--ink3)}
+.related ol{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin-top:14px}
+.related li{border-top:1px solid var(--rule);padding:16px 0 18px}
+.related .rq{display:block;font-family:var(--serif);font-weight:700;font-size:18px;line-height:1.6}
+.related .rw{display:block;font-size:15px;line-height:1.7;color:var(--ink2);margin-top:4px}
 
-@media (max-width:900px){
-  .ladder{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}
-  .g3,.cnt,.bg-cards,.chain,.f3{grid-template-columns:minmax(0,1fr)}
-  .cl,.gloss{grid-template-columns:minmax(0,1fr)}
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* ---------- 來源（深色底收尾） ---------- */
+section.src{background:var(--hero);color:var(--heroink);padding:96px 0 72px;--acc:var(--bright);--ink2:var(--heromut);--ink3:var(--heromut);--rule:var(--heroline);--ink:var(--heroink);--goldtx:var(--bright)}
+.src h2.sec .k{color:var(--bright)}.src h2.sec .c{font-size:30px}
+.src .trial{font-size:17px;line-height:1.9;margin-top:20px;color:var(--heromut)}
+.src .trial b{color:var(--heroink)}
+.src .dots{margin-top:36px;max-width:884px}
+.sdA{fill:var(--heroink)}.sdC{fill:none;stroke:var(--heromut);stroke-width:1.5}.sdU{fill:var(--srcu,var(--bright))}.sdB{fill:var(--hero2);stroke:var(--heroink);stroke-width:2.5}
+.sdt{font-size:12px!important;font-weight:700;pointer-events:none}.sdtA{fill:var(--hero)!important}.sdtU{fill:var(--srcut,var(--hero))!important}.sdtC,.sdtB{fill:var(--heroink)!important}
+.srck{margin-top:22px;color:var(--heromut)}.srck i{width:14px;height:14px;border-radius:50%}.srck .kA{background:var(--heroink)}.srck .kU{background:var(--srcu,var(--bright))}.srck .kC{box-shadow:inset 0 0 0 1.5px var(--heromut)}.srck .kB{background:var(--hero2);box-shadow:inset 0 0 0 2.5px var(--heroink)}.src .srcn{font-size:14px;margin-top:6px;color:var(--heromut)}
+.src .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 40px;margin-top:30px}.g>.stats{grid-column:text/end}
+.src .stat b{font-size:26px;line-height:1.4}.src .stat span{display:block;text-wrap:balance;font-size:15px;line-height:1.7;color:var(--heromut)}
+.src .fn{margin-top:44px}
+.g>.fn{grid-column:rail/end}
+.src .fn ol{columns:3;column-gap:52px;counter-reset:n}
+.src .fn li{break-inside:avoid;counter-increment:n;position:relative;padding:12px 0 14px 34px;border-top:1px solid var(--heroline);font-size:14px;line-height:1.75;color:var(--heromut);overflow-wrap:anywhere}
+.src .fn li::before{content:counter(n);position:absolute;left:0;top:12px;font-weight:700;color:var(--heroink)}
+.src .fn li a{color:var(--heroink);text-underline-offset:3px;text-decoration-color:var(--heroline)}
+.src .fn li .lv{margin-right:8px}.src .lvA{background:var(--heroink);color:var(--hero)}.src .lvB{box-shadow:inset 0 0 0 2px var(--heroink);color:var(--heroink)}.src .lvC{background:none;box-shadow:inset 0 0 0 1.5px var(--heromut);color:var(--heroink)}.src .lvU{background:var(--srcu,var(--bright));color:var(--srcut,var(--hero));box-shadow:none}
+.src .fn li:target{background:var(--hero2)}
+.src .foot{margin-top:40px;font-size:14px;line-height:1.85;color:var(--heromut)}
+
+/* ---------- 浮動提示 ---------- */
+#tip{position:fixed;z-index:50;pointer-events:none;background:var(--tip);color:var(--tipink);border-radius:4px;padding:9px 13px;font-size:14px;line-height:1.6;max-width:330px;opacity:0;transition:opacity .12s;box-shadow:0 6px 24px rgba(0,0,0,.22)}
+#tip.on{opacity:1}
+#tip b{display:block;font-size:15.5px}
+#tip.src{font-size:13.5px}
+
+/* ---------- 舊文章的 CSS 長條圖：沿用原本的標記，只換樣子 ---------- */
+.band .rowlab{font-size:15px;line-height:1.6;color:var(--ink2)}.band .track+.rowlab{margin-top:22px}.band .rowlab+.track{margin-top:7px}
+.track{position:relative;display:flex;gap:2px;height:40px;margin-top:12px}
+/* 顏色一律跟圖例同一個變數；沒有名字的段落是「剩下的部分」，用最淺的底 */
+.seg{height:100%;background:var(--rule2);box-shadow:inset 0 0 0 1px var(--rule)}.seg[class*=" "]{box-shadow:none}.seg.no{background:var(--b-oth)}.seg.ok{background:var(--ok)}.seg.ask{background:var(--b-add)}.seg.num{background:var(--b-net)}.seg.mid,.seg.hot{background:var(--gold)}.seg.bad{background:var(--bad)}
+.ticks{position:relative;height:26px;font-size:14px;color:var(--ink3)}.ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}.ticks span:first-child{transform:none}.ticks span:last-child{transform:translateX(-100%)}
+.keyl,.rkey{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14.5px;color:var(--ink2);margin-top:14px}
+.keyl span,.rkey span{display:inline-flex;align-items:center;gap:8px}.keyl i,.rkey i{width:13px;height:13px;border-radius:2px}
+.rr{display:grid;grid-template-columns:132px minmax(0,1fr) 150px;gap:16px;align-items:center;padding:7px 0}
+.rr .nm{font-size:16px;text-align:right}.rr.tw .nm{font-weight:700}
+.rr .tr{position:relative;height:22px}.rr .tr i{position:absolute;inset:0 auto 0 0;border-radius:0 4px 4px 0;background:var(--fed)}
+.rr .tr i.oth{background:var(--b-oth)}.rr .tr i.add{background:var(--b-add)}.rr.tw .tr i{background:var(--gold)}.card:has(.rkey) .rr.tw .tr i{background:var(--b-net);outline:2px solid var(--gold);outline-offset:2px}.card:has(.rkey) .rr.tw .tr i.add{background:var(--b-add)}.card:has(.rkey) .rr.tw .tr i.oth{background:var(--b-oth)}.rr .tr .thr{position:absolute;top:-7px;bottom:-7px;width:0;border-left:1.5px dashed var(--goldtx)}
+.rr .v b{font-size:17px}.rr .v small{display:block;text-wrap:balance;font-size:13.5px;color:var(--ink3);line-height:1.4}
+.sr{display:grid;grid-template-columns:210px minmax(0,1fr) 70px;gap:18px;align-items:center;padding:8px 0}
+.sr .nm{font-size:16px;font-weight:700;line-height:1.5}.sr .nm small{display:block;font-weight:400;font-size:14px;color:var(--ink3)}
+.sr .bar{display:flex;gap:2px;height:24px}.sr .bar i{display:flex;align-items:center;padding-left:8px;font-size:14px;font-weight:700;color:#fff;white-space:nowrap;min-width:0}
+.sr .bar i:last-child{border-radius:0 4px 4px 0}.bar .mfn{background:var(--s-mfn)}.bar .old{background:var(--s-old)}.sr .bar .old{color:var(--onfed,#fff)}.bar .new{background:var(--s-new)}.sr .bar .sv-low{background:var(--rule);color:var(--ink)}.sr .bar i{overflow:hidden}
+.sr .tot{font-size:21px;font-weight:700;white-space:nowrap}
+.pr{display:grid;grid-template-columns:200px minmax(0,1fr);gap:22px;align-items:center;padding:12px 0}
+.pr .pn{font-size:18px;font-weight:700;line-height:1.5}.pr .pn.in{padding-left:18px}.pr .pn small{display:block;font-weight:400;font-size:14px;color:var(--ink3)}
+.pr .br{display:grid;grid-template-columns:70px minmax(0,1fr) 62px;gap:12px;align-items:center;padding:3px 0;font-size:14.5px}
+.pr .br .lb{font-size:14px;color:var(--ink3);text-align:right;fill:none}.pr .br .tr{height:18px}.pr .br .tr i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--ctx)}.pr .br .tr i.c-now{background:var(--s-old)}.pr .br .tr i.c-prop{background:var(--s-new)}.pr .br .tr i.c-alt{background:var(--bad)}.pr .br .tr i.c-zero{background:var(--fed);min-width:4px}.pr .br .val{font-weight:700}
+.ms .bars{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:20px;height:180px;align-items:end;border-bottom:1px solid var(--ink3)}
+.ms .bars>div{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.ms .bars b{font-size:19px}.ms .bars i{display:block;width:56px;background:var(--gold);border-radius:4px 4px 0 0}
+.ms .lab{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:20px;text-align:center;font-size:14.5px;margin-top:10px;line-height:1.5}.ms .lab small{display:block;color:var(--ink3);font-size:13.5px}
+.ms .ruler{display:flex;margin-top:14px;font-size:14px;color:var(--ink2)}.ms .ruler span{border-top:2px solid var(--rule);padding:6px 8px 0;text-align:center;text-wrap:balance}.ms .ruler .s{display:flex;justify-content:center;min-width:0;padding-left:0;padding-right:0;white-space:nowrap}.ms .ruler .wait{border-color:var(--gold);color:var(--goldtx);font-weight:700}
+
+.band .ticks .low{top:17px}.band .ticks:has(.low){height:44px}.ms .ruler .none-listed{border-color:var(--ctx);color:var(--ink3)}
+.units{display:grid;gap:20px}
+.urow{display:grid;grid-template-columns:190px minmax(0,1fr);gap:24px;align-items:start}
+.urow .nm{font-size:16px;font-weight:700;line-height:1.5}.urow .nm small{display:block;font-weight:400;font-size:14px;color:var(--ink3)}
+.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:3px;max-width:722px}
+.cells i{aspect-ratio:1;border-radius:2px;background:var(--fed)}.cells.plan i{background:var(--under)}.cells.real i{background:var(--ctx)}.cells.focus i{background:var(--gold)}
+.cells i.half{background:linear-gradient(90deg,var(--fed) 50%,var(--rule2) 50%)}.cells.plan i.half{background:linear-gradient(90deg,var(--under) 50%,var(--rule2) 50%)}.cells.real i.half{background:linear-gradient(90deg,var(--ctx) 50%,var(--rule2) 50%)}.cells.focus i.half{background:linear-gradient(90deg,var(--gold) 50%,var(--rule2) 50%)}
+
+/* 一步一步的流程、三欄說明、三個小數字、補充說明 */
+.chain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:40px}
+.chain li{position:relative;border-top:2px solid var(--fed);padding-top:16px;font-size:16px;line-height:1.75;color:var(--ink2)}
+.chain li::after{content:"";position:absolute;right:-25px;top:-6px;width:9px;height:9px;border-top:2px solid var(--fed);border-right:2px solid var(--fed);transform:rotate(45deg)}
+.chain li:last-child::after,.chain li:nth-child(3n)::after{display:none}
+.chain:has(>li:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr));gap:30px}.chain:has(>li:nth-child(4):last-child) li:nth-child(3)::after{display:block}.chain:has(>li:nth-child(4):last-child) li::after{right:-20px}
+.chain .step{display:flex;flex-direction:row-reverse;justify-content:flex-end;align-items:baseline;gap:10px;font-size:14.5px;color:var(--ink3)}
+.chain .num{font:900 28px/1 var(--serif);color:var(--fed)}
+.chain li b{display:block;font-size:18px;line-height:1.55;color:var(--ink);margin:8px 0 4px}
+.chain li.now-step{border-color:var(--gold)}.chain li.now-step .num,.chain li.now-step .step{color:var(--goldtx);font-weight:700}
+.srcs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13.5px;line-height:1.6;color:var(--ink3);margin-top:10px}.srcs sup{top:0;line-height:1}
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:48px}
+.fc{border-top:3px solid var(--c,var(--fed));padding-top:16px}.f-now{--c:var(--fed)}.g-mid{--c:var(--gold)}.g-out,.gout{--c:var(--ctx)}
+.fc h3{font-size:19px;line-height:1.6}.fc p{font-size:16px;line-height:1.8;color:var(--ink2);margin-top:10px}.fc p b{color:var(--ink)}
+.fc .eq{margin-top:16px;border-top:1px solid var(--rule);padding-top:10px;font-size:15px;font-weight:700}
+.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:32px}
+.cnt>div{border-top:1px solid var(--rule);padding-top:14px}.cnt>div>b{display:block;font-size:36px;line-height:1.2;letter-spacing:-.01em}.cnt>div>span{display:block;font-size:15px;line-height:1.7;color:var(--ink2);margin-top:6px}
+.assume{margin-top:32px;border-left:3px solid var(--gold);padding-left:22px;font-size:16px;line-height:1.85;color:var(--ink2)}.assume b{color:var(--ink)}
+.xlst,.pts{margin-top:20px;display:grid;gap:12px}.xlst li,.pts li{position:relative;padding-left:22px;font-size:16.5px;line-height:1.85;color:var(--ink2)}.xlst li::before,.pts li::before{content:"";position:absolute;left:2px;top:.82em;width:7px;height:7px;border-radius:50%;background:var(--fed)}.xlst b,.pts b{color:var(--ink)}
+.para,.txt{margin-top:24px}.tsub{display:block;font-size:14px;color:var(--ink3);line-height:1.6}
+.scroll-hint{display:none}
+.ptbl th.num,.ptbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.ptbl td:first-child{color:var(--ink);font-weight:700}
+.ptbl .code,.ptbl .subv{display:block;font-size:14px;color:var(--ink3);font-weight:400}.ptbl .hi{color:var(--goldtx)}.ptbl .grp td{font-weight:700;color:var(--ink);padding-top:26px}
+
+/* ---------- 窄螢幕 ---------- */
+@media (max-width:1180px){
+  .g{grid-template-columns:[rail text] minmax(0,1fr) [side end]}
+  .g>.w,.g>.full,.g>.lab{grid-column:text}
+  .g>p,.g>.take,.g>h2,.g>h3,.g>.oqs,.g>.gloss-pop{max-width:720px}
+  .rail{display:none}
+  .g>.fn{grid-column:text}.src .fn ol{columns:2}
+  .hero-in{grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:36px}
+  .concl .w{margin-top:20px}
 }
-@media (max-width:640px){
-  .ladder{grid-template-columns:minmax(0,1fr);row-gap:14px}
-  .ladder li.now{margin-top:6px}
-  .rr{grid-template-columns:64px minmax(0,1fr) 96px;gap:8px}
-  .rr .nm{font-size:13.5px}
-  .rr .v{font-size:13px}
-  .sr{grid-template-columns:minmax(0,1fr) 52px;row-gap:4px}
-  .sr .nm{grid-column:1 / -1}
-  .pr{grid-template-columns:minmax(0,1fr);gap:6px}
-  .pr .br{grid-template-columns:50px minmax(0,1fr) 46px;gap:6px}
-  .tl::before{left:7px}
-  .tl li{grid-template-columns:minmax(0,1fr);gap:2px;padding:6px 0 6px 28px}
-  .tl li::before{left:2px}
-  .tl li.big::before{left:0}
-  .tl .d{text-align:left}
-  .vr{grid-template-columns:minmax(0,1fr)}
-  .nr{grid-template-columns:minmax(0,1fr);gap:2px}
+@media (min-width:721px){.ctbl td.ponly{display:none}}
+@media (max-width:940px){
+  .hero-in{grid-template-columns:minmax(0,1fr);padding:28px 24px 44px}
+  .hero-v{max-width:600px}
+  .g3,.f3,.chain,.chain:has(>li:nth-child(4):last-child){grid-template-columns:1fr;gap:44px}
+  .chain li:nth-child(3n):not(:last-child)::after{display:block}.src .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .chain li::after,.chain:has(>li:nth-child(4):last-child) li::after{right:auto;left:8px;top:auto;bottom:-29px;transform:rotate(135deg)}
+  .cnt{gap:24px}
+  .cl,.gloss-pop dl,.miss ul,.related ol{grid-template-columns:1fr}
+  .src .fn ol{columns:1}
+  .g>.fn{grid-column:text}
 }
-/* ===== 共用追加樣式（301 那篇沒有、之後每篇都用）。init_template.py 會把這個檔併進 template\head.html ===== */
-
-/* 長引文自己一行 */
-.qline{display:block;margin-top:6px;font-family:Consolas,"Cascadia Mono",monospace;font-size:12.5px;line-height:1.6;color:var(--muted);quotes:"\201c" "\201d"}
-
-/* --- v2 結構：首屏四問、跳轉按鈕、收合的來源等級／名詞速查／原文 --- */
-.four{margin-top:14px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
-.four h2{font-size:17px}
-.four dl{margin:8px 0 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 12px}
-.four dt{font-size:13.5px;font-weight:800;color:var(--acc);padding-top:1px}
-.four dd{margin:0;font-size:15.5px;line-height:1.65}
-.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.jump a{flex:1 1 220px;display:block;text-decoration:none;font-size:14.5px;font-weight:700;color:var(--acc);background:var(--acc-bg);border:1px solid var(--acc);border-radius:10px;padding:9px 12px}
-.legend-pop,.gloss-pop{margin-top:12px;font-size:13.5px}
-.legend-pop summary,.gloss-pop summary{cursor:pointer;color:var(--acc);font-weight:700}
-.legend-pop>div,.legend-pop>ul,.gloss-pop>dl{margin:8px 0 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
-.legend-pop>div,.legend-pop>ul{display:grid;gap:6px;list-style:none}
-.gloss-pop dl{display:grid;gap:6px}
-.gloss-pop dt{font-weight:700}
-.gloss-pop dd{margin:0 0 4px;color:var(--muted)}
-.oq{margin:6px 0 2px;font-size:13px}
-.oq summary{cursor:pointer;color:var(--muted);font-weight:600}
-.oq q{display:block;margin-top:6px;padding:8px 12px;background:var(--soft);border-left:3px solid var(--acc);border-radius:6px;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.6;color:var(--ink);quotes:"\201c" "\201d"}
-
-/* --- v3 圖像元件（2026-12-01）。顏色語意固定：綠＝准或已確認、黃＝附條件或延後、紅＝駁回或沒准、灰＝不在權限或媒體說法、藍＝中性數字 --- */
-
-/* 1 首屏：三個大數字＋進度條 */
-.hero3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
-.hero3 div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow)}
-.hero3 b{display:block;font-size:clamp(19px,5.6vw,28px);line-height:1.2}
-.hero3 span{display:block;font-size:12.5px;color:var(--muted);line-height:1.45}
-.hero3 .ok b{color:var(--ok)} .hero3 .mid b{color:var(--mid)} .hero3 .bad b{color:var(--bad)} .hero3 .num b{color:var(--acc)}
-.steps{display:flex;gap:4px;margin:10px 0 0;padding:0;list-style:none}
-.steps li{flex:1 1 0;min-width:0;font-size:11.5px;line-height:1.35;text-align:center;padding:6px 3px;border-radius:8px;background:var(--soft);color:var(--muted)}
-.steps li b{display:block;font-size:12.5px}
-.steps li.done{background:var(--ok-bg);color:var(--ok)}
-.steps li.now{background:var(--tw);color:var(--card)}
-
-/* 2 範圍帶：把一段範圍（高度、金額、稅率區間）照比例切成幾段 */
-.band{margin-top:14px;padding:16px 16px 14px}
-.band .rowlab{font-size:13px;font-weight:700;margin:10px 0 4px}
-.band .rowlab:first-child{margin-top:0}
-.band .track{position:relative;display:flex;height:30px;border-radius:7px;overflow:hidden;background:var(--soft)}
-.band .seg{height:100%}
-.seg.ok{background:var(--ok)} .seg.mid{background:var(--mid)} .seg.bad{background:var(--bad)} .seg.ask{background:var(--b-add)} .seg.num{background:var(--b-net)}
-.seg.no{background:repeating-linear-gradient(45deg,var(--b-oth) 0 6px,transparent 6px 12px)}
-.band .ticks{position:relative;height:34px;font-size:11.5px;color:var(--muted)}
-.band .ticks span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
-.band .ticks span.low{top:17px}
-.band .ticks span:first-child{transform:none}
-.band .ticks span:last-child{transform:translateX(-100%)}
-.keyl{display:grid;gap:5px;margin-top:10px;font-size:13.5px}
-.keyl span{display:flex;gap:8px;align-items:baseline}
-.keyl i{flex:0 0 14px;height:12px;border-radius:3px;display:inline-block;transform:translateY(1px)}
-
-/* 3 單位圖：一格代表固定數量，量級差很多時用（橫條會細到看不見） */
-.units{margin-top:14px;padding:14px 16px;display:grid;gap:12px}
-.urow{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:start}
-.urow .nm{font-size:13.5px;font-weight:700;line-height:1.4}
-.urow .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
-.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:2px;max-width:560px}
-.cells i{aspect-ratio:1;border-radius:2px;background:var(--b-net)}
-.cells.plan i{background:var(--b-add)}
-.cells.real i{background:var(--b-oth)}
-.cells i.half{background:linear-gradient(90deg,var(--b-net) 50%,var(--soft) 50%)}
-.cells.plan i.half{background:linear-gradient(90deg,var(--b-add) 50%,var(--soft) 50%)}
-.cells.real i.half{background:linear-gradient(90deg,var(--b-oth) 50%,var(--soft) 50%)}
-
-/* 4 階梯圖＋時間尺：幾個期限各要做到多少、彼此隔多久 */
-.ms{margin-top:14px;padding:16px}
-.ms .bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;align-items:end;height:150px;border-bottom:2px solid var(--line)}
-.ms .bars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
-.ms .bars b{font-size:14px;margin-bottom:3px}
-.ms .bars i{display:block;background:var(--b-net);border-radius:6px 6px 0 0;min-height:4px}
-.ms .lab{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;text-align:center;font-size:12.5px;margin-top:6px}
-.ms .lab small{display:block;color:var(--muted);font-size:11.5px}
-.ruler{display:flex;margin-top:14px;font-size:11.5px;color:var(--muted);text-align:center}
-.ruler span{border-top:4px solid var(--b-add);padding-top:4px;min-width:0}
-.ruler span.wait{border-top-color:var(--mid)}
-
-/* 5 裁決列：一列一個爭點，中間的色塊是結果 */
-.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;white-space:nowrap}
-.chip.ok{background:var(--ok-bg);color:var(--ok)} .chip.mid{background:var(--mid-bg);color:var(--mid)}
-.chip.bad{background:var(--bad-bg);color:var(--bad)} .chip.out{background:var(--soft);color:var(--muted)}
-.rul{display:grid;gap:8px;margin-top:14px}
-.rul .r{display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(0,1.6fr);gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
-.rul .r .chip{justify-self:start}
-.rul .issue{font-size:14.5px;font-weight:700;line-height:1.4}
-.rul .issue small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
-.rul .why{font-size:13.5px;line-height:1.5;color:var(--muted)}
-
-/* 6 來源強度條：這篇有多少靠官方原文 */
-.srcbar{margin-top:14px;padding:14px 16px}
-.srcbar .track{display:flex;height:26px;border-radius:7px;overflow:hidden}
-.srcbar .track i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:var(--card);min-width:0;white-space:nowrap;overflow:hidden}
-.srcbar .track i.a{background:var(--ok)} .srcbar .track i.b{background:var(--acc)} .srcbar .track i.u{background:var(--tw)} .srcbar .track i.c{background:var(--mid)}
-
-@media (max-width:640px){
-  .four dl{grid-template-columns:minmax(0,1fr);gap:2px}
-  .four dd{margin-bottom:8px}
-  .hero3{grid-template-columns:minmax(0,1fr)}
-  .hero3 div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center}
-  .hero3 b{font-size:20px;line-height:1.25}
-  .steps li{font-size:10.5px}
-  .steps li b{font-size:11.5px}
-  .urow{grid-template-columns:minmax(0,1fr);gap:4px}
-  .rul .r{grid-template-columns:minmax(0,1fr);gap:4px}
+@media (max-width:720px){
+  body{font-size:17px;line-height:1.88}
+  .g,.hero-in,.site,.prog{padding-left:20px;padding-right:20px}
+  .site{gap:20px;overflow:hidden;padding-top:16px;padding-bottom:12px}
+  .site nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:18px}
+  .site nav::after{content:"";flex:0 0 12px}
+  .hero-in{padding-top:20px}
+  .h1a{font-size:38px}.h1a.xlong{font-size:30px}.h1b{font-size:19px;margin-top:18px}
+  .kn{margin-top:-8px;padding-bottom:34px}
+  .asof{margin-top:20px}
+  .map-w{display:none}.map-n{display:block}
+  .mlg{grid-template-columns:repeat(4,auto);gap:8px}.mlg li{grid-template-columns:11px auto;column-gap:6px}.mlg i{width:11px;height:11px}.mlg b{font-size:16px}.mlg span{font-size:12.5px;white-space:nowrap}
+  .prog{grid-auto-flow:row;grid-auto-columns:auto;padding-top:20px;padding-bottom:22px}
+  .prog li{padding:0 0 16px 30px;display:flex;gap:12px;align-items:baseline}
+  .prog li b{font-size:16px;min-width:5.2em}
+  .prog li::before{top:7px}.prog li.now::before{left:-4px;top:4px}
+  .prog li::after,.prog li.next::after{left:5px;right:auto;top:18px;bottom:-7px;width:1px;height:auto}
+  .prog li.now::after{left:5px;top:24px;border-top:0;border-left:1px dashed var(--heromut);height:auto}
+  .prog li:last-child{padding-bottom:0}
+  .keys{grid-template-columns:1fr;padding:36px 0 34px}
+  .keys>div{padding:20px 0;border-left:0;border-top:1px solid var(--rule)}
+  .keys>div:first-child{border-top:0;padding-top:0}
+  .keys b{font-size:40px}.keys>div>span{margin-top:8px;font-size:15.5px}
+  .qa{grid-template-columns:1fr;gap:24px}
+  .know>div{grid-template-columns:1fr;gap:2px;padding:16px 0}
+  section{padding:72px 0 76px}
+  h2.sec .c{font-size:26px}
+  .take{font-size:18px;margin-top:20px}
+  .fig{margin-top:60px}.ft{font-size:21px}.fs{font-size:15px}
+  .plot-w{display:none}.plot-n{display:block}
+  h3.subh{font-size:21px;margin-top:60px}
+  .ctbl,.ctbl tbody,.ctbl tr,.ctbl td{display:block;width:auto}
+  .ctbl thead{display:none}
+  .ctbl tr{padding:16px 0;border-bottom:1px solid var(--rule)}
+  .ctbl td,.ctbl td:first-child{border:0;padding:0;width:auto}
+  .ctbl td:first-child{font-size:17.5px;margin-bottom:8px}
+  .ctbl td[data-l]{display:grid;grid-template-columns:102px minmax(0,1fr);gap:10px;padding:5px 0}
+  .ctbl td.ponly{color:var(--ink3)}
+  .ctbl td[data-l]::before{content:attr(data-l);color:var(--ink3);font-size:14px;line-height:1.5;padding-top:.3em;white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere}
+  .vr{grid-template-columns:1fr;gap:12px;padding:22px 0}.vr .h{font-size:20px}
+  .rul .r{grid-template-columns:minmax(0,1fr) auto;gap:4px 14px}.rul .why{grid-column:1/-1}
+  .nr{grid-template-columns:1fr;gap:6px}.nr .d{font-size:20px}
+  ol.tl::before{left:5px}ol.tl li{grid-template-columns:1fr;gap:0;padding:12px 0 12px 30px}
+  ol.tl li.big{padding:16px 0 18px 30px}
+  ol.tl li::before{left:0;top:21px}ol.tl li.big::before{left:-4px;top:24px}
+  ol.tl li.big .e{font-size:20px}
+  ol.tl .d small{display:inline;margin-left:8px}
+  .oq q{padding-right:8px;font-size:16px}
+  .src .dots,.src .srcn{display:none}.src .stat span{font-size:14px}
+  .urow{grid-template-columns:1fr;gap:8px}.cnt{grid-template-columns:1fr}.tbl-wrap:has(.ptbl){overflow-x:auto}.ptbl{min-width:620px}.ptbl.fit{min-width:0;font-size:15px}.ptbl.fit th{white-space:normal;font-size:13.5px}.ptbl.fit th,.ptbl.fit td{padding-right:12px}.scroll-hint{display:block;font-size:14px;color:var(--ink3);margin-top:20px}
+  .rr{grid-template-columns:88px minmax(0,1fr) 104px;gap:10px}.rr .nm{font-size:14.5px}.rr .v b{font-size:15px}
+  .sr{grid-template-columns:minmax(0,1fr) auto;row-gap:6px;padding:10px 0}.sr .tot{grid-area:1/2;align-self:end;font-size:19px}.sr .bar{grid-area:2/1/3/-1;height:26px}.sr .bar i{padding-left:6px;font-size:13px}
+  .pr{grid-template-columns:1fr;gap:4px}
+  .ms .lab{font-size:12px;gap:4px;letter-spacing:-.01em}.ms .lab small{font-size:12px}.ms .lab:has(>:nth-child(6)){gap:2px;font-size:11.5px;letter-spacing:-.03em}.ms .bars{gap:4px}.ms .ruler{font-size:13px}.ms .ruler span{padding-left:3px;padding-right:3px}.ms .bars b{font-size:15px}.ms .bars i{width:38px}
 }
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#tip{transition:none}}
+@media print{.rail,#tip,.site nav{display:none}}
 
-/* 相關議題（2026-12-06）：文末延伸問題，像 Perplexity；related.md 由 assemble_page.py 放進第 6 節最後 */
-.related{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 4px;box-shadow:var(--shadow)}
-.related h3{font-size:15.5px;margin:0}
-.related h3 small{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:2px}
-.related ol{list-style:none;margin:8px 0 0;padding:0}
-.related li{position:relative;border-top:1px solid var(--line);padding:9px 56px 9px 0}
-.related li::after{content:"\5F85\89E3\6790";position:absolute;right:0;top:11px;font-size:11.5px;line-height:1.4;padding:1px 6px;border-radius:8px;background:var(--soft);color:var(--muted)}
-.related li.done::after{content:"\2192";background:none;font-size:16px;top:8px;font-weight:700;color:var(--tw)}
-.related .rq{display:block;font-weight:600;line-height:1.5}
-.related .rw{display:block;font-size:13px;line-height:1.5;color:var(--muted);margin-top:2px}
-.related li.done a{display:block;color:inherit;text-decoration:none}
-.related li.done .rq{color:var(--tw)}
-/* 本篇追加 */
-/* 三版對照表的「新增」標籤：藍＝中性 */
-.chip.new{background:var(--acc-bg);color:var(--acc)}
-/* 時間尺：名單是空的那一段，用灰色 */
-.ruler span.none-listed{border-top-color:var(--b-oth)}
-.backlink{margin:0 0 8px;font-size:14px}.backlink a{color:var(--acc);text-decoration:none}.backlink a:hover{text-decoration:underline}
-</style>
+/* 對比補正（2026-12-20）：深色版主色偏亮，上面的字用深色 */
+:root[data-mode="dark"] .lvA{color:var(--paper)}:root[data-mode="dark"] .src .lvA{color:var(--hero)}
+:root[data-mode="dark"] .sr .bar i{color:var(--paper)}:root[data-mode="dark"] .sr .bar .sv-low{color:var(--ink)}
+</style><style>:root{--hero:#7a1f2f;--hero2:#8a2a3b;--heroink:#fff3ec;--heromut:#eebfba;--heroline:#a14a58;--bright:#ffd27a;--acc:#a3324a;--fed:#a3324a;--fedsoft:#f5dde0;--gold:#bd7d08;--goldtx:#8a5a00;--over:#a3324a;--under:#dba0aa;--t5:#dba0aa;--t10:#a3324a;--t15:#bd7d08;--tintA:#fbf4f3;--tintB:#fbf5e6}</style>
 </head>
-<body>
-<div class="wrap">
-
-<header>
-  <p class="backlink"><a href="../../category.html?cat=news-analysis">← 新聞解析</a></p>
-  <p class="kicker">新聞解析｜資料截至 2026-12-19 18:07（台灣時間）</p>
-  <h1>美國拉高「大到不能倒」門檻：保險、基金公司更難被聯準會嚴管，但現在名單是空的</h1>
-
-  <div class="hero3" role="img" aria-label="三個重點：新指引 2027-01-14 生效；現在被指定或審查中的非銀行公司 0 家；點名前一般有 180 天補救期，可延一次，最多 60 天">
-    <div class="mid"><b>2027-01-14</b><span>新指引生效日<br>在那之前仍用 2023 年版</span></div>
-    <div class="num"><b>0 家</b><span>現在被指定或審查中的公司<br>（官方 2026 年報）</span></div>
-    <div class="mid"><b>180 天</b><span>點名前的補救期<br>可延一次，最多 60 天</span></div>
-  </div>
-  <ol class="steps" aria-label="進度：2025-07-14 公會聯名信、2026-03-25 通過提案、2026-05-14 意見截止、2026-12-10 最終版通過、2026-12-15 刊登公報（現在）、2027-01-14 生效（還沒到）">
-    <li class="done"><b>公會聯名</b>2025-07</li>
-    <li class="done"><b>通過提案</b>03-25</li>
-    <li class="done"><b>意見截止</b>05-14</li>
-    <li class="done"><b>最終通過</b>12-10</li>
-    <li class="now"><b>刊登公報</b>12-15</li>
-    <li><b>生效</b>2027-01</li>
-  </ol>
-
-  <div class="four">
-    <h2>先看結論</h2>
-    <dl>
-      <dt>之前已經知道的</dt>
-      <dd>美國金融穩定監督委員會（FSOC，財政部長主持、各金融監理機關首長組成）可以「指定」一家非銀行公司交給聯準會嚴管，媒體常叫列為「大到不能倒」。2023 年版規則拿掉了指定前的三道關卡；2026-03-25 FSOC 提案要放回去。<sup><a href="#fn5">5</a><a href="#fn8">8</a></sup></dd>
-      <dt>這次新增的</dt>
-      <dd>12/10 一致通過最終版，<b>2027-01-14 生效</b>。適用所有非銀行金融公司，包括保險（美國業界總資產約 13.1 兆美元）、共同基金（24.4 兆美元）等。以後要先看整個市場的某種產品或做法有沒有風險，交給現有監理機關處理；處理不了，才點名單一公司。<b>現在沒有任何公司被指定或在審查</b>，所以改的是門檻，不是放掉哪幾家。<sup><a href="#fn1">1</a><a href="#fn3">3</a><a href="#fn6">6</a></sup></dd>
-      <dt>還沒定的</dt>
-      <dd>門檻變高之後，真的出事時會不會太慢出手。FSOC 自己承認可能拖慢；但法律給的指定權和緊急行動權都還在。<sup><a href="#fn1">1</a></sup></dd>
-      <dt>下一個驗證點</dt>
-      <dd>2027-01-14 是否照期生效；之後看 12/10 的會議紀錄，以及 2027 年報是否仍寫「沒有公司被指定」。<sup><a href="#fn1">1</a><a href="#fn16">16</a></sup></dd>
-    </dl>
-  </div>
-
-  <nav class="jump">
-    <a href="#s1">看原文改了什麼：回來的、新增的、沒回來的 ↓</a>
-    <a href="#s2">「更難被列為大到不能倒」成立嗎 ↓</a>
-    <a href="#s3">看規模，和以前那 4 家後來怎麼了 ↓</a>
-  </nav>
-  <nav class="toc">
-    <a href="#s1">原文寫了什麼</a><a href="#s2">標題與原文差在哪</a><a href="#s3">規模與時間線</a><a href="#s4">各方說法</a><a href="#s5">對台灣的影響</a><a href="#s6">接下來看什麼</a><a href="#sources">來源與核對</a>
-  </nav>
-  <details class="legend-pop"><summary>ⓘ 來源等級說明</summary>
-    <ul>
-      <li><span class="lv lvA">A</span> 當事機關原文：法條、聯邦公報、新聞稿、會議紀錄、法院意見</li>
-      <li><span class="lv lvB">B</span> 兩個以上獨立來源一致（本文沒有用到）</li>
-      <li><span class="lv lvC">C</span> 單一媒體或事務所（本文沒有用到）</li>
-      <li><span class="lv lvU">單方說法</span> 當事人或團體自己的主張</li>
-      <li><span class="rj">研究者推算</span> 用官方數字或日期自己算出來的</li>
-    </ul>
-  </details>
-</header>
-
-<section id="s1">
-  <h2 class="sec">原文寫了什麼：先管整個市場的做法，管不了才點名公司，點名前還要算成本</h2>
-  <p class="take">這份文件叫「最終解釋性指引」，寫的是 FSOC 自己打算怎麼決定要不要指定一家非銀行公司。大方向回到 2019 年版，另外加了三樣新東西，也有兩樣沒有放回來。<sup><a href="#fn1">1</a><a href="#fn4">4</a></sup></p>
-
-  <div class="g3">
-    <div class="card gc gok">
-      <h3>回來了</h3>
-      <p class="sub">2019 年版有、2023 年版拿掉</p>
-      <ul>
-        <li><b>先處理活動</b>：先看跨市場的產品、活動、做法有沒有風險，交給現有監理機關處理；處理不了，才考慮點名單一公司。<sup><a href="#fn1">1</a></sup></li>
-        <li><b>成本效益分析</b>：預期的好處足以支持預期的成本，才會指定。FSOC 會先請聯準會說明打算套用哪些標準。<sup><a href="#fn1">1</a></sup></li>
-        <li><b>評估公司出事的可能性</b>：要評估，但不必證明「很可能發生」，理由是金融公司倒閉很難預測。<sup><a href="#fn1">1</a></sup></li>
-        <li><b>較高的「威脅」門檻</b>：要嚴重到足以對整體美國經濟造成嚴重傷害，才算威脅金融穩定。<sup><a href="#fn1">1</a></sup></li>
-      </ul>
-    </div>
-    <div class="card gc g232">
-      <h3>新增的</h3>
-      <p class="sub">2019 年版也沒有</p>
-      <ul>
-        <li><b>180 天補救期</b>：初步評估後，FSOC 會指出公司或主管機關可以做什麼來化解風險，一般預期 180 天內處理好。公司有實質進展，可以延一次，最多 60 天。<sup><a href="#fn1">1</a></sup></li>
-        <li><b>每年一次口頭聽證</b>：已被指定的公司每年都能當面爭取解除；2019、2023 年版都是每 5 年一次。<sup><a href="#fn1">1</a></sup></li>
-        <li><b>經濟成長與經濟安全</b>：找風險時，也要看有沒有妨礙成長的因素，包括法規負擔是不是太重。<sup><a href="#fn1">1</a></sup></li>
-      </ul>
-    </div>
-    <div class="card gc gno">
-      <h3>沒回來的</h3>
-      <p class="sub">2019 年版有，這次沒放回去</p>
-      <ul>
-        <li><b>「只在罕見情況才考慮指定」</b>：有評論者要求放回這句，最終文字沒有照辦。<sup><a href="#fn1">1</a><a href="#fn4">4</a></sup></li>
-        <li><b>啟動審查要先表決</b>：2019 年版連第一階段審查都要委員表決；FSOC 這次認為初步分析不必表決。<sup><a href="#fn1">1</a><a href="#fn4">4</a></sup></li>
-      </ul>
-    </div>
-  </div>
-
-  <h3 class="subh">2019、2023、2026 三版逐項對照</h3>
-  <p class="scroll-hint">手機可以左右滑動表格。</p>
-  <div class="tbl-wrap">
-    <table class="ctbl">
-      <thead>
-        <tr><th>項目</th><th>2026 年版（這次）</th><th>2019 年版</th><th>2023 年版</th></tr>
-      </thead>
-      <tbody>
-        <tr><td><b>先處理活動，不行才點名公司</b></td><td><span class="chip ok">回到 2019</span> 是</td><td>是</td><td>否，指定權和其他工具並列</td></tr>
-        <tr><td><b>指定前做成本效益分析</b></td><td><span class="chip ok">回到 2019</span> 是</td><td>是</td><td>否</td></tr>
-        <tr><td><b>評估公司出事的可能性</b></td><td><span class="chip ok">回到 2019</span> 是</td><td>是</td><td>否</td></tr>
-        <tr><td><b>多嚴重才算「威脅」</b></td><td><span class="chip ok">回到 2019</span> 對整體經濟造成嚴重傷害</td><td>對整體經濟造成嚴重傷害</td><td>可能實質損害金融體系支撐經濟的能力</td></tr>
-        <tr><td><b>被指定公司的口頭聽證</b></td><td><span class="chip new">新增</span> 每年一次</td><td>每 5 年一次</td><td>每 5 年一次</td></tr>
-        <tr><td><b>點名前的補救期</b></td><td><span class="chip new">新增</span> 一般 180 天，可延一次、最多 60 天</td><td>沒有明定天數</td><td>沒有明定天數</td></tr>
-        <tr><td><b>經濟成長與經濟安全列為風險因素</b></td><td><span class="chip new">新增</span> 有</td><td>沒有</td><td>沒有</td></tr>
-        <tr><td><b>「罕見情況」才考慮指定</b></td><td><span class="chip bad">沒回來</span> 沒寫</td><td>有寫</td><td>沒寫</td></tr>
-        <tr><td><b>啟動第一階段審查要表決</b></td><td><span class="chip bad">沒回來</span> 不用</td><td>要</td><td>不用</td></tr>
-        <tr><td><b>生效日</b></td><td>2027-01-14</td><td>2020-01-29</td><td>2024-01-16</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="note">2026 年版的內容與三版差異，取自最終指引；2019、2023 兩欄另對照當年刊登的原文。2023 年版的威脅門檻寫在同時公布的「分析框架」裡，這份框架這次一併撤銷。<sup><a href="#fn1">1</a><a href="#fn4">4</a><a href="#fn5">5</a></sup></p>
-
-  <h3 class="subh">一家公司要走到「被指定」，得過這幾關</h3>
-  <ol class="chain">
-    <li>
-      <div class="step"><span>先處理活動</span><span class="num">1</span></div>
-      <b>先請現有監理機關處理</b>
-      多半是機關之間分享資訊這類非正式動作，必要時才公開建議。處理好了，就不會走到下一關。<sup><a href="#fn1">1</a></sup>
-    </li>
-    <li>
-      <div class="step"><span>第一階段</span><span class="num">2</span></div>
-      <b>初步評估，給時間補救</b>
-      表決要不要進入第二階段之前，至少 60 天前通知公司；180 天補救期也在這一關。<sup><a href="#fn1">1</a></sup>
-    </li>
-    <li>
-      <div class="step"><span>第二階段</span><span class="num">3</span></div>
-      <b>深入審查，直接向公司調資料</b>
-      委員表決通過才會進到這裡。認定公司符合法定標準時，還要做成本效益分析。<sup><a href="#fn1">1</a></sup>
-    </li>
-    <li>
-      <div class="step"><span>指定</span><span class="num">4</span></div>
-      <b>三分之二同意，主席也要投贊成</b>
-      主席就是財政部長。指定後每年至少重新檢討一次，公司也可以上法院要求撤銷。<sup><a href="#fn1">1</a><a href="#fn7">7</a></sup>
-    </li>
-  </ol>
-  <p class="note"><b>被指定的後果：</b>公司改由聯準會監理，並適用「審慎標準」，也就是資本、流動性、風險管理這類要求。法條和指引都沒有把被指定寫成政府保證會救。<sup><a href="#fn1">1</a><a href="#fn7">7</a></sup></p>
-
-  <h3 class="subh">關鍵原文</h3>
-  <p class="take">財政部長貝森特說，這次是恢復 2019 年首創的「以活動為基礎」做法，看的是跨市場的活動，不是挑出個別公司。<sup><a href="#fn2">2</a></sup></p>
-  <details class="oq"><summary>原文：財政部新聞稿，2026-12-10，第 4 段</summary><q>“The Council is restoring the activities-based approach first introduced in 2019—one focused on potential risks arising from activities and practices across markets, rather than singling out individual firms—and clarifying its process for considering whether to designate a nonbank financial company for Federal Reserve supervision,” said U.S. Secretary of the Treasury Scott Bessent.</q></details>
-  <p class="take">順序寫得很明確：從整個市場的活動下手，還是處理不了、或沒有處理好，才會針對單一公司。<sup><a href="#fn1">1</a></sup></p>
-  <details class="oq"><summary>原文：最終指引，聯邦公報第 82646 頁，II.B.2</summary><q>The Council will pursue an entity-specific determination under section 113 of the Dodd-Frank Act only if a potential risk to U.S. financial stability cannot be, or is not, adequately addressed through an activities-based approach.</q></details>
-  <p class="take">補救期的原文用的是「一般預期」，不是保證每家公司都有 180 天。<sup><a href="#fn1">1</a></sup></p>
-  <details class="oq"><summary>原文：最終指引，聯邦公報第 82659 頁，附錄 A 第 IV 節 a（第一階段）</summary><q>Subject to any necessary administrative procedures required to remediate the risk, the Council generally expects the material risks to U.S. financial stability to be addressed within 180 days. Before the 180-day period ends, the Council may provide one extension of not more than 60 days if the Council determines that the company has demonstrated material progress in implementing measures to mitigate the identified risks.</q></details>
-  <p class="take">文件自己寫明，除了內部程序的部分，它沒有拘束力，也不改變法律上的指定標準。<sup><a href="#fn1">1</a></sup></p>
-  <details class="oq"><summary>原文：最終指引，聯邦公報第 82652 頁，第 IV 節</summary><q>Except to the extent that the Final Guidance sets forth rules of agency organization, procedure, or practice, the Council has concluded that the Final Guidance does not have binding effect; does not impose duties on, or alter the rights or interests of, any person; does not change the statutory standards for the Council's decision making; and does not relieve the Council of the need to make entity-specific determinations in accordance with section 113 of the Dodd-Frank Act.</q></details>
-  <p class="take">FSOC 也寫出主要代價：先走活動這條路、再算成本效益，可能拖慢處理那些直接指定會更有效的威脅。<sup><a href="#fn1">1</a></sup></p>
-  <details class="oq"><summary>原文：最終指引，聯邦公報第 82654 頁，VI.D</summary><q>The principal anticipated economic cost of the Final Guidance relative to the 2023 Interpretive Guidance and the 2023 Analytic Framework is that prioritizing an activities-based approach and performing a cost-benefit analysis may delay efforts to address a potential threat to U.S. financial stability that could be addressed more effectively by the designation of a nonbank financial company.</q></details>
-
-  <details class="gloss-pop"><summary>名詞速查</summary>
-    <dl>
-      <dt>FSOC（金融穩定監督委員會）</dt><dd>2010 年《陶德－法蘭克法》設立的跨機關會議，財政部長當主席，成員包括聯準會、證管會（SEC）、聯邦存款保險公司（FDIC）等機關首長。</dd>
-      <dt>指定（designation）</dt><dd>FSOC 認定一家非銀行公司可能威脅美國金融穩定，交給聯準會監理。法條用的字是 determination，指引說兩個字通用。</dd>
-      <dt>非銀行金融公司</dt><dd>主要做金融業務、但不是銀行控股公司的公司，例如保險、資產管理、基金；部分已在證管會、期貨主管機關登記的市場機構除外。</dd>
-      <dt>第 113 條</dt><dd>《陶德－法蘭克法》裡授權 FSOC 指定非銀行公司的條文，編在美國法典第 12 編第 5323 條。</dd>
-      <dt>解釋性指引</dt><dd>機關說明自己打算怎麼執行法律的文件，不是對外有強制力的法規。</dd>
-      <dt>以活動為基礎</dt><dd>針對某種產品或做法處理風險，所有這樣做的公司一起管，不先挑出某一家。</dd>
-      <dt>審慎標準</dt><dd>要求金融機構留足資本、現金和風險控管的規定，目的是降低倒閉風險。</dd>
-      <dt>避險基金總資產（gross assets）</dt><dd>含借錢買進的部位，所以比扣掉負債後的淨資產大。年報裡總資產是 13.9 兆美元，淨資產是 5.5 兆美元。</dd>
-      <dt>ETF、貨幣市場基金</dt><dd>ETF 是在交易所買賣的基金；貨幣市場基金主要投資短天期、低風險的票券。</dd>
-      <dt>集合投資基金（CIF）</dt><dd>銀行與信託公司代客戶集合管理的投資基金。</dd>
-      <dt>私募信貸基金</dt><dd>向投資人募資、直接借錢給企業的基金，不經過銀行放款或公開發債。</dd>
-    </dl>
-  </details>
-</section>
-
-<section id="s2">
-  <h2 class="sec">標題與原文差在哪：「更難」有官方文字支持，但指定權還在</h2>
-  <p class="take">「以後更難被列為大到不能倒」這個方向沒有錯，官方自己就說門檻比 2023 年高。容易誤會的是另外幾件事：最終指引沒有提到私募，沒有廢掉指定權，也不是 2019 年版原樣搬回來。<sup><a href="#fn1">1</a></sup></p>
-  <div class="vs">
-    <div class="vr"><div class="h">「以後更難被列為」<small>常見說法</small></div><div class="o"><small>原文怎麼寫</small>
-      <span class="chip ok">官方文字支持</span> 最終指引寫明新門檻比 2023 年版高；財政部幕僚在 3/25 會議也說，提案就是要把門檻定得很高。<sup><a href="#fn1">1</a><a href="#fn8">8</a></sup><br>
-      <span class="chip mid">權力還在</span> 法律給的指定權沒有動，緊急時也仍可免除或調整通知、聽證程序。<sup><a href="#fn1">1</a><a href="#fn7">7</a></sup><br>
-      <span class="chip out">近年無新指定</span> 稽核單位查 2019-12 到 2024-07，橫跨 2019、2023 兩版指引；FSOC 向稽核單位說，這段時間沒有公司被挑出來指定。<sup><a href="#fn17">17</a></sup>
-      <details class="oq"><summary>原文：最終指引，聯邦公報第 82650 頁，II.B.6（門檻較高）</summary><q>This interpretation represents a higher threshold than the one established in the 2023 Analytic Framework.</q></details>
-      <details class="oq"><summary>原文：FSOC 2026-03-25 會議紀錄第 11 頁（門檻定得很高）</summary><q>She said that the proposal was intended to set the bar for designation very high.</q></details>
-      <details class="oq"><summary>原文：最終指引，聯邦公報第 82652 頁，第 IV 節（緊急行動還在）</summary><q>The Final Guidance also does not limit the ability of the Council to take emergency action under section 113(f) of the Dodd-Frank Act if the Council determines that such action is necessary or appropriate to prevent or mitigate threats posed by a nonbank financial company to U.S. financial stability.</q></details>
-    </div></div>
-    <div class="vr"><div class="h">「大型保險、私募、資產管理公司」<small>常見說法</small></div><div class="o"><small>原文怎麼寫</small>
-      最終指引全文沒有出現私募股權、私募基金、私募信貸、避險基金這幾個詞。保險、資產管理、共同基金有出現，都是在回應外界意見時提到。FSOC 的答覆是：不會把任何行業整類排除，所有非銀行金融公司適用同一套程序。<sup><a href="#fn1">1</a></sup>
-      <details class="oq"><summary>原文：最終指引，聯邦公報第 82651 頁，II.B.8</summary><q>The Council declines to categorically exclude any particular financial sectors or types of nonbank financial companies from its assessment of potential threats to financial stability.</q></details>
-    </div></div>
-    <div class="vr"><div class="h">「大到不能倒」<small>常見說法</small></div><div class="o"><small>原文怎麼寫</small>
-      這是口語，不是法律用語。法條的標準是公司出事或它的業務「可能威脅美國金融穩定」。這個詞在最終指引只出現一次，而且意思相反：市場若以為政府會救某家公司，它借錢會比較便宜；指定若能讓這種隱形補貼消失，算是對經濟的好處。<sup><a href="#fn1">1</a><a href="#fn7">7</a></sup>
-      <details class="oq"><summary>原文：最終指引（財政部 PDF）第 51 頁，「Benefits」段</summary><q>Further, the loss of any implicit “too big to fail” subsidy would be considered a benefit to the economy.</q></details>
-    </div></div>
-    <div class="vr"><div class="h">「恢復 2019 年做法」<small>常見說法</small></div><div class="o"><small>原文怎麼寫</small>
-      新聞稿寫的是恢復「關鍵要素」：<q>The updated guidance restores key elements of the guidance adopted by the Council in 2019, while introducing enhancements intended to underscore the importance of economic growth and economic security to financial stability, strengthen analytical rigor, and increase transparency and engagement with companies and regulators.</q>2019 年版「罕見情況」那句就沒有回來。<sup><a href="#fn2">2</a><a href="#fn4">4</a></sup>
-      <details class="oq"><summary>原文：2019 年版指引，聯邦公報第 71750 頁（這句沒有恢復）</summary><q>The Council anticipates it would consider a nonbank financial company for a potential determination under section 113 only in rare instances, such as if the products, activities, or practices of a company that pose a potential threat to U.S. financial stability are outside the jurisdiction or authority of financial regulatory agencies.</q></details>
-    </div></div>
-    <div class="vr"><div class="h">「新規則」<small>常見說法</small></div><div class="o"><small>原文怎麼寫</small>
-      它是 FSOC 說明自己會怎麼做的指引，不是管制公司的法規。不過也不能說改就改：FSOC 偏離這套程序時要說明理由；要修改或廢止，也承諾先公告、收意見。<sup><a href="#fn1">1</a></sup>
-      <details class="oq"><summary>原文：最終指引，聯邦公報第 82654 頁，附錄 A 第 I 節</summary><q>If the Council were to depart from the process set forth in this document, it would need to provide a reasoned explanation for its action, which would require acknowledging the change in position.</q></details>
-    </div></div>
-    <div class="vr"><div class="h">「新增點名前的出口」<small>財政部新聞稿的說法</small></div><div class="o"><small>原文怎麼寫</small>
-      新聞稿說這次新設一個點名前的「出口」（off-ramp，讓公司先改善、避免被指定）。2019 年版其實已經有這個概念，也用了同一個詞；這次新的是把時間寫出來，並由 FSOC 主動指出可以怎麼改。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn4">4</a></sup>
-    </div></div>
-  </div>
-</section>
-
-<section id="s3">
-  <h2 class="sec">規模與時間線：保險 13.1 兆、共同基金 24.4 兆美元，名單已經空了 8 年</h2>
-  <p class="take">法律上所有非銀行金融公司都在範圍內，所以先看這些行業有多大，再看實際被指定過的只有 4 家，以及它們後來怎麼離開名單。</p>
-
-  <div class="card rates" role="img" aria-label="美國各類非銀行資產規模，單位兆美元：共同基金 24.4，避險基金總資產 13.9，保險業 13.1，ETF 12.8，貨幣市場基金淨資產 8.4，集合投資基金 6.7，北美私募信貸基金 1.2">
-    <div class="rr"><div class="nm">共同基金</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>24.4 兆</b><small>2025 年 12 月</small></div></div>
-    <div class="rr"><div class="nm">避險基金</div><div class="tr"><i class="net" style="width:57%"></i></div><div class="v"><b>13.9 兆</b><small>總資產，2026 年第 2 季</small></div></div>
-    <div class="rr"><div class="nm">保險業</div><div class="tr"><i class="net" style="width:53.7%"></i></div><div class="v"><b>13.1 兆</b><small>2025 年底</small></div></div>
-    <div class="rr"><div class="nm">ETF</div><div class="tr"><i class="net" style="width:52.5%"></i></div><div class="v"><b>12.8 兆</b><small>2025 年 12 月</small></div></div>
-    <div class="rr"><div class="nm">貨幣市場基金</div><div class="tr"><i class="net" style="width:34.4%"></i></div><div class="v"><b>8.4 兆</b><small>淨資產，2026 年 6 月</small></div></div>
-    <div class="rr"><div class="nm">集合投資基金</div><div class="tr"><i class="net" style="width:27.5%"></i></div><div class="v"><b>6.7 兆</b><small>2025 年底</small></div></div>
-    <div class="rr"><div class="nm">北美私募信貸</div><div class="tr"><i class="net" style="width:4.9%"></i></div><div class="v"><b>1.2 兆</b><small>2025 年底，估計值</small></div></div>
-  </div>
-  <p class="note">單位是兆美元，都取自 FSOC 2026 年報，是實際統計或官方估計。橫條以共同基金為 100% 等比例畫；集合投資基金只算有向監理機關申報的銀行與信託公司。<b>各項的時點和定義不同，彼此也可能重疊，不能相加成「受影響的總資產」。</b><sup><a href="#fn6">6</a></sup> 同一份年報談資金市場壓力的部分，見本站 2026-12-12 那篇；全球口徑的 298.1 兆美元，見本站 2026-12-15 那篇。<sup><a href="#fn18">18</a></sup></p>
-
-  <h3 class="subh">「私募」在裡面占多大？</h3>
-  <div class="card units" role="img" aria-label="一格代表 2,000 億美元：共同基金 24.4 兆美元是 122 格；北美私募信貸基金 1.2 兆美元是 6 格">
-    <div class="urow"><div class="nm">共同基金<small>24.4 兆美元｜122 格｜官方統計</small></div><div class="cells" data-n="122"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="hatch" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="var(--rule)"/><line x1="0" y1="0" x2="0" y2="7" stroke="var(--ink3)" stroke-width="2"/></pattern></defs></svg>
+<header class="hero">
+<div class="site"><a class="brand" href="../../index.html">charles16888</a><nav aria-label="網站"><a href="../../category.html?cat=sectors">族群</a><a href="../../category.html?cat=taiex">大盤</a><a href="../../category.html?cat=calendar">行事曆</a><a href="../../category.html?cat=txo">選擇權</a><a href="../../category.html?cat=chips">籌碼</a><a href="../../category.html?cat=stocks">個股</a><a href="../../category.html?cat=research">研報統計</a><a href="../../category.html?cat=us-watch">美股觀察</a><a href="../../category.html?cat=ai-research">AI 研析</a><a href="../../category.html?cat=news-analysis" aria-current=page>新聞解析</a></nav></div>
+<div class="hero-in"><div class="hero-t"><p class="kick">新<span class="nb">聞解析</span></p>
+<h1><span class="h1a long">美國<wbr>拉高<wbr>「大到不能倒」<wbr>門檻</span><span class="h1b"><span class="ph">保險、<wbr>基金<wbr>公司<wbr>更難<wbr>被聯準會<wbr>嚴管，</span><span class="ph">但<wbr>現在<wbr>名單<wbr>是空的</span></span></h1><p class="asof">資料截至 2026-⁠12-⁠19 18:07（台<span class="nb">灣時間）</span></p></div>
+<div class="hero-v"><svg viewBox="0 0 600 400" role="img" aria-label="四家非銀行公司先後被指定又解除，現在 0 家" preserveAspectRatio="xMidYMid slice"><rect width="600" height="400" fill="#7a1f2f"/><line x1="165.85" x2="560" y1="111" y2="111" stroke="#b0616c" stroke-width="1.6" stroke-dasharray="3 7"/><rect x="58.57" y="96" width="107.28" height="30" rx="3" fill="#ffd9c9" /><text x="68.57" y="117" style="font-size:15px;font-weight:700;fill:#5d1522">GE Capital</text><line x1="211.09" x2="560" y1="165" y2="165" stroke="#b0616c" stroke-width="1.6" stroke-dasharray="3 7"/><rect x="58.57" y="150" width="152.52" height="30" rx="3" fill="#ffd9c9" /><text x="68.57" y="171" style="font-size:15px;font-weight:700;fill:#5d1522">AIG</text><line x1="248.93" x2="560" y1="219" y2="219" stroke="#b0616c" stroke-width="1.6" stroke-dasharray="3 7"/><rect x="65.78" y="204" width="183.15" height="30" rx="3" fill="#ffd9c9" /><text x="75.78" y="225" style="font-size:15px;font-weight:700;fill:#5d1522">Prudential</text><line x1="156.96" x2="560" y1="273" y2="273" stroke="#b0616c" stroke-width="1.6" stroke-dasharray="3 7"/><rect x="110.73" y="258" width="46.23" height="30" rx="3" fill="#ffd9c9" /><rect x="158.96" y="262" width="84.05" height="22" rx="0" fill="#7a1f2f" /><text x="166.96" y="279" style="font-size:15px;font-weight:700;fill:#ffd9c9">MetLife</text><text x="40" y="346" style="font-size:17px;font-weight:500;fill:#e9a9ac">2013</text><text x="184.32" y="346" style="font-size:17px;font-weight:500;fill:#e9a9ac">2017</text><text x="328.65" y="346" style="font-size:17px;font-weight:500;fill:#e9a9ac">2021</text><text x="472.97" y="346" style="font-size:17px;font-weight:500;fill:#e9a9ac">2025</text><text x="560" y="62" style="font-size:30px;font-weight:700;fill:#fff" text-anchor="end">現在：0 家</text></svg><p class="cap">四家先後被解除，現在名單<span class="nb">是空的</span></p></div></div><div class="prog-w"><ol class="prog" aria-label="進度：2025-07-14 公會聯名信、2026-03-25 通過提案、2026-05-14 意見截止、2026-12-10 最終版通過、2026-12-15 刊登公報（現在）、2027-01-14 生效（還沒到）"><li class="done"><b>公會聯名</b>2025-⁠07</li><li class="done"><b>通過提案</b>03-⁠25</li><li class="done"><b>意見截止</b>05-⁠14</li><li class="done"><b>最終通過</b>12-⁠10</li><li class="now"><b>刊登公報</b>12-⁠15</li><li class="next"><b>生效</b>2027-⁠01</li></ol></div></header>
+<div class="g"><div class="keys full" role="group" aria-label="三個重點：新指引 2027-01-14 生效；現在被指定或審查中的非銀行公司 0 家；點名前一般有 180 天補救期，可延一次，最多 60 天"><div><b>2027-⁠01-⁠14</b><span>新指引生效日<br/>在那之前仍用 2023 年版</span></div><div><b>0<small>家</small></b><span>現在被指定或審查中的公司<br/>（官方 2026 年報）</span></div><div><b>180<small>天</small></b><span>點名前的補救期<br/>可延一次，最多 60 天</span></div></div></div>
+<div class="g concl-w"><div class="full concl-r"></div><h2 class="lab clh">先看結論</h2><div class="w clb"><dl class="know"><div><dt>之前已經知道的</dt><dd>美國金融穩定監督委員會（FSOC，財政部長主持、各金融監理機關首長組成）可以「指定」一家非銀行公司交給聯準會嚴管，媒體常叫列為「大到不能倒」。2023 年版規則拿掉了指定前的三道關卡；2026-⁠03-⁠25 FSOC 提案<span class="nb">要放回去。<sup><a href="#fn5">5</a><a href="#fn8">8</a></sup></span></dd></div><div><dt>這次新增的</dt><dd>12/10 一致通過最終版，<b>2027-⁠01-⁠14 生效</b>。適用所有非銀行金融公司，包括保險（美國業界總資產約 13.1 兆美元）、共同基金（24.4 兆美元）等。以後要先看整個市場的某種產品或做法有沒有風險，交給現有監理機關處理；處理不了，才點名單一公司。<b>現在沒有任何公司被指定或在審查</b>，所以改的是門檻，不是放<span class="nb">掉哪幾家。<sup><a href="#fn1">1</a><a href="#fn3">3</a><a href="#fn6">6</a></sup></span></dd></div><div><dt>還沒定的</dt><dd>門檻變高之後，真的出事時會不會太慢出手。FSOC 自己承認可能拖慢；但法律給的指定權和緊急行動<span class="nb">權都還在。<sup><a href="#fn1">1</a></sup></span></dd></div><div><dt>下一個驗證點</dt><dd>2027-⁠01-⁠14 是否照期生效；之後看 12/10 的會議紀錄，以及 2027 年報是否仍寫「沒有公司<span class="nb">被指定」。<sup><a href="#fn1">1</a><a href="#fn16">16</a></sup></span></dd></div></dl><nav class="jump">
+<a href="#s1">看原文改了什麼：回來的、新增的、沒回來的 ↓</a>
+<a href="#s2">「更難被列為大到不能倒」成立嗎 ↓</a>
+<a href="#s3">看規模，和以前那 4 家後來怎麼了 ↓</a>
+</nav><details class="pop"><summary>來源等級說明</summary>
+<ul>
+<li><span class="lv lvA">A</span> 當事機關原文：法條、聯邦公報、新聞稿、會議紀錄、法院意見</li>
+<li><span class="lv lvB">B</span> 兩個以上獨立來源一致（本文沒有用到）</li>
+<li><span class="lv lvC">C</span> 單一媒體或事務所（本文沒有用到）</li>
+<li><span class="lv lvU">單方說法</span> 當事人或團體自己的主張</li>
+<li><span class="rj">研究者推算</span> 用官方數字或日期自己算出來的</li>
+</ul>
+</details></div></div>
+<main><div class="rail"><nav class="toc" aria-label="這篇的章節"><a href="#s1"><i>1</i><span>原文寫了什麼</span></a><a href="#s2"><i>2</i><span>標題與原文差在哪</span></a><a href="#s3"><i>3</i><span>規模與時間線</span></a><a href="#s4"><i>4</i><span>各方說法</span></a><a href="#s5"><i>5</i><span>對台灣的影響</span></a><a href="#s6"><i>6</i><span>接下來看什麼</span></a><a href="#sources"><i>·</i><span>來源與核對</span></a></nav></div><section id="s1" class=""><div class="g"><h2 class="sec"><span class="k"><i>1</i>原文寫了什麼</span><span class="c"><span class="ph">先管<wbr>整個<wbr>市場的<wbr>做法，</span><span class="ph">管不了<wbr>才點名<wbr>公司，</span><span class="ph">點名前<wbr>還要<wbr>算<wbr>成本</span></span></h2><p class="take">這份文件叫「最終解釋性指引」，寫的是 FSOC 自己打算怎麼決定要不要指定一家非銀行公司。大方向回到 2019 年版，另外加了三樣新東西，也有兩樣沒<span class="nb">有放回來。<sup><a href="#fn1">1</a><a href="#fn4">4</a></sup></span></p><div class="g3 w">
+<div class="card gc gok">
+<h3>回來了</h3>
+<p class="sub">2019 年版有、2023 年<span class="nb">版拿掉</span></p>
+<ul>
+<li><b>先處理活動</b>：先看跨市場的產品、活動、做法有沒有風險，交給現有監理機關處理；處理不了，才考慮點名<span class="nb">單一公司。<sup><a href="#fn1">1</a></sup></span></li>
+<li><b>成本效益分析</b>：預期的好處足以支持預期的成本，才會指定。FSOC 會先請聯準會說明打算套用<span class="nb">哪些標準。<sup><a href="#fn1">1</a></sup></span></li>
+<li><b>評估公司出事的可能性</b>：要評估，但不必證明「很可能發生」，理由是金融公司倒閉<span class="nb">很難預測。<sup><a href="#fn1">1</a></sup></span></li>
+<li><b>較高的「威脅」門檻</b>：要嚴重到足以對整體美國經濟造成嚴重傷害，才算威脅<span class="nb">金融穩定。<sup><a href="#fn1">1</a></sup></span></li>
+</ul>
+</div>
+<div class="card gc g232">
+<h3>新增的</h3>
+<p class="sub">2019 年版<span class="nb">也沒有</span></p>
+<ul>
+<li><b>180 天補救期</b>：初步評估後，FSOC 會指出公司或主管機關可以做什麼來化解風險，一般預期 180 天內處理好。公司有實質進展，可以延一次，最多 <span class="nb">60 天。<sup><a href="#fn1">1</a></sup></span></li>
+<li><b>每年一次口頭聽證</b>：已被指定的公司每年都能當面爭取解除；2019、2023 年版都是每 <span class="nb">5 年一次。<sup><a href="#fn1">1</a></sup></span></li>
+<li><b>經濟成長與經濟安全</b>：找風險時，也要看有沒有妨礙成長的因素，包括法規負擔是<span class="nb">不是太重。<sup><a href="#fn1">1</a></sup></span></li>
+</ul>
+</div>
+<div class="card gc gno">
+<h3>沒回來的</h3>
+<p class="sub">2019 年版有，這次沒<span class="nb">放回去</span></p>
+<ul>
+<li><b>「只在罕見情況才考慮指定」</b>：有評論者要求放回這句，最終文字<span class="nb">沒有照辦。<sup><a href="#fn1">1</a><a href="#fn4">4</a></sup></span></li>
+<li><b>啟動審查要先表決</b>：2019 年版連第一階段審查都要委員表決；FSOC 這次認為初步分析<span class="nb">不必表決。<sup><a href="#fn1">1</a><a href="#fn4">4</a></sup></span></li>
+</ul>
+</div>
+</div><h3 class="subh">2019、<wbr>2023、<wbr>2026 三<wbr>版<wbr>逐項<wbr>對照</h3><div class="tbl-wrap w">
+<table class="ctbl cw"><colgroup><col style="width:25.0%"/><col style="width:27.7%"/><col style="width:21.5%"/><col style="width:25.8%"/></colgroup>
+<thead>
+<tr><th>項目</th><th>2026 年版（這次）</th><th>2019 年版</th><th>2023 年版</th></tr>
+</thead>
+<tbody>
+<tr><td><div><b>先處理活動，不行才點名公司</b></div></td><td data-l="2026 年​版​（這次）"><div><span class="chip ok"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="currentColor" r="8"></circle><path d="M4.8 8.8l2.5 2.5 4.9-5.2" fill="none" stroke="var(--paper)" stroke-width="1.8"></path></svg>回到 2019</span> 是</div></td><td data-l="2019 年版"><div>是</div></td><td data-l="2023 年版"><div>否，指定權和其他工<span class="nb">具並列</span></div></td></tr>
+<tr><td><div><b>指定前做成本效益分析</b></div></td><td data-l="2026 年​版​（這次）"><div><span class="chip ok"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="currentColor" r="8"></circle><path d="M4.8 8.8l2.5 2.5 4.9-5.2" fill="none" stroke="var(--paper)" stroke-width="1.8"></path></svg>回到 2019</span> 是</div></td><td data-l="2019 年版"><div>是</div></td><td data-l="2023 年版"><div>否</div></td></tr>
+<tr><td><div><b>評估公司出事的可能性</b></div></td><td data-l="2026 年​版​（這次）"><div><span class="chip ok"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="currentColor" r="8"></circle><path d="M4.8 8.8l2.5 2.5 4.9-5.2" fill="none" stroke="var(--paper)" stroke-width="1.8"></path></svg>回到 2019</span> 是</div></td><td data-l="2019 年版"><div>是</div></td><td data-l="2023 年版"><div>否</div></td></tr>
+<tr><td><div><b>多嚴重才算「威脅」</b></div></td><td data-l="2026 年​版​（這次）"><div><span class="chip ok"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="currentColor" r="8"></circle><path d="M4.8 8.8l2.5 2.5 4.9-5.2" fill="none" stroke="var(--paper)" stroke-width="1.8"></path></svg>回到 2019</span> 對整體經濟造成嚴<span class="nb">重傷害</span></div></td><td data-l="2019 年版"><div>對整體經濟造成嚴<span class="nb">重傷害</span></div></td><td data-l="2023 年版"><div>可能實質損害金融體系支撐經濟<span class="nb">的能力</span></div></td></tr>
+<tr><td><div><b>被指定公司的口頭聽證</b></div></td><td data-l="2026 年​版​（這次）"><div><span class="chip new"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="currentColor" r="8"></circle><path d="M8.5 4.8v7.4M4.8 8.5h7.4" stroke="var(--paper)" stroke-width="1.8"></path></svg>新增</span> 每<span class="nb">年一次</span></div></td><td data-l="2019 年版"><div>每 <span class="nb">5 年一次</span></div></td><td data-l="2023 年版"><div>每 <span class="nb">5 年一次</span></div></td></tr>
+<tr><td><div><b>點名前的補救期</b></div></td><td data-l="2026 年​版​（這次）"><div><span class="chip new"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="currentColor" r="8"></circle><path d="M8.5 4.8v7.4M4.8 8.5h7.4" stroke="var(--paper)" stroke-width="1.8"></path></svg>新增</span> 一般 180 天，可延一次、最多 60 天</div></td><td data-l="2019 年版"><div>沒有明<span class="nb">定天數</span></div></td><td data-l="2023 年版"><div>沒有明<span class="nb">定天數</span></div></td></tr>
+<tr><td><div><b>經濟成長與經濟安全列為風險因素</b></div></td><td data-l="2026 年​版​（這次）"><div><span class="chip new"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="currentColor" r="8"></circle><path d="M8.5 4.8v7.4M4.8 8.5h7.4" stroke="var(--paper)" stroke-width="1.8"></path></svg>新增</span> 有</div></td><td data-l="2019 年版"><div><span class="nb">沒有</span></div></td><td data-l="2023 年版"><div><span class="nb">沒有</span></div></td></tr>
+<tr><td><div><b>「罕見情況」才考慮指定</b></div></td><td data-l="2026 年​版​（這次）"><div><span class="chip bad"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="currentColor" r="8"></circle><path d="M5.6 5.6l5.8 5.8M11.4 5.6l-5.8 5.8" stroke="var(--paper)" stroke-width="1.8"></path></svg>沒回來</span> <span class="nb">沒寫</span></div></td><td data-l="2019 年版"><div><span class="nb">有寫</span></div></td><td data-l="2023 年版"><div><span class="nb">沒寫</span></div></td></tr>
+<tr><td><div><b>啟動第一階段審查要表決</b></div></td><td data-l="2026 年​版​（這次）"><div><span class="chip bad"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="currentColor" r="8"></circle><path d="M5.6 5.6l5.8 5.8M11.4 5.6l-5.8 5.8" stroke="var(--paper)" stroke-width="1.8"></path></svg>沒回來</span> <span class="nb">不用</span></div></td><td data-l="2019 年版"><div>要</div></td><td data-l="2023 年版"><div><span class="nb">不用</span></div></td></tr>
+<tr><td><div><b>生效日</b></div></td><td data-l="2026 年​版​（這次）"><div>2027-⁠01-⁠14</div></td><td data-l="2019 年版"><div>2020-⁠01-⁠29</div></td><td data-l="2023 年版"><div>2024-⁠01-⁠16</div></td></tr>
+</tbody>
+</table>
+</div><p class="note">2026 年版的內容與三版差異，取自最終指引；2019、2023 兩欄另對照當年刊登的原文。2023 年版的威脅門檻寫在同時公布的「分析框架」裡，這份框架這次<span class="nb">一併撤銷。<sup><a href="#fn1">1</a><a href="#fn4">4</a><a href="#fn5">5</a></sup></span></p><h3 class="subh"><span class="ph">一家<wbr>公司<wbr>要走<wbr>到「被指定」，</span><span class="ph">得<wbr>過<wbr>這幾關</span></h3><ol class="chain w">
+<li>
+<div class="step"><span>先處理活動</span><span class="num">1</span></div>
+<b>先請<wbr/>現有<wbr/>監理<wbr/>機關<wbr/>處理</b>
+      多半是機關之間分享資訊這類非正式動作，必要時才公開建議。處理好了，就不會走<span class="nb">到下一關。<sup><a href="#fn1">1</a></sup></span>
+</li>
+<li>
+<div class="step"><span>第一階段</span><span class="num">2</span></div>
+<b><span class="ph">初步<wbr/>評估，</span><span class="ph">給時間<wbr/>補救</span></b>
+      表決要不要進入第二階段之前，至少 60 天前通知公司；180 天補救期也<span class="nb">在這一關。<sup><a href="#fn1">1</a></sup></span>
+</li>
+<li>
+<div class="step"><span>第二階段</span><span class="num">3</span></div>
+<b><span class="ph">深入<wbr/>審查，</span><span class="ph">直接<wbr/>向公司<wbr/>調<wbr/>資料</span></b>
+      委員表決通過才會進到這裡。認定公司符合法定標準時，還要做成本<span class="nb">效益分析。<sup><a href="#fn1">1</a></sup></span>
+</li>
+<li>
+<div class="step"><span>指定</span><span class="num">4</span></div>
+<b><span class="ph">三分之二<wbr/>同意，</span><span class="ph">主席<wbr/>也要投<wbr/>贊成</span></b>
+      主席就是財政部長。指定後每年至少重新檢討一次，公司也可以上法院<span class="nb">要求撤銷。<sup><a href="#fn1">1</a><a href="#fn7">7</a></sup></span>
+</li>
+</ol><p class="note"><b>被指定的後果：</b>公司改由聯準會監理，並適用「審慎標準」，也就是資本、流動性、風險管理這類要求。法條和指引都沒有把被指定寫成政府<span class="nb">保證會救。<sup><a href="#fn1">1</a><a href="#fn7">7</a></sup></span></p><h3 class="subh">關鍵<wbr>原文</h3><p class="take">財政部長貝森特說，這次是恢復 2019 年首創的「以活動為基礎」做法，看的是跨市場的活動，不是挑出<span class="nb">個別公司。<sup><a href="#fn2">2</a></sup></span></p><div class="oqs"><details class="oq"><summary><span><b>原文</b>財政部<wbr>新聞稿，<wbr>2026-⁠12-⁠10，<wbr>第 4 段</span></summary><q>“The Council is restoring the activities-based approach first introduced in 2019—one focused on potential risks arising from activities and practices across markets, rather than singling out individual firms—and clarifying its process for considering whether to designate a nonbank financial company for Federal Reserve supervision,” said U.S. Secretary of the Treasury Scott Bessent.</q></details></div><p class="take">順序寫得很明確：從整個市場的活動下手，還是處理不了、或沒有處理好，才會針對<span class="nb">單一公司。<sup><a href="#fn1">1</a></sup></span></p><div class="oqs"><details class="oq"><summary><span><b>原文</b>最終<wbr>指引，<wbr>聯邦<wbr>公報<wbr>第 82646 頁，<wbr>II.B.2</span></summary><q>The Council will pursue an entity-specific determination under section 113 of the Dodd-Frank Act only if a potential risk to U.S. financial stability cannot be, or is not, adequately addressed through an activities-based approach.</q></details></div><p class="take">補救期的原文用的是「一般預期」，不是保證每家公司都有 <span class="nb">180 天。<sup><a href="#fn1">1</a></sup></span></p><div class="oqs"><details class="oq"><summary><span><b>原文</b>最終<wbr>指引，<wbr>聯邦<wbr>公報<wbr>第 82659 頁，<wbr>附錄 A 第 IV 節 a<wbr>（第一階段）</span></summary><q>Subject to any necessary administrative procedures required to remediate the risk, the Council generally expects the material risks to U.S. financial stability to be addressed within 180 days. Before the 180-day period ends, the Council may provide one extension of not more than 60 days if the Council determines that the company has demonstrated material progress in implementing measures to mitigate the identified risks.</q></details></div><p class="take">文件自己寫明，除了內部程序的部分，它沒有拘束力，也不改變法律上的<span class="nb">指定標準。<sup><a href="#fn1">1</a></sup></span></p><div class="oqs"><details class="oq"><summary><span><b>原文</b>最終<wbr>指引，<wbr>聯邦<wbr>公報<wbr>第 82652 頁，<wbr>第 IV 節</span></summary><q>Except to the extent that the Final Guidance sets forth rules of agency organization, procedure, or practice, the Council has concluded that the Final Guidance does not have binding effect; does not impose duties on, or alter the rights or interests of, any person; does not change the statutory standards for the Council's decision making; and does not relieve the Council of the need to make entity-specific determinations in accordance with section 113 of the Dodd-Frank Act.</q></details></div><p class="take">FSOC 也寫出主要代價：先走活動這條路、再算成本效益，可能拖慢處理那些直接指定會更有<span class="nb">效的威脅。<sup><a href="#fn1">1</a></sup></span></p><div class="oqs"><details class="oq"><summary><span><b>原文</b>最終<wbr>指引，<wbr>聯邦<wbr>公報<wbr>第 82654 頁，<wbr>VI.D</span></summary><q>The principal anticipated economic cost of the Final Guidance relative to the 2023 Interpretive Guidance and the 2023 Analytic Framework is that prioritizing an activities-based approach and performing a cost-benefit analysis may delay efforts to address a potential threat to U.S. financial stability that could be addressed more effectively by the designation of a nonbank financial company.</q></details></div><details class="gloss-pop w"><summary><span>名詞速查<small>11 個</small></span></summary><dl><div><dt>FSOC（金融穩定監督委員會）</dt><dd>2010 年《陶德－法蘭克法》設立的跨機關會議，財政部長當主席，成員包括聯準會、證管會（SEC）、聯邦存款保險公司（FDIC）等機<span class="nb">關首長。</span></dd></div><div><dt>指定（designation）</dt><dd>FSOC 認定一家非銀行公司可能威脅美國金融穩定，交給聯準會監理。法條用的字是 determination，指引說兩個<span class="nb">字通用。</span></dd></div><div><dt>非銀行金融公司</dt><dd>主要做金融業務、但不是銀行控股公司的公司，例如保險、資產管理、基金；部分已在證管會、期貨主管機關登記的市場機<span class="nb">構除外。</span></dd></div><div><dt>第 113 條</dt><dd>《陶德－法蘭克法》裡授權 FSOC 指定非銀行公司的條文，編在美國法典第 12 編第 5323 條。</dd></div><div><dt>解釋性指引</dt><dd>機關說明自己打算怎麼執行法律的文件，不是對外有強制力<span class="nb">的法規。</span></dd></div><div><dt>以活動為基礎</dt><dd>針對某種產品或做法處理風險，所有這樣做的公司一起管，不先挑出<span class="nb">某一家。</span></dd></div><div><dt>審慎標準</dt><dd>要求金融機構留足資本、現金和風險控管的規定，目的是降低倒<span class="nb">閉風險。</span></dd></div><div><dt>避險基金總資產（gross assets）</dt><dd>含借錢買進的部位，所以比扣掉負債後的淨資產大。年報裡總資產是 13.9 兆美元，淨資產是 <span class="nb">5.5 兆美元。</span></dd></div><div><dt>ETF、貨幣市場基金</dt><dd>ETF 是在交易所買賣的基金；貨幣市場基金主要投資短天期、低風險<span class="nb">的票券。</span></dd></div><div><dt>集合投資基金（CIF）</dt><dd>銀行與信託公司代客戶集合管理的投<span class="nb">資基金。</span></dd></div><div><dt>私募信貸基金</dt><dd>向投資人募資、直接借錢給企業的基金，不經過銀行放款或公<span class="nb">開發債。</span></dd></div></dl></details></div></section><section id="s2" class="tA"><div class="g"><h2 class="sec"><span class="k"><i>2</i>標題與原文差在哪</span><span class="c"><span class="ph">「更難」<wbr>有<wbr>官方<wbr>文字<wbr>支持，</span><span class="ph">但<wbr>指定<wbr>權<wbr>還在</span></span></h2><p class="take">「以後更難被列為大到不能倒」這個方向沒有錯，官方自己就說門檻比 2023 年高。容易誤會的是另外幾件事：最終指引沒有提到私募，沒有廢掉指定權，也不是 2019 年版原<span class="nb">樣搬回來。<sup><a href="#fn1">1</a></sup></span></p><div class="vs w">
+<div class="vr"><div class="h">「以後更難被列為」<small>常<span class="nb">見說法</span></small></div><div class="o"><small>原文<span class="nb">怎麼寫</span></small>
+<span class="chip ok"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="currentColor" r="8"></circle><path d="M4.8 8.8l2.5 2.5 4.9-5.2" fill="none" stroke="var(--paper)" stroke-width="1.8"></path></svg>官方文字支持</span> 最終指引寫明新門檻比 2023 年版高；財政部幕僚在 3/25 會議也說，提案就是要把門檻<span class="nb">定得很高。<sup><a href="#fn1">1</a><a href="#fn8">8</a></sup></span><br/>
+<span class="chip mid"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="none" r="7.2" stroke="currentColor" stroke-width="1.6"></circle><path d="M8.5 1.3a7.2 7.2 0 0 1 0 14.4z" fill="currentColor"></path></svg>權力還在</span> 法律給的指定權沒有動，緊急時也仍可免除或調整通知、<span class="nb">聽證程序。<sup><a href="#fn1">1</a><a href="#fn7">7</a></sup></span><br/>
+<span class="chip out"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="none" r="7.2" stroke="currentColor" stroke-width="1.6"></circle><path d="M5 8.5h7" stroke="currentColor" stroke-width="1.8"></path></svg>近年無新指定</span> 稽核單位查 2019-⁠12 到 2024-⁠07，橫跨 2019、2023 兩版指引；FSOC 向稽核單位說，這段時間沒有公司被挑<span class="nb">出來指定。<sup><a href="#fn17">17</a></sup></span>
+<details class="oq"><summary><span><b>原文</b>最終<wbr/>指引，<wbr/>聯邦<wbr/>公報<wbr/>第 82650 頁，<wbr/>II.B.6（門檻<wbr/>較高）</span></summary><q>This interpretation represents a higher threshold than the one established in the 2023 Analytic Framework.</q></details>
+<details class="oq"><summary><span><b>原文</b>FSOC 2026-⁠03-⁠25 會議<wbr/>紀錄<wbr/>第 11 頁<wbr/>（門檻<wbr/>定<wbr/>得<wbr/>很高）</span></summary><q>She said that the proposal was intended to set the bar for designation very high.</q></details>
+<details class="oq"><summary><span><b>原文</b>最終<wbr/>指引，<wbr/>聯邦<wbr/>公報<wbr/>第 82652 頁，<wbr/>第 IV 節<wbr/>（緊急行動<wbr/>還在）</span></summary><q>The Final Guidance also does not limit the ability of the Council to take emergency action under section 113(f) of the Dodd-Frank Act if the Council determines that such action is necessary or appropriate to prevent or mitigate threats posed by a nonbank financial company to U.S. financial stability.</q></details>
+</div></div>
+<div class="vr"><div class="h">「大型<wbr/>保險、<wbr/>私募、<wbr/>資產<wbr/>管理<wbr/>公司」<small>常<span class="nb">見說法</span></small></div><div class="o"><small>原文<span class="nb">怎麼寫</span></small>
+      最終指引全文沒有出現私募股權、私募基金、私募信貸、避險基金這幾個詞。保險、資產管理、共同基金有出現，都是在回應外界意見時提到。FSOC 的答覆是：不會把任何行業整類排除，所有非銀行金融公司適用同<span class="nb">一套程序。<sup><a href="#fn1">1</a></sup></span>
+<details class="oq"><summary><span><b>原文</b>最終<wbr/>指引，<wbr/>聯邦<wbr/>公報<wbr/>第 82651 頁，<wbr/>II.B.8</span></summary><q>The Council declines to categorically exclude any particular financial sectors or types of nonbank financial companies from its assessment of potential threats to financial stability.</q></details>
+</div></div>
+<div class="vr"><div class="h">「大到不能倒」<small>常<span class="nb">見說法</span></small></div><div class="o"><small>原文<span class="nb">怎麼寫</span></small>
+      這是口語，不是法律用語。法條的標準是公司出事或它的業務「可能威脅美國金融穩定」。這個詞在最終指引只出現一次，而且意思相反：市場若以為政府會救某家公司，它借錢會比較便宜；指定若能讓這種隱形補貼消失，算是對經<span class="nb">濟的好處。<sup><a href="#fn1">1</a><a href="#fn7">7</a></sup></span>
+<details class="oq"><summary><span><b>原文</b>最終<wbr/>指引<wbr/>（財政部 PDF）<wbr/>第 51 頁，<wbr/>「Benefits」段</span></summary><q>Further, the loss of any implicit “too big to fail” subsidy would be considered a benefit to the economy.</q></details>
+</div></div>
+<div class="vr"><div class="h">「恢復 2019 年<wbr/>做法」<small>常<span class="nb">見說法</span></small></div><div class="o"><small>原文<span class="nb">怎麼寫</span></small>
+      新聞稿寫的是恢復「關鍵要素」：<q>The updated guidance restores key elements of the guidance adopted by the Council in 2019, while introducing enhancements intended to underscore the importance of economic growth and economic security to financial stability, strengthen analytical rigor, and increase transparency and engagement with companies and regulators.</q>2019 年版「罕見情況」那句就<span class="nb">沒有回來。<sup><a href="#fn2">2</a><a href="#fn4">4</a></sup></span>
+<details class="oq"><summary><span><b>原文</b>2019 年<wbr/>版<wbr/>指引，<wbr/>聯邦<wbr/>公報<wbr/>第 71750 頁<wbr/>（這句<wbr/>沒有<wbr/>恢復）</span></summary><q>The Council anticipates it would consider a nonbank financial company for a potential determination under section 113 only in rare instances, such as if the products, activities, or practices of a company that pose a potential threat to U.S. financial stability are outside the jurisdiction or authority of financial regulatory agencies.</q></details>
+</div></div>
+<div class="vr"><div class="h">「新規則」<small>常<span class="nb">見說法</span></small></div><div class="o"><small>原文<span class="nb">怎麼寫</span></small>
+      它是 FSOC 說明自己會怎麼做的指引，不是管制公司的法規。不過也不能說改就改：FSOC 偏離這套程序時要說明理由；要修改或廢止，也承諾先公告、<span class="nb">收意見。<sup><a href="#fn1">1</a></sup></span>
+<details class="oq"><summary><span><b>原文</b>最終<wbr/>指引，<wbr/>聯邦<wbr/>公報<wbr/>第 82654 頁，<wbr/>附錄 A 第 I 節</span></summary><q>If the Council were to depart from the process set forth in this document, it would need to provide a reasoned explanation for its action, which would require acknowledging the change in position.</q></details>
+</div></div>
+<div class="vr"><div class="h">「新增<wbr/>點名前的<wbr/>出口」<small>財政部新聞稿<span class="nb">的說法</span></small></div><div class="o"><small>原文<span class="nb">怎麼寫</span></small>
+      新聞稿說這次新設一個點名前的「出口」（off-ramp，讓公司先改善、避免被指定）。2019 年版其實已經有這個概念，也用了同一個詞；這次新的是把時間寫出來，並由 FSOC 主動指出可<span class="nb">以怎麼改。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn4">4</a></sup></span>
+</div></div>
+</div></div></section><section id="s3" class=""><div class="g"><h2 class="sec"><span class="k"><i>3</i>規模與時間線</span><span class="c"><span class="ph">保險 13.1 兆、<wbr>共同基金 24.4 兆美元，</span><span class="ph">名單<wbr>已經空了 8 年</span></span></h2><p class="take">法律上所有非銀行金融公司都在範圍內，所以先看這些行業有多大，再看實際被指定過的只有 4 家，以及它們後來怎麼離<span class="nb">開名單。</span></p><figure class="fig w"><div class="plot2"><div aria-label="美國各類非銀行資產規模，單位兆美元：共同基金 24.4，避險基金總資產 13.9，保險業 13.1，ETF 12.8，貨幣市場基金淨資產 8.4，集合投資基金 6.7，北美私募信貸基金 1.2" class="card rates" role="img">
+<div class="rr"><div class="nm">共同基金</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>24.4 兆</b><small>2025 年 12 月</small></div></div>
+<div class="rr"><div class="nm">避險<wbr/>基金</div><div class="tr"><i class="net" style="width:57%"></i></div><div class="v"><b>13.9 兆</b><small>總資產，<wbr/>2026 年<wbr/>第 2 季</small></div></div>
+<div class="rr"><div class="nm">保險業</div><div class="tr"><i class="net" style="width:53.7%"></i></div><div class="v"><b>13.1 兆</b><small><span class="nb">2025 年底</span></small></div></div>
+<div class="rr"><div class="nm">ETF</div><div class="tr"><i class="net" style="width:52.5%"></i></div><div class="v"><b>12.8 兆</b><small>2025 年 12 月</small></div></div>
+<div class="rr"><div class="nm">貨幣<wbr/>市場<wbr/>基金</div><div class="tr"><i class="net" style="width:34.4%"></i></div><div class="v"><b>8.4 兆</b><small>淨資產，<wbr/>2026 年 6 月</small></div></div>
+<div class="rr"><div class="nm">集合<wbr/>投資<wbr/>基金</div><div class="tr"><i class="net" style="width:27.5%"></i></div><div class="v"><b>6.7 兆</b><small><span class="nb">2025 年底</span></small></div></div>
+<div class="rr"><div class="nm">北美<wbr/>私募<wbr/>信貸</div><div class="tr"><i class="net" style="width:4.9%"></i></div><div class="v"><b>1.2 兆</b><small>2025 年底，<wbr/><span class="nb">估計值</span></small></div></div>
+</div></div></figure><p class="note">單位是兆美元，都取自 FSOC 2026 年報，是實際統計或官方估計。橫條以共同基金為 100% 等比例畫；集合投資基金只算有向監理機關申報的銀行與信託公司。<b>各項的時點和定義不同，彼此也可能重疊，不能相加成「受影響的總資產」。</b><sup><a href="#fn6">6</a></sup> 同一份年報談資金市場壓力的部分，見本站 2026-⁠12-⁠12 那篇；全球口徑的 298.1 兆美元，見本站 <span class="nb">2026-⁠12-⁠15 那篇。<sup><a href="#fn18">18</a></sup></span></p><figure class="fig w"><figcaption><h3 class="ft">「私募」<wbr>在裡<wbr>面<wbr>占<wbr>多大？</h3></figcaption><div class="plot2"><div aria-label="一格代表 2,000 億美元：共同基金 24.4 兆美元是 122 格；北美私募信貸基金 1.2 兆美元是 6 格" class="card units" role="img">
+<div class="urow"><div class="nm">共同基金<small>24.4 兆美元⁠｜<wbr/>122 格⁠｜<wbr/>官方<wbr/><span class="nb">統計</span></small></div><div class="cells" data-n="122"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
 <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
 <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
 <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
 <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-    <div class="urow"><div class="nm">北美私募信貸基金<small>1.2 兆美元｜6 格｜官方估計</small></div><div class="cells" data-n="6"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-  </div>
-  <p class="note">一格是 2,000 億美元。共同基金大約是北美私募信貸基金的 20 倍，放在一起只為了看量級。<span class="rj">研究者推算</span><sup><a href="#fn6">6</a></sup> 私募信貸長得快：2019 年底只有約 5,710 億美元。<sup><a href="#fn6">6</a></sup></p>
-
-  <h3 class="subh">被指定過的 4 家，後來怎麼了？</h3>
-  <div class="card ms" role="img" aria-label="被指定的天數：GE Capital 1,086 天，2013-07-08 到 2016-06-28；AIG 1,544 天，2013-07-08 到 2017-09-29；保德信 1,854 天，2013-09-19 到 2018-10-17；MetLife 468 天，2014-12-18 到 2016-03-30 法院判決。最後一家解除到最終指引刊登約 8.2 年">
-    <div class="bars">
-      <div><b>1,086 天</b><i style="height:58.6%"></i></div>
-      <div><b>1,544 天</b><i style="height:83.3%"></i></div>
-      <div><b>1,854 天</b><i style="height:100%"></i></div>
-      <div><b>468 天</b><i style="height:25.2%"></i></div>
-    </div>
-    <div class="lab">
-      <div>GE Capital<small>2013-07-08 至<br>2016-06-28</small></div>
-      <div>AIG<small>2013-07-08 至<br>2017-09-29</small></div>
-      <div>保德信<small>2013-09-19 至<br>2018-10-17</small></div>
-      <div>MetLife<small>2014-12-18 至<br>2016-03-30</small></div>
-    </div>
-    <div class="ruler" aria-hidden="true">
-      <span style="flex:5.3">有公司被指定<br>約 5.3 年</span><span class="none-listed" style="flex:8.2">名單是空的，約 8.2 年（算到這次刊登）</span>
-    </div>
-  </div>
-  <p class="note">天數是指定日到解除日（MetLife 到法院判決日）的間隔，長條高度以保德信為 100%；下方時間尺從第一家被指定算到最終指引刊登。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a><a href="#fn10">10</a><a href="#fn13">13</a><a href="#fn14">14</a></sup> 保德信的解除日，財政部頁面寫 2018-10-16，新聞稿標 2018-10-17，本文用後者計算。<sup><a href="#fn10">10</a><a href="#fn13">13</a></sup></p>
-
-  <div class="tbl-wrap">
-    <table class="ctbl">
-      <thead><tr><th>公司</th><th>怎麼離開名單</th><th>官方寫的理由或過程</th></tr></thead>
-      <tbody>
-        <tr><td><b>GE Capital</b>（奇異集團的金融公司）</td><td>FSOC 表決解除，無人反對、1 人迴避</td><td>公司大量出售資產、改變資金來源、重整組織，威脅大幅降低。<sup><a href="#fn11">11</a></sup></td></tr>
-        <tr><td><b>AIG</b>（保險）</td><td>FSOC 表決解除，6 比 3、1 人迴避</td><td>重新評估後撤銷；投反對票的是消費者金融保護局、FDIC、聯邦住房金融局的首長。<sup><a href="#fn12">12</a></sup></td></tr>
-        <tr><td><b>保德信</b>（保險）</td><td>FSOC 表決解除，一致通過</td><td>當時的財政部長說，詳細分析顯示公司威脅金融穩定的風險不大。<sup><a href="#fn13">13</a></sup></td></tr>
-        <tr><td><b>MetLife</b>（大都會人壽）</td><td>地方法院撤銷，不是 FSOC 解除</td><td>FSOC 當初以 9 比 1 指定。法院認為它刻意沒有考慮指定對公司的成本；政府原本上訴，2018-01-18 財政部長說已經和解。<sup><a href="#fn4">4</a><a href="#fn14">14</a><a href="#fn15">15</a></sup></td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <h3 class="subh">為什麼這些案子會把規則推往這個方向？</h3>
-  <p class="take">關鍵是 MetLife 案。法院說 FSOC 只算指定的好處、沒算代價。財政部 2017 年 11 月的報告接著建議三件事：評估公司出事的可能性、做成本效益分析、給被指定的公司清楚的出口。2019 年版把可能性評估和成本效益分析寫進去，並註明要讓以後的指定符合這個判決、把成本算進去。<sup><a href="#fn4">4</a><a href="#fn15">15</a></sup></p>
-  <details class="oq"><summary>原文：2019 年版指引，聯邦公報第 71755 頁，註 34 引述的法院判決</summary><q>FSOC purposefully omitted any consideration of the cost of designation to MetLife.</q></details>
-  <p class="take">2023 年版又拿掉，理由是法律沒有要求成本效益分析、金融危機難以預測，這些步驟會拖住 FSOC。<sup><a href="#fn5">5</a></sup> 2026 年版再放回去；貝森特在 3/25 會議上說，早年 4 次指定的經驗，顯示把點名公司當主要工具有重大缺點。<sup><a href="#fn8">8</a></sup></p>
-  <details class="oq"><summary>原文：2023 年版指引，聯邦公報第 80111 頁，II.B</summary><q>The Final Guidance removes three significant but inappropriate prerequisites to the exercise of the Council's nonbank financial company designation authority that were created by the 2019 Interpretive Guidance.</q></details>
-
-  <h3 class="subh">從 2012 年到生效日</h3>
-  <ol class="tl">
-    <li class="us"><div class="d">2012-04-11</div><div class="e">FSOC 發布第一版指定程序與指引。<span class="lv lvA">A</span><sup><a href="#fn1">1</a></sup></div></li>
-    <li class="us"><div class="d">2013～2014</div><div class="e">四家公司陸續被指定，各家日期見上圖。<span class="lv lvA">A</span><sup><a href="#fn10">10</a></sup></div></li>
-    <li class="us"><div class="d">2016～2018</div><div class="e">MetLife 的指定被法院撤銷，另外三家由 FSOC 解除；2018 年 10 月起名單清空。<span class="lv lvA">A</span><sup><a href="#fn10">10</a><a href="#fn14">14</a></sup></div></li>
-    <li class="us"><div class="d">2019-12-30</div><div class="e">2019 年版指引刊登：先處理活動、要做成本效益分析。<span class="lv lvA">A</span><sup><a href="#fn4">4</a></sup></div></li>
-    <li class="us"><div class="d">2023-11-17</div><div class="e">2023 年版指引刊登，拿掉三道前置條件。<span class="lv lvA">A</span><sup><a href="#fn5">5</a></sup></div></li>
-    <li class="us"><div class="d">2025-07-14</div><div class="e">19 個公會聯名寫信給財政部長，要求恢復 2019 年版。<span class="lv lvU">單方說法</span><sup><a href="#fn19">19</a></sup></div></li>
-    <li class="us"><div class="d">2026-03-25</div><div class="e">FSOC 一致通過提案，3/30 刊登，收意見到 5/14。<span class="lv lvA">A</span><sup><a href="#fn8">8</a><a href="#fn9">9</a></sup></div></li>
-    <li class="big"><div class="d">2026-12-10<small>美東時間</small></div><div class="e"><b>FSOC 一致通過最終指引</b>，同時撤銷 2023 年的分析框架，也通過 2026 年報。<span class="lv lvA">A</span><sup><a href="#fn3">3</a></sup></div></li>
-    <li class="us"><div class="d">2026-12-15</div><div class="e">最終指引刊登聯邦公報，距提案刊登 260 天。<span class="lv lvA">A</span><span class="rj">研究者推算</span><sup><a href="#fn1">1</a><a href="#fn9">9</a></sup></div></li>
-    <li class="fut"><div class="d">2027-01-14<small>還沒到</small></div><div class="e">最終指引生效，距 12/19 還有 26 天。<span class="lv lvA">A</span><span class="rj">研究者推算</span><sup><a href="#fn1">1</a></sup></div></li>
-  </ol>
-  <p class="note">日期是美國日期。2023 年版的通過日，官方文件彼此對不上：財政部頁面、3/25 會議紀錄和 2023 年版原文寫 2023-11-03，這次的最終指引寫 2023-11-14，原因不明，所以時間線只列刊登日。<sup><a href="#fn1">1</a><a href="#fn5">5</a><a href="#fn8">8</a><a href="#fn10">10</a></sup></p>
-</section>
-
-<section id="s4">
-  <h2 class="sec">各方說法：26 封意見信有 19 封支持，反對方擔心最後由大眾買單</h2>
-  <p class="take">贊成方說指定應該是「最後手段」，政府不該挑贏家輸家。反對方說，拿掉嚴管的壓力，公司會更敢冒險。下面的委員發言都出自 <b>2026-03-25 的提案會議</b>；12/10 通過最終版那次的會議紀錄還沒公布。<sup><a href="#fn8">8</a><a href="#fn16">16</a></sup></p>
-
-  <div class="card band" role="img" aria-label="26 封意見信的立場，依 FSOC 分類：19 封大致支持，5 封大致反對，2 封與提案無關">
-    <div class="rowlab">26 封意見信的立場（FSOC 自己的分類）</div>
-    <div class="track"><div class="seg num" style="width:73.1%"></div><div class="seg ask" style="width:19.2%"></div><div class="seg no" style="width:7.7%"></div></div>
-    <div class="ticks"><span style="left:0">0</span><span style="left:73.1%">19</span><span class="low" style="left:92.3%">24</span><span style="left:100%">26 封</span></div>
-    <div class="keyl">
-      <span><i style="background:var(--b-net)"></i>大致支持：19 封</span>
-      <span><i style="background:var(--b-add)"></i>大致反對：5 封</span>
-      <span><i style="background:var(--b-oth)"></i>談的事與提案無關：2 封</span>
-    </div>
-  </div>
-  <p class="note">寬度是封數占 26 封的比例。<span class="rj">研究者推算</span> 來信的人：公司或公會 13 封、倡議團體 7 封、研究與教育機構 2 封、個人 2 封、科技公司 1 封、6 位學者聯名 1 封。封數多不代表民意，公司和公會本來就占一半。<sup><a href="#fn1">1</a></sup></p>
-
-  <h3 class="subh">外界提的要求，FSOC 收了哪些？</h3>
-  <div class="rul">
-    <div class="r"><div class="issue">每年都能口頭聽證<small>一名評論者要求</small></div><span class="chip ok">採納</span><div class="why">從每 5 年一次改成每年一次。<sup><a href="#fn1">1</a></sup></div></div>
-    <div class="r"><div class="issue">不要把「資產估值」當成脆弱因素<small>多數評論者反對列入或有疑慮</small></div><span class="chip ok">採納</span><div class="why">FSOC 同意其他因素已經涵蓋，從清單刪掉。<sup><a href="#fn1">1</a></sup></div></div>
-    <div class="r"><div class="issue">180 天補救期可以延長<small>數名評論者要求</small></div><span class="chip mid">有條件採納</span><div class="why">只能延一次，最多 60 天，而且公司要有實質進展。<sup><a href="#fn1">1</a></sup></div></div>
-    <div class="r"><div class="issue">先認定公司「很可能出事」才能指定<small>部分評論者要求</small></div><span class="chip bad">沒採納</span><div class="why">FSOC 說這會讓指定的負擔過重，而且很難預測。<sup><a href="#fn1">1</a></sup></div></div>
-    <div class="r"><div class="issue">排除共同基金、保險業<small>數名評論者主張不適合指定</small></div><span class="chip bad">沒採納</span><div class="why">FSOC 不整類排除，只說會依個別公司的特性和既有監理來分析。<sup><a href="#fn1">1</a></sup></div></div>
-    <div class="r"><div class="issue">不要規定「先處理活動，才能指定公司」<small>反對方要求</small></div><span class="chip bad">沒採納</span><div class="why">FSOC 說法律給它很大的裁量空間，而且指定權仍然保留。<sup><a href="#fn1">1</a></sup></div></div>
-  </div>
-
-  <h3 class="subh">主管機關怎麼說</h3>
-  <div class="cl">
-    <div class="card cc"><div class="top"><span class="lv lvA">A 新聞稿</span></div><p><b>財政部長貝森特（FSOC 主席）：</b>這套框架強化的是市場紀律的作用，而不是靠政府介入。</p>
-      <details class="oq"><summary>原文：財政部新聞稿，2026-12-10，第 4 段</summary><q>This framework reinforces the role of market discipline, rather than government intervention, to address potential risks posed by nonbank financial companies.</q></details>
-      <p class="chk">核對：這是他對政策方向的主張；文件同時保留指定權。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></p></div>
-    <div class="card cc"><div class="top"><span class="lv lvA">A 會議紀錄 3/25</span></div><p><b>聯準會主席鮑爾（當時）：</b>支持提案，認為把指定門檻定得很高是適當的，也符合第 113 條的授權。</p>
-      <details class="oq"><summary>原文：3/25 會議紀錄第 12 頁</summary><q>He said that he believed it is appropriate that the Council set the bar for designation very high, as described in the presentation, and he said that he believed that this approach was consistent with the Council’s designation authority under section 113 of the Dodd-Frank Act.</q></details>
-      <p class="chk">核對：12/10 通過最終版時，出席的聯準會主席已換成 Kevin Warsh。<sup><a href="#fn3">3</a><a href="#fn8">8</a></sup></p></div>
-    <div class="card cc"><div class="top"><span class="lv lvA">A 會議紀錄 3/25</span></div><p><b>證管會（SEC）主席艾金斯：</b>提案是往對的方向走一步，但指定非銀行公司這個做法本身就有缺陷，根本問題只有國會能改。</p>
-      <details class="oq"><summary>原文：3/25 會議紀錄第 12 頁</summary><q>He said that the proposal represented a meaningful step in the right direction, but does not, and cannot, resolve the fundamental issues with designation of nonbank financial companies, an approach that he said was ill-advised and flawed in the Dodd-Frank Act.</q></details>
-      <p class="chk">核對：紀錄裡他批評制度，但沒有主張 FSOC 自行停用指定權。<sup><a href="#fn8">8</a></sup></p></div>
-    <div class="card cc"><div class="top"><span class="lv lvA">A 會議紀錄 3/25</span></div><p><b>聯邦存款保險公司（FDIC）主席希爾：</b>要預測各種非銀行公司出事的連鎖影響非常難，指定難免變成挑贏家和輸家；為大銀行設計的規定，也未必適合其他行業。</p>
-      <details class="oq"><summary>原文：3/25 會議紀錄第 12 頁</summary><q>He said that trying to project the systemic impact of financial distress for a diverse set of nonbank financial companies is an extremely difficult task, and he stated that designating nonbank financial companies inevitably results in picking winners and losers.</q></details>
-      <p class="chk">核對：這是他的看法，紀錄沒有附數據。<sup><a href="#fn8">8</a></sup></p></div>
-    <div class="card cc"><div class="top"><span class="lv lvA">A 會議紀錄 3/25</span><span class="lv lvU">有利益關係</span></div><p><b>貨幣監理署署長 Gould：</b>他先說明自己 2014 年是協助 MetLife 應對指定程序的團隊成員，接著說政府當年對 MetLife 的做法，是他職涯中見過最嚴重的濫權之一。他支持恢復成本效益分析和可能性評估。</p>
-      <details class="oq"><summary>原文：3/25 會議紀錄第 12 頁</summary><q>Jonathan Gould, Comptroller of the Currency, noted that he had been part of the team of lawyers and consultants that assisted MetLife during the Council’s designation process for the company in 2014. He stated that the government’s efforts with regard to MetLife were among the most egregious abuses of government power that he had witnessed in his career.</q></details>
-      <p class="chk">核對：他曾站在 MetLife 那一邊，這句評語只能當單方說法。<sup><a href="#fn8">8</a></sup></p></div>
-    <div class="card cc"><div class="top"><span class="lv lvA">A 會議紀錄 3/25</span></div><p><b>聯邦住房金融局（FHFA）局長 Pulte：</b>非銀行房貸公司對房市資金很重要，非銀行公司一旦受到干擾，會威脅全國的住房金融體系。</p>
-      <details class="oq"><summary>原文：3/25 會議紀錄第 13 頁</summary><q>He stated that any disruptions to nonbank financial companies pose a threat to the national housing finance system and could have disastrous implications for the American people.</q></details>
-      <p class="chk">核對：同一個前提，反對方的結論剛好相反，認為正因為重要才該評估指定。<sup><a href="#fn8">8</a><a href="#fn20">20</a></sup></p></div>
-    <div class="card cc"><div class="top"><span class="lv lvA">A 會議紀錄 3/25</span></div><p><b>州監理官代表 Kruse（北達科他州，沒有投票權）：</b>許多非銀行公司主要由州政府監理，和州監理機關諮詢、協調，應該被看成指定程序的核心優勢。</p>
-      <details class="oq"><summary>原文：3/25 會議紀錄第 13 頁</summary><q>She said that state regulators are the primary prudential and market conduct supervisors of many nonbank financial companies.</q></details>
-      <p class="chk">核對：最終指引寫明會和聯邦、州兩級監理機關一起處理風險。<sup><a href="#fn1">1</a><a href="#fn8">8</a></sup></p></div>
-    <div class="card cc"><div class="top"><span class="lv lvA">A 最終指引</span></div><p><b>FSOC 回應質疑：</b>有人說新程序的障礙多到幾乎不可能再指定任何公司。FSOC 的回答是，法定的指定權還在。</p>
-      <details class="oq"><summary>原文：最終指引，聯邦公報第 82647 頁，II.B.2</summary><q>The Council retains its statutory authority to designate nonbank companies under the Final Guidance.</q></details>
-      <p class="chk">核對：FSOC 說明了權力還在，沒有估計以後指定會減少多少。<sup><a href="#fn1">1</a></sup></p></div>
-  </div>
-
-  <h3 class="subh">業界與民間團體怎麼說</h3>
-  <div class="cl">
-    <div class="card cc"><div class="top"><span class="lv lvU">單方說法</span></div><p><b>19 個公會聯名（2025-07-14）：</b>包括證券業、壽險、基金、避險基金、房貸等公會。主張恢復 2019 年版，把指定當成最後手段；批評 2023 年版可能把出事機率 1% 和 99% 的公司一視同仁。</p>
-      <details class="oq"><summary>原文：聯名信，「Designation should be…」小標</summary><q>Designation should be a tool of last resort.</q></details>
-      <p class="chk">核對：信寫在提案之前 8 個多月。<span class="rj">研究者推算</span> 先處理活動、成本效益分析、評估出事可能性這三項，最終版都放回來了。1% 對 99% 是信裡的比喻，不是統計。<sup><a href="#fn1">1</a><a href="#fn19">19</a></sup></p></div>
-    <div class="card cc"><div class="top"><span class="lv lvU">單方說法</span></div><p><b>國際金融協會（IIF，2026-05-14）：</b>歡迎恢復「先處理活動」、成本效益分析和「嚴重傷害」門檻，但要求把程序承諾改成強制義務，並為保險、資產管理業寫專門的分析指引。</p>
-      <p class="chk">核對：最終指引仍寫明沒有拘束力，也沒有寫行業專門指引，這兩項沒有照辦。<sup><a href="#fn1">1</a><a href="#fn21">21</a></sup></p></div>
-    <div class="card cc"><div class="top"><span class="lv lvU">單方說法</span></div><p><b>AFR 教育基金、Public Citizen、Sierra Club（2026-05-14）：</b>反對提案。理由是更難指定高風險公司，威脅更可能沒人處理，公司少了被嚴管的顧慮會更敢冒險，最後可能由大眾出錢救。</p>
-      <details class="oq"><summary>原文：聯名意見信第 1 頁</summary><q>The proposal will make it more difficult to designate firms that pose risks to U.S. financial stability, threatening FSOC’s stated goals of economic growth and security.</q></details>
-      <details class="oq"><summary>原文：聯名意見信第 2 頁</summary><q>Eroding FSOC’s designation authority increases the likelihood that threats to U.S. financial stability will go unaddressed, emboldens NFCs to increase risk taking by removing the specter of enhanced supervision, and risks putting the public on the hook for firm bailouts.</q></details>
-      <p class="chk">核對：「可能拖慢」這一點，FSOC 自己也列為主要代價；「大眾買單」是他們的預測。<sup><a href="#fn1">1</a><a href="#fn20">20</a></sup></p></div>
-  </div>
-</section>
-
-<section id="s5">
-  <h2 class="sec">對台灣的影響：官方文件沒有提到台灣，只看得到一個制度接點</h2>
-  <p class="take">最終指引、財政部新聞稿、FSOC 2026 年報和金融穩定理事會（FSB）12/15 的新聞稿，全文都沒有出現台灣。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn6">6</a><a href="#fn18">18</a></sup></p>
-  <p class="take"><b>唯一的接點是外國公司也算在內。</b>第 113 條 (b) 項讓 FSOC 也能指定外國的非銀行金融公司，看的是它在美國的曝險、負債和業務。指引規定，公司進入第一階段審查時，FSOC 最晚要在通知公司的同時，通知它的本國監理機關。哪一國的公司都一樣，現在沒有任何公司在審查中。<sup><a href="#fn1">1</a><a href="#fn6">6</a><a href="#fn7">7</a></sup></p>
-  <details class="oq"><summary>原文：最終指引，聯邦公報第 82659 頁，附錄 A 第 IV 節 a</summary><q>For any company under review in Stage 1 that is regulated by a primary financial regulatory agency or home country supervisor, the Council will notify the regulator or supervisor that the company is under review no later than the time the company is notified.</q></details>
-  <p class="note">想知道保險業在台灣金融體系占多大，本站 2026-12-15 那篇整理過：2025 年底占金融機構資產 32.91%（金管會保險局）。那是台灣國內的統計，和這份美國指引沒有連動。</p>
-</section>
-
-<section id="s6">
-  <h2 class="sec">接下來看什麼：先看是否照期生效，再看名單是不是一直空著</h2>
-  <p class="take">本文的判斷有兩個：門檻變高、名單是空的。下面每一列都寫明，看到什麼就代表其中一個要改。</p>
-  <div class="nx">
-    <div class="nr"><div class="d">2027-01-14</div><div class="t"><b>最終指引生效。</b>財政部的「指定」頁已經把這一版列在現行指引。若聯邦公報在這之前刊出延後或撤回的公告，生效日就要改。<sup><a href="#fn1">1</a><a href="#fn10">10</a></sup></div></div>
-    <div class="nr"><div class="d u">日期未公布</div><div class="t"><b>FSOC 下一次會議。</b>法律要求至少每季開一次，日期要等通知委員後才公布。會後摘要若寫到審查或指定某家公司，「名單是空的」就要改。<sup><a href="#fn16">16</a></sup></div></div>
-    <div class="nr"><div class="d u">下次會議之後</div><div class="t"><b>12/10 的會議紀錄。</b>通常在下次會議核准後上網。表決是一致通過，但若有委員在發言中表示保留，「各方說法」那一節要補。<sup><a href="#fn3">3</a><a href="#fn16">16</a></sup></div></div>
-    <div class="nr"><div class="d u">2027 年，日期未定</div><div class="t"><b>FSOC 2027 年報。</b>看它是否仍寫沒有公司被指定、也沒有公司在審查。只要這句話變了，就代表新程序開始用在真實的公司上。<sup><a href="#fn6">6</a></sup>
-      <details class="oq"><summary>原文：FSOC 2026 年報第 65 頁，5.1.2（拿來和明年對照）</summary><q>As of the date of this report, no nonbank financial companies are subject to a final determination by the Council under Section 113 of the Dodd-Frank Act or are under review in Stage 1 or Stage 2 of the Council’s designation process.</q></details></div></div>
-    <div class="nr"><div class="d u">隨時</div><div class="t"><b>有公司公開說自己被審查。</b>FSOC 不會主動公布審查中的公司；但公司自己公開後，有人詢問，FSOC 會確認。<sup><a href="#fn1">1</a></sup>
-      <details class="oq"><summary>原文：最終指引，聯邦公報第 82660 頁，附錄 A 第 IV 節 c</summary><q>The Council does not intend to publicly announce the name of any nonbank financial company that is under evaluation prior to a Final Determination with respect to such company.</q></details></div></div>
-    <div class="nr"><div class="d u">隨時</div><div class="t"><b>FSOC 再改指引。</b>2019、2023、2026 年已經改了三次。聯邦公報若出現新的提案，門檻可能再變；照 FSOC 的承諾，要先公告收意見才能改。<sup><a href="#fn1">1</a></sup></div></div>
-    <div class="nr"><div class="d u">隨時</div><div class="t"><b>有人提告。</b>到 12/19 為止沒有查到針對最終指引的訴訟。若法院受理並停止適用其中一部分，FSOC 寫明其餘部分仍繼續有效。<sup><a href="#fn1">1</a></sup></div></div>
-  </div>
-  <div class="miss">
-    <h3>這篇沒涵蓋的</h3>
-    <ul>
-      <li>26 封意見信的全文：只取得 AFR 等三個團體那封的全文，和國際金融協會的頁面摘要；哪 5 封被 FSOC 歸為反對，無法逐封確認</li>
-      <li>投資公司協會（ICI）2026 年的意見信，沒有取得</li>
-      <li>MetLife 案上訴終結的法院命令原文：只有財政部長 2018-01-18 的聲明</li>
-      <li>GE Capital 和保德信當初被指定時的表決票數</li>
-      <li>12/10 會議上各委員說了什麼：會議紀錄還沒公布</li>
-      <li>哪些公司曾經或可能被審查：FSOC 不公布，本文也不猜</li>
-      <li>參議員華倫（Elizabeth Warren）對 FSOC 的信件與聲明，原文沒有取得</li>
-      <li>個別公司值不值得投資</li>
-    </ul>
-  </div>
-
-  <div class="related">
-    <h3>相關議題<small>這篇沒展開、值得再追的問題；之後做成解析會在這裡加連結</small></h3>
-    <ol>
-      <li><span class="rq">過去 4 家被解除指定，是公司自己改了，還是規則改了？</span><span class="rw">若多半是公司自己縮小規模，這次「更難指定」對實際名單的影響就比字面小。</span></li>
-      <li><span class="rq">新指引把風險交給各主管機關，2026 年這些機關是在放鬆還是加強規定？</span><span class="rw">「先處理活動」要靠現有監理機關補位；它們若在放鬆，「更難指定」可能留下空檔。</span></li>
-      <li><span class="rq">26 封意見信各自要什麼？保險、資產管理與倡議團體的訴求差在哪？</span><span class="rw">最終版採納與不採納哪些意見，目前只有 FSOC 自己的整理，逐封核對才能判斷。</span></li>
-      <li><span class="rq">FSOC 年報的美國各類資產，和 12/15 FSB 全球 298.1 兆對得起來嗎？</span><span class="rw">前一篇寫全球非銀行占比創高；美國這幾項口徑若對不上，就不能說美國占多少。</span></li>
-    </ol>
-  </div>
-</section>
-
-<section id="sources">
-  <h2 class="sec">來源與核對</h2>
-  <p class="trial"><b>這篇怎麼寫的：</b>以聯邦公報刊登的最終指引為主，逐項對照 2019、2023 年版原文，再用 FSOC 年報、會議紀錄、法條和法院意見補上規模、歷史與各方發言。沒有引用任何媒體報導。公會與民間團體的信件一律標為單方說法。</p>
-  <div class="card srcbar" role="img" aria-label="註腳 21 則：官方原文 18 則、單方說法 3 則">
-    <div class="track">
-      <i class="a" style="width:85.7%">官方原文 18</i><i class="u" style="width:14.3%">3</i>
-    </div>
-    <div class="keyl">
-      <span><i style="background:var(--ok)"></i>A 當事機關原文：18 則</span>
-      <span><i style="background:var(--tw)"></i>公會與民間團體自己的說法：3 則</span>
-    </div>
-  </div>
-  <div class="stats">
-    <div class="stat"><b>21 則</b><span>來源，其中 18 則是官方原文</span></div>
-    <div class="stat"><b>3 版</b><span>指引原文逐項對照：2019、2023、2026</span></div>
-    <div class="stat"><b>4 家</b><span>歷來被指定過的非銀行公司，現在 0 家</span></div>
-  </div>
-  <div class="card fn">
-    <ol>
-      <li id="fn1"><span class="lv lvA">A</span>聯邦公報，FSOC 最終解釋性指引 Authority To Require Supervision and Regulation of Certain Nonbank Financial Companies（91 FR 82642，第 82642～82661 頁），2026-12-15，<a href="https://www.federalregister.gov/documents/full_text/text/2026/12/15/2026-25524.txt">federalregister.gov 全文</a>；同一份文件的財政部版本（58 頁），<a href="https://home.treasury.gov/system/files/261/2026-Interpretive-Guidance-Regarding-Authority-to-Require-Supervision-and-Regulation-of-Certain-Nonbank-Financial-Companies.pdf">home.treasury.gov PDF</a>。</li>
-      <li id="fn2"><span class="lv lvA">A</span>美國財政部新聞稿，Financial Stability Oversight Council Issues Guidance on Nonbank Financial Company Designations and Releases 2026 Annual Report，2026-12-10，<a href="https://home.treasury.gov/news/press-releases/sb0710/">home.treasury.gov sb0710</a>。</li>
-      <li id="fn3"><span class="lv lvA">A</span>FSOC 2026-12-10 會後摘要（readout）：表決結果與出席名單，<a href="https://home.treasury.gov/system/files/261/FSOC_20261210_Readout.pdf">home.treasury.gov PDF</a>。</li>
-      <li id="fn4"><span class="lv lvA">A</span>聯邦公報，2019 年版指引（84 FR 71740），2019-12-30 刊登、2020-01-29 生效，<a href="https://www.govinfo.gov/content/pkg/FR-2019-12-30/html/2019-27108.htm">govinfo.gov 2019-27108</a>。註 34 引述 MetLife 案判決。</li>
-      <li id="fn5"><span class="lv lvA">A</span>聯邦公報，2023 年版指引（88 FR 80110），2023-11-17 刊登、2024-01-16 生效，<a href="https://www.federalregister.gov/documents/full_text/text/2023/11/17/2023-25053.txt">federalregister.gov 2023-25053</a>。</li>
-      <li id="fn6"><span class="lv lvA">A</span>FSOC 2026 年報，2026-12-10 通過，<a href="https://home.treasury.gov/system/files/261/FSOC2026AnnualReport.pdf">home.treasury.gov PDF</a>。規模數字在第 33、36、51、53、54、55、61 頁；「沒有公司被指定」在第 65 頁。</li>
-      <li id="fn7"><span class="lv lvA">A</span>美國法典第 12 編第 5323 條（《陶德－法蘭克法》第 113 條），2024 年版，<a href="https://www.govinfo.gov/content/pkg/USCODE-2024-title12/html/USCODE-2024-title12-chap53-subchapI-partA-sec5323.htm">govinfo.gov 5323</a>。</li>
-      <li id="fn8"><span class="lv lvA">A</span>FSOC 2026-03-25 會議紀錄（17 頁），<a href="https://home.treasury.gov/system/files/261/FSOC_20260325_Minutes.pdf">home.treasury.gov PDF</a>。委員發言是紀錄的轉述，在第 9～13 頁。</li>
-      <li id="fn9"><span class="lv lvA">A</span>聯邦公報，2026 年提案版（91 FR 15551），2026-03-30 刊登、2026-05-14 意見截止，<a href="https://www.federalregister.gov/documents/full_text/text/2026/03/30/2026-06114.txt">federalregister.gov 2026-06114</a>。</li>
-      <li id="fn10"><span class="lv lvA">A</span>美國財政部「指定」頁（FSOC Designations）：歷來指定與解除日期、現行與歷史指引，2026-12-19 查閱，<a href="https://home.treasury.gov/policy-issues/financial-markets-financial-institutions-and-fiscal-service/fsoc/designations">home.treasury.gov designations</a>。</li>
-      <li id="fn11"><span class="lv lvA">A</span>美國財政部新聞稿，解除 GE Capital 的指定，2016-06-29，<a href="https://home.treasury.gov/news/press-releases/jl0503">home.treasury.gov jl0503</a>。</li>
-      <li id="fn12"><span class="lv lvA">A</span>美國財政部新聞稿，解除 AIG 的指定，2017-09-29，<a href="https://home.treasury.gov/news/press-releases/sm0169">home.treasury.gov sm0169</a>。</li>
-      <li id="fn13"><span class="lv lvA">A</span>美國財政部新聞稿，解除保德信的指定，2018-10-17，<a href="https://home.treasury.gov/news/press-releases/sm525">home.treasury.gov sm525</a>。</li>
-      <li id="fn14"><span class="lv lvA">A</span>美國哥倫比亞特區地方法院，MetLife, Inc. v. Financial Stability Oversight Council 意見書，2016-05-25（回顧 2016-03-30 判決與 9 比 1 的指定表決），<a href="https://www.govinfo.gov/content/pkg/USCOURTS-dcd-1_15-cv-00045/pdf/USCOURTS-dcd-1_15-cv-00045-1.pdf">govinfo.gov PDF</a>。</li>
-      <li id="fn15"><span class="lv lvA">A</span>美國財政部，財政部長努欽（Steven Mnuchin）關於 MetLife 案上訴的聲明，2018-01-18，<a href="https://home.treasury.gov/news/press-releases/sm0254">home.treasury.gov sm0254</a>。</li>
-      <li id="fn16"><span class="lv lvA">A</span>FSOC 會議頁：會議日期、紀錄與摘要的公布方式，2026-12-19 查閱，<a href="https://home.treasury.gov/policy-issues/financial-markets-financial-institutions-and-fiscal-service/fsoc/council-meetings">home.treasury.gov council-meetings</a>。</li>
-      <li id="fn17"><span class="lv lvA">A</span>金融監理稽核長協會（CIGFO），Audit of the Financial Stability Oversight Council’s Designation of Nonbank Financial Companies，2026 年 7 月，<a href="https://fdicoig.gov/sites/default/files/reports/2026-07/FSOCs%20Designation%20of%20Nonbank%20Financial%20Companies.pdf">fdicoig.gov PDF</a>。查核期間是 2019 年 12 月到 2024 年 7 月。</li>
-      <li id="fn18"><span class="lv lvA">A</span>金融穩定理事會（FSB）新聞稿，FSB reports rise in nonbank financial intermediation to $298.1 trillion in 2025，2026-12-15，<a href="https://www.fsb.org/2026/12/fsb-reports-rise-in-nonbank-financial-intermediation-to-298-1-trillion-in-2025/">fsb.org</a>。</li>
-      <li id="fn19"><span class="lv lvU">單方說法</span>SIFMA 資產管理組等 19 個公會致財政部長聯名信，FSOC Non-Bank Guidance (Joint Trades)，2025-07-14，<a href="https://www.sifma.org/advocacy/letters/fsoc-non-bank-guidance-joint-trades">sifma.org</a>。</li>
-      <li id="fn20"><span class="lv lvU">單方說法</span>Americans for Financial Reform Education Fund、Public Citizen、Sierra Club 聯名意見信，2026-05-14，<a href="https://www.citizen.org/wp-content/uploads/AFR_PC_SC_FSOC-nonbank-designation-comment-5.14.2026.pdf">citizen.org PDF</a>。</li>
-      <li id="fn21"><span class="lv lvU">單方說法</span>國際金融協會（IIF）意見信頁面摘要，2026-05-14，<a href="https://www.iif.com/Publications/ID/6560/IIF-Response-to-FSOCs-2026-Proposed-Guidance-on-Nonbank-Financial-Company-Designations">iif.com</a>。</li>
-    </ol>
-  </div>
-  <p class="foot">日期除另外註明都是美國日期。英文原文以官方文件為準，中文說明是本文的整理。這頁是資訊整理，不是投資建議。</p>
-</section>
-
+<div class="urow"><div class="nm">北美<wbr/>私募<wbr/>信貸<wbr/>基金<small>1.2 兆美元⁠｜<wbr/>6 格⁠｜<wbr/>官方<wbr/><span class="nb">估計</span></small></div><div class="cells" data-n="6"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+</div></div><div class="ff"><div class="fnote"><p>一格是 2,000 億美元。共同基金大約是北美私募信貸基金的 20 倍，放在一起只為了<span class="nb">看量級。<span class="rj">研究者推算</span><sup><a href="#fn6">6</a></sup></span> 私募信貸長得快：2019 年底只有約 <span class="nb">5,710 億美元。<sup><a href="#fn6">6</a></sup></span></p></div></div></figure><figure class="fig w"><figcaption><h3 class="ft"><span class="ph">被指定過的 4 家，</span><span class="ph">後來<wbr>怎麼了？</span></h3></figcaption><div class="plot2"><div aria-label="被指定的天數：GE Capital 1,086 天，2013-07-08 到 2016-06-28；AIG 1,544 天，2013-07-08 到 2017-09-29；保德信 1,854 天，2013-09-19 到 2018-10-17；MetLife 468 天，2014-12-18 到 2016-03-30 法院判決。最後一家解除到最終指引刊登約 8.2 年" class="card ms" role="img">
+<div class="bars">
+<div><b>1,086 天</b><i style="height:58.6%"></i></div>
+<div><b>1,544 天</b><i style="height:83.3%"></i></div>
+<div><b>1,854 天</b><i style="height:100%"></i></div>
+<div><b>468 天</b><i style="height:25.2%"></i></div>
 </div>
+<div class="lab">
+<div>GE Capital<small>2013-<wbr/>07-⁠08 至<br/>2016-<wbr/>06-⁠28</small></div>
+<div>AIG<small>2013-<wbr/>07-⁠08 至<br/>2017-<wbr/>09-⁠29</small></div>
+<div>保德信<small>2013-<wbr/>09-⁠19 至<br/>2018-<wbr/>10-⁠17</small></div>
+<div>MetLife<small>2014-<wbr/>12-⁠18 至<br/>2016-<wbr/>03-⁠30</small></div>
+</div>
+<div aria-hidden="true" class="ruler">
+<span style="flex:5.3">有<wbr/>公司<wbr/>被指定<br/>約 5.3 年</span><span class="none-listed" style="flex:8.2">名單<wbr/>是空的，<wbr/>約 8.2 年<wbr/>（算<wbr/>到這次<wbr/>刊登）</span>
+</div>
+</div></div><div class="ff"><div class="fnote"><p>天數是指定日到解除日（MetLife 到法院判決日）的間隔，長條高度以保德信為 100%；下方時間尺從第一家被指定算到最終指<span class="nb">引刊登。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a><a href="#fn10">10</a><a href="#fn13">13</a><a href="#fn14">14</a></sup></span> 保德信的解除日，財政部頁面寫 2018-⁠10-⁠16，新聞稿標 2018-⁠10-⁠17，本文用<span class="nb">後者計算。<sup><a href="#fn10">10</a><a href="#fn13">13</a></sup></span></p></div></div></figure><div class="tbl-wrap w">
+<table class="ctbl cw"><colgroup><col style="width:25.0%"/><col style="width:27.4%"/><col style="width:47.6%"/></colgroup>
+<thead><tr><th>公司</th><th>怎麼離開名單</th><th>官方寫的理由或過程</th></tr></thead>
+<tbody>
+<tr><td><div><b>GE Capital</b>（奇異集團的金<span class="nb">融公司）</span></div></td><td data-l="怎麼​離開​名單"><div>FSOC 表決解除，無人反對、<span class="nb">1 人迴避</span></div></td><td data-l="官方寫的​理由​或​過程"><div>公司大量出售資產、改變資金來源、重整組織，威脅<span class="nb">大幅降低。<sup><a href="#fn11">11</a></sup></span></div></td></tr>
+<tr><td><div><b>AIG</b><span class="nb">（保險）</span></div></td><td data-l="怎麼​離開​名單"><div>FSOC 表決解除，6 比 3、<span class="nb">1 人迴避</span></div></td><td data-l="官方寫的​理由​或​過程"><div>重新評估後撤銷；投反對票的是消費者金融保護局、FDIC、聯邦住房金融<span class="nb">局的首長。<sup><a href="#fn12">12</a></sup></span></div></td></tr>
+<tr><td><div><b>保德信</b><span class="nb">（保險）</span></div></td><td data-l="怎麼​離開​名單"><div>FSOC 表決解除，一<span class="nb">致通過</span></div></td><td data-l="官方寫的​理由​或​過程"><div>當時的財政部長說，詳細分析顯示公司威脅金融穩定的<span class="nb">風險不大。<sup><a href="#fn13">13</a></sup></span></div></td></tr>
+<tr><td><div><b>MetLife</b>（大都<span class="nb">會人壽）</span></div></td><td data-l="怎麼​離開​名單"><div>地方法院撤銷，不是 FSOC <span class="nb">解除</span></div></td><td data-l="官方寫的​理由​或​過程"><div>FSOC 當初以 9 比 1 指定。法院認為它刻意沒有考慮指定對公司的成本；政府原本上訴，2018-⁠01-⁠18 財政部長說<span class="nb">已經和解。<sup><a href="#fn4">4</a><a href="#fn14">14</a><a href="#fn15">15</a></sup></span></div></td></tr>
+</tbody>
+</table>
+</div><h3 class="subh">為什麼<wbr>這些<wbr>案子<wbr>會把規則<wbr>推<wbr>往<wbr>這個<wbr>方向？</h3><p class="take">關鍵是 MetLife 案。法院說 FSOC 只算指定的好處、沒算代價。財政部 2017 年 11 月的報告接著建議三件事：評估公司出事的可能性、做成本效益分析、給被指定的公司清楚的出口。2019 年版把可能性評估和成本效益分析寫進去，並註明要讓以後的指定符合這個判決、把成<span class="nb">本算進去。<sup><a href="#fn4">4</a><a href="#fn15">15</a></sup></span></p><div class="oqs"><details class="oq"><summary><span><b>原文</b>2019 年<wbr>版<wbr>指引，<wbr>聯邦<wbr>公報<wbr>第 71755 頁，<wbr>註 34 引述的<wbr>法院<wbr>判決</span></summary><q>FSOC purposefully omitted any consideration of the cost of designation to MetLife.</q></details></div><p class="take">2023 年版又拿掉，理由是法律沒有要求成本效益分析、金融危機難以預測，這些步驟會拖住 FSO<span class="nb">C。<sup><a href="#fn5">5</a></sup></span> 2026 年版再放回去；貝森特在 3/25 會議上說，早年 4 次指定的經驗，顯示把點名公司當主要工具有<span class="nb">重大缺點。<sup><a href="#fn8">8</a></sup></span></p><div class="oqs"><details class="oq"><summary><span><b>原文</b>2023 年<wbr>版<wbr>指引，<wbr>聯邦<wbr>公報<wbr>第 80111 頁，<wbr>II.B</span></summary><q>The Final Guidance removes three significant but inappropriate prerequisites to the exercise of the Council's nonbank financial company designation authority that were created by the 2019 Interpretive Guidance.</q></details></div><h3 class="subh">從 2012 年<wbr>到生效日</h3><ol class="tl w">
+<li class="us"><div class="d">2012-⁠04-⁠11</div><div class="e">FSOC 發布第一版指定程序<span class="nb">與指引。<span class="lv lvA">A</span><sup><a href="#fn1">1</a></sup></span></div></li>
+<li class="us"><div class="d">2013⁠～⁠2014</div><div class="e">四家公司陸續被指定，各家日期<span class="nb">見上圖。<span class="lv lvA">A</span><sup><a href="#fn10">10</a></sup></span></div></li>
+<li class="us"><div class="d">2016⁠～⁠2018</div><div class="e">MetLife 的指定被法院撤銷，另外三家由 FSOC 解除；2018 年 10 月起名<span class="nb">單清空。<span class="lv lvA">A</span><sup><a href="#fn10">10</a><a href="#fn14">14</a></sup></span></div></li>
+<li class="us"><div class="d">2019-⁠12-⁠30</div><div class="e">2019 年版指引刊登：先處理活動、要做成本效<span class="nb">益分析。<span class="lv lvA">A</span><sup><a href="#fn4">4</a></sup></span></div></li>
+<li class="us"><div class="d">2023-⁠11-⁠17</div><div class="e">2023 年版指引刊登，拿掉三道前<span class="nb">置條件。<span class="lv lvA">A</span><sup><a href="#fn5">5</a></sup></span></div></li>
+<li class="us"><div class="d">2025-⁠07-⁠14</div><div class="e">19 個公會聯名寫信給財政部長，要求恢復 <span class="nb">2019 年版。<span class="lv lvU">單方說法</span><sup><a href="#fn19">19</a></sup></span></div></li>
+<li class="us"><div class="d">2026-⁠03-⁠25</div><div class="e">FSOC 一致通過提案，3/30 刊登，收意見到 5/14。<span class="nb"><span class="lv lvA">A</span><sup><a href="#fn8">8</a><a href="#fn9">9</a></sup></span></div></li>
+<li class="big"><div class="d">2026-⁠12-⁠10<small>美<span class="nb">東時間</span></small></div><div class="e"><b>FSOC 一致通過最終指引</b>，同時撤銷 2023 年的分析框架，也通過 <span class="nb">2026 年報。<span class="lv lvA">A</span><sup><a href="#fn3">3</a></sup></span></div></li>
+<li class="us"><div class="d">2026-⁠12-⁠15</div><div class="e">最終指引刊登聯邦公報，距提案刊登 <span class="nb">260 天。<span class="lv lvA">A</span><span class="rj">研究者推算</span><sup><a href="#fn1">1</a><a href="#fn9">9</a></sup></span></div></li>
+<li class="fut"><div class="d">2027-⁠01-⁠14<small><span class="nb">還沒到</span></small></div><div class="e">最終指引生效，距 12/19 還有 <span class="nb">26 天。<span class="lv lvA">A</span><span class="rj">研究者推算</span><sup><a href="#fn1">1</a></sup></span></div></li>
+</ol><p class="note">日期是美國日期。2023 年版的通過日，官方文件彼此對不上：財政部頁面、3/25 會議紀錄和 2023 年版原文寫 2023-⁠11-⁠03，這次的最終指引寫 2023-⁠11-⁠14，原因不明，所以時間線只<span class="nb">列刊登日。<sup><a href="#fn1">1</a><a href="#fn5">5</a><a href="#fn8">8</a><a href="#fn10">10</a></sup></span></p></div></section><section id="s4" class="tA"><div class="g"><h2 class="sec"><span class="k"><i>4</i>各方說法</span><span class="c"><span class="ph">26 封<wbr>意見<wbr>信<wbr>有 19 封<wbr>支持，</span><span class="ph">反對方<wbr>擔心<wbr>最後<wbr>由大眾<wbr>買單</span></span></h2><p class="take">贊成方說指定應該是「最後手段」，政府不該挑贏家輸家。反對方說，拿掉嚴管的壓力，公司會更敢冒險。下面的委員發言都出自 <b>2026-⁠03-⁠25 的提案會議</b>；12/10 通過最終版那次的會議紀錄<span class="nb">還沒公布。<sup><a href="#fn8">8</a><a href="#fn16">16</a></sup></span></p><figure class="fig w"><div class="plot2"><div aria-label="26 封意見信的立場，依 FSOC 分類：19 封大致支持，5 封大致反對，2 封與提案無關" class="card band" role="img">
+<div class="rowlab">26 封<wbr/>意見信的<wbr/>立場<wbr/>（FSOC 自己的<wbr/>分類）</div>
+<div class="track"><div class="seg num" style="width:73.1%"></div><div class="seg ask" style="width:19.2%"></div><div class="seg no" style="width:7.7%"></div></div>
+<div class="ticks"><span style="left:0">0</span><span style="left:73.1%">19</span><span class="low" style="left:92.3%">24</span><span style="left:100%">26 封</span></div>
+<div class="keyl">
+<span><i style="background:var(--b-net)"></i>大致支持：19 封</span>
+<span><i style="background:var(--b-add)"></i>大致反對：5 封</span>
+<span><i style="background:var(--b-oth)"></i>談的事與提案無關：2 封</span>
+</div>
+</div></div></figure><p class="note">寬度是封數占 26 封<span class="nb">的比例。<span class="rj">研究者推算</span></span> 來信的人：公司或公會 13 封、倡議團體 7 封、研究與教育機構 2 封、個人 2 封、科技公司 1 封、6 位學者聯名 1 封。封數多不代表民意，公司和公會本來<span class="nb">就占一半。<sup><a href="#fn1">1</a></sup></span></p><h3 class="subh"><span class="ph">外界提的<wbr>要求，</span><span class="ph">FSOC 收了<wbr>哪些？</span></h3><div class="rul w">
+<div class="r"><div class="issue">每年<wbr/>都能口頭<wbr/>聽證<small>一名評論<span class="nb">者要求</span></small></div><span class="chip ok"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="currentColor" r="8"></circle><path d="M4.8 8.8l2.5 2.5 4.9-5.2" fill="none" stroke="var(--paper)" stroke-width="1.8"></path></svg>採納</span><div class="why">從每 5 年一次改成<span class="nb">每年一次。<sup><a href="#fn1">1</a></sup></span></div></div>
+<div class="r"><div class="issue">不要<wbr/>把「資產估值」<wbr/>當成<wbr/>脆弱<wbr/>因素<small>多數評論者反對列入或<span class="nb">有疑慮</span></small></div><span class="chip ok"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="currentColor" r="8"></circle><path d="M4.8 8.8l2.5 2.5 4.9-5.2" fill="none" stroke="var(--paper)" stroke-width="1.8"></path></svg>採納</span><div class="why">FSOC 同意其他因素已經涵蓋，從<span class="nb">清單刪掉。<sup><a href="#fn1">1</a></sup></span></div></div>
+<div class="r"><div class="issue">180 天<wbr/>補救<wbr/>期<wbr/>可以<wbr/>延長<small>數名評論<span class="nb">者要求</span></small></div><span class="chip mid"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="none" r="7.2" stroke="currentColor" stroke-width="1.6"></circle><path d="M8.5 1.3a7.2 7.2 0 0 1 0 14.4z" fill="currentColor"></path></svg>有條件採納</span><div class="why">只能延一次，最多 60 天，而且公司要有<span class="nb">實質進展。<sup><a href="#fn1">1</a></sup></span></div></div>
+<div class="r"><div class="issue">先認定<wbr/>公司<wbr/>「很可能出事」<wbr/>才能<wbr/>指定<small>部分評論<span class="nb">者要求</span></small></div><span class="chip bad"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="currentColor" r="8"></circle><path d="M5.6 5.6l5.8 5.8M11.4 5.6l-5.8 5.8" stroke="var(--paper)" stroke-width="1.8"></path></svg>沒採納</span><div class="why">FSOC 說這會讓指定的負擔過重，而且<span class="nb">很難預測。<sup><a href="#fn1">1</a></sup></span></div></div>
+<div class="r"><div class="issue">排除<wbr/>共同基金、<wbr/>保險業<small>數名評論者主張不適<span class="nb">合指定</span></small></div><span class="chip bad"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="currentColor" r="8"></circle><path d="M5.6 5.6l5.8 5.8M11.4 5.6l-5.8 5.8" stroke="var(--paper)" stroke-width="1.8"></path></svg>沒採納</span><div class="why">FSOC 不整類排除，只說會依個別公司的特性和既有監<span class="nb">理來分析。<sup><a href="#fn1">1</a></sup></span></div></div>
+<div class="r"><div class="issue">不要<wbr/>規定<wbr/>「先處理<wbr/>活動，<wbr/>才能<wbr/>指定<wbr/>公司」<small>反對<span class="nb">方要求</span></small></div><span class="chip bad"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="currentColor" r="8"></circle><path d="M5.6 5.6l5.8 5.8M11.4 5.6l-5.8 5.8" stroke="var(--paper)" stroke-width="1.8"></path></svg>沒採納</span><div class="why">FSOC 說法律給它很大的裁量空間，而且指定權<span class="nb">仍然保留。<sup><a href="#fn1">1</a></sup></span></div></div>
+</div><h3 class="subh">主管機關<wbr>怎麼說</h3><div class="cl w"><div class="cc"><div class="top"><span class="lv lvA">A 新聞稿</span></div><p class="who">財政部長<wbr>貝<wbr>森<wbr>特<wbr>（FSOC <span class="nb">主席）</span></p><p class="say">這套框架強化的是市場紀律的作用，而不是靠政<span class="nb">府介入。</span></p><details class="oq"><summary><span><b>原文</b>財政部<wbr>新聞稿，<wbr>2026-⁠12-⁠10，<wbr>第 4 段</span></summary><q>This framework reinforces the role of market discipline, rather than government intervention, to address potential risks posed by nonbank financial companies.</q></details><p class="chk"><b>核對</b>這是他對政策方向的主張；文件同時保<span class="nb">留指定權。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></span></p></div><div class="cc"><div class="top"><span class="lv lvA">A 會議紀錄 3/25</span></div><p class="who">聯準會<wbr>主席<wbr>鮑<wbr>爾<wbr><span class="nb">（當時）</span></p><p class="say">支持提案，認為把指定門檻定得很高是適當的，也符合第 113 條<span class="nb">的授權。</span></p><details class="oq"><summary><span><b>原文</b>3/25 會議<wbr>紀錄<wbr>第 12 頁</span></summary><q>He said that he believed it is appropriate that the Council set the bar for designation very high, as described in the presentation, and he said that he believed that this approach was consistent with the Council’s designation authority under section 113 of the Dodd-Frank Act.</q></details><p class="chk"><b>核對</b>12/10 通過最終版時，出席的聯準會主席已換成 Kevin Wars<span class="nb">h。<sup><a href="#fn3">3</a><a href="#fn8">8</a></sup></span></p></div><div class="cc"><div class="top"><span class="lv lvA">A 會議紀錄 3/25</span></div><p class="who">證管會<wbr>（SEC）<wbr>主席<wbr><span class="nb">艾金斯</span></p><p class="say">提案是往對的方向走一步，但指定非銀行公司這個做法本身就有缺陷，根本問題只有國<span class="nb">會能改。</span></p><details class="oq"><summary><span><b>原文</b>3/25 會議<wbr>紀錄<wbr>第 12 頁</span></summary><q>He said that the proposal represented a meaningful step in the right direction, but does not, and cannot, resolve the fundamental issues with designation of nonbank financial companies, an approach that he said was ill-advised and flawed in the Dodd-Frank Act.</q></details><p class="chk"><b>核對</b>紀錄裡他批評制度，但沒有主張 FSOC 自行停<span class="nb">用指定權。<sup><a href="#fn8">8</a></sup></span></p></div><div class="cc"><div class="top"><span class="lv lvA">A 會議紀錄 3/25</span></div><p class="who">聯邦<wbr>存款<wbr>保險公司<wbr>（FDIC）<wbr>主席<wbr><span class="nb">希爾</span></p><p class="say">要預測各種非銀行公司出事的連鎖影響非常難，指定難免變成挑贏家和輸家；為大銀行設計的規定，也未必適合其<span class="nb">他行業。</span></p><details class="oq"><summary><span><b>原文</b>3/25 會議<wbr>紀錄<wbr>第 12 頁</span></summary><q>He said that trying to project the systemic impact of financial distress for a diverse set of nonbank financial companies is an extremely difficult task, and he stated that designating nonbank financial companies inevitably results in picking winners and losers.</q></details><p class="chk"><b>核對</b>這是他的看法，紀錄沒<span class="nb">有附數據。<sup><a href="#fn8">8</a></sup></span></p></div><div class="cc"><div class="top"><span class="lv lvA">A 會議紀錄 3/25</span><span class="lv lvU">有利益關係</span></div><p class="who">貨幣<wbr>監理<wbr>署<wbr>署長 Gould</p><p class="say">他先說明自己 2014 年是協助 MetLife 應對指定程序的團隊成員，接著說政府當年對 MetLife 的做法，是他職涯中見過最嚴重的濫權之一。他支持恢復成本效益分析和可能<span class="nb">性評估。</span></p><details class="oq"><summary><span><b>原文</b>3/25 會議<wbr>紀錄<wbr>第 12 頁</span></summary><q>Jonathan Gould, Comptroller of the Currency, noted that he had been part of the team of lawyers and consultants that assisted MetLife during the Council’s designation process for the company in 2014. He stated that the government’s efforts with regard to MetLife were among the most egregious abuses of government power that he had witnessed in his career.</q></details><p class="chk"><b>核對</b>他曾站在 MetLife 那一邊，這句評語只能當<span class="nb">單方說法。<sup><a href="#fn8">8</a></sup></span></p></div><div class="cc"><div class="top"><span class="lv lvA">A 會議紀錄 3/25</span></div><p class="who">聯邦<wbr>住房<wbr>金融<wbr>局<wbr>（FHFA）<wbr>局長 Pulte</p><p class="say">非銀行房貸公司對房市資金很重要，非銀行公司一旦受到干擾，會威脅全國的住房金<span class="nb">融體系。</span></p><details class="oq"><summary><span><b>原文</b>3/25 會議<wbr>紀錄<wbr>第 13 頁</span></summary><q>He stated that any disruptions to nonbank financial companies pose a threat to the national housing finance system and could have disastrous implications for the American people.</q></details><p class="chk"><b>核對</b>同一個前提，反對方的結論剛好相反，認為正因為重要才該<span class="nb">評估指定。<sup><a href="#fn8">8</a><a href="#fn20">20</a></sup></span></p></div><div class="cc"><div class="top"><span class="lv lvA">A 會議紀錄 3/25</span></div><p class="who"><span class="ph">州<wbr>監理<wbr>官<wbr>代表 Kruse<wbr>（北達科他州，</span><span class="ph">沒有<wbr>投票權）</span></p><p class="say">許多非銀行公司主要由州政府監理，和州監理機關諮詢、協調，應該被看成指定程序的核<span class="nb">心優勢。</span></p><details class="oq"><summary><span><b>原文</b>3/25 會議<wbr>紀錄<wbr>第 13 頁</span></summary><q>She said that state regulators are the primary prudential and market conduct supervisors of many nonbank financial companies.</q></details><p class="chk"><b>核對</b>最終指引寫明會和聯邦、州兩級監理機關一起<span class="nb">處理風險。<sup><a href="#fn1">1</a><a href="#fn8">8</a></sup></span></p></div><div class="cc"><div class="top"><span class="lv lvA">A 最終指引</span></div><p class="who">FSOC 回<wbr>應<wbr><span class="nb">質疑</span></p><p class="say">有人說新程序的障礙多到幾乎不可能再指定任何公司。FSOC 的回答是，法定的指定<span class="nb">權還在。</span></p><details class="oq"><summary><span><b>原文</b>最終<wbr>指引，<wbr>聯邦<wbr>公報<wbr>第 82647 頁，<wbr>II.B.2</span></summary><q>The Council retains its statutory authority to designate nonbank companies under the Final Guidance.</q></details><p class="chk"><b>核對</b>FSOC 說明了權力還在，沒有估計以後指定會<span class="nb">減少多少。<sup><a href="#fn1">1</a></sup></span></p></div></div><h3 class="subh">業界<wbr>與民間團體<wbr>怎麼說</h3><div class="cl w"><div class="cc"><div class="top"><span class="lv lvU">單方說法</span></div><p class="who">19 個公會<wbr>聯名<wbr>（2025-⁠07-⁠14）</p><p class="say">包括證券業、壽險、基金、避險基金、房貸等公會。主張恢復 2019 年版，把指定當成最後手段；批評 2023 年版可能把出事機率 1% 和 99% 的公司一<span class="nb">視同仁。</span></p><details class="oq"><summary><span><b>原文</b>聯名信，<wbr>「Designation should be…」<wbr>小標</span></summary><q>Designation should be a tool of last resort.</q></details><p class="chk"><b>核對</b>信寫在提案之前 <span class="nb">8 個多月。<span class="rj">研究者推算</span></span> 先處理活動、成本效益分析、評估出事可能性這三項，最終版都放回來了。1% 對 99% 是信裡的比喻，<span class="nb">不是統計。<sup><a href="#fn1">1</a><a href="#fn19">19</a></sup></span></p></div><div class="cc"><div class="top"><span class="lv lvU">單方說法</span></div><p class="who"><span class="ph">國際金融<wbr>協會<wbr>（IIF，</span><span class="ph">2026-⁠05-⁠14）</span></p><p class="say">歡迎恢復「先處理活動」、成本效益分析和「嚴重傷害」門檻，但要求把程序承諾改成強制義務，並為保險、資產管理業寫專門的分<span class="nb">析指引。</span></p><p class="chk"><b>核對</b>最終指引仍寫明沒有拘束力，也沒有寫行業專門指引，這兩項<span class="nb">沒有照辦。<sup><a href="#fn1">1</a><a href="#fn21">21</a></sup></span></p></div><div class="cc"><div class="top"><span class="lv lvU">單方說法</span></div><p class="who">AFR 教育<wbr>基金、<wbr>Public Citizen、<wbr>Sierra Club<wbr>（2026-⁠05-⁠14）</p><p class="say">反對提案。理由是更難指定高風險公司，威脅更可能沒人處理，公司少了被嚴管的顧慮會更敢冒險，最後可能由大眾<span class="nb">出錢救。</span></p><details class="oq"><summary><span><b>原文</b>聯名<wbr>意見<wbr>信<wbr>第 1 頁</span></summary><q>The proposal will make it more difficult to designate firms that pose risks to U.S. financial stability, threatening FSOC’s stated goals of economic growth and security.</q></details><details class="oq"><summary><span><b>原文</b>聯名<wbr>意見<wbr>信<wbr>第 2 頁</span></summary><q>Eroding FSOC’s designation authority increases the likelihood that threats to U.S. financial stability will go unaddressed, emboldens NFCs to increase risk taking by removing the specter of enhanced supervision, and risks putting the public on the hook for firm bailouts.</q></details><p class="chk"><b>核對</b>「可能拖慢」這一點，FSOC 自己也列為主要代價；「大眾買單」是他<span class="nb">們的預測。<sup><a href="#fn1">1</a><a href="#fn20">20</a></sup></span></p></div></div></div></section><section id="s5" class="tB"><div class="g"><h2 class="sec"><span class="k"><i>5</i>對台灣的影響</span><span class="c"><span class="ph">官方<wbr>文件<wbr>沒有<wbr>提到<wbr>台灣，</span><span class="ph">只看<wbr>得到<wbr>一個<wbr>制度<wbr>接點</span></span></h2><p class="take">最終指引、財政部新聞稿、FSOC 2026 年報和金融穩定理事會（FSB）12/15 的新聞稿，全文都沒有<span class="nb">出現台灣。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn6">6</a><a href="#fn18">18</a></sup></span></p><p class="take"><b>唯一的接點是外國公司也算在內。</b>第 113 條 (b) 項讓 FSOC 也能指定外國的非銀行金融公司，看的是它在美國的曝險、負債和業務。指引規定，公司進入第一階段審查時，FSOC 最晚要在通知公司的同時，通知它的本國監理機關。哪一國的公司都一樣，現在沒有任何公司<span class="nb">在審查中。<sup><a href="#fn1">1</a><a href="#fn6">6</a><a href="#fn7">7</a></sup></span></p><div class="oqs"><details class="oq"><summary><span><b>原文</b>最終<wbr>指引，<wbr>聯邦<wbr>公報<wbr>第 82659 頁，<wbr>附錄 A 第 IV 節 a</span></summary><q>For any company under review in Stage 1 that is regulated by a primary financial regulatory agency or home country supervisor, the Council will notify the regulator or supervisor that the company is under review no later than the time the company is notified.</q></details></div><p class="note">想知道保險業在台灣金融體系占多大，本站 2026-⁠12-⁠15 那篇整理過：2025 年底占金融機構資產 32.91%（金管會保險局）。那是台灣國內的統計，和這份美國指引沒<span class="nb">有連動。</span></p></div></section><section id="s6" class=""><div class="g"><h2 class="sec"><span class="k"><i>6</i>接下來看什麼</span><span class="c"><span class="ph">先看<wbr>是否<wbr>照<wbr>期<wbr>生效，</span><span class="ph">再看<wbr>名單<wbr>是不是<wbr>一直<wbr>空著</span></span></h2><p class="take">本文的判斷有兩個：門檻變高、名單是空的。下面每一列都寫明，看到什麼就代表其中一<span class="nb">個要改。</span></p><div class="nx w">
+<div class="nr"><div class="d">2027-⁠01-⁠14</div><div class="t"><b>最終指引生效。</b>財政部的「指定」頁已經把這一版列在現行指引。若聯邦公報在這之前刊出延後或撤回的公告，生效<span class="nb">日就要改。<sup><a href="#fn1">1</a><a href="#fn10">10</a></sup></span></div></div>
+<div class="nr"><div class="d u">日期未公布</div><div class="t"><b>FSOC 下一次會議。</b>法律要求至少每季開一次，日期要等通知委員後才公布。會後摘要若寫到審查或指定某家公司，「名單是空的」<span class="nb">就要改。<sup><a href="#fn16">16</a></sup></span></div></div>
+<div class="nr"><div class="d u">下次會議之後</div><div class="t"><b>12/10 的會議紀錄。</b>通常在下次會議核准後上網。表決是一致通過，但若有委員在發言中表示保留，「各方說法」那<span class="nb">一節要補。<sup><a href="#fn3">3</a><a href="#fn16">16</a></sup></span></div></div>
+<div class="nr"><div class="d u">2027 年，日期未定</div><div class="t"><b>FSOC 2027 年報。</b>看它是否仍寫沒有公司被指定、也沒有公司在審查。只要這句話變了，就代表新程序開始用在真實<span class="nb">的公司上。<sup><a href="#fn6">6</a></sup></span>
+<details class="oq"><summary><span><b>原文</b>FSOC 2026 年報<wbr/>第 65 頁，<wbr/>5.1.2（拿來<wbr/>和明年<wbr/>對照）</span></summary><q>As of the date of this report, no nonbank financial companies are subject to a final determination by the Council under Section 113 of the Dodd-Frank Act or are under review in Stage 1 or Stage 2 of the Council’s designation process.</q></details></div></div>
+<div class="nr"><div class="d u">隨時</div><div class="t"><b>有公司公開說自己被審查。</b>FSOC 不會主動公布審查中的公司；但公司自己公開後，有人詢問，FSOC <span class="nb">會確認。<sup><a href="#fn1">1</a></sup></span>
+<details class="oq"><summary><span><b>原文</b>最終<wbr/>指引，<wbr/>聯邦<wbr/>公報<wbr/>第 82660 頁，<wbr/>附錄 A 第 IV 節 c</span></summary><q>The Council does not intend to publicly announce the name of any nonbank financial company that is under evaluation prior to a Final Determination with respect to such company.</q></details></div></div>
+<div class="nr"><div class="d u">隨時</div><div class="t"><b>FSOC 再改指引。</b>2019、2023、2026 年已經改了三次。聯邦公報若出現新的提案，門檻可能再變；照 FSOC 的承諾，要先公告收意<span class="nb">見才能改。<sup><a href="#fn1">1</a></sup></span></div></div>
+<div class="nr"><div class="d u">隨時</div><div class="t"><b>有人提告。</b>到 12/19 為止沒有查到針對最終指引的訴訟。若法院受理並停止適用其中一部分，FSOC 寫明其餘部分仍<span class="nb">繼續有效。<sup><a href="#fn1">1</a></sup></span></div></div>
+</div><div class="miss w">
+<h3>這篇<wbr/>沒涵蓋的</h3>
+<ul>
+<li>26 封意見信的全文：只取得 AFR 等三個團體那封的全文，和國際金融協會的頁面摘要；哪 5 封被 FSOC 歸為反對，無法逐封確認</li>
+<li>投資公司協會（ICI）2026 年的意見信，沒有取得</li>
+<li>MetLife 案上訴終結的法院命令原文：只有財政部長 2018-⁠01-⁠18 的聲明</li>
+<li>GE Capital 和保德信當初被指定時的表決票數</li>
+<li>12/10 會議上各委員說了什麼：會議紀錄還沒公布</li>
+<li>哪些公司曾經或可能被審查：FSOC 不公布，本文也不猜</li>
+<li>參議員華倫（Elizabeth Warren）對 FSOC 的信件與聲明，原文沒有取得</li>
+<li>個別公司值不值得投資</li>
+</ul>
+</div><div class="related w">
+<h3>相關議題<small>這篇沒展開、值得再追的問題；之後做成解析會在這裡<span class="nb">加連結</span></small></h3>
+<ol>
+<li><span class="rq">過去 4 家被解除<wbr/>指定，<wbr/>是<wbr/>公司<wbr/>自己改了，<wbr/>還是<wbr/>規則改了？</span><span class="rw">若多半是公司自己縮小規模，這次「更難指定」對實際名單的影響就比字面小。</span></li>
+<li><span class="rq">新<wbr/>指引<wbr/>把風險<wbr/>交給<wbr/>各主管機關，<wbr/>2026 年<wbr/>這些<wbr/>機關<wbr/>是<wbr/>在放鬆<wbr/>還是<wbr/>加強<wbr/>規定？</span><span class="rw">「先處理活動」要靠現有監理機關補位；它們若在放鬆，「更難指定」可能留下空檔。</span></li>
+<li><span class="rq">26 封<wbr/>意見<wbr/>信<wbr/>各自<wbr/>要什麼？<wbr/>保險、<wbr/>資產<wbr/>管理<wbr/>與倡議<wbr/>團體的<wbr/>訴求<wbr/>差<wbr/>在哪？</span><span class="rw">最終版採納與不採納哪些意見，目前只有 FSOC 自己的整理，逐封核對才能判斷。</span></li>
+<li><span class="rq">FSOC 年報的<wbr/>美國<wbr/>各類<wbr/>資產，<wbr/>和 12/15 FSB 全球 298.1 兆對得<wbr/>起來嗎？</span><span class="rw">前一篇寫全球非銀行占比創高；美國這幾項口徑若對不上，就不能說美國占多少。</span></li>
+</ol>
+</div></div></section></main><section id="sources" class="src"><div class="g"><h2 class="sec"><span class="k"><i></i></span><span class="c">來源<wbr>與核對</span></h2><p class="trial"><b>這篇怎麼寫的：</b>以聯邦公報刊登的最終指引為主，逐項對照 2019、2023 年版原文，再用 FSOC 年報、會議紀錄、法條和法院意見補上規模、歷史與各方發言。沒有引用任何媒體報導。公會與民間團體的信件一律標為單<span class="nb">方說法。</span></p><div class="w"><svg class="dots" viewBox="0 0 884 30" role="img" aria-label="註腳 21 則：官方原文 18 則、單方說法 3 則、單一媒體 0 則" xmlns="http://www.w3.org/2000/svg"><circle class="sd sdA" cx="15" cy="15" r="12.5" data-t="第 1 則|官方原文" /><text class="sdt sdtA" x="15" y="19.6" text-anchor="middle" >1</text><circle class="sd sdA" cx="49" cy="15" r="12.5" data-t="第 2 則|官方原文" /><text class="sdt sdtA" x="49" y="19.6" text-anchor="middle" >2</text><circle class="sd sdA" cx="83" cy="15" r="12.5" data-t="第 3 則|官方原文" /><text class="sdt sdtA" x="83" y="19.6" text-anchor="middle" >3</text><circle class="sd sdA" cx="117" cy="15" r="12.5" data-t="第 4 則|官方原文" /><text class="sdt sdtA" x="117" y="19.6" text-anchor="middle" >4</text><circle class="sd sdA" cx="151" cy="15" r="12.5" data-t="第 5 則|官方原文" /><text class="sdt sdtA" x="151" y="19.6" text-anchor="middle" >5</text><circle class="sd sdA" cx="185" cy="15" r="12.5" data-t="第 6 則|官方原文" /><text class="sdt sdtA" x="185" y="19.6" text-anchor="middle" >6</text><circle class="sd sdA" cx="219" cy="15" r="12.5" data-t="第 7 則|官方原文" /><text class="sdt sdtA" x="219" y="19.6" text-anchor="middle" >7</text><circle class="sd sdA" cx="253" cy="15" r="12.5" data-t="第 8 則|官方原文" /><text class="sdt sdtA" x="253" y="19.6" text-anchor="middle" >8</text><circle class="sd sdA" cx="287" cy="15" r="12.5" data-t="第 9 則|官方原文" /><text class="sdt sdtA" x="287" y="19.6" text-anchor="middle" >9</text><circle class="sd sdA" cx="321" cy="15" r="12.5" data-t="第 10 則|官方原文" /><text class="sdt sdtA" x="321" y="19.6" text-anchor="middle" >10</text><circle class="sd sdA" cx="355" cy="15" r="12.5" data-t="第 11 則|官方原文" /><text class="sdt sdtA" x="355" y="19.6" text-anchor="middle" >11</text><circle class="sd sdA" cx="389" cy="15" r="12.5" data-t="第 12 則|官方原文" /><text class="sdt sdtA" x="389" y="19.6" text-anchor="middle" >12</text><circle class="sd sdA" cx="423" cy="15" r="12.5" data-t="第 13 則|官方原文" /><text class="sdt sdtA" x="423" y="19.6" text-anchor="middle" >13</text><circle class="sd sdA" cx="457" cy="15" r="12.5" data-t="第 14 則|官方原文" /><text class="sdt sdtA" x="457" y="19.6" text-anchor="middle" >14</text><circle class="sd sdA" cx="491" cy="15" r="12.5" data-t="第 15 則|官方原文" /><text class="sdt sdtA" x="491" y="19.6" text-anchor="middle" >15</text><circle class="sd sdA" cx="525" cy="15" r="12.5" data-t="第 16 則|官方原文" /><text class="sdt sdtA" x="525" y="19.6" text-anchor="middle" >16</text><circle class="sd sdA" cx="559" cy="15" r="12.5" data-t="第 17 則|官方原文" /><text class="sdt sdtA" x="559" y="19.6" text-anchor="middle" >17</text><circle class="sd sdA" cx="593" cy="15" r="12.5" data-t="第 18 則|官方原文" /><text class="sdt sdtA" x="593" y="19.6" text-anchor="middle" >18</text><circle class="sd sdU" cx="627" cy="15" r="12.5" data-t="第 19 則|單方說法" /><text class="sdt sdtU" x="627" y="19.6" text-anchor="middle" >19</text><circle class="sd sdU" cx="661" cy="15" r="12.5" data-t="第 20 則|單方說法" /><text class="sdt sdtU" x="661" y="19.6" text-anchor="middle" >20</text><circle class="sd sdU" cx="695" cy="15" r="12.5" data-t="第 21 則|單方說法" /><text class="sdt sdtU" x="695" y="19.6" text-anchor="middle" >21</text></svg><ul class="lg srck"><li><i class="kA"></i>官方原文 18 則</li><li><i class="kU"></i>單方說法 3 則</li></ul><p class="note srcn">圓點裡的數字就是註<span class="nb">腳編號。</span></p></div><div class="stats">
+<div class="stat"><b>21 則</b><span>來源，<wbr/>其中 18 則是<wbr/>官方<wbr/>原文</span></div>
+<div class="stat"><b>3 版</b><span>指引<wbr/>原文<wbr/>逐項<wbr/>對照：<wbr/>2019、<wbr/>2023、<wbr/>2026</span></div>
+<div class="stat"><b>4 家</b><span>歷來<wbr/>被指定過的<wbr/>非銀行<wbr/>公司，<wbr/>現在 0 家</span></div>
+</div><div class="fn full2"><ol>
+<li id="fn1"><span class="lv lvA">A</span>聯邦公報，FSOC 最終解釋性指引 Authority To Require Supervision and Regulation of Certain Nonbank Financial Companies（91 FR 82642，第 82642⁠～⁠82661 頁），2026-⁠12-⁠15，<a href="https://www.federalregister.gov/documents/full_text/text/2026/12/15/2026-25524.txt">federalregister.gov 全文</a>；同一份文件的財政部版本（58 頁），<a href="https://home.treasury.gov/system/files/261/2026-Interpretive-Guidance-Regarding-Authority-to-Require-Supervision-and-Regulation-of-Certain-Nonbank-Financial-Companies.pdf">home.treasury.gov PDF</a>。</li>
+<li id="fn2"><span class="lv lvA">A</span>美國財政部新聞稿，Financial Stability Oversight Council Issues Guidance on Nonbank Financial Company Designations and Releases 2026 Annual Report，2026-⁠12-⁠10，<a href="https://home.treasury.gov/news/press-releases/sb0710/">home.treasury.gov sb0710</a>。</li>
+<li id="fn3"><span class="lv lvA">A</span>FSOC 2026-⁠12-⁠10 會後摘要（readout）：表決結果與出席名單，<a href="https://home.treasury.gov/system/files/261/FSOC_20261210_Readout.pdf">home.treasury.gov PDF</a>。</li>
+<li id="fn4"><span class="lv lvA">A</span>聯邦公報，2019 年版指引（84 FR 71740），2019-⁠12-⁠30 刊登、2020-⁠01-⁠29 生效，<a href="https://www.govinfo.gov/content/pkg/FR-2019-12-30/html/2019-27108.htm">govinfo.gov 2019-⁠27108</a>。註 34 引述 MetLife 案判決。</li>
+<li id="fn5"><span class="lv lvA">A</span>聯邦公報，2023 年版指引（88 FR 80110），2023-⁠11-⁠17 刊登、2024-⁠01-⁠16 生效，<a href="https://www.federalregister.gov/documents/full_text/text/2023/11/17/2023-25053.txt">federalregister.gov 2023-⁠25053</a>。</li>
+<li id="fn6"><span class="lv lvA">A</span>FSOC 2026 年報，2026-⁠12-⁠10 通過，<a href="https://home.treasury.gov/system/files/261/FSOC2026AnnualReport.pdf">home.treasury.gov PDF</a>。規模數字在第 33、36、51、53、54、55、61 頁；「沒有公司被指定」在第 65 頁。</li>
+<li id="fn7"><span class="lv lvA">A</span>美國法典第 12 編第 5323 條（《陶德－法蘭克法》第 113 條），2024 年版，<a href="https://www.govinfo.gov/content/pkg/USCODE-2024-title12/html/USCODE-2024-title12-chap53-subchapI-partA-sec5323.htm">govinfo.gov 5323</a>。</li>
+<li id="fn8"><span class="lv lvA">A</span>FSOC 2026-⁠03-⁠25 會議紀錄（17 頁），<a href="https://home.treasury.gov/system/files/261/FSOC_20260325_Minutes.pdf">home.treasury.gov PDF</a>。委員發言是紀錄的轉述，在第 9⁠～⁠13 頁。</li>
+<li id="fn9"><span class="lv lvA">A</span>聯邦公報，2026 年提案版（91 FR 15551），2026-⁠03-⁠30 刊登、2026-⁠05-⁠14 意見截止，<a href="https://www.federalregister.gov/documents/full_text/text/2026/03/30/2026-06114.txt">federalregister.gov 2026-⁠06114</a>。</li>
+<li id="fn10"><span class="lv lvA">A</span>美國財政部「指定」頁（FSOC Designations）：歷來指定與解除日期、現行與歷史指引，2026-⁠12-⁠19 查閱，<a href="https://home.treasury.gov/policy-issues/financial-markets-financial-institutions-and-fiscal-service/fsoc/designations">home.treasury.gov designations</a>。</li>
+<li id="fn11"><span class="lv lvA">A</span>美國財政部新聞稿，解除 GE Capital 的指定，2016-⁠06-⁠29，<a href="https://home.treasury.gov/news/press-releases/jl0503">home.treasury.gov jl0503</a>。</li>
+<li id="fn12"><span class="lv lvA">A</span>美國財政部新聞稿，解除 AIG 的指定，2017-⁠09-⁠29，<a href="https://home.treasury.gov/news/press-releases/sm0169">home.treasury.gov sm0169</a>。</li>
+<li id="fn13"><span class="lv lvA">A</span>美國財政部新聞稿，解除保德信的指定，2018-⁠10-⁠17，<a href="https://home.treasury.gov/news/press-releases/sm525">home.treasury.gov sm525</a>。</li>
+<li id="fn14"><span class="lv lvA">A</span>美國哥倫比亞特區地方法院，MetLife, Inc. v. Financial Stability Oversight Council 意見書，2016-⁠05-⁠25（回顧 2016-⁠03-⁠30 判決與 9 比 1 的指定表決），<a href="https://www.govinfo.gov/content/pkg/USCOURTS-dcd-1_15-cv-00045/pdf/USCOURTS-dcd-1_15-cv-00045-1.pdf">govinfo.gov PDF</a>。</li>
+<li id="fn15"><span class="lv lvA">A</span>美國財政部，財政部長努欽（Steven Mnuchin）關於 MetLife 案上訴的聲明，2018-⁠01-⁠18，<a href="https://home.treasury.gov/news/press-releases/sm0254">home.treasury.gov sm0254</a>。</li>
+<li id="fn16"><span class="lv lvA">A</span>FSOC 會議頁：會議日期、紀錄與摘要的公布方式，2026-⁠12-⁠19 查閱，<a href="https://home.treasury.gov/policy-issues/financial-markets-financial-institutions-and-fiscal-service/fsoc/council-meetings">home.treasury.gov council-meetings</a>。</li>
+<li id="fn17"><span class="lv lvA">A</span>金融監理稽核長協會（CIGFO），Audit of the Financial Stability Oversight Council’s Designation of Nonbank Financial Companies，2026 年 7 月，<a href="https://fdicoig.gov/sites/default/files/reports/2026-07/FSOCs%20Designation%20of%20Nonbank%20Financial%20Companies.pdf">fdicoig.gov PDF</a>。查核期間是 2019 年 12 月到 2024 年 7 月。</li>
+<li id="fn18"><span class="lv lvA">A</span>金融穩定理事會（FSB）新聞稿，FSB reports rise in nonbank financial intermediation to $298.1 trillion in 2025，2026-⁠12-⁠15，<a href="https://www.fsb.org/2026/12/fsb-reports-rise-in-nonbank-financial-intermediation-to-298-1-trillion-in-2025/">fsb.org</a>。</li>
+<li id="fn19"><span class="lv lvU">單方說法</span>SIFMA 資產管理組等 19 個公會致財政部長聯名信，FSOC Non-Bank Guidance (Joint Trades)，2025-⁠07-⁠14，<a href="https://www.sifma.org/advocacy/letters/fsoc-non-bank-guidance-joint-trades">sifma.org</a>。</li>
+<li id="fn20"><span class="lv lvU">單方說法</span>Americans for Financial Reform Education Fund、Public Citizen、Sierra Club 聯名意見信，2026-⁠05-⁠14，<a href="https://www.citizen.org/wp-content/uploads/AFR_PC_SC_FSOC-nonbank-designation-comment-5.14.2026.pdf">citizen.org PDF</a>。</li>
+<li id="fn21"><span class="lv lvU">單方說法</span>國際金融協會（IIF）意見信頁面摘要，2026-⁠05-⁠14，<a href="https://www.iif.com/Publications/ID/6560/IIF-Response-to-FSOCs-2026-Proposed-Guidance-on-Nonbank-Financial-Company-Designations">iif.com</a>。</li>
+</ol></div><p class="foot">日期除另外註明都是美國日期。英文原文以官方文件為準，中文說明是本文的整理。這頁是資訊整理，不是投<span class="nb">資建議。</span></p></div></section>
+<div id="tip" role="status"></div>
+<script>(function(){
+  var tip=document.getElementById('tip');
+  function show(parts,x,y,cls){
+    tip.className=cls||'';tip.textContent='';
+    parts.forEach(function(p,i){var e=document.createElement(i?'span':'b');e.textContent=p;e.style.display='block';tip.appendChild(e);});
+    tip.classList.add('on');
+    var w=tip.offsetWidth,h=tip.offsetHeight,X=x+16,Y=y+18;
+    if(X+w>innerWidth-10)X=Math.max(10,x-w-14);
+    if(Y+h>innerHeight-10)Y=y-h-14;
+    tip.style.left=X+'px';tip.style.top=Y+'px';
+  }
+  function hide(){tip.classList.remove('on');}
+  function look(ev){
+    var t=ev.target.closest&&ev.target.closest('[data-t]');
+    if(t){show(t.getAttribute('data-t').split('|'),ev.clientX,ev.clientY);return;}
+    var a=ev.target.closest&&ev.target.closest('sup a');
+    if(a){var li=document.querySelector(a.getAttribute('href'));
+      if(li){show(['來源 '+a.textContent,li.textContent.replace(/\s+/g,' ').trim().replace(/^(A|B|C|單方)/,'').slice(0,150)],ev.clientX,ev.clientY,'src');return;}}
+    hide();
+  }
+  document.addEventListener('pointermove',look,{passive:true});
+  document.addEventListener('pointerdown',look,{passive:true});   /* 手機：點一下也能看 */
+  document.addEventListener('pointerleave',hide);
+  addEventListener('scroll',hide,{passive:true});
+  var cur=document.querySelector('.site nav a[aria-current]'),nv=document.querySelector('.site nav');
+  if(cur&&nv&&nv.scrollWidth>nv.clientWidth)nv.scrollLeft=cur.offsetLeft-nv.offsetLeft-nv.clientWidth+cur.offsetWidth+20;
+  if(nv){var sc=function(){nv.classList.toggle('sc',nv.scrollLeft>4);};nv.addEventListener('scroll',sc,{passive:true});sc();}
+  var links=[].slice.call(document.querySelectorAll('.toc a'));
+  if(links.length&&'IntersectionObserver' in window){
+    var seen={};
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){seen[e.target.id]=e.isIntersecting;});
+      var cur=null;links.forEach(function(l){var id=l.getAttribute('href').slice(1);if(seen[id]&&!cur)cur=l;});
+      if(cur)links.forEach(function(l){l.classList.toggle('on',l===cur);});
+    },{rootMargin:'-18% 0px -70% 0px'});
+    links.forEach(function(l){var s=document.querySelector(l.getAttribute('href'));if(s)io.observe(s);});
+  }
+})();
+</script>
 </body>
 </html>

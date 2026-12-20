@@ -1,613 +1,625 @@
 <!doctype html>
-<html lang="zh-Hant" data-theme="light">
+<html lang="zh-Hant" data-mode="light">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
-<meta name="robots" content="noindex, nofollow">
-<title>美國太空出口管制</title>
-<style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="robots" content="noindex, nofollow"><title>美國太空出口管制</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@300..900&amp;family=Noto+Sans+TC:wght@300..900&amp;family=Noto+Serif+TC:wght@400..900&amp;display=swap">
+<style>/* 新聞解析・新版樣式。顏色都在最上面的變數；每篇只要換 --hero 到 --gold 這一組，就是另一個主題色 */
 :root{
-  --bg:#f5f6f8; --card:#ffffff; --ink:#1b2230; --muted:#5a6577; --line:#dfe3ea; --soft:#eef1f5;
-  --acc:#1a5fd0; --acc-bg:#e1ecfd;
-  --tw:#c2410c; --tw-bg:#fdecdb;
-  --ok:#14804a; --ok-bg:#dcf3e6;
-  --mid:#a86b00; --mid-bg:#fbefd4;
-  --bad:#c0392b; --bad-bg:#fbe3df;
-  --b-net:#1a5fd0; --b-add:#8fb3ef; --b-oth:#7d8796;
-  --s-mfn:#7d8796; --s-old:#1a5fd0; --s-new:#c2410c;
-  --shadow:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.05);
+  --sans:"Libre Franklin","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --serif:"Noto Serif TC","Songti TC",serif;
+  --paper:#fff;--ink:#17211c;--ink2:#46524b;--ink3:#5f6b64;--rule:#d9e1db;--rule2:#ebf0ec;
+  --hero:#14392b;--hero2:#1b4837;--heroink:#f7f3e2;--heromut:#b3c7ba;--heroline:#2e5c49;
+  --acc:#1b6b48;--gold:#be7e0a;--goldtx:#8a5a00;--bright:#ffdc73;
+  --tintA:#f2f6f1;--tintB:#fbf5db;
+  --t5:#dda62b;--t10:#c0740f;--t15:#8c4409;--in5:#17211c;--in10:#fff;--in15:#fff;
+  --fed:#1e7e54;--fedsoft:#d3e6da;--over:#23694a;--under:#8dbb9f;
+  --dem:#2f62b5;--rep:#c8402f;--ctx:#b9c4bd;--bad:#b3382a;--tip:#17211c;--tipink:#fff;
+  /* 舊文章圖例用到的變數名稱，對應到新顏色 */
+  --b-net:var(--fed);--b-add:var(--under);--b-oth:var(--ctx);--s-mfn:var(--ink3);--s-old:var(--fed);--s-new:var(--gold);
+  --ok:var(--fedsoft);--mid:var(--gold);--tw:var(--gold);--soft:var(--rule2);--line:var(--rule);--card:var(--paper);--muted:var(--ink3);
 }
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
-    --acc:#86b4ff; --acc-bg:#172a4b;
-    --tw:#ffa06b; --tw-bg:#3e2815;
-    --ok:#4cc586; --ok-bg:#12341f;
-    --mid:#e8ab3c; --mid-bg:#3a2c0c;
-    --bad:#ff7b6e; --bad-bg:#3d1a16;
-    --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
-    --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
-    --shadow:none;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
-  --acc:#86b4ff; --acc-bg:#172a4b;
-  --tw:#ffa06b; --tw-bg:#3e2815;
-  --ok:#4cc586; --ok-bg:#12341f;
-  --mid:#e8ab3c; --mid-bg:#3a2c0c;
-  --bad:#ff7b6e; --bad-bg:#3d1a16;
-  --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
-  --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
-  --shadow:none;
+:root[data-mode="dark"]{
+  --paper:#0e1613;--ink:#edf2ee;--ink2:#b7c3bb;--ink3:#8b9891;--rule:#2b3832;--rule2:#1c2722;
+  --hero:#0b2a1e;--hero2:#113828;--heroink:#f7f3e2;--heromut:#a9beb1;--heroline:#275040;
+  --acc:#83d6ac;--gold:#c9921f;--goldtx:#f2ca62;--bright:#ffdc73;
+  --tintA:#131e19;--tintB:#1d1c11;
+  --t5:#7d6a2a;--t10:#c2962f;--t15:#ffd96b;--in5:#fff;--in10:#17211c;--in15:#17211c;
+  --fed:#2f9e6c;--fedsoft:#1d3b2e;--over:#3c7f5f;--under:#a7ddbe;
+  --dem:#6e9be8;--rep:#e8705e;--ctx:#56635b;--bad:#f0897b;--tip:#f4f7f5;--tipink:#101713;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;overflow-wrap:anywhere}
-.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 64px}
-h1,h2,h3,h4,p{margin:0}
-sup{font-size:.7em;line-height:0}
-sup a{color:var(--acc);text-decoration:none;padding:0 1px}
-sup a + a::before{content:",";color:var(--muted);padding-right:1px}
-.kicker{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.03em}
-h1{font-size:clamp(23px,3.3vw,33px);line-height:1.32;margin-top:4px}
-.trial{margin-top:12px;font-size:14px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
-.trial b{color:var(--ink)}
-.three{margin-top:16px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
-.three h2{font-size:17px}
-.three ol{margin:8px 0 0;padding-left:1.4em;display:grid;gap:8px;font-size:16px}
-.legend{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:14px;align-items:center;font-size:13px;color:var(--muted)}
-.lv{display:inline-flex;align-items:center;font-size:12px;font-weight:700;border-radius:6px;padding:0 7px;line-height:1.7;white-space:nowrap}
-.lvA{color:var(--ok);background:var(--ok-bg)}
-.lvB{color:var(--acc);background:var(--acc-bg)}
-.lvC{color:var(--mid);background:var(--mid-bg)}
-.lvU{color:var(--tw);background:var(--tw-bg)}
-.rj{background:var(--mid-bg);border-radius:4px;padding:0 4px;font-size:.92em;white-space:nowrap}
-.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.toc a{font-size:13.5px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:3px 11px}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:40px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.9 var(--sans);text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure,blockquote{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:inherit}
+b{font-weight:700}
+.ph{display:inline-block;text-wrap:balance}
+.h1a,.h1b,h2.sec .c,.ft,h3.subh,.vr .h,.rq,.gc h3,.fc h3,.chain li>b,.cc .who,.issue,.rr .nm,.rr .v small,.sr .nm,.pr .pn,.urow .nm,.rowlab,.ms .lab,.ms .ruler span{word-break:keep-all;overflow-wrap:anywhere}
+.vr .h small,.issue small{word-break:normal}.cc .who .ph{display:inline}.h1a,.issue,.rq,.vr .h,.rr .nm,.sr .nm,.pr .pn,.urow .nm,.rowlab,.ms .lab{text-wrap:balance}
+p,dd,li,.o,.why,.t,td>div{text-wrap:pretty}
+.h1a.long{font-size:clamp(32px,3.75vw,50px);line-height:1.32}
+.h1a.xlong{font-size:clamp(29px,3vw,40px);line-height:1.42}
+.site nav.sc{-webkit-mask-image:linear-gradient(90deg,transparent,#000 26px);mask-image:linear-gradient(90deg,transparent,#000 26px)}
+i{font-style:normal}
+svg{display:block;width:100%;height:auto}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
 
-section{margin-top:42px}
-h2.sec{font-size:clamp(20px,2.4vw,24px);line-height:1.35}
-.take{margin-top:8px;font-size:16px;max-width:54em}
-.note{margin-top:10px;font-size:13.5px;color:var(--muted)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+/* ---------- 封面 ---------- */
+.hero{position:relative;background:var(--hero);color:var(--heroink);overflow:hidden}
+.hero-bg{position:absolute;inset:0;pointer-events:none}
+.hero-bg svg{position:absolute;width:100%;height:100%}
+.hero-bg path{fill:none;stroke:var(--hero2);stroke-width:1.5}
+.site{position:relative;max-width:1248px;margin:0 auto;padding:22px 24px;display:flex;align-items:baseline;gap:40px;font-size:15px}
+.site .brand{font-weight:800;font-size:17px;text-decoration:none;letter-spacing:.01em;white-space:nowrap}
+.site nav{display:flex;flex-wrap:wrap;gap:4px 22px}
+.site nav a{text-decoration:none;color:var(--heromut);white-space:nowrap;border-bottom:2px solid transparent;padding-bottom:3px}
+.site nav a:hover{color:var(--heroink)}
+.site nav a[aria-current]{color:var(--heroink);border-bottom-color:var(--bright)}
+.hero-in{position:relative;max-width:1248px;margin:0 auto;padding:52px 24px 64px;display:grid;grid-template-columns:minmax(0,1fr) 622px;gap:56px;align-items:center}
+.kick{font-size:15px;color:var(--heromut)}
+.hero h1{font-family:var(--serif);margin-top:20px}
+.h1a{display:block;font-weight:900;font-size:clamp(38px,4.7vw,64px);line-height:1.24;letter-spacing:.01em}
+.h1b{display:block;font-weight:600;font-size:clamp(20px,1.95vw,26px);line-height:1.62;margin-top:26px;color:var(--heroink)}
+.asof{margin-top:30px;font-size:14px;color:var(--heromut)}
+.hero-v .cap{font-size:15px;color:var(--heromut);margin-top:18px;line-height:1.7}
+.m0{fill:none;stroke:#5f8a75;stroke-width:1.5}.m5{fill:#8a7a35}.m10{fill:#cfa23a}.m15{fill:#ffdc73}
+.mt{font:500 12.5px/1 var(--sans);pointer-events:none}.mts{font:700 11.5px/1 var(--sans)}
+.mt0{fill:#b3c7ba}.mt5{fill:#fff}.mt10,.mt15{fill:#1a2a1f}
+.map rect:hover{stroke:#fff;stroke-width:2}
+.mlg{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:10px 18px;margin-top:22px}
+.mlg li{display:grid;grid-template-columns:14px auto;column-gap:9px;align-items:baseline}
+.mlg i{width:14px;height:14px;border-radius:2px;transform:translateY(1px)}
+.mlg i.m0{background:none;border:1.5px solid #5f8a75}.mlg i.m5{background:#8a7a35}.mlg i.m10{background:#cfa23a}.mlg i.m15{background:#ffdc73}
+.mlg b{font-size:20px;line-height:1.3}.mlg span{grid-column:2;font-size:14px;color:var(--heromut);line-height:1.5}
+.map-n{display:none}
 
 /* 進度 */
-.ladder{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-.ladder li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 10px 12px;font-size:13px;line-height:1.5}
-.ladder li b{display:block;font-size:14.5px;line-height:1.35;margin-bottom:3px}
-.ladder li span{color:var(--muted)}
-.ladder li.done{border-top:5px solid var(--ok)}
-.ladder li.now{border:2px solid var(--tw);border-top-width:5px;background:var(--tw-bg)}
-.ladder li.now::before{content:"現在在這";position:absolute;top:-13px;left:8px;background:var(--tw);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:0 8px;line-height:1.8}
-.ladder li.next{border-top:5px dashed var(--line)}
+.prog-w{position:relative;border-top:1px solid var(--heroline)}
+.prog{max-width:1248px;margin:0 auto;padding:26px 24px 30px;display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
+.prog li{position:relative;padding-top:26px;font-size:14px;line-height:1.5;color:var(--heromut);font-variant-numeric:tabular-nums}
+.prog li b{display:block;font-size:17px;font-weight:700;color:var(--heroink);line-height:1.5}
+.prog li::before{content:"";position:absolute;left:0;top:5px;width:11px;height:11px;border-radius:50%;background:var(--heroink);z-index:1}
+.prog li::after{content:"";position:absolute;left:11px;right:0;top:10px;height:1px;background:var(--heroink)}
+.prog li.now::before{background:var(--bright);width:19px;height:19px;top:1px;box-shadow:0 0 0 5px rgba(255,220,115,.22)}
+.prog li.now b,.prog li.now{color:var(--bright)}
+.prog li.now::after,.prog li.next::after{left:19px;background:none;border-top:1px dashed var(--heromut);height:0}
+.prog li.next::before{background:var(--hero);border:1.5px solid var(--heromut)}
+.prog li.next::after{left:11px}
+.prog li:last-child::after{display:none}
+.prog li.next b{color:var(--heromut)}
 
-/* 稅率比較 */
-.rates{margin-top:16px;padding:14px 16px}
-.rr{display:grid;grid-template-columns:92px minmax(0,1fr) 128px;gap:10px;align-items:center;padding:4px 0}
-.rr .nm{font-size:14.5px;font-weight:700;text-align:right}
-.rr.tw .nm{color:var(--tw)}
-.rr .tr{position:relative;height:24px;background:var(--soft);border-radius:6px;overflow:hidden}
-.rr .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
-.rr .tr i.net{background:var(--b-net)}
-.rr .tr i.add{background:var(--b-add)}
-.rr .tr i.oth{background:var(--b-oth)}
-.rr.tw .tr{outline:2px solid var(--tw);outline-offset:1px}
-.rr .v{font-size:14px;line-height:1.35}
-.rr .v b{font-size:15.5px}
-.rr .v small{display:block;color:var(--muted);font-size:12px}
-.rkey{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13.5px}
-.rkey span{display:inline-flex;align-items:center;gap:6px}
-.rkey i{width:14px;height:12px;border-radius:3px;display:inline-block}
+/* ---------- 版面格線 ---------- */
+.g{max-width:1248px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:[rail] 188px 60px [text] minmax(0,664px) 40px [side] minmax(0,248px) [end]}
+.g>*{grid-column:text;min-width:0}
+.g>.w{grid-column:text/end}
+.g>.full{grid-column:rail/end}
+.g>.lab{grid-column:rail}
 
-/* 不疊加的算法 */
-.stk{margin-top:16px;padding:14px 16px;display:grid;gap:10px}
-.sr{display:grid;grid-template-columns:150px minmax(0,1fr) 58px;gap:10px;align-items:center}
-.sr .nm{font-size:14px;line-height:1.4;font-weight:700}
-.sr .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
-.sr .bar{display:flex;height:30px;border-radius:6px;overflow:hidden;background:var(--soft)}
-.sr .bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;min-width:0}
-.sr .bar .mfn{background:var(--s-mfn)}
-.sr .bar .old{background:var(--s-old)}
-.sr .bar .new{background:var(--s-new)}
-.sr .tot{font-size:18px;font-weight:800;text-align:right}
+/* 三個數字 */
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:64px 0 60px}
+.keys>div{padding:0 32px;border-left:1px solid var(--rule)}
+.keys>div:first-child{padding-left:0;border:0}
+.keys b{display:block;font-weight:700;font-size:clamp(34px,4vw,54px);line-height:1.1;letter-spacing:-.02em;white-space:nowrap}
+.keys b small{font-size:.42em;font-weight:700;letter-spacing:0;margin-left:.3em}
+.keys>div>span{display:block;margin-top:14px;font-size:16px;line-height:1.7;color:var(--ink2)}
 
-/* 時間線 */
-.tl{list-style:none;margin:16px 0 0;padding:0;position:relative}
-.tl::before{content:"";position:absolute;left:131px;top:6px;bottom:6px;width:2px;background:var(--line)}
-.tl li{position:relative;display:grid;grid-template-columns:118px minmax(0,1fr);gap:28px;padding:6px 0}
-.tl li::before{content:"";position:absolute;left:126px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--muted)}
-.tl li.us::before{border-color:var(--acc);background:var(--acc)}
-.tl li.tw::before{border-color:var(--tw);background:var(--tw)}
-.tl li.fut::before{border-style:dashed;background:var(--card)}
-.tl li.big::before{width:16px;height:16px;left:124px;top:12px;border-color:var(--tw);background:var(--tw);box-shadow:0 0 0 4px var(--tw-bg)}
-.tl .d{font-size:14px;font-weight:700;text-align:right;line-height:1.5;padding-top:4px}
-.tl .d small{display:block;font-weight:400;color:var(--muted);font-size:12px}
-.tl .e{font-size:15px;line-height:1.6;padding-top:3px}
-.tl .e .lv{margin-left:6px;vertical-align:1px}
+.kn{font-size:14.5px;line-height:1.75;color:var(--ink3);margin-top:-30px;padding-bottom:56px;max-width:820px}
+/* 先看結論 */
+.concl{border-top:1px solid var(--ink);padding-top:28px}
+.concl h2{font-family:var(--serif);font-weight:900;font-size:30px;line-height:1.3}
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:34px 56px}
+.qa h3{font-size:15px;font-weight:700;color:var(--acc);line-height:1.6}
+.qa p{font-size:18px;line-height:1.85;margin-top:4px}
+.qa .big{font-size:18px}
+.know{margin-top:44px;border-top:1px solid var(--rule)}.clb>.know:first-child{margin-top:6px}
+.know>div{display:grid;grid-template-columns:168px minmax(0,1fr);gap:24px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.know dt{font-weight:700;font-size:16px;line-height:1.85}
+.know dd{font-size:16.5px;line-height:1.85;color:var(--ink2)}
+.jump{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:36px}
+.jump a{font-weight:700;font-size:16px;text-decoration:none;border-bottom:2px solid var(--gold);padding-bottom:2px}
+.jump a:hover{color:var(--acc)}
+.pop{margin-top:34px;font-size:15px}
+.pop summary{cursor:pointer;color:var(--ink2);font-weight:600}
 
-/* 豁免三欄 */
-.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
-.gc{padding:14px 16px;border-top:5px solid var(--c)}
-.gc h3{font-size:16px;color:var(--c);line-height:1.4}
-.gc p.sub{font-size:13px;color:var(--muted);margin-top:2px}
-.gc ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px}
-.gc li{font-size:14px;line-height:1.55;padding-left:12px;border-left:3px solid var(--line)}
-.gc li small{color:var(--muted)}
-.gok{--c:var(--ok)} .g232{--c:var(--acc)} .gno{--c:var(--bad)}
-.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
-.cnt div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
-.cnt b{display:block;font-size:22px;line-height:1.2}
-.cnt span{font-size:13px;color:var(--muted)}
+/* 左側目錄 */
+main{position:relative}
+.rail{position:absolute;top:0;bottom:0;left:0;right:0;max-width:1248px;margin:0 auto;padding:0 24px;pointer-events:none;z-index:2}
+.toc{position:sticky;top:56px;width:176px;padding:116px 0 80px;pointer-events:auto}
+.toc a{display:grid;grid-template-columns:20px 1fr;text-decoration:none;font-size:15px;line-height:1.55;color:var(--ink3);padding:7px 0}
+.toc a i{font-weight:700;font-variant-numeric:tabular-nums}
+.toc a:hover{color:var(--ink)}
+.toc a.on{color:var(--ink);font-weight:700}
+.toc a.on i{color:var(--gold)}
 
-/* 標題對原文 */
-.vs{display:grid;gap:10px;margin-top:16px}
-.vr{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
-.vr .h{background:var(--soft);padding:12px 14px;font-size:15px;font-weight:700;line-height:1.5}
-.vr .h small{display:block;font-size:12px;color:var(--muted);font-weight:400}
-.vr .o{padding:12px 16px;font-size:14.5px;line-height:1.65}
-.vr .o small{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
-.vr .o q{font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;color:var(--muted);quotes:"“" "”"}
+/* ---------- 章節 ---------- */
+section{padding:112px 0 116px}
+section.tA{background:var(--tintA)}
+section.tB{background:var(--tintB)}
+h2.sec{font-weight:400}
+h2.sec .k{display:flex;align-items:baseline;gap:10px;font:700 16px/1.6 var(--sans);color:var(--acc)}
+h2.sec .k i{font:900 26px/1 var(--serif);color:var(--gold)}
+h2.sec .c{display:block;font-family:var(--serif);font-weight:700;font-size:clamp(26px,2.75vw,37px);line-height:1.46;margin-top:14px;text-wrap:balance}
+.take{font-size:20px;line-height:1.9;margin-top:28px}
+.g>p:not([class]){margin-top:28px}
+.note{font-size:15.5px;line-height:1.85;color:var(--ink2);margin-top:18px}
+h3.subh{font-size:23px;line-height:1.5;font-weight:700;margin-top:76px;text-wrap:balance}
+sup{font-size:11.5px;line-height:0;margin-left:2px;font-weight:600;vertical-align:baseline;position:relative;top:-.55em}
+sup a{color:var(--acc);text-decoration:none;padding:2px 1.5px}
+sup a+a::before{content:"·";padding-right:3px;color:var(--ink3)}
+sup a:hover{background:var(--acc);color:var(--paper);border-radius:3px}
+.rj{font-size:.8em;color:var(--goldtx);border-bottom:1px dashed var(--gold);white-space:nowrap;padding-bottom:1px}
+q{quotes:none}
+p q,.o q{font-family:Georgia,var(--serif);font-size:.97em;color:var(--ink);background:linear-gradient(transparent 62%,color-mix(in srgb,var(--gold) 26%,transparent) 0)}
 
-/* 官方說法 */
-.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
-.cc{padding:12px 16px}
-.cc .top{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
-.cc p{font-size:14.5px;line-height:1.65}
-.cc p.chk{font-size:13px;color:var(--muted);margin-top:6px}
+/* ---------- 圖 ---------- */
+.fig{margin-top:80px;border-top:2px solid var(--ink);padding-top:18px}
+.fig.first{margin-top:56px}
+.ft{font-size:24px;line-height:1.48;font-weight:700;text-wrap:balance}
+.fs{font-size:16px;line-height:1.75;color:var(--ink2);margin-top:6px;max-width:664px}
+.plot{margin-top:26px}
+.plot-n{display:none;max-width:460px}
+.plot2{margin-top:24px}.fig>.plot2:first-child{margin-top:8px}.lvc>div{white-space:nowrap}
+.ff{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:baseline;justify-content:space-between;margin-top:18px;padding-top:12px;border-top:1px solid var(--rule);font-size:14.5px;line-height:1.8;color:var(--ink2)}
+.ff .fnote{flex:1 1 440px;max-width:690px}
+.ff .fnote p+p{margin-top:8px}
+.dt{flex:0 0 auto}
+.dt[open]{flex:1 1 100%}
+.dt summary{cursor:pointer;font-weight:700;color:var(--ink);list-style:none;white-space:nowrap;border-bottom:2px solid var(--rule);display:inline-block;line-height:1.6}
+.dt summary::-webkit-details-marker{display:none}
+.dt summary:hover{border-color:var(--gold)}
+.dt-w{max-height:340px;overflow:auto;margin-top:14px;border-top:1px solid var(--ink)}
+.dt table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
+.dt th,.dt td{text-align:left;padding:7px 16px 7px 0;border-bottom:1px solid var(--rule2);white-space:nowrap}
+.dt th{position:sticky;top:0;background:var(--paper);color:var(--ink3);font-weight:600}
+section.tA .dt th{background:var(--tintA)}section.tB .dt th{background:var(--tintB)}
+.lg{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:16px;font-size:14.5px;color:var(--ink2)}
+.lg li{display:flex;align-items:center;gap:8px}
+.lg i{width:13px;height:13px;border-radius:2px;flex:none}
+svg text{font-family:var(--sans);fill:var(--ink);font-variant-numeric:tabular-nums}
+.ax{font-size:14px;fill:var(--ink3)!important}.axs{font-size:12.5px;fill:var(--ink3)!important}.axv{font-size:12px;fill:var(--ink2)!important}
+.axb{font-size:14px;font-weight:700}text.axv.axb{font-size:12.5px;fill:var(--ink)!important}
+.axk{font-size:13.5px;fill:var(--ink3)!important}
+.lb{font-size:15px}.lbs{font-size:15px}.lbb{font-size:19px;font-weight:700}.lbb2{font-size:16px;font-weight:700}.lbh{font-weight:700}
+.lbg{font-size:16px;font-weight:700;fill:var(--goldtx)!important}.lbgs{font-size:13px;font-weight:700;fill:var(--goldtx)!important}
+.an{font-size:14.5px;fill:var(--ink2)!important}
+.vl{font-size:13.5px;font-weight:600}.vlm{font-size:17px;font-weight:600;fill:var(--ink2)!important}.vlb{font-size:16px;font-weight:700}
+.num20{font-size:20px;font-weight:700}.num26{font-size:27px;font-weight:700;letter-spacing:-.01em}.num32{font-size:34px;font-weight:700;letter-spacing:-.02em}.num40{font-size:44px;font-weight:700;letter-spacing:-.02em}
+.grid{stroke:var(--rule);stroke-width:1}.axis{stroke:var(--ink3);stroke-width:1}.tick{stroke:var(--rule);stroke-width:1}
+.ref{stroke:var(--gold);stroke-width:1.5;stroke-dasharray:5 4}.refs{stroke:var(--goldtx)}.lead{stroke:var(--goldtx);stroke-width:1}
+.hit{fill:transparent}.hit:hover{fill:color-mix(in srgb,var(--ink) 6%,transparent)}
+.zone{fill:var(--rule2);opacity:.55}.zdown{fill:color-mix(in srgb,var(--gold) 13%,transparent);opacity:1}
+.zbar{}
+.t0{fill:var(--paper);stroke:var(--ink3);stroke-width:1.5}.t5{fill:var(--t5)}.t10{fill:var(--t10)}.t15{fill:var(--t15)}
+.zbar.t0{fill:var(--ctx);stroke:none}
+.dot{stroke:var(--paper);stroke-width:1.5}.dot.t0{stroke:var(--ink3)}
+.dot:hover,.cell:hover{stroke:var(--ink);stroke-width:2.5}
+.in{font-size:15px;font-weight:700;pointer-events:none}.ins{font-size:12px}
+.in0{fill:var(--ink)!important}.in5{fill:var(--in5)!important}.in10{fill:var(--in10)!important}.in15{fill:var(--in15)!important}
+.tmnb{font-size:21px;font-weight:700;pointer-events:none}.tmn{font-size:14px;font-weight:600;pointer-events:none}
+.tmvb{font-size:18px;pointer-events:none}.tmv{font-size:13px;pointer-events:none}
+.ic-g{fill:var(--fed)}.ic-y{fill:var(--t5)}.ic-d{fill:var(--t15);opacity:.55}.ic-s{fill:none;stroke:var(--fed);stroke-width:2.4;stroke-linecap:round}
+.nb{white-space:nowrap}
+.brk{fill:none;stroke:var(--goldtx);stroke-width:1.5}
+.cf{fill:var(--fedsoft)}.cs{fill:var(--gold)}
+.ln{fill:none;stroke:var(--fed);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}.avg{stroke:var(--ink3);stroke-width:1.5;stroke-dasharray:2 3}
+.pt{fill:var(--fed);stroke:var(--paper);stroke-width:2}
+.over{fill:var(--over)}.under{fill:var(--under)}.us{fill:var(--gold)}.us2{fill:color-mix(in srgb,var(--gold) 45%,var(--paper))}
+.onbar{fill:var(--ink)!important}
+.fedb{fill:var(--fedsoft)}.stb{fill:var(--gold)}.gain{fill:none;stroke:var(--goldtx);stroke-width:2;stroke-dasharray:4 3}.adm{fill:var(--ctx)}
+.onst{font-size:14.5px;font-weight:700;fill:#fff!important}.onfed{font-size:14px;fill:var(--ink2)!important}.onadm{font-size:14px;fill:var(--ink)!important}
+.s-dy{fill:var(--dem)}.s-ry{fill:var(--rep)}.s-dn{fill:var(--paper);stroke:var(--dem);stroke-width:1.6}.s-rn{fill:var(--paper);stroke:var(--rep);stroke-width:1.6}
+.s-dx,.s-rx{fill:var(--ctx)}.s-iy{fill:var(--ink)}
+.tA .s-dn,.tA .s-rn{fill:var(--tintA)}
+.lbs.dem,.lbs.rep{font-weight:700}
+.k-dem{background:var(--dem)}.k-rep{background:var(--rep)}.lg i.ho{background:none;border:2px solid}.lg i.k-dem.ho{border-color:var(--dem)}.lg i.k-rep.ho{border-color:var(--rep)}.lg i.k-nv{background:var(--ctx);border-radius:50%;width:7px;height:7px}
+.lg i.k-dem,.lg i.k-rep,.seat{border-radius:50%}
+.yea{fill:var(--over)}.nay{fill:none;stroke:var(--over);stroke-width:1.4}
+.arh{fill:color-mix(in srgb,var(--fed) 14%,transparent)}.arc{fill:var(--rule2)}.tB .arc{fill:color-mix(in srgb,var(--ink) 6%,transparent)}
+.lnh{stroke:var(--fed);stroke-width:3}.lnc{stroke:var(--ctx);stroke-width:3}
+.ptc{fill:var(--ctx)}.ptc2{fill:var(--ink3)}.pth{fill:var(--fed)}.ptho{fill:var(--paper);stroke:var(--fed);stroke-width:2}.tB .ptho{fill:var(--tintB)}
+.dumb{stroke:var(--fed);stroke-width:3;opacity:.5}
+.vseg{fill:var(--fed)}.vrest{fill:color-mix(in srgb,var(--ink) 14%,transparent)}.onv{font-size:15px;font-weight:700;fill:#fff!important;pointer-events:none}.onr{font-size:15px;font-weight:600;pointer-events:none}text.onvs{font-size:12.5px}
+.mfn{fill:var(--fed)}.nw{fill:var(--gold)}.axe{fill:url(#hatch)}.onmfn{font-size:14px;font-weight:600;fill:#fff!important;pointer-events:none}.onaxe{font-size:14px;font-weight:600;pointer-events:none}
+.tB .grid,.tB .tick{stroke:color-mix(in srgb,var(--ink) 14%,transparent)}
+.k5{background:var(--t5)}.k10{background:var(--t10)}.k15{background:var(--t15)}.k-fed{background:var(--fedsoft)}.k-st{background:var(--gold)}.k-over{background:var(--over)}.k-under{background:var(--under)}.k-us{background:var(--gold)}
+.k-mfn{background:var(--fed)}.k-nw{background:var(--gold)}.k-axe{background:repeating-linear-gradient(45deg,var(--ink3) 0 1.5px,transparent 1.5px 5px);box-shadow:inset 0 0 0 1px var(--ink3)}
+.k-yea{background:var(--over)}.lg i.k-nay{border:1.5px solid var(--over)}.k-adm{background:var(--ctx)}
 
-/* 接下來 */
-.nx{display:grid;gap:8px;margin-top:16px}
-.nr{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
-.nr .d{font-weight:700;font-size:14.5px}
-.nr .d.u{color:var(--muted)}
-.nr .t{font-size:14.5px;line-height:1.6}
-.miss{margin-top:16px;background:var(--soft);border:1px dashed var(--muted);border-radius:12px;padding:12px 16px}
-.miss h3{font-size:15.5px}
-.miss ul{margin:6px 0 0;padding-left:1.2em;font-size:14.5px;display:grid;gap:4px}
+/* ---------- 各種版塊 ---------- */
+.card{background:none;border:0}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:80px}
+.gc{border-top:3px solid var(--c);padding-top:16px}
+.gok{--c:var(--fed)}.g232{--c:var(--gold)}.gno{--c:var(--ctx)}.gmid{--c:var(--gold)}
+.gc h3{font-size:22px;font-weight:700;line-height:1.5}
+.gc .sub{font-size:15px;color:var(--ink3);line-height:1.6}
+.gc ul{margin-top:14px}
+.gc li{font-size:16px;line-height:1.75;padding:12px 0;border-top:1px solid var(--rule)}
 
-/* 來源 */
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
-.stat b{display:block;font-size:clamp(19px,5vw,23px);line-height:1.25;white-space:nowrap}
-.stat span{display:block;font-size:13px;color:var(--muted)}
-.fn{margin-top:16px;padding:12px 16px}
-.fn ol{margin:0;padding-left:1.8em;display:grid;gap:7px;font-size:13.5px;line-height:1.6}
-.fn li .lv{margin-right:4px}
-.fn a{color:var(--acc);word-break:break-all}
-.foot{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.7}
+.oqs{margin-top:44px;border-top:1px solid var(--rule)}
+.oq{border-bottom:1px solid var(--rule)}
+.oq summary{display:grid;grid-template-columns:minmax(0,1fr) 20px;gap:16px;cursor:pointer;list-style:none;padding:13px 0;font-size:15.5px;line-height:1.7;color:var(--ink2)}
+.oq summary::-webkit-details-marker{display:none}
+.oq summary>span,.src .stat span{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}.oq summary b{color:var(--acc);margin-right:10px}
+.oq summary::after{content:"";width:13px;height:13px;margin-top:7px;justify-self:end;background:linear-gradient(var(--ink2),var(--ink2)) center/13px 1.5px no-repeat,linear-gradient(var(--ink2),var(--ink2)) center/1.5px 13px no-repeat}
+.oq[open] summary::after{background:linear-gradient(var(--ink2),var(--ink2)) center/13px 1.5px no-repeat}
+.oq summary:hover{color:var(--ink)}
+.oq q{display:block;font-family:Georgia,var(--serif);font-size:17px;line-height:1.75;padding:4px 36px 22px 20px;margin-left:0;border-left:2px solid var(--gold);margin-bottom:20px}
+.vr .oq,.cc .oq{border:0;margin-top:10px}.vr .oq summary,.cc .oq summary{padding:6px 0;font-size:14.5px;border-top:1px dotted var(--rule)}
 
-/* 新增：先搞懂背景與 17 項產品舉例 */
-.subh{margin-top:22px;font-size:16.5px;line-height:1.4}
-.bg-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
-.bgc{padding:14px 16px;display:grid;gap:8px;align-content:start}
-.bgc h3{font-size:16px;line-height:1.4}
-.bgc p{font-size:14.5px;line-height:1.65}
-.bgc ul{margin:0;padding-left:1.2em;display:grid;gap:5px;font-size:14px;line-height:1.55}
-.myth{margin-top:14px;background:var(--tw-bg);border:1px solid var(--tw);border-radius:12px;padding:12px 16px;font-size:14.5px;line-height:1.65}
-.myth h3{font-size:15.5px;color:var(--tw);margin-bottom:4px}
-.myth ul{margin:4px 0 0;padding-left:1.25em;display:grid;gap:5px}
+.tbl-wrap{margin-top:26px}
+.ctbl,.ptbl{width:100%;border-collapse:collapse;font-size:16px;line-height:1.75;border-top:2px solid var(--ink)}
+.ctbl th,.ptbl th{font-size:14px;font-weight:600;color:var(--ink3);text-align:left;padding:10px 28px 10px 0;border-bottom:1px solid var(--rule);white-space:nowrap}
+.ctbl td,.ptbl td{vertical-align:top;padding:15px 28px 15px 0;border-bottom:1px solid var(--rule);color:var(--ink2)}
+.ctbl td:first-child{color:var(--ink);width:25%}.ctbl.cw td:first-child{width:auto}
+.ctbl td:nth-child(2){color:var(--ink)}
 
-.tbl-wrap{margin-top:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
-.ctbl,.ptbl{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.55}
-.ctbl{min-width:540px}
-.ptbl{min-width:760px}
-.ctbl th,.ctbl td,.ptbl th,.ptbl td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-.ctbl thead th,.ptbl thead th{background:var(--soft);font-size:13px;font-weight:700;white-space:nowrap}
-.ctbl tbody tr:last-child td,.ptbl tbody tr:last-child td{border-bottom:none}
-.ptbl th.num,.ptbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.ptbl td.num b{font-size:14.5px}
-.ptbl tr.grp td{background:var(--soft);font-weight:700;font-size:13.5px;color:var(--ink);padding:7px 11px}
-.ptbl .code{display:block;font-size:12px;color:var(--muted);font-family:Consolas,"Cascadia Mono",monospace}
-.ptbl .subv{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
-.ptbl .hi{color:var(--tw)}
-.ptbl .ok{color:var(--ok)}
-.ptbl .bad{color:var(--bad)}
+.gloss-pop{margin-top:44px;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
+.gloss-pop>summary{display:flex;justify-content:space-between;align-items:baseline;cursor:pointer;list-style:none;padding:16px 0;font-weight:700;font-size:18px}
+.gloss-pop>summary small{font-weight:400;color:var(--ink3);font-size:15px;margin-left:12px}
+.gloss-pop>summary::-webkit-details-marker{display:none}
+.gloss-pop>summary::after{content:"展開";font-size:14.5px;color:var(--acc)}
+.gloss-pop[open]>summary::after{content:"收起"}
+.gloss-pop dl{display:grid;grid-template-columns:1fr 1fr;gap:26px 48px;padding:10px 0 32px}
+.gloss-pop dt{font-weight:700;font-size:16.5px}
+.gloss-pop dd{font-size:15.5px;line-height:1.8;color:var(--ink2);margin-top:2px}
 
-.chain{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.chain li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;box-shadow:var(--shadow)}
-.chain li .step{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;font-size:12.5px;font-weight:700;color:var(--muted)}
-.chain li .num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;flex-shrink:0}
-.chain li.now-step{border:2px solid var(--tw);background:var(--tw-bg)}
-.chain li.now-step .num{background:var(--tw)}
-.chain li b{display:block;font-size:15px;line-height:1.4;margin-bottom:4px}
-.chain li .src{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:12px;color:var(--muted)}
+.vs{margin-top:48px}
+.vr{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:48px;padding:26px 0;border-top:1px solid var(--rule)}
+.vr:first-child{border-top:2px solid var(--ink)}
+.vr .h{font-family:var(--serif);font-weight:700;font-size:21px;line-height:1.65}
+.vr .h small{display:block;font:400 14px/1.6 var(--sans);color:var(--ink3);margin-top:8px}
+.vr .o{font-size:16.5px;line-height:1.85;color:var(--ink2)}
+.vr .o small{display:block;font-size:14px;font-weight:700;color:var(--acc);line-height:1.6;margin-bottom:2px}
 
-.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
-.gloss div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.6}
-.gloss b{display:block;font-size:14.5px;margin-bottom:2px}
+.rul{margin-top:44px;border-top:2px solid var(--ink)}
+.rul .r{display:grid;grid-template-columns:minmax(0,5fr) 124px minmax(0,6fr);gap:28px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--rule)}
+.issue{font-weight:700;font-size:17px;line-height:1.6}
+.issue small{display:block;font-weight:400;font-size:14.5px;color:var(--ink3)}
+.why{font-size:16px;line-height:1.75;color:var(--ink2)}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:15.5px;font-weight:700;white-space:nowrap}
+.chip svg{width:17px;height:17px;flex:none}
+.ctbl .chip{gap:5px;margin-right:14px}.chip.ok,.chip.new{color:var(--acc)}.chip.mid{color:var(--goldtx)}.chip.bad{color:var(--bad)}.chip.out{color:var(--ink3)}
 
-.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
-.fc{padding:12px 14px;border-top:4px solid var(--c)}
-.fc h3{font-size:15px;color:var(--c);line-height:1.35}
-.fc p{font-size:13.5px;line-height:1.6;margin-top:5px}
-.fc .eq{margin-top:6px;background:var(--soft);border-radius:8px;padding:6px 9px;font-size:13px;font-weight:700}
-.f-now{--c:var(--s-old)} .f-prop{--c:var(--tw)} .f-alt{--c:var(--bad)}
+.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin-top:26px}
+.cc{border-top:1px solid var(--rule);padding:22px 0 26px}
+.cc .who{font-family:var(--serif);font-weight:700;font-size:20px;line-height:1.5}
+.cc .role{font-size:14.5px;color:var(--ink3);line-height:1.6}
+.cc .say{font-size:16.5px;line-height:1.8;margin-top:10px}
+.cc .chk{font-size:15px;line-height:1.75;color:var(--ink2);margin-top:12px}
+.cc .chk b{color:var(--acc);margin-right:8px}
+.cc .top{float:right;display:flex;gap:6px;margin:4px 0 0 12px}
+.lv{font-family:var(--sans);display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;line-height:1;border-radius:10px;height:20px;min-width:20px;padding:0 6px;white-space:nowrap;vertical-align:2px}
+.lvA{background:var(--fed);color:var(--onfed,#fff)}.lvB{background:none;box-shadow:inset 0 0 0 1.5px var(--fed);color:var(--acc)}
+.lvC{background:var(--rule);color:var(--ink2)}.lvU{box-shadow:inset 0 0 0 1.5px var(--gold);color:var(--goldtx)}
+.tl .lv,.ctbl .lv{margin-left:8px}.nb>.lv+.rj,.nb>.lv+.lv{margin-left:5px}
 
-.assume{margin-top:14px;background:var(--mid-bg);border:1px dashed var(--mid);border-radius:12px;padding:11px 15px;font-size:14px;line-height:1.65}
-.assume b{color:var(--ink)}
+ol.tl{margin-top:34px;position:relative}
+ol.tl::before{content:"";position:absolute;left:151px;top:14px;bottom:20px;width:1.5px;background:var(--rule)}
+ol.tl li{position:relative;display:grid;grid-template-columns:130px minmax(0,1fr);gap:44px;padding:13px 0}
+ol.tl li::before{content:"";position:absolute;left:146px;top:25px;width:11px;height:11px;border-radius:50%;background:var(--paper);border:2px solid var(--ink3);box-shadow:0 0 0 4px var(--paper)}
+ol.tl li.us::before{background:var(--fed);border-color:var(--fed)}ol.tl li.tw::before{background:var(--gold);border-color:var(--gold)}
+ol.tl .d{font-size:15.5px;font-weight:600;color:var(--ink2);line-height:1.85;font-variant-numeric:tabular-nums}
+ol.tl .d small{display:block;font-weight:400;font-size:13.5px;color:var(--ink3);line-height:1.5}
+ol.tl .e{font-size:16.5px;line-height:1.8}
+ol.tl li.big{padding:20px 0}
+ol.tl li.big::before{width:19px;height:19px;left:142px;top:34px;background:var(--gold);border-color:var(--gold)}
+ol.tl li.big .e{font-size:22px;font-family:var(--serif);line-height:1.6}
+ol.tl li.big .d{font-size:18px;color:var(--ink);font-weight:700}
+ol.tl li.fut::before{background:var(--paper);border:1.5px dashed var(--ink3)}
 
-.pchart{margin-top:16px;padding:14px 16px;display:grid;gap:14px}
-.pr{display:grid;grid-template-columns:168px minmax(0,1fr);gap:12px;align-items:center}
-.pr .pn{font-size:14px;font-weight:700;line-height:1.4}
-.pr .pn small{display:block;font-weight:400;color:var(--muted);font-size:12px}
-.pr .bars{display:grid;gap:5px}
-.pr .br{display:grid;grid-template-columns:56px minmax(0,1fr) 48px;gap:8px;align-items:center;font-size:12.5px}
-.pr .br .lb{color:var(--muted);text-align:right;white-space:nowrap}
-.pr .br .tr{height:16px;background:var(--soft);border-radius:5px;overflow:hidden;position:relative}
-.pr .br .tr i{display:block;height:100%;border-radius:5px}
-.pr .br .tr i.c-now{background:var(--s-old)}
-.pr .br .tr i.c-prop{background:var(--s-new)}
-.pr .br .tr i.c-alt{background:var(--bad)}
-.pr .br .tr i.c-zero{background:var(--ok);min-width:4px}
-.pr .br .val{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-.scroll-hint{font-size:12.5px;color:var(--muted);margin-top:12px}
+.nx{margin-top:48px;border-top:2px solid var(--ink)}
+.nr{display:grid;grid-template-columns:232px minmax(0,1fr);gap:32px;padding:24px 0;border-bottom:1px solid var(--rule)}
+.nr .d{font-family:var(--serif);font-weight:700;font-size:22px;line-height:1.5}
+.nr .d.u{color:var(--ink3)}
+.nr .t{font-size:17px;line-height:1.85;color:var(--ink2)}
+.nr .t b:first-child{color:var(--ink)}
+.nr .turn{display:block;margin-top:8px;padding-left:22px;position:relative;color:var(--ink);font-size:16px}
+.nr .turn::before{content:"";position:absolute;left:0;top:.62em;width:11px;height:11px;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold)}
+.miss{margin-top:72px}
+.miss h3{font-size:22px}
+.miss ul{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin-top:14px}
+.miss li{font-size:16px;line-height:1.75;color:var(--ink2);padding:12px 0 12px 26px;border-top:1px solid var(--rule);position:relative}
+.miss li::before{content:"";position:absolute;left:0;top:22px;width:11px;height:11px;border:1.5px solid var(--ink3);border-radius:50%}
+.related{margin-top:72px}
+.related h3{font-size:22px}
+.related h3 small{display:block;font-weight:400;font-size:15px;color:var(--ink3)}
+.related ol{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin-top:14px}
+.related li{border-top:1px solid var(--rule);padding:16px 0 18px}
+.related .rq{display:block;font-family:var(--serif);font-weight:700;font-size:18px;line-height:1.6}
+.related .rw{display:block;font-size:15px;line-height:1.7;color:var(--ink2);margin-top:4px}
 
-@media (max-width:900px){
-  .ladder{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}
-  .g3,.cnt,.bg-cards,.chain,.f3{grid-template-columns:minmax(0,1fr)}
-  .cl,.gloss{grid-template-columns:minmax(0,1fr)}
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* ---------- 來源（深色底收尾） ---------- */
+section.src{background:var(--hero);color:var(--heroink);padding:96px 0 72px;--acc:var(--bright);--ink2:var(--heromut);--ink3:var(--heromut);--rule:var(--heroline);--ink:var(--heroink);--goldtx:var(--bright)}
+.src h2.sec .k{color:var(--bright)}.src h2.sec .c{font-size:30px}
+.src .trial{font-size:17px;line-height:1.9;margin-top:20px;color:var(--heromut)}
+.src .trial b{color:var(--heroink)}
+.src .dots{margin-top:36px;max-width:884px}
+.sdA{fill:var(--heroink)}.sdC{fill:none;stroke:var(--heromut);stroke-width:1.5}.sdU{fill:var(--srcu,var(--bright))}.sdB{fill:var(--hero2);stroke:var(--heroink);stroke-width:2.5}
+.sdt{font-size:12px!important;font-weight:700;pointer-events:none}.sdtA{fill:var(--hero)!important}.sdtU{fill:var(--srcut,var(--hero))!important}.sdtC,.sdtB{fill:var(--heroink)!important}
+.srck{margin-top:22px;color:var(--heromut)}.srck i{width:14px;height:14px;border-radius:50%}.srck .kA{background:var(--heroink)}.srck .kU{background:var(--srcu,var(--bright))}.srck .kC{box-shadow:inset 0 0 0 1.5px var(--heromut)}.srck .kB{background:var(--hero2);box-shadow:inset 0 0 0 2.5px var(--heroink)}.src .srcn{font-size:14px;margin-top:6px;color:var(--heromut)}
+.src .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 40px;margin-top:30px}.g>.stats{grid-column:text/end}
+.src .stat b{font-size:26px;line-height:1.4}.src .stat span{display:block;text-wrap:balance;font-size:15px;line-height:1.7;color:var(--heromut)}
+.src .fn{margin-top:44px}
+.g>.fn{grid-column:rail/end}
+.src .fn ol{columns:3;column-gap:52px;counter-reset:n}
+.src .fn li{break-inside:avoid;counter-increment:n;position:relative;padding:12px 0 14px 34px;border-top:1px solid var(--heroline);font-size:14px;line-height:1.75;color:var(--heromut);overflow-wrap:anywhere}
+.src .fn li::before{content:counter(n);position:absolute;left:0;top:12px;font-weight:700;color:var(--heroink)}
+.src .fn li a{color:var(--heroink);text-underline-offset:3px;text-decoration-color:var(--heroline)}
+.src .fn li .lv{margin-right:8px}.src .lvA{background:var(--heroink);color:var(--hero)}.src .lvB{box-shadow:inset 0 0 0 2px var(--heroink);color:var(--heroink)}.src .lvC{background:none;box-shadow:inset 0 0 0 1.5px var(--heromut);color:var(--heroink)}.src .lvU{background:var(--srcu,var(--bright));color:var(--srcut,var(--hero));box-shadow:none}
+.src .fn li:target{background:var(--hero2)}
+.src .foot{margin-top:40px;font-size:14px;line-height:1.85;color:var(--heromut)}
+
+/* ---------- 浮動提示 ---------- */
+#tip{position:fixed;z-index:50;pointer-events:none;background:var(--tip);color:var(--tipink);border-radius:4px;padding:9px 13px;font-size:14px;line-height:1.6;max-width:330px;opacity:0;transition:opacity .12s;box-shadow:0 6px 24px rgba(0,0,0,.22)}
+#tip.on{opacity:1}
+#tip b{display:block;font-size:15.5px}
+#tip.src{font-size:13.5px}
+
+/* ---------- 舊文章的 CSS 長條圖：沿用原本的標記，只換樣子 ---------- */
+.band .rowlab{font-size:15px;line-height:1.6;color:var(--ink2)}.band .track+.rowlab{margin-top:22px}.band .rowlab+.track{margin-top:7px}
+.track{position:relative;display:flex;gap:2px;height:40px;margin-top:12px}
+/* 顏色一律跟圖例同一個變數；沒有名字的段落是「剩下的部分」，用最淺的底 */
+.seg{height:100%;background:var(--rule2);box-shadow:inset 0 0 0 1px var(--rule)}.seg[class*=" "]{box-shadow:none}.seg.no{background:var(--b-oth)}.seg.ok{background:var(--ok)}.seg.ask{background:var(--b-add)}.seg.num{background:var(--b-net)}.seg.mid,.seg.hot{background:var(--gold)}.seg.bad{background:var(--bad)}
+.ticks{position:relative;height:26px;font-size:14px;color:var(--ink3)}.ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}.ticks span:first-child{transform:none}.ticks span:last-child{transform:translateX(-100%)}
+.keyl,.rkey{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14.5px;color:var(--ink2);margin-top:14px}
+.keyl span,.rkey span{display:inline-flex;align-items:center;gap:8px}.keyl i,.rkey i{width:13px;height:13px;border-radius:2px}
+.rr{display:grid;grid-template-columns:132px minmax(0,1fr) 150px;gap:16px;align-items:center;padding:7px 0}
+.rr .nm{font-size:16px;text-align:right}.rr.tw .nm{font-weight:700}
+.rr .tr{position:relative;height:22px}.rr .tr i{position:absolute;inset:0 auto 0 0;border-radius:0 4px 4px 0;background:var(--fed)}
+.rr .tr i.oth{background:var(--b-oth)}.rr .tr i.add{background:var(--b-add)}.rr.tw .tr i{background:var(--gold)}.card:has(.rkey) .rr.tw .tr i{background:var(--b-net);outline:2px solid var(--gold);outline-offset:2px}.card:has(.rkey) .rr.tw .tr i.add{background:var(--b-add)}.card:has(.rkey) .rr.tw .tr i.oth{background:var(--b-oth)}.rr .tr .thr{position:absolute;top:-7px;bottom:-7px;width:0;border-left:1.5px dashed var(--goldtx)}
+.rr .v b{font-size:17px}.rr .v small{display:block;text-wrap:balance;font-size:13.5px;color:var(--ink3);line-height:1.4}
+.sr{display:grid;grid-template-columns:210px minmax(0,1fr) 70px;gap:18px;align-items:center;padding:8px 0}
+.sr .nm{font-size:16px;font-weight:700;line-height:1.5}.sr .nm small{display:block;font-weight:400;font-size:14px;color:var(--ink3)}
+.sr .bar{display:flex;gap:2px;height:24px}.sr .bar i{display:flex;align-items:center;padding-left:8px;font-size:14px;font-weight:700;color:#fff;white-space:nowrap;min-width:0}
+.sr .bar i:last-child{border-radius:0 4px 4px 0}.bar .mfn{background:var(--s-mfn)}.bar .old{background:var(--s-old)}.sr .bar .old{color:var(--onfed,#fff)}.bar .new{background:var(--s-new)}.sr .bar .sv-low{background:var(--rule);color:var(--ink)}.sr .bar i{overflow:hidden}
+.sr .tot{font-size:21px;font-weight:700;white-space:nowrap}
+.pr{display:grid;grid-template-columns:200px minmax(0,1fr);gap:22px;align-items:center;padding:12px 0}
+.pr .pn{font-size:18px;font-weight:700;line-height:1.5}.pr .pn.in{padding-left:18px}.pr .pn small{display:block;font-weight:400;font-size:14px;color:var(--ink3)}
+.pr .br{display:grid;grid-template-columns:70px minmax(0,1fr) 62px;gap:12px;align-items:center;padding:3px 0;font-size:14.5px}
+.pr .br .lb{font-size:14px;color:var(--ink3);text-align:right;fill:none}.pr .br .tr{height:18px}.pr .br .tr i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--ctx)}.pr .br .tr i.c-now{background:var(--s-old)}.pr .br .tr i.c-prop{background:var(--s-new)}.pr .br .tr i.c-alt{background:var(--bad)}.pr .br .tr i.c-zero{background:var(--fed);min-width:4px}.pr .br .val{font-weight:700}
+.ms .bars{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:20px;height:180px;align-items:end;border-bottom:1px solid var(--ink3)}
+.ms .bars>div{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.ms .bars b{font-size:19px}.ms .bars i{display:block;width:56px;background:var(--gold);border-radius:4px 4px 0 0}
+.ms .lab{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:20px;text-align:center;font-size:14.5px;margin-top:10px;line-height:1.5}.ms .lab small{display:block;color:var(--ink3);font-size:13.5px}
+.ms .ruler{display:flex;margin-top:14px;font-size:14px;color:var(--ink2)}.ms .ruler span{border-top:2px solid var(--rule);padding:6px 8px 0;text-align:center;text-wrap:balance}.ms .ruler .s{display:flex;justify-content:center;min-width:0;padding-left:0;padding-right:0;white-space:nowrap}.ms .ruler .wait{border-color:var(--gold);color:var(--goldtx);font-weight:700}
+
+.band .ticks .low{top:17px}.band .ticks:has(.low){height:44px}.ms .ruler .none-listed{border-color:var(--ctx);color:var(--ink3)}
+.units{display:grid;gap:20px}
+.urow{display:grid;grid-template-columns:190px minmax(0,1fr);gap:24px;align-items:start}
+.urow .nm{font-size:16px;font-weight:700;line-height:1.5}.urow .nm small{display:block;font-weight:400;font-size:14px;color:var(--ink3)}
+.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:3px;max-width:722px}
+.cells i{aspect-ratio:1;border-radius:2px;background:var(--fed)}.cells.plan i{background:var(--under)}.cells.real i{background:var(--ctx)}.cells.focus i{background:var(--gold)}
+.cells i.half{background:linear-gradient(90deg,var(--fed) 50%,var(--rule2) 50%)}.cells.plan i.half{background:linear-gradient(90deg,var(--under) 50%,var(--rule2) 50%)}.cells.real i.half{background:linear-gradient(90deg,var(--ctx) 50%,var(--rule2) 50%)}.cells.focus i.half{background:linear-gradient(90deg,var(--gold) 50%,var(--rule2) 50%)}
+
+/* 一步一步的流程、三欄說明、三個小數字、補充說明 */
+.chain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:40px}
+.chain li{position:relative;border-top:2px solid var(--fed);padding-top:16px;font-size:16px;line-height:1.75;color:var(--ink2)}
+.chain li::after{content:"";position:absolute;right:-25px;top:-6px;width:9px;height:9px;border-top:2px solid var(--fed);border-right:2px solid var(--fed);transform:rotate(45deg)}
+.chain li:last-child::after,.chain li:nth-child(3n)::after{display:none}
+.chain:has(>li:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr));gap:30px}.chain:has(>li:nth-child(4):last-child) li:nth-child(3)::after{display:block}.chain:has(>li:nth-child(4):last-child) li::after{right:-20px}
+.chain .step{display:flex;flex-direction:row-reverse;justify-content:flex-end;align-items:baseline;gap:10px;font-size:14.5px;color:var(--ink3)}
+.chain .num{font:900 28px/1 var(--serif);color:var(--fed)}
+.chain li b{display:block;font-size:18px;line-height:1.55;color:var(--ink);margin:8px 0 4px}
+.chain li.now-step{border-color:var(--gold)}.chain li.now-step .num,.chain li.now-step .step{color:var(--goldtx);font-weight:700}
+.srcs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13.5px;line-height:1.6;color:var(--ink3);margin-top:10px}.srcs sup{top:0;line-height:1}
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:48px}
+.fc{border-top:3px solid var(--c,var(--fed));padding-top:16px}.f-now{--c:var(--fed)}.g-mid{--c:var(--gold)}.g-out,.gout{--c:var(--ctx)}
+.fc h3{font-size:19px;line-height:1.6}.fc p{font-size:16px;line-height:1.8;color:var(--ink2);margin-top:10px}.fc p b{color:var(--ink)}
+.fc .eq{margin-top:16px;border-top:1px solid var(--rule);padding-top:10px;font-size:15px;font-weight:700}
+.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:32px}
+.cnt>div{border-top:1px solid var(--rule);padding-top:14px}.cnt>div>b{display:block;font-size:36px;line-height:1.2;letter-spacing:-.01em}.cnt>div>span{display:block;font-size:15px;line-height:1.7;color:var(--ink2);margin-top:6px}
+.assume{margin-top:32px;border-left:3px solid var(--gold);padding-left:22px;font-size:16px;line-height:1.85;color:var(--ink2)}.assume b{color:var(--ink)}
+.xlst,.pts{margin-top:20px;display:grid;gap:12px}.xlst li,.pts li{position:relative;padding-left:22px;font-size:16.5px;line-height:1.85;color:var(--ink2)}.xlst li::before,.pts li::before{content:"";position:absolute;left:2px;top:.82em;width:7px;height:7px;border-radius:50%;background:var(--fed)}.xlst b,.pts b{color:var(--ink)}
+.para,.txt{margin-top:24px}.tsub{display:block;font-size:14px;color:var(--ink3);line-height:1.6}
+.scroll-hint{display:none}
+.ptbl th.num,.ptbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.ptbl td:first-child{color:var(--ink);font-weight:700}
+.ptbl .code,.ptbl .subv{display:block;font-size:14px;color:var(--ink3);font-weight:400}.ptbl .hi{color:var(--goldtx)}.ptbl .grp td{font-weight:700;color:var(--ink);padding-top:26px}
+
+/* ---------- 窄螢幕 ---------- */
+@media (max-width:1180px){
+  .g{grid-template-columns:[rail text] minmax(0,1fr) [side end]}
+  .g>.w,.g>.full,.g>.lab{grid-column:text}
+  .g>p,.g>.take,.g>h2,.g>h3,.g>.oqs,.g>.gloss-pop{max-width:720px}
+  .rail{display:none}
+  .g>.fn{grid-column:text}.src .fn ol{columns:2}
+  .hero-in{grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:36px}
+  .concl .w{margin-top:20px}
 }
-@media (max-width:640px){
-  .ladder{grid-template-columns:minmax(0,1fr);row-gap:14px}
-  .ladder li.now{margin-top:6px}
-  .rr{grid-template-columns:64px minmax(0,1fr) 96px;gap:8px}
-  .rr .nm{font-size:13.5px}
-  .rr .v{font-size:13px}
-  .sr{grid-template-columns:minmax(0,1fr) 52px;row-gap:4px}
-  .sr .nm{grid-column:1 / -1}
-  .pr{grid-template-columns:minmax(0,1fr);gap:6px}
-  .pr .br{grid-template-columns:50px minmax(0,1fr) 46px;gap:6px}
-  .tl::before{left:7px}
-  .tl li{grid-template-columns:minmax(0,1fr);gap:2px;padding:6px 0 6px 28px}
-  .tl li::before{left:2px}
-  .tl li.big::before{left:0}
-  .tl .d{text-align:left}
-  .vr{grid-template-columns:minmax(0,1fr)}
-  .nr{grid-template-columns:minmax(0,1fr);gap:2px}
+@media (min-width:721px){.ctbl td.ponly{display:none}}
+@media (max-width:940px){
+  .hero-in{grid-template-columns:minmax(0,1fr);padding:28px 24px 44px}
+  .hero-v{max-width:600px}
+  .g3,.f3,.chain,.chain:has(>li:nth-child(4):last-child){grid-template-columns:1fr;gap:44px}
+  .chain li:nth-child(3n):not(:last-child)::after{display:block}.src .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .chain li::after,.chain:has(>li:nth-child(4):last-child) li::after{right:auto;left:8px;top:auto;bottom:-29px;transform:rotate(135deg)}
+  .cnt{gap:24px}
+  .cl,.gloss-pop dl,.miss ul,.related ol{grid-template-columns:1fr}
+  .src .fn ol{columns:1}
+  .g>.fn{grid-column:text}
 }
-/* ===== 共用追加樣式（301 那篇沒有、之後每篇都用）。init_template.py 會把這個檔併進 template\head.html ===== */
-
-/* 長引文自己一行 */
-.qline{display:block;margin-top:6px;font-family:Consolas,"Cascadia Mono",monospace;font-size:12.5px;line-height:1.6;color:var(--muted);quotes:"\201c" "\201d"}
-
-/* --- v2 結構：首屏四問、跳轉按鈕、收合的來源等級／名詞速查／原文 --- */
-.four{margin-top:14px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
-.four h2{font-size:17px}
-.four dl{margin:8px 0 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 12px}
-.four dt{font-size:13.5px;font-weight:800;color:var(--acc);padding-top:1px}
-.four dd{margin:0;font-size:15.5px;line-height:1.65}
-.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.jump a{flex:1 1 220px;display:block;text-decoration:none;font-size:14.5px;font-weight:700;color:var(--acc);background:var(--acc-bg);border:1px solid var(--acc);border-radius:10px;padding:9px 12px}
-.legend-pop,.gloss-pop{margin-top:12px;font-size:13.5px}
-.legend-pop summary,.gloss-pop summary{cursor:pointer;color:var(--acc);font-weight:700}
-.legend-pop>div,.legend-pop>ul,.gloss-pop>dl{margin:8px 0 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
-.legend-pop>div,.legend-pop>ul{display:grid;gap:6px;list-style:none}
-.gloss-pop dl{display:grid;gap:6px}
-.gloss-pop dt{font-weight:700}
-.gloss-pop dd{margin:0 0 4px;color:var(--muted)}
-.oq{margin:6px 0 2px;font-size:13px}
-.oq summary{cursor:pointer;color:var(--muted);font-weight:600}
-.oq q{display:block;margin-top:6px;padding:8px 12px;background:var(--soft);border-left:3px solid var(--acc);border-radius:6px;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.6;color:var(--ink);quotes:"\201c" "\201d"}
-
-/* --- v3 圖像元件（2026-12-01）。顏色語意固定：綠＝准或已確認、黃＝附條件或延後、紅＝駁回或沒准、灰＝不在權限或媒體說法、藍＝中性數字 --- */
-
-/* 1 首屏：三個大數字＋進度條 */
-.hero3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
-.hero3 div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow)}
-.hero3 b{display:block;font-size:clamp(19px,5.6vw,28px);line-height:1.2}
-.hero3 span{display:block;font-size:12.5px;color:var(--muted);line-height:1.45}
-.hero3 .ok b{color:var(--ok)} .hero3 .mid b{color:var(--mid)} .hero3 .bad b{color:var(--bad)} .hero3 .num b{color:var(--acc)}
-.steps{display:flex;gap:4px;margin:10px 0 0;padding:0;list-style:none}
-.steps li{flex:1 1 0;min-width:0;font-size:11.5px;line-height:1.35;text-align:center;padding:6px 3px;border-radius:8px;background:var(--soft);color:var(--muted)}
-.steps li b{display:block;font-size:12.5px}
-.steps li.done{background:var(--ok-bg);color:var(--ok)}
-.steps li.now{background:var(--tw);color:var(--card)}
-
-/* 2 範圍帶：把一段範圍（高度、金額、稅率區間）照比例切成幾段 */
-.band{margin-top:14px;padding:16px 16px 14px}
-.band .rowlab{font-size:13px;font-weight:700;margin:10px 0 4px}
-.band .rowlab:first-child{margin-top:0}
-.band .track{position:relative;display:flex;height:30px;border-radius:7px;overflow:hidden;background:var(--soft)}
-.band .seg{height:100%}
-.seg.ok{background:var(--ok)} .seg.mid{background:var(--mid)} .seg.bad{background:var(--bad)} .seg.ask{background:var(--b-add)} .seg.num{background:var(--b-net)}
-.seg.no{background:repeating-linear-gradient(45deg,var(--b-oth) 0 6px,transparent 6px 12px)}
-.band .ticks{position:relative;height:34px;font-size:11.5px;color:var(--muted)}
-.band .ticks span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
-.band .ticks span.low{top:17px}
-.band .ticks span:first-child{transform:none}
-.band .ticks span:last-child{transform:translateX(-100%)}
-.keyl{display:grid;gap:5px;margin-top:10px;font-size:13.5px}
-.keyl span{display:flex;gap:8px;align-items:baseline}
-.keyl i{flex:0 0 14px;height:12px;border-radius:3px;display:inline-block;transform:translateY(1px)}
-
-/* 3 單位圖：一格代表固定數量，量級差很多時用（橫條會細到看不見） */
-.units{margin-top:14px;padding:14px 16px;display:grid;gap:12px}
-.urow{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:start}
-.urow .nm{font-size:13.5px;font-weight:700;line-height:1.4}
-.urow .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
-.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:2px;max-width:560px}
-.cells i{aspect-ratio:1;border-radius:2px;background:var(--b-net)}
-.cells.plan i{background:var(--b-add)}
-.cells.real i{background:var(--b-oth)}
-.cells i.half{background:linear-gradient(90deg,var(--b-net) 50%,var(--soft) 50%)}
-.cells.plan i.half{background:linear-gradient(90deg,var(--b-add) 50%,var(--soft) 50%)}
-.cells.real i.half{background:linear-gradient(90deg,var(--b-oth) 50%,var(--soft) 50%)}
-
-/* 4 階梯圖＋時間尺：幾個期限各要做到多少、彼此隔多久 */
-.ms{margin-top:14px;padding:16px}
-.ms .bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;align-items:end;height:150px;border-bottom:2px solid var(--line)}
-.ms .bars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
-.ms .bars b{font-size:14px;margin-bottom:3px}
-.ms .bars i{display:block;background:var(--b-net);border-radius:6px 6px 0 0;min-height:4px}
-.ms .lab{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;text-align:center;font-size:12.5px;margin-top:6px}
-.ms .lab small{display:block;color:var(--muted);font-size:11.5px}
-.ruler{display:flex;margin-top:14px;font-size:11.5px;color:var(--muted);text-align:center}
-.ruler span{border-top:4px solid var(--b-add);padding-top:4px;min-width:0}
-.ruler span.wait{border-top-color:var(--mid)}
-
-/* 5 裁決列：一列一個爭點，中間的色塊是結果 */
-.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;white-space:nowrap}
-.chip.ok{background:var(--ok-bg);color:var(--ok)} .chip.mid{background:var(--mid-bg);color:var(--mid)}
-.chip.bad{background:var(--bad-bg);color:var(--bad)} .chip.out{background:var(--soft);color:var(--muted)}
-.rul{display:grid;gap:8px;margin-top:14px}
-.rul .r{display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(0,1.6fr);gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
-.rul .r .chip{justify-self:start}
-.rul .issue{font-size:14.5px;font-weight:700;line-height:1.4}
-.rul .issue small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
-.rul .why{font-size:13.5px;line-height:1.5;color:var(--muted)}
-
-/* 6 來源強度條：這篇有多少靠官方原文 */
-.srcbar{margin-top:14px;padding:14px 16px}
-.srcbar .track{display:flex;height:26px;border-radius:7px;overflow:hidden}
-.srcbar .track i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:var(--card);min-width:0;white-space:nowrap;overflow:hidden}
-.srcbar .track i.a{background:var(--ok)} .srcbar .track i.b{background:var(--acc)} .srcbar .track i.u{background:var(--tw)} .srcbar .track i.c{background:var(--mid)}
-
-@media (max-width:640px){
-  .four dl{grid-template-columns:minmax(0,1fr);gap:2px}
-  .four dd{margin-bottom:8px}
-  .hero3{grid-template-columns:minmax(0,1fr)}
-  .hero3 div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center}
-  .hero3 b{font-size:20px;line-height:1.25}
-  .steps li{font-size:10.5px}
-  .steps li b{font-size:11.5px}
-  .urow{grid-template-columns:minmax(0,1fr);gap:4px}
-  .rul .r{grid-template-columns:minmax(0,1fr);gap:4px}
+@media (max-width:720px){
+  body{font-size:17px;line-height:1.88}
+  .g,.hero-in,.site,.prog{padding-left:20px;padding-right:20px}
+  .site{gap:20px;overflow:hidden;padding-top:16px;padding-bottom:12px}
+  .site nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:18px}
+  .site nav::after{content:"";flex:0 0 12px}
+  .hero-in{padding-top:20px}
+  .h1a{font-size:38px}.h1a.xlong{font-size:30px}.h1b{font-size:19px;margin-top:18px}
+  .kn{margin-top:-8px;padding-bottom:34px}
+  .asof{margin-top:20px}
+  .map-w{display:none}.map-n{display:block}
+  .mlg{grid-template-columns:repeat(4,auto);gap:8px}.mlg li{grid-template-columns:11px auto;column-gap:6px}.mlg i{width:11px;height:11px}.mlg b{font-size:16px}.mlg span{font-size:12.5px;white-space:nowrap}
+  .prog{grid-auto-flow:row;grid-auto-columns:auto;padding-top:20px;padding-bottom:22px}
+  .prog li{padding:0 0 16px 30px;display:flex;gap:12px;align-items:baseline}
+  .prog li b{font-size:16px;min-width:5.2em}
+  .prog li::before{top:7px}.prog li.now::before{left:-4px;top:4px}
+  .prog li::after,.prog li.next::after{left:5px;right:auto;top:18px;bottom:-7px;width:1px;height:auto}
+  .prog li.now::after{left:5px;top:24px;border-top:0;border-left:1px dashed var(--heromut);height:auto}
+  .prog li:last-child{padding-bottom:0}
+  .keys{grid-template-columns:1fr;padding:36px 0 34px}
+  .keys>div{padding:20px 0;border-left:0;border-top:1px solid var(--rule)}
+  .keys>div:first-child{border-top:0;padding-top:0}
+  .keys b{font-size:40px}.keys>div>span{margin-top:8px;font-size:15.5px}
+  .qa{grid-template-columns:1fr;gap:24px}
+  .know>div{grid-template-columns:1fr;gap:2px;padding:16px 0}
+  section{padding:72px 0 76px}
+  h2.sec .c{font-size:26px}
+  .take{font-size:18px;margin-top:20px}
+  .fig{margin-top:60px}.ft{font-size:21px}.fs{font-size:15px}
+  .plot-w{display:none}.plot-n{display:block}
+  h3.subh{font-size:21px;margin-top:60px}
+  .ctbl,.ctbl tbody,.ctbl tr,.ctbl td{display:block;width:auto}
+  .ctbl thead{display:none}
+  .ctbl tr{padding:16px 0;border-bottom:1px solid var(--rule)}
+  .ctbl td,.ctbl td:first-child{border:0;padding:0;width:auto}
+  .ctbl td:first-child{font-size:17.5px;margin-bottom:8px}
+  .ctbl td[data-l]{display:grid;grid-template-columns:102px minmax(0,1fr);gap:10px;padding:5px 0}
+  .ctbl td.ponly{color:var(--ink3)}
+  .ctbl td[data-l]::before{content:attr(data-l);color:var(--ink3);font-size:14px;line-height:1.5;padding-top:.3em;white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere}
+  .vr{grid-template-columns:1fr;gap:12px;padding:22px 0}.vr .h{font-size:20px}
+  .rul .r{grid-template-columns:minmax(0,1fr) auto;gap:4px 14px}.rul .why{grid-column:1/-1}
+  .nr{grid-template-columns:1fr;gap:6px}.nr .d{font-size:20px}
+  ol.tl::before{left:5px}ol.tl li{grid-template-columns:1fr;gap:0;padding:12px 0 12px 30px}
+  ol.tl li.big{padding:16px 0 18px 30px}
+  ol.tl li::before{left:0;top:21px}ol.tl li.big::before{left:-4px;top:24px}
+  ol.tl li.big .e{font-size:20px}
+  ol.tl .d small{display:inline;margin-left:8px}
+  .oq q{padding-right:8px;font-size:16px}
+  .src .dots,.src .srcn{display:none}.src .stat span{font-size:14px}
+  .urow{grid-template-columns:1fr;gap:8px}.cnt{grid-template-columns:1fr}.tbl-wrap:has(.ptbl){overflow-x:auto}.ptbl{min-width:620px}.ptbl.fit{min-width:0;font-size:15px}.ptbl.fit th{white-space:normal;font-size:13.5px}.ptbl.fit th,.ptbl.fit td{padding-right:12px}.scroll-hint{display:block;font-size:14px;color:var(--ink3);margin-top:20px}
+  .rr{grid-template-columns:88px minmax(0,1fr) 104px;gap:10px}.rr .nm{font-size:14.5px}.rr .v b{font-size:15px}
+  .sr{grid-template-columns:minmax(0,1fr) auto;row-gap:6px;padding:10px 0}.sr .tot{grid-area:1/2;align-self:end;font-size:19px}.sr .bar{grid-area:2/1/3/-1;height:26px}.sr .bar i{padding-left:6px;font-size:13px}
+  .pr{grid-template-columns:1fr;gap:4px}
+  .ms .lab{font-size:12px;gap:4px;letter-spacing:-.01em}.ms .lab small{font-size:12px}.ms .lab:has(>:nth-child(6)){gap:2px;font-size:11.5px;letter-spacing:-.03em}.ms .bars{gap:4px}.ms .ruler{font-size:13px}.ms .ruler span{padding-left:3px;padding-right:3px}.ms .bars b{font-size:15px}.ms .bars i{width:38px}
 }
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#tip{transition:none}}
+@media print{.rail,#tip,.site nav{display:none}}
 
-/* 相關議題（2026-12-06）：文末延伸問題，像 Perplexity；related.md 由 assemble_page.py 放進第 6 節最後 */
-.related{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 4px;box-shadow:var(--shadow)}
-.related h3{font-size:15.5px;margin:0}
-.related h3 small{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:2px}
-.related ol{list-style:none;margin:8px 0 0;padding:0}
-.related li{position:relative;border-top:1px solid var(--line);padding:9px 56px 9px 0}
-.related li::after{content:"\5F85\89E3\6790";position:absolute;right:0;top:11px;font-size:11.5px;line-height:1.4;padding:1px 6px;border-radius:8px;background:var(--soft);color:var(--muted)}
-.related li.done::after{content:"\2192";background:none;font-size:16px;top:8px;font-weight:700;color:var(--tw)}
-.related .rq{display:block;font-weight:600;line-height:1.5}
-.related .rw{display:block;font-size:13px;line-height:1.5;color:var(--muted);margin-top:2px}
-.related li.done a{display:block;color:inherit;text-decoration:none}
-.related li.done .rq{color:var(--tw)}
-/* 本篇追加 */
-/* 正文條列：一項一段的說明清單，手機與桌機同一種寫法 */
-.xlst{margin:10px 0 0;padding-left:1.25em;display:grid;gap:7px;font-size:15px;line-height:1.65;max-width:56em}
-.xlst li::marker{color:var(--muted)}
-.backlink{margin:0 0 8px;font-size:14px}.backlink a{color:var(--acc);text-decoration:none}.backlink a:hover{text-decoration:underline}
-</style>
+/* 對比補正（2026-12-20）：深色版主色偏亮，上面的字用深色 */
+:root[data-mode="dark"] .lvA{color:var(--paper)}:root[data-mode="dark"] .src .lvA{color:var(--hero)}
+:root[data-mode="dark"] .sr .bar i{color:var(--paper)}:root[data-mode="dark"] .sr .bar .sv-low{color:var(--ink)}
+</style><style>:root{--hero:#141b41;--hero2:#1d2757;--heroink:#f3f4ff;--heromut:#b3bbe0;--heroline:#34407c;--bright:#ff9d5c;--acc:#4456b8;--fed:#4456b8;--fedsoft:#dde1f5;--gold:#d4601c;--goldtx:#a8460e;--over:#4456b8;--under:#a3aede;--t5:#a3aede;--t10:#4456b8;--t15:#d4601c;--tintA:#f3f4fb;--tintB:#fdf3ec}</style>
 </head>
-<body>
-<div class="wrap">
-
-<header>
-  <p class="backlink"><a href="../../category.html?cat=news-analysis">← 新聞解析</a></p>
-  <p class="kicker">新聞解析｜資料截至 2026-12-19 18:08（台灣時間）</p>
-  <h1>美國放寬太空出口管制：七類太空零件賣到多數國家免許可，較敏感的衛星仍要許可證</h1>
-
-  <div class="hero3" role="img" aria-label="三個重點：兩份規則 2027-06-01 才生效；商務部估計每年會多收到 90 件許可申請；七類較不敏感零件要許可證的目的地從 160 個減為 8 個">
-    <div class="mid"><b>2027-06-01</b><span>兩份規則的生效日<br>在那之前照現行規定</span></div>
-    <div class="num"><b>90 件／年</b><span>商務部估計會多收到的<br>許可申請</span></div>
-    <div class="ok"><b>160→8 個</b><span>要許可證的目的地數<br>只限七類較不敏感零件</span></div>
-  </div>
-  <ol class="steps" aria-label="進度：2024-10-23 草案、2026-08-20 總統限期、2026-12-18 公布（現在）、2026-12-21 刊登、2027-02-19 意見截止、2027-06-01 生效">
-    <li class="done"><b>草案</b>2024<br>10-23</li>
-    <li class="done"><b>總統限期</b>2026<br>08-20</li>
-    <li class="now"><b>公布</b>2026<br>12-18</li>
-    <li><b>刊登</b>2026<br>12-21</li>
-    <li><b>意見截止</b>2027<br>02-19</li>
-    <li><b>生效</b>2027<br>06-01</li>
-  </ol>
-
-  <div class="four">
-    <h2>先看結論</h2>
-    <dl>
-      <dt>之前已經知道的</dt>
-      <dd>美國 2024-10 就提過草案，要把一批太空品項移出軍品清單。總統 2026-08-20 又要求國務院與商務部在 120 天內更新出口管制。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn4">4</a></sup></dd>
-      <dt>這次新增的</dt>
-      <dd>兩部會 12-18 公布兩份規則，<b>2027-06-01 才生效</b>，影響美國太空零組件的出口商與海外買方。真正變鬆的主要是七類較不敏感零件和指定的太空計畫。較敏感的衛星與零件只是從國務院換到商務部管，賣到英國、澳洲、加拿大以外大多仍要許可證；因為接手這批品項，商務部估計每年會多收到 90 件申請。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup><br><b>台灣：</b>依美國的國家分組表推論，七類零件賣到台灣免許可，較敏感的仍要申請。<span class="rj">研究者推論</span><sup><a href="#fn1">1</a><a href="#fn5">5</a></sup></dd>
-      <dt>還沒定的</dt>
-      <dd>規則一邊公布、一邊收意見，內容仍可能修改。免許可的計畫名單也會更新，載人登月著陸系統目前不在名單上。<sup><a href="#fn1">1</a></sup></dd>
-      <dt>下一個驗證點</dt>
-      <dd>2026-12-21 在《聯邦公報》（美國政府公報）正式刊登，2027-02-19 意見截止，2027-06-01 生效。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></dd>
-    </dl>
-  </div>
-
-  <nav class="jump">
-    <a href="#s1">看哪些免許可、哪些還要 ↓</a>
-    <a href="#s5">看賣到台灣要不要許可證 ↓</a>
-  </nav>
-  <nav class="toc">
-    <a href="#s1">原文寫了什麼</a><a href="#s2">標題與原文差在哪</a><a href="#s3">規模與時間線</a><a href="#s4">各方說法</a><a href="#s5">對台灣的影響</a><a href="#s6">接下來看什麼</a><a href="#sources">來源</a>
-  </nav>
-  <details class="legend-pop"><summary>ⓘ 來源等級說明</summary>
-    <ul>
-      <li><span class="lv lvA">A</span> 當事機關的原文</li>
-      <li><span class="lv lvB">B</span> 兩個以上獨立來源一致（這篇沒有用到）</li>
-      <li><span class="lv lvC">C</span> 單一媒體或智庫</li>
-      <li><span class="lv lvU">單方說法</span> 當事人自己的主張或預測</li>
-      <li><span class="rj">研究者推算／推論</span> 由官方數字或條文算出、推得，不是官方說的</li>
-    </ul>
-  </details>
-</header>
-
-<section id="s1">
-  <h2 class="sec">原文寫了什麼：較敏感的換機關管，真正變鬆的是七類零件</h2>
-  <p class="take">這次是兩份同一天生效的「臨時最終規則」（已經定案的正式規則，同時徵求意見）。國務院把一批衛星與零件移出軍品清單，商務部工業與安全局（BIS）接手列管，並訂出賣到哪些地方要許可證。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></p>
-
-  <div class="card band" role="img" aria-label="要許可證的目的地數：著陸腿與較不敏感的軟體技術從 197 個減為 160 個；七類較不敏感零件從 160 個減為 8 個；太空居住艙用較不敏感零件的軟體從 6 個增為 8 個">
-    <div class="rowlab">火箭著陸腿、較不敏感的軟體與技術：規則前 197 個</div>
-    <div class="track"><div class="seg ask" style="width:100%"></div></div>
-    <div class="rowlab">規則後 160 個</div>
-    <div class="track"><div class="seg num" style="width:81.2%"></div><div class="seg" style="width:18.8%"></div></div>
-    <div class="rowlab">七類較不敏感零件：規則前 160 個</div>
-    <div class="track"><div class="seg ask" style="width:81.2%"></div><div class="seg" style="width:18.8%"></div></div>
-    <div class="rowlab">規則後 8 個</div>
-    <div class="track"><div class="seg num" style="width:4.1%"></div><div class="seg" style="width:95.9%"></div></div>
-    <div class="rowlab">太空居住艙用較不敏感零件的軟體：規則前 6 個</div>
-    <div class="track"><div class="seg ask" style="width:3%"></div><div class="seg" style="width:97%"></div></div>
-    <div class="rowlab">規則後 8 個（變嚴）</div>
-    <div class="track"><div class="seg num" style="width:4.1%"></div><div class="seg" style="width:95.9%"></div></div>
-    <div class="ticks"><span style="left:0">0</span><span class="low" style="left:4.1%">8</span><span class="low" style="left:81.2%">160</span><span style="left:100%">197 個</span></div>
-    <div class="keyl">
-      <span><i style="background:var(--b-add)"></i>規則前，要許可證的目的地數</span>
-      <span><i style="background:var(--b-net)"></i>規則後（2027-06-01 起），要許可證的目的地數</span>
-    </div>
-  </div>
-  <p class="note">帶子長度照目的地數等比例畫，整條是 197 個。三組是不同的品項，不是同一批零件的三次變化。<sup><a href="#fn1">1</a></sup></p>
-
-  <div class="g3">
-    <div class="card gc g232">
-      <h3>換機關管，仍要許可證</h3>
-      <p class="sub">原本是國務院管的軍品，改由商務部管</p>
-      <ul>
-        <li>交會服務衛星 <small>（能靠近別的衛星，做對接、加油、維修或清除太空垃圾）</small></li>
-        <li>太空級光學元件 <small>（遙測衛星用的鏡片、鏡面）</small></li>
-        <li>控制力矩陀螺 <small>（轉動衛星、改變朝向的裝置）</small></li>
-        <li>衛星分離機構 <small>（固定衛星，到太空再放開）</small></li>
-        <li>太空船控制機構 <small>（判斷並調整衛星朝向的系統）</small></li>
-        <li><b>以上五項：</b>除英國、澳洲、加拿大，賣到全球都要許可證<sup><a href="#fn1">1</a></sup></li>
-        <li>電推進器 <small>（用電產生推力的小型引擎）</small>：197 個目的地要許可證<sup><a href="#fn1">1</a></sup></li>
-      </ul>
-    </div>
-    <div class="card gc gok">
-      <h3>真的變鬆</h3>
-      <p class="sub">不用許可證，或要許可證的地方變少</p>
-      <ul>
-        <li>七類較不敏感零件：160 個目的地減為 8 個<sup><a href="#fn1">1</a></sup></li>
-        <li>新的許可例外 CSA：10 個指定計畫、次軌道太空旅遊與基礎研究<sup><a href="#fn1">1</a></sup></li>
-        <li>擴大的許可例外 AVS：太空船返回後落在國際水域等地，可由美國人，或總部在日本、南韓等盟友（A:5 組）的機構回收，30 天內送回<sup><a href="#fn1">1</a></sup></li>
-        <li>國務院的免許可：5 個 NASA 計畫，另有次軌道旅遊、運輸與研究<sup><a href="#fn3">3</a></sup></li>
-        <li>著陸腿、較不敏感的軟體與技術：197 個減為 160 個<sup><a href="#fn1">1</a></sup></li>
-        <li>業餘火箭的複合材料與穩定控制，移出軍品管制<sup><a href="#fn3">3</a></sup></li>
-      </ul>
-    </div>
-    <div class="card gc gno">
-      <h3>收緊，或明文排除</h3>
-      <p class="sub">同樣寫在這兩份規則裡</p>
-      <ul>
-        <li>太空居住艙用較不敏感零件的軟體：新增中國、委內瑞拉要許可證<sup><a href="#fn1">1</a></sup></li>
-        <li>CSA 不給因國家安全、飛彈技術或武器禁運被列管的國家（例如中國），也不給實體清單上的對象<sup><a href="#fn1">1</a></sup></li>
-        <li>CSA 不能用來安排境外採購，或把生產搬到境外<sup><a href="#fn1">1</a></sup></li>
-        <li>載人登月著陸系統目前不在 CSA 名單<sup><a href="#fn1">1</a></sup></li>
-        <li>火箭仍是軍品；國務院的計畫免許可也不含火箭<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></li>
-      </ul>
-    </div>
-  </div>
-
-  <h3 class="subh">七類零件是什麼，還有哪 8 國要許可證</h3>
-  <ul class="xlst">
-    <li><b>七類：</b>射頻濾波器（熔融石英等材質，用來挑出特定無線電頻率）、居住艙內裝（壁板、隔間、吸音）、熱管與散熱片、非熱電池與電池管理電路、天線安裝板與反射面零件、裝好零件的電路板、太陽能板與天線的展開機構。<sup><a href="#fn1">1</a></sup></li>
-    <li><b>仍要許可證的 8 國：</b>白俄羅斯、中國、古巴、伊朗、北韓、俄羅斯、敘利亞、委內瑞拉。<sup><a href="#fn1">1</a></sup></li>
-  </ul>
-  <details class="oq"><summary>原文：商務部規則第 84324 頁，表 1「從 .x 移到 .y」那一列</summary><q>Several commodities will be moved from 9A515.x to .y: fused silica filters (9A515.y.3); interior habitat design elements ( e.g., wall panels, partitions, acoustics) (9A515.y.17); heat pipes and heat sinks (9A515.y.42); “non-thermal” to batteries (9A515.y.54); antenna mounting plates and reflector parts and component n.e.s. (9A515.y.61); populated circuit card assemblies “specially designed” for items classified under 9A515.y and 9A004.y (9A515.y.74); and deployment systems for solar arrays, antennas and other launch-lock systems, excluding any separation mechanisms (9A515.y.75)</q></details>
-
-  <h3 class="subh">新的許可例外 CSA：給誰用、不給誰用</h3>
-  <p class="note">「許可例外」是符合條件就不必逐案申請許可證的特例。CSA 的全名是「商業太空活動」。</p>
-  <ul class="xlst">
-    <li><b>10 個指定計畫：</b>月球門戶、獵戶座太空船、艙外活動與月面移動計畫、月球基地、火星採樣返回、羅曼太空望遠鏡、太空反應爐 1 號、月球反應爐 1 號、商業月球載荷服務、商業近地軌道目的地。東西必須直接用在這些計畫上。<sup><a href="#fn1">1</a></sup></li>
-    <li><b>次軌道太空旅遊與基礎研究：</b>次軌道是飛上太空但不繞行地球。太空船的登記、控制權與所有權都不能轉給外國人。<sup><a href="#fn1">1</a></sup></li>
-    <li><b>不能用的情況：</b>目的地屬於 D:1（國家安全）、D:4（飛彈技術）或 D:5（美國武器禁運）；交易對象在實體清單等名單上；安排境外採購或境外生產；特定的抗輻射電子零件。<sup><a href="#fn1">1</a></sup></li>
-    <li><b>國務院的版本只有 5 個計畫：</b>月球門戶、火星採樣返回、羅曼太空望遠鏡、獵戶座太空船、太空反應爐 1 號。國務院說，月球反應爐 1 號、艙外活動與月面移動計畫、月球基地目前不太可能用到軍品清單定義的太空船，所以沒有列入。<sup><a href="#fn2">2</a><a href="#fn3">3</a></sup></li>
-  </ul>
-  <details class="oq"><summary>原文：商務部規則第 84328 頁，議題 13（計畫名單）</summary><q>BIS agrees that additional NASA programs should be added and, after consultation with the other relevant U.S. Government agencies adds four NASA Artemis Programs, NASA's Commercial Lunar Payloads Services (CLPS), and NASA's Low Earth Orbit (LEO) development program to the list of eligible programs in CSA, among others, for an expanded total of 10 eligible programs.</q></details>
-  <details class="oq"><summary>原文：商務部規則第 84343 頁，§ 740.30(b)（不能用的情況）</summary><q>License Exception CSA is not available for any export, reexport, or transfer (in-country) that is excluded under paragraph (b)(1), (2), (3), (4), or (5) of this section. … For purposes of establishing offshore procurement arrangements or producing any item classified in a 9x515 (including 9E515 “production” “technology”) or 9A004 ECCN offshore … Any export or reexport to or transfer (in-country) within a destination listed in Country Groups D:1, D:4, or D:5 in supplement no. 1 of this part</q></details>
-  <details class="oq"><summary>原文：國務院規則第 84369 頁，計畫免許可不含火箭</summary><q>While the list of items subject to the exemption applies to several NASA spacecraft, the Department emphasizes this exemption does not similarly apply to the space launch vehicles for these spacecraft.</q></details>
-
-  <h3 class="subh">前後對照：同一個品項，規則前後差在哪</h3>
-  <div class="tbl-wrap">
-    <table class="ctbl">
-      <thead><tr><th>品項</th><th>2027-06-01 起</th><th>之前</th></tr></thead>
-      <tbody>
-        <tr><td><b>交會服務衛星、太空級光學、控制力矩陀螺、分離機構、太空船控制機構</b></td><td>除英國、澳洲、加拿大，全球要許可證</td><td>國務院管的軍品</td></tr>
-        <tr><td><b>電推進器</b></td><td>197 個目的地要許可證</td><td>國務院管的軍品</td></tr>
-        <tr><td><b>火箭著陸腿組件</b></td><td>160 個目的地要許可證</td><td>197 個</td></tr>
-        <tr><td><b>太空居住艙零件、較不敏感衛星零件的軟體與技術</b></td><td>160 個目的地要許可證</td><td>197 個</td></tr>
-        <tr><td><b>七類較不敏感零件</b></td><td>8 個目的地要許可證</td><td>160 個</td></tr>
-        <tr><td><b>著陸腿的附屬品</b></td><td>8 個目的地要許可證</td><td>197 個</td></tr>
-        <tr><td><b>太空居住艙用較不敏感零件的技術</b></td><td>8 個目的地要許可證</td><td>197 個</td></tr>
-        <tr><td><b>同一批零件的軟體</b></td><td>8 個目的地要許可證（變嚴）</td><td>6 個</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="note">前五項與電推進器都只包括「特定」規格，不是整類產品。資料來自商務部規則表 1。<sup><a href="#fn1">1</a></sup></p>
-
-  <ul class="xlst">
-    <li><b>盟友多一條路：</b>商務部在表 1 註明，新接手的品項賣到日本、南韓等 37 個盟友目的地（A:5 組），一般可以用既有的許可例外 STA，不必逐案申請，有飛彈技術管制的除外。條文另外規定，交會服務衛星與太空級光學要先經 BIS 認定才能用。<sup><a href="#fn1">1</a><a href="#fn5">5</a></sup></li>
-    <li><b>手上的舊許可證：</b>商務部說，只因品項編號改變，不必換發新證；國務院說，既有授權到期前仍然有效。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></li>
-  </ul>
-  <div class="assume"><b>原文對不上的一處：</b>表 1 說電推進器「197 個目的地（不含 A:1 組）」要許可證，但同一張表的 160 個也註明不含 A:1 組，條文則把電推進器列在較嚴的管制欄（NS1、RS1）。這幾種寫法兜不起來，規則沒有說明原因；對台灣的結果都一樣，要許可證。<sup><a href="#fn1">1</a></sup></div>
-
-  <details class="gloss-pop"><summary>名詞速查</summary>
-    <dl>
-      <dt>ITAR／USML（軍品清單）</dt><dd>國務院主管的《國際武器貿易條例》，以及其中列出軍品的美國軍品清單。<sup><a href="#fn2">2</a></sup></dd>
-      <dt>EAR／CCL（商業管制清單）</dt><dd>商務部主管的《出口管理規則》，以及其中列出管制商品的清單。<sup><a href="#fn2">2</a></sup></dd>
-      <dt>ECCN</dt><dd>商業管制清單上的品項編號。9A515 是太空船與相關商品，9A004 包括太空居住艙，9A604 是火箭與飛彈相關商品。<sup><a href="#fn1">1</a></sup></dd>
-      <dt>臨時最終規則</dt><dd>已經定案、會照日期生效的正式規則，同時開放各界提意見，之後可能再修。<sup><a href="#fn1">1</a></sup></dd>
-      <dt>CSA／AVS／STA</dt><dd>三種許可例外。CSA 是這次新設的商業太空活動；AVS 管飛機、船舶與太空船；STA 是給特定國家的戰略貿易許可。<sup><a href="#fn1">1</a><a href="#fn7">7</a></sup></dd>
-      <dt>.x 與 .y</dt><dd>編號的後段。.x 是沒有單獨點名的專用零件總欄；.y 是從 .x 挑出來、認定較不敏感而管得較鬆的零件。<sup><a href="#fn1">1</a></sup></dd>
-      <dt>A:1／A:5／A:6／D:3</dt><dd>商務部的國家分組。A:1 大致是瓦聖納協議（多國出口管制協議）成員；A:5、A:6 用來決定 STA 能怎麼用；D:3 是化學與生物管制的考量。<sup><a href="#fn5">5</a><a href="#fn7">7</a></sup></dd>
-      <dt>NS／RS 欄</dt><dd>管制理由：NS 是國家安全，RS 是區域穩定。第 1 欄比第 2 欄嚴，要許可證的目的地較多。<sup><a href="#fn1">1</a></sup></dd>
-      <dt>非熱電池</dt><dd>「熱電池」以外的電池。熱電池靠內部加熱啟動，多用在飛彈等武器，美國另列在軍品清單。<sup><a href="#fn1">1</a></sup></dd>
-    </dl>
-  </details>
-</section>
-
-<section id="s2">
-  <h2 class="sec">標題與原文差在哪：「放寬」沒錯，但省略了生效日與許可條件</h2>
-  <p class="take">前兩列是新浪財經 12-18 的一句話快訊，方向都對，差別在沒寫出來的條件。後三列是讀者容易誤會的地方。<sup><a href="#fn13">13</a><a href="#fn14">14</a></sup></p>
-  <div class="vs">
-    <div class="vr"><div class="h">「美國在一項臨時規則中放寬了對部分太空相關物品的出口管制。」<small>新浪財經快訊（原文簡體），頁面標示 12.18 21:53</small></div><div class="o"><small>原文</small>是國務院與商務部各一份規則，都在 2027-06-01 生效；移出軍品清單的主要品項，賣到多數國家仍要許可證。<br><q>This rule is effective on June 1, 2027.</q><sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></div></div>
-    <div class="vr"><div class="h">「美國為商業太空活動設立許可例外。」<small>新浪財經快訊（原文簡體），頁面標示 12.18 21:55</small></div><div class="o"><small>原文</small>的例外確實叫「商業太空活動」，但 10 個指定計畫多數是 NASA 的計畫，東西還要完全屬於計畫範圍。<br><q>directly related to, and entirely within the scope of, an eligible program</q><sup><a href="#fn1">1</a></sup></div></div>
-    <div class="vr"><div class="h">「移出軍品清單，就不用許可證了」<small>容易誤會</small></div><div class="o"><small>原文</small>說移出後可能改歸商務部管。國務院放手，不等於沒人管。<details class="oq"><summary>原文：國務院說明稿，第 2 段</summary><q>Items removed from the USML may be subject to the Department of Commerce’s Commerce Control List (CCL).</q></details><sup><a href="#fn3">3</a></sup></div></div>
-    <div class="vr"><div class="h">「做商業太空生意的都能用新例外」<small>容易誤會</small></div><div class="o"><small>原文</small>有人要求 BIS 定義什麼是「商業太空活動」，BIS 拒絕，理由是能做什麼已經逐項寫死。<details class="oq"><summary>原文：商務部規則第 84327 頁，議題 10</summary><q>A definition of the term “commercial space activities” is not needed because the scope of the activities authorized by new License Exception CSA is fully delineated by the authorizations in the license exception.</q></details><sup><a href="#fn1">1</a></sup></div></div>
-    <div class="vr"><div class="h">「這次只有放寬，沒有變嚴」<small>容易誤會</small></div><div class="o"><small>原文</small>把太空居住艙用較不敏感零件的軟體，從 6 個目的地要許可證增為 8 個。多出來的是中國與委內瑞拉，其中中國是美國法律強制要求。<br><q>adds China (statutorily mandated)</q><sup><a href="#fn1">1</a></sup></div></div>
-  </div>
-</section>
-
-<section id="s3">
-  <h2 class="sec">規模與時間線：官方估計影響很小，2027 年 6 月才開始</h2>
-  <p class="take">商務部估計，接手這批品項後每年會多收到 90 件許可申請。國務院說，新要求每年影響不到 10 個申報對象。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></p>
-
-  <h3 class="subh">官方自己給的數字</h3>
-  <div class="tbl-wrap">
-    <table class="ctbl">
-      <thead><tr><th>項目</th><th>官方數字</th><th>這個數字是什麼</th></tr></thead>
-      <tbody>
-        <tr><td><b>商務部多收到的許可申請</b></td><td>每年 90 件</td><td>估計值；因為品項從軍品清單移過來<sup><a href="#fn1">1</a></sup></td></tr>
-        <tr><td><b>許可例外的文書送件</b></td><td>減少 100 件</td><td>估計值；因為新增 CSA<sup><a href="#fn1">1</a></sup></td></tr>
-        <tr><td><b>填表時間</b></td><td>淨減 5 工時</td><td>估計值；多 45 工時、少 50 工時<sup><a href="#fn1">1</a></sup></td></tr>
-        <tr><td><b>替公眾省下的成本</b></td><td>190 美元</td><td>估計值；只算填表的時間成本<sup><a href="#fn1">1</a></sup></td></tr>
-        <tr><td><b>國務院新要求影響的對象</b></td><td>每年少於 10 個</td><td>估計值；依文書作業法規申報<sup><a href="#fn2">2</a></sup></td></tr>
-        <tr><td><b>國務院的成本效益</b></td><td>沒有數字</td><td>國務院說無法做有用的量化估計<sup><a href="#fn2">2</a></sup></td></tr>
-      </tbody>
-    </table>
-  </div>
-  <details class="oq"><summary>原文：商務部規則第 84325 頁，表 2 下方</summary><q>BIS estimates that these amendments to the EAR will result in an additional 90 license applications submitted to BIS annually.</q></details>
-  <details class="oq"><summary>原文：國務院規則第 84372 頁，Paperwork Reduction Act 一段</summary><q>The Department anticipates that any new requirements related to this rulemaking will affect less than 10 respondents per year.</q></details>
-
-  <h3 class="subh">2024 年那一輪，誰提了意見</h3>
-  <div class="card units" role="img" aria-label="一格 5 份意見：國務院草案收到 904 份；商務部草案收到 27 份；商務部臨時最終規則收到 16 份">
-    <div class="urow"><div class="nm">國務院草案<small>904 份｜2024 年收到</small></div><div class="cells" data-n="180.8"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="hatch" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="var(--rule)"/><line x1="0" y1="0" x2="0" y2="7" stroke="var(--ink3)" stroke-width="2"/></pattern></defs></svg>
+<header class="hero">
+<div class="site"><a class="brand" href="../../index.html">charles16888</a><nav aria-label="網站"><a href="../../category.html?cat=sectors">族群</a><a href="../../category.html?cat=taiex">大盤</a><a href="../../category.html?cat=calendar">行事曆</a><a href="../../category.html?cat=txo">選擇權</a><a href="../../category.html?cat=chips">籌碼</a><a href="../../category.html?cat=stocks">個股</a><a href="../../category.html?cat=research">研報統計</a><a href="../../category.html?cat=us-watch">美股觀察</a><a href="../../category.html?cat=ai-research">AI 研析</a><a href="../../category.html?cat=news-analysis" aria-current=page>新聞解析</a></nav></div>
+<div class="hero-in"><div class="hero-t"><p class="kick">新<span class="nb">聞解析</span></p>
+<h1><span class="h1a">美國<wbr>放寬<wbr>太空<wbr>出口<wbr>管制</span><span class="h1b"><span class="ph">七類<wbr>太空<wbr>零件<wbr>賣<wbr>到多數<wbr>國家<wbr>免許可，</span><span class="ph">較<wbr>敏感的<wbr>衛星<wbr>仍<wbr>要許可證</span></span></h1><p class="asof">資料截至 2026-⁠12-⁠19 18:08（台<span class="nb">灣時間）</span></p></div>
+<div class="hero-v"><svg viewBox="0 0 600 400" role="img" aria-label="160 個圓點只剩 8 個亮著：要許可證的目的地從 160 個減為 8 個" preserveAspectRatio="xMidYMid slice"><rect width="600" height="400" fill="#141b41"/><circle cx="308.39" cy="200" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="289.29" cy="209.81" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="301.64" cy="181.32" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="313.5" cy="217.61" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="275.23" cy="195.62" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="323.47" cy="185.07" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="292.15" cy="229.2" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="285.03" cy="171.18" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="332.48" cy="211.86" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="266.21" cy="213.95" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="316.29" cy="165.2" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="312.04" cy="238.37" r="5.4" fill="#ff9d5c" /><circle cx="263.72" cy="178.98" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="342.55" cy="190.64" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="274.03" cy="236.94" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="294" cy="153.7" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="336.83" cy="231.04" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="250.43" cy="202.05" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="336.15" cy="164.02" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="297.58" cy="252.31" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="265.6" cy="158.78" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="354.49" cy="207.33" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="253.83" cy="232.13" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="312.62" cy="143.92" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="329.18" cy="250.93" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="242.95" cy="181.8" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="355.42" cy="174.4" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="275.99" cy="257.37" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="278.57" cy="140.43" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="357.01" cy="229.96" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="236.67" cy="216.69" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="336" cy="144.02" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="311.45" cy="266.63" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="245.73" cy="157.97" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="369.42" cy="194.25" r="5.4" fill="#ff9d5c" /><circle cx="252.02" cy="251.87" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="300.35" cy="128.36" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="348.79" cy="253.79" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="226.73" cy="193.21" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="359.37" cy="154.94" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="286.49" cy="274.25" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="259.31" cy="135.34" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="374.56" cy="220.43" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="230.42" cy="235.71" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="327.5" cy="125.83" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="330.16" cy="274.09" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="226.93" cy="165.37" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="378.1" cy="175.92" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="258.24" cy="271.25" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="282.48" cy="118.43" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="368.7" cy="248.8" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="215.55" cy="210.52" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="355.69" cy="134.57" r="5.4" fill="#ff9d5c" /><circle cx="303.16" cy="286.68" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="238.55" cy="137.65" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="388.23" cy="204.51" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="231.28" cy="256.78" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="312.43" cy="110.94" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="351.44" cy="274.7" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="210.86" cy="179.49" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="380.25" cy="154.53" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="271.3" cy="288.46" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="261.09" cy="114.7" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="386.99" cy="236.91" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="210.23" cy="231.8" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="345.06" cy="115.26" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="324.19" cy="293.63" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="218.31" cy="146.91" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="396.81" cy="183.85" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="239.09" cy="277.87" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="292.26" cy="100.73" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="373.27" cy="268.45" r="5.4" fill="#ff9d5c" /><circle cx="199.03" cy="199.01" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="375.63" cy="132.06" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="290.06" cy="301.87" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="238.11" cy="117.62" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="401.95" cy="219.06" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="211.37" cy="255.17" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="328.26" cy="98.81" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="347.82" cy="294.3" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="200.42" cy="162.53" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="399.35" cy="160.12" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="253.4" cy="297.11" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="268.58" cy="96.29" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="393.78" cy="255.58" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="192.68" cy="222.5" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="364.31" cy="110.4" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="313.18" cy="310.14" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="215.4" cy="127.28" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="412.13" cy="196.46" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="219.26" cy="278.79" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="306.34" cy="86.74" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="372.22" cy="288.28" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="186.51" cy="183.6" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="395.26" cy="135.09" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="273.46" cy="312.81" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="243.07" cy="98.37" r="5.4" fill="#ff9d5c" /><circle cx="411.2" cy="236.68" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="192.68" cy="248.32" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="346.73" cy="91.33" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="339.14" cy="312.25" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="194.79" cy="143.39" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="416.39" cy="170.53" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="233.76" cy="300.83" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="280.63" cy="80.33" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="395.57" cy="275.52" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="177.95" cy="208.91" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="384.37" cy="110.56" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="298.19" cy="323.51" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="217.53" cy="107.28" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="424.01" cy="212.71" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="199.52" cy="274.73" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="323.72" cy="76.48" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="366.24" cy="307.58" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="177.95" cy="165.27" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="413.95" cy="142.92" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="254.34" cy="319.57" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="252.7" cy="80.48" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="416.11" cy="256.42" r="5.4" fill="#ff9d5c" /><circle cx="175.75" cy="236.98" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="366.91" cy="88.34" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="326.2" cy="328.06" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="193.75" cy="122.95" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="430.93" cy="184.98" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="213.26" cy="299.92" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="296.45" cy="67.2" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="392.69" cy="295.91" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="166.35" cy="191.86" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="404.46" cy="115.39" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="280.05" cy="333.47" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="224.27" cy="87.68" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="432.22" cy="231.78" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="180.58" cy="266.13" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="343.55" cy="70.09" r="5.4" fill="#ff9d5c" /><circle cx="355.85" cy="325.68" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="173.46" cy="144.85" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="431.04" cy="155.02" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="233.51" cy="322.13" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="266.41" cy="64.55" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="416.69" cy="277.47" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="161.13" cy="221.78" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="388" cy="89.75" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="309.62" cy="341.23" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="197.15" cy="102.02" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="442.52" cy="202.78" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="192.66" cy="294.55" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="315.34" cy="57.29" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="385.38" cy="315.98" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="158.22" cy="172.06" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="423.84" cy="124.58" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="259.5" cy="339.73" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="235.27" cy="69.18" r="5.4" fill="#ff9d5c" /><circle cx="436.55" cy="252.91" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="163.13" cy="253.4" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="365.07" cy="67.74" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="341.5" cy="341.93" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="173.12" cy="123.13" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="445.95" cy="170.89" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="211.77" cy="320.43" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><circle cx="283.66" cy="51.13" r="4.6" fill="none" stroke="#5b6bb0" stroke-width="1.5"/><ellipse cx="300" cy="200" rx="262" ry="74" fill="none" stroke="#8f9bd6" stroke-width="1.5" transform="rotate(-20 300 200)"/><g transform="translate(522.59,91.98) rotate(-24)"><rect x="-8" y="-8" width="16" height="16" fill="#fff"/><rect x="-34" y="-6" width="22" height="12" fill="#ff9d5c"/><rect x="12" y="-6" width="22" height="12" fill="#ff9d5c"/></g></svg><p class="cap">要許可證的目的地：160 個剩 8 個</p></div></div><div class="prog-w"><ol class="prog" aria-label="進度：2024-10-23 草案、2026-08-20 總統限期、2026-12-18 公布（現在）、2026-12-21 刊登、2027-02-19 意見截止、2027-06-01 生效"><li class="done"><b>草案</b>2024-⁠10-⁠23</li><li class="done"><b>總統限期</b>2026-⁠08-⁠20</li><li class="now"><b>公布</b>2026-⁠12-⁠18</li><li class="next"><b>刊登</b>2026-⁠12-⁠21</li><li class="next"><b>意見截止</b>2027-⁠02-⁠19</li><li class="next"><b>生效</b>2027-⁠06-⁠01</li></ol></div></header>
+<div class="g"><div class="keys full" role="group" aria-label="三個重點：兩份規則 2027-06-01 才生效；商務部估計每年會多收到 90 件許可申請；七類較不敏感零件要許可證的目的地從 160 個減為 8 個"><div><b>2027-⁠06-⁠01</b><span>兩份規則的生效日<br/>在那之前照現行規定</span></div><div><b>90<small>件⁠／年</small></b><span>商務部估計會多收到的<br/>許可申請</span></div><div><b>160→8<small>個</small></b><span>要許可證的目的地數<br/>只限七類較不敏感零件</span></div></div></div>
+<div class="g concl-w"><div class="full concl-r"></div><h2 class="lab clh">先看結論</h2><div class="w clb"><dl class="know"><div><dt>之前已經知道的</dt><dd>美國 2024-⁠10 就提過草案，要把一批太空品項移出軍品清單。總統 2026-⁠08-⁠20 又要求國務院與商務部在 120 天內更新<span class="nb">出口管制。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn4">4</a></sup></span></dd></div><div><dt>這次新增的</dt><dd>兩部會 12-⁠18 公布兩份規則，<b>2027-⁠06-⁠01 才生效</b>，影響美國太空零組件的出口商與海外買方。真正變鬆的主要是七類較不敏感零件和指定的太空計畫。較敏感的衛星與零件只是從國務院換到商務部管，賣到英國、澳洲、加拿大以外大多仍要許可證；因為接手這批品項，商務部估計每年會多收到 <span class="nb">90 件申請。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></span><br/><b>台灣：</b>依美國的國家分組表推論，七類零件賣到台灣免許可，較敏感的仍<span class="nb">要申請。<span class="rj">研究者推論</span><sup><a href="#fn1">1</a><a href="#fn5">5</a></sup></span></dd></div><div><dt>還沒定的</dt><dd>規則一邊公布、一邊收意見，內容仍可能修改。免許可的計畫名單也會更新，載人登月著陸系統目前不<span class="nb">在名單上。<sup><a href="#fn1">1</a></sup></span></dd></div><div><dt>下一個驗證點</dt><dd>2026-⁠12-⁠21 在《聯邦公報》（美國政府公報）正式刊登，2027-⁠02-⁠19 意見截止，<span class="nb">2027-⁠06-⁠01 生效。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></span></dd></div></dl><nav class="jump">
+<a href="#s1">看哪些免許可、哪些還要 ↓</a>
+<a href="#s5">看賣到台灣要不要許可證 ↓</a>
+</nav><details class="pop"><summary>來源等級說明</summary>
+<ul>
+<li><span class="lv lvA">A</span> 當事機關的原文</li>
+<li><span class="lv lvB">B</span> 兩個以上獨立來源一致（這篇沒有用到）</li>
+<li><span class="lv lvC">C</span> 單一媒體或智庫</li>
+<li><span class="lv lvU">單方說法</span> 當事人自己的主張或預測</li>
+<li><span class="rj">研究者推算⁠／推論</span> 由官方數字或條文算出、推得，不是官方說的</li>
+</ul>
+</details></div></div>
+<main><div class="rail"><nav class="toc" aria-label="這篇的章節"><a href="#s1"><i>1</i><span>原文寫了什麼</span></a><a href="#s2"><i>2</i><span>標題與原文差在哪</span></a><a href="#s3"><i>3</i><span>規模與時間線</span></a><a href="#s4"><i>4</i><span>各方說法</span></a><a href="#s5"><i>5</i><span>對台灣的影響</span></a><a href="#s6"><i>6</i><span>接下來看什麼</span></a><a href="#sources"><i>·</i><span>來源</span></a></nav></div><section id="s1" class=""><div class="g"><h2 class="sec"><span class="k"><i>1</i>原文寫了什麼</span><span class="c"><span class="ph">較<wbr>敏感的<wbr>換<wbr>機關管，</span><span class="ph">真正<wbr>變鬆的<wbr>是<wbr>七類<wbr>零件</span></span></h2><p class="take">這次是兩份同一天生效的「臨時最終規則」（已經定案的正式規則，同時徵求意見）。國務院把一批衛星與零件移出軍品清單，商務部工業與安全局（BIS）接手列管，並訂出賣到哪些地方<span class="nb">要許可證。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></span></p><figure class="fig w"><div class="plot2"><div aria-label="要許可證的目的地數：著陸腿與較不敏感的軟體技術從 197 個減為 160 個；七類較不敏感零件從 160 個減為 8 個；太空居住艙用較不敏感零件的軟體從 6 個增為 8 個" class="card band" role="img">
+<div class="rowlab">火箭<wbr/>著<wbr/>陸腿、<wbr/>較不敏感的<wbr/>軟體<wbr/>與技術：<wbr/>規則前 197 個</div>
+<div class="track"><div class="seg ask" style="width:100%"></div></div>
+<div class="rowlab">規則後 160 個</div>
+<div class="track"><div class="seg num" style="width:81.2%"></div><div class="seg" style="width:18.8%"></div></div>
+<div class="rowlab">七類<wbr/>較不敏感<wbr/>零件：<wbr/>規則前 160 個</div>
+<div class="track"><div class="seg ask" style="width:81.2%"></div><div class="seg" style="width:18.8%"></div></div>
+<div class="rowlab">規則後 8 個</div>
+<div class="track"><div class="seg num" style="width:4.1%"></div><div class="seg" style="width:95.9%"></div></div>
+<div class="rowlab">太空<wbr/>居住艙<wbr/>用<wbr/>較不敏感<wbr/>零件的<wbr/>軟體：<wbr/>規則前 6 個</div>
+<div class="track"><div class="seg ask" style="width:3%"></div><div class="seg" style="width:97%"></div></div>
+<div class="rowlab">規則後 8 個（變嚴）</div>
+<div class="track"><div class="seg num" style="width:4.1%"></div><div class="seg" style="width:95.9%"></div></div>
+<div class="ticks"><span style="left:0">0</span><span class="low" style="left:4.1%">8</span><span class="low" style="left:81.2%">160</span><span style="left:100%">197 個</span></div>
+<div class="keyl">
+<span><i style="background:var(--b-add)"></i>規則前，要許可證的目的地數</span>
+<span><i style="background:var(--b-net)"></i>規則後（2027-⁠06-⁠01 起），要許可證的目的地數</span>
+</div>
+</div></div></figure><p class="note">帶子長度照目的地數等比例畫，整條是 197 個。三組是不同的品項，不是同一批零件的<span class="nb">三次變化。<sup><a href="#fn1">1</a></sup></span></p><div class="g3 w">
+<div class="card gc g232">
+<h3><span class="ph">換<wbr/>機關管，</span><span class="ph">仍<wbr/>要許可證</span></h3>
+<p class="sub">原本是國務院管的軍品，改由商<span class="nb">務部管</span></p>
+<ul>
+<li>交會服<span class="nb">務衛星</span> <small>（能靠近別的衛星，做對接、加油、維修或清除太<span class="nb">空垃圾）</span></small></li>
+<li>太空級光<span class="nb">學元件</span> <small>（遙測衛星用的鏡片、<span class="nb">鏡面）</span></small></li>
+<li>控制力<span class="nb">矩陀螺</span> <small>（轉動衛星、改變朝向<span class="nb">的裝置）</span></small></li>
+<li>衛星分<span class="nb">離機構</span> <small>（固定衛星，到太空<span class="nb">再放開）</span></small></li>
+<li>太空船控<span class="nb">制機構</span> <small>（判斷並調整衛星朝向<span class="nb">的系統）</span></small></li>
+<li><b>以上五項：</b>除英國、澳洲、加拿大，賣到全球<span class="nb">都要許可證<sup><a href="#fn1">1</a></sup></span></li>
+<li>電<span class="nb">推進器</span> <small>（用電產生推力的小<span class="nb">型引擎）</span></small>：197 個目的<span class="nb">地要許可證<sup><a href="#fn1">1</a></sup></span></li>
+</ul>
+</div>
+<div class="card gc gok">
+<h3>真的<wbr/>變鬆</h3>
+<p class="sub">不用許可證，或要許可證的地<span class="nb">方變少</span></p>
+<ul>
+<li>七類較不敏感零件：160 個目的地減為 <span class="nb">8 個<sup><a href="#fn1">1</a></sup></span></li>
+<li>新的許可例外 CSA：10 個指定計畫、次軌道太空旅遊<span class="nb">與基礎研究<sup><a href="#fn1">1</a></sup></span></li>
+<li>擴大的許可例外 AVS：太空船返回後落在國際水域等地，可由美國人，或總部在日本、南韓等盟友（A:5 組）的機構回收，<span class="nb">30 天內送回<sup><a href="#fn1">1</a></sup></span></li>
+<li>國務院的免許可：5 個 NASA 計畫，另有次軌道旅遊、<span class="nb">運輸與研究<sup><a href="#fn3">3</a></sup></span></li>
+<li>著陸腿、較不敏感的軟體與技術：197 個減為 <span class="nb">160 個<sup><a href="#fn1">1</a></sup></span></li>
+<li>業餘火箭的複合材料與穩定控制，移<span class="nb">出軍品管制<sup><a href="#fn3">3</a></sup></span></li>
+</ul>
+</div>
+<div class="card gc gno">
+<h3><span class="ph">收緊，</span><span class="ph">或<wbr/>明文<wbr/>排除</span></h3>
+<p class="sub">同樣寫在這兩份<span class="nb">規則裡</span></p>
+<ul>
+<li>太空居住艙用較不敏感零件的軟體：新增中國、委內瑞<span class="nb">拉要許可證<sup><a href="#fn1">1</a></sup></span></li>
+<li>CSA 不給因國家安全、飛彈技術或武器禁運被列管的國家（例如中國），也不給實體清<span class="nb">單上的對象<sup><a href="#fn1">1</a></sup></span></li>
+<li>CSA 不能用來安排境外採購，或把生<span class="nb">產搬到境外<sup><a href="#fn1">1</a></sup></span></li>
+<li>載人登月著陸系統目前不在 CSA <span class="nb">名單<sup><a href="#fn1">1</a></sup></span></li>
+<li>火箭仍是軍品；國務院的計畫免許可<span class="nb">也不含火箭<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></span></li>
+</ul>
+</div>
+</div><h3 class="subh"><span class="ph">七類<wbr>零件<wbr>是<wbr>什麼，</span><span class="ph">還有<wbr>哪 8 國<wbr>要許可證</span></h3><ul class="xlst">
+<li><b>七類：</b>射頻濾波器（熔融石英等材質，用來挑出特定無線電頻率）、居住艙內裝（壁板、隔間、吸音）、熱管與散熱片、非熱電池與電池管理電路、天線安裝板與反射面零件、裝好零件的電路板、太陽能板與天線的<span class="nb">展開機構。<sup><a href="#fn1">1</a></sup></span></li>
+<li><b>仍要許可證的 8 國：</b>白俄羅斯、中國、古巴、伊朗、北韓、俄羅斯、敘利亞、<span class="nb">委內瑞拉。<sup><a href="#fn1">1</a></sup></span></li>
+</ul><div class="oqs"><details class="oq"><summary><span><b>原文</b>商務部<wbr>規則<wbr>第 84324 頁，<wbr>表 1「從 .x 移到 .y」<wbr>那一列</span></summary><q>Several commodities will be moved from 9A515.x to .y: fused silica filters (9A515.y.3); interior habitat design elements ( e.g., wall panels, partitions, acoustics) (9A515.y.17); heat pipes and heat sinks (9A515.y.42); “non-thermal” to batteries (9A515.y.54); antenna mounting plates and reflector parts and component n.e.s. (9A515.y.61); populated circuit card assemblies “specially designed” for items classified under 9A515.y and 9A004.y (9A515.y.74); and deployment systems for solar arrays, antennas and other launch-lock systems, excluding any separation mechanisms (9A515.y.75)</q></details></div><h3 class="subh"><span class="ph">新的<wbr>許可<wbr>例外 CSA：</span><span class="ph">給誰用、<wbr>不給誰用</span></h3><p class="note">「許可例外」是符合條件就不必逐案申請許可證的特例。CSA 的全名是「商業太<span class="nb">空活動」。</span></p><ul class="xlst">
+<li><b>10 個指定計畫：</b>月球門戶、獵戶座太空船、艙外活動與月面移動計畫、月球基地、火星採樣返回、羅曼太空望遠鏡、太空反應爐 1 號、月球反應爐 1 號、商業月球載荷服務、商業近地軌道目的地。東西必須直接用在這<span class="nb">些計畫上。<sup><a href="#fn1">1</a></sup></span></li>
+<li><b>次軌道太空旅遊與基礎研究：</b>次軌道是飛上太空但不繞行地球。太空船的登記、控制權與所有權都不能轉<span class="nb">給外國人。<sup><a href="#fn1">1</a></sup></span></li>
+<li><b>不能用的情況：</b>目的地屬於 D:1（國家安全）、D:4（飛彈技術）或 D:5（美國武器禁運）；交易對象在實體清單等名單上；安排境外採購或境外生產；特定的抗輻射<span class="nb">電子零件。<sup><a href="#fn1">1</a></sup></span></li>
+<li><b>國務院的版本只有 5 個計畫：</b>月球門戶、火星採樣返回、羅曼太空望遠鏡、獵戶座太空船、太空反應爐 1 號。國務院說，月球反應爐 1 號、艙外活動與月面移動計畫、月球基地目前不太可能用到軍品清單定義的太空船，所以<span class="nb">沒有列入。<sup><a href="#fn2">2</a><a href="#fn3">3</a></sup></span></li>
+</ul><div class="oqs"><details class="oq"><summary><span><b>原文</b>商務部<wbr>規則<wbr>第 84328 頁，<wbr>議題 13（計畫<wbr>名單）</span></summary><q>BIS agrees that additional NASA programs should be added and, after consultation with the other relevant U.S. Government agencies adds four NASA Artemis Programs, NASA's Commercial Lunar Payloads Services (CLPS), and NASA's Low Earth Orbit (LEO) development program to the list of eligible programs in CSA, among others, for an expanded total of 10 eligible programs.</q></details><details class="oq"><summary><span><b>原文</b>商務部<wbr>規則<wbr>第 84343 頁，<wbr>§ 740.30(b)<wbr>（不能用的<wbr>情況）</span></summary><q>License Exception CSA is not available for any export, reexport, or transfer (in-country) that is excluded under paragraph (b)(1), (2), (3), (4), or (5) of this section. … For purposes of establishing offshore procurement arrangements or producing any item classified in a 9x515 (including 9E515 “production” “technology”) or 9A004 ECCN offshore … Any export or reexport to or transfer (in-country) within a destination listed in Country Groups D:1, D:4, or D:5 in supplement no. 1 of this part</q></details><details class="oq"><summary><span><b>原文</b>國務院<wbr>規則<wbr>第 84369 頁，<wbr>計畫<wbr>免許可<wbr>不含<wbr>火箭</span></summary><q>While the list of items subject to the exemption applies to several NASA spacecraft, the Department emphasizes this exemption does not similarly apply to the space launch vehicles for these spacecraft.</q></details></div><h3 class="subh"><span class="ph">前後<wbr>對照：</span><span class="ph">同一個<wbr>品項，</span><span class="ph">規則<wbr>前後<wbr>差<wbr>在哪</span></h3><div class="tbl-wrap w">
+<table class="ctbl cw"><colgroup><col style="width:25.0%"/><col style="width:58.2%"/><col style="width:16.8%"/></colgroup>
+<thead><tr><th>品項</th><th>2027-⁠06-⁠01 起</th><th>之前</th></tr></thead>
+<tbody>
+<tr><td><div><b>交會服務衛星、太空級光學、控制力矩陀螺、分離機構、太空船控制機構</b></div></td><td data-l="2027-⁠06-⁠01 起"><div>除英國、澳洲、加拿大，全球要<span class="nb">許可證</span></div></td><td data-l="之前"><div>國務院管<span class="nb">的軍品</span></div></td></tr>
+<tr><td><div><b>電推進器</b></div></td><td data-l="2027-⁠06-⁠01 起"><div>197 個目的地要<span class="nb">許可證</span></div></td><td data-l="之前"><div>國務院管<span class="nb">的軍品</span></div></td></tr>
+<tr><td><div><b>火箭著陸腿組件</b></div></td><td data-l="2027-⁠06-⁠01 起"><div>160 個目的地要<span class="nb">許可證</span></div></td><td data-l="之前"><div>197 個</div></td></tr>
+<tr><td><div><b>太空居住艙零件、較不敏感衛星零件的軟體與技術</b></div></td><td data-l="2027-⁠06-⁠01 起"><div>160 個目的地要<span class="nb">許可證</span></div></td><td data-l="之前"><div>197 個</div></td></tr>
+<tr><td><div><b>七類較不敏感零件</b></div></td><td data-l="2027-⁠06-⁠01 起"><div>8 個目的地要<span class="nb">許可證</span></div></td><td data-l="之前"><div>160 個</div></td></tr>
+<tr><td><div><b>著陸腿的附屬品</b></div></td><td data-l="2027-⁠06-⁠01 起"><div>8 個目的地要<span class="nb">許可證</span></div></td><td data-l="之前"><div>197 個</div></td></tr>
+<tr><td><div><b>太空居住艙用較不敏感零件的技術</b></div></td><td data-l="2027-⁠06-⁠01 起"><div>8 個目的地要<span class="nb">許可證</span></div></td><td data-l="之前"><div>197 個</div></td></tr>
+<tr><td><div><b>同一批零件的軟體</b></div></td><td data-l="2027-⁠06-⁠01 起"><div>8 個目的地要許可證<span class="nb">（變嚴）</span></div></td><td data-l="之前"><div>6 個</div></td></tr>
+</tbody>
+</table>
+</div><p class="note">前五項與電推進器都只包括「特定」規格，不是整類產品。資料來自商務部規則表 <span class="nb">1。<sup><a href="#fn1">1</a></sup></span></p><ul class="xlst">
+<li><b>盟友多一條路：</b>商務部在表 1 註明，新接手的品項賣到日本、南韓等 37 個盟友目的地（A:5 組），一般可以用既有的許可例外 STA，不必逐案申請，有飛彈技術管制的除外。條文另外規定，交會服務衛星與太空級光學要先經 BIS 認<span class="nb">定才能用。<sup><a href="#fn1">1</a><a href="#fn5">5</a></sup></span></li>
+<li><b>手上的舊許可證：</b>商務部說，只因品項編號改變，不必換發新證；國務院說，既有授權到期前<span class="nb">仍然有效。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></span></li>
+</ul><div class="assume"><b>原文對不上的一處：</b>表 1 說電推進器「197 個目的地（不含 A:1 組）」要許可證，但同一張表的 160 個也註明不含 A:1 組，條文則把電推進器列在較嚴的管制欄（NS1、RS1）。這幾種寫法兜不起來，規則沒有說明原因；對台灣的結果都一樣，<span class="nb">要許可證。<sup><a href="#fn1">1</a></sup></span></div><details class="gloss-pop w"><summary><span>名詞速查<small>9 個</small></span></summary><dl><div><dt>ITAR／USML（軍品清單）</dt><dd>國務院主管的《國際武器貿易條例》，以及其中列出軍品的美國<span class="nb">軍品清單。<sup><a href="#fn2">2</a></sup></span></dd></div><div><dt>EAR／CCL（商業管制清單）</dt><dd>商務部主管的《出口管理規則》，以及其中列出管制商<span class="nb">品的清單。<sup><a href="#fn2">2</a></sup></span></dd></div><div><dt>ECCN</dt><dd>商業管制清單上的品項編號。9A515 是太空船與相關商品，9A004 包括太空居住艙，9A604 是火箭與飛彈<span class="nb">相關商品。<sup><a href="#fn1">1</a></sup></span></dd></div><div><dt>臨時最終規則</dt><dd>已經定案、會照日期生效的正式規則，同時開放各界提意見，之後<span class="nb">可能再修。<sup><a href="#fn1">1</a></sup></span></dd></div><div><dt>CSA／AVS／STA</dt><dd>三種許可例外。CSA 是這次新設的商業太空活動；AVS 管飛機、船舶與太空船；STA 是給特定國家的戰略<span class="nb">貿易許可。<sup><a href="#fn1">1</a><a href="#fn7">7</a></sup></span></dd></div><div><dt>.x 與 .y</dt><dd>編號的後段。.x 是沒有單獨點名的專用零件總欄；.y 是從 .x 挑出來、認定較不敏感而管得較<span class="nb">鬆的零件。<sup><a href="#fn1">1</a></sup></span></dd></div><div><dt>A:1⁠／A:5⁠／A:6⁠／D:3</dt><dd>商務部的國家分組。A:1 大致是瓦聖納協議（多國出口管制協議）成員；A:5、A:6 用來決定 STA 能怎麼用；D:3 是化學與生物管<span class="nb">制的考量。<sup><a href="#fn5">5</a><a href="#fn7">7</a></sup></span></dd></div><div><dt>NS／RS 欄</dt><dd>管制理由：NS 是國家安全，RS 是區域穩定。第 1 欄比第 2 欄嚴，要許可證的目<span class="nb">的地較多。<sup><a href="#fn1">1</a></sup></span></dd></div><div><dt>非熱電池</dt><dd>「熱電池」以外的電池。熱電池靠內部加熱啟動，多用在飛彈等武器，美國另列在<span class="nb">軍品清單。<sup><a href="#fn1">1</a></sup></span></dd></div></dl></details></div></section><section id="s2" class="tA"><div class="g"><h2 class="sec"><span class="k"><i>2</i>標題與原文差在哪</span><span class="c"><span class="ph">「放寬」<wbr>沒錯，</span><span class="ph">但<wbr>省略了<wbr>生效日<wbr>與許可<wbr>條件</span></span></h2><p class="take">前兩列是新浪財經 12-⁠18 的一句話快訊，方向都對，差別在沒寫出來的條件。後三列是讀者容易誤<span class="nb">會的地方。<sup><a href="#fn13">13</a><a href="#fn14">14</a></sup></span></p><div class="vs w">
+<div class="vr"><div class="h">「美國<wbr/>在一項<wbr/>臨時<wbr/>規則中<wbr/>放寬了<wbr/>對部分<wbr/>太空<wbr/>相關<wbr/>物品的<wbr/>出口<wbr/>管制。」<small>新浪財經快訊（原文簡體），頁面標示 12.18 21:53</small></div><div class="o"><small><span class="nb">原文</span></small>是國務院與商務部各一份規則，都在 2027-⁠06-⁠01 生效；移出軍品清單的主要品項，賣到多數國家仍要許可證。<br/><q>This rule is effective on June 1, 2027.</q><sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></div></div>
+<div class="vr"><div class="h">「美國<wbr/>為商業<wbr/>太空<wbr/>活動<wbr/>設立<wbr/>許可<wbr/>例外。」<small>新浪財經快訊（原文簡體），頁面標示 12.18 21:55</small></div><div class="o"><small><span class="nb">原文</span></small>的例外確實叫「商業太空活動」，但 10 個指定計畫多數是 NASA 的計畫，東西還要完全屬於計畫範圍。<br/><q>directly related to, and entirely within the scope of, an eligible program</q><sup><a href="#fn1">1</a></sup></div></div>
+<div class="vr"><div class="h">「移出<wbr/>軍品<wbr/>清單，<wbr/>就不用<wbr/>許可證了」<small>容<span class="nb">易誤會</span></small></div><div class="o"><small><span class="nb">原文</span></small>說移出後可能改歸商務部管。國務院放手，不等<span class="nb">於沒人管。<sup><a href="#fn3">3</a></sup></span><details class="oq"><summary><span><b>原文</b>國務院<wbr/>說明稿，<wbr/>第 2 段</span></summary><q>Items removed from the USML may be subject to the Department of Commerce’s Commerce Control List (CCL).</q></details></div></div>
+<div class="vr"><div class="h">「做<wbr/>商業<wbr/>太空<wbr/>生意的<wbr/>都能用<wbr/>新<wbr/>例外」<small>容<span class="nb">易誤會</span></small></div><div class="o"><small><span class="nb">原文</span></small>有人要求 BIS 定義什麼是「商業太空活動」，BIS 拒絕，理由是能做什麼已經<span class="nb">逐項寫死。<sup><a href="#fn1">1</a></sup></span><details class="oq"><summary><span><b>原文</b>商務部<wbr/>規則<wbr/>第 84327 頁，<wbr/>議題 10</span></summary><q>A definition of the term “commercial space activities” is not needed because the scope of the activities authorized by new License Exception CSA is fully delineated by the authorizations in the license exception.</q></details></div></div>
+<div class="vr"><div class="h">「這次<wbr/>只有<wbr/>放寬，<wbr/>沒有變嚴」<small>容<span class="nb">易誤會</span></small></div><div class="o"><small><span class="nb">原文</span></small>把太空居住艙用較不敏感零件的軟體，從 6 個目的地要許可證增為 8 個。多出來的是中國與委內瑞拉，其中中國是美國法律強制要求。<br/><q>adds China (statutorily mandated)</q><sup><a href="#fn1">1</a></sup></div></div>
+</div></div></section><section id="s3" class=""><div class="g"><h2 class="sec"><span class="k"><i>3</i>規模與時間線</span><span class="c"><span class="ph">官方<wbr>估計<wbr>影響<wbr>很小，</span><span class="ph">2027 年 6 月<wbr>才開始</span></span></h2><p class="take">商務部估計，接手這批品項後每年會多收到 90 件許可申請。國務院說，新要求每年影響不到 10 個<span class="nb">申報對象。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></span></p><h3 class="subh">官方<wbr>自己給的<wbr>數字</h3><div class="tbl-wrap w">
+<table class="ctbl">
+<thead><tr><th>項目</th><th>官方數字</th><th>這個數字是什麼</th></tr></thead>
+<tbody>
+<tr><td><div><b>商務部多收到的許可申請</b></div></td><td data-l="官方​數字"><div>每年 90 件</div></td><td data-l="這個​數字​是​什麼"><div>估計值；因為品項從軍品<span class="nb">清單移過來<sup><a href="#fn1">1</a></sup></span></div></td></tr>
+<tr><td><div><b>許可例外的文書送件</b></div></td><td data-l="官方​數字"><div>減少 100 件</div></td><td data-l="這個​數字​是​什麼"><div>估計值；因為新增 C<span class="nb">SA<sup><a href="#fn1">1</a></sup></span></div></td></tr>
+<tr><td><div><b>填表時間</b></div></td><td data-l="官方​數字"><div>淨減 <span class="nb">5 工時</span></div></td><td data-l="這個​數字​是​什麼"><div>估計值；多 45 工時、少 <span class="nb">50 工時<sup><a href="#fn1">1</a></sup></span></div></td></tr>
+<tr><td><div><b>替公眾省下的成本</b></div></td><td data-l="官方​數字"><div><span class="nb">190 美元</span></div></td><td data-l="這個​數字​是​什麼"><div>估計值；只算填表<span class="nb">的時間成本<sup><a href="#fn1">1</a></sup></span></div></td></tr>
+<tr><td><div><b>國務院新要求影響的對象</b></div></td><td data-l="官方​數字"><div>每年少於 10 個</div></td><td data-l="這個​數字​是​什麼"><div>估計值；依文書作<span class="nb">業法規申報<sup><a href="#fn2">2</a></sup></span></div></td></tr>
+<tr><td><div><b>國務院的成本效益</b></div></td><td data-l="官方​數字"><div>沒<span class="nb">有數字</span></div></td><td data-l="這個​數字​是​什麼"><div>國務院說無法做有用<span class="nb">的量化估計<sup><a href="#fn2">2</a></sup></span></div></td></tr>
+</tbody>
+</table>
+</div><div class="oqs"><details class="oq"><summary><span><b>原文</b>商務部<wbr>規則<wbr>第 84325 頁，<wbr>表 2 下方</span></summary><q>BIS estimates that these amendments to the EAR will result in an additional 90 license applications submitted to BIS annually.</q></details><details class="oq"><summary><span><b>原文</b>國務院<wbr>規則<wbr>第 84372 頁，<wbr>Paperwork Reduction Act 一段</span></summary><q>The Department anticipates that any new requirements related to this rulemaking will affect less than 10 respondents per year.</q></details></div><figure class="fig w"><figcaption><h3 class="ft"><span class="ph">2024 年<wbr>那一輪，</span><span class="ph">誰提了<wbr>意見</span></h3></figcaption><div class="plot2"><div aria-label="一格 5 份意見：國務院草案收到 904 份；商務部草案收到 27 份；商務部臨時最終規則收到 16 份" class="card units" role="img">
+<div class="urow"><div class="nm">國務院<wbr/>草案<small>904 份⁠｜<wbr/>2024 年<wbr/><span class="nb">收到</span></small></div><div class="cells" data-n="180.8"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
 <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
 <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
 <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
@@ -615,193 +627,153 @@ h2.sec{font-size:clamp(20px,2.4vw,24px);line-height:1.35}
 <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
 <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
 <i></i><i></i><i></i><i></i><i></i><i class="half"></i></div></div>
-    <div class="urow"><div class="nm">商務部草案<small>27 份｜2024 年收到</small></div><div class="cells" data-n="5.4"><i></i><i></i><i></i><i></i><i></i></div></div>
-    <div class="urow"><div class="nm">商務部臨時最終規則<small>16 份｜2024 年收到</small></div><div class="cells" data-n="3.2"><i></i><i></i><i></i></div></div>
-  </div>
-  <p class="note">一格代表 5 份，三列是三份不同的規則。<span class="rj">研究者推算</span> 國務院那邊特別多，是因為有 800 多位提意見的人談到業餘火箭的定義。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></p>
-
-  <h3 class="subh">三個日期隔多久</h3>
-  <div class="card ms" role="img" aria-label="從 2026-12-18 公布日起算：2026-12-21 刊登是第 3 天；2027-02-19 意見截止是第 63 天；2027-06-01 生效是第 165 天">
-    <div class="bars">
-      <div><b>第 3 天</b><i style="height:1.8%"></i></div>
-      <div><b>第 63 天</b><i style="height:38.2%"></i></div>
-      <div><b>第 165 天</b><i style="height:100%"></i></div>
-    </div>
-    <div class="lab">
-      <div>2026-12-21<small>公報正式刊登</small></div><div>2027-02-19<small>意見截止</small></div><div>2027-06-01<small>兩份規則生效</small></div>
-    </div>
-    <div class="ruler" aria-hidden="true">
-      <span class="wait" style="flex:63">約 2 個月收意見</span><span style="flex:102">再 3 個多月才生效</span>
-    </div>
-  </div>
-  <p class="note">天數從 12-18 公布日起算，直條高度照天數等比例。<span class="rj">研究者推算</span> 商務部規則裡只有一處法源引用的修正在 12-21 先生效。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></p>
-  <details class="oq"><summary>原文：商務部規則第 84322 頁，DATES 欄</summary><q>This rule is effective June 1, 2027, except for amendatory instruction 1, which is effective December 21, 2026. Comments must be received by BIS no later than February 19, 2027.</q></details>
-
-  <h3 class="subh">為什麼是現在：總統給了 120 天</h3>
-  <p class="take">2026-08-20 的國家太空運輸政策，要求國務卿與商務部長在 120 天內更新出口管制，之後每 2 年更新一次。從 8/20 算 120 天，正好是 12/18，也就是兩份規則公布的那天。<span class="rj">研究者推算</span><sup><a href="#fn4">4</a></sup></p>
-  <details class="oq"><summary>原文：國家太空運輸政策第 4 節</summary><q>Within 120 days of the date of this memorandum, and every 2 years thereafter, the Secretary of State and the Secretary of Commerce shall update … export controls, in coordination with the Secretary of War, to enable United States export opportunities for space transportation-related capabilities to allies and partners.</q></details>
-
-  <h3 class="subh">從 2019 年到現在</h3>
-  <ol class="tl">
-    <li class="us"><div class="d">2019-03-08</div><div class="e">商務部與國務院各發一份意見徵詢，開始檢討軍品清單的火箭類與太空船類。<span class="lv lvA">A</span><sup><a href="#fn1">1</a></sup></div></li>
-    <li class="us"><div class="d">2024-10-23</div><div class="e">商務部刊登三份規則，一份定案、一份臨時最終、一份草案；國務院同日刊登草案。商務部當時說，其中一份取消了賣給 40 多個盟友與夥伴的部分太空零件許可要求。<span class="lv lvA">A</span><sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn11">11</a></sup></div></li>
-    <li class="us"><div class="d">2024-12-23</div><div class="e">延長後的意見期截止。<span class="lv lvA">A</span><sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></div></li>
-    <li class="us"><div class="d">2025-04-09</div><div class="e">總統行政命令 14268，要求改革對外國防銷售；國務院這次以它為依據。<span class="lv lvA">A</span><sup><a href="#fn2">2</a></sup></div></li>
-    <li class="us"><div class="d">2025-08-13</div><div class="e">行政命令 14335，要求減少商業太空產業的法規阻力。<span class="lv lvA">A</span><sup><a href="#fn1">1</a></sup></div></li>
-    <li class="us"><div class="d">2025-12-18</div><div class="e">行政命令 14369，要求擴大美國業者參與太空探索與新興太空市場的機會。<span class="lv lvA">A</span><sup><a href="#fn1">1</a></sup></div></li>
-    <li class="us"><div class="d">2026-08-20</div><div class="e">國家太空運輸政策公布，120 天期限開始計算。<span class="lv lvA">A</span><sup><a href="#fn4">4</a></sup></div></li>
-    <li class="big"><div class="d">2026-12-18<small>美國日期</small></div><div class="e"><b>兩份規則公布。</b>商務部規則上午 8:45 進入聯邦公報的公眾預覽，國務院同日發出說明稿。<span class="lv lvA">A</span><sup><a href="#fn1">1</a><a href="#fn3">3</a></sup></div></li>
-    <li class="fut"><div class="d">12-21 起</div><div class="e">刊登、收意見、生效，日期見上圖。<span class="lv lvA">A</span><sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></div></li>
-    <li class="fut"><div class="d">約 2028-12</div><div class="e">依「每 2 年」推算的下一次更新，不是官方公布的日期。<span class="rj">研究者推算</span><sup><a href="#fn4">4</a></sup></div></li>
-  </ol>
-</section>
-
-<section id="s4">
-  <h2 class="sec">各方說法：業界要求的放寬，商務部只採納一部分</h2>
-  <p class="take">商務部在規則裡逐題回應 2024 年那一輪意見。從下面七題看得出界線：較不敏感的零件可以再放寬，但英國、澳洲、加拿大那種幾乎全面免許可的待遇，這次沒有給其他國家。<sup><a href="#fn1">1</a></sup></p>
-  <div class="rul">
-    <div class="r"><div class="issue">火箭著陸腿降一級管制<small>兩位提意見者</small></div><span class="chip ok">採納</span><div class="why">著陸腿改列較鬆的欄位；其他火箭專用零件維持原本的嚴格程度。<sup><a href="#fn1">1</a></sup></div></div>
-    <div class="r"><div class="issue">太陽能板與天線展開機構列為較不敏感<small>一位提意見者</small></div><span class="chip ok">採納</span><div class="why">BIS 同意這類裝置構造簡單，新增一個較鬆的項目。<sup><a href="#fn1">1</a></sup></div></div>
-    <div class="r"><div class="issue">舊許可證要不要換發<small>數位提意見者</small></div><span class="chip ok">不必換發</span><div class="why">只因編號改變，不用補件，也不用通知 BIS。<sup><a href="#fn1">1</a></sup></div></div>
-    <div class="r"><div class="issue">擴大 CSA 的計畫名單<small>四位提意見者</small></div><span class="chip mid">部分採納</span><div class="why">加入多個 NASA 計畫；歐洲太空總署等國際夥伴機構的計畫暫不納入。<sup><a href="#fn1">1</a></sup></div></div>
-    <div class="r"><div class="issue">日本、南韓與北約比照英、澳、加免許可<small>兩位提意見者</small></div><span class="chip mid">日後考慮</span><div class="why">BIS 說值得政府日後審慎考慮，這次沒有改。<sup><a href="#fn1">1</a></sup></div></div>
-    <div class="r"><div class="issue">另設「學術太空活動」許可例外<small>一位提意見者</small></div><span class="chip bad">不採納</span><div class="why">公開資訊與基礎研究本來就不受這套規則管。<sup><a href="#fn1">1</a></sup></div></div>
-    <div class="r"><div class="issue">較不敏感零件併入 STA 例外<small>一位提意見者</small></div><span class="chip bad">不採納</span><div class="why">這些零件賣到盟友與夥伴國家（A:5、A:6 組）本來就不用許可證，沒有必要。<sup><a href="#fn1">1</a></sup></div></div>
-  </div>
-  <details class="oq"><summary>原文：商務部規則第 84335 頁，議題 55（著陸腿）</summary><q>BIS does agree that landing leg assemblies warrant control at the NS2/RS2 level, so this IFR removes landing leg assemblies from 9A604.x and enumerates those under 9A604.g.</q></details>
-  <details class="oq"><summary>原文：商務部規則第 84332 頁，議題 38（展開機構）</summary><q>BIS agrees with this analysis of these commodities' functionality and in this CSR IFR adds new items paragraph .y.75 to ECCN 9A515 for “Deployment systems for solar arrays, antennas and other launch-lock systems, excluding any separation mechanisms.”</q></details>
-  <details class="oq"><summary>原文：商務部規則第 84326 頁，議題 4（舊許可證）</summary><q>BIS does not believe that grandfathering is necessary in these instances because § 750.7(c)(1)(viii) of the EAR states that no replacement license is required to address a change in an ECCN when necessary only for the purpose of conforming to an official CCL revision.</q></details>
-  <details class="oq"><summary>原文：商務部規則第 84326 頁，議題 3（學術例外）</summary><q>BIS does not concur that changes to the EAR are necessary to address these concerns.</q></details>
-
-  <div class="cl">
-    <div class="card cc"><div class="top"><span class="lv lvA">A</span><span class="lv lvU">單方說法</span></div><p><b>商務部 BIS：</b>這是「解除管制」，替較不敏感的太空商品打開出口管道，同時繼續嚴格保護關鍵技術。</p><p class="chk">核對：表 1 確實兩者都有，七類零件大幅放寬，新接手的主要品項仍要許可證。<sup><a href="#fn1">1</a></sup></p></div>
-    <div class="card cc"><div class="top"><span class="lv lvA">A</span><span class="lv lvU">單方說法</span></div><p><b>國務院：</b>移出清單的品項，已經不再提供關鍵的軍事或情報優勢。有四位提意見者希望把太空旅遊用的火箭發動機也納入免許可，國務院沒有同意。</p><details class="oq"><summary>原文：國務院規則第 84370 頁</summary><q>The Department declines this recommendation as most rocket motors provide a critical military or intelligence advantage.</q></details><p class="chk">核對：國務院同時說，軍品清單也有少量新增。<sup><a href="#fn2">2</a><a href="#fn3">3</a></sup></p></div>
-    <div class="card cc"><div class="top"><span class="lv lvA">A</span><span class="lv lvU">由 BIS 轉述</span></div><p><b>業界：</b>大致支持 2024 年的修改，認為有助美國太空產業在全球競爭。一位海外業者說，申請美國許可證耗時，讓美國零件供應商比別國同業吃虧。</p><p class="chk">核對：這是 BIS 歸納 2024 年的 16 份與 27 份意見，其中 20 份來自太空業主要公司，13 份來自公協會。<span class="rj">研究者推算</span>不是對這次新規則的反應。<sup><a href="#fn1">1</a></sup></p></div>
-    <div class="card cc"><div class="top"><span class="lv lvC">C</span><span class="lv lvU">單方說法</span></div><p><b>智庫 CSIS 的 Sean Wilson（前白宮國際太空政策主任）：</b>國務院 2024 年的草案曾被業界批評限制武斷，新規則值不值得等，要看實際內容。</p><p class="chk">核對：文章發表於 2026-09-02，早於規則公布，不是對這兩份規則的評價。<sup><a href="#fn12">12</a></sup></p></div>
-    <div class="card cc"><div class="top"><span class="chip out">沒有查到</span></div><p><b>台灣官方與產業：</b>到 12-19 為止，這篇沒有查到公開回應。</p></div>
-  </div>
-</section>
-
-<section id="s5">
-  <h2 class="sec">對台灣的影響：七類較不敏感零件免許可，較敏感的仍要申請</h2>
-  <p class="take">兩份規則的條文沒有提到台灣，以下是用美國官方的國家分組表與條文推論。<span class="rj">研究者推論</span> 這是美國的出口規則，管的是美國零件賣到台灣，以及在台灣轉讓或再賣到別國時，要不要先拿美國許可證。<sup><a href="#fn1">1</a><a href="#fn5">5</a></sup></p>
-
-  <h3 class="subh">2027-06-01 起，賣到台灣要不要許可證</h3>
-  <div class="tbl-wrap">
-    <table class="ctbl">
-      <thead><tr><th>品項或途徑</th><th>賣到台灣</th><th>依據</th></tr></thead>
-      <tbody>
-        <tr><td><b>七類較不敏感零件</b></td><td><span class="chip ok">免許可</span></td><td>BIS 寫明 A:6 組不需要授權；規則生效前，這些零件賣到台灣要許可證<sup><a href="#fn1">1</a><a href="#fn5">5</a><a href="#fn6">6</a></sup></td></tr>
-        <tr><td><b>著陸腿附屬品、太空居住艙用較不敏感零件的技術</b></td><td><span class="chip ok">免許可</span></td><td>台灣不在仍要許可證的 8 國裡<sup><a href="#fn1">1</a></sup></td></tr>
-        <tr><td><b>交會服務衛星、太空級光學、控制力矩陀螺、分離機構、太空船控制機構</b></td><td><span class="chip mid">要許可證</span></td><td>只有英國、澳洲、加拿大例外<sup><a href="#fn1">1</a><a href="#fn8">8</a></sup></td></tr>
-        <tr><td><b>電推進器、著陸腿組件、較不敏感的軟體與技術</b></td><td><span class="chip mid">要許可證</span></td><td>台灣不在 A:1 組，國別表對應的管制欄也有標記<sup><a href="#fn1">1</a><a href="#fn5">5</a><a href="#fn6">6</a></sup></td></tr>
-        <tr><td><b>改用許可例外 STA</b></td><td><span class="chip bad">不能用</span></td><td>A:6 組只能走其中較窄的一條路，條文寫明那條路不能用在 9A515（太空船與相關商品）<sup><a href="#fn1">1</a><a href="#fn7">7</a></sup></td></tr>
-        <tr><td><b>改用新例外 CSA</b></td><td><span class="chip mid">看計畫</span></td><td>台灣不在 D:1、D:4、D:5 組；但東西要用在指定計畫，也不能用來安排境外生產<sup><a href="#fn1">1</a><a href="#fn5">5</a></sup></td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="note">這張表只看國家與品項，個別交易還要看買方是誰、拿來做什麼。<span class="rj">研究者推論</span><sup><a href="#fn1">1</a></sup></p>
-  <details class="oq"><summary>原文：商務部規則第 84332 頁，議題 39（A:5、A:6 組不需授權）</summary><q>EAR authorization for 9A515.y items is not required for any of the Country Group A:5 or A:6 destinations. ECCN 9A515.y items require a license only to the E:1 and E:2 Country Groups (see supplement no. 1 to part 740 of the EAR), and to China, Russia and Venezuela.</q></details>
-  <details class="oq"><summary>原文：商務部規則第 84345 頁，9A515 的 STA 特別條件</summary><q>Paragraph (c)(2) of License Exception STA (§ 740.20(c)(2) of the EAR) may not be used for any item in 9A515.</q></details>
-
-  <h3 class="subh">台灣和其他國家，各在哪一組</h3>
-  <div class="tbl-wrap">
-    <table class="ctbl">
-      <thead><tr><th>國家</th><th>A 組</th><th>D 組</th><th>CSA 會因分組不能用嗎</th></tr></thead>
-      <tbody>
-        <tr><td><b>台灣</b></td><td><span class="chip ok">A:6</span></td><td><span class="chip out">D:3</span></td><td>不會</td></tr>
-        <tr><td><b>新加坡</b></td><td><span class="chip ok">A:6</span></td><td>無</td><td>不會</td></tr>
-        <tr><td><b>以色列</b></td><td><span class="chip ok">A:6</span></td><td><span class="chip out">D:2</span> <span class="chip out">D:3</span> <span class="chip bad">D:4</span></td><td>會</td></tr>
-        <tr><td><b>日本、南韓</b></td><td><span class="chip out">A:1</span> <span class="chip ok">A:5</span></td><td>無</td><td>不會</td></tr>
-        <tr><td><b>英國</b></td><td><span class="chip out">A:1</span> <span class="chip ok">A:5</span></td><td>無</td><td>不會</td></tr>
-        <tr><td><b>越南</b></td><td>無</td><td><span class="chip bad">D:1</span> <span class="chip out">D:3</span></td><td>會</td></tr>
-        <tr><td><b>中國</b></td><td>無</td><td><span class="chip bad">D:1</span> <span class="chip out">D:3</span> <span class="chip bad">D:4</span> <span class="chip bad">D:5</span></td><td>會</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="note">綠色的 A:5、A:6：七類零件免許可。紅色的 D:1、D:4、D:5：不能用 CSA。灰色和這兩件事無關。分組取自 2026-12-17 版的官方表，只列和本文有關的欄。<span class="rj">研究者整理</span><sup><a href="#fn1">1</a><a href="#fn5">5</a></sup></p>
-
-  <h3 class="subh">會碰到哪些產業</h3>
-  <ul class="xlst">
-    <li><b>衛星零組件：</b>向美國買七類零件，2027-06-01 起賣方不必再為台灣申請許可證。買較敏感的品項仍要申請，只是美方窗口從國務院換成商務部。<span class="rj">研究者推論</span><sup><a href="#fn1">1</a><a href="#fn5">5</a></sup></li>
-    <li><b>太空計畫：</b>CSA 的 10 個指定計畫都是美國的計畫，BIS 說現階段不納入國際夥伴機構。台灣要用到這個例外，得是參與這些計畫的供應或研究。<span class="rj">研究者推論</span><sup><a href="#fn1">1</a></sup></li>
-  </ul>
-</section>
-
-<section id="s6">
-  <h2 class="sec">接下來看什麼：先看意見期，再看 2027 年 6 月的實際申請量</h2>
-  <p class="take">目前的判斷是「多半換機關管，只有一部分真的變鬆」。下面幾件事會讓這個判斷改變。</p>
-  <div class="nx">
-    <div class="nr"><div class="d">2026-12-21</div><div class="t"><b>聯邦公報正式刊登。</b>看內容是否和 12-19 已能下載的版本相同（商務部 30 頁、國務院 26 頁）。如果有更正，本文的數字要重新核對。<sup><a href="#fn9">9</a><a href="#fn10">10</a></sup></div></div>
-    <div class="nr"><div class="d">2027-02-19</div><div class="t"><b>意見截止。</b>看 regulations.gov 上兩份規則的意見檔（編號 BIS-2025-0587、DOS-2026-1255）。如果兩部會之後依意見再發修正規則，免許可的範圍就要重看。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></div></div>
-    <div class="nr"><div class="d">2027-06-01</div><div class="t"><b>兩份規則生效。</b>看 BIS 之後公布的許可申請量。如果和每年多 90 件差很多，「影響很小」這個官方估計就站不住。<sup><a href="#fn1">1</a></sup></div></div>
-    <div class="nr"><div class="d u">日期未定</div><div class="t"><b>CSA 計畫名單更新。</b>看載人登月著陸系統或國際夥伴的計畫有沒有加入。加入愈多，這個例外才愈接近「商業太空活動」的字面意思。<sup><a href="#fn1">1</a></sup></div></div>
-    <div class="nr"><div class="d u">日期未定</div><div class="t"><b>國務院可能新增一項管制。</b>對象是能快速變換軌道、沿途部署多顆衛星的太空船，目前只保留位置並徵求意見。如果正式列入，對衛星部署服務就是變嚴。<sup><a href="#fn2">2</a></sup></div></div>
-    <div class="nr"><div class="d u">約 2028-12</div><div class="t"><b>總統政策要求的下一次更新。</b>看兩部會有沒有再發新規則。<span class="rj">研究者推算</span><sup><a href="#fn4">4</a></sup></div></div>
-  </div>
-  <div class="miss">
-    <h3>這篇沒涵蓋的</h3>
-    <ul>
-      <li>商務部對這次規則的新聞稿：沒有找到。</li>
-      <li>業界與律師事務所對這兩份規則的分析：只找到規則公布前的 CSIS 評論。</li>
-      <li>台灣官方與產業的反應；也沒有討論個別公司。</li>
-      <li>國務院軍品清單各項的技術門檻數值：沒有逐條核對。</li>
-      <li>衛星地面設備的條文。</li>
-      <li>商務部怎麼數出 197 個與 160 個目的地；文件沒有附算法。</li>
-      <li>A:5 組的家數：商務部註腳寫 37 個目的地，官方分組表有 38 列，其中阿聯只限核准的機構。差別是否出在這裡，文件沒有說明。<sup><a href="#fn1">1</a><a href="#fn5">5</a></sup></li>
-      <li>許可例外文書「減少 100 件」指的是哪些送件；文件沒有解釋。</li>
-    </ul>
-  </div>
-
-  <div class="related">
-    <h3>相關議題<small>這篇沒展開、值得再追的問題；之後做成解析會在這裡加連結</small></h3>
-    <ol>
-      <li><span class="rq">2024 年那一輪九百多份意見，哪些被這次規則採納、哪些沒有？</span><span class="rw">看出是誰推動了 .y 零件清單與著陸腿的調整，補上這篇「為什麼只鬆一小塊」的來龍去脈。</span></li>
-      <li><span class="rq">新列入商業管制清單的太空零件，輸往台灣各是哪一種管制欄位、要不要許可證？</span><span class="rw">把這篇對台灣的推論逐項核成一張表，確認哪些零件免證、哪些仍要申請。</span></li>
-      <li><span class="rq">BIS 表格寫的「197」「160」個目的地是怎麼算出來的，對得上官方國別表嗎？</span><span class="rw">這兩個數字是判斷「放寬多少」的核心，目前只能照錄、無法驗算。</span></li>
-      <li><span class="rq">台灣近年進口的太空船與衛星類貨品有多少、主要從哪些國家來？</span><span class="rw">補上這篇缺的量級，才知道受影響的貿易有多大，而不只是條文怎麼寫。</span></li>
-    </ol>
-  </div>
-</section>
-
-<section id="sources">
-  <h2 class="sec">來源與核對</h2>
-  <p class="trial"><b>這篇怎麼寫的：</b>本文逐字核對兩份規則與國務院說明稿的原文，品項與目的地數照官方表格抄錄。賣到台灣要不要許可證，是由官方國家分組表、國別表與條文推論，都已標明。</p>
-  <div class="card srcbar" role="img" aria-label="註腳 14 則：官方原文 11 則、單一媒體或智庫 3 則">
-    <div class="track">
-      <i class="a" style="width:78.6%">官方原文 11</i><i class="c" style="width:21.4%">媒體智庫 3</i>
-    </div>
-    <div class="keyl">
-      <span><i style="background:var(--ok)"></i>A 當事機關原文：11 則</span>
-      <span><i style="background:var(--mid)"></i>C 單一媒體或智庫：3 則</span>
-    </div>
-  </div>
-  <div class="stats">
-    <div class="stat"><b>14 則</b><span>來源，其中 11 則是官方原文</span></div>
-    <div class="stat"><b>30＋26 頁</b><span>商務部與國務院規則的公報頁數</span></div>
-    <div class="stat"><b>12-17</b><span>國家分組表的資料日期（2026 年）</span></div>
-  </div>
-  <div class="card fn">
-    <ol>
-      <li id="fn1"><span class="lv lvA">A</span>美國商務部工業與安全局（BIS），Export Administration Regulations: Combined Space Reform (CSR)，臨時最終規則，91 FR 84322，刊登日 2026-12-21，<a href="https://www.federalregister.gov/documents/2026/12/21/2026-25903/export-administration-regulations-combined-space-reform-csr">federalregister.gov 網頁版</a>、<a href="https://www.govinfo.gov/content/pkg/FR-2026-12-21/pdf/2026-25903.pdf">govinfo.gov PDF 版</a>。</li>
-      <li id="fn2"><span class="lv lvA">A</span>美國國務院，International Traffic in Arms Regulations: U.S. Munitions List Categories IV and XV，臨時最終規則，91 FR 84354，刊登日 2026-12-21，<a href="https://www.govinfo.gov/content/pkg/FR-2026-12-21/pdf/2026-25902.pdf">govinfo.gov PDF 版</a>。</li>
-      <li id="fn3"><span class="lv lvA">A</span>美國國務院說明稿，Modernizing U.S. Space-Related Export Controls: Updates to Categories IV and XV of the U.S. Munitions List (USML)，2026-12-18，<a href="https://www.state.gov/releases/office-of-the-spokesman/2026/12/modernizing-u-s-space-related-export-controls-updates-to-categories-iv-and-xv-of-the-u-s-munitions-list-usml">state.gov</a>。</li>
-      <li id="fn4"><span class="lv lvA">A</span>白宮，The National Space Transportation Policy（NSPM-17），2026-08-20，<a href="https://www.whitehouse.gov/presidential-actions/2026/08/national-security-presidential-memorandum-nspm-17/">whitehouse.gov</a>。</li>
-      <li id="fn5"><span class="lv lvA">A</span>美國聯邦法規電子版（eCFR），15 CFR Part 740 附表 1「國家組別」，資料更新至 2026-12-17，<a href="https://www.ecfr.gov/current/title-15/subtitle-B/chapter-VII/subchapter-C/part-740/appendix-Supplement%20No.%201%20to%20Part%20740">ecfr.gov</a>。各國所在欄位由本文依表格欄序整理。</li>
-      <li id="fn6"><span class="lv lvA">A</span>美國聯邦法規電子版（eCFR），15 CFR Part 738 附表 1「商業管制國別表」，<a href="https://www.ecfr.gov/current/title-15/subtitle-B/chapter-VII/subchapter-C/part-738/appendix-Supplement%20No.%201%20to%20Part%20738">ecfr.gov</a>。台灣在 NS1、NS2、RS1、RS2 欄都有標記，由本文依表格欄序整理。</li>
-      <li id="fn7"><span class="lv lvA">A</span>美國聯邦法規電子版（eCFR），15 CFR § 740.20（許可例外 STA），<a href="https://www.ecfr.gov/current/title-15/subtitle-B/chapter-VII/subchapter-C/part-740/section-740.20">ecfr.gov</a>。A:6 組的路徑見 (c)(2)。</li>
-      <li id="fn8"><span class="lv lvA">A</span>美國聯邦法規電子版（eCFR），15 CFR § 742.6（區域穩定管制），<a href="https://www.ecfr.gov/current/title-15/subtitle-B/chapter-VII/subchapter-C/part-742/section-742.6">ecfr.gov</a>。英國、澳洲、加拿大的例外見 (a)(9)，涵蓋交會服務衛星與太空級光學；其餘三項依商務部規則表 1。</li>
-      <li id="fn9"><span class="lv lvA">A</span>聯邦公報文件資料，2026-25903（商務部規則，30 頁），<a href="https://www.federalregister.gov/api/v1/documents/2026-25903.json">federalregister.gov</a>。</li>
-      <li id="fn10"><span class="lv lvA">A</span>聯邦公報文件資料，2026-25902（國務院規則，26 頁），<a href="https://www.federalregister.gov/api/v1/documents/2026-25902.json">federalregister.gov</a>。</li>
-      <li id="fn11"><span class="lv lvA">A</span>美國商務部工業與安全局新聞稿，Commerce Announces Series of Rules to Modernize Space-Related Export Controls，2024-10-17，<a href="https://www.bis.gov/press-release/commerce-announces-series-rules-modernize-space-related-export-controls">bis.gov</a>。這是 2024 年那一輪的新聞稿。</li>
-      <li id="fn12"><span class="lv lvC">C</span>CSIS，Sean Wilson，(Still) Awaiting Launch: Space Export Control Reform，2026-09-02，<a href="https://www.csis.org/analysis/still-awaiting-launch-space-export-control-reform">csis.org</a>。</li>
-      <li id="fn13"><span class="lv lvC">C</span>新浪財經 7x24 快訊，頁面標示 12.18 21:53，<a href="https://finance.sina.cn/7x24/2026-12-18/detail-inkeqkak0645302.d.html">finance.sina.cn</a>。</li>
-      <li id="fn14"><span class="lv lvC">C</span>新浪財經 7x24 快訊，頁面標示 12.18 21:55，<a href="https://finance.sina.cn/7x24/2026-12-18/detail-inkeqkac1244833.d.html">finance.sina.cn</a>。</li>
-    </ol>
-  </div>
-  <p class="foot">美國法規以《聯邦公報》與聯邦法規原文為準；實際交易要不要許可證，以美國主管機關的認定為準。這頁是資訊整理，不是投資建議。</p>
-</section>
-
+<div class="urow"><div class="nm">商務部<wbr/>草案<small>27 份⁠｜<wbr/>2024 年<wbr/><span class="nb">收到</span></small></div><div class="cells" data-n="5.4"><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="urow"><div class="nm">商務部<wbr/>臨時<wbr/>最終<wbr/>規則<small>16 份⁠｜<wbr/>2024 年<wbr/><span class="nb">收到</span></small></div><div class="cells" data-n="3.2"><i></i><i></i><i></i></div></div>
+</div></div><div class="ff"><div class="fnote"><p>一格代表 5 份，三列是三份不同<span class="nb">的規則。<span class="rj">研究者推算</span></span> 國務院那邊特別多，是因為有 800 多位提意見的人談到業餘火<span class="nb">箭的定義。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></span></p></div></div></figure><figure class="fig w"><figcaption><h3 class="ft">三個<wbr>日期<wbr>隔<wbr>多久</h3></figcaption><div class="plot2"><div aria-label="從 2026-12-18 公布日起算：2026-12-21 刊登是第 3 天；2027-02-19 意見截止是第 63 天；2027-06-01 生效是第 165 天" class="card ms" role="img">
+<div class="bars">
+<div><b>第 3 天</b><i style="height:1.8%"></i></div>
+<div><b>第 63 天</b><i style="height:38.2%"></i></div>
+<div><b>第 165 天</b><i style="height:100%"></i></div>
 </div>
+<div class="lab">
+<div>2026-<wbr/>12-⁠21<small>公報<wbr/>正式<wbr/><span class="nb">刊登</span></small></div><div>2027-<wbr/>02-⁠19<small>意見<wbr/><span class="nb">截止</span></small></div><div>2027-<wbr/>06-⁠01<small>兩份<wbr/>規則<wbr/><span class="nb">生效</span></small></div>
+</div>
+<div aria-hidden="true" class="ruler">
+<span class="wait" style="flex:63">約 2 個月<wbr/>收<wbr/>意見</span><span style="flex:102">再 3 個多月<wbr/>才生效</span>
+</div>
+</div></div><div class="ff"><div class="fnote"><p>天數從 12-⁠18 公布日起算，直條高度照天數<span class="nb">等比例。<span class="rj">研究者推算</span></span> 商務部規則裡只有一處法源引用的修正在 <span class="nb">12-⁠21 先生效。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></span></p></div></div></figure><div class="oqs"><details class="oq"><summary><span><b>原文</b>商務部<wbr>規則<wbr>第 84322 頁，<wbr>DATES 欄</span></summary><q>This rule is effective June 1, 2027, except for amendatory instruction 1, which is effective December 21, 2026. Comments must be received by BIS no later than February 19, 2027.</q></details></div><h3 class="subh"><span class="ph">為什麼<wbr>是<wbr>現在：</span><span class="ph">總統給了 120 天</span></h3><p class="take">2026-⁠08-⁠20 的國家太空運輸政策，要求國務卿與商務部長在 120 天內更新出口管制，之後每 2 年更新一次。從 8/20 算 120 天，正好是 12/18，也就是兩份規則公布<span class="nb">的那天。<span class="rj">研究者推算</span><sup><a href="#fn4">4</a></sup></span></p><div class="oqs"><details class="oq"><summary><span><b>原文</b>國家<wbr>太空<wbr>運輸<wbr>政策<wbr>第 4 節</span></summary><q>Within 120 days of the date of this memorandum, and every 2 years thereafter, the Secretary of State and the Secretary of Commerce shall update … export controls, in coordination with the Secretary of War, to enable United States export opportunities for space transportation-related capabilities to allies and partners.</q></details></div><h3 class="subh">從 2019 年<wbr>到現在</h3><ol class="tl w">
+<li class="us"><div class="d">2019-⁠03-⁠08</div><div class="e">商務部與國務院各發一份意見徵詢，開始檢討軍品清單的火箭類與太<span class="nb">空船類。<span class="lv lvA">A</span><sup><a href="#fn1">1</a></sup></span></div></li>
+<li class="us"><div class="d">2024-⁠10-⁠23</div><div class="e">商務部刊登三份規則，一份定案、一份臨時最終、一份草案；國務院同日刊登草案。商務部當時說，其中一份取消了賣給 40 多個盟友與夥伴的部分太空零件許<span class="nb">可要求。<span class="lv lvA">A</span><sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn11">11</a></sup></span></div></li>
+<li class="us"><div class="d">2024-⁠12-⁠23</div><div class="e">延長後的意見<span class="nb">期截止。<span class="lv lvA">A</span><sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></span></div></li>
+<li class="us"><div class="d">2025-⁠04-⁠09</div><div class="e">總統行政命令 14268，要求改革對外國防銷售；國務院這次以它<span class="nb">為依據。<span class="lv lvA">A</span><sup><a href="#fn2">2</a></sup></span></div></li>
+<li class="us"><div class="d">2025-⁠08-⁠13</div><div class="e">行政命令 14335，要求減少商業太空產業的法<span class="nb">規阻力。<span class="lv lvA">A</span><sup><a href="#fn1">1</a></sup></span></div></li>
+<li class="us"><div class="d">2025-⁠12-⁠18</div><div class="e">行政命令 14369，要求擴大美國業者參與太空探索與新興太空市場<span class="nb">的機會。<span class="lv lvA">A</span><sup><a href="#fn1">1</a></sup></span></div></li>
+<li class="us"><div class="d">2026-⁠08-⁠20</div><div class="e">國家太空運輸政策公布，120 天期限開<span class="nb">始計算。<span class="lv lvA">A</span><sup><a href="#fn4">4</a></sup></span></div></li>
+<li class="big"><div class="d">2026-⁠12-⁠18<small>美<span class="nb">國日期</span></small></div><div class="e"><b>兩份規則公布。</b>商務部規則上午 8:45 進入聯邦公報的公眾預覽，國務院同日發出<span class="nb">說明稿。<span class="lv lvA">A</span><sup><a href="#fn1">1</a><a href="#fn3">3</a></sup></span></div></li>
+<li class="fut"><div class="d">12-⁠21 起</div><div class="e">刊登、收意見、生效，日期<span class="nb">見上圖。<span class="lv lvA">A</span><sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></span></div></li>
+<li class="fut"><div class="d">約 2028-⁠12</div><div class="e">依「每 2 年」推算的下一次更新，不是官方公布<span class="nb">的日期。<span class="rj">研究者推算</span><sup><a href="#fn4">4</a></sup></span></div></li>
+</ol></div></section><section id="s4" class="tA"><div class="g"><h2 class="sec"><span class="k"><i>4</i>各方說法</span><span class="c"><span class="ph">業界<wbr>要求的<wbr>放寬，</span><span class="ph">商務部<wbr>只採納<wbr>一部分</span></span></h2><p class="take">商務部在規則裡逐題回應 2024 年那一輪意見。從下面七題看得出界線：較不敏感的零件可以再放寬，但英國、澳洲、加拿大那種幾乎全面免許可的待遇，這次沒有給<span class="nb">其他國家。<sup><a href="#fn1">1</a></sup></span></p><div class="rul w">
+<div class="r"><div class="issue">火箭<wbr/>著<wbr/>陸<wbr/>腿<wbr/>降<wbr/>一級<wbr/>管制<small>兩位提<span class="nb">意見者</span></small></div><span class="chip ok"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="currentColor" r="8"></circle><path d="M4.8 8.8l2.5 2.5 4.9-5.2" fill="none" stroke="var(--paper)" stroke-width="1.8"></path></svg>採納</span><div class="why">著陸腿改列較鬆的欄位；其他火箭專用零件維持原本的<span class="nb">嚴格程度。<sup><a href="#fn1">1</a></sup></span></div></div>
+<div class="r"><div class="issue">太陽能<wbr/>板<wbr/>與天線<wbr/>展開<wbr/>機構<wbr/>列為<wbr/>較不敏感<small>一位提<span class="nb">意見者</span></small></div><span class="chip ok"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="currentColor" r="8"></circle><path d="M4.8 8.8l2.5 2.5 4.9-5.2" fill="none" stroke="var(--paper)" stroke-width="1.8"></path></svg>採納</span><div class="why">BIS 同意這類裝置構造簡單，新增一個較<span class="nb">鬆的項目。<sup><a href="#fn1">1</a></sup></span></div></div>
+<div class="r"><div class="issue">舊<wbr/>許可證<wbr/>要不要<wbr/>換發<small>數位提<span class="nb">意見者</span></small></div><span class="chip ok"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="currentColor" r="8"></circle><path d="M4.8 8.8l2.5 2.5 4.9-5.2" fill="none" stroke="var(--paper)" stroke-width="1.8"></path></svg>不必換發</span><div class="why">只因編號改變，不用補件，也不用通知 BI<span class="nb">S。<sup><a href="#fn1">1</a></sup></span></div></div>
+<div class="r"><div class="issue">擴大 CSA 的<wbr/>計畫<wbr/>名單<small>四位提<span class="nb">意見者</span></small></div><span class="chip mid"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="none" r="7.2" stroke="currentColor" stroke-width="1.6"></circle><path d="M8.5 1.3a7.2 7.2 0 0 1 0 14.4z" fill="currentColor"></path></svg>部分採納</span><div class="why">加入多個 NASA 計畫；歐洲太空總署等國際夥伴機構的計畫<span class="nb">暫不納入。<sup><a href="#fn1">1</a></sup></span></div></div>
+<div class="r"><div class="issue">日本、<wbr/>南韓<wbr/>與北約<wbr/>比照英、澳、<wbr/>加<wbr/>免許可<small>兩位提<span class="nb">意見者</span></small></div><span class="chip mid"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="none" r="7.2" stroke="currentColor" stroke-width="1.6"></circle><path d="M8.5 1.3a7.2 7.2 0 0 1 0 14.4z" fill="currentColor"></path></svg>日後考慮</span><div class="why">BIS 說值得政府日後審慎考慮，這<span class="nb">次沒有改。<sup><a href="#fn1">1</a></sup></span></div></div>
+<div class="r"><div class="issue">另<wbr/>設<wbr/>「學術太空活動」<wbr/>許可<wbr/>例外<small>一位提<span class="nb">意見者</span></small></div><span class="chip bad"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="currentColor" r="8"></circle><path d="M5.6 5.6l5.8 5.8M11.4 5.6l-5.8 5.8" stroke="var(--paper)" stroke-width="1.8"></path></svg>不採納</span><div class="why">公開資訊與基礎研究本來就不受這<span class="nb">套規則管。<sup><a href="#fn1">1</a></sup></span></div></div>
+<div class="r"><div class="issue">較不敏感<wbr/>零件<wbr/>併入 STA 例外<small>一位提<span class="nb">意見者</span></small></div><span class="chip bad"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="currentColor" r="8"></circle><path d="M5.6 5.6l5.8 5.8M11.4 5.6l-5.8 5.8" stroke="var(--paper)" stroke-width="1.8"></path></svg>不採納</span><div class="why">這些零件賣到盟友與夥伴國家（A:5、A:6 組）本來就不用許可證，<span class="nb">沒有必要。<sup><a href="#fn1">1</a></sup></span></div></div>
+</div><div class="oqs"><details class="oq"><summary><span><b>原文</b>商務部<wbr>規則<wbr>第 84335 頁，<wbr>議題 55（著<wbr>陸腿）</span></summary><q>BIS does agree that landing leg assemblies warrant control at the NS2/RS2 level, so this IFR removes landing leg assemblies from 9A604.x and enumerates those under 9A604.g.</q></details><details class="oq"><summary><span><b>原文</b>商務部<wbr>規則<wbr>第 84332 頁，<wbr>議題 38（展開<wbr>機構）</span></summary><q>BIS agrees with this analysis of these commodities' functionality and in this CSR IFR adds new items paragraph .y.75 to ECCN 9A515 for “Deployment systems for solar arrays, antennas and other launch-lock systems, excluding any separation mechanisms.”</q></details><details class="oq"><summary><span><b>原文</b>商務部<wbr>規則<wbr>第 84326 頁，<wbr>議題 4（舊<wbr>許可證）</span></summary><q>BIS does not believe that grandfathering is necessary in these instances because § 750.7(c)(1)(viii) of the EAR states that no replacement license is required to address a change in an ECCN when necessary only for the purpose of conforming to an official CCL revision.</q></details><details class="oq"><summary><span><b>原文</b>商務部<wbr>規則<wbr>第 84326 頁，<wbr>議題 3（學術<wbr>例外）</span></summary><q>BIS does not concur that changes to the EAR are necessary to address these concerns.</q></details></div><div class="cl w"><div class="cc"><div class="top"><span class="lv lvA">A</span><span class="lv lvU">單方說法</span></div><p class="who">商務部 BIS</p><p class="say">這是「解除管制」，替較不敏感的太空商品打開出口管道，同時繼續嚴格保護關<span class="nb">鍵技術。</span></p><p class="chk"><b>核對</b>表 1 確實兩者都有，七類零件大幅放寬，新接手的主要品項仍<span class="nb">要許可證。<sup><a href="#fn1">1</a></sup></span></p></div><div class="cc"><div class="top"><span class="lv lvA">A</span><span class="lv lvU">單方說法</span></div><p class="who"><span class="nb">國務院</span></p><p class="say">移出清單的品項，已經不再提供關鍵的軍事或情報優勢。有四位提意見者希望把太空旅遊用的火箭發動機也納入免許可，國務院沒<span class="nb">有同意。</span></p><details class="oq"><summary><span><b>原文</b>國務院<wbr>規則<wbr>第 84370 頁</span></summary><q>The Department declines this recommendation as most rocket motors provide a critical military or intelligence advantage.</q></details><p class="chk"><b>核對</b>國務院同時說，軍品清單也有<span class="nb">少量新增。<sup><a href="#fn2">2</a><a href="#fn3">3</a></sup></span></p></div><div class="cc"><div class="top"><span class="lv lvA">A</span><span class="lv lvU">由 BIS 轉述</span></div><p class="who"><span class="nb">業界</span></p><p class="say">大致支持 2024 年的修改，認為有助美國太空產業在全球競爭。一位海外業者說，申請美國許可證耗時，讓美國零件供應商比別國同<span class="nb">業吃虧。</span></p><p class="chk"><b>核對</b>這是 BIS 歸納 2024 年的 16 份與 27 份意見，其中 20 份來自太空業主要公司，13 份來自<span class="nb">公協會。<span class="rj">研究者推算</span></span> 不是對這次新規<span class="nb">則的反應。<sup><a href="#fn1">1</a></sup></span></p></div><div class="cc"><div class="top"><span class="lv lvC">C</span><span class="lv lvU">單方說法</span></div><p class="who">智庫 CSIS 的 Sean Wilson<wbr>（前<wbr>白宮<wbr>國際<wbr>太空<wbr>政策<wbr><span class="nb">主任）</span></p><p class="say">國務院 2024 年的草案曾被業界批評限制武斷，新規則值不值得等，要看實<span class="nb">際內容。</span></p><p class="chk"><b>核對</b>文章發表於 2026-⁠09-⁠02，早於規則公布，不是對這兩份規<span class="nb">則的評價。<sup><a href="#fn12">12</a></sup></span></p></div><div class="cc"><div class="top"><span class="chip out">沒有查到</span></div><p class="who">台灣<wbr>官方<wbr><span class="nb">與產業</span></p><p class="say">到 12-⁠19 為止，這篇沒有查到公<span class="nb">開回應。</span></p></div></div></div></section><section id="s5" class="tB"><div class="g"><h2 class="sec"><span class="k"><i>5</i>對台灣的影響</span><span class="c"><span class="ph">七類<wbr>較不敏感<wbr>零件<wbr>免許可，</span><span class="ph">較<wbr>敏感的<wbr>仍<wbr>要申請</span></span></h2><p class="take">兩份規則的條文沒有提到台灣，以下是用美國官方的國家分組表與條<span class="nb">文推論。<span class="rj">研究者推論</span></span> 這是美國的出口規則，管的是美國零件賣到台灣，以及在台灣轉讓或再賣到別國時，要不要先拿美<span class="nb">國許可證。<sup><a href="#fn1">1</a><a href="#fn5">5</a></sup></span></p><h3 class="subh"><span class="ph">2027-⁠06-⁠01 起，</span><span class="ph">賣<wbr>到台灣<wbr>要不要<wbr>許可證</span></h3><div class="tbl-wrap w">
+<table class="ctbl cw"><colgroup><col style="width:25.0%"/><col style="width:14.3%"/><col style="width:60.7%"/></colgroup>
+<thead><tr><th>品項或途徑</th><th>賣到台灣</th><th>依據</th></tr></thead>
+<tbody>
+<tr><td><div><b>七類較不敏感零件</b></div></td><td data-l="賣​到台灣"><div><span class="chip ok"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="currentColor" r="8"></circle><path d="M4.8 8.8l2.5 2.5 4.9-5.2" fill="none" stroke="var(--paper)" stroke-width="1.8"></path></svg>免許可</span></div></td><td data-l="依據"><div>BIS 寫明 A:6 組不需要授權；規則生效前，這些零件賣到台<span class="nb">灣要許可證<sup><a href="#fn1">1</a><a href="#fn5">5</a><a href="#fn6">6</a></sup></span></div></td></tr>
+<tr><td><div><b>著陸腿附屬品、太空居住艙用較不敏感零件的技術</b></div></td><td data-l="賣​到台灣"><div><span class="chip ok"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="currentColor" r="8"></circle><path d="M4.8 8.8l2.5 2.5 4.9-5.2" fill="none" stroke="var(--paper)" stroke-width="1.8"></path></svg>免許可</span></div></td><td data-l="依據"><div>台灣不在仍要許可證的 <span class="nb">8 國裡<sup><a href="#fn1">1</a></sup></span></div></td></tr>
+<tr><td><div><b>交會服務衛星、太空級光學、控制力矩陀螺、分離機構、太空船控制機構</b></div></td><td data-l="賣​到台灣"><div><span class="chip mid"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="none" r="7.2" stroke="currentColor" stroke-width="1.6"></circle><path d="M8.5 1.3a7.2 7.2 0 0 1 0 14.4z" fill="currentColor"></path></svg>要許可證</span></div></td><td data-l="依據"><div>只有英國、澳洲、<span class="nb">加拿大例外<sup><a href="#fn1">1</a><a href="#fn8">8</a></sup></span></div></td></tr>
+<tr><td><div><b>電推進器、著陸腿組件、較不敏感的軟體與技術</b></div></td><td data-l="賣​到台灣"><div><span class="chip mid"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="none" r="7.2" stroke="currentColor" stroke-width="1.6"></circle><path d="M8.5 1.3a7.2 7.2 0 0 1 0 14.4z" fill="currentColor"></path></svg>要許可證</span></div></td><td data-l="依據"><div>台灣不在 A:1 組，國別表對應的管制<span class="nb">欄也有標記<sup><a href="#fn1">1</a><a href="#fn5">5</a><a href="#fn6">6</a></sup></span></div></td></tr>
+<tr><td><div><b>改用許可例外 STA</b></div></td><td data-l="賣​到台灣"><div><span class="chip bad"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="currentColor" r="8"></circle><path d="M5.6 5.6l5.8 5.8M11.4 5.6l-5.8 5.8" stroke="var(--paper)" stroke-width="1.8"></path></svg>不能用</span></div></td><td data-l="依據"><div>A:6 組只能走其中較窄的一條路，條文寫明那條路不能用在 9A515（太空船與<span class="nb">相關商品）<sup><a href="#fn1">1</a><a href="#fn7">7</a></sup></span></div></td></tr>
+<tr><td><div><b>改用新例外 CSA</b></div></td><td data-l="賣​到台灣"><div><span class="chip mid"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="none" r="7.2" stroke="currentColor" stroke-width="1.6"></circle><path d="M8.5 1.3a7.2 7.2 0 0 1 0 14.4z" fill="currentColor"></path></svg>看計畫</span></div></td><td data-l="依據"><div>台灣不在 D:1、D:4、D:5 組；但東西要用在指定計畫，也不能用來安<span class="nb">排境外生產<sup><a href="#fn1">1</a><a href="#fn5">5</a></sup></span></div></td></tr>
+</tbody>
+</table>
+</div><p class="note">這張表只看國家與品項，個別交易還要看買方是誰、拿來<span class="nb">做什麼。<span class="rj">研究者推論</span><sup><a href="#fn1">1</a></sup></span></p><div class="oqs"><details class="oq"><summary><span><b>原文</b>商務部<wbr>規則<wbr>第 84332 頁，<wbr>議題 39（A:5、<wbr>A:6 組<wbr>不需<wbr>授權）</span></summary><q>EAR authorization for 9A515.y items is not required for any of the Country Group A:5 or A:6 destinations. ECCN 9A515.y items require a license only to the E:1 and E:2 Country Groups (see supplement no. 1 to part 740 of the EAR), and to China, Russia and Venezuela.</q></details><details class="oq"><summary><span><b>原文</b>商務部<wbr>規則<wbr>第 84345 頁，<wbr>9A515 的 STA 特別<wbr>條件</span></summary><q>Paragraph (c)(2) of License Exception STA (§ 740.20(c)(2) of the EAR) may not be used for any item in 9A515.</q></details></div><h3 class="subh"><span class="ph">台灣<wbr>和其他<wbr>國家，</span><span class="ph">各在哪<wbr>一組</span></h3><div class="tbl-wrap w">
+<table class="ctbl">
+<thead><tr><th>國家</th><th>A 組</th><th>D 組</th><th>CSA 會因分組不能用嗎</th></tr></thead>
+<tbody>
+<tr><td><div><b>台灣</b></div></td><td data-l="A 組"><div><span class="chip ok"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="currentColor" r="8"></circle><path d="M4.8 8.8l2.5 2.5 4.9-5.2" fill="none" stroke="var(--paper)" stroke-width="1.8"></path></svg>A:6</span></div></td><td data-l="D 組"><div><span class="chip out"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="none" r="7.2" stroke="currentColor" stroke-width="1.6"></circle><path d="M5 8.5h7" stroke="currentColor" stroke-width="1.8"></path></svg>D:3</span></div></td><td data-l="CSA 會因​分組​不能用嗎"><div><span class="nb">不會</span></div></td></tr>
+<tr><td><div><b>新加坡</b></div></td><td data-l="A 組"><div><span class="chip ok"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="currentColor" r="8"></circle><path d="M4.8 8.8l2.5 2.5 4.9-5.2" fill="none" stroke="var(--paper)" stroke-width="1.8"></path></svg>A:6</span></div></td><td data-l="D 組"><div>無</div></td><td data-l="CSA 會因​分組​不能用嗎"><div><span class="nb">不會</span></div></td></tr>
+<tr><td><div><b>以色列</b></div></td><td data-l="A 組"><div><span class="chip ok"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="currentColor" r="8"></circle><path d="M4.8 8.8l2.5 2.5 4.9-5.2" fill="none" stroke="var(--paper)" stroke-width="1.8"></path></svg>A:6</span></div></td><td data-l="D 組"><div><span class="chip out"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="none" r="7.2" stroke="currentColor" stroke-width="1.6"></circle><path d="M5 8.5h7" stroke="currentColor" stroke-width="1.8"></path></svg>D:2</span> <span class="chip out"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="none" r="7.2" stroke="currentColor" stroke-width="1.6"></circle><path d="M5 8.5h7" stroke="currentColor" stroke-width="1.8"></path></svg>D:3</span> <span class="chip bad"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="currentColor" r="8"></circle><path d="M5.6 5.6l5.8 5.8M11.4 5.6l-5.8 5.8" stroke="var(--paper)" stroke-width="1.8"></path></svg>D:4</span></div></td><td data-l="CSA 會因​分組​不能用嗎"><div>會</div></td></tr>
+<tr><td><div><b>日本、南韓</b></div></td><td data-l="A 組"><div><span class="chip out"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="none" r="7.2" stroke="currentColor" stroke-width="1.6"></circle><path d="M5 8.5h7" stroke="currentColor" stroke-width="1.8"></path></svg>A:1</span> <span class="chip ok"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="currentColor" r="8"></circle><path d="M4.8 8.8l2.5 2.5 4.9-5.2" fill="none" stroke="var(--paper)" stroke-width="1.8"></path></svg>A:5</span></div></td><td data-l="D 組"><div>無</div></td><td data-l="CSA 會因​分組​不能用嗎"><div><span class="nb">不會</span></div></td></tr>
+<tr><td><div><b>英國</b></div></td><td data-l="A 組"><div><span class="chip out"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="none" r="7.2" stroke="currentColor" stroke-width="1.6"></circle><path d="M5 8.5h7" stroke="currentColor" stroke-width="1.8"></path></svg>A:1</span> <span class="chip ok"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="currentColor" r="8"></circle><path d="M4.8 8.8l2.5 2.5 4.9-5.2" fill="none" stroke="var(--paper)" stroke-width="1.8"></path></svg>A:5</span></div></td><td data-l="D 組"><div>無</div></td><td data-l="CSA 會因​分組​不能用嗎"><div><span class="nb">不會</span></div></td></tr>
+<tr><td><div><b>越南</b></div></td><td data-l="A 組"><div>無</div></td><td data-l="D 組"><div><span class="chip bad"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="currentColor" r="8"></circle><path d="M5.6 5.6l5.8 5.8M11.4 5.6l-5.8 5.8" stroke="var(--paper)" stroke-width="1.8"></path></svg>D:1</span> <span class="chip out"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="none" r="7.2" stroke="currentColor" stroke-width="1.6"></circle><path d="M5 8.5h7" stroke="currentColor" stroke-width="1.8"></path></svg>D:3</span></div></td><td data-l="CSA 會因​分組​不能用嗎"><div>會</div></td></tr>
+<tr><td><div><b>中國</b></div></td><td data-l="A 組"><div>無</div></td><td data-l="D 組"><div><span class="chip bad"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="currentColor" r="8"></circle><path d="M5.6 5.6l5.8 5.8M11.4 5.6l-5.8 5.8" stroke="var(--paper)" stroke-width="1.8"></path></svg>D:1</span> <span class="chip out"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="none" r="7.2" stroke="currentColor" stroke-width="1.6"></circle><path d="M5 8.5h7" stroke="currentColor" stroke-width="1.8"></path></svg>D:3</span> <span class="chip bad"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="currentColor" r="8"></circle><path d="M5.6 5.6l5.8 5.8M11.4 5.6l-5.8 5.8" stroke="var(--paper)" stroke-width="1.8"></path></svg>D:4</span> <span class="chip bad"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="currentColor" r="8"></circle><path d="M5.6 5.6l5.8 5.8M11.4 5.6l-5.8 5.8" stroke="var(--paper)" stroke-width="1.8"></path></svg>D:5</span></div></td><td data-l="CSA 會因​分組​不能用嗎"><div>會</div></td></tr>
+</tbody>
+</table>
+</div><p class="note">打勾的 A:5、A:6：七類零件免許可。打叉的 D:1、D:4、D:5：不能用 CSA。畫橫線的和這兩件事無關。分組取自 2026-⁠12-⁠17 版的官方表，只列和本文有<span class="nb">關的欄。<span class="rj">研究者整理</span><sup><a href="#fn1">1</a><a href="#fn5">5</a></sup></span></p><h3 class="subh">會碰到<wbr>哪些<wbr>產業</h3><ul class="xlst">
+<li><b>衛星零組件：</b>向美國買七類零件，2027-⁠06-⁠01 起賣方不必再為台灣申請許可證。買較敏感的品項仍要申請，只是美方窗口從國務院換成<span class="nb">商務部。<span class="rj">研究者推論</span><sup><a href="#fn1">1</a><a href="#fn5">5</a></sup></span></li>
+<li><b>太空計畫：</b>CSA 的 10 個指定計畫都是美國的計畫，BIS 說現階段不納入國際夥伴機構。台灣要用到這個例外，得是參與這些計畫的供應<span class="nb">或研究。<span class="rj">研究者推論</span><sup><a href="#fn1">1</a></sup></span></li>
+</ul></div></section><section id="s6" class=""><div class="g"><h2 class="sec"><span class="k"><i>6</i>接下來看什麼</span><span class="c"><span class="ph">先看<wbr>意見期，</span><span class="ph">再看 2027 年 6 月的<wbr>實際<wbr>申請量</span></span></h2><p class="take">目前的判斷是「多半換機關管，只有一部分真的變鬆」。下面幾件事會讓這個判<span class="nb">斷改變。</span></p><div class="nx w">
+<div class="nr"><div class="d">2026-⁠12-⁠21</div><div class="t"><b>聯邦公報正式刊登。</b>看內容是否和 12-⁠19 已能下載的版本相同（商務部 30 頁、國務院 26 頁）。如果有更正，本文的數字要<span class="nb">重新核對。<sup><a href="#fn9">9</a><a href="#fn10">10</a></sup></span></div></div>
+<div class="nr"><div class="d">2027-⁠02-⁠19</div><div class="t"><b>意見截止。</b>看 regulations.gov 上兩份規則的意見檔（編號 BIS-⁠2025-⁠0587、DOS-⁠2026-⁠1255）。如果兩部會之後依意見再發修正規則，免許可的範圍<span class="nb">就要重看。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></span></div></div>
+<div class="nr"><div class="d">2027-⁠06-⁠01</div><div class="t"><b>兩份規則生效。</b>看 BIS 之後公布的許可申請量。如果和每年多 90 件差很多，「影響很小」這個官方估計<span class="nb">就站不住。<sup><a href="#fn1">1</a></sup></span></div></div>
+<div class="nr"><div class="d u">日期未定</div><div class="t"><b>CSA 計畫名單更新。</b>看載人登月著陸系統或國際夥伴的計畫有沒有加入。加入愈多，這個例外才愈接近「商業太空活動」的<span class="nb">字面意思。<sup><a href="#fn1">1</a></sup></span></div></div>
+<div class="nr"><div class="d u">日期未定</div><div class="t"><b>國務院可能新增一項管制。</b>對象是能快速變換軌道、沿途部署多顆衛星的太空船，目前只保留位置並徵求意見。如果正式列入，對衛星部署服務<span class="nb">就是變嚴。<sup><a href="#fn2">2</a></sup></span></div></div>
+<div class="nr"><div class="d u">約 2028-⁠12</div><div class="t"><b>總統政策要求的下一次更新。</b>看兩部會有沒有再發<span class="nb">新規則。<span class="rj">研究者推算</span><sup><a href="#fn4">4</a></sup></span></div></div>
+</div><div class="miss w">
+<h3>這篇<wbr/>沒涵蓋的</h3>
+<ul>
+<li>商務部對這次規則的新聞稿：沒有找到。</li>
+<li>業界與律師事務所對這兩份規則的分析：只找到規則公布前的 CSIS 評論。</li>
+<li>台灣官方與產業的反應；也沒有討論個別公司。</li>
+<li>國務院軍品清單各項的技術門檻數值：沒有逐條核對。</li>
+<li>衛星地面設備的條文。</li>
+<li>商務部怎麼數出 197 個與 160 個目的地；文件沒有附算法。</li>
+<li>A:5 組的家數：商務部註腳寫 37 個目的地，官方分組表有 38 列，其中阿聯只限核准的機構。差別是否出在這裡，文件<span class="nb">沒有說明。<sup><a href="#fn1">1</a><a href="#fn5">5</a></sup></span></li>
+<li>許可例外文書「減少 100 件」指的是哪些送件；文件沒有解釋。</li>
+</ul>
+</div><div class="related w">
+<h3>相關議題<small>這篇沒展開、值得再追的問題；之後做成解析會在這裡<span class="nb">加連結</span></small></h3>
+<ol>
+<li><span class="rq">2024 年<wbr/>那一輪<wbr/>九百多<wbr/>份<wbr/>意見，<wbr/>哪些<wbr/>被這次<wbr/>規則<wbr/>採納、<wbr/>哪些<wbr/>沒有？</span><span class="rw">看出是誰推動了 .y 零件清單與著陸腿的調整，補上這篇「為什麼只鬆一小塊」的來龍去脈。</span></li>
+<li><span class="rq">新<wbr/>列入<wbr/>商業<wbr/>管制<wbr/>清單的<wbr/>太空<wbr/>零件，<wbr/>輸往<wbr/>台灣<wbr/>各是<wbr/>哪<wbr/>一種<wbr/>管制<wbr/>欄位、<wbr/>要不要<wbr/>許可證？</span><span class="rw">把這篇對台灣的推論逐項核成一張表，確認哪些零件免證、哪些仍要申請。</span></li>
+<li><span class="rq">BIS 表格寫的<wbr/>「197」<wbr/>「160」<wbr/>個<wbr/>目的地<wbr/>是<wbr/>怎麼<wbr/>算<wbr/>出來的，<wbr/>對得上<wbr/>官方<wbr/>國別表嗎？</span><span class="rw">這兩個數字是判斷「放寬多少」的核心，目前只能照錄、無法驗算。</span></li>
+<li><span class="rq">台灣<wbr/>近年<wbr/>進口的<wbr/>太空船<wbr/>與衛星<wbr/>類<wbr/>貨品<wbr/>有<wbr/>多少、<wbr/>主要<wbr/>從哪些<wbr/>國家來？</span><span class="rw">補上這篇缺的量級，才知道受影響的貿易有多大，而不只是條文怎麼寫。</span></li>
+</ol>
+</div></div></section></main><section id="sources" class="src"><div class="g"><h2 class="sec"><span class="k"><i></i></span><span class="c">來源<wbr>與核對</span></h2><p class="trial"><b>這篇怎麼寫的：</b>本文逐字核對兩份規則與國務院說明稿的原文，品項與目的地數照官方表格抄錄。賣到台灣要不要許可證，是由官方國家分組表、國別表與條文推論，都<span class="nb">已標明。</span></p><div class="w"><svg class="dots" viewBox="0 0 884 30" role="img" aria-label="註腳 14 則：官方原文 11 則、單方說法 0 則、單一媒體 3 則" xmlns="http://www.w3.org/2000/svg"><circle class="sd sdA" cx="15" cy="15" r="12.5" data-t="第 1 則|官方原文" /><text class="sdt sdtA" x="15" y="19.6" text-anchor="middle" >1</text><circle class="sd sdA" cx="49" cy="15" r="12.5" data-t="第 2 則|官方原文" /><text class="sdt sdtA" x="49" y="19.6" text-anchor="middle" >2</text><circle class="sd sdA" cx="83" cy="15" r="12.5" data-t="第 3 則|官方原文" /><text class="sdt sdtA" x="83" y="19.6" text-anchor="middle" >3</text><circle class="sd sdA" cx="117" cy="15" r="12.5" data-t="第 4 則|官方原文" /><text class="sdt sdtA" x="117" y="19.6" text-anchor="middle" >4</text><circle class="sd sdA" cx="151" cy="15" r="12.5" data-t="第 5 則|官方原文" /><text class="sdt sdtA" x="151" y="19.6" text-anchor="middle" >5</text><circle class="sd sdA" cx="185" cy="15" r="12.5" data-t="第 6 則|官方原文" /><text class="sdt sdtA" x="185" y="19.6" text-anchor="middle" >6</text><circle class="sd sdA" cx="219" cy="15" r="12.5" data-t="第 7 則|官方原文" /><text class="sdt sdtA" x="219" y="19.6" text-anchor="middle" >7</text><circle class="sd sdA" cx="253" cy="15" r="12.5" data-t="第 8 則|官方原文" /><text class="sdt sdtA" x="253" y="19.6" text-anchor="middle" >8</text><circle class="sd sdA" cx="287" cy="15" r="12.5" data-t="第 9 則|官方原文" /><text class="sdt sdtA" x="287" y="19.6" text-anchor="middle" >9</text><circle class="sd sdA" cx="321" cy="15" r="12.5" data-t="第 10 則|官方原文" /><text class="sdt sdtA" x="321" y="19.6" text-anchor="middle" >10</text><circle class="sd sdA" cx="355" cy="15" r="12.5" data-t="第 11 則|官方原文" /><text class="sdt sdtA" x="355" y="19.6" text-anchor="middle" >11</text><circle class="sd sdC" cx="389" cy="15" r="12.5" data-t="第 12 則|單一媒體" /><text class="sdt sdtC" x="389" y="19.6" text-anchor="middle" >12</text><circle class="sd sdC" cx="423" cy="15" r="12.5" data-t="第 13 則|單一媒體" /><text class="sdt sdtC" x="423" y="19.6" text-anchor="middle" >13</text><circle class="sd sdC" cx="457" cy="15" r="12.5" data-t="第 14 則|單一媒體" /><text class="sdt sdtC" x="457" y="19.6" text-anchor="middle" >14</text></svg><ul class="lg srck"><li><i class="kA"></i>官方原文 11 則</li><li><i class="kC"></i>單一媒體 3 則</li></ul><p class="note srcn">圓點裡的數字就是註<span class="nb">腳編號。</span></p></div><div class="stats">
+<div class="stat"><b>14 則</b><span>來源，<wbr/>其中 11 則是<wbr/>官方<wbr/>原文</span></div>
+<div class="stat"><b>30＋26 頁</b><span>商務部<wbr/>與國務院<wbr/>規則的<wbr/>公報<wbr/>頁數</span></div>
+<div class="stat"><b>12-⁠17</b><span>國家<wbr/>分組表的<wbr/>資料<wbr/>日期<wbr/>（2026 年）</span></div>
+</div><div class="fn full2"><ol>
+<li id="fn1"><span class="lv lvA">A</span>美國商務部工業與安全局（BIS），Export Administration Regulations: Combined Space Reform (CSR)，臨時最終規則，91 FR 84322，刊登日 2026-⁠12-⁠21，<a href="https://www.federalregister.gov/documents/2026/12/21/2026-25903/export-administration-regulations-combined-space-reform-csr">federalregister.gov 網頁版</a>、<a href="https://www.govinfo.gov/content/pkg/FR-2026-12-21/pdf/2026-25903.pdf">govinfo.gov PDF 版</a>。</li>
+<li id="fn2"><span class="lv lvA">A</span>美國國務院，International Traffic in Arms Regulations: U.S. Munitions List Categories IV and XV，臨時最終規則，91 FR 84354，刊登日 2026-⁠12-⁠21，<a href="https://www.govinfo.gov/content/pkg/FR-2026-12-21/pdf/2026-25902.pdf">govinfo.gov PDF 版</a>。</li>
+<li id="fn3"><span class="lv lvA">A</span>美國國務院說明稿，Modernizing U.S. Space-Related Export Controls: Updates to Categories IV and XV of the U.S. Munitions List (USML)，2026-⁠12-⁠18，<a href="https://www.state.gov/releases/office-of-the-spokesman/2026/12/modernizing-u-s-space-related-export-controls-updates-to-categories-iv-and-xv-of-the-u-s-munitions-list-usml">state.gov</a>。</li>
+<li id="fn4"><span class="lv lvA">A</span>白宮，The National Space Transportation Policy（NSPM-⁠17），2026-⁠08-⁠20，<a href="https://www.whitehouse.gov/presidential-actions/2026/08/national-security-presidential-memorandum-nspm-17/">whitehouse.gov</a>。</li>
+<li id="fn5"><span class="lv lvA">A</span>美國聯邦法規電子版（eCFR），15 CFR Part 740 附表 1「國家組別」，資料更新至 2026-⁠12-⁠17，<a href="https://www.ecfr.gov/current/title-15/subtitle-B/chapter-VII/subchapter-C/part-740/appendix-Supplement%20No.%201%20to%20Part%20740">ecfr.gov</a>。各國所在欄位由本文依表格欄序整理。</li>
+<li id="fn6"><span class="lv lvA">A</span>美國聯邦法規電子版（eCFR），15 CFR Part 738 附表 1「商業管制國別表」，<a href="https://www.ecfr.gov/current/title-15/subtitle-B/chapter-VII/subchapter-C/part-738/appendix-Supplement%20No.%201%20to%20Part%20738">ecfr.gov</a>。台灣在 NS1、NS2、RS1、RS2 欄都有標記，由本文依表格欄序整理。</li>
+<li id="fn7"><span class="lv lvA">A</span>美國聯邦法規電子版（eCFR），15 CFR § 740.20（許可例外 STA），<a href="https://www.ecfr.gov/current/title-15/subtitle-B/chapter-VII/subchapter-C/part-740/section-740.20">ecfr.gov</a>。A:6 組的路徑見 (c)(2)。</li>
+<li id="fn8"><span class="lv lvA">A</span>美國聯邦法規電子版（eCFR），15 CFR § 742.6（區域穩定管制），<a href="https://www.ecfr.gov/current/title-15/subtitle-B/chapter-VII/subchapter-C/part-742/section-742.6">ecfr.gov</a>。英國、澳洲、加拿大的例外見 (a)(9)，涵蓋交會服務衛星與太空級光學；其餘三項依商務部規則表 1。</li>
+<li id="fn9"><span class="lv lvA">A</span>聯邦公報文件資料，2026-⁠25903（商務部規則，30 頁），<a href="https://www.federalregister.gov/api/v1/documents/2026-25903.json">federalregister.gov</a>。</li>
+<li id="fn10"><span class="lv lvA">A</span>聯邦公報文件資料，2026-⁠25902（國務院規則，26 頁），<a href="https://www.federalregister.gov/api/v1/documents/2026-25902.json">federalregister.gov</a>。</li>
+<li id="fn11"><span class="lv lvA">A</span>美國商務部工業與安全局新聞稿，Commerce Announces Series of Rules to Modernize Space-Related Export Controls，2024-⁠10-⁠17，<a href="https://www.bis.gov/press-release/commerce-announces-series-rules-modernize-space-related-export-controls">bis.gov</a>。這是 2024 年那一輪的新聞稿。</li>
+<li id="fn12"><span class="lv lvC">C</span>CSIS，Sean Wilson，(Still) Awaiting Launch: Space Export Control Reform，2026-⁠09-⁠02，<a href="https://www.csis.org/analysis/still-awaiting-launch-space-export-control-reform">csis.org</a>。</li>
+<li id="fn13"><span class="lv lvC">C</span>新浪財經 7x24 快訊，頁面標示 12.18 21:53，<a href="https://finance.sina.cn/7x24/2026-12-18/detail-inkeqkak0645302.d.html">finance.sina.cn</a>。</li>
+<li id="fn14"><span class="lv lvC">C</span>新浪財經 7x24 快訊，頁面標示 12.18 21:55，<a href="https://finance.sina.cn/7x24/2026-12-18/detail-inkeqkac1244833.d.html">finance.sina.cn</a>。</li>
+</ol></div><p class="foot">美國法規以《聯邦公報》與聯邦法規原文為準；實際交易要不要許可證，以美國主管機關的認定為準。這頁是資訊整理，不是投<span class="nb">資建議。</span></p></div></section>
+<div id="tip" role="status"></div>
+<script>(function(){
+  var tip=document.getElementById('tip');
+  function show(parts,x,y,cls){
+    tip.className=cls||'';tip.textContent='';
+    parts.forEach(function(p,i){var e=document.createElement(i?'span':'b');e.textContent=p;e.style.display='block';tip.appendChild(e);});
+    tip.classList.add('on');
+    var w=tip.offsetWidth,h=tip.offsetHeight,X=x+16,Y=y+18;
+    if(X+w>innerWidth-10)X=Math.max(10,x-w-14);
+    if(Y+h>innerHeight-10)Y=y-h-14;
+    tip.style.left=X+'px';tip.style.top=Y+'px';
+  }
+  function hide(){tip.classList.remove('on');}
+  function look(ev){
+    var t=ev.target.closest&&ev.target.closest('[data-t]');
+    if(t){show(t.getAttribute('data-t').split('|'),ev.clientX,ev.clientY);return;}
+    var a=ev.target.closest&&ev.target.closest('sup a');
+    if(a){var li=document.querySelector(a.getAttribute('href'));
+      if(li){show(['來源 '+a.textContent,li.textContent.replace(/\s+/g,' ').trim().replace(/^(A|B|C|單方)/,'').slice(0,150)],ev.clientX,ev.clientY,'src');return;}}
+    hide();
+  }
+  document.addEventListener('pointermove',look,{passive:true});
+  document.addEventListener('pointerdown',look,{passive:true});   /* 手機：點一下也能看 */
+  document.addEventListener('pointerleave',hide);
+  addEventListener('scroll',hide,{passive:true});
+  var cur=document.querySelector('.site nav a[aria-current]'),nv=document.querySelector('.site nav');
+  if(cur&&nv&&nv.scrollWidth>nv.clientWidth)nv.scrollLeft=cur.offsetLeft-nv.offsetLeft-nv.clientWidth+cur.offsetWidth+20;
+  if(nv){var sc=function(){nv.classList.toggle('sc',nv.scrollLeft>4);};nv.addEventListener('scroll',sc,{passive:true});sc();}
+  var links=[].slice.call(document.querySelectorAll('.toc a'));
+  if(links.length&&'IntersectionObserver' in window){
+    var seen={};
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){seen[e.target.id]=e.isIntersecting;});
+      var cur=null;links.forEach(function(l){var id=l.getAttribute('href').slice(1);if(seen[id]&&!cur)cur=l;});
+      if(cur)links.forEach(function(l){l.classList.toggle('on',l===cur);});
+    },{rootMargin:'-18% 0px -70% 0px'});
+    links.forEach(function(l){var s=document.querySelector(l.getAttribute('href'));if(s)io.observe(s);});
+  }
+})();
+</script>
 </body>
 </html>

@@ -1,829 +1,798 @@
 <!doctype html>
-<html lang="zh-Hant" data-theme="light">
+<html lang="zh-Hant" data-mode="light">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
-<meta name="robots" content="noindex, nofollow">
-<title>歐元區流動性跌破 2 兆</title>
-<style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="robots" content="noindex, nofollow"><title>歐元區流動性跌破 2 兆</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@300..900&amp;family=Noto+Sans+TC:wght@300..900&amp;family=Noto+Serif+TC:wght@400..900&amp;display=swap">
+<style>/* 新聞解析・新版樣式。顏色都在最上面的變數；每篇只要換 --hero 到 --gold 這一組，就是另一個主題色 */
 :root{
-  --bg:#f5f6f8; --card:#ffffff; --ink:#1b2230; --muted:#5a6577; --line:#dfe3ea; --soft:#eef1f5;
-  --acc:#1a5fd0; --acc-bg:#e1ecfd;
-  --tw:#c2410c; --tw-bg:#fdecdb;
-  --ok:#14804a; --ok-bg:#dcf3e6;
-  --mid:#a86b00; --mid-bg:#fbefd4;
-  --bad:#c0392b; --bad-bg:#fbe3df;
-  --b-net:#1a5fd0; --b-add:#8fb3ef; --b-oth:#7d8796;
-  --s-mfn:#7d8796; --s-old:#1a5fd0; --s-new:#c2410c;
-  --shadow:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.05);
+  --sans:"Libre Franklin","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --serif:"Noto Serif TC","Songti TC",serif;
+  --paper:#fff;--ink:#17211c;--ink2:#46524b;--ink3:#5f6b64;--rule:#d9e1db;--rule2:#ebf0ec;
+  --hero:#14392b;--hero2:#1b4837;--heroink:#f7f3e2;--heromut:#b3c7ba;--heroline:#2e5c49;
+  --acc:#1b6b48;--gold:#be7e0a;--goldtx:#8a5a00;--bright:#ffdc73;
+  --tintA:#f2f6f1;--tintB:#fbf5db;
+  --t5:#dda62b;--t10:#c0740f;--t15:#8c4409;--in5:#17211c;--in10:#fff;--in15:#fff;
+  --fed:#1e7e54;--fedsoft:#d3e6da;--over:#23694a;--under:#8dbb9f;
+  --dem:#2f62b5;--rep:#c8402f;--ctx:#b9c4bd;--bad:#b3382a;--tip:#17211c;--tipink:#fff;
+  /* 舊文章圖例用到的變數名稱，對應到新顏色 */
+  --b-net:var(--fed);--b-add:var(--under);--b-oth:var(--ctx);--s-mfn:var(--ink3);--s-old:var(--fed);--s-new:var(--gold);
+  --ok:var(--fedsoft);--mid:var(--gold);--tw:var(--gold);--soft:var(--rule2);--line:var(--rule);--card:var(--paper);--muted:var(--ink3);
 }
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
-    --acc:#86b4ff; --acc-bg:#172a4b;
-    --tw:#ffa06b; --tw-bg:#3e2815;
-    --ok:#4cc586; --ok-bg:#12341f;
-    --mid:#e8ab3c; --mid-bg:#3a2c0c;
-    --bad:#ff7b6e; --bad-bg:#3d1a16;
-    --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
-    --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
-    --shadow:none;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
-  --acc:#86b4ff; --acc-bg:#172a4b;
-  --tw:#ffa06b; --tw-bg:#3e2815;
-  --ok:#4cc586; --ok-bg:#12341f;
-  --mid:#e8ab3c; --mid-bg:#3a2c0c;
-  --bad:#ff7b6e; --bad-bg:#3d1a16;
-  --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
-  --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
-  --shadow:none;
+:root[data-mode="dark"]{
+  --paper:#0e1613;--ink:#edf2ee;--ink2:#b7c3bb;--ink3:#8b9891;--rule:#2b3832;--rule2:#1c2722;
+  --hero:#0b2a1e;--hero2:#113828;--heroink:#f7f3e2;--heromut:#a9beb1;--heroline:#275040;
+  --acc:#83d6ac;--gold:#c9921f;--goldtx:#f2ca62;--bright:#ffdc73;
+  --tintA:#131e19;--tintB:#1d1c11;
+  --t5:#7d6a2a;--t10:#c2962f;--t15:#ffd96b;--in5:#fff;--in10:#17211c;--in15:#17211c;
+  --fed:#2f9e6c;--fedsoft:#1d3b2e;--over:#3c7f5f;--under:#a7ddbe;
+  --dem:#6e9be8;--rep:#e8705e;--ctx:#56635b;--bad:#f0897b;--tip:#f4f7f5;--tipink:#101713;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;overflow-wrap:anywhere}
-.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 64px}
-h1,h2,h3,h4,p{margin:0}
-sup{font-size:.7em;line-height:0}
-sup a{color:var(--acc);text-decoration:none;padding:0 1px}
-sup a + a::before{content:",";color:var(--muted);padding-right:1px}
-.kicker{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.03em}
-h1{font-size:clamp(23px,3.3vw,33px);line-height:1.32;margin-top:4px}
-.trial{margin-top:12px;font-size:14px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
-.trial b{color:var(--ink)}
-.three{margin-top:16px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
-.three h2{font-size:17px}
-.three ol{margin:8px 0 0;padding-left:1.4em;display:grid;gap:8px;font-size:16px}
-.legend{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:14px;align-items:center;font-size:13px;color:var(--muted)}
-.lv{display:inline-flex;align-items:center;font-size:12px;font-weight:700;border-radius:6px;padding:0 7px;line-height:1.7;white-space:nowrap}
-.lvA{color:var(--ok);background:var(--ok-bg)}
-.lvB{color:var(--acc);background:var(--acc-bg)}
-.lvC{color:var(--mid);background:var(--mid-bg)}
-.lvU{color:var(--tw);background:var(--tw-bg)}
-.rj{background:var(--mid-bg);border-radius:4px;padding:0 4px;font-size:.92em;white-space:nowrap}
-.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.toc a{font-size:13.5px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:3px 11px}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:40px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.9 var(--sans);text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure,blockquote{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:inherit}
+b{font-weight:700}
+.ph{display:inline-block;text-wrap:balance}
+.h1a,.h1b,h2.sec .c,.ft,h3.subh,.vr .h,.rq,.gc h3,.fc h3,.chain li>b,.cc .who,.issue,.rr .nm,.rr .v small,.sr .nm,.pr .pn,.urow .nm,.rowlab,.ms .lab,.ms .ruler span{word-break:keep-all;overflow-wrap:anywhere}
+.vr .h small,.issue small{word-break:normal}.cc .who .ph{display:inline}.h1a,.issue,.rq,.vr .h,.rr .nm,.sr .nm,.pr .pn,.urow .nm,.rowlab,.ms .lab{text-wrap:balance}
+p,dd,li,.o,.why,.t,td>div{text-wrap:pretty}
+.h1a.long{font-size:clamp(32px,3.75vw,50px);line-height:1.32}
+.h1a.xlong{font-size:clamp(29px,3vw,40px);line-height:1.42}
+.site nav.sc{-webkit-mask-image:linear-gradient(90deg,transparent,#000 26px);mask-image:linear-gradient(90deg,transparent,#000 26px)}
+i{font-style:normal}
+svg{display:block;width:100%;height:auto}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
 
-section{margin-top:42px}
-h2.sec{font-size:clamp(20px,2.4vw,24px);line-height:1.35}
-.take{margin-top:8px;font-size:16px;max-width:54em}
-.note{margin-top:10px;font-size:13.5px;color:var(--muted)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+/* ---------- 封面 ---------- */
+.hero{position:relative;background:var(--hero);color:var(--heroink);overflow:hidden}
+.hero-bg{position:absolute;inset:0;pointer-events:none}
+.hero-bg svg{position:absolute;width:100%;height:100%}
+.hero-bg path{fill:none;stroke:var(--hero2);stroke-width:1.5}
+.site{position:relative;max-width:1248px;margin:0 auto;padding:22px 24px;display:flex;align-items:baseline;gap:40px;font-size:15px}
+.site .brand{font-weight:800;font-size:17px;text-decoration:none;letter-spacing:.01em;white-space:nowrap}
+.site nav{display:flex;flex-wrap:wrap;gap:4px 22px}
+.site nav a{text-decoration:none;color:var(--heromut);white-space:nowrap;border-bottom:2px solid transparent;padding-bottom:3px}
+.site nav a:hover{color:var(--heroink)}
+.site nav a[aria-current]{color:var(--heroink);border-bottom-color:var(--bright)}
+.hero-in{position:relative;max-width:1248px;margin:0 auto;padding:52px 24px 64px;display:grid;grid-template-columns:minmax(0,1fr) 622px;gap:56px;align-items:center}
+.kick{font-size:15px;color:var(--heromut)}
+.hero h1{font-family:var(--serif);margin-top:20px}
+.h1a{display:block;font-weight:900;font-size:clamp(38px,4.7vw,64px);line-height:1.24;letter-spacing:.01em}
+.h1b{display:block;font-weight:600;font-size:clamp(20px,1.95vw,26px);line-height:1.62;margin-top:26px;color:var(--heroink)}
+.asof{margin-top:30px;font-size:14px;color:var(--heromut)}
+.hero-v .cap{font-size:15px;color:var(--heromut);margin-top:18px;line-height:1.7}
+.m0{fill:none;stroke:#5f8a75;stroke-width:1.5}.m5{fill:#8a7a35}.m10{fill:#cfa23a}.m15{fill:#ffdc73}
+.mt{font:500 12.5px/1 var(--sans);pointer-events:none}.mts{font:700 11.5px/1 var(--sans)}
+.mt0{fill:#b3c7ba}.mt5{fill:#fff}.mt10,.mt15{fill:#1a2a1f}
+.map rect:hover{stroke:#fff;stroke-width:2}
+.mlg{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:10px 18px;margin-top:22px}
+.mlg li{display:grid;grid-template-columns:14px auto;column-gap:9px;align-items:baseline}
+.mlg i{width:14px;height:14px;border-radius:2px;transform:translateY(1px)}
+.mlg i.m0{background:none;border:1.5px solid #5f8a75}.mlg i.m5{background:#8a7a35}.mlg i.m10{background:#cfa23a}.mlg i.m15{background:#ffdc73}
+.mlg b{font-size:20px;line-height:1.3}.mlg span{grid-column:2;font-size:14px;color:var(--heromut);line-height:1.5}
+.map-n{display:none}
 
 /* 進度 */
-.ladder{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-.ladder li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 10px 12px;font-size:13px;line-height:1.5}
-.ladder li b{display:block;font-size:14.5px;line-height:1.35;margin-bottom:3px}
-.ladder li span{color:var(--muted)}
-.ladder li.done{border-top:5px solid var(--ok)}
-.ladder li.now{border:2px solid var(--tw);border-top-width:5px;background:var(--tw-bg)}
-.ladder li.now::before{content:"現在在這";position:absolute;top:-13px;left:8px;background:var(--tw);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:0 8px;line-height:1.8}
-.ladder li.next{border-top:5px dashed var(--line)}
+.prog-w{position:relative;border-top:1px solid var(--heroline)}
+.prog{max-width:1248px;margin:0 auto;padding:26px 24px 30px;display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
+.prog li{position:relative;padding-top:26px;font-size:14px;line-height:1.5;color:var(--heromut);font-variant-numeric:tabular-nums}
+.prog li b{display:block;font-size:17px;font-weight:700;color:var(--heroink);line-height:1.5}
+.prog li::before{content:"";position:absolute;left:0;top:5px;width:11px;height:11px;border-radius:50%;background:var(--heroink);z-index:1}
+.prog li::after{content:"";position:absolute;left:11px;right:0;top:10px;height:1px;background:var(--heroink)}
+.prog li.now::before{background:var(--bright);width:19px;height:19px;top:1px;box-shadow:0 0 0 5px rgba(255,220,115,.22)}
+.prog li.now b,.prog li.now{color:var(--bright)}
+.prog li.now::after,.prog li.next::after{left:19px;background:none;border-top:1px dashed var(--heromut);height:0}
+.prog li.next::before{background:var(--hero);border:1.5px solid var(--heromut)}
+.prog li.next::after{left:11px}
+.prog li:last-child::after{display:none}
+.prog li.next b{color:var(--heromut)}
 
-/* 稅率比較 */
-.rates{margin-top:16px;padding:14px 16px}
-.rr{display:grid;grid-template-columns:92px minmax(0,1fr) 128px;gap:10px;align-items:center;padding:4px 0}
-.rr .nm{font-size:14.5px;font-weight:700;text-align:right}
-.rr.tw .nm{color:var(--tw)}
-.rr .tr{position:relative;height:24px;background:var(--soft);border-radius:6px;overflow:hidden}
-.rr .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
-.rr .tr i.net{background:var(--b-net)}
-.rr .tr i.add{background:var(--b-add)}
-.rr .tr i.oth{background:var(--b-oth)}
-.rr.tw .tr{outline:2px solid var(--tw);outline-offset:1px}
-.rr .v{font-size:14px;line-height:1.35}
-.rr .v b{font-size:15.5px}
-.rr .v small{display:block;color:var(--muted);font-size:12px}
-.rkey{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13.5px}
-.rkey span{display:inline-flex;align-items:center;gap:6px}
-.rkey i{width:14px;height:12px;border-radius:3px;display:inline-block}
+/* ---------- 版面格線 ---------- */
+.g{max-width:1248px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:[rail] 188px 60px [text] minmax(0,664px) 40px [side] minmax(0,248px) [end]}
+.g>*{grid-column:text;min-width:0}
+.g>.w{grid-column:text/end}
+.g>.full{grid-column:rail/end}
+.g>.lab{grid-column:rail}
 
-/* 不疊加的算法 */
-.stk{margin-top:16px;padding:14px 16px;display:grid;gap:10px}
-.sr{display:grid;grid-template-columns:150px minmax(0,1fr) 58px;gap:10px;align-items:center}
-.sr .nm{font-size:14px;line-height:1.4;font-weight:700}
-.sr .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
-.sr .bar{display:flex;height:30px;border-radius:6px;overflow:hidden;background:var(--soft)}
-.sr .bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;min-width:0}
-.sr .bar .mfn{background:var(--s-mfn)}
-.sr .bar .old{background:var(--s-old)}
-.sr .bar .new{background:var(--s-new)}
-.sr .tot{font-size:18px;font-weight:800;text-align:right}
+/* 三個數字 */
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:64px 0 60px}
+.keys>div{padding:0 32px;border-left:1px solid var(--rule)}
+.keys>div:first-child{padding-left:0;border:0}
+.keys b{display:block;font-weight:700;font-size:clamp(34px,4vw,54px);line-height:1.1;letter-spacing:-.02em;white-space:nowrap}
+.keys b small{font-size:.42em;font-weight:700;letter-spacing:0;margin-left:.3em}
+.keys>div>span{display:block;margin-top:14px;font-size:16px;line-height:1.7;color:var(--ink2)}
 
-/* 時間線 */
-.tl{list-style:none;margin:16px 0 0;padding:0;position:relative}
-.tl::before{content:"";position:absolute;left:131px;top:6px;bottom:6px;width:2px;background:var(--line)}
-.tl li{position:relative;display:grid;grid-template-columns:118px minmax(0,1fr);gap:28px;padding:6px 0}
-.tl li::before{content:"";position:absolute;left:126px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--muted)}
-.tl li.us::before{border-color:var(--acc);background:var(--acc)}
-.tl li.tw::before{border-color:var(--tw);background:var(--tw)}
-.tl li.fut::before{border-style:dashed;background:var(--card)}
-.tl li.big::before{width:16px;height:16px;left:124px;top:12px;border-color:var(--tw);background:var(--tw);box-shadow:0 0 0 4px var(--tw-bg)}
-.tl .d{font-size:14px;font-weight:700;text-align:right;line-height:1.5;padding-top:4px}
-.tl .d small{display:block;font-weight:400;color:var(--muted);font-size:12px}
-.tl .e{font-size:15px;line-height:1.6;padding-top:3px}
-.tl .e .lv{margin-left:6px;vertical-align:1px}
+.kn{font-size:14.5px;line-height:1.75;color:var(--ink3);margin-top:-30px;padding-bottom:56px;max-width:820px}
+/* 先看結論 */
+.concl{border-top:1px solid var(--ink);padding-top:28px}
+.concl h2{font-family:var(--serif);font-weight:900;font-size:30px;line-height:1.3}
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:34px 56px}
+.qa h3{font-size:15px;font-weight:700;color:var(--acc);line-height:1.6}
+.qa p{font-size:18px;line-height:1.85;margin-top:4px}
+.qa .big{font-size:18px}
+.know{margin-top:44px;border-top:1px solid var(--rule)}.clb>.know:first-child{margin-top:6px}
+.know>div{display:grid;grid-template-columns:168px minmax(0,1fr);gap:24px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.know dt{font-weight:700;font-size:16px;line-height:1.85}
+.know dd{font-size:16.5px;line-height:1.85;color:var(--ink2)}
+.jump{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:36px}
+.jump a{font-weight:700;font-size:16px;text-decoration:none;border-bottom:2px solid var(--gold);padding-bottom:2px}
+.jump a:hover{color:var(--acc)}
+.pop{margin-top:34px;font-size:15px}
+.pop summary{cursor:pointer;color:var(--ink2);font-weight:600}
 
-/* 豁免三欄 */
-.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
-.gc{padding:14px 16px;border-top:5px solid var(--c)}
-.gc h3{font-size:16px;color:var(--c);line-height:1.4}
-.gc p.sub{font-size:13px;color:var(--muted);margin-top:2px}
-.gc ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px}
-.gc li{font-size:14px;line-height:1.55;padding-left:12px;border-left:3px solid var(--line)}
-.gc li small{color:var(--muted)}
-.gok{--c:var(--ok)} .g232{--c:var(--acc)} .gno{--c:var(--bad)}
-.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
-.cnt div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
-.cnt b{display:block;font-size:22px;line-height:1.2}
-.cnt span{font-size:13px;color:var(--muted)}
+/* 左側目錄 */
+main{position:relative}
+.rail{position:absolute;top:0;bottom:0;left:0;right:0;max-width:1248px;margin:0 auto;padding:0 24px;pointer-events:none;z-index:2}
+.toc{position:sticky;top:56px;width:176px;padding:116px 0 80px;pointer-events:auto}
+.toc a{display:grid;grid-template-columns:20px 1fr;text-decoration:none;font-size:15px;line-height:1.55;color:var(--ink3);padding:7px 0}
+.toc a i{font-weight:700;font-variant-numeric:tabular-nums}
+.toc a:hover{color:var(--ink)}
+.toc a.on{color:var(--ink);font-weight:700}
+.toc a.on i{color:var(--gold)}
 
-/* 標題對原文 */
-.vs{display:grid;gap:10px;margin-top:16px}
-.vr{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
-.vr .h{background:var(--soft);padding:12px 14px;font-size:15px;font-weight:700;line-height:1.5}
-.vr .h small{display:block;font-size:12px;color:var(--muted);font-weight:400}
-.vr .o{padding:12px 16px;font-size:14.5px;line-height:1.65}
-.vr .o small{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
-.vr .o q{font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;color:var(--muted);quotes:"“" "”"}
+/* ---------- 章節 ---------- */
+section{padding:112px 0 116px}
+section.tA{background:var(--tintA)}
+section.tB{background:var(--tintB)}
+h2.sec{font-weight:400}
+h2.sec .k{display:flex;align-items:baseline;gap:10px;font:700 16px/1.6 var(--sans);color:var(--acc)}
+h2.sec .k i{font:900 26px/1 var(--serif);color:var(--gold)}
+h2.sec .c{display:block;font-family:var(--serif);font-weight:700;font-size:clamp(26px,2.75vw,37px);line-height:1.46;margin-top:14px;text-wrap:balance}
+.take{font-size:20px;line-height:1.9;margin-top:28px}
+.g>p:not([class]){margin-top:28px}
+.note{font-size:15.5px;line-height:1.85;color:var(--ink2);margin-top:18px}
+h3.subh{font-size:23px;line-height:1.5;font-weight:700;margin-top:76px;text-wrap:balance}
+sup{font-size:11.5px;line-height:0;margin-left:2px;font-weight:600;vertical-align:baseline;position:relative;top:-.55em}
+sup a{color:var(--acc);text-decoration:none;padding:2px 1.5px}
+sup a+a::before{content:"·";padding-right:3px;color:var(--ink3)}
+sup a:hover{background:var(--acc);color:var(--paper);border-radius:3px}
+.rj{font-size:.8em;color:var(--goldtx);border-bottom:1px dashed var(--gold);white-space:nowrap;padding-bottom:1px}
+q{quotes:none}
+p q,.o q{font-family:Georgia,var(--serif);font-size:.97em;color:var(--ink);background:linear-gradient(transparent 62%,color-mix(in srgb,var(--gold) 26%,transparent) 0)}
 
-/* 官方說法 */
-.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
-.cc{padding:12px 16px}
-.cc .top{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
-.cc p{font-size:14.5px;line-height:1.65}
-.cc p.chk{font-size:13px;color:var(--muted);margin-top:6px}
+/* ---------- 圖 ---------- */
+.fig{margin-top:80px;border-top:2px solid var(--ink);padding-top:18px}
+.fig.first{margin-top:56px}
+.ft{font-size:24px;line-height:1.48;font-weight:700;text-wrap:balance}
+.fs{font-size:16px;line-height:1.75;color:var(--ink2);margin-top:6px;max-width:664px}
+.plot{margin-top:26px}
+.plot-n{display:none;max-width:460px}
+.plot2{margin-top:24px}.fig>.plot2:first-child{margin-top:8px}.lvc>div{white-space:nowrap}
+.ff{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:baseline;justify-content:space-between;margin-top:18px;padding-top:12px;border-top:1px solid var(--rule);font-size:14.5px;line-height:1.8;color:var(--ink2)}
+.ff .fnote{flex:1 1 440px;max-width:690px}
+.ff .fnote p+p{margin-top:8px}
+.dt{flex:0 0 auto}
+.dt[open]{flex:1 1 100%}
+.dt summary{cursor:pointer;font-weight:700;color:var(--ink);list-style:none;white-space:nowrap;border-bottom:2px solid var(--rule);display:inline-block;line-height:1.6}
+.dt summary::-webkit-details-marker{display:none}
+.dt summary:hover{border-color:var(--gold)}
+.dt-w{max-height:340px;overflow:auto;margin-top:14px;border-top:1px solid var(--ink)}
+.dt table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
+.dt th,.dt td{text-align:left;padding:7px 16px 7px 0;border-bottom:1px solid var(--rule2);white-space:nowrap}
+.dt th{position:sticky;top:0;background:var(--paper);color:var(--ink3);font-weight:600}
+section.tA .dt th{background:var(--tintA)}section.tB .dt th{background:var(--tintB)}
+.lg{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:16px;font-size:14.5px;color:var(--ink2)}
+.lg li{display:flex;align-items:center;gap:8px}
+.lg i{width:13px;height:13px;border-radius:2px;flex:none}
+svg text{font-family:var(--sans);fill:var(--ink);font-variant-numeric:tabular-nums}
+.ax{font-size:14px;fill:var(--ink3)!important}.axs{font-size:12.5px;fill:var(--ink3)!important}.axv{font-size:12px;fill:var(--ink2)!important}
+.axb{font-size:14px;font-weight:700}text.axv.axb{font-size:12.5px;fill:var(--ink)!important}
+.axk{font-size:13.5px;fill:var(--ink3)!important}
+.lb{font-size:15px}.lbs{font-size:15px}.lbb{font-size:19px;font-weight:700}.lbb2{font-size:16px;font-weight:700}.lbh{font-weight:700}
+.lbg{font-size:16px;font-weight:700;fill:var(--goldtx)!important}.lbgs{font-size:13px;font-weight:700;fill:var(--goldtx)!important}
+.an{font-size:14.5px;fill:var(--ink2)!important}
+.vl{font-size:13.5px;font-weight:600}.vlm{font-size:17px;font-weight:600;fill:var(--ink2)!important}.vlb{font-size:16px;font-weight:700}
+.num20{font-size:20px;font-weight:700}.num26{font-size:27px;font-weight:700;letter-spacing:-.01em}.num32{font-size:34px;font-weight:700;letter-spacing:-.02em}.num40{font-size:44px;font-weight:700;letter-spacing:-.02em}
+.grid{stroke:var(--rule);stroke-width:1}.axis{stroke:var(--ink3);stroke-width:1}.tick{stroke:var(--rule);stroke-width:1}
+.ref{stroke:var(--gold);stroke-width:1.5;stroke-dasharray:5 4}.refs{stroke:var(--goldtx)}.lead{stroke:var(--goldtx);stroke-width:1}
+.hit{fill:transparent}.hit:hover{fill:color-mix(in srgb,var(--ink) 6%,transparent)}
+.zone{fill:var(--rule2);opacity:.55}.zdown{fill:color-mix(in srgb,var(--gold) 13%,transparent);opacity:1}
+.zbar{}
+.t0{fill:var(--paper);stroke:var(--ink3);stroke-width:1.5}.t5{fill:var(--t5)}.t10{fill:var(--t10)}.t15{fill:var(--t15)}
+.zbar.t0{fill:var(--ctx);stroke:none}
+.dot{stroke:var(--paper);stroke-width:1.5}.dot.t0{stroke:var(--ink3)}
+.dot:hover,.cell:hover{stroke:var(--ink);stroke-width:2.5}
+.in{font-size:15px;font-weight:700;pointer-events:none}.ins{font-size:12px}
+.in0{fill:var(--ink)!important}.in5{fill:var(--in5)!important}.in10{fill:var(--in10)!important}.in15{fill:var(--in15)!important}
+.tmnb{font-size:21px;font-weight:700;pointer-events:none}.tmn{font-size:14px;font-weight:600;pointer-events:none}
+.tmvb{font-size:18px;pointer-events:none}.tmv{font-size:13px;pointer-events:none}
+.ic-g{fill:var(--fed)}.ic-y{fill:var(--t5)}.ic-d{fill:var(--t15);opacity:.55}.ic-s{fill:none;stroke:var(--fed);stroke-width:2.4;stroke-linecap:round}
+.nb{white-space:nowrap}
+.brk{fill:none;stroke:var(--goldtx);stroke-width:1.5}
+.cf{fill:var(--fedsoft)}.cs{fill:var(--gold)}
+.ln{fill:none;stroke:var(--fed);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}.avg{stroke:var(--ink3);stroke-width:1.5;stroke-dasharray:2 3}
+.pt{fill:var(--fed);stroke:var(--paper);stroke-width:2}
+.over{fill:var(--over)}.under{fill:var(--under)}.us{fill:var(--gold)}.us2{fill:color-mix(in srgb,var(--gold) 45%,var(--paper))}
+.onbar{fill:var(--ink)!important}
+.fedb{fill:var(--fedsoft)}.stb{fill:var(--gold)}.gain{fill:none;stroke:var(--goldtx);stroke-width:2;stroke-dasharray:4 3}.adm{fill:var(--ctx)}
+.onst{font-size:14.5px;font-weight:700;fill:#fff!important}.onfed{font-size:14px;fill:var(--ink2)!important}.onadm{font-size:14px;fill:var(--ink)!important}
+.s-dy{fill:var(--dem)}.s-ry{fill:var(--rep)}.s-dn{fill:var(--paper);stroke:var(--dem);stroke-width:1.6}.s-rn{fill:var(--paper);stroke:var(--rep);stroke-width:1.6}
+.s-dx,.s-rx{fill:var(--ctx)}.s-iy{fill:var(--ink)}
+.tA .s-dn,.tA .s-rn{fill:var(--tintA)}
+.lbs.dem,.lbs.rep{font-weight:700}
+.k-dem{background:var(--dem)}.k-rep{background:var(--rep)}.lg i.ho{background:none;border:2px solid}.lg i.k-dem.ho{border-color:var(--dem)}.lg i.k-rep.ho{border-color:var(--rep)}.lg i.k-nv{background:var(--ctx);border-radius:50%;width:7px;height:7px}
+.lg i.k-dem,.lg i.k-rep,.seat{border-radius:50%}
+.yea{fill:var(--over)}.nay{fill:none;stroke:var(--over);stroke-width:1.4}
+.arh{fill:color-mix(in srgb,var(--fed) 14%,transparent)}.arc{fill:var(--rule2)}.tB .arc{fill:color-mix(in srgb,var(--ink) 6%,transparent)}
+.lnh{stroke:var(--fed);stroke-width:3}.lnc{stroke:var(--ctx);stroke-width:3}
+.ptc{fill:var(--ctx)}.ptc2{fill:var(--ink3)}.pth{fill:var(--fed)}.ptho{fill:var(--paper);stroke:var(--fed);stroke-width:2}.tB .ptho{fill:var(--tintB)}
+.dumb{stroke:var(--fed);stroke-width:3;opacity:.5}
+.vseg{fill:var(--fed)}.vrest{fill:color-mix(in srgb,var(--ink) 14%,transparent)}.onv{font-size:15px;font-weight:700;fill:#fff!important;pointer-events:none}.onr{font-size:15px;font-weight:600;pointer-events:none}text.onvs{font-size:12.5px}
+.mfn{fill:var(--fed)}.nw{fill:var(--gold)}.axe{fill:url(#hatch)}.onmfn{font-size:14px;font-weight:600;fill:#fff!important;pointer-events:none}.onaxe{font-size:14px;font-weight:600;pointer-events:none}
+.tB .grid,.tB .tick{stroke:color-mix(in srgb,var(--ink) 14%,transparent)}
+.k5{background:var(--t5)}.k10{background:var(--t10)}.k15{background:var(--t15)}.k-fed{background:var(--fedsoft)}.k-st{background:var(--gold)}.k-over{background:var(--over)}.k-under{background:var(--under)}.k-us{background:var(--gold)}
+.k-mfn{background:var(--fed)}.k-nw{background:var(--gold)}.k-axe{background:repeating-linear-gradient(45deg,var(--ink3) 0 1.5px,transparent 1.5px 5px);box-shadow:inset 0 0 0 1px var(--ink3)}
+.k-yea{background:var(--over)}.lg i.k-nay{border:1.5px solid var(--over)}.k-adm{background:var(--ctx)}
 
-/* 接下來 */
-.nx{display:grid;gap:8px;margin-top:16px}
-.nr{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
-.nr .d{font-weight:700;font-size:14.5px}
-.nr .d.u{color:var(--muted)}
-.nr .t{font-size:14.5px;line-height:1.6}
-.miss{margin-top:16px;background:var(--soft);border:1px dashed var(--muted);border-radius:12px;padding:12px 16px}
-.miss h3{font-size:15.5px}
-.miss ul{margin:6px 0 0;padding-left:1.2em;font-size:14.5px;display:grid;gap:4px}
+/* ---------- 各種版塊 ---------- */
+.card{background:none;border:0}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:80px}
+.gc{border-top:3px solid var(--c);padding-top:16px}
+.gok{--c:var(--fed)}.g232{--c:var(--gold)}.gno{--c:var(--ctx)}.gmid{--c:var(--gold)}
+.gc h3{font-size:22px;font-weight:700;line-height:1.5}
+.gc .sub{font-size:15px;color:var(--ink3);line-height:1.6}
+.gc ul{margin-top:14px}
+.gc li{font-size:16px;line-height:1.75;padding:12px 0;border-top:1px solid var(--rule)}
 
-/* 來源 */
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
-.stat b{display:block;font-size:clamp(19px,5vw,23px);line-height:1.25;white-space:nowrap}
-.stat span{display:block;font-size:13px;color:var(--muted)}
-.fn{margin-top:16px;padding:12px 16px}
-.fn ol{margin:0;padding-left:1.8em;display:grid;gap:7px;font-size:13.5px;line-height:1.6}
-.fn li .lv{margin-right:4px}
-.fn a{color:var(--acc);word-break:break-all}
-.foot{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.7}
+.oqs{margin-top:44px;border-top:1px solid var(--rule)}
+.oq{border-bottom:1px solid var(--rule)}
+.oq summary{display:grid;grid-template-columns:minmax(0,1fr) 20px;gap:16px;cursor:pointer;list-style:none;padding:13px 0;font-size:15.5px;line-height:1.7;color:var(--ink2)}
+.oq summary::-webkit-details-marker{display:none}
+.oq summary>span,.src .stat span{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}.oq summary b{color:var(--acc);margin-right:10px}
+.oq summary::after{content:"";width:13px;height:13px;margin-top:7px;justify-self:end;background:linear-gradient(var(--ink2),var(--ink2)) center/13px 1.5px no-repeat,linear-gradient(var(--ink2),var(--ink2)) center/1.5px 13px no-repeat}
+.oq[open] summary::after{background:linear-gradient(var(--ink2),var(--ink2)) center/13px 1.5px no-repeat}
+.oq summary:hover{color:var(--ink)}
+.oq q{display:block;font-family:Georgia,var(--serif);font-size:17px;line-height:1.75;padding:4px 36px 22px 20px;margin-left:0;border-left:2px solid var(--gold);margin-bottom:20px}
+.vr .oq,.cc .oq{border:0;margin-top:10px}.vr .oq summary,.cc .oq summary{padding:6px 0;font-size:14.5px;border-top:1px dotted var(--rule)}
 
-/* 新增：先搞懂背景與 17 項產品舉例 */
-.subh{margin-top:22px;font-size:16.5px;line-height:1.4}
-.bg-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
-.bgc{padding:14px 16px;display:grid;gap:8px;align-content:start}
-.bgc h3{font-size:16px;line-height:1.4}
-.bgc p{font-size:14.5px;line-height:1.65}
-.bgc ul{margin:0;padding-left:1.2em;display:grid;gap:5px;font-size:14px;line-height:1.55}
-.myth{margin-top:14px;background:var(--tw-bg);border:1px solid var(--tw);border-radius:12px;padding:12px 16px;font-size:14.5px;line-height:1.65}
-.myth h3{font-size:15.5px;color:var(--tw);margin-bottom:4px}
-.myth ul{margin:4px 0 0;padding-left:1.25em;display:grid;gap:5px}
+.tbl-wrap{margin-top:26px}
+.ctbl,.ptbl{width:100%;border-collapse:collapse;font-size:16px;line-height:1.75;border-top:2px solid var(--ink)}
+.ctbl th,.ptbl th{font-size:14px;font-weight:600;color:var(--ink3);text-align:left;padding:10px 28px 10px 0;border-bottom:1px solid var(--rule);white-space:nowrap}
+.ctbl td,.ptbl td{vertical-align:top;padding:15px 28px 15px 0;border-bottom:1px solid var(--rule);color:var(--ink2)}
+.ctbl td:first-child{color:var(--ink);width:25%}.ctbl.cw td:first-child{width:auto}
+.ctbl td:nth-child(2){color:var(--ink)}
 
-.tbl-wrap{margin-top:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
-.ctbl,.ptbl{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.55}
-.ctbl{min-width:540px}
-.ptbl{min-width:760px}
-.ctbl th,.ctbl td,.ptbl th,.ptbl td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-.ctbl thead th,.ptbl thead th{background:var(--soft);font-size:13px;font-weight:700;white-space:nowrap}
-.ctbl tbody tr:last-child td,.ptbl tbody tr:last-child td{border-bottom:none}
-.ptbl th.num,.ptbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.ptbl td.num b{font-size:14.5px}
-.ptbl tr.grp td{background:var(--soft);font-weight:700;font-size:13.5px;color:var(--ink);padding:7px 11px}
-.ptbl .code{display:block;font-size:12px;color:var(--muted);font-family:Consolas,"Cascadia Mono",monospace}
-.ptbl .subv{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
-.ptbl .hi{color:var(--tw)}
-.ptbl .ok{color:var(--ok)}
-.ptbl .bad{color:var(--bad)}
+.gloss-pop{margin-top:44px;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
+.gloss-pop>summary{display:flex;justify-content:space-between;align-items:baseline;cursor:pointer;list-style:none;padding:16px 0;font-weight:700;font-size:18px}
+.gloss-pop>summary small{font-weight:400;color:var(--ink3);font-size:15px;margin-left:12px}
+.gloss-pop>summary::-webkit-details-marker{display:none}
+.gloss-pop>summary::after{content:"展開";font-size:14.5px;color:var(--acc)}
+.gloss-pop[open]>summary::after{content:"收起"}
+.gloss-pop dl{display:grid;grid-template-columns:1fr 1fr;gap:26px 48px;padding:10px 0 32px}
+.gloss-pop dt{font-weight:700;font-size:16.5px}
+.gloss-pop dd{font-size:15.5px;line-height:1.8;color:var(--ink2);margin-top:2px}
 
-.chain{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.chain li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;box-shadow:var(--shadow)}
-.chain li .step{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;font-size:12.5px;font-weight:700;color:var(--muted)}
-.chain li .num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;flex-shrink:0}
-.chain li.now-step{border:2px solid var(--tw);background:var(--tw-bg)}
-.chain li.now-step .num{background:var(--tw)}
-.chain li b{display:block;font-size:15px;line-height:1.4;margin-bottom:4px}
-.chain li .src{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:12px;color:var(--muted)}
+.vs{margin-top:48px}
+.vr{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:48px;padding:26px 0;border-top:1px solid var(--rule)}
+.vr:first-child{border-top:2px solid var(--ink)}
+.vr .h{font-family:var(--serif);font-weight:700;font-size:21px;line-height:1.65}
+.vr .h small{display:block;font:400 14px/1.6 var(--sans);color:var(--ink3);margin-top:8px}
+.vr .o{font-size:16.5px;line-height:1.85;color:var(--ink2)}
+.vr .o small{display:block;font-size:14px;font-weight:700;color:var(--acc);line-height:1.6;margin-bottom:2px}
 
-.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
-.gloss div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.6}
-.gloss b{display:block;font-size:14.5px;margin-bottom:2px}
+.rul{margin-top:44px;border-top:2px solid var(--ink)}
+.rul .r{display:grid;grid-template-columns:minmax(0,5fr) 124px minmax(0,6fr);gap:28px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--rule)}
+.issue{font-weight:700;font-size:17px;line-height:1.6}
+.issue small{display:block;font-weight:400;font-size:14.5px;color:var(--ink3)}
+.why{font-size:16px;line-height:1.75;color:var(--ink2)}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:15.5px;font-weight:700;white-space:nowrap}
+.chip svg{width:17px;height:17px;flex:none}
+.ctbl .chip{gap:5px;margin-right:14px}.chip.ok,.chip.new{color:var(--acc)}.chip.mid{color:var(--goldtx)}.chip.bad{color:var(--bad)}.chip.out{color:var(--ink3)}
 
-.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
-.fc{padding:12px 14px;border-top:4px solid var(--c)}
-.fc h3{font-size:15px;color:var(--c);line-height:1.35}
-.fc p{font-size:13.5px;line-height:1.6;margin-top:5px}
-.fc .eq{margin-top:6px;background:var(--soft);border-radius:8px;padding:6px 9px;font-size:13px;font-weight:700}
-.f-now{--c:var(--s-old)} .f-prop{--c:var(--tw)} .f-alt{--c:var(--bad)}
+.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin-top:26px}
+.cc{border-top:1px solid var(--rule);padding:22px 0 26px}
+.cc .who{font-family:var(--serif);font-weight:700;font-size:20px;line-height:1.5}
+.cc .role{font-size:14.5px;color:var(--ink3);line-height:1.6}
+.cc .say{font-size:16.5px;line-height:1.8;margin-top:10px}
+.cc .chk{font-size:15px;line-height:1.75;color:var(--ink2);margin-top:12px}
+.cc .chk b{color:var(--acc);margin-right:8px}
+.cc .top{float:right;display:flex;gap:6px;margin:4px 0 0 12px}
+.lv{font-family:var(--sans);display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;line-height:1;border-radius:10px;height:20px;min-width:20px;padding:0 6px;white-space:nowrap;vertical-align:2px}
+.lvA{background:var(--fed);color:var(--onfed,#fff)}.lvB{background:none;box-shadow:inset 0 0 0 1.5px var(--fed);color:var(--acc)}
+.lvC{background:var(--rule);color:var(--ink2)}.lvU{box-shadow:inset 0 0 0 1.5px var(--gold);color:var(--goldtx)}
+.tl .lv,.ctbl .lv{margin-left:8px}.nb>.lv+.rj,.nb>.lv+.lv{margin-left:5px}
 
-.assume{margin-top:14px;background:var(--mid-bg);border:1px dashed var(--mid);border-radius:12px;padding:11px 15px;font-size:14px;line-height:1.65}
-.assume b{color:var(--ink)}
+ol.tl{margin-top:34px;position:relative}
+ol.tl::before{content:"";position:absolute;left:151px;top:14px;bottom:20px;width:1.5px;background:var(--rule)}
+ol.tl li{position:relative;display:grid;grid-template-columns:130px minmax(0,1fr);gap:44px;padding:13px 0}
+ol.tl li::before{content:"";position:absolute;left:146px;top:25px;width:11px;height:11px;border-radius:50%;background:var(--paper);border:2px solid var(--ink3);box-shadow:0 0 0 4px var(--paper)}
+ol.tl li.us::before{background:var(--fed);border-color:var(--fed)}ol.tl li.tw::before{background:var(--gold);border-color:var(--gold)}
+ol.tl .d{font-size:15.5px;font-weight:600;color:var(--ink2);line-height:1.85;font-variant-numeric:tabular-nums}
+ol.tl .d small{display:block;font-weight:400;font-size:13.5px;color:var(--ink3);line-height:1.5}
+ol.tl .e{font-size:16.5px;line-height:1.8}
+ol.tl li.big{padding:20px 0}
+ol.tl li.big::before{width:19px;height:19px;left:142px;top:34px;background:var(--gold);border-color:var(--gold)}
+ol.tl li.big .e{font-size:22px;font-family:var(--serif);line-height:1.6}
+ol.tl li.big .d{font-size:18px;color:var(--ink);font-weight:700}
+ol.tl li.fut::before{background:var(--paper);border:1.5px dashed var(--ink3)}
 
-.pchart{margin-top:16px;padding:14px 16px;display:grid;gap:14px}
-.pr{display:grid;grid-template-columns:168px minmax(0,1fr);gap:12px;align-items:center}
-.pr .pn{font-size:14px;font-weight:700;line-height:1.4}
-.pr .pn small{display:block;font-weight:400;color:var(--muted);font-size:12px}
-.pr .bars{display:grid;gap:5px}
-.pr .br{display:grid;grid-template-columns:56px minmax(0,1fr) 48px;gap:8px;align-items:center;font-size:12.5px}
-.pr .br .lb{color:var(--muted);text-align:right;white-space:nowrap}
-.pr .br .tr{height:16px;background:var(--soft);border-radius:5px;overflow:hidden;position:relative}
-.pr .br .tr i{display:block;height:100%;border-radius:5px}
-.pr .br .tr i.c-now{background:var(--s-old)}
-.pr .br .tr i.c-prop{background:var(--s-new)}
-.pr .br .tr i.c-alt{background:var(--bad)}
-.pr .br .tr i.c-zero{background:var(--ok);min-width:4px}
-.pr .br .val{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-.scroll-hint{font-size:12.5px;color:var(--muted);margin-top:12px}
+.nx{margin-top:48px;border-top:2px solid var(--ink)}
+.nr{display:grid;grid-template-columns:232px minmax(0,1fr);gap:32px;padding:24px 0;border-bottom:1px solid var(--rule)}
+.nr .d{font-family:var(--serif);font-weight:700;font-size:22px;line-height:1.5}
+.nr .d.u{color:var(--ink3)}
+.nr .t{font-size:17px;line-height:1.85;color:var(--ink2)}
+.nr .t b:first-child{color:var(--ink)}
+.nr .turn{display:block;margin-top:8px;padding-left:22px;position:relative;color:var(--ink);font-size:16px}
+.nr .turn::before{content:"";position:absolute;left:0;top:.62em;width:11px;height:11px;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold)}
+.miss{margin-top:72px}
+.miss h3{font-size:22px}
+.miss ul{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin-top:14px}
+.miss li{font-size:16px;line-height:1.75;color:var(--ink2);padding:12px 0 12px 26px;border-top:1px solid var(--rule);position:relative}
+.miss li::before{content:"";position:absolute;left:0;top:22px;width:11px;height:11px;border:1.5px solid var(--ink3);border-radius:50%}
+.related{margin-top:72px}
+.related h3{font-size:22px}
+.related h3 small{display:block;font-weight:400;font-size:15px;color:var(--ink3)}
+.related ol{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin-top:14px}
+.related li{border-top:1px solid var(--rule);padding:16px 0 18px}
+.related .rq{display:block;font-family:var(--serif);font-weight:700;font-size:18px;line-height:1.6}
+.related .rw{display:block;font-size:15px;line-height:1.7;color:var(--ink2);margin-top:4px}
 
-@media (max-width:900px){
-  .ladder{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}
-  .g3,.cnt,.bg-cards,.chain,.f3{grid-template-columns:minmax(0,1fr)}
-  .cl,.gloss{grid-template-columns:minmax(0,1fr)}
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* ---------- 來源（深色底收尾） ---------- */
+section.src{background:var(--hero);color:var(--heroink);padding:96px 0 72px;--acc:var(--bright);--ink2:var(--heromut);--ink3:var(--heromut);--rule:var(--heroline);--ink:var(--heroink);--goldtx:var(--bright)}
+.src h2.sec .k{color:var(--bright)}.src h2.sec .c{font-size:30px}
+.src .trial{font-size:17px;line-height:1.9;margin-top:20px;color:var(--heromut)}
+.src .trial b{color:var(--heroink)}
+.src .dots{margin-top:36px;max-width:884px}
+.sdA{fill:var(--heroink)}.sdC{fill:none;stroke:var(--heromut);stroke-width:1.5}.sdU{fill:var(--srcu,var(--bright))}.sdB{fill:var(--hero2);stroke:var(--heroink);stroke-width:2.5}
+.sdt{font-size:12px!important;font-weight:700;pointer-events:none}.sdtA{fill:var(--hero)!important}.sdtU{fill:var(--srcut,var(--hero))!important}.sdtC,.sdtB{fill:var(--heroink)!important}
+.srck{margin-top:22px;color:var(--heromut)}.srck i{width:14px;height:14px;border-radius:50%}.srck .kA{background:var(--heroink)}.srck .kU{background:var(--srcu,var(--bright))}.srck .kC{box-shadow:inset 0 0 0 1.5px var(--heromut)}.srck .kB{background:var(--hero2);box-shadow:inset 0 0 0 2.5px var(--heroink)}.src .srcn{font-size:14px;margin-top:6px;color:var(--heromut)}
+.src .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 40px;margin-top:30px}.g>.stats{grid-column:text/end}
+.src .stat b{font-size:26px;line-height:1.4}.src .stat span{display:block;text-wrap:balance;font-size:15px;line-height:1.7;color:var(--heromut)}
+.src .fn{margin-top:44px}
+.g>.fn{grid-column:rail/end}
+.src .fn ol{columns:3;column-gap:52px;counter-reset:n}
+.src .fn li{break-inside:avoid;counter-increment:n;position:relative;padding:12px 0 14px 34px;border-top:1px solid var(--heroline);font-size:14px;line-height:1.75;color:var(--heromut);overflow-wrap:anywhere}
+.src .fn li::before{content:counter(n);position:absolute;left:0;top:12px;font-weight:700;color:var(--heroink)}
+.src .fn li a{color:var(--heroink);text-underline-offset:3px;text-decoration-color:var(--heroline)}
+.src .fn li .lv{margin-right:8px}.src .lvA{background:var(--heroink);color:var(--hero)}.src .lvB{box-shadow:inset 0 0 0 2px var(--heroink);color:var(--heroink)}.src .lvC{background:none;box-shadow:inset 0 0 0 1.5px var(--heromut);color:var(--heroink)}.src .lvU{background:var(--srcu,var(--bright));color:var(--srcut,var(--hero));box-shadow:none}
+.src .fn li:target{background:var(--hero2)}
+.src .foot{margin-top:40px;font-size:14px;line-height:1.85;color:var(--heromut)}
+
+/* ---------- 浮動提示 ---------- */
+#tip{position:fixed;z-index:50;pointer-events:none;background:var(--tip);color:var(--tipink);border-radius:4px;padding:9px 13px;font-size:14px;line-height:1.6;max-width:330px;opacity:0;transition:opacity .12s;box-shadow:0 6px 24px rgba(0,0,0,.22)}
+#tip.on{opacity:1}
+#tip b{display:block;font-size:15.5px}
+#tip.src{font-size:13.5px}
+
+/* ---------- 舊文章的 CSS 長條圖：沿用原本的標記，只換樣子 ---------- */
+.band .rowlab{font-size:15px;line-height:1.6;color:var(--ink2)}.band .track+.rowlab{margin-top:22px}.band .rowlab+.track{margin-top:7px}
+.track{position:relative;display:flex;gap:2px;height:40px;margin-top:12px}
+/* 顏色一律跟圖例同一個變數；沒有名字的段落是「剩下的部分」，用最淺的底 */
+.seg{height:100%;background:var(--rule2);box-shadow:inset 0 0 0 1px var(--rule)}.seg[class*=" "]{box-shadow:none}.seg.no{background:var(--b-oth)}.seg.ok{background:var(--ok)}.seg.ask{background:var(--b-add)}.seg.num{background:var(--b-net)}.seg.mid,.seg.hot{background:var(--gold)}.seg.bad{background:var(--bad)}
+.ticks{position:relative;height:26px;font-size:14px;color:var(--ink3)}.ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}.ticks span:first-child{transform:none}.ticks span:last-child{transform:translateX(-100%)}
+.keyl,.rkey{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14.5px;color:var(--ink2);margin-top:14px}
+.keyl span,.rkey span{display:inline-flex;align-items:center;gap:8px}.keyl i,.rkey i{width:13px;height:13px;border-radius:2px}
+.rr{display:grid;grid-template-columns:132px minmax(0,1fr) 150px;gap:16px;align-items:center;padding:7px 0}
+.rr .nm{font-size:16px;text-align:right}.rr.tw .nm{font-weight:700}
+.rr .tr{position:relative;height:22px}.rr .tr i{position:absolute;inset:0 auto 0 0;border-radius:0 4px 4px 0;background:var(--fed)}
+.rr .tr i.oth{background:var(--b-oth)}.rr .tr i.add{background:var(--b-add)}.rr.tw .tr i{background:var(--gold)}.card:has(.rkey) .rr.tw .tr i{background:var(--b-net);outline:2px solid var(--gold);outline-offset:2px}.card:has(.rkey) .rr.tw .tr i.add{background:var(--b-add)}.card:has(.rkey) .rr.tw .tr i.oth{background:var(--b-oth)}.rr .tr .thr{position:absolute;top:-7px;bottom:-7px;width:0;border-left:1.5px dashed var(--goldtx)}
+.rr .v b{font-size:17px}.rr .v small{display:block;text-wrap:balance;font-size:13.5px;color:var(--ink3);line-height:1.4}
+.sr{display:grid;grid-template-columns:210px minmax(0,1fr) 70px;gap:18px;align-items:center;padding:8px 0}
+.sr .nm{font-size:16px;font-weight:700;line-height:1.5}.sr .nm small{display:block;font-weight:400;font-size:14px;color:var(--ink3)}
+.sr .bar{display:flex;gap:2px;height:24px}.sr .bar i{display:flex;align-items:center;padding-left:8px;font-size:14px;font-weight:700;color:#fff;white-space:nowrap;min-width:0}
+.sr .bar i:last-child{border-radius:0 4px 4px 0}.bar .mfn{background:var(--s-mfn)}.bar .old{background:var(--s-old)}.sr .bar .old{color:var(--onfed,#fff)}.bar .new{background:var(--s-new)}.sr .bar .sv-low{background:var(--rule);color:var(--ink)}.sr .bar i{overflow:hidden}
+.sr .tot{font-size:21px;font-weight:700;white-space:nowrap}
+.pr{display:grid;grid-template-columns:200px minmax(0,1fr);gap:22px;align-items:center;padding:12px 0}
+.pr .pn{font-size:18px;font-weight:700;line-height:1.5}.pr .pn.in{padding-left:18px}.pr .pn small{display:block;font-weight:400;font-size:14px;color:var(--ink3)}
+.pr .br{display:grid;grid-template-columns:70px minmax(0,1fr) 62px;gap:12px;align-items:center;padding:3px 0;font-size:14.5px}
+.pr .br .lb{font-size:14px;color:var(--ink3);text-align:right;fill:none}.pr .br .tr{height:18px}.pr .br .tr i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--ctx)}.pr .br .tr i.c-now{background:var(--s-old)}.pr .br .tr i.c-prop{background:var(--s-new)}.pr .br .tr i.c-alt{background:var(--bad)}.pr .br .tr i.c-zero{background:var(--fed);min-width:4px}.pr .br .val{font-weight:700}
+.ms .bars{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:20px;height:180px;align-items:end;border-bottom:1px solid var(--ink3)}
+.ms .bars>div{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.ms .bars b{font-size:19px}.ms .bars i{display:block;width:56px;background:var(--gold);border-radius:4px 4px 0 0}
+.ms .lab{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:20px;text-align:center;font-size:14.5px;margin-top:10px;line-height:1.5}.ms .lab small{display:block;color:var(--ink3);font-size:13.5px}
+.ms .ruler{display:flex;margin-top:14px;font-size:14px;color:var(--ink2)}.ms .ruler span{border-top:2px solid var(--rule);padding:6px 8px 0;text-align:center;text-wrap:balance}.ms .ruler .s{display:flex;justify-content:center;min-width:0;padding-left:0;padding-right:0;white-space:nowrap}.ms .ruler .wait{border-color:var(--gold);color:var(--goldtx);font-weight:700}
+
+.band .ticks .low{top:17px}.band .ticks:has(.low){height:44px}.ms .ruler .none-listed{border-color:var(--ctx);color:var(--ink3)}
+.units{display:grid;gap:20px}
+.urow{display:grid;grid-template-columns:190px minmax(0,1fr);gap:24px;align-items:start}
+.urow .nm{font-size:16px;font-weight:700;line-height:1.5}.urow .nm small{display:block;font-weight:400;font-size:14px;color:var(--ink3)}
+.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:3px;max-width:722px}
+.cells i{aspect-ratio:1;border-radius:2px;background:var(--fed)}.cells.plan i{background:var(--under)}.cells.real i{background:var(--ctx)}.cells.focus i{background:var(--gold)}
+.cells i.half{background:linear-gradient(90deg,var(--fed) 50%,var(--rule2) 50%)}.cells.plan i.half{background:linear-gradient(90deg,var(--under) 50%,var(--rule2) 50%)}.cells.real i.half{background:linear-gradient(90deg,var(--ctx) 50%,var(--rule2) 50%)}.cells.focus i.half{background:linear-gradient(90deg,var(--gold) 50%,var(--rule2) 50%)}
+
+/* 一步一步的流程、三欄說明、三個小數字、補充說明 */
+.chain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:40px}
+.chain li{position:relative;border-top:2px solid var(--fed);padding-top:16px;font-size:16px;line-height:1.75;color:var(--ink2)}
+.chain li::after{content:"";position:absolute;right:-25px;top:-6px;width:9px;height:9px;border-top:2px solid var(--fed);border-right:2px solid var(--fed);transform:rotate(45deg)}
+.chain li:last-child::after,.chain li:nth-child(3n)::after{display:none}
+.chain:has(>li:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr));gap:30px}.chain:has(>li:nth-child(4):last-child) li:nth-child(3)::after{display:block}.chain:has(>li:nth-child(4):last-child) li::after{right:-20px}
+.chain .step{display:flex;flex-direction:row-reverse;justify-content:flex-end;align-items:baseline;gap:10px;font-size:14.5px;color:var(--ink3)}
+.chain .num{font:900 28px/1 var(--serif);color:var(--fed)}
+.chain li b{display:block;font-size:18px;line-height:1.55;color:var(--ink);margin:8px 0 4px}
+.chain li.now-step{border-color:var(--gold)}.chain li.now-step .num,.chain li.now-step .step{color:var(--goldtx);font-weight:700}
+.srcs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13.5px;line-height:1.6;color:var(--ink3);margin-top:10px}.srcs sup{top:0;line-height:1}
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:48px}
+.fc{border-top:3px solid var(--c,var(--fed));padding-top:16px}.f-now{--c:var(--fed)}.g-mid{--c:var(--gold)}.g-out,.gout{--c:var(--ctx)}
+.fc h3{font-size:19px;line-height:1.6}.fc p{font-size:16px;line-height:1.8;color:var(--ink2);margin-top:10px}.fc p b{color:var(--ink)}
+.fc .eq{margin-top:16px;border-top:1px solid var(--rule);padding-top:10px;font-size:15px;font-weight:700}
+.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:32px}
+.cnt>div{border-top:1px solid var(--rule);padding-top:14px}.cnt>div>b{display:block;font-size:36px;line-height:1.2;letter-spacing:-.01em}.cnt>div>span{display:block;font-size:15px;line-height:1.7;color:var(--ink2);margin-top:6px}
+.assume{margin-top:32px;border-left:3px solid var(--gold);padding-left:22px;font-size:16px;line-height:1.85;color:var(--ink2)}.assume b{color:var(--ink)}
+.xlst,.pts{margin-top:20px;display:grid;gap:12px}.xlst li,.pts li{position:relative;padding-left:22px;font-size:16.5px;line-height:1.85;color:var(--ink2)}.xlst li::before,.pts li::before{content:"";position:absolute;left:2px;top:.82em;width:7px;height:7px;border-radius:50%;background:var(--fed)}.xlst b,.pts b{color:var(--ink)}
+.para,.txt{margin-top:24px}.tsub{display:block;font-size:14px;color:var(--ink3);line-height:1.6}
+.scroll-hint{display:none}
+.ptbl th.num,.ptbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.ptbl td:first-child{color:var(--ink);font-weight:700}
+.ptbl .code,.ptbl .subv{display:block;font-size:14px;color:var(--ink3);font-weight:400}.ptbl .hi{color:var(--goldtx)}.ptbl .grp td{font-weight:700;color:var(--ink);padding-top:26px}
+
+/* ---------- 窄螢幕 ---------- */
+@media (max-width:1180px){
+  .g{grid-template-columns:[rail text] minmax(0,1fr) [side end]}
+  .g>.w,.g>.full,.g>.lab{grid-column:text}
+  .g>p,.g>.take,.g>h2,.g>h3,.g>.oqs,.g>.gloss-pop{max-width:720px}
+  .rail{display:none}
+  .g>.fn{grid-column:text}.src .fn ol{columns:2}
+  .hero-in{grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:36px}
+  .concl .w{margin-top:20px}
 }
-@media (max-width:640px){
-  .ladder{grid-template-columns:minmax(0,1fr);row-gap:14px}
-  .ladder li.now{margin-top:6px}
-  .rr{grid-template-columns:64px minmax(0,1fr) 96px;gap:8px}
-  .rr .nm{font-size:13.5px}
-  .rr .v{font-size:13px}
-  .sr{grid-template-columns:minmax(0,1fr) 52px;row-gap:4px}
-  .sr .nm{grid-column:1 / -1}
-  .pr{grid-template-columns:minmax(0,1fr);gap:6px}
-  .pr .br{grid-template-columns:50px minmax(0,1fr) 46px;gap:6px}
-  .tl::before{left:7px}
-  .tl li{grid-template-columns:minmax(0,1fr);gap:2px;padding:6px 0 6px 28px}
-  .tl li::before{left:2px}
-  .tl li.big::before{left:0}
-  .tl .d{text-align:left}
-  .vr{grid-template-columns:minmax(0,1fr)}
-  .nr{grid-template-columns:minmax(0,1fr);gap:2px}
+@media (min-width:721px){.ctbl td.ponly{display:none}}
+@media (max-width:940px){
+  .hero-in{grid-template-columns:minmax(0,1fr);padding:28px 24px 44px}
+  .hero-v{max-width:600px}
+  .g3,.f3,.chain,.chain:has(>li:nth-child(4):last-child){grid-template-columns:1fr;gap:44px}
+  .chain li:nth-child(3n):not(:last-child)::after{display:block}.src .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .chain li::after,.chain:has(>li:nth-child(4):last-child) li::after{right:auto;left:8px;top:auto;bottom:-29px;transform:rotate(135deg)}
+  .cnt{gap:24px}
+  .cl,.gloss-pop dl,.miss ul,.related ol{grid-template-columns:1fr}
+  .src .fn ol{columns:1}
+  .g>.fn{grid-column:text}
 }
-/* ===== 共用追加樣式（301 那篇沒有、之後每篇都用）。init_template.py 會把這個檔併進 template\head.html ===== */
-
-/* 長引文自己一行 */
-.qline{display:block;margin-top:6px;font-family:Consolas,"Cascadia Mono",monospace;font-size:12.5px;line-height:1.6;color:var(--muted);quotes:"\201c" "\201d"}
-
-/* --- v2 結構：首屏四問、跳轉按鈕、收合的來源等級／名詞速查／原文 --- */
-.four{margin-top:14px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
-.four h2{font-size:17px}
-.four dl{margin:8px 0 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 12px}
-.four dt{font-size:13.5px;font-weight:800;color:var(--acc);padding-top:1px}
-.four dd{margin:0;font-size:15.5px;line-height:1.65}
-.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.jump a{flex:1 1 220px;display:block;text-decoration:none;font-size:14.5px;font-weight:700;color:var(--acc);background:var(--acc-bg);border:1px solid var(--acc);border-radius:10px;padding:9px 12px}
-.legend-pop,.gloss-pop{margin-top:12px;font-size:13.5px}
-.legend-pop summary,.gloss-pop summary{cursor:pointer;color:var(--acc);font-weight:700}
-.legend-pop>div,.legend-pop>ul,.gloss-pop>dl{margin:8px 0 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
-.legend-pop>div,.legend-pop>ul{display:grid;gap:6px;list-style:none}
-.gloss-pop dl{display:grid;gap:6px}
-.gloss-pop dt{font-weight:700}
-.gloss-pop dd{margin:0 0 4px;color:var(--muted)}
-.oq{margin:6px 0 2px;font-size:13px}
-.oq summary{cursor:pointer;color:var(--muted);font-weight:600}
-.oq q{display:block;margin-top:6px;padding:8px 12px;background:var(--soft);border-left:3px solid var(--acc);border-radius:6px;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.6;color:var(--ink);quotes:"\201c" "\201d"}
-
-/* --- v3 圖像元件（2026-12-01）。顏色語意固定：綠＝准或已確認、黃＝附條件或延後、紅＝駁回或沒准、灰＝不在權限或媒體說法、藍＝中性數字 --- */
-
-/* 1 首屏：三個大數字＋進度條 */
-.hero3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
-.hero3 div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow)}
-.hero3 b{display:block;font-size:clamp(19px,5.6vw,28px);line-height:1.2}
-.hero3 span{display:block;font-size:12.5px;color:var(--muted);line-height:1.45}
-.hero3 .ok b{color:var(--ok)} .hero3 .mid b{color:var(--mid)} .hero3 .bad b{color:var(--bad)} .hero3 .num b{color:var(--acc)}
-.steps{display:flex;gap:4px;margin:10px 0 0;padding:0;list-style:none}
-.steps li{flex:1 1 0;min-width:0;font-size:11.5px;line-height:1.35;text-align:center;padding:6px 3px;border-radius:8px;background:var(--soft);color:var(--muted)}
-.steps li b{display:block;font-size:12.5px}
-.steps li.done{background:var(--ok-bg);color:var(--ok)}
-.steps li.now{background:var(--tw);color:var(--card)}
-
-/* 2 範圍帶：把一段範圍（高度、金額、稅率區間）照比例切成幾段 */
-.band{margin-top:14px;padding:16px 16px 14px}
-.band .rowlab{font-size:13px;font-weight:700;margin:10px 0 4px}
-.band .rowlab:first-child{margin-top:0}
-.band .track{position:relative;display:flex;height:30px;border-radius:7px;overflow:hidden;background:var(--soft)}
-.band .seg{height:100%}
-.seg.ok{background:var(--ok)} .seg.mid{background:var(--mid)} .seg.bad{background:var(--bad)} .seg.ask{background:var(--b-add)} .seg.num{background:var(--b-net)}
-.seg.no{background:repeating-linear-gradient(45deg,var(--b-oth) 0 6px,transparent 6px 12px)}
-.band .ticks{position:relative;height:34px;font-size:11.5px;color:var(--muted)}
-.band .ticks span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
-.band .ticks span.low{top:17px}
-.band .ticks span:first-child{transform:none}
-.band .ticks span:last-child{transform:translateX(-100%)}
-.keyl{display:grid;gap:5px;margin-top:10px;font-size:13.5px}
-.keyl span{display:flex;gap:8px;align-items:baseline}
-.keyl i{flex:0 0 14px;height:12px;border-radius:3px;display:inline-block;transform:translateY(1px)}
-
-/* 3 單位圖：一格代表固定數量，量級差很多時用（橫條會細到看不見） */
-.units{margin-top:14px;padding:14px 16px;display:grid;gap:12px}
-.urow{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:start}
-.urow .nm{font-size:13.5px;font-weight:700;line-height:1.4}
-.urow .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
-.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:2px;max-width:560px}
-.cells i{aspect-ratio:1;border-radius:2px;background:var(--b-net)}
-.cells.plan i{background:var(--b-add)}
-.cells.real i{background:var(--b-oth)}
-.cells i.half{background:linear-gradient(90deg,var(--b-net) 50%,var(--soft) 50%)}
-.cells.plan i.half{background:linear-gradient(90deg,var(--b-add) 50%,var(--soft) 50%)}
-.cells.real i.half{background:linear-gradient(90deg,var(--b-oth) 50%,var(--soft) 50%)}
-
-/* 4 階梯圖＋時間尺：幾個期限各要做到多少、彼此隔多久 */
-.ms{margin-top:14px;padding:16px}
-.ms .bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;align-items:end;height:150px;border-bottom:2px solid var(--line)}
-.ms .bars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
-.ms .bars b{font-size:14px;margin-bottom:3px}
-.ms .bars i{display:block;background:var(--b-net);border-radius:6px 6px 0 0;min-height:4px}
-.ms .lab{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;text-align:center;font-size:12.5px;margin-top:6px}
-.ms .lab small{display:block;color:var(--muted);font-size:11.5px}
-.ruler{display:flex;margin-top:14px;font-size:11.5px;color:var(--muted);text-align:center}
-.ruler span{border-top:4px solid var(--b-add);padding-top:4px;min-width:0}
-.ruler span.wait{border-top-color:var(--mid)}
-
-/* 5 裁決列：一列一個爭點，中間的色塊是結果 */
-.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;white-space:nowrap}
-.chip.ok{background:var(--ok-bg);color:var(--ok)} .chip.mid{background:var(--mid-bg);color:var(--mid)}
-.chip.bad{background:var(--bad-bg);color:var(--bad)} .chip.out{background:var(--soft);color:var(--muted)}
-.rul{display:grid;gap:8px;margin-top:14px}
-.rul .r{display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(0,1.6fr);gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
-.rul .r .chip{justify-self:start}
-.rul .issue{font-size:14.5px;font-weight:700;line-height:1.4}
-.rul .issue small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
-.rul .why{font-size:13.5px;line-height:1.5;color:var(--muted)}
-
-/* 6 來源強度條：這篇有多少靠官方原文 */
-.srcbar{margin-top:14px;padding:14px 16px}
-.srcbar .track{display:flex;height:26px;border-radius:7px;overflow:hidden}
-.srcbar .track i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:var(--card);min-width:0;white-space:nowrap;overflow:hidden}
-.srcbar .track i.a{background:var(--ok)} .srcbar .track i.b{background:var(--acc)} .srcbar .track i.u{background:var(--tw)} .srcbar .track i.c{background:var(--mid)}
-
-@media (max-width:640px){
-  .four dl{grid-template-columns:minmax(0,1fr);gap:2px}
-  .four dd{margin-bottom:8px}
-  .hero3{grid-template-columns:minmax(0,1fr)}
-  .hero3 div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center}
-  .hero3 b{font-size:20px;line-height:1.25}
-  .steps li{font-size:10.5px}
-  .steps li b{font-size:11.5px}
-  .urow{grid-template-columns:minmax(0,1fr);gap:4px}
-  .rul .r{grid-template-columns:minmax(0,1fr);gap:4px}
+@media (max-width:720px){
+  body{font-size:17px;line-height:1.88}
+  .g,.hero-in,.site,.prog{padding-left:20px;padding-right:20px}
+  .site{gap:20px;overflow:hidden;padding-top:16px;padding-bottom:12px}
+  .site nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:18px}
+  .site nav::after{content:"";flex:0 0 12px}
+  .hero-in{padding-top:20px}
+  .h1a{font-size:38px}.h1a.xlong{font-size:30px}.h1b{font-size:19px;margin-top:18px}
+  .kn{margin-top:-8px;padding-bottom:34px}
+  .asof{margin-top:20px}
+  .map-w{display:none}.map-n{display:block}
+  .mlg{grid-template-columns:repeat(4,auto);gap:8px}.mlg li{grid-template-columns:11px auto;column-gap:6px}.mlg i{width:11px;height:11px}.mlg b{font-size:16px}.mlg span{font-size:12.5px;white-space:nowrap}
+  .prog{grid-auto-flow:row;grid-auto-columns:auto;padding-top:20px;padding-bottom:22px}
+  .prog li{padding:0 0 16px 30px;display:flex;gap:12px;align-items:baseline}
+  .prog li b{font-size:16px;min-width:5.2em}
+  .prog li::before{top:7px}.prog li.now::before{left:-4px;top:4px}
+  .prog li::after,.prog li.next::after{left:5px;right:auto;top:18px;bottom:-7px;width:1px;height:auto}
+  .prog li.now::after{left:5px;top:24px;border-top:0;border-left:1px dashed var(--heromut);height:auto}
+  .prog li:last-child{padding-bottom:0}
+  .keys{grid-template-columns:1fr;padding:36px 0 34px}
+  .keys>div{padding:20px 0;border-left:0;border-top:1px solid var(--rule)}
+  .keys>div:first-child{border-top:0;padding-top:0}
+  .keys b{font-size:40px}.keys>div>span{margin-top:8px;font-size:15.5px}
+  .qa{grid-template-columns:1fr;gap:24px}
+  .know>div{grid-template-columns:1fr;gap:2px;padding:16px 0}
+  section{padding:72px 0 76px}
+  h2.sec .c{font-size:26px}
+  .take{font-size:18px;margin-top:20px}
+  .fig{margin-top:60px}.ft{font-size:21px}.fs{font-size:15px}
+  .plot-w{display:none}.plot-n{display:block}
+  h3.subh{font-size:21px;margin-top:60px}
+  .ctbl,.ctbl tbody,.ctbl tr,.ctbl td{display:block;width:auto}
+  .ctbl thead{display:none}
+  .ctbl tr{padding:16px 0;border-bottom:1px solid var(--rule)}
+  .ctbl td,.ctbl td:first-child{border:0;padding:0;width:auto}
+  .ctbl td:first-child{font-size:17.5px;margin-bottom:8px}
+  .ctbl td[data-l]{display:grid;grid-template-columns:102px minmax(0,1fr);gap:10px;padding:5px 0}
+  .ctbl td.ponly{color:var(--ink3)}
+  .ctbl td[data-l]::before{content:attr(data-l);color:var(--ink3);font-size:14px;line-height:1.5;padding-top:.3em;white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere}
+  .vr{grid-template-columns:1fr;gap:12px;padding:22px 0}.vr .h{font-size:20px}
+  .rul .r{grid-template-columns:minmax(0,1fr) auto;gap:4px 14px}.rul .why{grid-column:1/-1}
+  .nr{grid-template-columns:1fr;gap:6px}.nr .d{font-size:20px}
+  ol.tl::before{left:5px}ol.tl li{grid-template-columns:1fr;gap:0;padding:12px 0 12px 30px}
+  ol.tl li.big{padding:16px 0 18px 30px}
+  ol.tl li::before{left:0;top:21px}ol.tl li.big::before{left:-4px;top:24px}
+  ol.tl li.big .e{font-size:20px}
+  ol.tl .d small{display:inline;margin-left:8px}
+  .oq q{padding-right:8px;font-size:16px}
+  .src .dots,.src .srcn{display:none}.src .stat span{font-size:14px}
+  .urow{grid-template-columns:1fr;gap:8px}.cnt{grid-template-columns:1fr}.tbl-wrap:has(.ptbl){overflow-x:auto}.ptbl{min-width:620px}.ptbl.fit{min-width:0;font-size:15px}.ptbl.fit th{white-space:normal;font-size:13.5px}.ptbl.fit th,.ptbl.fit td{padding-right:12px}.scroll-hint{display:block;font-size:14px;color:var(--ink3);margin-top:20px}
+  .rr{grid-template-columns:88px minmax(0,1fr) 104px;gap:10px}.rr .nm{font-size:14.5px}.rr .v b{font-size:15px}
+  .sr{grid-template-columns:minmax(0,1fr) auto;row-gap:6px;padding:10px 0}.sr .tot{grid-area:1/2;align-self:end;font-size:19px}.sr .bar{grid-area:2/1/3/-1;height:26px}.sr .bar i{padding-left:6px;font-size:13px}
+  .pr{grid-template-columns:1fr;gap:4px}
+  .ms .lab{font-size:12px;gap:4px;letter-spacing:-.01em}.ms .lab small{font-size:12px}.ms .lab:has(>:nth-child(6)){gap:2px;font-size:11.5px;letter-spacing:-.03em}.ms .bars{gap:4px}.ms .ruler{font-size:13px}.ms .ruler span{padding-left:3px;padding-right:3px}.ms .bars b{font-size:15px}.ms .bars i{width:38px}
 }
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#tip{transition:none}}
+@media print{.rail,#tip,.site nav{display:none}}
 
-/* 相關議題（2026-12-06）：文末延伸問題，像 Perplexity；related.md 由 assemble_page.py 放進第 6 節最後 */
-.related{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 4px;box-shadow:var(--shadow)}
-.related h3{font-size:15.5px;margin:0}
-.related h3 small{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:2px}
-.related ol{list-style:none;margin:8px 0 0;padding:0}
-.related li{position:relative;border-top:1px solid var(--line);padding:9px 56px 9px 0}
-.related li::after{content:"\5F85\89E3\6790";position:absolute;right:0;top:11px;font-size:11.5px;line-height:1.4;padding:1px 6px;border-radius:8px;background:var(--soft);color:var(--muted)}
-.related li.done::after{content:"\2192";background:none;font-size:16px;top:8px;font-weight:700;color:var(--tw)}
-.related .rq{display:block;font-weight:600;line-height:1.5}
-.related .rw{display:block;font-size:13px;line-height:1.5;color:var(--muted);margin-top:2px}
-.related li.done a{display:block;color:inherit;text-decoration:none}
-.related li.done .rq{color:var(--tw)}
-/* 本篇追加 */
-/* 這篇沒有新增樣式，全部用現成元件 */
-.backlink{margin:0 0 8px;font-size:14px}.backlink a{color:var(--acc);text-decoration:none}.backlink a:hover{text-decoration:underline}
-</style>
+/* 對比補正（2026-12-20）：深色版主色偏亮，上面的字用深色 */
+:root[data-mode="dark"] .lvA{color:var(--paper)}:root[data-mode="dark"] .src .lvA{color:var(--hero)}
+:root[data-mode="dark"] .sr .bar i{color:var(--paper)}:root[data-mode="dark"] .sr .bar .sv-low{color:var(--ink)}
+</style><style>:root{--hero:#f2c14b;--hero2:#e8b231;--heroink:#16235c;--heromut:#4d4a2c;--heroline:#cf9c26;--bright:#16235c;--acc:#3552bf;--fed:#3552bf;--fedsoft:#dfe3f5;--gold:#bd7f06;--goldtx:#845600;--over:#3552bf;--under:#9fabdd;--t5:#9fabdd;--t10:#3552bf;--t15:#bd7f06;--tintA:#f4f5fb;--tintB:#fdf7e6;--srcu:#8c2a00;--srcut:#fff3d2}</style>
 </head>
-<body>
-<div class="wrap">
-
-<header>
-  <p class="backlink"><a href="../../category.html?cat=news-analysis">← 新聞解析</a></p>
-  <p class="kicker">新聞解析｜資料截至 2026-12-19 18:20（台灣時間）</p>
-  <h1>歐洲央行照計畫收回資金，銀行放在央行的多餘現金跌破 2 兆歐元，四年少了近六成</h1>
-
-  <div class="hero3" role="img" aria-label="三個重點：12 月 17 日多餘流動性 1.965 兆歐元，連三天低於 2 兆；一年少 21%，約 5,210 億歐元；銀行隔夜借錢利率比存款利率低 5.7 個基點（0.057 個百分點），2023 年平均低 10.0 個基點">
-    <div class="num"><b>1.965 兆歐元</b><span>12-17，銀行放在央行的多餘現金<br>連三天低於 2 兆</span></div>
-    <div class="num"><b>−21%</b><span>和一年前同一天比<br>少約 5,210 億歐元</span></div>
-    <div class="num"><b>5.7 個基點</b><span>隔夜利率比存款利率低，即 0.057 個百分點<br>2023 年平均低 10.0 個基點</span></div>
-  </div>
-  <ol class="steps" aria-label="進度：2022 年 11 月到頂；同月起銀行提前還款；2023 到 2024 年央行停止續買債券；2026 年 12 月 15 日跌破 2 兆（現在）；12 月 23 日新利率生效；最低準備金檢討日期未定">
-    <li class="done"><b>到頂</b>2022-11</li>
-    <li class="done"><b>提前還款</b>2022-11 起</li>
-    <li class="done"><b>停止續買</b>2023～24</li>
-    <li class="now"><b>跌破 2 兆</b>12-15</li>
-    <li><b>新利率</b>12-23</li>
-    <li><b>押金檢討</b>未定</li>
-  </ol>
-
-  <div class="four">
-    <h2>先看結論</h2>
-    <p class="take"><b>影響到誰：</b>在歐洲央行體系存了 2.14 兆歐元的歐元區銀行，以及向這些銀行借錢的企業和家庭。<b>有多大：</b>其中超過法定押金的「多餘的錢」剩 1.965 兆歐元，比 2022 年 11 月的高點少 58.6%，比一年前少 21%，仍是押金的 11 倍左右。<b>借錢會不會變貴：</b>目前影響還小，隔夜利率仍比存款利率低 5.7 個基點（0.057 個百分點）。<b>什麼時候開始：</b>已經在發生，12-15 起連三天低於 2 兆；2027 年估計還有約 4,408 億歐元債券到期，現行做法是到期不再續買。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn5">5</a><a href="#fn8">8</a><a href="#fn9">9</a><a href="#fn12">12</a><a href="#fn13">13</a></sup></p>
-    <dl>
-      <dt>之前已經知道的</dt>
-      <dd>多餘的錢在 2022 年 11 月到頂，4.748 兆歐元，之後一路下降。歐洲央行（ECB）2023 年 7 月、2024 年底先後停止續買兩批債券；2024-03-13 也預告多餘的錢會逐漸減少，並在 2026 年檢討關鍵規則。<sup><a href="#fn5">5</a><a href="#fn8">8</a><a href="#fn9">9</a><a href="#fn15">15</a></sup></dd>
-      <dt>這次新增的</dt>
-      <dd>ECB 日資料 12-15、12-16、12-17 是 1.989、1.972、1.965 兆歐元。12-17 的決定只有升息，沒有新的收錢措施；記者問到最低準備金（銀行的法定押金），總裁拉加德說當天完全沒辯論。<sup><a href="#fn2">2</a><a href="#fn3">3</a><a href="#fn4">4</a></sup></dd>
-      <dt>還沒定的</dt>
-      <dd>押金要不要調高。路透引述匿名消息人士說可能從 1% 調到 2%；拉加德只說之後會回來談，沒給日期。<sup><a href="#fn4">4</a><a href="#fn34">34</a></sup></dd>
-      <dt>下一個驗證點</dt>
-      <dd>2026-12-23 新利率生效；2027-01-06 公布 12 月底的債券持有量；2027-02-04 下一次利率會議。<sup><a href="#fn3">3</a><a href="#fn8">8</a><a href="#fn24">24</a></sup></dd>
-    </dl>
-  </div>
-
-  <nav class="jump">
-    <a href="#s1">「多餘的錢」到底是什麼 ↓</a>
-    <a href="#s3-cost">借錢成本看得到多少影響 ↓</a>
-    <a href="#s6">接下來看哪幾天 ↓</a>
-  </nav>
-  <nav class="toc">
-    <a href="#s1">原文寫了什麼</a><a href="#s2">標題與原文差在哪</a><a href="#s3">規模與時間線</a><a href="#s4">各方說法</a><a href="#s5">對台灣的影響</a><a href="#s6">接下來看什麼</a><a href="#sources">來源與核對</a>
-  </nav>
-  <details class="legend-pop"><summary>ⓘ 來源等級說明</summary>
-    <ul>
-      <li><span class="lv lvA">A</span> 當事機關或公司原文</li>
-      <li><span class="lv lvB">B</span> 兩個以上獨立來源一致</li>
-      <li><span class="lv lvC">C</span> 單一媒體或分析機構</li>
-      <li><span class="lv lvU">單方說法</span> 當事人自己的主張或預測</li>
-      <li><span class="rj">研究者推算</span> 本文用官方數字算出來的</li>
-    </ul>
-  </details>
-</header>
-
-<section id="s1">
-  <h2 class="sec">銀行多餘的錢剩 1.965 兆歐元；歐洲央行當天只決定升息，沒有新的收錢措施</h2>
-  <p class="take">每家銀行在央行都有帳戶，而且必須留一筆法定押金，正式名稱是「最低準備金」，約為客戶存款等負債的 1%，不給利息。超過押金的部分，加上另外存進央行「存款機制」的錢，就是「多餘流動性」，央行照存款利率付利息。<sup><a href="#fn5">5</a><a href="#fn15">15</a><a href="#fn22">22</a></sup></p>
-  <p class="note">可以把它想成水庫：押金是規定要留的最低水位，多餘流動性是水位線以上的水。水位下降代表緩衝變薄，不代表見底；銀行也不是把這些錢閒置，它們是銀行手上最容易動用的資產。<sup><a href="#fn17">17</a></sup></p>
-
-  <div class="card band" role="img" aria-label="12 月 17 日歐元區銀行放在央行的錢共 2.14 兆歐元：法定押金 1,773 億、活期帳戶超過押金的部分 1,777 億、存款機制 1.788 兆。後兩項合計扣掉約 1 億的緊急借款，就是多餘流動性 1.965 兆">
-    <div class="rowlab">2026-12-17，銀行放在央行的錢：2.14 兆歐元</div>
-    <div class="track">
-      <div class="seg no" style="width:8.3%"></div><div class="seg ask" style="width:8.3%"></div><div class="seg num" style="width:83.4%"></div>
-    </div>
-    <div class="ticks"><span style="left:0">0</span><span class="low" style="left:8.3%">1,773 億</span><span style="left:16.6%">3,550 億</span><span style="left:100%">2.14 兆</span></div>
-    <div class="keyl">
-      <span><i style="background:var(--b-oth)"></i>法定押金 1,773 億：不算多餘的錢，不給利息</span>
-      <span><i style="background:var(--b-add)"></i>活期帳戶裡超過押金的部分 1,777 億：算多餘的錢</span>
-      <span><i style="background:var(--b-net)"></i>存款機制 1.788 兆：算多餘的錢，隔夜存放</span>
-    </div>
-  </div>
-  <p class="note">帶子長度照金額等比例。淺藍加深藍，再扣掉銀行當天向央行緊急借的約 1 億，就是多餘流動性 1.965 兆歐元。押金是這一期（11-04 到 12-22）的平均數，其他是 12-17 單日。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a></sup></p>
-
-  <details class="oq"><summary>原文：ECB 怎麼定義多餘流動性（經濟公報 2026 年第 6 期流動性專文，Excess liquidity 段）</summary><q>Excess liquidity is the sum of the reserves that banks hold in their current accounts in excess of the minimum reserve requirements and their recourse to the deposit facility net of their recourse to the marginal lending facility.</q></details>
-
-  <div class="g3">
-    <div class="card gc gok">
-      <h3>已經發生的</h3>
-      <p class="sub">ECB 日資料與 12-17 文件</p>
-      <ul>
-        <li>多餘流動性連三天低於 2 兆歐元，12-17 為 1.965 兆<sup><a href="#fn2">2</a></sup></li>
-        <li>三項政策利率各升 0.25 個百分點，存款利率從 2.50% 到 2.75%，12-23 生效<sup><a href="#fn3">3</a><a href="#fn13">13</a></sup></li>
-        <li>兩批債券（APP、PEPP）繼續減少，到期的本金不再拿去買新債券<sup><a href="#fn3">3</a></sup></li>
-        <li>來參加央行例行放款的銀行多了幾家，拉加德說增加「不是微不足道」<sup><a href="#fn4">4</a></sup></li>
-      </ul>
-    </div>
-    <div class="card gc gno">
-      <h3>這次沒有的</h3>
-      <p class="sub">12-17 決定稿與記者會</p>
-      <ul>
-        <li>沒有把 2 兆歐元訂成任何門檻；這個數字是記者提問時帶出來的<sup><a href="#fn3">3</a><a href="#fn4">4</a></sup></li>
-        <li>沒有調高最低準備金，拉加德說當天完全沒辯論<sup><a href="#fn4">4</a></sup></li>
-        <li>沒有開放非銀行金融機構向央行借錢，拉加德說沒有辯論過<sup><a href="#fn4">4</a></sup></li>
-      </ul>
-    </div>
-    <div class="card gc g232">
-      <h3>還沒定的</h3>
-      <p class="sub">官方都沒給日期</p>
-      <ul>
-        <li>最低準備金何時再談、會不會從 1% 調高<sup><a href="#fn4">4</a><a href="#fn15">15</a></sup></li>
-        <li>「操作架構」（央行怎麼供應資金、怎麼把短期利率帶到目標附近的整套規則）的盤點。ECB 2024 年說會在 2026 年檢討<sup><a href="#fn4">4</a><a href="#fn15">15</a><a href="#fn29">29</a></sup></li>
-      </ul>
-    </div>
-  </div>
-
-  <h3 class="subh">三段關鍵原文</h3>
-  <details class="oq"><summary>原文：債券為什麼一直減少（12-17 決定稿，APP and PEPP 段）</summary><q>The APP and PEPP portfolios are declining at a measured and predictable pace, as the Eurosystem no longer reinvests the principal payments from maturing securities.</q></details>
-  <details class="oq"><summary>原文：2024 年就預告會逐漸減少（2024-03-13 理事會聲明，第 1 段）</summary><q>These changes will affect how central bank liquidity will be provided as excess liquidity in the banking system, while remaining significant over the coming years, gradually declines.</q></details>
-  <details class="oq"><summary>原文：拉加德怎麼答最低準備金（12-17 記者會逐字稿，第 1 位記者的第 2 題）</summary><q>On your second question about the MRR, we did not debate that at all today. As you know, it has been debated in the past, including recently, but this was not a topic for debate, and I’m sure that this is one that we will come back to. And I think that the stocktaking of the operational framework might be an opportunity for the Governing Council to review this.</q></details>
-
-  <details class="gloss-pop"><summary>名詞速查</summary>
-    <dl>
-      <dt>多餘流動性（excess liquidity）</dt><dd>銀行放在央行、超過法定押金的錢，再扣掉向央行緊急借的隔夜錢。</dd>
-      <dt>準備金（reserves）</dt><dd>銀行放在央行的錢，包含押金和多餘的部分。</dd>
-      <dt>最低準備金（minimum reserve requirements，MRR）</dt><dd>銀行依法要留在央行的押金，現行準備率 1%，利息 0%。</dd>
-      <dt>存款機制與存款利率（deposit facility）</dt><dd>銀行把錢隔夜存在央行的管道；付給銀行的利率就是 ECB 主要用來調控的「存款利率」。</dd>
-      <dt>MRO（主要再融資操作）</dt><dd>央行每週一次的例行放款，銀行拿擔保品來借，要多少給多少。</dd>
-      <dt>LTRO 與 TLTRO</dt><dd>LTRO 是期限較長的放款，現在例行的是 3 個月期。TLTRO 是附條件的長期優惠貸款，第三輪一筆 3 年，2024 年底全部還清。</dd>
-      <dt>APP 與 PEPP</dt><dd>ECB 的兩個購債計畫：資產購買計畫（2014 年起）與疫情緊急購債計畫（2020 年起）。</dd>
-      <dt>€STR（歐元短期利率）</dt><dd>歐元區銀行無擔保借一晚的錢，實際付的平均利率。</dd>
-      <dt>附買回（repo）</dt><dd>拿債券當擔保，借短期現金。</dd>
-      <dt>基點</dt><dd>0.01 個百分點。5.7 個基點就是 0.057 個百分點。</dd>
-      <dt>維持期（maintenance period）</dt><dd>計算銀行有沒有存足押金的期間，一期約六到七週。</dd>
-      <dt>自主因素（autonomous factors）</dt><dd>央行不能直接控制、但會影響銀行資金多寡的項目，例如流通的鈔票、政府放在央行的存款。</dd>
-    </dl>
-  </details>
-</section>
-
-<section id="s2">
-  <h2 class="sec">2 兆這個數字對得上，「首次」和「重返議題」要看上下文</h2>
-  <p class="take">快訊的 2 兆歐元和 ECB 日資料一致。容易誤會的是另外兩件事：誰說了「2020 年以來首次」，以及拉加德到底有沒有談最低準備金。<sup><a href="#fn2">2</a><a href="#fn31">31</a></sup></p>
-  <div class="vs">
-    <div class="vr"><div class="h">「歐洲央行過剩流動性自 2020 年以來首次降至 2 兆歐元以下」<small>新浪財經快訊，12-16（原文為簡體，這裡轉成繁體）</small></div><div class="o"><small>對照 ECB 資料</small>低於 2 兆成立：12-15 是 1.989 兆歐元。「2020 年以來首次」是快訊的說法，ECB 的資料沒有推翻它：2020 年 5 到 7 月平均 2.364 兆，前一期平均約 1.854 兆；本文用日資料回推，2020 年 5 月以後都在 2 兆以上，早年押金用估計值，會有誤差。<span class="rj">研究者推算</span><sup><a href="#fn2">2</a><a href="#fn18">18</a><a href="#fn31">31</a></sup></div></div>
-    <div class="vr"><div class="h">「跌破 2 兆」聽起來像 ECB 的宣布<small>常見的理解</small></div><div class="o"><small>原文</small>這個數字出現在記者的提問裡，決定稿和拉加德的回答都沒有提到 2 兆。拉加德只說，停止購債之後，多餘流動性逐漸下降。<sup><a href="#fn3">3</a><a href="#fn4">4</a></sup>
-      <details class="oq"><summary>原文：記者的提問（12-17 記者會逐字稿，第 1 位記者的第 2 題）</summary><q>You discussed those last month and I’m wondering when the Governing Council is planning to come back to that discussion and when we can expect a decision, in the context also of excess liquidity having fallen below €2 trillion now, and some people saying that the window for you is closing.</q></details></div></div>
-    <div class="vr"><div class="h">「將重返最低準備金率（MRR）議題」與「完全沒有討論最低準備金要求」<small>新浪財經兩則快訊，同為 12-17 22:08（轉成繁體）</small></div><div class="o"><small>原文</small>兩則看似相反，其實出自同一段回答：今天沒辯論，之後會回來談。<br><q>we did not debate that at all today</q> … <q>this was not a topic for debate</q><sup><a href="#fn4">4</a><a href="#fn32">32</a><a href="#fn33">33</a></sup></div></div>
-    <div class="vr"><div class="h">調高最低準備金的決定「可能延到 12-17」<small>路透 11-18 引述四位匿名消息人士</small></div><div class="o"><small>對照 ECB 12-17 文件</small>12-17 的決定稿沒有最低準備金的內容，拉加德說當天沒辯論。路透當時寫的是「可能」，所以兩邊不矛盾，也沒有互相證實。<sup><a href="#fn3">3</a><a href="#fn4">4</a><a href="#fn34">34</a></sup></div></div>
-    <div class="vr"><div class="h">最低準備金「上個月討論過」<small>12-17 記者會，記者提問</small></div><div class="o"><small>對照逐字稿</small>拉加德答覆時說這個議題「過去辯論過，包括最近」，沒有講哪一天。ECB 10-29 記者會逐字稿找不到最低準備金這個詞；路透說的 11-25 會議談了什麼，這篇沒有查到官方紀錄。<sup><a href="#fn4">4</a><a href="#fn30">30</a><a href="#fn34">34</a></sup></div></div>
-  </div>
-</section>
-
-<section id="s3">
-  <h2 class="sec">四年少了 2.78 兆歐元，主因是銀行還款和央行停止續買債券</h2>
-  <p class="take">錢是三條管道收回去的：銀行還掉疫情時期的優惠貸款，以及兩批債券到期後央行不再續買。到目前為止，隔夜利率相對於存款利率只動了幾個基點。<sup><a href="#fn5">5</a><a href="#fn6">6</a><a href="#fn7">7</a><a href="#fn12">12</a></sup></p>
-
-  <h3 class="subh">從 4.748 兆降到 1.965 兆</h3>
-  <div class="card rates" role="img" aria-label="多餘流動性，單位兆歐元：2022 年 11 月高點 4.748；2023 年 2 月為止的一期平均 4.324；2024 年 1 月為止 3.529；2025 年 2 月為止 2.923；2026 年 2 月為止 2.470；2026 年 7 月為止 2.201；2026 年 12 月 17 日單日 1.965">
-    <div class="rr"><div class="nm">2022-11</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>4.748 兆</b><small>高點</small></div></div>
-    <div class="rr"><div class="nm">2023-02</div><div class="tr"><i class="add" style="width:91.1%"></i></div><div class="v"><b>4.324 兆</b><small>約三個月平均</small></div></div>
-    <div class="rr"><div class="nm">2024-01</div><div class="tr"><i class="add" style="width:74.3%"></i></div><div class="v"><b>3.529 兆</b><small>約三個月平均</small></div></div>
-    <div class="rr"><div class="nm">2025-02</div><div class="tr"><i class="add" style="width:61.6%"></i></div><div class="v"><b>2.923 兆</b><small>約三個月平均</small></div></div>
-    <div class="rr"><div class="nm">2026-02</div><div class="tr"><i class="add" style="width:52.0%"></i></div><div class="v"><b>2.470 兆</b><small>約三個月平均</small></div></div>
-    <div class="rr"><div class="nm">2026-07</div><div class="tr"><i class="add" style="width:46.4%"></i></div><div class="v"><b>2.201 兆</b><small>約三個月平均</small></div></div>
-    <div class="rr tw"><div class="nm">12-17</div><div class="tr"><i class="net" style="width:41.4%"></i></div><div class="v"><b>1.965 兆</b><small>單日</small></div></div>
-    <div class="rkey">
-      <span><i style="background:var(--b-net)"></i>高點與單日</span>
-      <span><i style="background:var(--b-add)"></i>ECB 每期檢視的平均，月份是那一期的最後一個月</span>
-    </div>
-  </div>
-  <p class="note">單位是歐元，橫條長度照金額等比例。高點、平均、單日是三種不同的算法，這張圖用來看走勢，不要拿相鄰兩條相減。<sup><a href="#fn2">2</a><a href="#fn5">5</a><a href="#fn6">6</a><a href="#fn19">19</a><a href="#fn20">20</a><a href="#fn21">21</a></sup></p>
-
-  <h3 class="subh">錢從哪裡收回來</h3>
-  <div class="card rates" role="img" aria-label="2022 年 11 月到 2026 年 12 月的變化，單位兆歐元，約數：央行供給的錢合計少 3.79；其中長期放款少 2.09、政策債券少 1.72、每週放款多 0.02；銀行體系需要的錢變少，抵銷 1.00；多餘流動性少 2.78">
-    <div class="rr"><div class="nm">央行供給合計</div><div class="tr"><i class="oth" style="width:100%"></i></div><div class="v"><b>約 −3.79 兆</b><small>下面三項相加</small></div></div>
-    <div class="rr"><div class="nm">長期放款</div><div class="tr"><i class="net" style="width:55.1%"></i></div><div class="v"><b>約 −2.09 兆</b><small>多為 TLTRO 還款</small></div></div>
-    <div class="rr"><div class="nm">政策債券</div><div class="tr"><i class="net" style="width:45.3%"></i></div><div class="v"><b>約 −1.72 兆</b><small>APP、PEPP 等</small></div></div>
-    <div class="rr"><div class="nm">每週放款</div><div class="tr"><i class="add" style="width:0.5%"></i></div><div class="v"><b>約 +0.02 兆</b><small>MRO</small></div></div>
-    <div class="rr"><div class="nm">需求變少</div><div class="tr"><i class="add" style="width:26.5%"></i></div><div class="v"><b>約 +1.00 兆</b><small>抵銷一部分</small></div></div>
-    <div class="rr tw"><div class="nm">多餘流動性</div><div class="tr"><i class="net" style="width:73.5%"></i></div><div class="v"><b>約 −2.78 兆</b><small>最後的結果</small></div></div>
-    <div class="rkey">
-      <span><i style="background:var(--b-net)"></i>減少</span>
-      <span><i style="background:var(--b-add)"></i>增加或抵銷</span>
-      <span><i style="background:var(--b-oth)"></i>供給合計</span>
-    </div>
-  </div>
-  <p class="note"><span class="rj">研究者推算</span> 全部是約數：供給面用 2022-11-18 與 2026-12-11 兩個週五的資料，多餘流動性用 2022 年 11 月高點與 2026-12-17，日期沒有完全對齊。<sup><a href="#fn2">2</a><a href="#fn5">5</a><a href="#fn7">7</a></sup></p>
-  <p class="take">央行收回約 3.79 兆歐元，多餘的錢卻只少約 2.78 兆，是因為銀行體系必須用掉的錢也變少了。ECB 的統計是，這筆需求平均從 2.247 兆（2022-11 到 2023-02）降到 1.284 兆歐元（2026-05 到 07）；其中政府放在央行的存款，平均從 4,326 億降到 960 億。<sup><a href="#fn5">5</a><a href="#fn6">6</a></sup></p>
-
-  <div class="tbl-wrap">
-    <table class="ctbl">
-      <thead><tr><th>收錢的管道</th><th>現在剩多少</th><th>各自的高點</th><th>怎麼收回</th></tr></thead>
-      <tbody>
-        <tr><td><b>長期放款</b><br>LTRO，含 TLTRO</td><td><b>292 億</b><br>2026-12-11</td><td>2.217 兆（2021-06）<br>少約 2.19 兆</td><td>2022 年 10 月底 ECB 調整條件後，銀行三個月內提前還了 8,065 億；第三輪 TLTRO 到 2024 年底全部還清<sup><a href="#fn6">6</a><a href="#fn7">7</a><a href="#fn17">17</a></sup></td></tr>
-        <tr><td><b>APP</b><br>資產購買計畫</td><td><b>1.996 兆</b><br>2026-11 月底</td><td>3.265 兆（2022-06）<br>少約 1.27 兆</td><td>2023 年 7 月起，到期本金全部不再投資<sup><a href="#fn8">8</a><a href="#fn10">10</a></sup></td></tr>
-        <tr><td><b>PEPP</b><br>疫情緊急購債</td><td><b>1.249 兆</b><br>2026-11 月底</td><td>1.696 兆（2022-03）<br>少約 4,479 億</td><td>2024 年底起，完全停止再投資<sup><a href="#fn9">9</a><a href="#fn11">11</a></sup></td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="note">單位是歐元，減少的金額是 <span class="rj">研究者推算</span>。長期放款是週五餘額；APP、PEPP 是月底的帳面金額，和上面拆解圖的週資料算法不同。</p>
-
-  <h3 class="subh">2027 年估計還有約 4,408 億歐元到期</h3>
-  <div class="card stk" role="img" aria-label="ECB 預估 2027 年債券到期金額，單位億歐元：第一季 APP 709、PEPP 309，合計 1,018；第二季 892、435，合計 1,327；第三季 686、355，合計 1,041；第四季 644、378，合計 1,022">
-    <div class="sr"><div class="nm">第一季<small>億歐元</small></div><div class="bar"><i class="old" style="width:53.5%">709</i><i class="mfn" style="width:23.3%">309</i></div><div class="tot">1,018</div></div>
-    <div class="sr"><div class="nm">第二季<small>億歐元</small></div><div class="bar"><i class="old" style="width:67.2%">892</i><i class="mfn" style="width:32.8%">435</i></div><div class="tot">1,327</div></div>
-    <div class="sr"><div class="nm">第三季<small>億歐元</small></div><div class="bar"><i class="old" style="width:51.7%">686</i><i class="mfn" style="width:26.8%">355</i></div><div class="tot">1,041</div></div>
-    <div class="sr"><div class="nm">第四季<small>億歐元</small></div><div class="bar"><i class="old" style="width:48.6%">644</i><i class="mfn" style="width:28.5%">378</i></div><div class="tot">1,022</div></div>
-    <div class="rkey">
-      <span><i style="background:var(--s-old)"></i>APP，全年約 2,932 億</span>
-      <span><i style="background:var(--s-mfn)"></i>PEPP，全年約 1,476 億</span>
-    </div>
-  </div>
-  <p class="note">ECB 到期表逐月相加成季。<span class="rj">研究者推算</span> 表格最後更新日是 2026-01-07，ECB 註明實際到期可能和預估不同。這是債券到期的金額，多餘流動性會少多少，還要看政府存款和銀行向央行借多少。<sup><a href="#fn8">8</a><a href="#fn9">9</a></sup></p>
-
-  <h3 class="subh" id="s3-cost">為什麼這會碰到借錢成本</h3>
-  <ol class="chain">
-    <li><div class="step"><span>2022 年起</span><span class="num">1</span></div><b>央行收錢，銀行的現金變少</b>多餘流動性從 4.748 兆降到 1.965 兆歐元。<div class="src"><span class="lv lvA">A</span><sup><a href="#fn2">2</a><a href="#fn5">5</a></sup></div></li>
-    <li><div class="step"><span>2025-10 問卷</span><span class="num">2</span></div><b>有些銀行先碰到自己的底線</b>占歐元區銀行總資產 26% 的銀行，準備金已接近自己想留的水位，前一年是 15%。<div class="src"><span class="lv lvA">A</span>工作人員報告，不代表 ECB 立場<sup><a href="#fn17">17</a></sup></div></li>
-    <li class="now-step"><div class="step"><span>現在</span><span class="num">3</span></div><b>隔夜利率往存款利率靠</b>銀行借一晚的市場利率（€STR）比存款利率低 5.7 個基點，2023 年平均低 10.0 個。<div class="src"><span class="lv lvA">A</span><span class="rj">研究者推算</span><sup><a href="#fn12">12</a><a href="#fn13">13</a></sup></div></li>
-    <li><div class="step"><span>2026-10 調查</span><span class="num">4</span></div><b>銀行放款變得比較挑</b>ECB 放款調查說，較低的多餘流動性和信用風險升高，讓放款標準收緊。<div class="src"><span class="lv lvA">A</span><sup><a href="#fn16">16</a></sup></div></li>
-    <li><div class="step"><span>2026-10</span><span class="num">5</span></div><b>企業和家庭的利率</b>企業放款 3.9%、房貸 3.7%，都比 8 月高 0.1 個百分點。ECB 把上升歸因於先前的升息。<div class="src"><span class="lv lvA">A</span><sup><a href="#fn4">4</a></sup></div></li>
-    <li><div class="step"><span>2024-09-18 起</span><span class="num">6</span></div><b>央行設的煞車</b>銀行缺錢時，可以用央行每週一次的例行放款（MRO）來借，要多少給多少，利率固定只比存款利率高 15 個基點。<div class="src"><span class="lv lvA">A</span><sup><a href="#fn15">15</a></sup></div></li>
-  </ol>
-
-  <div class="card rates" role="img" aria-label="隔夜利率 €STR 比 ECB 存款利率低多少個基點，平均值：2023 年 10.0；2024 年 8.9；2025 年 7.8；2026 年到 12 月 17 日 6.5；其中 2026 年 12 月 5.6">
-    <div class="rr"><div class="nm">2023 年</div><div class="tr"><i class="add" style="width:100%"></i></div><div class="v"><b>低 10.0</b><small>個基點</small></div></div>
-    <div class="rr"><div class="nm">2024 年</div><div class="tr"><i class="add" style="width:89%"></i></div><div class="v"><b>低 8.9</b><small>個基點</small></div></div>
-    <div class="rr"><div class="nm">2025 年</div><div class="tr"><i class="add" style="width:78%"></i></div><div class="v"><b>低 7.8</b><small>個基點</small></div></div>
-    <div class="rr"><div class="nm">2026 年</div><div class="tr"><i class="add" style="width:65%"></i></div><div class="v"><b>低 6.5</b><small>到 12-17</small></div></div>
-    <div class="rr tw"><div class="nm">2026-12</div><div class="tr"><i class="net" style="width:56%"></i></div><div class="v"><b>低 5.6</b><small>12-01 到 12-17</small></div></div>
-  </div>
-  <p class="note"><span class="rj">研究者推算</span> 用每日資料取平均，橫條越短，代表隔夜利率越貼近存款利率。12-17 單日是低 5.7 個基點，和 2020 年 12 月的平均相同。差距縮小是銀行借隔夜錢的條件變了一點點，不等於企業和家庭的利率因此上升。<sup><a href="#fn12">12</a><a href="#fn13">13</a></sup></p>
-
-  <h3 class="subh">目前看得到什麼、看不到什麼</h3>
-  <div class="tbl-wrap">
-    <table class="ctbl">
-      <thead><tr><th>觀察項目</th><th>最新數字</th><th>代表什麼</th></tr></thead>
-      <tbody>
-        <tr><td><b>無擔保隔夜利率</b><br>€STR</td><td>比存款利率低 5.7 個基點（12-17）</td><td>銀行還不必付高於存款利率的價格來搶錢<sup><a href="#fn12">12</a><a href="#fn13">13</a></sup></td></tr>
-        <tr><td><b>附買回利率</b><br>拿債券擔保借現金</td><td>平均比存款利率高 1.6 個基點（5-06 到 7-28），前一期高 0.7 個</td><td>已經略高於存款利率。工作人員報告根據到 3 月的資料說，主要是避險基金在借錢，不是銀行缺錢<sup><a href="#fn5">5</a><a href="#fn17">17</a></sup></td></tr>
-        <tr><td><b>放款標準</b></td><td>第三季對企業再收緊</td><td>較低的多餘流動性是原因之一；調查說主因是經濟前景的風險升高、銀行承擔風險的意願下降<sup><a href="#fn16">16</a></sup></td></tr>
-        <tr><td><b>企業與房貸利率</b></td><td>3.9%、3.7%（10 月）</td><td>ECB 說是先前升息逐步反映<sup><a href="#fn4">4</a></sup></td></tr>
-        <tr><td><b>錢變少單獨推高幾個基點</b></td><td>看不到</td><td>ECB 的公報和調查沒有把這一項拆出來<sup><a href="#fn16">16</a></sup></td></tr>
-      </tbody>
-    </table>
-  </div>
-  <details class="oq"><summary>原文：工作人員報告談準備金減少與利率（Occasional Paper 398，PDF 第 18 頁）</summary><q>This means that moving to lower levels of reserves may, all other things being equal, be accompanied by a rise in money market rates.</q></details>
-  <details class="oq"><summary>原文：銀行放款調查（經濟公報 2026 年第 7 期，第 5 節 Financing conditions and credit developments）</summary><q>The funding situation of banks deteriorated further, while lower excess liquidity and greater risks to credit quality had a tightening impact on credit standards. … The reduction in the ECB monetary policy asset portfolio has had a mildly negative impact on the liquidity positions and market financing conditions of euro area banks over the last year.</q></details>
-  <details class="oq"><summary>原文：附買回利率超過存款利率的原因（Occasional Paper 398，PDF 第 17 頁）</summary><q>The share of overnight repo trades above the DFR has increased to 40%, but this does not reflect funding pressures for banks.</q></details>
-
-  <h3 class="subh">四個利率的位置</h3>
-  <div class="tbl-wrap">
-    <table class="ctbl">
-      <thead><tr><th>利率</th><th>12-23 起</th><th>12-17 當天</th><th>白話</th></tr></thead>
-      <tbody>
-        <tr><td><b>邊際放款利率</b></td><td><b>3.15%</b></td><td>2.90% <span class="rj">研究者推算</span></td><td>銀行急著向央行借一晚的價格<sup><a href="#fn3">3</a></sup></td></tr>
-        <tr><td><b>MRO 利率</b></td><td><b>2.90%</b></td><td>2.65%</td><td>銀行向央行借一週的價格<sup><a href="#fn3">3</a><a href="#fn14">14</a></sup></td></tr>
-        <tr><td><b>存款利率</b></td><td><b>2.75%</b></td><td>2.50%</td><td>銀行把錢放央行拿到的利息<sup><a href="#fn3">3</a><a href="#fn13">13</a></sup></td></tr>
-        <tr><td><b>€STR</b></td><td>市場決定</td><td>2.443%</td><td>銀行向市場借一晚實際付的利率<sup><a href="#fn12">12</a></sup></td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <h3 class="subh">美國 2019 年 9 月的例子：準備金降到低點，隔夜利率兩天內跳升</h3>
-  <p class="take">2019-09-16 剛好碰上企業繳稅和公債交割，美國銀行體系的準備金兩個營業日少了約 1,200 億美元，降到 1.34 兆美元，是 2012 年以來最低。有公債擔保的隔夜利率 SOFR，從 9-16 的 2.43% 升到 9-17 的 5% 以上。聯準會當天就開始放款，10-11 又宣布每月約買 600 億美元國庫券。<sup><a href="#fn25">25</a></sup></p>
-  <div class="tbl-wrap">
-    <table class="ctbl">
-      <thead><tr><th>聯準會（美元）</th><th>2026-12-16 當週平均</th><th>2019-09-18 當週平均</th></tr></thead>
-      <tbody>
-        <tr><td><b>銀行準備金（全部）</b></td><td><b>2.996 兆</b></td><td>1.394 兆</td></tr>
-        <tr><td><b>持有的證券</b></td><td><b>6.475 兆</b></td><td>3.593 兆</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="note">美國的數字是「全部準備金」，ECB 的 1.965 兆是「超過押金的部分」，這張表用來看美國自己前後的變化。<sup><a href="#fn26">26</a><a href="#fn27">27</a></sup></p>
-  <p class="take">兩邊的應對方式不同。聯準會由央行主動買債把準備金補回去：2025 年 12 月起又開始「準備金管理購買」，第一次排程約 400 億美元。ECB 則讓銀行自己來借：MRO 以固定利率全額供應，需要多少借多少。<sup><a href="#fn15">15</a><a href="#fn28">28</a></sup></p>
-  <details class="oq"><summary>原文：聯準會職員短文談 2019 年 9 月的低點（FEDS Notes，2020-02-27，What Happened in the Fed Funds Market? 段）</summary><q>The large drop in reserves on September 13 and 16 to $1.34 trillion, the lowest level since 2012, affected fed funds trading in mid-September.</q></details>
-
-  <h3 class="subh">接下來 52 天的日程</h3>
-  <div class="card ms" role="img" aria-label="從 12 月 19 日起算：3 天後 12 月 22 日本期結束；4 天後 12 月 23 日新利率生效；18 天後 2027 年 1 月 6 日公布債券持有量；47 天後 2 月 4 日利率會議；52 天後 2 月 9 日下一期結束">
-    <div class="bars">
-      <div><b>3 天</b><i style="height:5.8%"></i></div>
-      <div><b>4 天</b><i style="height:7.7%"></i></div>
-      <div><b>18 天</b><i style="height:34.6%"></i></div>
-      <div><b>47 天</b><i style="height:90.4%"></i></div>
-      <div><b>52 天</b><i style="height:100%"></i></div>
-    </div>
-    <div class="lab">
-      <div>12-22<small>本期結束</small></div><div>12-23<small>新利率</small></div><div>01-06<small>債券資料</small></div><div>02-04<small>利率會議</small></div><div>02-09<small>下期結束</small></div>
-    </div>
-    <div class="ruler" aria-hidden="true">
-      <span class="wait" style="flex:4">&nbsp;</span><span style="flex:14">14 天</span><span style="flex:29">29 天</span><span style="flex:5">&nbsp;</span>
-    </div>
-  </div>
-  <p class="note">天數從 2026-12-19 起算，柱高照天數等比例。<span class="rj">研究者推算</span>「本期」指計算押金的維持期。<sup><a href="#fn1">1</a><a href="#fn3">3</a><a href="#fn8">8</a><a href="#fn23">23</a><a href="#fn24">24</a></sup></p>
-
-  <h3 class="subh">從 2012 年到現在</h3>
-  <ol class="tl">
-    <li class="us"><div class="d">2012</div><div class="e">ECB 把最低準備率從 2% 降到 1%（路透稿）。<span class="lv lvC">C</span><sup><a href="#fn34">34</a></sup></div></li>
-    <li class="us"><div class="d">2020-05～07</div><div class="e">疫情時期央行大量購債和放款，多餘流動性平均升到 2.364 兆歐元，前一期約 1.854 兆。<span class="lv lvA">A</span> <span class="rj">研究者推算</span><sup><a href="#fn18">18</a></sup></div></li>
-    <li class="us"><div class="d">2022-07-01</div><div class="e">APP 不再擴大持有；持有量在 6 月底到頂，3.265 兆歐元。<span class="lv lvA">A</span><sup><a href="#fn8">8</a><a href="#fn10">10</a></sup></div></li>
-    <li class="us"><div class="d">2022-11</div><div class="e">多餘流動性到頂，4.748 兆歐元。同月起銀行提前還 TLTRO：11 月 2,963 億、12 月 4,475 億、次年 1 月 627 億。<span class="lv lvA">A</span><sup><a href="#fn5">5</a><a href="#fn6">6</a></sup></div></li>
-    <li class="us"><div class="d">2023-07</div><div class="e">APP 到期本金全部不再投資。<span class="lv lvA">A</span><sup><a href="#fn8">8</a></sup></div></li>
-    <li class="us"><div class="d">2024-03-13</div><div class="e">ECB 公布新的操作架構：MRO 與存款利率的差從 50 縮到 15 個基點，9-18 生效；準備率維持 1%；2026 年檢討關鍵參數。<span class="lv lvA">A</span><sup><a href="#fn15">15</a></sup></div></li>
-    <li class="us"><div class="d">2024 年底</div><div class="e">PEPP 完全停止再投資；第三輪 TLTRO 全部還清。<span class="lv lvA">A</span><sup><a href="#fn9">9</a><a href="#fn17">17</a></sup></div></li>
-    <li class="us"><div class="d">2026-06-17</div><div class="e">超過押金的錢，不管放在活期帳戶或存款機制，一律照存款利率計息。<span class="lv lvA">A</span><sup><a href="#fn22">22</a></sup></div></li>
-    <li class="us"><div class="d">2026-07-01</div><div class="e">路透引述六位消息人士：ECB 考慮把準備率加倍到 2%，還沒有在理事會正式討論。<span class="lv lvC">C</span><sup><a href="#fn35">35</a></sup></div></li>
-    <li class="us"><div class="d">2026-11-18</div><div class="e">路透引述四位消息人士：11-25 會討論，決定可能延到 12-17。<span class="lv lvC">C</span><sup><a href="#fn34">34</a></sup></div></li>
-    <li class="big"><div class="d">2026-12-15</div><div class="e"><b>多餘流動性 1.989 兆歐元，跌破 2 兆</b>，前一天還有 2.007 兆。<span class="lv lvA">A</span><sup><a href="#fn2">2</a></sup></div></li>
-    <li class="us"><div class="d">2026-12-17</div><div class="e">ECB 升息 0.25 個百分點；拉加德答最低準備金當天沒辯論、之後會談。當天多餘流動性 1.965 兆歐元。<span class="lv lvA">A</span><sup><a href="#fn2">2</a><a href="#fn3">3</a><a href="#fn4">4</a></sup></div></li>
-  </ol>
-</section>
-
-<section id="s4">
-  <h2 class="sec">官方只說押金的事會再談，調高到 2% 是匿名消息</h2>
-  <p class="take">五個常見說法裡，只有「低於 2 兆」有 ECB 資料直接證實。最低準備金的部分，官方說法和匿名消息要分開看。</p>
-  <div class="rul">
-    <div class="r"><div class="issue">多餘的錢低於 2 兆歐元<small>新浪快訊、記者提問</small></div><span class="chip ok">成立</span><div class="why">ECB 日資料連三天低於 2 兆，12-17 為 1.965 兆。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></div></div>
-    <div class="r"><div class="issue">2020 年以來首次<small>新浪快訊</small></div><span class="chip mid">資料不推翻</span><div class="why">ECB 資料與這個說法相容，但「首次」是快訊自己寫的。<sup><a href="#fn2">2</a><a href="#fn18">18</a><a href="#fn31">31</a></sup></div></div>
-    <div class="r"><div class="issue">調高最低準備金已經定了<small>從路透報導延伸的理解</small></div><span class="chip bad">沒有決定</span><div class="why">拉加德：當天沒辯論，之後會回來談。<sup><a href="#fn4">4</a></sup></div></div>
-    <div class="r"><div class="issue">開放非銀行機構向 ECB 借錢<small>記者提問</small></div><span class="chip out">沒有辯論</span><div class="why">拉加德：這件事完全沒有辯論過。<sup><a href="#fn4">4</a></sup></div></div>
-    <div class="r"><div class="issue">錢變少已經明顯推高借錢成本<small>常見的推論</small></div><span class="chip mid">目前小幅</span><div class="why">€STR 仍低於存款利率 5.7 個基點；放款標準收緊有它的份，幅度沒有官方數字。<sup><a href="#fn12">12</a><a href="#fn13">13</a><a href="#fn16">16</a></sup></div></div>
-  </div>
-
-  <div class="cl">
-    <div class="card cc"><div class="top"><span class="lv lvA">A</span><b>ECB 決定稿（12-17）</b></div><p>三項利率各升 0.25 個百分點；APP、PEPP 持有量照「可預期的節奏」下降，到期本金不再投資。</p><p class="chk">核對：持有量確實在降，11 月 APP 少 352 億、PEPP 少 159 億歐元。<sup><a href="#fn3">3</a><a href="#fn8">8</a><a href="#fn9">9</a></sup></p></div>
-    <div class="card cc"><div class="top"><span class="lv lvA">A</span><span class="lv lvU">單方說法</span><b>拉加德（12-17 記者會）</b></div><p>來借一週期和較長期例行放款（MRO、LTRO）的銀行多了幾家，她認為這對 ECB 的架構設計是好消息。</p><details class="oq"><summary>原文：記者會逐字稿，談多餘流動性的那一段</summary><q>We are seeing, and this is, I think, good news for the way in which we structure our operational framework, but we are seeing a few more banks actually coming to the MROs and also to the LTROs. There is a not insignificant increase in that.</q></details><p class="chk">核對：MRO 餘額 11 月底升到 281 億歐元，是 2019 年以來週資料最高，12-11 回到 189 億。<span class="rj">研究者推算</span><sup><a href="#fn4">4</a><a href="#fn7">7</a></sup></p></div>
-    <div class="card cc"><div class="top"><span class="lv lvA">A</span><b>記者（12-17 記者會提問）</b></div><p>問最低準備金何時決定，並說多餘流動性已經跌破 2 兆，「有些人說你們的窗口正在關閉」。</p><p class="chk">核對：2 兆對得上日資料；「有些人」是誰，提問裡沒有講。<sup><a href="#fn2">2</a><a href="#fn4">4</a></sup></p></div>
-    <div class="card cc"><div class="top"><span class="lv lvA">A</span><b>ECB 銀行放款調查（2026-10）</b></div><p>銀行回報，ECB 資產組合縮小，過去一年對它們的流動性和市場融資條件有「輕微負面」影響，對獲利則略為正面。</p><p class="chk">這是銀行自己填的問卷，調查期間是 9-21 到 10-06，早於跌破 2 兆。<sup><a href="#fn16">16</a></sup></p></div>
-    <div class="card cc"><div class="top"><span class="lv lvA">A</span><b>歐元體系工作人員報告（第 398 號）</b></div><p>準備金仍然充裕，但分布不均。報告預估每年約少 4,700 億歐元，到 2026 年底，占總資產 50% 的銀行會碰到自己想留的水位。</p><details class="oq"><summary>原文：報告 PDF 第 15 頁</summary><q>Looking ahead, reserves are projected to decline by about €470 billion per year, though this projection is highly uncertain (Chart A.1a).</q></details><p class="chk">這是作者的預估，報告自己說高度不確定；封面聲明不代表 ECB 立場。<sup><a href="#fn17">17</a></sup></p></div>
-    <div class="card cc"><div class="top"><span class="lv lvC">C</span><b>路透（11-18，四位匿名消息人士）</b></div><p>準備率可能從 1% 調到 2%，多數央行總裁支持。路透估算，央行體系每年可少付約 44 億歐元利息。</p><p class="chk">ECB 發言人當時不予置評；2% 在官方文件裡找不到。<sup><a href="#fn34">34</a></sup></p></div>
-    <div class="card cc"><div class="top"><span class="lv lvC">C</span><b>ING 銀行分析稿（11-19）</b></div><p>如果準備率加倍，會立刻再拿掉約 1,750 億歐元，短期資金利率會更接近開始上升的位置。</p><p class="chk">這是 ING 的估算，金額和現行押金 1,773 億同一個量級。ING 說 2.1 兆已進入 ECB 估計過的「不再算充裕」範圍，沒有附出處，這篇也沒有查到。<sup><a href="#fn1">1</a><a href="#fn36">36</a></sup></p></div>
-  </div>
-</section>
-
-<section id="s5">
-  <h2 class="sec">對台灣：官方文件沒有提到，能看的是在歐元區借錢的利率</h2>
-  <p class="take">在歐元區有據點、向當地銀行借錢的企業，可以看下面三個官方數字；前兩個是借款人實際付的利率，第三個是歐洲央行的政策利率。</p>
-  <div class="cnt">
-    <div><b>3.9%</b><span>歐元區企業放款利率（9、10 月），8 月是 3.8%<sup><a href="#fn4">4</a></sup></span></div>
-    <div><b>3.7%</b><span>歐元區房貸利率（10 月），8、9 月是 3.6%<sup><a href="#fn4">4</a></sup></span></div>
-    <div><b>2.75%</b><span>ECB 存款利率，2026-12-23 起；之前是 2.50%<sup><a href="#fn3">3</a><a href="#fn13">13</a></sup></span></div>
-  </div>
-  <p class="note">前兩個數字主要反映 ECB 先前的升息，12-17 這次升息還沒有算進去。<sup><a href="#fn4">4</a></sup>台灣央行 12-17 也升息，本站 2026-12-18 談 ECB 升息與通膨預測的文章寫過；兩件事在文件上沒有關聯。</p>
-</section>
-
-<section id="s6">
-  <h2 class="sec">接下來看隔夜利率有沒有超過存款利率、法定押金有沒有正式決定</h2>
-  <p class="take">本文的判斷是「照既定步調收錢，對借錢成本的影響目前還小」。下面任何一項出現變化，這個判斷就要改。</p>
-  <div class="nx">
-    <div class="nr"><div class="d">2026-12-23</div><div class="t">存款利率升到 2.75%，看隔夜利率（€STR）有沒有跟著升、差距維持在多少。如果它開始高於存款利率（12-17 低 5.7 個基點），代表銀行得付更高的價格搶錢，「影響還小」就不成立。<sup><a href="#fn3">3</a><a href="#fn12">12</a></sup></div></div>
-    <div class="nr"><div class="d u">每週</div><div class="t">ECB 週財報裡，每週例行放款（MRO）的餘額。如果連續幾週高於 11 月底的 281 億歐元，代表更多銀行要靠央行放款補現金。<sup><a href="#fn7">7</a></sup></div></div>
-    <div class="nr"><div class="d">2027-01-06</div><div class="t">歐洲中部時間 15:00（台灣 22:00），公布 12 月底的 APP、PEPP 持有量。ECB 年初預估 12 月到期 104 億和 58 億歐元；如果持有量沒有下降，「既定步調」的說法就要重查。<sup><a href="#fn8">8</a><a href="#fn9">9</a></sup></div></div>
-    <div class="nr"><div class="d">2027-02-04</div><div class="t">利率會議與記者會，拉加德說這是她最後一次。如果會後公布最低準備金的正式決定，才會有官方版的準備率、生效日和收走多少錢。這類決定也可能放在 ECB 的「其他決定」頁。<sup><a href="#fn4">4</a><a href="#fn22">22</a><a href="#fn24">24</a></sup></div></div>
-    <div class="nr"><div class="d u">日期未定</div><div class="t">操作架構的盤點。看押金比率、例行放款比存款利率貴多少這些規定有沒有改。<sup><a href="#fn4">4</a><a href="#fn15">15</a></sup></div></div>
-    <div class="nr"><div class="d u">日期未定</div><div class="t">經濟公報第 8 期的流動性專文，會有 ECB 自己整理的 2026 年下半年數字。如果附買回利率超過存款利率的幅度比 1.6 個基點明顯擴大，借錢成本那一段要重寫。<sup><a href="#fn5">5</a></sup></div></div>
-  </div>
-  <div class="miss">
-    <h3>這篇沒涵蓋的</h3>
-    <ul>
-      <li>跌破 2 兆那一週的細項：12-11 到 12-17 少了約 605 億歐元，是債券到期、政府存款還是其他原因，要等之後的週財報。<span class="rj">研究者推算</span></li>
-      <li>2 兆歐元代表什麼：ECB 沒有公布「準備金不再充裕」的金額門檻。</li>
-      <li>各國、各類銀行分到多少：工作人員報告只說分布不均，沒有逐國數字。</li>
-      <li>調高最低準備金的官方內容：沒有提案或草案可以核對；路透的報導只看到轉載版。</li>
-      <li>聯準會 2026 年目前每月買多少國庫券：這篇只查到 2025 年 12 月的啟動公告。</li>
-      <li>兩處官方數字對不上，原因不明：10-28 的多餘流動性，經濟公報第 7 期寫 2.095 兆，日資料是 2.113 兆，本文用日資料；11 月底的 APP，同一頁的說明文字寫 2.224 兆，表格是 1.996 兆，本文用表格。<sup><a href="#fn2">2</a><a href="#fn8">8</a><a href="#fn16">16</a></sup></li>
-    </ul>
-  </div>
-
-  <div class="related">
-    <h3>相關議題<small>這篇沒展開、值得再追的問題；之後做成解析會在這裡加連結</small></h3>
-    <ol>
-      <li><span class="rq">€STR 與存款利率的差，是不是真的跟著多餘流動性減少而縮小？</span><span class="rw">若看不出關係，「錢變少會推高借錢成本」就還只是機制說法，不是已發生的事。</span></li>
-      <li><span class="rq">Eurosystem 每年付給銀行的準備金利息，現在比 2023 年高點多還是少？</span><span class="rw">最低準備金討論的主要動機是央行自己的利息成本，先量出這筆帳才知道有多重。</span></li>
-      <li><span class="rq">2019 年美國附買回利率因準備金不足飆高，歐元區附買回利率現在離存款利率多遠？</span><span class="rw">答案決定「目前借錢成本影響還小」這個說法站不站得住。</span></li>
-      <li><span class="rq">歐元區銀行對企業的新放款利率與 €STR 的差，今年有沒有擴大？</span><span class="rw">看銀行把資金變緊的成本轉嫁給借款人多少，補上這篇查不到的那一塊。</span></li>
-    </ol>
-  </div>
-</section>
-
-<section id="sources">
-  <h2 class="sec">來源與核對</h2>
-  <p class="trial"><b>這篇怎麼寫的：</b>金額和利率都取自 ECB 與聯準會的原始資料或公告，引用的原文句子逐句對過官方頁面。標「研究者推算」的是本文用官方數字算出來的。新浪、路透、ING 只用來說明「誰這樣說」，不當成事實。</p>
-  <div class="card srcbar" role="img" aria-label="註腳 36 則：官方原文 30 則、單一媒體或分析機構 6 則">
-    <div class="track">
-      <i class="a" style="width:83.3%">官方原文 30</i><i class="c" style="width:16.7%">6</i>
-    </div>
-    <div class="keyl">
-      <span><i style="background:var(--ok)"></i>A 當事機關原文：30 則</span>
-      <span><i style="background:var(--mid)"></i>C 單一媒體或分析機構：6 則</span>
-    </div>
-  </div>
-  <div class="stats">
-    <div class="stat"><b>36</b><span>則來源，其中 30 則是官方文件或資料</span></div>
-    <div class="stat"><b>2026-12-17</b><span>ECB 日資料目前最新的一天</span></div>
-  </div>
-  <div class="card fn">
-    <ol>
-      <li id="fn1"><span class="lv lvA">A</span>ECB，Liquidity analysis（每日流動性），2026-12-17 資料，<a href="https://www.ecb.europa.eu/mopo/liq/html/index.en.html">ecb.europa.eu/mopo/liq</a>。</li>
-      <li id="fn2"><span class="lv lvA">A</span>ECB 資料入口，ILM 日資料（多餘流動性等），到 2026-12-17，<a href="https://data-api.ecb.europa.eu/service/data/ILM/D.U2.C.EXLIQ+MRR+L020100+L020200+A050500+NLIQ+TOMO.U2.EUR?startPeriod=2019-01-01&amp;format=csvdata&amp;detail=dataonly">data-api.ecb.europa.eu ILM 日資料</a>。官方的多餘流動性日數列從 2024-09-27 開始，更早的日期是本文回推。</li>
-      <li id="fn3"><span class="lv lvA">A</span>ECB，Monetary policy decisions，2026-12-17，<a href="https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html">ecb.europa.eu 決定稿</a>。</li>
-      <li id="fn4"><span class="lv lvA">A</span>ECB，Monetary policy statement 記者會聲明與問答逐字稿，2026-12-17，<a href="https://www.ecb.europa.eu/press/press_conference/monetary-policy-statement/2026/html/ecb.is261217~6ec8abb070.en.html">ecb.europa.eu 逐字稿</a>。</li>
-      <li id="fn5"><span class="lv lvA">A</span>ECB 經濟公報 2026 年第 6 期，Liquidity conditions and monetary policy operations from 6 May to 28 July 2026，<a href="https://www.ecb.europa.eu/press/economic-bulletin/focus/2026/html/ecb.ebbox202606_07~68d5d49c60.en.html">ecb.europa.eu 專文</a>。</li>
-      <li id="fn6"><span class="lv lvA">A</span>ECB 經濟公報 2023 年第 2 期，2022-11-02 到 2023-02-07 流動性專文，<a href="https://www.ecb.europa.eu/press/economic-bulletin/focus/2023/html/ecb.ebbox202302_08~835d6a1b6c.en.html">ecb.europa.eu 專文</a>。</li>
-      <li id="fn7"><span class="lv lvA">A</span>ECB 資料入口，ILM 週資料（歐元體系週財報），2019 年第 1 週到 2026 年第 50 週，<a href="https://data-api.ecb.europa.eu/service/data/ILM/W.U2.C.A050100+A050200+A050500+A070100+L020100+L020200+L050100.U2.EUR?startPeriod=2019-W01&amp;format=csvdata&amp;detail=dataonly">data-api.ecb.europa.eu ILM 週資料</a>。</li>
-      <li id="fn8"><span class="lv lvA">A</span>ECB，Asset purchase programmes（APP 持有量、到期預估、公布日程），<a href="https://www.ecb.europa.eu/mopo/implement/app/html/index.en.html">ecb.europa.eu APP 頁</a>。</li>
-      <li id="fn9"><span class="lv lvA">A</span>ECB，Pandemic emergency purchase programme（PEPP 持有量與到期預估），<a href="https://www.ecb.europa.eu/mopo/implement/pepp/html/index.en.html">ecb.europa.eu PEPP 頁</a>。</li>
-      <li id="fn10"><span class="lv lvA">A</span>ECB，APP 歷史持有量（CSV），<a href="https://www.ecb.europa.eu/mopo/pdf/APP_breakdown_history.csv">APP_breakdown_history.csv</a>。3.265 兆是四個子計畫相加。</li>
-      <li id="fn11"><span class="lv lvA">A</span>ECB，PEPP 歷史持有量（CSV），<a href="https://www.ecb.europa.eu/mopo/pdf/PEPP_breakdown_history.csv">PEPP_breakdown_history.csv</a>。</li>
-      <li id="fn12"><span class="lv lvA">A</span>ECB 資料入口，€STR 日資料，到 2026-12-17，<a href="https://data-api.ecb.europa.eu/service/data/EST/B.EU000A2X2A25.WT?startPeriod=2019-10-01&amp;format=csvdata&amp;detail=dataonly">data-api.ecb.europa.eu EST</a>。</li>
-      <li id="fn13"><span class="lv lvA">A</span>ECB 資料入口，存款利率日資料，<a href="https://data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.4F.KR.DFR.LEV?startPeriod=2019-01-01&amp;format=csvdata&amp;detail=dataonly">data-api.ecb.europa.eu DFR</a>。</li>
-      <li id="fn14"><span class="lv lvA">A</span>ECB 資料入口，MRO 利率日資料，<a href="https://data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.4F.KR.MRR_FR.LEV?startPeriod=2019-01-01&amp;format=csvdata&amp;detail=dataonly">data-api.ecb.europa.eu MRR_FR</a>。</li>
-      <li id="fn15"><span class="lv lvA">A</span>ECB 理事會聲明，Changes to the operational framework for implementing monetary policy，2024-03-13，<a href="https://www.ecb.europa.eu/press/pr/date/2024/html/ecb.pr240313~807e240020.en.html">ecb.europa.eu 聲明</a>。</li>
-      <li id="fn16"><span class="lv lvA">A</span>ECB 經濟公報 2026 年第 7 期（含 10 月銀行放款調查），<a href="https://www.ecb.europa.eu/press/economic-bulletin/html/eb202607.en.html">ecb.europa.eu 第 7 期</a>。</li>
-      <li id="fn17"><span class="lv lvA">A</span>歐元體系工作人員報告，ECB Occasional Paper Series No 398，<a href="https://www.ecb.europa.eu/pub/pdf/scpops/ecb.op398.en.pdf">ecb.op398.en.pdf</a>。封面聲明不代表 ECB 立場。</li>
-      <li id="fn18"><span class="lv lvA">A</span>ECB 經濟公報 2020 年第 6 期，2020-05-06 到 07-21 流動性專文，<a href="https://www.ecb.europa.eu/press/economic-bulletin/focus/2020/html/ecb.ebbox202006_03~7a1d35b0f3.en.html">ecb.europa.eu 專文</a>。前一期平均約 1.854 兆是本文用增加的金額回推。</li>
-      <li id="fn19"><span class="lv lvA">A</span>ECB 經濟公報 2024 年第 2 期，2023-11-01 到 2024-01-30 流動性專文，<a href="https://www.ecb.europa.eu/press/economic-bulletin/focus/2024/html/ecb.ebbox202402_06~dd80f9e4ff.en.html">ecb.europa.eu 專文</a>。</li>
-      <li id="fn20"><span class="lv lvA">A</span>ECB 經濟公報 2025 年第 2 期，2024-10-23 到 2025-02-04 流動性專文，<a href="https://www.ecb.europa.eu/press/economic-bulletin/focus/2025/html/ecb.ebbox202502_08~9cf9f6ac21.en.html">ecb.europa.eu 專文</a>。</li>
-      <li id="fn21"><span class="lv lvA">A</span>ECB 經濟公報 2026 年第 2 期，2025-11-05 到 2026-02-10 流動性專文，<a href="https://www.ecb.europa.eu/press/economic-bulletin/focus/2026/html/ecb.ebbox202602_08~19ef030e48.en.html">ecb.europa.eu 專文</a>。</li>
-      <li id="fn22"><span class="lv lvA">A</span>ECB，理事會利率以外的決定，2026-05-04（超額準備金計息），<a href="https://www.ecb.europa.eu/press/govcdec/otherdec/2026/html/ecb.gc260504~07dc9bac72.en.html">ecb.europa.eu 其他決定</a>。</li>
-      <li id="fn23"><span class="lv lvA">A</span>ECB，2027 年操作與維持期日曆，2026-06-30，<a href="https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr260630~9f54a0a4fb.en.html">ecb.europa.eu 日曆公告</a>。</li>
-      <li id="fn24"><span class="lv lvA">A</span>ECB，理事會會議日曆，<a href="https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html">ecb.europa.eu 會議日曆</a>。</li>
-      <li id="fn25"><span class="lv lvA">A</span>聯準會職員短文 FEDS Notes，What Happened in Money Markets in September 2019?，2020-02-27，<a href="https://www.federalreserve.gov/econres/notes/feds-notes/what-happened-in-money-markets-in-september-2019-20200227.html">federalreserve.gov FEDS Notes</a>。文末聲明是職員自己的看法。</li>
-      <li id="fn26"><span class="lv lvA">A</span>聯準會 H.4.1，2026-12-17 公布，<a href="https://www.federalreserve.gov/releases/h41/current/">federalreserve.gov H.4.1</a>。</li>
-      <li id="fn27"><span class="lv lvA">A</span>聯準會 H.4.1，2019-09-19 公布，<a href="https://www.federalreserve.gov/releases/h41/20190919/">federalreserve.gov H.4.1 2019-09-19</a>。</li>
-      <li id="fn28"><span class="lv lvA">A</span>紐約聯邦準備銀行，Statement Regarding Reserve Management Purchases Operations，2025-12-10，<a href="https://www.newyorkfed.org/markets/opolicy/operating_policy_251210a">newyorkfed.org 聲明</a>。</li>
-      <li id="fn29"><span class="lv lvA">A</span>ECB，What is the operational framework and what does it do?，2024-09-13，<a href="https://www.ecb.europa.eu/ecb-and-you/explainers/html/operational_framework.en.html">ecb.europa.eu 說明頁</a>。名詞速查裡「操作架構」「自主因素」的白話解釋參考這一頁。</li>
-      <li id="fn30"><span class="lv lvA">A</span>ECB，記者會聲明與問答逐字稿，2026-10-29，<a href="https://www.ecb.europa.eu/press/press_conference/monetary-policy-statement/2026/html/ecb.is261029~5c5ffe99e5.en.html">ecb.europa.eu 逐字稿</a>。全文沒有最低準備金字樣。</li>
-      <li id="fn31"><span class="lv lvC">C</span>新浪財經快訊，2026-12-16 18:28（頁面時間），<a href="https://finance.sina.cn/7x24/2026-12-16/detail-inkeirqi1828444.d.html">finance.sina.cn</a>。</li>
-      <li id="fn32"><span class="lv lvC">C</span>新浪財經快訊，2026-12-17 22:08（頁面時間），「將重返」一則，<a href="https://finance.sina.cn/7x24/2026-12-17/detail-inkenfcc1501814.d.html">finance.sina.cn</a>。</li>
-      <li id="fn33"><span class="lv lvC">C</span>新浪財經快訊，2026-12-17 22:08（頁面時間），「完全沒有討論」一則，<a href="https://finance.sina.cn/7x24/2026-12-17/detail-inkenfcc1502014.d.html">finance.sina.cn</a>。</li>
-      <li id="fn34"><span class="lv lvC">C</span>路透，2026-11-18，四位匿名消息人士，經 Euronext Live 轉載，<a href="https://live.euronext.com/en/financial-news/exclusive-ecb-discuss-raising-reserve-requirement-next-week-sources-say">live.euronext.com</a>。</li>
-      <li id="fn35"><span class="lv lvC">C</span>路透，2026-07-01（頁面日期），六位匿名消息人士，經 Euronext Live 轉載，<a href="https://live.euronext.com/en/financial-news/exclusive-ecb-considers-lifting-banks-minimum-reserves-lessen-own-losses-sources-say">live.euronext.com</a>。</li>
-      <li id="fn36"><span class="lv lvC">C</span>ING，Rates Spark: ECB reserve rethink would bring funding pressure closer，2026-11-19，<a href="https://think.ing.com/downloads/pdf/article/rates-spark-ecb-reserve-rethink-would-bring-funding-pressure-closer">think.ing.com</a>。</li>
-    </ol>
-  </div>
-  <p class="foot">官方數字以 ECB 與聯準會原始頁面為準，部分資料標明是初步值，之後可能修正。這頁是資訊整理，不是投資建議。</p>
-</section>
-
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="hatch" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="var(--rule)"/><line x1="0" y1="0" x2="0" y2="7" stroke="var(--ink3)" stroke-width="2"/></pattern></defs></svg>
+<header class="hero">
+<div class="site"><a class="brand" href="../../index.html">charles16888</a><nav aria-label="網站"><a href="../../category.html?cat=sectors">族群</a><a href="../../category.html?cat=taiex">大盤</a><a href="../../category.html?cat=calendar">行事曆</a><a href="../../category.html?cat=txo">選擇權</a><a href="../../category.html?cat=chips">籌碼</a><a href="../../category.html?cat=stocks">個股</a><a href="../../category.html?cat=research">研報統計</a><a href="../../category.html?cat=us-watch">美股觀察</a><a href="../../category.html?cat=ai-research">AI 研析</a><a href="../../category.html?cat=news-analysis" aria-current=page>新聞解析</a></nav></div>
+<div class="hero-in"><div class="hero-t"><p class="kick">新<span class="nb">聞解析</span></p>
+<h1><span class="h1a">歐洲央行<wbr>照計畫<wbr>收回<wbr>資金</span><span class="h1b"><span class="ph">銀行<wbr>放在<wbr>央行的<wbr>多餘<wbr>現金<wbr>跌破 2 兆歐元，</span><span class="ph">四年少了<wbr>近<wbr>六成</span></span></h1><p class="asof">資料截至 2026-⁠12-⁠19 18:20（台<span class="nb">灣時間）</span></p></div>
+<div class="hero-v"><svg viewBox="0 0 600 400" role="img" aria-label="歐元區銀行的多餘現金，從 2022 年高點一路降到 2 兆歐元以下" preserveAspectRatio="xMidYMid slice"><rect width="600" height="400" fill="#f2c14b"/><path d="M0,400L0,73.14L23.69,67.36L56.85,64.96L90.02,61.5L94.75,48.3L123.18,79.71L153.98,98.76L182.4,108.64L213.2,131.52L243.99,138.63L270.05,146.05L303.21,164.7L334.01,174.92L369.54,183.48L395.6,190.37L428.76,199.19L461.93,206.37L495.09,217.04L523.52,225.33L551.95,236.96L583.08,243.51L598.98,251.31L599.32,252.64L599.66,253.92L600,254.42L600,400z" fill="#1c2f7a"/><line x1="0" x2="600" y1="251.85" y2="251.85" stroke="#fff" stroke-width="2" stroke-dasharray="6 6"/><text x="28" y="239.85" style="font-size:24px;font-weight:700;fill:#fff">2 兆歐元</text></svg><p class="cap">銀行放在央行的多餘現金，四年<span class="nb">的走勢</span></p></div></div><div class="prog-w"><ol class="prog" aria-label="進度：2022 年 11 月到頂；同月起銀行提前還款；2023 到 2024 年央行停止續買債券；2026 年 12 月 15 日跌破 2 兆（現在）；12 月 23 日新利率生效；最低準備金檢討日期未定"><li class="done"><b>到頂</b>2022-⁠11</li><li class="done"><b>提前還款</b>2022-⁠11 起</li><li class="done"><b>停止續買</b>2023⁠～⁠24</li><li class="now"><b>跌破 2 兆</b>12-⁠15</li><li class="next"><b>新利率</b>12-⁠23</li><li class="next"><b>押金檢討</b>未定</li></ol></div></header>
+<div class="g"><div class="keys full" role="group" aria-label="三個重點：12 月 17 日多餘流動性 1.965 兆歐元，連三天低於 2 兆；一年少 21%，約 5,210 億歐元；銀行隔夜借錢利率比存款利率低 5.7 個基點（0.057 個百分點），2023 年平均低 10.0 個基點"><div><b>1.965<small><span class="nb">兆歐元</span></small></b><span>12-⁠17，銀行放在央行的多餘現金<br/>連三天低於 2 兆</span></div><div><b>−21%</b><span>和一年前同一天比<br/>少約 5,210 億歐元</span></div><div><b>5.7<small><span class="nb">個基點</span></small></b><span>隔夜利率比存款利率低，即 0.057 個百分點<br/>2023 年平均低 10.0 個基點</span></div></div></div>
+<div class="g concl-w"><div class="full concl-r"></div><h2 class="lab clh">先看結論</h2><div class="w clb"><div class="qa"><div><h3>影響到誰</h3><p>在歐洲央行體系存了 2.14 兆歐元的歐元區銀行，以及向這些銀行借錢的企業<span class="nb">和家庭。</span></p></div><div><h3>有多大</h3><p>其中超過法定押金的「多餘的錢」剩 1.965 兆歐元，比 2022 年 11 月的高點少 58.6%，比一年前少 21%，仍是押金的 <span class="nb">11 倍左右。</span></p></div><div><h3>借錢會不會變貴</h3><p>目前影響還小，隔夜利率仍比存款利率低 5.7 個基點（0.057 個<span class="nb">百分點）。</span></p></div><div><h3>什麼時候開始</h3><p>已經在發生，12-⁠15 起連三天低於 2 兆；2027 年估計還有約 4,408 億歐元債券到期，現行做法是到期不<span class="nb">再續買。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn5">5</a><a href="#fn8">8</a><a href="#fn9">9</a><a href="#fn12">12</a><a href="#fn13">13</a></sup></span></p></div></div><dl class="know"><div><dt>之前已經知道的</dt><dd>多餘的錢在 2022 年 11 月到頂，4.748 兆歐元，之後一路下降。歐洲央行（ECB）2023 年 7 月、2024 年底先後停止續買兩批債券；2024-⁠03-⁠13 也預告多餘的錢會逐漸減少，並在 2026 年檢討<span class="nb">關鍵規則。<sup><a href="#fn5">5</a><a href="#fn8">8</a><a href="#fn9">9</a><a href="#fn15">15</a></sup></span></dd></div><div><dt>這次新增的</dt><dd>ECB 日資料 12-⁠15、12-⁠16、12-⁠17 是 1.989、1.972、1.965 兆歐元。12-⁠17 的決定只有升息，沒有新的收錢措施；記者問到最低準備金（銀行的法定押金），總裁拉加德說當天完<span class="nb">全沒辯論。<sup><a href="#fn2">2</a><a href="#fn3">3</a><a href="#fn4">4</a></sup></span></dd></div><div><dt>還沒定的</dt><dd>押金要不要調高。路透引述匿名消息人士說可能從 1% 調到 2%；拉加德只說之後會回來談，<span class="nb">沒給日期。<sup><a href="#fn4">4</a><a href="#fn34">34</a></sup></span></dd></div><div><dt>下一個驗證點</dt><dd>2026-⁠12-⁠23 新利率生效；2027-⁠01-⁠06 公布 12 月底的債券持有量；2027-⁠02-⁠04 下一次<span class="nb">利率會議。<sup><a href="#fn3">3</a><a href="#fn8">8</a><a href="#fn24">24</a></sup></span></dd></div></dl><nav class="jump">
+<a href="#s1">「多餘的錢」到底是什麼 ↓</a>
+<a href="#s3-cost">借錢成本看得到多少影響 ↓</a>
+<a href="#s6">接下來看哪幾天 ↓</a>
+</nav><details class="pop"><summary>來源等級說明</summary>
+<ul>
+<li><span class="lv lvA">A</span> 當事機關或公司原文</li>
+<li><span class="lv lvB">B</span> 兩個以上獨立來源一致</li>
+<li><span class="lv lvC">C</span> 單一媒體或分析機構</li>
+<li><span class="lv lvU">單方說法</span> 當事人自己的主張或預測</li>
+<li><span class="rj">研究者推算</span> 本文用官方數字算出來的</li>
+</ul>
+</details></div></div>
+<main><div class="rail"><nav class="toc" aria-label="這篇的章節"><a href="#s1"><i>1</i><span>原文寫了什麼</span></a><a href="#s2"><i>2</i><span>標題與原文差在哪</span></a><a href="#s3"><i>3</i><span>規模與時間線</span></a><a href="#s4"><i>4</i><span>各方說法</span></a><a href="#s5"><i>5</i><span>對台灣的影響</span></a><a href="#s6"><i>6</i><span>接下來看什麼</span></a><a href="#sources"><i>·</i><span>來源與核對</span></a></nav></div><section id="s1" class=""><div class="g"><h2 class="sec"><span class="k"><i>1</i>原文寫了什麼</span><span class="c"><span class="ph">銀行<wbr>多餘的<wbr>錢<wbr>剩 1.965 兆歐元；</span><span class="ph">歐洲央行<wbr>當天<wbr>只決定<wbr>升息，</span><span class="ph">沒有新的<wbr>收錢<wbr>措施</span></span></h2><p class="take">每家銀行在央行都有帳戶，而且必須留一筆法定押金，正式名稱是「最低準備金」，約為客戶存款等負債的 1%，不給利息。超過押金的部分，加上另外存進央行「存款機制」的錢，就是「多餘流動性」，央行照存款利<span class="nb">率付利息。<sup><a href="#fn5">5</a><a href="#fn15">15</a><a href="#fn22">22</a></sup></span></p><p class="note">可以把它想成水庫：押金是規定要留的最低水位，多餘流動性是水位線以上的水。水位下降代表緩衝變薄，不代表見底；銀行也不是把這些錢閒置，它們是銀行手上最容易動<span class="nb">用的資產。<sup><a href="#fn17">17</a></sup></span></p><figure class="fig w"><div class="plot2"><div aria-label="12 月 17 日歐元區銀行放在央行的錢共 2.14 兆歐元：法定押金 1,773 億、活期帳戶超過押金的部分 1,777 億、存款機制 1.788 兆。後兩項合計扣掉約 1 億的緊急借款，就是多餘流動性 1.965 兆" class="card band" role="img">
+<div class="rowlab">2026-<wbr/>12-⁠17，<wbr/>銀行<wbr/>放在<wbr/>央行的錢：<wbr/>2.14 兆歐元</div>
+<div class="track">
+<div class="seg no" style="width:8.3%"></div><div class="seg ask" style="width:8.3%"></div><div class="seg num" style="width:83.4%"></div>
 </div>
+<div class="ticks"><span style="left:0">0</span><span class="low" style="left:8.3%">1,773 億</span><span style="left:16.6%">3,550 億</span><span style="left:100%">2.14 兆</span></div>
+<div class="keyl">
+<span><i style="background:var(--b-oth)"></i>法定押金 1,773 億：不算多餘的錢，不給利息</span>
+<span><i style="background:var(--b-add)"></i>活期帳戶裡超過押金的部分 1,777 億：算多餘的錢</span>
+<span><i style="background:var(--b-net)"></i>存款機制 1.788 兆：算多餘的錢，隔夜存放</span>
+</div>
+</div></div></figure><p class="note">帶子長度照金額等比例。淺藍加深藍，再扣掉銀行當天向央行緊急借的約 1 億，就是多餘流動性 1.965 兆歐元。押金是這一期（11-⁠04 到 12-⁠22）的平均數，其他是 <span class="nb">12-⁠17 單日。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a></sup></span></p><div class="oqs"><details class="oq"><summary><span><b>原文</b>ECB 怎麼<wbr>定義<wbr>多餘<wbr>流動性<wbr>（經濟<wbr>公報 2026 年<wbr>第 6 期<wbr>流動性<wbr>專文，<wbr>Excess liquidity 段）</span></summary><q>Excess liquidity is the sum of the reserves that banks hold in their current accounts in excess of the minimum reserve requirements and their recourse to the deposit facility net of their recourse to the marginal lending facility.</q></details></div><div class="g3 w">
+<div class="card gc gok">
+<h3>已經<wbr/>發生的</h3>
+<p class="sub">ECB 日資料與 12-⁠<span class="nb">17 文件</span></p>
+<ul>
+<li>多餘流動性連三天低於 2 兆歐元，12-⁠17 為 <span class="nb">1.965 兆<sup><a href="#fn2">2</a></sup></span></li>
+<li>三項政策利率各升 0.25 個百分點，存款利率從 2.50% 到 2.75%，<span class="nb">12-⁠23 生效<sup><a href="#fn3">3</a><a href="#fn13">13</a></sup></span></li>
+<li>兩批債券（APP、PEPP）繼續減少，到期的本金不再拿<span class="nb">去買新債券<sup><a href="#fn3">3</a></sup></span></li>
+<li>來參加央行例行放款的銀行多了幾家，拉加德說增加「不是<span class="nb">微不足道」<sup><a href="#fn4">4</a></sup></span></li>
+</ul>
+</div>
+<div class="card gc gno">
+<h3>這次<wbr/>沒有的</h3>
+<p class="sub">12-⁠17 決定稿與<span class="nb">記者會</span></p>
+<ul>
+<li>沒有把 2 兆歐元訂成任何門檻；這個數字是記者提問<span class="nb">時帶出來的<sup><a href="#fn3">3</a><a href="#fn4">4</a></sup></span></li>
+<li>沒有調高最低準備金，拉加德說當天<span class="nb">完全沒辯論<sup><a href="#fn4">4</a></sup></span></li>
+<li>沒有開放非銀行金融機構向央行借錢，拉加德說<span class="nb">沒有辯論過<sup><a href="#fn4">4</a></sup></span></li>
+</ul>
+</div>
+<div class="card gc g232">
+<h3>還沒定的</h3>
+<p class="sub">官方都沒<span class="nb">給日期</span></p>
+<ul>
+<li>最低準備金何時再談、會不會從 <span class="nb">1% 調高<sup><a href="#fn4">4</a><a href="#fn15">15</a></sup></span></li>
+<li>「操作架構」（央行怎麼供應資金、怎麼把短期利率帶到目標附近的整套規則）的盤點。ECB 2024 年說會在 <span class="nb">2026 年檢討<sup><a href="#fn4">4</a><a href="#fn15">15</a><a href="#fn29">29</a></sup></span></li>
+</ul>
+</div>
+</div><h3 class="subh">三段<wbr>關鍵<wbr>原文</h3><div class="oqs"><details class="oq"><summary><span><b>原文</b>債券<wbr>為什麼<wbr>一直<wbr>減少<wbr>（12-⁠17 決定稿，<wbr>APP and PEPP 段）</span></summary><q>The APP and PEPP portfolios are declining at a measured and predictable pace, as the Eurosystem no longer reinvests the principal payments from maturing securities.</q></details><details class="oq"><summary><span><b>原文</b>2024 年<wbr>就預告<wbr>會逐漸<wbr>減少<wbr>（2024-⁠03-⁠13 理事會<wbr>聲明，<wbr>第 1 段）</span></summary><q>These changes will affect how central bank liquidity will be provided as excess liquidity in the banking system, while remaining significant over the coming years, gradually declines.</q></details><details class="oq"><summary><span><b>原文</b>拉加<wbr>德<wbr>怎麼<wbr>答<wbr>最低<wbr>準備金<wbr>（12-⁠17 記者會<wbr>逐字稿，<wbr>第 1 位<wbr>記者的<wbr>第 2 題）</span></summary><q>On your second question about the MRR, we did not debate that at all today. As you know, it has been debated in the past, including recently, but this was not a topic for debate, and I’m sure that this is one that we will come back to. And I think that the stocktaking of the operational framework might be an opportunity for the Governing Council to review this.</q></details></div><details class="gloss-pop w"><summary><span>名詞速查<small>12 個</small></span></summary><dl><div><dt>多餘流動性（excess liquidity）</dt><dd>銀行放在央行、超過法定押金的錢，再扣掉向央行緊急借的<span class="nb">隔夜錢。</span></dd></div><div><dt>準備金（reserves）</dt><dd>銀行放在央行的錢，包含押金和多餘<span class="nb">的部分。</span></dd></div><div><dt>最低準備金（minimum reserve requirements，MRR）</dt><dd>銀行依法要留在央行的押金，現行準備率 1%，利息 0%。</dd></div><div><dt>存款機制與存款利率（deposit facility）</dt><dd>銀行把錢隔夜存在央行的管道；付給銀行的利率就是 ECB 主要用來調控的「存<span class="nb">款利率」。</span></dd></div><div><dt>MRO（主要再融資操作）</dt><dd>央行每週一次的例行放款，銀行拿擔保品來借，要多少<span class="nb">給多少。</span></dd></div><div><dt>LTRO 與 TLTRO</dt><dd>LTRO 是期限較長的放款，現在例行的是 3 個月期。TLTRO 是附條件的長期優惠貸款，第三輪一筆 3 年，2024 年底全<span class="nb">部還清。</span></dd></div><div><dt>APP 與 PEPP</dt><dd>ECB 的兩個購債計畫：資產購買計畫（2014 年起）與疫情緊急購債計畫（<span class="nb">2020 年起）。</span></dd></div><div><dt>€STR（歐元短期利率）</dt><dd>歐元區銀行無擔保借一晚的錢，實際付的平<span class="nb">均利率。</span></dd></div><div><dt>附買回（repo）</dt><dd>拿債券當擔保，借短<span class="nb">期現金。</span></dd></div><div><dt>基點</dt><dd>0.01 個百分點。5.7 個基點就是 0.057 個<span class="nb">百分點。</span></dd></div><div><dt>維持期（maintenance period）</dt><dd>計算銀行有沒有存足押金的期間，一期約六<span class="nb">到七週。</span></dd></div><div><dt>自主因素（autonomous factors）</dt><dd>央行不能直接控制、但會影響銀行資金多寡的項目，例如流通的鈔票、政府放在央行<span class="nb">的存款。</span></dd></div></dl></details></div></section><section id="s2" class="tA"><div class="g"><h2 class="sec"><span class="k"><i>2</i>標題與原文差在哪</span><span class="c"><span class="ph">2 兆這個<wbr>數字<wbr>對得上，</span><span class="ph">「首次」<wbr>和「重返議題」<wbr>要看<wbr>上下文</span></span></h2><p class="take">快訊的 2 兆歐元和 ECB 日資料一致。容易誤會的是另外兩件事：誰說了「2020 年以來首次」，以及拉加德到底有沒有談最<span class="nb">低準備金。<sup><a href="#fn2">2</a><a href="#fn31">31</a></sup></span></p><div class="vs w">
+<div class="vr"><div class="h">「歐洲央行<wbr/>過剩<wbr/>流動性<wbr/>自 2020 年<wbr/>以來<wbr/>首次<wbr/>降至 2 兆歐元以下」<small>新浪財經快訊，12-⁠16（原文為簡體，這裡轉<span class="nb">成繁體）</span></small></div><div class="o"><small>對照 ECB <span class="nb">資料</span></small>低於 2 兆成立：12-⁠15 是 1.989 兆歐元。「2020 年以來首次」是快訊的說法，ECB 的資料沒有推翻它：2020 年 5 到 7 月平均 2.364 兆，前一期平均約 1.854 兆；本文用日資料回推，2020 年 5 月以後都在 2 兆以上，早年押金用估計值，會<span class="nb">有誤差。<span class="rj">研究者推算</span><sup><a href="#fn2">2</a><a href="#fn18">18</a><a href="#fn31">31</a></sup></span></div></div>
+<div class="vr"><div class="h">「跌破 2 兆」<wbr/>聽<wbr/>起來<wbr/>像 ECB 的<wbr/>宣布<small>常見<span class="nb">的理解</span></small></div><div class="o"><small><span class="nb">原文</span></small>這個數字出現在記者的提問裡，決定稿和拉加德的回答都沒有提到 2 兆。拉加德只說，停止購債之後，多餘流動性<span class="nb">逐漸下降。<sup><a href="#fn3">3</a><a href="#fn4">4</a></sup></span>
+<details class="oq"><summary><span><b>原文</b>記者的<wbr/>提問<wbr/>（12-⁠17 記者會<wbr/>逐字稿，<wbr/>第 1 位<wbr/>記者的<wbr/>第 2 題）</span></summary><q>You discussed those last month and I’m wondering when the Governing Council is planning to come back to that discussion and when we can expect a decision, in the context also of excess liquidity having fallen below €2 trillion now, and some people saying that the window for you is closing.</q></details></div></div>
+<div class="vr"><div class="h">「將重返<wbr/>最低<wbr/>準備金<wbr/>率<wbr/>（MRR）<wbr/>議題」<wbr/>與「完全<wbr/>沒有<wbr/>討論<wbr/>最低<wbr/>準備金<wbr/>要求」<small>新浪財經兩則快訊，同為 12-⁠17 22:08（轉<span class="nb">成繁體）</span></small></div><div class="o"><small><span class="nb">原文</span></small>兩則看似相反，其實出自同一段回答：今天沒辯論，之後會回來談。<br/><q>we did not debate that at all today</q> … <q>this was not a topic for debate</q><sup><a href="#fn4">4</a><a href="#fn32">32</a><a href="#fn33">33</a></sup></div></div>
+<div class="vr"><div class="h">調高<wbr/>最低<wbr/>準備金的<wbr/>決定<wbr/>「可能<wbr/>延到 12-⁠17」<small>路透 11-⁠18 引述四位匿名消<span class="nb">息人士</span></small></div><div class="o"><small>對照 ECB 12-⁠<span class="nb">17 文件</span></small>12-⁠17 的決定稿沒有最低準備金的內容，拉加德說當天沒辯論。路透當時寫的是「可能」，所以兩邊不矛盾，也沒有<span class="nb">互相證實。<sup><a href="#fn3">3</a><a href="#fn4">4</a><a href="#fn34">34</a></sup></span></div></div>
+<div class="vr"><div class="h">最低<wbr/>準備金<wbr/>「上個月討論過」<small>12-⁠17 記者會，記<span class="nb">者提問</span></small></div><div class="o"><small>對照<span class="nb">逐字稿</span></small>拉加德答覆時說這個議題「過去辯論過，包括最近」，沒有講哪一天。ECB 10-⁠29 記者會逐字稿找不到最低準備金這個詞；路透說的 11-⁠25 會議談了什麼，這篇沒有查到<span class="nb">官方紀錄。<sup><a href="#fn4">4</a><a href="#fn30">30</a><a href="#fn34">34</a></sup></span></div></div>
+</div></div></section><section id="s3" class=""><div class="g"><h2 class="sec"><span class="k"><i>3</i>規模與時間線</span><span class="c"><span class="ph">四年少了 2.78 兆歐元，</span><span class="ph">主因<wbr>是<wbr>銀行<wbr>還款<wbr>和央行<wbr>停止<wbr>續<wbr>買<wbr>債券</span></span></h2><p class="take">錢是三條管道收回去的：銀行還掉疫情時期的優惠貸款，以及兩批債券到期後央行不再續買。到目前為止，隔夜利率相對於存款利率只動了<span class="nb">幾個基點。<sup><a href="#fn5">5</a><a href="#fn6">6</a><a href="#fn7">7</a><a href="#fn12">12</a></sup></span></p><figure class="fig w first"><figcaption><h3 class="ft">從 4.748 兆降到 1.965 兆</h3></figcaption><div class="plot2"><div aria-label="多餘流動性，單位兆歐元：2022 年 11 月高點 4.748；2023 年 2 月為止的一期平均 4.324；2024 年 1 月為止 3.529；2025 年 2 月為止 2.923；2026 年 2 月為止 2.470；2026 年 7 月為止 2.201；2026 年 12 月 17 日單日 1.965" class="card rates" role="img">
+<div class="rr"><div class="nm">2022-⁠11</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>4.748 兆</b><small><span class="nb">高點</span></small></div></div>
+<div class="rr"><div class="nm">2023-⁠02</div><div class="tr"><i class="add" style="width:91.1%"></i></div><div class="v"><b>4.324 兆</b><small>約<wbr/>三個<wbr/>月<wbr/><span class="nb">平均</span></small></div></div>
+<div class="rr"><div class="nm">2024-⁠01</div><div class="tr"><i class="add" style="width:74.3%"></i></div><div class="v"><b>3.529 兆</b><small>約<wbr/>三個<wbr/>月<wbr/><span class="nb">平均</span></small></div></div>
+<div class="rr"><div class="nm">2025-⁠02</div><div class="tr"><i class="add" style="width:61.6%"></i></div><div class="v"><b>2.923 兆</b><small>約<wbr/>三個<wbr/>月<wbr/><span class="nb">平均</span></small></div></div>
+<div class="rr"><div class="nm">2026-⁠02</div><div class="tr"><i class="add" style="width:52.0%"></i></div><div class="v"><b>2.470 兆</b><small>約<wbr/>三個<wbr/>月<wbr/><span class="nb">平均</span></small></div></div>
+<div class="rr"><div class="nm">2026-⁠07</div><div class="tr"><i class="add" style="width:46.4%"></i></div><div class="v"><b>2.201 兆</b><small>約<wbr/>三個<wbr/>月<wbr/><span class="nb">平均</span></small></div></div>
+<div class="rr tw"><div class="nm">12-⁠17</div><div class="tr"><i class="net" style="width:41.4%"></i></div><div class="v"><b>1.965 兆</b><small><span class="nb">單日</span></small></div></div>
+<div class="rkey">
+<span><i style="background:var(--b-net)"></i>高點與單日</span>
+<span><i style="background:var(--b-add)"></i>ECB 每期檢視的平均，月份是那一期的最後一個月</span>
+</div>
+</div></div><div class="ff"><div class="fnote"><p>單位是歐元，橫條長度照金額等比例。高點、平均、單日是三種不同的算法，這張圖用來看走勢，不要拿相鄰<span class="nb">兩條相減。<sup><a href="#fn2">2</a><a href="#fn5">5</a><a href="#fn6">6</a><a href="#fn19">19</a><a href="#fn20">20</a><a href="#fn21">21</a></sup></span></p></div></div></figure><figure class="fig w"><figcaption><h3 class="ft">錢<wbr>從哪裡<wbr>收<wbr>回來</h3></figcaption><div class="plot2"><div aria-label="2022 年 11 月到 2026 年 12 月的變化，單位兆歐元，約數：央行供給的錢合計少 3.79；其中長期放款少 2.09、政策債券少 1.72、每週放款多 0.02；銀行體系需要的錢變少，抵銷 1.00；多餘流動性少 2.78" class="card rates" role="img">
+<div class="rr"><div class="nm">央行<wbr/>供給<wbr/>合計</div><div class="tr"><i class="oth" style="width:100%"></i></div><div class="v"><b>約 −3.79 兆</b><small>下面<wbr/>三項<wbr/><span class="nb">相加</span></small></div></div>
+<div class="rr"><div class="nm">長期<wbr/>放款</div><div class="tr"><i class="net" style="width:55.1%"></i></div><div class="v"><b>約 −2.09 兆</b><small>多為 TLTRO <span class="nb">還款</span></small></div></div>
+<div class="rr"><div class="nm">政策<wbr/>債券</div><div class="tr"><i class="net" style="width:45.3%"></i></div><div class="v"><b>約 −1.72 兆</b><small>APP、<wbr/>PEPP 等</small></div></div>
+<div class="rr"><div class="nm">每週<wbr/>放款</div><div class="tr"><i class="add" style="width:0.5%"></i></div><div class="v"><b>約 +0.02 兆</b><small>MRO</small></div></div>
+<div class="rr"><div class="nm">需求<wbr/>變少</div><div class="tr"><i class="add" style="width:26.5%"></i></div><div class="v"><b>約 +1.00 兆</b><small>抵銷<wbr/><span class="nb">一部分</span></small></div></div>
+<div class="rr tw"><div class="nm">多餘<wbr/>流動性</div><div class="tr"><i class="net" style="width:73.5%"></i></div><div class="v"><b>約 −2.78 兆</b><small>最後的<wbr/><span class="nb">結果</span></small></div></div>
+<div class="rkey">
+<span><i style="background:var(--b-net)"></i>減少</span>
+<span><i style="background:var(--b-add)"></i>增加或抵銷</span>
+<span><i style="background:var(--b-oth)"></i>供給合計</span>
+</div>
+</div></div><div class="ff"><div class="fnote"><p><span class="rj">研究者推算</span> 全部是約數：供給面用 2022-⁠11-⁠18 與 2026-⁠12-⁠11 兩個週五的資料，多餘流動性用 2022 年 11 月高點與 2026-⁠12-⁠17，日期沒有<span class="nb">完全對齊。<sup><a href="#fn2">2</a><a href="#fn5">5</a><a href="#fn7">7</a></sup></span></p></div></div></figure><p class="take">央行收回約 3.79 兆歐元，多餘的錢卻只少約 2.78 兆，是因為銀行體系必須用掉的錢也變少了。ECB 的統計是，這筆需求平均從 2.247 兆（2022-⁠11 到 2023-⁠02）降到 1.284 兆歐元（2026-⁠05 到 07）；其中政府放在央行的存款，平均從 4,326 億降到 <span class="nb">960 億。<sup><a href="#fn5">5</a><a href="#fn6">6</a></sup></span></p><div class="tbl-wrap w">
+<table class="ctbl cw"><colgroup><col style="width:17.6%"/><col style="width:15.6%"/><col style="width:22.3%"/><col style="width:44.5%"/></colgroup>
+<thead><tr><th>收錢的管道</th><th>現在剩多少</th><th>各自的高點</th><th>怎麼收回</th></tr></thead>
+<tbody>
+<tr><td><div><b>長期放款</b><br/>LTRO，含 TLTRO</div></td><td data-l="現在​剩​多少"><div><b>292 億</b><br/>2026-⁠12-⁠11</div></td><td data-l="各自的​高點"><div>2.217 兆（2021-⁠06）<br/>少約 2.19 兆</div></td><td data-l="怎麼​收回"><div>2022 年 10 月底 ECB 調整條件後，銀行三個月內提前還了 8,065 億；第三輪 TLTRO 到 2024 年<span class="nb">底全部還清<sup><a href="#fn6">6</a><a href="#fn7">7</a><a href="#fn17">17</a></sup></span></div></td></tr>
+<tr><td><div><b>APP</b><br/>資產購<span class="nb">買計畫</span></div></td><td data-l="現在​剩​多少"><div><b>1.996 兆</b><br/>2026-⁠<span class="nb">11 月底</span></div></td><td data-l="各自的​高點"><div>3.265 兆（2022-⁠06）<br/>少約 1.27 兆</div></td><td data-l="怎麼​收回"><div>2023 年 7 月起，到期本金全<span class="nb">部不再投資<sup><a href="#fn8">8</a><a href="#fn10">10</a></sup></span></div></td></tr>
+<tr><td><div><b>PEPP</b><br/>疫情緊<span class="nb">急購債</span></div></td><td data-l="現在​剩​多少"><div><b>1.249 兆</b><br/>2026-⁠<span class="nb">11 月底</span></div></td><td data-l="各自的​高點"><div>1.696 兆（2022-⁠03）<br/>少約 4,479 億</div></td><td data-l="怎麼​收回"><div>2024 年底起，完全<span class="nb">停止再投資<sup><a href="#fn9">9</a><a href="#fn11">11</a></sup></span></div></td></tr>
+</tbody>
+</table>
+</div><p class="note">單位是歐元，減少的<span class="nb">金額是 <span class="rj">研究者推算</span>。</span>長期放款是週五餘額；APP、PEPP 是月底的帳面金額，和上面拆解圖的週資料算<span class="nb">法不同。</span></p><figure class="fig w"><figcaption><h3 class="ft">2027 年<wbr>估計<wbr>還有<wbr>約 4,408 億歐元<wbr>到期</h3></figcaption><div class="plot2"><div aria-label="ECB 預估 2027 年債券到期金額，單位億歐元：第一季 APP 709、PEPP 309，合計 1,018；第二季 892、435，合計 1,327；第三季 686、355，合計 1,041；第四季 644、378，合計 1,022" class="card stk" role="img">
+<div class="sr"><div class="nm">第一季<small>億<wbr/><span class="nb">歐元</span></small></div><div class="bar"><i class="old" style="width:53.5%">709</i><i class="mfn" style="width:23.3%">309</i></div><div class="tot">1,018</div></div>
+<div class="sr"><div class="nm">第二季<small>億<wbr/><span class="nb">歐元</span></small></div><div class="bar"><i class="old" style="width:67.2%">892</i><i class="mfn" style="width:32.8%">435</i></div><div class="tot">1,327</div></div>
+<div class="sr"><div class="nm">第三季<small>億<wbr/><span class="nb">歐元</span></small></div><div class="bar"><i class="old" style="width:51.7%">686</i><i class="mfn" style="width:26.8%">355</i></div><div class="tot">1,041</div></div>
+<div class="sr"><div class="nm">第四季<small>億<wbr/><span class="nb">歐元</span></small></div><div class="bar"><i class="old" style="width:48.6%">644</i><i class="mfn" style="width:28.5%">378</i></div><div class="tot">1,022</div></div>
+<div class="rkey">
+<span><i style="background:var(--s-old)"></i>APP，全年約 2,932 億</span>
+<span><i style="background:var(--s-mfn)"></i>PEPP，全年約 1,476 億</span>
+</div>
+</div></div><div class="ff"><div class="fnote"><p>ECB 到期表逐月相<span class="nb">加成季。<span class="rj">研究者推算</span></span> 表格最後更新日是 2026-⁠01-⁠07，ECB 註明實際到期可能和預估不同。這是債券到期的金額，多餘流動性會少多少，還要看政府存款和銀行向央<span class="nb">行借多少。<sup><a href="#fn8">8</a><a href="#fn9">9</a></sup></span></p></div></div></figure><h3 class="subh" id="s3-cost">為什麼<wbr>這會碰到<wbr>借錢<wbr>成本</h3><ol class="chain w">
+<li><div class="step"><span>2022 年起</span><span class="num">1</span></div><b><span class="ph">央行<wbr/>收錢，</span><span class="ph">銀行的<wbr/>現金<wbr/>變少</span></b>多餘流動性從 4.748 兆降到 1.965 兆歐元。<div class="srcs"><span class="nb"><span class="lv lvA">A</span><sup><a href="#fn2">2</a><a href="#fn5">5</a></sup></span></div></li>
+<li><div class="step"><span>2025-⁠10 問卷</span><span class="num">2</span></div><b>有些<wbr/>銀行<wbr/>先碰到<wbr/>自己的<wbr/>底線</b>占歐元區銀行總資產 26% 的銀行，準備金已接近自己想留的水位，前一年是 15%。<div class="srcs"><span class="lv lvA">A</span>工作人員報告，不代表 ECB <span class="nb">立場<sup><a href="#fn17">17</a></sup></span></div></li>
+<li class="now-step"><div class="step"><span>現在</span><span class="num">3</span></div><b>隔夜<wbr/>利率<wbr/>往<wbr/>存款利率靠</b>銀行借一晚的市場利率（€STR）比存款利率低 5.7 個基點，2023 年平均低 10.0 個。<div class="srcs"><span class="nb"><span class="lv lvA">A</span><span class="rj">研究者推算</span><sup><a href="#fn12">12</a><a href="#fn13">13</a></sup></span></div></li>
+<li><div class="step"><span>2026-⁠10 調查</span><span class="num">4</span></div><b>銀行<wbr/>放款<wbr/>變得<wbr/>比較挑</b>ECB 放款調查說，較低的多餘流動性和信用風險升高，讓放款標準收緊。<div class="srcs"><span class="nb"><span class="lv lvA">A</span><sup><a href="#fn16">16</a></sup></span></div></li>
+<li><div class="step"><span>2026-⁠10</span><span class="num">5</span></div><b>企業<wbr/>和家庭的<wbr/>利率</b>企業放款 3.9%、房貸 3.7%，都比 8 月高 0.1 個百分點。ECB 把上升歸因於先前的升息。<div class="srcs"><span class="nb"><span class="lv lvA">A</span><sup><a href="#fn4">4</a></sup></span></div></li>
+<li><div class="step"><span>2024-⁠09-⁠18 起</span><span class="num">6</span></div><b>央行設的<wbr/>煞車</b>銀行缺錢時，可以用央行每週一次的例行放款（MRO）來借，要多少給多少，利率固定只比存款利率高 15 個基點。<div class="srcs"><span class="nb"><span class="lv lvA">A</span><sup><a href="#fn15">15</a></sup></span></div></li>
+</ol><figure class="fig w"><div class="plot2"><div aria-label="隔夜利率 €STR 比 ECB 存款利率低多少個基點，平均值：2023 年 10.0；2024 年 8.9；2025 年 7.8；2026 年到 12 月 17 日 6.5；其中 2026 年 12 月 5.6" class="card rates" role="img">
+<div class="rr"><div class="nm">2023 年</div><div class="tr"><i class="add" style="width:100%"></i></div><div class="v"><b>低 10.0</b><small>個<wbr/><span class="nb">基點</span></small></div></div>
+<div class="rr"><div class="nm">2024 年</div><div class="tr"><i class="add" style="width:89%"></i></div><div class="v"><b>低 8.9</b><small>個<wbr/><span class="nb">基點</span></small></div></div>
+<div class="rr"><div class="nm">2025 年</div><div class="tr"><i class="add" style="width:78%"></i></div><div class="v"><b>低 7.8</b><small>個<wbr/><span class="nb">基點</span></small></div></div>
+<div class="rr"><div class="nm">2026 年</div><div class="tr"><i class="add" style="width:65%"></i></div><div class="v"><b>低 6.5</b><small>到 12-⁠17</small></div></div>
+<div class="rr tw"><div class="nm">2026-⁠12</div><div class="tr"><i class="net" style="width:56%"></i></div><div class="v"><b>低 5.6</b><small>12-⁠01 到 12-⁠17</small></div></div>
+</div></div></figure><p class="note"><span class="rj">研究者推算</span> 用每日資料取平均，橫條越短，代表隔夜利率越貼近存款利率。12-⁠17 單日是低 5.7 個基點，和 2020 年 12 月的平均相同。差距縮小是銀行借隔夜錢的條件變了一點點，不等於企業和家庭的利率<span class="nb">因此上升。<sup><a href="#fn12">12</a><a href="#fn13">13</a></sup></span></p><h3 class="subh">目前<wbr>看<wbr>得到<wbr>什麼、<wbr>看不到<wbr>什麼</h3><div class="tbl-wrap w">
+<table class="ctbl cw"><colgroup><col style="width:23.8%"/><col style="width:34.7%"/><col style="width:41.5%"/></colgroup>
+<thead><tr><th>觀察項目</th><th>最新數字</th><th>代表什麼</th></tr></thead>
+<tbody>
+<tr><td><div><b>無擔保隔夜利率</b><br/>€STR</div></td><td data-l="最新​數字"><div>比存款利率低 5.7 個基點（12-⁠17）</div></td><td data-l="代表​什麼"><div>銀行還不必付高於存款利率的<span class="nb">價格來搶錢<sup><a href="#fn12">12</a><a href="#fn13">13</a></sup></span></div></td></tr>
+<tr><td><div><b>附買回利率</b><br/>拿債券擔保<span class="nb">借現金</span></div></td><td data-l="最新​數字"><div>平均比存款利率高 1.6 個基點（5-⁠06 到 7-⁠28），前一期高 0.7 個</div></td><td data-l="代表​什麼"><div>已經略高於存款利率。工作人員報告根據到 3 月的資料說，主要是避險基金在借錢，不<span class="nb">是銀行缺錢<sup><a href="#fn5">5</a><a href="#fn17">17</a></sup></span></div></td></tr>
+<tr><td><div><b>放款標準</b></div></td><td data-l="最新​數字"><div>第三季對企業<span class="nb">再收緊</span></div></td><td data-l="代表​什麼"><div>較低的多餘流動性是原因之一；調查說主因是經濟前景的風險升高、銀行承擔風險<span class="nb">的意願下降<sup><a href="#fn16">16</a></sup></span></div></td></tr>
+<tr><td><div><b>企業與房貸利率</b></div></td><td data-l="最新​數字"><div>3.9%、3.7%（10 月）</div></td><td data-l="代表​什麼"><div>ECB 說是先前升<span class="nb">息逐步反映<sup><a href="#fn4">4</a></sup></span></div></td></tr>
+<tr><td><div><b>錢變少單獨推高幾個基點</b></div></td><td data-l="最新​數字"><div><span class="nb">看不到</span></div></td><td data-l="代表​什麼"><div>ECB 的公報和調查沒有把這<span class="nb">一項拆出來<sup><a href="#fn16">16</a></sup></span></div></td></tr>
+</tbody>
+</table>
+</div><div class="oqs"><details class="oq"><summary><span><b>原文</b>工作人員<wbr>報告<wbr>談<wbr>準備金<wbr>減少<wbr>與利率<wbr>（Occasional Paper 398，<wbr>PDF 第 18 頁）</span></summary><q>This means that moving to lower levels of reserves may, all other things being equal, be accompanied by a rise in money market rates.</q></details><details class="oq"><summary><span><b>原文</b>銀行<wbr>放款<wbr>調查<wbr>（經濟<wbr>公報 2026 年<wbr>第 7 期，<wbr>第 5 節 Financing conditions and credit developments）</span></summary><q>The funding situation of banks deteriorated further, while lower excess liquidity and greater risks to credit quality had a tightening impact on credit standards. … The reduction in the ECB monetary policy asset portfolio has had a mildly negative impact on the liquidity positions and market financing conditions of euro area banks over the last year.</q></details><details class="oq"><summary><span><b>原文</b>附買回利率<wbr>超過<wbr>存款利率的<wbr>原因<wbr>（Occasional Paper 398，<wbr>PDF 第 17 頁）</span></summary><q>The share of overnight repo trades above the DFR has increased to 40%, but this does not reflect funding pressures for banks.</q></details></div><h3 class="subh">四個<wbr>利率的<wbr>位置</h3><div class="tbl-wrap w">
+<table class="ctbl">
+<thead><tr><th>利率</th><th>12-⁠23 起</th><th>12-⁠17 當天</th><th>白話</th></tr></thead>
+<tbody>
+<tr><td><div><b>邊際放款利率</b></div></td><td data-l="12-⁠23 起"><div><b>3.15%</b></div></td><td data-l="12-⁠17 當天"><div>2.90% <span class="rj">研究者推算</span></div></td><td data-l="白話"><div>銀行急著向央行借<span class="nb">一晚的價格<sup><a href="#fn3">3</a></sup></span></div></td></tr>
+<tr><td><div><b>MRO 利率</b></div></td><td data-l="12-⁠23 起"><div><b>2.90%</b></div></td><td data-l="12-⁠17 當天"><div>2.65%</div></td><td data-l="白話"><div>銀行向央行借<span class="nb">一週的價格<sup><a href="#fn3">3</a><a href="#fn14">14</a></sup></span></div></td></tr>
+<tr><td><div><b>存款利率</b></div></td><td data-l="12-⁠23 起"><div><b>2.75%</b></div></td><td data-l="12-⁠17 當天"><div>2.50%</div></td><td data-l="白話"><div>銀行把錢放央行<span class="nb">拿到的利息<sup><a href="#fn3">3</a><a href="#fn13">13</a></sup></span></div></td></tr>
+<tr><td><div><b>€STR</b></div></td><td data-l="12-⁠23 起"><div>市<span class="nb">場決定</span></div></td><td data-l="12-⁠17 當天"><div>2.443%</div></td><td data-l="白話"><div>銀行向市場借一晚實<span class="nb">際付的利率<sup><a href="#fn12">12</a></sup></span></div></td></tr>
+</tbody>
+</table>
+</div><h3 class="subh"><span class="ph">美國 2019 年 9 月的<wbr>例子：</span><span class="ph">準備金<wbr>降到<wbr>低點，</span><span class="ph">隔夜<wbr>利率<wbr>兩天內<wbr>跳升</span></h3><p class="take">2019-⁠09-⁠16 剛好碰上企業繳稅和公債交割，美國銀行體系的準備金兩個營業日少了約 1,200 億美元，降到 1.34 兆美元，是 2012 年以來最低。有公債擔保的隔夜利率 SOFR，從 9-⁠16 的 2.43% 升到 9-⁠17 的 5% 以上。聯準會當天就開始放款，10-⁠11 又宣布每月約買 600 億美<span class="nb">元國庫券。<sup><a href="#fn25">25</a></sup></span></p><div class="tbl-wrap w">
+<table class="ctbl">
+<thead><tr><th>聯準會（美元）</th><th>2026-⁠12-⁠16 當週平均</th><th>2019-⁠09-⁠18 當週平均</th></tr></thead>
+<tbody>
+<tr><td><div><b>銀行準備金（全部）</b></div></td><td data-l="2026-⁠12-⁠16 當週​平均"><div><b>2.996 兆</b></div></td><td data-l="2019-⁠09-⁠18 當週​平均"><div>1.394 兆</div></td></tr>
+<tr><td><div><b>持有的證券</b></div></td><td data-l="2026-⁠12-⁠16 當週​平均"><div><b>6.475 兆</b></div></td><td data-l="2019-⁠09-⁠18 當週​平均"><div>3.593 兆</div></td></tr>
+</tbody>
+</table>
+</div><p class="note">美國的數字是「全部準備金」，ECB 的 1.965 兆是「超過押金的部分」，這張表用來看美國自己前<span class="nb">後的變化。<sup><a href="#fn26">26</a><a href="#fn27">27</a></sup></span></p><p class="take">兩邊的應對方式不同。聯準會由央行主動買債把準備金補回去：2025 年 12 月起又開始「準備金管理購買」，第一次排程約 400 億美元。ECB 則讓銀行自己來借：MRO 以固定利率全額供應，需要多<span class="nb">少借多少。<sup><a href="#fn15">15</a><a href="#fn28">28</a></sup></span></p><div class="oqs"><details class="oq"><summary><span><b>原文</b>聯準會<wbr>職員<wbr>短文<wbr>談 2019 年 9 月的<wbr>低點<wbr>（FEDS Notes，<wbr>2020-⁠02-⁠27，<wbr>What Happened in the Fed Funds Market? 段）</span></summary><q>The large drop in reserves on September 13 and 16 to $1.34 trillion, the lowest level since 2012, affected fed funds trading in mid-September.</q></details></div><figure class="fig w"><figcaption><h3 class="ft">接下來 52 天的<wbr>日程</h3></figcaption><div class="plot2"><div aria-label="從 12 月 19 日起算：3 天後 12 月 22 日本期結束；4 天後 12 月 23 日新利率生效；18 天後 2027 年 1 月 6 日公布債券持有量；47 天後 2 月 4 日利率會議；52 天後 2 月 9 日下一期結束" class="card ms" role="img">
+<div class="bars">
+<div><b>3 天</b><i style="height:5.8%"></i></div>
+<div><b>4 天</b><i style="height:7.7%"></i></div>
+<div><b>18 天</b><i style="height:34.6%"></i></div>
+<div><b>47 天</b><i style="height:90.4%"></i></div>
+<div><b>52 天</b><i style="height:100%"></i></div>
+</div>
+<div class="lab">
+<div>12-⁠22<small>本期<wbr/><span class="nb">結束</span></small></div><div>12-⁠23<small>新<wbr/><span class="nb">利率</span></small></div><div>01-⁠06<small>債券<wbr/><span class="nb">資料</span></small></div><div>02-⁠04<small>利率<wbr/><span class="nb">會議</span></small></div><div>02-⁠09<small>下期<wbr/><span class="nb">結束</span></small></div>
+</div>
+<div aria-hidden="true" class="ruler">
+<span class="wait" style="flex:4"> </span><span class="s" style="flex:14">14 天</span><span class="s" style="flex:29">29 天</span><span style="flex:5"> </span>
+</div>
+</div></div><div class="ff"><div class="fnote"><p>天數從 2026-⁠12-⁠19 起算，柱高照天數<span class="nb">等比例。<span class="rj">研究者推算</span></span> 「本期」指計算押金<span class="nb">的維持期。<sup><a href="#fn1">1</a><a href="#fn3">3</a><a href="#fn8">8</a><a href="#fn23">23</a><a href="#fn24">24</a></sup></span></p></div></div></figure><h3 class="subh">從 2012 年<wbr>到現在</h3><ol class="tl w">
+<li class="us"><div class="d">2012</div><div class="e">ECB 把最低準備率從 2% 降到 1%（<span class="nb">路透稿）。<span class="lv lvC">C</span><sup><a href="#fn34">34</a></sup></span></div></li>
+<li class="us"><div class="d">2020-⁠05⁠～⁠07</div><div class="e">疫情時期央行大量購債和放款，多餘流動性平均升到 2.364 兆歐元，前一期約 <span class="nb">1.854 兆。<span class="lv lvA">A</span> <span class="rj">研究者推算</span><sup><a href="#fn18">18</a></sup></span></div></li>
+<li class="us"><div class="d">2022-⁠07-⁠01</div><div class="e">APP 不再擴大持有；持有量在 6 月底到頂，<span class="nb">3.265 兆歐元。<span class="lv lvA">A</span><sup><a href="#fn8">8</a><a href="#fn10">10</a></sup></span></div></li>
+<li class="us"><div class="d">2022-⁠11</div><div class="e">多餘流動性到頂，4.748 兆歐元。同月起銀行提前還 TLTRO：11 月 2,963 億、12 月 4,475 億、次年 1 月 <span class="nb">627 億。<span class="lv lvA">A</span><sup><a href="#fn5">5</a><a href="#fn6">6</a></sup></span></div></li>
+<li class="us"><div class="d">2023-⁠07</div><div class="e">APP 到期本金全部不<span class="nb">再投資。<span class="lv lvA">A</span><sup><a href="#fn8">8</a></sup></span></div></li>
+<li class="us"><div class="d">2024-⁠03-⁠13</div><div class="e">ECB 公布新的操作架構：MRO 與存款利率的差從 50 縮到 15 個基點，9-⁠18 生效；準備率維持 1%；2026 年檢討關<span class="nb">鍵參數。<span class="lv lvA">A</span><sup><a href="#fn15">15</a></sup></span></div></li>
+<li class="us"><div class="d">2024 年底</div><div class="e">PEPP 完全停止再投資；第三輪 TLTRO 全<span class="nb">部還清。<span class="lv lvA">A</span><sup><a href="#fn9">9</a><a href="#fn17">17</a></sup></span></div></li>
+<li class="us"><div class="d">2026-⁠06-⁠17</div><div class="e">超過押金的錢，不管放在活期帳戶或存款機制，一律照存款利<span class="nb">率計息。<span class="lv lvA">A</span><sup><a href="#fn22">22</a></sup></span></div></li>
+<li class="us"><div class="d">2026-⁠07-⁠01</div><div class="e">路透引述六位消息人士：ECB 考慮把準備率加倍到 2%，還沒有在理事會正<span class="nb">式討論。<span class="lv lvC">C</span><sup><a href="#fn35">35</a></sup></span></div></li>
+<li class="us"><div class="d">2026-⁠11-⁠18</div><div class="e">路透引述四位消息人士：11-⁠25 會討論，決定可能延到 12-⁠17。<span class="nb"><span class="lv lvC">C</span><sup><a href="#fn34">34</a></sup></span></div></li>
+<li class="big"><div class="d">2026-⁠12-⁠15</div><div class="e"><b>多餘流動性 1.989 兆歐元，跌破 2 兆</b>，前一天還有 <span class="nb">2.007 兆。<span class="lv lvA">A</span><sup><a href="#fn2">2</a></sup></span></div></li>
+<li class="us"><div class="d">2026-⁠12-⁠17</div><div class="e">ECB 升息 0.25 個百分點；拉加德答最低準備金當天沒辯論、之後會談。當天多餘流動性 <span class="nb">1.965 兆歐元。<span class="lv lvA">A</span><sup><a href="#fn2">2</a><a href="#fn3">3</a><a href="#fn4">4</a></sup></span></div></li>
+</ol></div></section><section id="s4" class="tA"><div class="g"><h2 class="sec"><span class="k"><i>4</i>各方說法</span><span class="c"><span class="ph">官方<wbr>只說押金的<wbr>事<wbr>會再談，</span><span class="ph">調高<wbr>到 2% 是<wbr>匿名<wbr>消息</span></span></h2><p class="take">五個常見說法裡，只有「低於 2 兆」有 ECB 資料直接證實。最低準備金的部分，官方說法和匿名消息要<span class="nb">分開看。</span></p><div class="rul w">
+<div class="r"><div class="issue">多餘的<wbr/>錢<wbr/>低於 2 兆歐元<small>新浪快訊、記<span class="nb">者提問</span></small></div><span class="chip ok"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="currentColor" r="8"></circle><path d="M4.8 8.8l2.5 2.5 4.9-5.2" fill="none" stroke="var(--paper)" stroke-width="1.8"></path></svg>成立</span><div class="why">ECB 日資料連三天低於 2 兆，12-⁠17 為 <span class="nb">1.965 兆。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></span></div></div>
+<div class="r"><div class="issue">2020 年<wbr/>以來<wbr/>首次<small>新<span class="nb">浪快訊</span></small></div><span class="chip mid"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="none" r="7.2" stroke="currentColor" stroke-width="1.6"></circle><path d="M8.5 1.3a7.2 7.2 0 0 1 0 14.4z" fill="currentColor"></path></svg>資料不推翻</span><div class="why">ECB 資料與這個說法相容，但「首次」是快訊<span class="nb">自己寫的。<sup><a href="#fn2">2</a><a href="#fn18">18</a><a href="#fn31">31</a></sup></span></div></div>
+<div class="r"><div class="issue">調高<wbr/>最低<wbr/>準備金<wbr/>已經定了<small>從路透報導延伸<span class="nb">的理解</span></small></div><span class="chip bad"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="currentColor" r="8"></circle><path d="M5.6 5.6l5.8 5.8M11.4 5.6l-5.8 5.8" stroke="var(--paper)" stroke-width="1.8"></path></svg>沒有決定</span><div class="why">拉加德：當天沒辯論，之後<span class="nb">會回來談。<sup><a href="#fn4">4</a></sup></span></div></div>
+<div class="r"><div class="issue">開放<wbr/>非銀行<wbr/>機構<wbr/>向 ECB 借錢<small>記<span class="nb">者提問</span></small></div><span class="chip out"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="none" r="7.2" stroke="currentColor" stroke-width="1.6"></circle><path d="M5 8.5h7" stroke="currentColor" stroke-width="1.8"></path></svg>沒有辯論</span><div class="why">拉加德：這件事完全沒<span class="nb">有辯論過。<sup><a href="#fn4">4</a></sup></span></div></div>
+<div class="r"><div class="issue">錢<wbr/>變少<wbr/>已經<wbr/>明顯<wbr/>推<wbr/>高<wbr/>借錢<wbr/>成本<small>常見<span class="nb">的推論</span></small></div><span class="chip mid"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="none" r="7.2" stroke="currentColor" stroke-width="1.6"></circle><path d="M8.5 1.3a7.2 7.2 0 0 1 0 14.4z" fill="currentColor"></path></svg>目前小幅</span><div class="why">€STR 仍低於存款利率 5.7 個基點；放款標準收緊有它的份，幅度沒有<span class="nb">官方數字。<sup><a href="#fn12">12</a><a href="#fn13">13</a><a href="#fn16">16</a></sup></span></div></div>
+</div><div class="cl w"><div class="cc"><div class="top"><span class="lv lvA">A</span></div><p class="who">ECB 決定<wbr>稿<wbr>（12-⁠17）</p><p class="say">三項利率各升 0.25 個百分點；APP、PEPP 持有量照「可預期的節奏」下降，到期本金不<span class="nb">再投資。</span></p><p class="chk"><b>核對</b>持有量確實在降，11 月 APP 少 352 億、PEPP 少 <span class="nb">159 億歐元。<sup><a href="#fn3">3</a><a href="#fn8">8</a><a href="#fn9">9</a></sup></span></p></div><div class="cc"><div class="top"><span class="lv lvA">A</span><span class="lv lvU">單方說法</span></div><p class="who">拉加<wbr>德<wbr>（12-⁠<span class="nb">17 記者會）</span></p><p class="say">來借一週期和較長期例行放款（MRO、LTRO）的銀行多了幾家，她認為這對 ECB 的架構設計是<span class="nb">好消息。</span></p><details class="oq"><summary><span><b>原文</b>記者會<wbr>逐字稿，<wbr>談<wbr>多餘<wbr>流動性的<wbr>那一段</span></summary><q>We are seeing, and this is, I think, good news for the way in which we structure our operational framework, but we are seeing a few more banks actually coming to the MROs and also to the LTROs. There is a not insignificant increase in that.</q></details><p class="chk"><b>核對</b>MRO 餘額 11 月底升到 281 億歐元，是 2019 年以來週資料最高，12-⁠11 回到 <span class="nb">189 億。<span class="rj">研究者推算</span><sup><a href="#fn4">4</a><a href="#fn7">7</a></sup></span></p></div><div class="cc"><div class="top"><span class="lv lvA">A</span></div><p class="who">記者<wbr>（12-⁠17 記者會<wbr><span class="nb">提問）</span></p><p class="say">問最低準備金何時決定，並說多餘流動性已經跌破 2 兆，「有些人說你們的窗口正<span class="nb">在關閉」。</span></p><p class="chk"><b>核對</b>2 兆對得上日資料；「有些人」是誰，提問<span class="nb">裡沒有講。<sup><a href="#fn2">2</a><a href="#fn4">4</a></sup></span></p></div><div class="cc"><div class="top"><span class="lv lvA">A</span></div><p class="who">ECB 銀行<wbr>放款<wbr>調查<wbr>（2026-⁠10）</p><p class="say">銀行回報，ECB 資產組合縮小，過去一年對它們的流動性和市場融資條件有「輕微負面」影響，對獲利則略<span class="nb">為正面。</span></p><p class="chk">這是銀行自己填的問卷，調查期間是 9-⁠21 到 10-⁠06，早於跌破 <span class="nb">2 兆。<sup><a href="#fn16">16</a></sup></span></p></div><div class="cc"><div class="top"><span class="lv lvA">A</span></div><p class="who">歐元<wbr>體系<wbr>工作人員<wbr>報告<wbr>（第 398 號）</p><p class="say">準備金仍然充裕，但分布不均。報告預估每年約少 4,700 億歐元，到 2026 年底，占總資產 50% 的銀行會碰到自己想留<span class="nb">的水位。</span></p><details class="oq"><summary><span><b>原文</b>報告 PDF 第 15 頁</span></summary><q>Looking ahead, reserves are projected to decline by about €470 billion per year, though this projection is highly uncertain (Chart A.1a).</q></details><p class="chk">這是作者的預估，報告自己說高度不確定；封面聲明不代表 ECB <span class="nb">立場。<sup><a href="#fn17">17</a></sup></span></p></div><div class="cc"><div class="top"><span class="lv lvC">C</span></div><p class="who"><span class="ph">路透<wbr>（11-⁠18，</span><span class="ph">四位<wbr>匿名<wbr>消息人士）</span></p><p class="say">準備率可能從 1% 調到 2%，多數央行總裁支持。路透估算，央行體系每年可少付約 44 億歐<span class="nb">元利息。</span></p><p class="chk">ECB 發言人當時不予置評；2% 在官方文件<span class="nb">裡找不到。<sup><a href="#fn34">34</a></sup></span></p></div><div class="cc"><div class="top"><span class="lv lvC">C</span></div><p class="who">ING 銀行<wbr>分析<wbr>稿<wbr>（11-⁠19）</p><p class="say">如果準備率加倍，會立刻再拿掉約 1,750 億歐元，短期資金利率會更接近開始上升<span class="nb">的位置。</span></p><p class="chk">這是 ING 的估算，金額和現行押金 1,773 億同一個量級。ING 說 2.1 兆已進入 ECB 估計過的「不再算充裕」範圍，沒有附出處，這篇也<span class="nb">沒有查到。<sup><a href="#fn1">1</a><a href="#fn36">36</a></sup></span></p></div></div></div></section><section id="s5" class="tB"><div class="g"><h2 class="sec"><span class="k"><i>5</i>對台灣的影響</span><span class="c"><span class="ph">官方<wbr>文件<wbr>沒有<wbr>提到，</span><span class="ph">能看的<wbr>是<wbr>在歐元區<wbr>借錢的<wbr>利率</span></span></h2><p class="take">在歐元區有據點、向當地銀行借錢的企業，可以看下面三個官方數字；前兩個是借款人實際付的利率，第三個是歐洲央行的政<span class="nb">策利率。</span></p><div class="cnt w">
+<div><b>3.9%</b><span>歐元區企業放款利率（9、10 月），8 月是 <span class="nb">3.8%<sup><a href="#fn4">4</a></sup></span></span></div>
+<div><b>3.7%</b><span>歐元區房貸利率（10 月），8、9 月是 <span class="nb">3.6%<sup><a href="#fn4">4</a></sup></span></span></div>
+<div><b>2.75%</b><span>ECB 存款利率，2026-⁠12-⁠23 起；之前是 <span class="nb">2.50%<sup><a href="#fn3">3</a><a href="#fn13">13</a></sup></span></span></div>
+</div><p class="note">前兩個數字主要反映 ECB 先前的升息，12-⁠17 這次升息還沒<span class="nb">有算進去。<sup><a href="#fn4">4</a></sup></span>台灣央行 12-⁠17 也升息，本站 2026-⁠12-⁠18 談 ECB 升息與通膨預測的文章寫過；兩件事在文件上沒<span class="nb">有關聯。</span></p></div></section><section id="s6" class=""><div class="g"><h2 class="sec"><span class="k"><i>6</i>接下來看什麼</span><span class="c">接下來<wbr>看<wbr>隔夜<wbr>利率<wbr>有沒有<wbr>超過<wbr>存款利率、<wbr>法定<wbr>押金<wbr>有沒有<wbr>正式<wbr>決定</span></h2><p class="take">本文的判斷是「照既定步調收錢，對借錢成本的影響目前還小」。下面任何一項出現變化，這個判斷<span class="nb">就要改。</span></p><div class="nx w">
+<div class="nr"><div class="d">2026-⁠12-⁠23</div><div class="t">存款利率升到 2.75%，看隔夜利率（€STR）有沒有跟著升、差距維持在多少。如果它開始高於存款利率（12-⁠17 低 5.7 個基點），代表銀行得付更高的價格搶錢，「影響還小」<span class="nb">就不成立。<sup><a href="#fn3">3</a><a href="#fn12">12</a></sup></span></div></div>
+<div class="nr"><div class="d u">每週</div><div class="t">ECB 週財報裡，每週例行放款（MRO）的餘額。如果連續幾週高於 11 月底的 281 億歐元，代表更多銀行要靠央行放<span class="nb">款補現金。<sup><a href="#fn7">7</a></sup></span></div></div>
+<div class="nr"><div class="d">2027-⁠01-⁠06</div><div class="t">歐洲中部時間 15:00（台灣 22:00），公布 12 月底的 APP、PEPP 持有量。ECB 年初預估 12 月到期 104 億和 58 億歐元；如果持有量沒有下降，「既定步調」的說法<span class="nb">就要重查。<sup><a href="#fn8">8</a><a href="#fn9">9</a></sup></span></div></div>
+<div class="nr"><div class="d">2027-⁠02-⁠04</div><div class="t">利率會議與記者會，拉加德說這是她最後一次。如果會後公布最低準備金的正式決定，才會有官方版的準備率、生效日和收走多少錢。這類決定也可能放在 ECB 的「其他決定」<span class="nb">頁。<sup><a href="#fn4">4</a><a href="#fn22">22</a><a href="#fn24">24</a></sup></span></div></div>
+<div class="nr"><div class="d u">日期未定</div><div class="t">操作架構的盤點。看押金比率、例行放款比存款利率貴多少這些規定<span class="nb">有沒有改。<sup><a href="#fn4">4</a><a href="#fn15">15</a></sup></span></div></div>
+<div class="nr"><div class="d u">日期未定</div><div class="t">經濟公報第 8 期的流動性專文，會有 ECB 自己整理的 2026 年下半年數字。如果附買回利率超過存款利率的幅度比 1.6 個基點明顯擴大，借錢成本那一<span class="nb">段要重寫。<sup><a href="#fn5">5</a></sup></span></div></div>
+</div><div class="miss w">
+<h3>這篇<wbr/>沒涵蓋的</h3>
+<ul>
+<li>跌破 2 兆那一週的細項：12-⁠11 到 12-⁠17 少了約 605 億歐元，是債券到期、政府存款還是其他原因，要等之後的<span class="nb">週財報。<span class="rj">研究者推算</span></span></li>
+<li>2 兆歐元代表什麼：ECB 沒有公布「準備金不再充裕」的金額門檻。</li>
+<li>各國、各類銀行分到多少：工作人員報告只說分布不均，沒有逐國數字。</li>
+<li>調高最低準備金的官方內容：沒有提案或草案可以核對；路透的報導只看到轉載版。</li>
+<li>聯準會 2026 年目前每月買多少國庫券：這篇只查到 2025 年 12 月的啟動公告。</li>
+<li>兩處官方數字對不上，原因不明：10-⁠28 的多餘流動性，經濟公報第 7 期寫 2.095 兆，日資料是 2.113 兆，本文用日資料；11 月底的 APP，同一頁的說明文字寫 2.224 兆，表格是 1.996 兆，本<span class="nb">文用表格。<sup><a href="#fn2">2</a><a href="#fn8">8</a><a href="#fn16">16</a></sup></span></li>
+</ul>
+</div><div class="related w">
+<h3>相關議題<small>這篇沒展開、值得再追的問題；之後做成解析會在這裡<span class="nb">加連結</span></small></h3>
+<ol>
+<li><span class="rq">€<wbr/>STR 與存款利率的差，<wbr/>是不是<wbr/>真的<wbr/>跟<wbr/>著<wbr/>多餘<wbr/>流動性<wbr/>減少<wbr/>而<wbr/>縮小？</span><span class="rw">若看不出關係，「錢變少會推高借錢成本」就還只是機制說法，不是已發生的事。</span></li>
+<li><span class="rq">Eurosystem 每年<wbr/>付給<wbr/>銀行的<wbr/>準備金<wbr/>利息，<wbr/>現在<wbr/>比 2023 年<wbr/>高點<wbr/>多還是少？</span><span class="rw">最低準備金討論的主要動機是央行自己的利息成本，先量出這筆帳才知道有多重。</span></li>
+<li><span class="rq">2019 年<wbr/>美國<wbr/>附買回利率<wbr/>因<wbr/>準備金<wbr/>不足<wbr/>飆高，<wbr/>歐元區<wbr/>附買回利率<wbr/>現在<wbr/>離<wbr/>存款利率<wbr/>多遠？</span><span class="rw">答案決定「目前借錢成本影響還小」這個說法站不站得住。</span></li>
+<li><span class="rq">歐元區<wbr/>銀行<wbr/>對企業的<wbr/>新<wbr/>放款<wbr/>利率<wbr/>與 €<wbr/>STR 的差，<wbr/>今年<wbr/>有沒有<wbr/>擴大？</span><span class="rw">看銀行把資金變緊的成本轉嫁給借款人多少，補上這篇查不到的那一塊。</span></li>
+</ol>
+</div></div></section></main><section id="sources" class="src"><div class="g"><h2 class="sec"><span class="k"><i></i></span><span class="c">來源<wbr>與核對</span></h2><p class="trial"><b>這篇怎麼寫的：</b>金額和利率都取自 ECB 與聯準會的原始資料或公告，引用的原文句子逐句對過官方頁面。標「研究者推算」的是本文用官方數字算出來的。新浪、路透、ING 只用來說明「誰這樣說」，不當<span class="nb">成事實。</span></p><div class="w"><svg class="dots" viewBox="0 0 884 64" role="img" aria-label="註腳 36 則：官方原文 30 則、單方說法 0 則、單一媒體 6 則" xmlns="http://www.w3.org/2000/svg"><circle class="sd sdA" cx="15" cy="15" r="12.5" data-t="第 1 則|官方原文" /><text class="sdt sdtA" x="15" y="19.6" text-anchor="middle" >1</text><circle class="sd sdA" cx="49" cy="15" r="12.5" data-t="第 2 則|官方原文" /><text class="sdt sdtA" x="49" y="19.6" text-anchor="middle" >2</text><circle class="sd sdA" cx="83" cy="15" r="12.5" data-t="第 3 則|官方原文" /><text class="sdt sdtA" x="83" y="19.6" text-anchor="middle" >3</text><circle class="sd sdA" cx="117" cy="15" r="12.5" data-t="第 4 則|官方原文" /><text class="sdt sdtA" x="117" y="19.6" text-anchor="middle" >4</text><circle class="sd sdA" cx="151" cy="15" r="12.5" data-t="第 5 則|官方原文" /><text class="sdt sdtA" x="151" y="19.6" text-anchor="middle" >5</text><circle class="sd sdA" cx="185" cy="15" r="12.5" data-t="第 6 則|官方原文" /><text class="sdt sdtA" x="185" y="19.6" text-anchor="middle" >6</text><circle class="sd sdA" cx="219" cy="15" r="12.5" data-t="第 7 則|官方原文" /><text class="sdt sdtA" x="219" y="19.6" text-anchor="middle" >7</text><circle class="sd sdA" cx="253" cy="15" r="12.5" data-t="第 8 則|官方原文" /><text class="sdt sdtA" x="253" y="19.6" text-anchor="middle" >8</text><circle class="sd sdA" cx="287" cy="15" r="12.5" data-t="第 9 則|官方原文" /><text class="sdt sdtA" x="287" y="19.6" text-anchor="middle" >9</text><circle class="sd sdA" cx="321" cy="15" r="12.5" data-t="第 10 則|官方原文" /><text class="sdt sdtA" x="321" y="19.6" text-anchor="middle" >10</text><circle class="sd sdA" cx="355" cy="15" r="12.5" data-t="第 11 則|官方原文" /><text class="sdt sdtA" x="355" y="19.6" text-anchor="middle" >11</text><circle class="sd sdA" cx="389" cy="15" r="12.5" data-t="第 12 則|官方原文" /><text class="sdt sdtA" x="389" y="19.6" text-anchor="middle" >12</text><circle class="sd sdA" cx="423" cy="15" r="12.5" data-t="第 13 則|官方原文" /><text class="sdt sdtA" x="423" y="19.6" text-anchor="middle" >13</text><circle class="sd sdA" cx="457" cy="15" r="12.5" data-t="第 14 則|官方原文" /><text class="sdt sdtA" x="457" y="19.6" text-anchor="middle" >14</text><circle class="sd sdA" cx="491" cy="15" r="12.5" data-t="第 15 則|官方原文" /><text class="sdt sdtA" x="491" y="19.6" text-anchor="middle" >15</text><circle class="sd sdA" cx="525" cy="15" r="12.5" data-t="第 16 則|官方原文" /><text class="sdt sdtA" x="525" y="19.6" text-anchor="middle" >16</text><circle class="sd sdA" cx="559" cy="15" r="12.5" data-t="第 17 則|官方原文" /><text class="sdt sdtA" x="559" y="19.6" text-anchor="middle" >17</text><circle class="sd sdA" cx="593" cy="15" r="12.5" data-t="第 18 則|官方原文" /><text class="sdt sdtA" x="593" y="19.6" text-anchor="middle" >18</text><circle class="sd sdA" cx="627" cy="15" r="12.5" data-t="第 19 則|官方原文" /><text class="sdt sdtA" x="627" y="19.6" text-anchor="middle" >19</text><circle class="sd sdA" cx="661" cy="15" r="12.5" data-t="第 20 則|官方原文" /><text class="sdt sdtA" x="661" y="19.6" text-anchor="middle" >20</text><circle class="sd sdA" cx="695" cy="15" r="12.5" data-t="第 21 則|官方原文" /><text class="sdt sdtA" x="695" y="19.6" text-anchor="middle" >21</text><circle class="sd sdA" cx="729" cy="15" r="12.5" data-t="第 22 則|官方原文" /><text class="sdt sdtA" x="729" y="19.6" text-anchor="middle" >22</text><circle class="sd sdA" cx="763" cy="15" r="12.5" data-t="第 23 則|官方原文" /><text class="sdt sdtA" x="763" y="19.6" text-anchor="middle" >23</text><circle class="sd sdA" cx="797" cy="15" r="12.5" data-t="第 24 則|官方原文" /><text class="sdt sdtA" x="797" y="19.6" text-anchor="middle" >24</text><circle class="sd sdA" cx="831" cy="15" r="12.5" data-t="第 25 則|官方原文" /><text class="sdt sdtA" x="831" y="19.6" text-anchor="middle" >25</text><circle class="sd sdA" cx="865" cy="15" r="12.5" data-t="第 26 則|官方原文" /><text class="sdt sdtA" x="865" y="19.6" text-anchor="middle" >26</text><circle class="sd sdA" cx="15" cy="49" r="12.5" data-t="第 27 則|官方原文" /><text class="sdt sdtA" x="15" y="53.6" text-anchor="middle" >27</text><circle class="sd sdA" cx="49" cy="49" r="12.5" data-t="第 28 則|官方原文" /><text class="sdt sdtA" x="49" y="53.6" text-anchor="middle" >28</text><circle class="sd sdA" cx="83" cy="49" r="12.5" data-t="第 29 則|官方原文" /><text class="sdt sdtA" x="83" y="53.6" text-anchor="middle" >29</text><circle class="sd sdA" cx="117" cy="49" r="12.5" data-t="第 30 則|官方原文" /><text class="sdt sdtA" x="117" y="53.6" text-anchor="middle" >30</text><circle class="sd sdC" cx="151" cy="49" r="12.5" data-t="第 31 則|單一媒體" /><text class="sdt sdtC" x="151" y="53.6" text-anchor="middle" >31</text><circle class="sd sdC" cx="185" cy="49" r="12.5" data-t="第 32 則|單一媒體" /><text class="sdt sdtC" x="185" y="53.6" text-anchor="middle" >32</text><circle class="sd sdC" cx="219" cy="49" r="12.5" data-t="第 33 則|單一媒體" /><text class="sdt sdtC" x="219" y="53.6" text-anchor="middle" >33</text><circle class="sd sdC" cx="253" cy="49" r="12.5" data-t="第 34 則|單一媒體" /><text class="sdt sdtC" x="253" y="53.6" text-anchor="middle" >34</text><circle class="sd sdC" cx="287" cy="49" r="12.5" data-t="第 35 則|單一媒體" /><text class="sdt sdtC" x="287" y="53.6" text-anchor="middle" >35</text><circle class="sd sdC" cx="321" cy="49" r="12.5" data-t="第 36 則|單一媒體" /><text class="sdt sdtC" x="321" y="53.6" text-anchor="middle" >36</text></svg><ul class="lg srck"><li><i class="kA"></i>官方原文 30 則</li><li><i class="kC"></i>單一媒體 6 則</li></ul><p class="note srcn">圓點裡的數字就是註<span class="nb">腳編號。</span></p></div><div class="stats">
+<div class="stat"><b>36</b><span>則<wbr/>來源，<wbr/>其中 30 則是<wbr/>官方<wbr/>文件<wbr/>或<wbr/>資料</span></div>
+<div class="stat"><b>2026-⁠12-⁠17</b><span>ECB 日<wbr/>資料<wbr/>目前<wbr/>最新的<wbr/>一天</span></div>
+</div><div class="fn full2"><ol>
+<li id="fn1"><span class="lv lvA">A</span>ECB，Liquidity analysis（每日流動性），2026-⁠12-⁠17 資料，<a href="https://www.ecb.europa.eu/mopo/liq/html/index.en.html">ecb.europa.eu/mopo/liq</a>。</li>
+<li id="fn2"><span class="lv lvA">A</span>ECB 資料入口，ILM 日資料（多餘流動性等），到 2026-⁠12-⁠17，<a href="https://data-api.ecb.europa.eu/service/data/ILM/D.U2.C.EXLIQ+MRR+L020100+L020200+A050500+NLIQ+TOMO.U2.EUR?startPeriod=2019-01-01&amp;format=csvdata&amp;detail=dataonly">data-api.ecb.europa.eu ILM 日資料</a>。官方的多餘流動性日數列從 2024-⁠09-⁠27 開始，更早的日期是本文回推。</li>
+<li id="fn3"><span class="lv lvA">A</span>ECB，Monetary policy decisions，2026-⁠12-⁠17，<a href="https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html">ecb.europa.eu 決定稿</a>。</li>
+<li id="fn4"><span class="lv lvA">A</span>ECB，Monetary policy statement 記者會聲明與問答逐字稿，2026-⁠12-⁠17，<a href="https://www.ecb.europa.eu/press/press_conference/monetary-policy-statement/2026/html/ecb.is261217~6ec8abb070.en.html">ecb.europa.eu 逐字稿</a>。</li>
+<li id="fn5"><span class="lv lvA">A</span>ECB 經濟公報 2026 年第 6 期，Liquidity conditions and monetary policy operations from 6 May to 28 July 2026，<a href="https://www.ecb.europa.eu/press/economic-bulletin/focus/2026/html/ecb.ebbox202606_07~68d5d49c60.en.html">ecb.europa.eu 專文</a>。</li>
+<li id="fn6"><span class="lv lvA">A</span>ECB 經濟公報 2023 年第 2 期，2022-⁠11-⁠02 到 2023-⁠02-⁠07 流動性專文，<a href="https://www.ecb.europa.eu/press/economic-bulletin/focus/2023/html/ecb.ebbox202302_08~835d6a1b6c.en.html">ecb.europa.eu 專文</a>。</li>
+<li id="fn7"><span class="lv lvA">A</span>ECB 資料入口，ILM 週資料（歐元體系週財報），2019 年第 1 週到 2026 年第 50 週，<a href="https://data-api.ecb.europa.eu/service/data/ILM/W.U2.C.A050100+A050200+A050500+A070100+L020100+L020200+L050100.U2.EUR?startPeriod=2019-W01&amp;format=csvdata&amp;detail=dataonly">data-api.ecb.europa.eu ILM 週資料</a>。</li>
+<li id="fn8"><span class="lv lvA">A</span>ECB，Asset purchase programmes（APP 持有量、到期預估、公布日程），<a href="https://www.ecb.europa.eu/mopo/implement/app/html/index.en.html">ecb.europa.eu APP 頁</a>。</li>
+<li id="fn9"><span class="lv lvA">A</span>ECB，Pandemic emergency purchase programme（PEPP 持有量與到期預估），<a href="https://www.ecb.europa.eu/mopo/implement/pepp/html/index.en.html">ecb.europa.eu PEPP 頁</a>。</li>
+<li id="fn10"><span class="lv lvA">A</span>ECB，APP 歷史持有量（CSV），<a href="https://www.ecb.europa.eu/mopo/pdf/APP_breakdown_history.csv">APP_breakdown_history.csv</a>。3.265 兆是四個子計畫相加。</li>
+<li id="fn11"><span class="lv lvA">A</span>ECB，PEPP 歷史持有量（CSV），<a href="https://www.ecb.europa.eu/mopo/pdf/PEPP_breakdown_history.csv">PEPP_breakdown_history.csv</a>。</li>
+<li id="fn12"><span class="lv lvA">A</span>ECB 資料入口，€STR 日資料，到 2026-⁠12-⁠17，<a href="https://data-api.ecb.europa.eu/service/data/EST/B.EU000A2X2A25.WT?startPeriod=2019-10-01&amp;format=csvdata&amp;detail=dataonly">data-api.ecb.europa.eu EST</a>。</li>
+<li id="fn13"><span class="lv lvA">A</span>ECB 資料入口，存款利率日資料，<a href="https://data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.4F.KR.DFR.LEV?startPeriod=2019-01-01&amp;format=csvdata&amp;detail=dataonly">data-api.ecb.europa.eu DFR</a>。</li>
+<li id="fn14"><span class="lv lvA">A</span>ECB 資料入口，MRO 利率日資料，<a href="https://data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.4F.KR.MRR_FR.LEV?startPeriod=2019-01-01&amp;format=csvdata&amp;detail=dataonly">data-api.ecb.europa.eu MRR_FR</a>。</li>
+<li id="fn15"><span class="lv lvA">A</span>ECB 理事會聲明，Changes to the operational framework for implementing monetary policy，2024-⁠03-⁠13，<a href="https://www.ecb.europa.eu/press/pr/date/2024/html/ecb.pr240313~807e240020.en.html">ecb.europa.eu 聲明</a>。</li>
+<li id="fn16"><span class="lv lvA">A</span>ECB 經濟公報 2026 年第 7 期（含 10 月銀行放款調查），<a href="https://www.ecb.europa.eu/press/economic-bulletin/html/eb202607.en.html">ecb.europa.eu 第 7 期</a>。</li>
+<li id="fn17"><span class="lv lvA">A</span>歐元體系工作人員報告，ECB Occasional Paper Series No 398，<a href="https://www.ecb.europa.eu/pub/pdf/scpops/ecb.op398.en.pdf">ecb.op398.en.pdf</a>。封面聲明不代表 ECB 立場。</li>
+<li id="fn18"><span class="lv lvA">A</span>ECB 經濟公報 2020 年第 6 期，2020-⁠05-⁠06 到 07-⁠21 流動性專文，<a href="https://www.ecb.europa.eu/press/economic-bulletin/focus/2020/html/ecb.ebbox202006_03~7a1d35b0f3.en.html">ecb.europa.eu 專文</a>。前一期平均約 1.854 兆是本文用增加的金額回推。</li>
+<li id="fn19"><span class="lv lvA">A</span>ECB 經濟公報 2024 年第 2 期，2023-⁠11-⁠01 到 2024-⁠01-⁠30 流動性專文，<a href="https://www.ecb.europa.eu/press/economic-bulletin/focus/2024/html/ecb.ebbox202402_06~dd80f9e4ff.en.html">ecb.europa.eu 專文</a>。</li>
+<li id="fn20"><span class="lv lvA">A</span>ECB 經濟公報 2025 年第 2 期，2024-⁠10-⁠23 到 2025-⁠02-⁠04 流動性專文，<a href="https://www.ecb.europa.eu/press/economic-bulletin/focus/2025/html/ecb.ebbox202502_08~9cf9f6ac21.en.html">ecb.europa.eu 專文</a>。</li>
+<li id="fn21"><span class="lv lvA">A</span>ECB 經濟公報 2026 年第 2 期，2025-⁠11-⁠05 到 2026-⁠02-⁠10 流動性專文，<a href="https://www.ecb.europa.eu/press/economic-bulletin/focus/2026/html/ecb.ebbox202602_08~19ef030e48.en.html">ecb.europa.eu 專文</a>。</li>
+<li id="fn22"><span class="lv lvA">A</span>ECB，理事會利率以外的決定，2026-⁠05-⁠04（超額準備金計息），<a href="https://www.ecb.europa.eu/press/govcdec/otherdec/2026/html/ecb.gc260504~07dc9bac72.en.html">ecb.europa.eu 其他決定</a>。</li>
+<li id="fn23"><span class="lv lvA">A</span>ECB，2027 年操作與維持期日曆，2026-⁠06-⁠30，<a href="https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr260630~9f54a0a4fb.en.html">ecb.europa.eu 日曆公告</a>。</li>
+<li id="fn24"><span class="lv lvA">A</span>ECB，理事會會議日曆，<a href="https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html">ecb.europa.eu 會議日曆</a>。</li>
+<li id="fn25"><span class="lv lvA">A</span>聯準會職員短文 FEDS Notes，What Happened in Money Markets in September 2019?，2020-⁠02-⁠27，<a href="https://www.federalreserve.gov/econres/notes/feds-notes/what-happened-in-money-markets-in-september-2019-20200227.html">federalreserve.gov FEDS Notes</a>。文末聲明是職員自己的看法。</li>
+<li id="fn26"><span class="lv lvA">A</span>聯準會 H.4.1，2026-⁠12-⁠17 公布，<a href="https://www.federalreserve.gov/releases/h41/current/">federalreserve.gov H.4.1</a>。</li>
+<li id="fn27"><span class="lv lvA">A</span>聯準會 H.4.1，2019-⁠09-⁠19 公布，<a href="https://www.federalreserve.gov/releases/h41/20190919/">federalreserve.gov H.4.1 2019-⁠09-⁠19</a>。</li>
+<li id="fn28"><span class="lv lvA">A</span>紐約聯邦準備銀行，Statement Regarding Reserve Management Purchases Operations，2025-⁠12-⁠10，<a href="https://www.newyorkfed.org/markets/opolicy/operating_policy_251210a">newyorkfed.org 聲明</a>。</li>
+<li id="fn29"><span class="lv lvA">A</span>ECB，What is the operational framework and what does it do?，2024-⁠09-⁠13，<a href="https://www.ecb.europa.eu/ecb-and-you/explainers/html/operational_framework.en.html">ecb.europa.eu 說明頁</a>。名詞速查裡「操作架構」「自主因素」的白話解釋參考這一頁。</li>
+<li id="fn30"><span class="lv lvA">A</span>ECB，記者會聲明與問答逐字稿，2026-⁠10-⁠29，<a href="https://www.ecb.europa.eu/press/press_conference/monetary-policy-statement/2026/html/ecb.is261029~5c5ffe99e5.en.html">ecb.europa.eu 逐字稿</a>。全文沒有最低準備金字樣。</li>
+<li id="fn31"><span class="lv lvC">C</span>新浪財經快訊，2026-⁠12-⁠16 18:28（頁面時間），<a href="https://finance.sina.cn/7x24/2026-12-16/detail-inkeirqi1828444.d.html">finance.sina.cn</a>。</li>
+<li id="fn32"><span class="lv lvC">C</span>新浪財經快訊，2026-⁠12-⁠17 22:08（頁面時間），「將重返」一則，<a href="https://finance.sina.cn/7x24/2026-12-17/detail-inkenfcc1501814.d.html">finance.sina.cn</a>。</li>
+<li id="fn33"><span class="lv lvC">C</span>新浪財經快訊，2026-⁠12-⁠17 22:08（頁面時間），「完全沒有討論」一則，<a href="https://finance.sina.cn/7x24/2026-12-17/detail-inkenfcc1502014.d.html">finance.sina.cn</a>。</li>
+<li id="fn34"><span class="lv lvC">C</span>路透，2026-⁠11-⁠18，四位匿名消息人士，經 Euronext Live 轉載，<a href="https://live.euronext.com/en/financial-news/exclusive-ecb-discuss-raising-reserve-requirement-next-week-sources-say">live.euronext.com</a>。</li>
+<li id="fn35"><span class="lv lvC">C</span>路透，2026-⁠07-⁠01（頁面日期），六位匿名消息人士，經 Euronext Live 轉載，<a href="https://live.euronext.com/en/financial-news/exclusive-ecb-considers-lifting-banks-minimum-reserves-lessen-own-losses-sources-say">live.euronext.com</a>。</li>
+<li id="fn36"><span class="lv lvC">C</span>ING，Rates Spark: ECB reserve rethink would bring funding pressure closer，2026-⁠11-⁠19，<a href="https://think.ing.com/downloads/pdf/article/rates-spark-ecb-reserve-rethink-would-bring-funding-pressure-closer">think.ing.com</a>。</li>
+</ol></div><p class="foot">官方數字以 ECB 與聯準會原始頁面為準，部分資料標明是初步值，之後可能修正。這頁是資訊整理，不是投<span class="nb">資建議。</span></p></div></section>
+<div id="tip" role="status"></div>
+<script>(function(){
+  var tip=document.getElementById('tip');
+  function show(parts,x,y,cls){
+    tip.className=cls||'';tip.textContent='';
+    parts.forEach(function(p,i){var e=document.createElement(i?'span':'b');e.textContent=p;e.style.display='block';tip.appendChild(e);});
+    tip.classList.add('on');
+    var w=tip.offsetWidth,h=tip.offsetHeight,X=x+16,Y=y+18;
+    if(X+w>innerWidth-10)X=Math.max(10,x-w-14);
+    if(Y+h>innerHeight-10)Y=y-h-14;
+    tip.style.left=X+'px';tip.style.top=Y+'px';
+  }
+  function hide(){tip.classList.remove('on');}
+  function look(ev){
+    var t=ev.target.closest&&ev.target.closest('[data-t]');
+    if(t){show(t.getAttribute('data-t').split('|'),ev.clientX,ev.clientY);return;}
+    var a=ev.target.closest&&ev.target.closest('sup a');
+    if(a){var li=document.querySelector(a.getAttribute('href'));
+      if(li){show(['來源 '+a.textContent,li.textContent.replace(/\s+/g,' ').trim().replace(/^(A|B|C|單方)/,'').slice(0,150)],ev.clientX,ev.clientY,'src');return;}}
+    hide();
+  }
+  document.addEventListener('pointermove',look,{passive:true});
+  document.addEventListener('pointerdown',look,{passive:true});   /* 手機：點一下也能看 */
+  document.addEventListener('pointerleave',hide);
+  addEventListener('scroll',hide,{passive:true});
+  var cur=document.querySelector('.site nav a[aria-current]'),nv=document.querySelector('.site nav');
+  if(cur&&nv&&nv.scrollWidth>nv.clientWidth)nv.scrollLeft=cur.offsetLeft-nv.offsetLeft-nv.clientWidth+cur.offsetWidth+20;
+  if(nv){var sc=function(){nv.classList.toggle('sc',nv.scrollLeft>4);};nv.addEventListener('scroll',sc,{passive:true});sc();}
+  var links=[].slice.call(document.querySelectorAll('.toc a'));
+  if(links.length&&'IntersectionObserver' in window){
+    var seen={};
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){seen[e.target.id]=e.isIntersecting;});
+      var cur=null;links.forEach(function(l){var id=l.getAttribute('href').slice(1);if(seen[id]&&!cur)cur=l;});
+      if(cur)links.forEach(function(l){l.classList.toggle('on',l===cur);});
+    },{rootMargin:'-18% 0px -70% 0px'});
+    links.forEach(function(l){var s=document.querySelector(l.getAttribute('href'));if(s)io.observe(s);});
+  }
+})();
+</script>
 </body>
 </html>

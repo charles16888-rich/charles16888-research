@@ -1,840 +1,820 @@
 <!doctype html>
-<html lang="zh-Hant" data-theme="light">
+<html lang="zh-Hant" data-mode="light">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
-<meta name="robots" content="noindex, nofollow">
-<title>歐盟新藥品法與缺藥</title>
-<style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="robots" content="noindex, nofollow"><title>歐盟新藥品法與缺藥</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@300..900&amp;family=Noto+Sans+TC:wght@300..900&amp;family=Noto+Serif+TC:wght@400..900&amp;display=swap">
+<style>/* 新聞解析・新版樣式。顏色都在最上面的變數；每篇只要換 --hero 到 --gold 這一組，就是另一個主題色 */
 :root{
-  --bg:#f5f6f8; --card:#ffffff; --ink:#1b2230; --muted:#5a6577; --line:#dfe3ea; --soft:#eef1f5;
-  --acc:#1a5fd0; --acc-bg:#e1ecfd;
-  --tw:#c2410c; --tw-bg:#fdecdb;
-  --ok:#14804a; --ok-bg:#dcf3e6;
-  --mid:#a86b00; --mid-bg:#fbefd4;
-  --bad:#c0392b; --bad-bg:#fbe3df;
-  --b-net:#1a5fd0; --b-add:#8fb3ef; --b-oth:#7d8796;
-  --s-mfn:#7d8796; --s-old:#1a5fd0; --s-new:#c2410c;
-  --shadow:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.05);
+  --sans:"Libre Franklin","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --serif:"Noto Serif TC","Songti TC",serif;
+  --paper:#fff;--ink:#17211c;--ink2:#46524b;--ink3:#5f6b64;--rule:#d9e1db;--rule2:#ebf0ec;
+  --hero:#14392b;--hero2:#1b4837;--heroink:#f7f3e2;--heromut:#b3c7ba;--heroline:#2e5c49;
+  --acc:#1b6b48;--gold:#be7e0a;--goldtx:#8a5a00;--bright:#ffdc73;
+  --tintA:#f2f6f1;--tintB:#fbf5db;
+  --t5:#dda62b;--t10:#c0740f;--t15:#8c4409;--in5:#17211c;--in10:#fff;--in15:#fff;
+  --fed:#1e7e54;--fedsoft:#d3e6da;--over:#23694a;--under:#8dbb9f;
+  --dem:#2f62b5;--rep:#c8402f;--ctx:#b9c4bd;--bad:#b3382a;--tip:#17211c;--tipink:#fff;
+  /* 舊文章圖例用到的變數名稱，對應到新顏色 */
+  --b-net:var(--fed);--b-add:var(--under);--b-oth:var(--ctx);--s-mfn:var(--ink3);--s-old:var(--fed);--s-new:var(--gold);
+  --ok:var(--fedsoft);--mid:var(--gold);--tw:var(--gold);--soft:var(--rule2);--line:var(--rule);--card:var(--paper);--muted:var(--ink3);
 }
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
-    --acc:#86b4ff; --acc-bg:#172a4b;
-    --tw:#ffa06b; --tw-bg:#3e2815;
-    --ok:#4cc586; --ok-bg:#12341f;
-    --mid:#e8ab3c; --mid-bg:#3a2c0c;
-    --bad:#ff7b6e; --bad-bg:#3d1a16;
-    --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
-    --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
-    --shadow:none;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
-  --acc:#86b4ff; --acc-bg:#172a4b;
-  --tw:#ffa06b; --tw-bg:#3e2815;
-  --ok:#4cc586; --ok-bg:#12341f;
-  --mid:#e8ab3c; --mid-bg:#3a2c0c;
-  --bad:#ff7b6e; --bad-bg:#3d1a16;
-  --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
-  --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
-  --shadow:none;
+:root[data-mode="dark"]{
+  --paper:#0e1613;--ink:#edf2ee;--ink2:#b7c3bb;--ink3:#8b9891;--rule:#2b3832;--rule2:#1c2722;
+  --hero:#0b2a1e;--hero2:#113828;--heroink:#f7f3e2;--heromut:#a9beb1;--heroline:#275040;
+  --acc:#83d6ac;--gold:#c9921f;--goldtx:#f2ca62;--bright:#ffdc73;
+  --tintA:#131e19;--tintB:#1d1c11;
+  --t5:#7d6a2a;--t10:#c2962f;--t15:#ffd96b;--in5:#fff;--in10:#17211c;--in15:#17211c;
+  --fed:#2f9e6c;--fedsoft:#1d3b2e;--over:#3c7f5f;--under:#a7ddbe;
+  --dem:#6e9be8;--rep:#e8705e;--ctx:#56635b;--bad:#f0897b;--tip:#f4f7f5;--tipink:#101713;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;overflow-wrap:anywhere}
-.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 64px}
-h1,h2,h3,h4,p{margin:0}
-sup{font-size:.7em;line-height:0}
-sup a{color:var(--acc);text-decoration:none;padding:0 1px}
-sup a + a::before{content:",";color:var(--muted);padding-right:1px}
-.kicker{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.03em}
-h1{font-size:clamp(23px,3.3vw,33px);line-height:1.32;margin-top:4px}
-.trial{margin-top:12px;font-size:14px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
-.trial b{color:var(--ink)}
-.three{margin-top:16px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
-.three h2{font-size:17px}
-.three ol{margin:8px 0 0;padding-left:1.4em;display:grid;gap:8px;font-size:16px}
-.legend{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:14px;align-items:center;font-size:13px;color:var(--muted)}
-.lv{display:inline-flex;align-items:center;font-size:12px;font-weight:700;border-radius:6px;padding:0 7px;line-height:1.7;white-space:nowrap}
-.lvA{color:var(--ok);background:var(--ok-bg)}
-.lvB{color:var(--acc);background:var(--acc-bg)}
-.lvC{color:var(--mid);background:var(--mid-bg)}
-.lvU{color:var(--tw);background:var(--tw-bg)}
-.rj{background:var(--mid-bg);border-radius:4px;padding:0 4px;font-size:.92em;white-space:nowrap}
-.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.toc a{font-size:13.5px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:3px 11px}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:40px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.9 var(--sans);text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure,blockquote{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:inherit}
+b{font-weight:700}
+.ph{display:inline-block;text-wrap:balance}
+.h1a,.h1b,h2.sec .c,.ft,h3.subh,.vr .h,.rq,.gc h3,.fc h3,.chain li>b,.cc .who,.issue,.rr .nm,.rr .v small,.sr .nm,.pr .pn,.urow .nm,.rowlab,.ms .lab,.ms .ruler span{word-break:keep-all;overflow-wrap:anywhere}
+.vr .h small,.issue small{word-break:normal}.cc .who .ph{display:inline}.h1a,.issue,.rq,.vr .h,.rr .nm,.sr .nm,.pr .pn,.urow .nm,.rowlab,.ms .lab{text-wrap:balance}
+p,dd,li,.o,.why,.t,td>div{text-wrap:pretty}
+.h1a.long{font-size:clamp(32px,3.75vw,50px);line-height:1.32}
+.h1a.xlong{font-size:clamp(29px,3vw,40px);line-height:1.42}
+.site nav.sc{-webkit-mask-image:linear-gradient(90deg,transparent,#000 26px);mask-image:linear-gradient(90deg,transparent,#000 26px)}
+i{font-style:normal}
+svg{display:block;width:100%;height:auto}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
 
-section{margin-top:42px}
-h2.sec{font-size:clamp(20px,2.4vw,24px);line-height:1.35}
-.take{margin-top:8px;font-size:16px;max-width:54em}
-.note{margin-top:10px;font-size:13.5px;color:var(--muted)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+/* ---------- 封面 ---------- */
+.hero{position:relative;background:var(--hero);color:var(--heroink);overflow:hidden}
+.hero-bg{position:absolute;inset:0;pointer-events:none}
+.hero-bg svg{position:absolute;width:100%;height:100%}
+.hero-bg path{fill:none;stroke:var(--hero2);stroke-width:1.5}
+.site{position:relative;max-width:1248px;margin:0 auto;padding:22px 24px;display:flex;align-items:baseline;gap:40px;font-size:15px}
+.site .brand{font-weight:800;font-size:17px;text-decoration:none;letter-spacing:.01em;white-space:nowrap}
+.site nav{display:flex;flex-wrap:wrap;gap:4px 22px}
+.site nav a{text-decoration:none;color:var(--heromut);white-space:nowrap;border-bottom:2px solid transparent;padding-bottom:3px}
+.site nav a:hover{color:var(--heroink)}
+.site nav a[aria-current]{color:var(--heroink);border-bottom-color:var(--bright)}
+.hero-in{position:relative;max-width:1248px;margin:0 auto;padding:52px 24px 64px;display:grid;grid-template-columns:minmax(0,1fr) 622px;gap:56px;align-items:center}
+.kick{font-size:15px;color:var(--heromut)}
+.hero h1{font-family:var(--serif);margin-top:20px}
+.h1a{display:block;font-weight:900;font-size:clamp(38px,4.7vw,64px);line-height:1.24;letter-spacing:.01em}
+.h1b{display:block;font-weight:600;font-size:clamp(20px,1.95vw,26px);line-height:1.62;margin-top:26px;color:var(--heroink)}
+.asof{margin-top:30px;font-size:14px;color:var(--heromut)}
+.hero-v .cap{font-size:15px;color:var(--heromut);margin-top:18px;line-height:1.7}
+.m0{fill:none;stroke:#5f8a75;stroke-width:1.5}.m5{fill:#8a7a35}.m10{fill:#cfa23a}.m15{fill:#ffdc73}
+.mt{font:500 12.5px/1 var(--sans);pointer-events:none}.mts{font:700 11.5px/1 var(--sans)}
+.mt0{fill:#b3c7ba}.mt5{fill:#fff}.mt10,.mt15{fill:#1a2a1f}
+.map rect:hover{stroke:#fff;stroke-width:2}
+.mlg{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:10px 18px;margin-top:22px}
+.mlg li{display:grid;grid-template-columns:14px auto;column-gap:9px;align-items:baseline}
+.mlg i{width:14px;height:14px;border-radius:2px;transform:translateY(1px)}
+.mlg i.m0{background:none;border:1.5px solid #5f8a75}.mlg i.m5{background:#8a7a35}.mlg i.m10{background:#cfa23a}.mlg i.m15{background:#ffdc73}
+.mlg b{font-size:20px;line-height:1.3}.mlg span{grid-column:2;font-size:14px;color:var(--heromut);line-height:1.5}
+.map-n{display:none}
 
 /* 進度 */
-.ladder{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-.ladder li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 10px 12px;font-size:13px;line-height:1.5}
-.ladder li b{display:block;font-size:14.5px;line-height:1.35;margin-bottom:3px}
-.ladder li span{color:var(--muted)}
-.ladder li.done{border-top:5px solid var(--ok)}
-.ladder li.now{border:2px solid var(--tw);border-top-width:5px;background:var(--tw-bg)}
-.ladder li.now::before{content:"現在在這";position:absolute;top:-13px;left:8px;background:var(--tw);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:0 8px;line-height:1.8}
-.ladder li.next{border-top:5px dashed var(--line)}
+.prog-w{position:relative;border-top:1px solid var(--heroline)}
+.prog{max-width:1248px;margin:0 auto;padding:26px 24px 30px;display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
+.prog li{position:relative;padding-top:26px;font-size:14px;line-height:1.5;color:var(--heromut);font-variant-numeric:tabular-nums}
+.prog li b{display:block;font-size:17px;font-weight:700;color:var(--heroink);line-height:1.5}
+.prog li::before{content:"";position:absolute;left:0;top:5px;width:11px;height:11px;border-radius:50%;background:var(--heroink);z-index:1}
+.prog li::after{content:"";position:absolute;left:11px;right:0;top:10px;height:1px;background:var(--heroink)}
+.prog li.now::before{background:var(--bright);width:19px;height:19px;top:1px;box-shadow:0 0 0 5px rgba(255,220,115,.22)}
+.prog li.now b,.prog li.now{color:var(--bright)}
+.prog li.now::after,.prog li.next::after{left:19px;background:none;border-top:1px dashed var(--heromut);height:0}
+.prog li.next::before{background:var(--hero);border:1.5px solid var(--heromut)}
+.prog li.next::after{left:11px}
+.prog li:last-child::after{display:none}
+.prog li.next b{color:var(--heromut)}
 
-/* 稅率比較 */
-.rates{margin-top:16px;padding:14px 16px}
-.rr{display:grid;grid-template-columns:92px minmax(0,1fr) 128px;gap:10px;align-items:center;padding:4px 0}
-.rr .nm{font-size:14.5px;font-weight:700;text-align:right}
-.rr.tw .nm{color:var(--tw)}
-.rr .tr{position:relative;height:24px;background:var(--soft);border-radius:6px;overflow:hidden}
-.rr .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
-.rr .tr i.net{background:var(--b-net)}
-.rr .tr i.add{background:var(--b-add)}
-.rr .tr i.oth{background:var(--b-oth)}
-.rr.tw .tr{outline:2px solid var(--tw);outline-offset:1px}
-.rr .v{font-size:14px;line-height:1.35}
-.rr .v b{font-size:15.5px}
-.rr .v small{display:block;color:var(--muted);font-size:12px}
-.rkey{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13.5px}
-.rkey span{display:inline-flex;align-items:center;gap:6px}
-.rkey i{width:14px;height:12px;border-radius:3px;display:inline-block}
+/* ---------- 版面格線 ---------- */
+.g{max-width:1248px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:[rail] 188px 60px [text] minmax(0,664px) 40px [side] minmax(0,248px) [end]}
+.g>*{grid-column:text;min-width:0}
+.g>.w{grid-column:text/end}
+.g>.full{grid-column:rail/end}
+.g>.lab{grid-column:rail}
 
-/* 不疊加的算法 */
-.stk{margin-top:16px;padding:14px 16px;display:grid;gap:10px}
-.sr{display:grid;grid-template-columns:150px minmax(0,1fr) 58px;gap:10px;align-items:center}
-.sr .nm{font-size:14px;line-height:1.4;font-weight:700}
-.sr .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
-.sr .bar{display:flex;height:30px;border-radius:6px;overflow:hidden;background:var(--soft)}
-.sr .bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;min-width:0}
-.sr .bar .mfn{background:var(--s-mfn)}
-.sr .bar .old{background:var(--s-old)}
-.sr .bar .new{background:var(--s-new)}
-.sr .tot{font-size:18px;font-weight:800;text-align:right}
+/* 三個數字 */
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:64px 0 60px}
+.keys>div{padding:0 32px;border-left:1px solid var(--rule)}
+.keys>div:first-child{padding-left:0;border:0}
+.keys b{display:block;font-weight:700;font-size:clamp(34px,4vw,54px);line-height:1.1;letter-spacing:-.02em;white-space:nowrap}
+.keys b small{font-size:.42em;font-weight:700;letter-spacing:0;margin-left:.3em}
+.keys>div>span{display:block;margin-top:14px;font-size:16px;line-height:1.7;color:var(--ink2)}
 
-/* 時間線 */
-.tl{list-style:none;margin:16px 0 0;padding:0;position:relative}
-.tl::before{content:"";position:absolute;left:131px;top:6px;bottom:6px;width:2px;background:var(--line)}
-.tl li{position:relative;display:grid;grid-template-columns:118px minmax(0,1fr);gap:28px;padding:6px 0}
-.tl li::before{content:"";position:absolute;left:126px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--muted)}
-.tl li.us::before{border-color:var(--acc);background:var(--acc)}
-.tl li.tw::before{border-color:var(--tw);background:var(--tw)}
-.tl li.fut::before{border-style:dashed;background:var(--card)}
-.tl li.big::before{width:16px;height:16px;left:124px;top:12px;border-color:var(--tw);background:var(--tw);box-shadow:0 0 0 4px var(--tw-bg)}
-.tl .d{font-size:14px;font-weight:700;text-align:right;line-height:1.5;padding-top:4px}
-.tl .d small{display:block;font-weight:400;color:var(--muted);font-size:12px}
-.tl .e{font-size:15px;line-height:1.6;padding-top:3px}
-.tl .e .lv{margin-left:6px;vertical-align:1px}
+.kn{font-size:14.5px;line-height:1.75;color:var(--ink3);margin-top:-30px;padding-bottom:56px;max-width:820px}
+/* 先看結論 */
+.concl{border-top:1px solid var(--ink);padding-top:28px}
+.concl h2{font-family:var(--serif);font-weight:900;font-size:30px;line-height:1.3}
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:34px 56px}
+.qa h3{font-size:15px;font-weight:700;color:var(--acc);line-height:1.6}
+.qa p{font-size:18px;line-height:1.85;margin-top:4px}
+.qa .big{font-size:18px}
+.know{margin-top:44px;border-top:1px solid var(--rule)}.clb>.know:first-child{margin-top:6px}
+.know>div{display:grid;grid-template-columns:168px minmax(0,1fr);gap:24px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.know dt{font-weight:700;font-size:16px;line-height:1.85}
+.know dd{font-size:16.5px;line-height:1.85;color:var(--ink2)}
+.jump{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:36px}
+.jump a{font-weight:700;font-size:16px;text-decoration:none;border-bottom:2px solid var(--gold);padding-bottom:2px}
+.jump a:hover{color:var(--acc)}
+.pop{margin-top:34px;font-size:15px}
+.pop summary{cursor:pointer;color:var(--ink2);font-weight:600}
 
-/* 豁免三欄 */
-.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
-.gc{padding:14px 16px;border-top:5px solid var(--c)}
-.gc h3{font-size:16px;color:var(--c);line-height:1.4}
-.gc p.sub{font-size:13px;color:var(--muted);margin-top:2px}
-.gc ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px}
-.gc li{font-size:14px;line-height:1.55;padding-left:12px;border-left:3px solid var(--line)}
-.gc li small{color:var(--muted)}
-.gok{--c:var(--ok)} .g232{--c:var(--acc)} .gno{--c:var(--bad)}
-.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
-.cnt div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
-.cnt b{display:block;font-size:22px;line-height:1.2}
-.cnt span{font-size:13px;color:var(--muted)}
+/* 左側目錄 */
+main{position:relative}
+.rail{position:absolute;top:0;bottom:0;left:0;right:0;max-width:1248px;margin:0 auto;padding:0 24px;pointer-events:none;z-index:2}
+.toc{position:sticky;top:56px;width:176px;padding:116px 0 80px;pointer-events:auto}
+.toc a{display:grid;grid-template-columns:20px 1fr;text-decoration:none;font-size:15px;line-height:1.55;color:var(--ink3);padding:7px 0}
+.toc a i{font-weight:700;font-variant-numeric:tabular-nums}
+.toc a:hover{color:var(--ink)}
+.toc a.on{color:var(--ink);font-weight:700}
+.toc a.on i{color:var(--gold)}
 
-/* 標題對原文 */
-.vs{display:grid;gap:10px;margin-top:16px}
-.vr{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
-.vr .h{background:var(--soft);padding:12px 14px;font-size:15px;font-weight:700;line-height:1.5}
-.vr .h small{display:block;font-size:12px;color:var(--muted);font-weight:400}
-.vr .o{padding:12px 16px;font-size:14.5px;line-height:1.65}
-.vr .o small{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
-.vr .o q{font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;color:var(--muted);quotes:"“" "”"}
+/* ---------- 章節 ---------- */
+section{padding:112px 0 116px}
+section.tA{background:var(--tintA)}
+section.tB{background:var(--tintB)}
+h2.sec{font-weight:400}
+h2.sec .k{display:flex;align-items:baseline;gap:10px;font:700 16px/1.6 var(--sans);color:var(--acc)}
+h2.sec .k i{font:900 26px/1 var(--serif);color:var(--gold)}
+h2.sec .c{display:block;font-family:var(--serif);font-weight:700;font-size:clamp(26px,2.75vw,37px);line-height:1.46;margin-top:14px;text-wrap:balance}
+.take{font-size:20px;line-height:1.9;margin-top:28px}
+.g>p:not([class]){margin-top:28px}
+.note{font-size:15.5px;line-height:1.85;color:var(--ink2);margin-top:18px}
+h3.subh{font-size:23px;line-height:1.5;font-weight:700;margin-top:76px;text-wrap:balance}
+sup{font-size:11.5px;line-height:0;margin-left:2px;font-weight:600;vertical-align:baseline;position:relative;top:-.55em}
+sup a{color:var(--acc);text-decoration:none;padding:2px 1.5px}
+sup a+a::before{content:"·";padding-right:3px;color:var(--ink3)}
+sup a:hover{background:var(--acc);color:var(--paper);border-radius:3px}
+.rj{font-size:.8em;color:var(--goldtx);border-bottom:1px dashed var(--gold);white-space:nowrap;padding-bottom:1px}
+q{quotes:none}
+p q,.o q{font-family:Georgia,var(--serif);font-size:.97em;color:var(--ink);background:linear-gradient(transparent 62%,color-mix(in srgb,var(--gold) 26%,transparent) 0)}
 
-/* 官方說法 */
-.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
-.cc{padding:12px 16px}
-.cc .top{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
-.cc p{font-size:14.5px;line-height:1.65}
-.cc p.chk{font-size:13px;color:var(--muted);margin-top:6px}
+/* ---------- 圖 ---------- */
+.fig{margin-top:80px;border-top:2px solid var(--ink);padding-top:18px}
+.fig.first{margin-top:56px}
+.ft{font-size:24px;line-height:1.48;font-weight:700;text-wrap:balance}
+.fs{font-size:16px;line-height:1.75;color:var(--ink2);margin-top:6px;max-width:664px}
+.plot{margin-top:26px}
+.plot-n{display:none;max-width:460px}
+.plot2{margin-top:24px}.fig>.plot2:first-child{margin-top:8px}.lvc>div{white-space:nowrap}
+.ff{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:baseline;justify-content:space-between;margin-top:18px;padding-top:12px;border-top:1px solid var(--rule);font-size:14.5px;line-height:1.8;color:var(--ink2)}
+.ff .fnote{flex:1 1 440px;max-width:690px}
+.ff .fnote p+p{margin-top:8px}
+.dt{flex:0 0 auto}
+.dt[open]{flex:1 1 100%}
+.dt summary{cursor:pointer;font-weight:700;color:var(--ink);list-style:none;white-space:nowrap;border-bottom:2px solid var(--rule);display:inline-block;line-height:1.6}
+.dt summary::-webkit-details-marker{display:none}
+.dt summary:hover{border-color:var(--gold)}
+.dt-w{max-height:340px;overflow:auto;margin-top:14px;border-top:1px solid var(--ink)}
+.dt table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
+.dt th,.dt td{text-align:left;padding:7px 16px 7px 0;border-bottom:1px solid var(--rule2);white-space:nowrap}
+.dt th{position:sticky;top:0;background:var(--paper);color:var(--ink3);font-weight:600}
+section.tA .dt th{background:var(--tintA)}section.tB .dt th{background:var(--tintB)}
+.lg{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:16px;font-size:14.5px;color:var(--ink2)}
+.lg li{display:flex;align-items:center;gap:8px}
+.lg i{width:13px;height:13px;border-radius:2px;flex:none}
+svg text{font-family:var(--sans);fill:var(--ink);font-variant-numeric:tabular-nums}
+.ax{font-size:14px;fill:var(--ink3)!important}.axs{font-size:12.5px;fill:var(--ink3)!important}.axv{font-size:12px;fill:var(--ink2)!important}
+.axb{font-size:14px;font-weight:700}text.axv.axb{font-size:12.5px;fill:var(--ink)!important}
+.axk{font-size:13.5px;fill:var(--ink3)!important}
+.lb{font-size:15px}.lbs{font-size:15px}.lbb{font-size:19px;font-weight:700}.lbb2{font-size:16px;font-weight:700}.lbh{font-weight:700}
+.lbg{font-size:16px;font-weight:700;fill:var(--goldtx)!important}.lbgs{font-size:13px;font-weight:700;fill:var(--goldtx)!important}
+.an{font-size:14.5px;fill:var(--ink2)!important}
+.vl{font-size:13.5px;font-weight:600}.vlm{font-size:17px;font-weight:600;fill:var(--ink2)!important}.vlb{font-size:16px;font-weight:700}
+.num20{font-size:20px;font-weight:700}.num26{font-size:27px;font-weight:700;letter-spacing:-.01em}.num32{font-size:34px;font-weight:700;letter-spacing:-.02em}.num40{font-size:44px;font-weight:700;letter-spacing:-.02em}
+.grid{stroke:var(--rule);stroke-width:1}.axis{stroke:var(--ink3);stroke-width:1}.tick{stroke:var(--rule);stroke-width:1}
+.ref{stroke:var(--gold);stroke-width:1.5;stroke-dasharray:5 4}.refs{stroke:var(--goldtx)}.lead{stroke:var(--goldtx);stroke-width:1}
+.hit{fill:transparent}.hit:hover{fill:color-mix(in srgb,var(--ink) 6%,transparent)}
+.zone{fill:var(--rule2);opacity:.55}.zdown{fill:color-mix(in srgb,var(--gold) 13%,transparent);opacity:1}
+.zbar{}
+.t0{fill:var(--paper);stroke:var(--ink3);stroke-width:1.5}.t5{fill:var(--t5)}.t10{fill:var(--t10)}.t15{fill:var(--t15)}
+.zbar.t0{fill:var(--ctx);stroke:none}
+.dot{stroke:var(--paper);stroke-width:1.5}.dot.t0{stroke:var(--ink3)}
+.dot:hover,.cell:hover{stroke:var(--ink);stroke-width:2.5}
+.in{font-size:15px;font-weight:700;pointer-events:none}.ins{font-size:12px}
+.in0{fill:var(--ink)!important}.in5{fill:var(--in5)!important}.in10{fill:var(--in10)!important}.in15{fill:var(--in15)!important}
+.tmnb{font-size:21px;font-weight:700;pointer-events:none}.tmn{font-size:14px;font-weight:600;pointer-events:none}
+.tmvb{font-size:18px;pointer-events:none}.tmv{font-size:13px;pointer-events:none}
+.ic-g{fill:var(--fed)}.ic-y{fill:var(--t5)}.ic-d{fill:var(--t15);opacity:.55}.ic-s{fill:none;stroke:var(--fed);stroke-width:2.4;stroke-linecap:round}
+.nb{white-space:nowrap}
+.brk{fill:none;stroke:var(--goldtx);stroke-width:1.5}
+.cf{fill:var(--fedsoft)}.cs{fill:var(--gold)}
+.ln{fill:none;stroke:var(--fed);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}.avg{stroke:var(--ink3);stroke-width:1.5;stroke-dasharray:2 3}
+.pt{fill:var(--fed);stroke:var(--paper);stroke-width:2}
+.over{fill:var(--over)}.under{fill:var(--under)}.us{fill:var(--gold)}.us2{fill:color-mix(in srgb,var(--gold) 45%,var(--paper))}
+.onbar{fill:var(--ink)!important}
+.fedb{fill:var(--fedsoft)}.stb{fill:var(--gold)}.gain{fill:none;stroke:var(--goldtx);stroke-width:2;stroke-dasharray:4 3}.adm{fill:var(--ctx)}
+.onst{font-size:14.5px;font-weight:700;fill:#fff!important}.onfed{font-size:14px;fill:var(--ink2)!important}.onadm{font-size:14px;fill:var(--ink)!important}
+.s-dy{fill:var(--dem)}.s-ry{fill:var(--rep)}.s-dn{fill:var(--paper);stroke:var(--dem);stroke-width:1.6}.s-rn{fill:var(--paper);stroke:var(--rep);stroke-width:1.6}
+.s-dx,.s-rx{fill:var(--ctx)}.s-iy{fill:var(--ink)}
+.tA .s-dn,.tA .s-rn{fill:var(--tintA)}
+.lbs.dem,.lbs.rep{font-weight:700}
+.k-dem{background:var(--dem)}.k-rep{background:var(--rep)}.lg i.ho{background:none;border:2px solid}.lg i.k-dem.ho{border-color:var(--dem)}.lg i.k-rep.ho{border-color:var(--rep)}.lg i.k-nv{background:var(--ctx);border-radius:50%;width:7px;height:7px}
+.lg i.k-dem,.lg i.k-rep,.seat{border-radius:50%}
+.yea{fill:var(--over)}.nay{fill:none;stroke:var(--over);stroke-width:1.4}
+.arh{fill:color-mix(in srgb,var(--fed) 14%,transparent)}.arc{fill:var(--rule2)}.tB .arc{fill:color-mix(in srgb,var(--ink) 6%,transparent)}
+.lnh{stroke:var(--fed);stroke-width:3}.lnc{stroke:var(--ctx);stroke-width:3}
+.ptc{fill:var(--ctx)}.ptc2{fill:var(--ink3)}.pth{fill:var(--fed)}.ptho{fill:var(--paper);stroke:var(--fed);stroke-width:2}.tB .ptho{fill:var(--tintB)}
+.dumb{stroke:var(--fed);stroke-width:3;opacity:.5}
+.vseg{fill:var(--fed)}.vrest{fill:color-mix(in srgb,var(--ink) 14%,transparent)}.onv{font-size:15px;font-weight:700;fill:#fff!important;pointer-events:none}.onr{font-size:15px;font-weight:600;pointer-events:none}text.onvs{font-size:12.5px}
+.mfn{fill:var(--fed)}.nw{fill:var(--gold)}.axe{fill:url(#hatch)}.onmfn{font-size:14px;font-weight:600;fill:#fff!important;pointer-events:none}.onaxe{font-size:14px;font-weight:600;pointer-events:none}
+.tB .grid,.tB .tick{stroke:color-mix(in srgb,var(--ink) 14%,transparent)}
+.k5{background:var(--t5)}.k10{background:var(--t10)}.k15{background:var(--t15)}.k-fed{background:var(--fedsoft)}.k-st{background:var(--gold)}.k-over{background:var(--over)}.k-under{background:var(--under)}.k-us{background:var(--gold)}
+.k-mfn{background:var(--fed)}.k-nw{background:var(--gold)}.k-axe{background:repeating-linear-gradient(45deg,var(--ink3) 0 1.5px,transparent 1.5px 5px);box-shadow:inset 0 0 0 1px var(--ink3)}
+.k-yea{background:var(--over)}.lg i.k-nay{border:1.5px solid var(--over)}.k-adm{background:var(--ctx)}
 
-/* 接下來 */
-.nx{display:grid;gap:8px;margin-top:16px}
-.nr{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
-.nr .d{font-weight:700;font-size:14.5px}
-.nr .d.u{color:var(--muted)}
-.nr .t{font-size:14.5px;line-height:1.6}
-.miss{margin-top:16px;background:var(--soft);border:1px dashed var(--muted);border-radius:12px;padding:12px 16px}
-.miss h3{font-size:15.5px}
-.miss ul{margin:6px 0 0;padding-left:1.2em;font-size:14.5px;display:grid;gap:4px}
+/* ---------- 各種版塊 ---------- */
+.card{background:none;border:0}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:80px}
+.gc{border-top:3px solid var(--c);padding-top:16px}
+.gok{--c:var(--fed)}.g232{--c:var(--gold)}.gno{--c:var(--ctx)}.gmid{--c:var(--gold)}
+.gc h3{font-size:22px;font-weight:700;line-height:1.5}
+.gc .sub{font-size:15px;color:var(--ink3);line-height:1.6}
+.gc ul{margin-top:14px}
+.gc li{font-size:16px;line-height:1.75;padding:12px 0;border-top:1px solid var(--rule)}
 
-/* 來源 */
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
-.stat b{display:block;font-size:clamp(19px,5vw,23px);line-height:1.25;white-space:nowrap}
-.stat span{display:block;font-size:13px;color:var(--muted)}
-.fn{margin-top:16px;padding:12px 16px}
-.fn ol{margin:0;padding-left:1.8em;display:grid;gap:7px;font-size:13.5px;line-height:1.6}
-.fn li .lv{margin-right:4px}
-.fn a{color:var(--acc);word-break:break-all}
-.foot{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.7}
+.oqs{margin-top:44px;border-top:1px solid var(--rule)}
+.oq{border-bottom:1px solid var(--rule)}
+.oq summary{display:grid;grid-template-columns:minmax(0,1fr) 20px;gap:16px;cursor:pointer;list-style:none;padding:13px 0;font-size:15.5px;line-height:1.7;color:var(--ink2)}
+.oq summary::-webkit-details-marker{display:none}
+.oq summary>span,.src .stat span{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}.oq summary b{color:var(--acc);margin-right:10px}
+.oq summary::after{content:"";width:13px;height:13px;margin-top:7px;justify-self:end;background:linear-gradient(var(--ink2),var(--ink2)) center/13px 1.5px no-repeat,linear-gradient(var(--ink2),var(--ink2)) center/1.5px 13px no-repeat}
+.oq[open] summary::after{background:linear-gradient(var(--ink2),var(--ink2)) center/13px 1.5px no-repeat}
+.oq summary:hover{color:var(--ink)}
+.oq q{display:block;font-family:Georgia,var(--serif);font-size:17px;line-height:1.75;padding:4px 36px 22px 20px;margin-left:0;border-left:2px solid var(--gold);margin-bottom:20px}
+.vr .oq,.cc .oq{border:0;margin-top:10px}.vr .oq summary,.cc .oq summary{padding:6px 0;font-size:14.5px;border-top:1px dotted var(--rule)}
 
-/* 新增：先搞懂背景與 17 項產品舉例 */
-.subh{margin-top:22px;font-size:16.5px;line-height:1.4}
-.bg-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
-.bgc{padding:14px 16px;display:grid;gap:8px;align-content:start}
-.bgc h3{font-size:16px;line-height:1.4}
-.bgc p{font-size:14.5px;line-height:1.65}
-.bgc ul{margin:0;padding-left:1.2em;display:grid;gap:5px;font-size:14px;line-height:1.55}
-.myth{margin-top:14px;background:var(--tw-bg);border:1px solid var(--tw);border-radius:12px;padding:12px 16px;font-size:14.5px;line-height:1.65}
-.myth h3{font-size:15.5px;color:var(--tw);margin-bottom:4px}
-.myth ul{margin:4px 0 0;padding-left:1.25em;display:grid;gap:5px}
+.tbl-wrap{margin-top:26px}
+.ctbl,.ptbl{width:100%;border-collapse:collapse;font-size:16px;line-height:1.75;border-top:2px solid var(--ink)}
+.ctbl th,.ptbl th{font-size:14px;font-weight:600;color:var(--ink3);text-align:left;padding:10px 28px 10px 0;border-bottom:1px solid var(--rule);white-space:nowrap}
+.ctbl td,.ptbl td{vertical-align:top;padding:15px 28px 15px 0;border-bottom:1px solid var(--rule);color:var(--ink2)}
+.ctbl td:first-child{color:var(--ink);width:25%}.ctbl.cw td:first-child{width:auto}
+.ctbl td:nth-child(2){color:var(--ink)}
 
-.tbl-wrap{margin-top:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
-.ctbl,.ptbl{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.55}
-.ctbl{min-width:540px}
-.ptbl{min-width:760px}
-.ctbl th,.ctbl td,.ptbl th,.ptbl td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-.ctbl thead th,.ptbl thead th{background:var(--soft);font-size:13px;font-weight:700;white-space:nowrap}
-.ctbl tbody tr:last-child td,.ptbl tbody tr:last-child td{border-bottom:none}
-.ptbl th.num,.ptbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.ptbl td.num b{font-size:14.5px}
-.ptbl tr.grp td{background:var(--soft);font-weight:700;font-size:13.5px;color:var(--ink);padding:7px 11px}
-.ptbl .code{display:block;font-size:12px;color:var(--muted);font-family:Consolas,"Cascadia Mono",monospace}
-.ptbl .subv{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
-.ptbl .hi{color:var(--tw)}
-.ptbl .ok{color:var(--ok)}
-.ptbl .bad{color:var(--bad)}
+.gloss-pop{margin-top:44px;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
+.gloss-pop>summary{display:flex;justify-content:space-between;align-items:baseline;cursor:pointer;list-style:none;padding:16px 0;font-weight:700;font-size:18px}
+.gloss-pop>summary small{font-weight:400;color:var(--ink3);font-size:15px;margin-left:12px}
+.gloss-pop>summary::-webkit-details-marker{display:none}
+.gloss-pop>summary::after{content:"展開";font-size:14.5px;color:var(--acc)}
+.gloss-pop[open]>summary::after{content:"收起"}
+.gloss-pop dl{display:grid;grid-template-columns:1fr 1fr;gap:26px 48px;padding:10px 0 32px}
+.gloss-pop dt{font-weight:700;font-size:16.5px}
+.gloss-pop dd{font-size:15.5px;line-height:1.8;color:var(--ink2);margin-top:2px}
 
-.chain{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.chain li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;box-shadow:var(--shadow)}
-.chain li .step{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;font-size:12.5px;font-weight:700;color:var(--muted)}
-.chain li .num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;flex-shrink:0}
-.chain li.now-step{border:2px solid var(--tw);background:var(--tw-bg)}
-.chain li.now-step .num{background:var(--tw)}
-.chain li b{display:block;font-size:15px;line-height:1.4;margin-bottom:4px}
-.chain li .src{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:12px;color:var(--muted)}
+.vs{margin-top:48px}
+.vr{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:48px;padding:26px 0;border-top:1px solid var(--rule)}
+.vr:first-child{border-top:2px solid var(--ink)}
+.vr .h{font-family:var(--serif);font-weight:700;font-size:21px;line-height:1.65}
+.vr .h small{display:block;font:400 14px/1.6 var(--sans);color:var(--ink3);margin-top:8px}
+.vr .o{font-size:16.5px;line-height:1.85;color:var(--ink2)}
+.vr .o small{display:block;font-size:14px;font-weight:700;color:var(--acc);line-height:1.6;margin-bottom:2px}
 
-.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
-.gloss div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.6}
-.gloss b{display:block;font-size:14.5px;margin-bottom:2px}
+.rul{margin-top:44px;border-top:2px solid var(--ink)}
+.rul .r{display:grid;grid-template-columns:minmax(0,5fr) 124px minmax(0,6fr);gap:28px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--rule)}
+.issue{font-weight:700;font-size:17px;line-height:1.6}
+.issue small{display:block;font-weight:400;font-size:14.5px;color:var(--ink3)}
+.why{font-size:16px;line-height:1.75;color:var(--ink2)}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:15.5px;font-weight:700;white-space:nowrap}
+.chip svg{width:17px;height:17px;flex:none}
+.ctbl .chip{gap:5px;margin-right:14px}.chip.ok,.chip.new{color:var(--acc)}.chip.mid{color:var(--goldtx)}.chip.bad{color:var(--bad)}.chip.out{color:var(--ink3)}
 
-.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
-.fc{padding:12px 14px;border-top:4px solid var(--c)}
-.fc h3{font-size:15px;color:var(--c);line-height:1.35}
-.fc p{font-size:13.5px;line-height:1.6;margin-top:5px}
-.fc .eq{margin-top:6px;background:var(--soft);border-radius:8px;padding:6px 9px;font-size:13px;font-weight:700}
-.f-now{--c:var(--s-old)} .f-prop{--c:var(--tw)} .f-alt{--c:var(--bad)}
+.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin-top:26px}
+.cc{border-top:1px solid var(--rule);padding:22px 0 26px}
+.cc .who{font-family:var(--serif);font-weight:700;font-size:20px;line-height:1.5}
+.cc .role{font-size:14.5px;color:var(--ink3);line-height:1.6}
+.cc .say{font-size:16.5px;line-height:1.8;margin-top:10px}
+.cc .chk{font-size:15px;line-height:1.75;color:var(--ink2);margin-top:12px}
+.cc .chk b{color:var(--acc);margin-right:8px}
+.cc .top{float:right;display:flex;gap:6px;margin:4px 0 0 12px}
+.lv{font-family:var(--sans);display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;line-height:1;border-radius:10px;height:20px;min-width:20px;padding:0 6px;white-space:nowrap;vertical-align:2px}
+.lvA{background:var(--fed);color:var(--onfed,#fff)}.lvB{background:none;box-shadow:inset 0 0 0 1.5px var(--fed);color:var(--acc)}
+.lvC{background:var(--rule);color:var(--ink2)}.lvU{box-shadow:inset 0 0 0 1.5px var(--gold);color:var(--goldtx)}
+.tl .lv,.ctbl .lv{margin-left:8px}.nb>.lv+.rj,.nb>.lv+.lv{margin-left:5px}
 
-.assume{margin-top:14px;background:var(--mid-bg);border:1px dashed var(--mid);border-radius:12px;padding:11px 15px;font-size:14px;line-height:1.65}
-.assume b{color:var(--ink)}
+ol.tl{margin-top:34px;position:relative}
+ol.tl::before{content:"";position:absolute;left:151px;top:14px;bottom:20px;width:1.5px;background:var(--rule)}
+ol.tl li{position:relative;display:grid;grid-template-columns:130px minmax(0,1fr);gap:44px;padding:13px 0}
+ol.tl li::before{content:"";position:absolute;left:146px;top:25px;width:11px;height:11px;border-radius:50%;background:var(--paper);border:2px solid var(--ink3);box-shadow:0 0 0 4px var(--paper)}
+ol.tl li.us::before{background:var(--fed);border-color:var(--fed)}ol.tl li.tw::before{background:var(--gold);border-color:var(--gold)}
+ol.tl .d{font-size:15.5px;font-weight:600;color:var(--ink2);line-height:1.85;font-variant-numeric:tabular-nums}
+ol.tl .d small{display:block;font-weight:400;font-size:13.5px;color:var(--ink3);line-height:1.5}
+ol.tl .e{font-size:16.5px;line-height:1.8}
+ol.tl li.big{padding:20px 0}
+ol.tl li.big::before{width:19px;height:19px;left:142px;top:34px;background:var(--gold);border-color:var(--gold)}
+ol.tl li.big .e{font-size:22px;font-family:var(--serif);line-height:1.6}
+ol.tl li.big .d{font-size:18px;color:var(--ink);font-weight:700}
+ol.tl li.fut::before{background:var(--paper);border:1.5px dashed var(--ink3)}
 
-.pchart{margin-top:16px;padding:14px 16px;display:grid;gap:14px}
-.pr{display:grid;grid-template-columns:168px minmax(0,1fr);gap:12px;align-items:center}
-.pr .pn{font-size:14px;font-weight:700;line-height:1.4}
-.pr .pn small{display:block;font-weight:400;color:var(--muted);font-size:12px}
-.pr .bars{display:grid;gap:5px}
-.pr .br{display:grid;grid-template-columns:56px minmax(0,1fr) 48px;gap:8px;align-items:center;font-size:12.5px}
-.pr .br .lb{color:var(--muted);text-align:right;white-space:nowrap}
-.pr .br .tr{height:16px;background:var(--soft);border-radius:5px;overflow:hidden;position:relative}
-.pr .br .tr i{display:block;height:100%;border-radius:5px}
-.pr .br .tr i.c-now{background:var(--s-old)}
-.pr .br .tr i.c-prop{background:var(--s-new)}
-.pr .br .tr i.c-alt{background:var(--bad)}
-.pr .br .tr i.c-zero{background:var(--ok);min-width:4px}
-.pr .br .val{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-.scroll-hint{font-size:12.5px;color:var(--muted);margin-top:12px}
+.nx{margin-top:48px;border-top:2px solid var(--ink)}
+.nr{display:grid;grid-template-columns:232px minmax(0,1fr);gap:32px;padding:24px 0;border-bottom:1px solid var(--rule)}
+.nr .d{font-family:var(--serif);font-weight:700;font-size:22px;line-height:1.5}
+.nr .d.u{color:var(--ink3)}
+.nr .t{font-size:17px;line-height:1.85;color:var(--ink2)}
+.nr .t b:first-child{color:var(--ink)}
+.nr .turn{display:block;margin-top:8px;padding-left:22px;position:relative;color:var(--ink);font-size:16px}
+.nr .turn::before{content:"";position:absolute;left:0;top:.62em;width:11px;height:11px;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold)}
+.miss{margin-top:72px}
+.miss h3{font-size:22px}
+.miss ul{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin-top:14px}
+.miss li{font-size:16px;line-height:1.75;color:var(--ink2);padding:12px 0 12px 26px;border-top:1px solid var(--rule);position:relative}
+.miss li::before{content:"";position:absolute;left:0;top:22px;width:11px;height:11px;border:1.5px solid var(--ink3);border-radius:50%}
+.related{margin-top:72px}
+.related h3{font-size:22px}
+.related h3 small{display:block;font-weight:400;font-size:15px;color:var(--ink3)}
+.related ol{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin-top:14px}
+.related li{border-top:1px solid var(--rule);padding:16px 0 18px}
+.related .rq{display:block;font-family:var(--serif);font-weight:700;font-size:18px;line-height:1.6}
+.related .rw{display:block;font-size:15px;line-height:1.7;color:var(--ink2);margin-top:4px}
 
-@media (max-width:900px){
-  .ladder{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}
-  .g3,.cnt,.bg-cards,.chain,.f3{grid-template-columns:minmax(0,1fr)}
-  .cl,.gloss{grid-template-columns:minmax(0,1fr)}
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* ---------- 來源（深色底收尾） ---------- */
+section.src{background:var(--hero);color:var(--heroink);padding:96px 0 72px;--acc:var(--bright);--ink2:var(--heromut);--ink3:var(--heromut);--rule:var(--heroline);--ink:var(--heroink);--goldtx:var(--bright)}
+.src h2.sec .k{color:var(--bright)}.src h2.sec .c{font-size:30px}
+.src .trial{font-size:17px;line-height:1.9;margin-top:20px;color:var(--heromut)}
+.src .trial b{color:var(--heroink)}
+.src .dots{margin-top:36px;max-width:884px}
+.sdA{fill:var(--heroink)}.sdC{fill:none;stroke:var(--heromut);stroke-width:1.5}.sdU{fill:var(--srcu,var(--bright))}.sdB{fill:var(--hero2);stroke:var(--heroink);stroke-width:2.5}
+.sdt{font-size:12px!important;font-weight:700;pointer-events:none}.sdtA{fill:var(--hero)!important}.sdtU{fill:var(--srcut,var(--hero))!important}.sdtC,.sdtB{fill:var(--heroink)!important}
+.srck{margin-top:22px;color:var(--heromut)}.srck i{width:14px;height:14px;border-radius:50%}.srck .kA{background:var(--heroink)}.srck .kU{background:var(--srcu,var(--bright))}.srck .kC{box-shadow:inset 0 0 0 1.5px var(--heromut)}.srck .kB{background:var(--hero2);box-shadow:inset 0 0 0 2.5px var(--heroink)}.src .srcn{font-size:14px;margin-top:6px;color:var(--heromut)}
+.src .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 40px;margin-top:30px}.g>.stats{grid-column:text/end}
+.src .stat b{font-size:26px;line-height:1.4}.src .stat span{display:block;text-wrap:balance;font-size:15px;line-height:1.7;color:var(--heromut)}
+.src .fn{margin-top:44px}
+.g>.fn{grid-column:rail/end}
+.src .fn ol{columns:3;column-gap:52px;counter-reset:n}
+.src .fn li{break-inside:avoid;counter-increment:n;position:relative;padding:12px 0 14px 34px;border-top:1px solid var(--heroline);font-size:14px;line-height:1.75;color:var(--heromut);overflow-wrap:anywhere}
+.src .fn li::before{content:counter(n);position:absolute;left:0;top:12px;font-weight:700;color:var(--heroink)}
+.src .fn li a{color:var(--heroink);text-underline-offset:3px;text-decoration-color:var(--heroline)}
+.src .fn li .lv{margin-right:8px}.src .lvA{background:var(--heroink);color:var(--hero)}.src .lvB{box-shadow:inset 0 0 0 2px var(--heroink);color:var(--heroink)}.src .lvC{background:none;box-shadow:inset 0 0 0 1.5px var(--heromut);color:var(--heroink)}.src .lvU{background:var(--srcu,var(--bright));color:var(--srcut,var(--hero));box-shadow:none}
+.src .fn li:target{background:var(--hero2)}
+.src .foot{margin-top:40px;font-size:14px;line-height:1.85;color:var(--heromut)}
+
+/* ---------- 浮動提示 ---------- */
+#tip{position:fixed;z-index:50;pointer-events:none;background:var(--tip);color:var(--tipink);border-radius:4px;padding:9px 13px;font-size:14px;line-height:1.6;max-width:330px;opacity:0;transition:opacity .12s;box-shadow:0 6px 24px rgba(0,0,0,.22)}
+#tip.on{opacity:1}
+#tip b{display:block;font-size:15.5px}
+#tip.src{font-size:13.5px}
+
+/* ---------- 舊文章的 CSS 長條圖：沿用原本的標記，只換樣子 ---------- */
+.band .rowlab{font-size:15px;line-height:1.6;color:var(--ink2)}.band .track+.rowlab{margin-top:22px}.band .rowlab+.track{margin-top:7px}
+.track{position:relative;display:flex;gap:2px;height:40px;margin-top:12px}
+/* 顏色一律跟圖例同一個變數；沒有名字的段落是「剩下的部分」，用最淺的底 */
+.seg{height:100%;background:var(--rule2);box-shadow:inset 0 0 0 1px var(--rule)}.seg[class*=" "]{box-shadow:none}.seg.no{background:var(--b-oth)}.seg.ok{background:var(--ok)}.seg.ask{background:var(--b-add)}.seg.num{background:var(--b-net)}.seg.mid,.seg.hot{background:var(--gold)}.seg.bad{background:var(--bad)}
+.ticks{position:relative;height:26px;font-size:14px;color:var(--ink3)}.ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}.ticks span:first-child{transform:none}.ticks span:last-child{transform:translateX(-100%)}
+.keyl,.rkey{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14.5px;color:var(--ink2);margin-top:14px}
+.keyl span,.rkey span{display:inline-flex;align-items:center;gap:8px}.keyl i,.rkey i{width:13px;height:13px;border-radius:2px}
+.rr{display:grid;grid-template-columns:132px minmax(0,1fr) 150px;gap:16px;align-items:center;padding:7px 0}
+.rr .nm{font-size:16px;text-align:right}.rr.tw .nm{font-weight:700}
+.rr .tr{position:relative;height:22px}.rr .tr i{position:absolute;inset:0 auto 0 0;border-radius:0 4px 4px 0;background:var(--fed)}
+.rr .tr i.oth{background:var(--b-oth)}.rr .tr i.add{background:var(--b-add)}.rr.tw .tr i{background:var(--gold)}.card:has(.rkey) .rr.tw .tr i{background:var(--b-net);outline:2px solid var(--gold);outline-offset:2px}.card:has(.rkey) .rr.tw .tr i.add{background:var(--b-add)}.card:has(.rkey) .rr.tw .tr i.oth{background:var(--b-oth)}.rr .tr .thr{position:absolute;top:-7px;bottom:-7px;width:0;border-left:1.5px dashed var(--goldtx)}
+.rr .v b{font-size:17px}.rr .v small{display:block;text-wrap:balance;font-size:13.5px;color:var(--ink3);line-height:1.4}
+.sr{display:grid;grid-template-columns:210px minmax(0,1fr) 70px;gap:18px;align-items:center;padding:8px 0}
+.sr .nm{font-size:16px;font-weight:700;line-height:1.5}.sr .nm small{display:block;font-weight:400;font-size:14px;color:var(--ink3)}
+.sr .bar{display:flex;gap:2px;height:24px}.sr .bar i{display:flex;align-items:center;padding-left:8px;font-size:14px;font-weight:700;color:#fff;white-space:nowrap;min-width:0}
+.sr .bar i:last-child{border-radius:0 4px 4px 0}.bar .mfn{background:var(--s-mfn)}.bar .old{background:var(--s-old)}.sr .bar .old{color:var(--onfed,#fff)}.bar .new{background:var(--s-new)}.sr .bar .sv-low{background:var(--rule);color:var(--ink)}.sr .bar i{overflow:hidden}
+.sr .tot{font-size:21px;font-weight:700;white-space:nowrap}
+.pr{display:grid;grid-template-columns:200px minmax(0,1fr);gap:22px;align-items:center;padding:12px 0}
+.pr .pn{font-size:18px;font-weight:700;line-height:1.5}.pr .pn.in{padding-left:18px}.pr .pn small{display:block;font-weight:400;font-size:14px;color:var(--ink3)}
+.pr .br{display:grid;grid-template-columns:70px minmax(0,1fr) 62px;gap:12px;align-items:center;padding:3px 0;font-size:14.5px}
+.pr .br .lb{font-size:14px;color:var(--ink3);text-align:right;fill:none}.pr .br .tr{height:18px}.pr .br .tr i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--ctx)}.pr .br .tr i.c-now{background:var(--s-old)}.pr .br .tr i.c-prop{background:var(--s-new)}.pr .br .tr i.c-alt{background:var(--bad)}.pr .br .tr i.c-zero{background:var(--fed);min-width:4px}.pr .br .val{font-weight:700}
+.ms .bars{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:20px;height:180px;align-items:end;border-bottom:1px solid var(--ink3)}
+.ms .bars>div{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.ms .bars b{font-size:19px}.ms .bars i{display:block;width:56px;background:var(--gold);border-radius:4px 4px 0 0}
+.ms .lab{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:20px;text-align:center;font-size:14.5px;margin-top:10px;line-height:1.5}.ms .lab small{display:block;color:var(--ink3);font-size:13.5px}
+.ms .ruler{display:flex;margin-top:14px;font-size:14px;color:var(--ink2)}.ms .ruler span{border-top:2px solid var(--rule);padding:6px 8px 0;text-align:center;text-wrap:balance}.ms .ruler .s{display:flex;justify-content:center;min-width:0;padding-left:0;padding-right:0;white-space:nowrap}.ms .ruler .wait{border-color:var(--gold);color:var(--goldtx);font-weight:700}
+
+.band .ticks .low{top:17px}.band .ticks:has(.low){height:44px}.ms .ruler .none-listed{border-color:var(--ctx);color:var(--ink3)}
+.units{display:grid;gap:20px}
+.urow{display:grid;grid-template-columns:190px minmax(0,1fr);gap:24px;align-items:start}
+.urow .nm{font-size:16px;font-weight:700;line-height:1.5}.urow .nm small{display:block;font-weight:400;font-size:14px;color:var(--ink3)}
+.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:3px;max-width:722px}
+.cells i{aspect-ratio:1;border-radius:2px;background:var(--fed)}.cells.plan i{background:var(--under)}.cells.real i{background:var(--ctx)}.cells.focus i{background:var(--gold)}
+.cells i.half{background:linear-gradient(90deg,var(--fed) 50%,var(--rule2) 50%)}.cells.plan i.half{background:linear-gradient(90deg,var(--under) 50%,var(--rule2) 50%)}.cells.real i.half{background:linear-gradient(90deg,var(--ctx) 50%,var(--rule2) 50%)}.cells.focus i.half{background:linear-gradient(90deg,var(--gold) 50%,var(--rule2) 50%)}
+
+/* 一步一步的流程、三欄說明、三個小數字、補充說明 */
+.chain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:40px}
+.chain li{position:relative;border-top:2px solid var(--fed);padding-top:16px;font-size:16px;line-height:1.75;color:var(--ink2)}
+.chain li::after{content:"";position:absolute;right:-25px;top:-6px;width:9px;height:9px;border-top:2px solid var(--fed);border-right:2px solid var(--fed);transform:rotate(45deg)}
+.chain li:last-child::after,.chain li:nth-child(3n)::after{display:none}
+.chain:has(>li:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr));gap:30px}.chain:has(>li:nth-child(4):last-child) li:nth-child(3)::after{display:block}.chain:has(>li:nth-child(4):last-child) li::after{right:-20px}
+.chain .step{display:flex;flex-direction:row-reverse;justify-content:flex-end;align-items:baseline;gap:10px;font-size:14.5px;color:var(--ink3)}
+.chain .num{font:900 28px/1 var(--serif);color:var(--fed)}
+.chain li b{display:block;font-size:18px;line-height:1.55;color:var(--ink);margin:8px 0 4px}
+.chain li.now-step{border-color:var(--gold)}.chain li.now-step .num,.chain li.now-step .step{color:var(--goldtx);font-weight:700}
+.srcs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13.5px;line-height:1.6;color:var(--ink3);margin-top:10px}.srcs sup{top:0;line-height:1}
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:48px}
+.fc{border-top:3px solid var(--c,var(--fed));padding-top:16px}.f-now{--c:var(--fed)}.g-mid{--c:var(--gold)}.g-out,.gout{--c:var(--ctx)}
+.fc h3{font-size:19px;line-height:1.6}.fc p{font-size:16px;line-height:1.8;color:var(--ink2);margin-top:10px}.fc p b{color:var(--ink)}
+.fc .eq{margin-top:16px;border-top:1px solid var(--rule);padding-top:10px;font-size:15px;font-weight:700}
+.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:32px}
+.cnt>div{border-top:1px solid var(--rule);padding-top:14px}.cnt>div>b{display:block;font-size:36px;line-height:1.2;letter-spacing:-.01em}.cnt>div>span{display:block;font-size:15px;line-height:1.7;color:var(--ink2);margin-top:6px}
+.assume{margin-top:32px;border-left:3px solid var(--gold);padding-left:22px;font-size:16px;line-height:1.85;color:var(--ink2)}.assume b{color:var(--ink)}
+.xlst,.pts{margin-top:20px;display:grid;gap:12px}.xlst li,.pts li{position:relative;padding-left:22px;font-size:16.5px;line-height:1.85;color:var(--ink2)}.xlst li::before,.pts li::before{content:"";position:absolute;left:2px;top:.82em;width:7px;height:7px;border-radius:50%;background:var(--fed)}.xlst b,.pts b{color:var(--ink)}
+.para,.txt{margin-top:24px}.tsub{display:block;font-size:14px;color:var(--ink3);line-height:1.6}
+.scroll-hint{display:none}
+.ptbl th.num,.ptbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.ptbl td:first-child{color:var(--ink);font-weight:700}
+.ptbl .code,.ptbl .subv{display:block;font-size:14px;color:var(--ink3);font-weight:400}.ptbl .hi{color:var(--goldtx)}.ptbl .grp td{font-weight:700;color:var(--ink);padding-top:26px}
+
+/* ---------- 窄螢幕 ---------- */
+@media (max-width:1180px){
+  .g{grid-template-columns:[rail text] minmax(0,1fr) [side end]}
+  .g>.w,.g>.full,.g>.lab{grid-column:text}
+  .g>p,.g>.take,.g>h2,.g>h3,.g>.oqs,.g>.gloss-pop{max-width:720px}
+  .rail{display:none}
+  .g>.fn{grid-column:text}.src .fn ol{columns:2}
+  .hero-in{grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:36px}
+  .concl .w{margin-top:20px}
 }
-@media (max-width:640px){
-  .ladder{grid-template-columns:minmax(0,1fr);row-gap:14px}
-  .ladder li.now{margin-top:6px}
-  .rr{grid-template-columns:64px minmax(0,1fr) 96px;gap:8px}
-  .rr .nm{font-size:13.5px}
-  .rr .v{font-size:13px}
-  .sr{grid-template-columns:minmax(0,1fr) 52px;row-gap:4px}
-  .sr .nm{grid-column:1 / -1}
-  .pr{grid-template-columns:minmax(0,1fr);gap:6px}
-  .pr .br{grid-template-columns:50px minmax(0,1fr) 46px;gap:6px}
-  .tl::before{left:7px}
-  .tl li{grid-template-columns:minmax(0,1fr);gap:2px;padding:6px 0 6px 28px}
-  .tl li::before{left:2px}
-  .tl li.big::before{left:0}
-  .tl .d{text-align:left}
-  .vr{grid-template-columns:minmax(0,1fr)}
-  .nr{grid-template-columns:minmax(0,1fr);gap:2px}
+@media (min-width:721px){.ctbl td.ponly{display:none}}
+@media (max-width:940px){
+  .hero-in{grid-template-columns:minmax(0,1fr);padding:28px 24px 44px}
+  .hero-v{max-width:600px}
+  .g3,.f3,.chain,.chain:has(>li:nth-child(4):last-child){grid-template-columns:1fr;gap:44px}
+  .chain li:nth-child(3n):not(:last-child)::after{display:block}.src .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .chain li::after,.chain:has(>li:nth-child(4):last-child) li::after{right:auto;left:8px;top:auto;bottom:-29px;transform:rotate(135deg)}
+  .cnt{gap:24px}
+  .cl,.gloss-pop dl,.miss ul,.related ol{grid-template-columns:1fr}
+  .src .fn ol{columns:1}
+  .g>.fn{grid-column:text}
 }
-/* ===== 共用追加樣式（301 那篇沒有、之後每篇都用）。init_template.py 會把這個檔併進 template\head.html ===== */
-
-/* 長引文自己一行 */
-.qline{display:block;margin-top:6px;font-family:Consolas,"Cascadia Mono",monospace;font-size:12.5px;line-height:1.6;color:var(--muted);quotes:"\201c" "\201d"}
-
-/* --- v2 結構：首屏四問、跳轉按鈕、收合的來源等級／名詞速查／原文 --- */
-.four{margin-top:14px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
-.four h2{font-size:17px}
-.four dl{margin:8px 0 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 12px}
-.four dt{font-size:13.5px;font-weight:800;color:var(--acc);padding-top:1px}
-.four dd{margin:0;font-size:15.5px;line-height:1.65}
-.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.jump a{flex:1 1 220px;display:block;text-decoration:none;font-size:14.5px;font-weight:700;color:var(--acc);background:var(--acc-bg);border:1px solid var(--acc);border-radius:10px;padding:9px 12px}
-.legend-pop,.gloss-pop{margin-top:12px;font-size:13.5px}
-.legend-pop summary,.gloss-pop summary{cursor:pointer;color:var(--acc);font-weight:700}
-.legend-pop>div,.legend-pop>ul,.gloss-pop>dl{margin:8px 0 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
-.legend-pop>div,.legend-pop>ul{display:grid;gap:6px;list-style:none}
-.gloss-pop dl{display:grid;gap:6px}
-.gloss-pop dt{font-weight:700}
-.gloss-pop dd{margin:0 0 4px;color:var(--muted)}
-.oq{margin:6px 0 2px;font-size:13px}
-.oq summary{cursor:pointer;color:var(--muted);font-weight:600}
-.oq q{display:block;margin-top:6px;padding:8px 12px;background:var(--soft);border-left:3px solid var(--acc);border-radius:6px;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.6;color:var(--ink);quotes:"\201c" "\201d"}
-
-/* --- v3 圖像元件（2026-12-01）。顏色語意固定：綠＝准或已確認、黃＝附條件或延後、紅＝駁回或沒准、灰＝不在權限或媒體說法、藍＝中性數字 --- */
-
-/* 1 首屏：三個大數字＋進度條 */
-.hero3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
-.hero3 div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow)}
-.hero3 b{display:block;font-size:clamp(19px,5.6vw,28px);line-height:1.2}
-.hero3 span{display:block;font-size:12.5px;color:var(--muted);line-height:1.45}
-.hero3 .ok b{color:var(--ok)} .hero3 .mid b{color:var(--mid)} .hero3 .bad b{color:var(--bad)} .hero3 .num b{color:var(--acc)}
-.steps{display:flex;gap:4px;margin:10px 0 0;padding:0;list-style:none}
-.steps li{flex:1 1 0;min-width:0;font-size:11.5px;line-height:1.35;text-align:center;padding:6px 3px;border-radius:8px;background:var(--soft);color:var(--muted)}
-.steps li b{display:block;font-size:12.5px}
-.steps li.done{background:var(--ok-bg);color:var(--ok)}
-.steps li.now{background:var(--tw);color:var(--card)}
-
-/* 2 範圍帶：把一段範圍（高度、金額、稅率區間）照比例切成幾段 */
-.band{margin-top:14px;padding:16px 16px 14px}
-.band .rowlab{font-size:13px;font-weight:700;margin:10px 0 4px}
-.band .rowlab:first-child{margin-top:0}
-.band .track{position:relative;display:flex;height:30px;border-radius:7px;overflow:hidden;background:var(--soft)}
-.band .seg{height:100%}
-.seg.ok{background:var(--ok)} .seg.mid{background:var(--mid)} .seg.bad{background:var(--bad)} .seg.ask{background:var(--b-add)} .seg.num{background:var(--b-net)}
-.seg.no{background:repeating-linear-gradient(45deg,var(--b-oth) 0 6px,transparent 6px 12px)}
-.band .ticks{position:relative;height:34px;font-size:11.5px;color:var(--muted)}
-.band .ticks span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
-.band .ticks span.low{top:17px}
-.band .ticks span:first-child{transform:none}
-.band .ticks span:last-child{transform:translateX(-100%)}
-.keyl{display:grid;gap:5px;margin-top:10px;font-size:13.5px}
-.keyl span{display:flex;gap:8px;align-items:baseline}
-.keyl i{flex:0 0 14px;height:12px;border-radius:3px;display:inline-block;transform:translateY(1px)}
-
-/* 3 單位圖：一格代表固定數量，量級差很多時用（橫條會細到看不見） */
-.units{margin-top:14px;padding:14px 16px;display:grid;gap:12px}
-.urow{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:start}
-.urow .nm{font-size:13.5px;font-weight:700;line-height:1.4}
-.urow .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
-.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:2px;max-width:560px}
-.cells i{aspect-ratio:1;border-radius:2px;background:var(--b-net)}
-.cells.plan i{background:var(--b-add)}
-.cells.real i{background:var(--b-oth)}
-.cells i.half{background:linear-gradient(90deg,var(--b-net) 50%,var(--soft) 50%)}
-.cells.plan i.half{background:linear-gradient(90deg,var(--b-add) 50%,var(--soft) 50%)}
-.cells.real i.half{background:linear-gradient(90deg,var(--b-oth) 50%,var(--soft) 50%)}
-
-/* 4 階梯圖＋時間尺：幾個期限各要做到多少、彼此隔多久 */
-.ms{margin-top:14px;padding:16px}
-.ms .bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;align-items:end;height:150px;border-bottom:2px solid var(--line)}
-.ms .bars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
-.ms .bars b{font-size:14px;margin-bottom:3px}
-.ms .bars i{display:block;background:var(--b-net);border-radius:6px 6px 0 0;min-height:4px}
-.ms .lab{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;text-align:center;font-size:12.5px;margin-top:6px}
-.ms .lab small{display:block;color:var(--muted);font-size:11.5px}
-.ruler{display:flex;margin-top:14px;font-size:11.5px;color:var(--muted);text-align:center}
-.ruler span{border-top:4px solid var(--b-add);padding-top:4px;min-width:0}
-.ruler span.wait{border-top-color:var(--mid)}
-
-/* 5 裁決列：一列一個爭點，中間的色塊是結果 */
-.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;white-space:nowrap}
-.chip.ok{background:var(--ok-bg);color:var(--ok)} .chip.mid{background:var(--mid-bg);color:var(--mid)}
-.chip.bad{background:var(--bad-bg);color:var(--bad)} .chip.out{background:var(--soft);color:var(--muted)}
-.rul{display:grid;gap:8px;margin-top:14px}
-.rul .r{display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(0,1.6fr);gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
-.rul .r .chip{justify-self:start}
-.rul .issue{font-size:14.5px;font-weight:700;line-height:1.4}
-.rul .issue small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
-.rul .why{font-size:13.5px;line-height:1.5;color:var(--muted)}
-
-/* 6 來源強度條：這篇有多少靠官方原文 */
-.srcbar{margin-top:14px;padding:14px 16px}
-.srcbar .track{display:flex;height:26px;border-radius:7px;overflow:hidden}
-.srcbar .track i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:var(--card);min-width:0;white-space:nowrap;overflow:hidden}
-.srcbar .track i.a{background:var(--ok)} .srcbar .track i.b{background:var(--acc)} .srcbar .track i.u{background:var(--tw)} .srcbar .track i.c{background:var(--mid)}
-
-@media (max-width:640px){
-  .four dl{grid-template-columns:minmax(0,1fr);gap:2px}
-  .four dd{margin-bottom:8px}
-  .hero3{grid-template-columns:minmax(0,1fr)}
-  .hero3 div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center}
-  .hero3 b{font-size:20px;line-height:1.25}
-  .steps li{font-size:10.5px}
-  .steps li b{font-size:11.5px}
-  .urow{grid-template-columns:minmax(0,1fr);gap:4px}
-  .rul .r{grid-template-columns:minmax(0,1fr);gap:4px}
+@media (max-width:720px){
+  body{font-size:17px;line-height:1.88}
+  .g,.hero-in,.site,.prog{padding-left:20px;padding-right:20px}
+  .site{gap:20px;overflow:hidden;padding-top:16px;padding-bottom:12px}
+  .site nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:18px}
+  .site nav::after{content:"";flex:0 0 12px}
+  .hero-in{padding-top:20px}
+  .h1a{font-size:38px}.h1a.xlong{font-size:30px}.h1b{font-size:19px;margin-top:18px}
+  .kn{margin-top:-8px;padding-bottom:34px}
+  .asof{margin-top:20px}
+  .map-w{display:none}.map-n{display:block}
+  .mlg{grid-template-columns:repeat(4,auto);gap:8px}.mlg li{grid-template-columns:11px auto;column-gap:6px}.mlg i{width:11px;height:11px}.mlg b{font-size:16px}.mlg span{font-size:12.5px;white-space:nowrap}
+  .prog{grid-auto-flow:row;grid-auto-columns:auto;padding-top:20px;padding-bottom:22px}
+  .prog li{padding:0 0 16px 30px;display:flex;gap:12px;align-items:baseline}
+  .prog li b{font-size:16px;min-width:5.2em}
+  .prog li::before{top:7px}.prog li.now::before{left:-4px;top:4px}
+  .prog li::after,.prog li.next::after{left:5px;right:auto;top:18px;bottom:-7px;width:1px;height:auto}
+  .prog li.now::after{left:5px;top:24px;border-top:0;border-left:1px dashed var(--heromut);height:auto}
+  .prog li:last-child{padding-bottom:0}
+  .keys{grid-template-columns:1fr;padding:36px 0 34px}
+  .keys>div{padding:20px 0;border-left:0;border-top:1px solid var(--rule)}
+  .keys>div:first-child{border-top:0;padding-top:0}
+  .keys b{font-size:40px}.keys>div>span{margin-top:8px;font-size:15.5px}
+  .qa{grid-template-columns:1fr;gap:24px}
+  .know>div{grid-template-columns:1fr;gap:2px;padding:16px 0}
+  section{padding:72px 0 76px}
+  h2.sec .c{font-size:26px}
+  .take{font-size:18px;margin-top:20px}
+  .fig{margin-top:60px}.ft{font-size:21px}.fs{font-size:15px}
+  .plot-w{display:none}.plot-n{display:block}
+  h3.subh{font-size:21px;margin-top:60px}
+  .ctbl,.ctbl tbody,.ctbl tr,.ctbl td{display:block;width:auto}
+  .ctbl thead{display:none}
+  .ctbl tr{padding:16px 0;border-bottom:1px solid var(--rule)}
+  .ctbl td,.ctbl td:first-child{border:0;padding:0;width:auto}
+  .ctbl td:first-child{font-size:17.5px;margin-bottom:8px}
+  .ctbl td[data-l]{display:grid;grid-template-columns:102px minmax(0,1fr);gap:10px;padding:5px 0}
+  .ctbl td.ponly{color:var(--ink3)}
+  .ctbl td[data-l]::before{content:attr(data-l);color:var(--ink3);font-size:14px;line-height:1.5;padding-top:.3em;white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere}
+  .vr{grid-template-columns:1fr;gap:12px;padding:22px 0}.vr .h{font-size:20px}
+  .rul .r{grid-template-columns:minmax(0,1fr) auto;gap:4px 14px}.rul .why{grid-column:1/-1}
+  .nr{grid-template-columns:1fr;gap:6px}.nr .d{font-size:20px}
+  ol.tl::before{left:5px}ol.tl li{grid-template-columns:1fr;gap:0;padding:12px 0 12px 30px}
+  ol.tl li.big{padding:16px 0 18px 30px}
+  ol.tl li::before{left:0;top:21px}ol.tl li.big::before{left:-4px;top:24px}
+  ol.tl li.big .e{font-size:20px}
+  ol.tl .d small{display:inline;margin-left:8px}
+  .oq q{padding-right:8px;font-size:16px}
+  .src .dots,.src .srcn{display:none}.src .stat span{font-size:14px}
+  .urow{grid-template-columns:1fr;gap:8px}.cnt{grid-template-columns:1fr}.tbl-wrap:has(.ptbl){overflow-x:auto}.ptbl{min-width:620px}.ptbl.fit{min-width:0;font-size:15px}.ptbl.fit th{white-space:normal;font-size:13.5px}.ptbl.fit th,.ptbl.fit td{padding-right:12px}.scroll-hint{display:block;font-size:14px;color:var(--ink3);margin-top:20px}
+  .rr{grid-template-columns:88px minmax(0,1fr) 104px;gap:10px}.rr .nm{font-size:14.5px}.rr .v b{font-size:15px}
+  .sr{grid-template-columns:minmax(0,1fr) auto;row-gap:6px;padding:10px 0}.sr .tot{grid-area:1/2;align-self:end;font-size:19px}.sr .bar{grid-area:2/1/3/-1;height:26px}.sr .bar i{padding-left:6px;font-size:13px}
+  .pr{grid-template-columns:1fr;gap:4px}
+  .ms .lab{font-size:12px;gap:4px;letter-spacing:-.01em}.ms .lab small{font-size:12px}.ms .lab:has(>:nth-child(6)){gap:2px;font-size:11.5px;letter-spacing:-.03em}.ms .bars{gap:4px}.ms .ruler{font-size:13px}.ms .ruler span{padding-left:3px;padding-right:3px}.ms .bars b{font-size:15px}.ms .bars i{width:38px}
 }
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#tip{transition:none}}
+@media print{.rail,#tip,.site nav{display:none}}
 
-/* 相關議題（2026-12-06）：文末延伸問題，像 Perplexity；related.md 由 assemble_page.py 放進第 6 節最後 */
-.related{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 4px;box-shadow:var(--shadow)}
-.related h3{font-size:15.5px;margin:0}
-.related h3 small{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:2px}
-.related ol{list-style:none;margin:8px 0 0;padding:0}
-.related li{position:relative;border-top:1px solid var(--line);padding:9px 56px 9px 0}
-.related li::after{content:"\5F85\89E3\6790";position:absolute;right:0;top:11px;font-size:11.5px;line-height:1.4;padding:1px 6px;border-radius:8px;background:var(--soft);color:var(--muted)}
-.related li.done::after{content:"\2192";background:none;font-size:16px;top:8px;font-weight:700;color:var(--tw)}
-.related .rq{display:block;font-weight:600;line-height:1.5}
-.related .rw{display:block;font-size:13px;line-height:1.5;color:var(--muted);margin-top:2px}
-.related li.done a{display:block;color:inherit;text-decoration:none}
-.related li.done .rq{color:var(--tw)}
-/* 本篇追加 */
-/* 這篇沒有新增樣式，全部使用現有元件。 */
-.backlink{margin:0 0 8px;font-size:14px}.backlink a{color:var(--acc);text-decoration:none}.backlink a:hover{text-decoration:underline}
-</style>
+/* 對比補正（2026-12-20）：深色版主色偏亮，上面的字用深色 */
+:root[data-mode="dark"] .lvA{color:var(--paper)}:root[data-mode="dark"] .src .lvA{color:var(--hero)}
+:root[data-mode="dark"] .sr .bar i{color:var(--paper)}:root[data-mode="dark"] .sr .bar .sv-low{color:var(--ink)}
+</style><style>:root{--hero:#0d5c58;--hero2:#146b66;--heroink:#f0fbf8;--heromut:#aed6cf;--heroline:#2f827c;--bright:#ffc0ab;--acc:#00705f;--fed:#00806c;--fedsoft:#d6ebe8;--gold:#d4572e;--goldtx:#a53d19;--over:#00806c;--under:#8cc4bd;--t5:#8cc4bd;--t10:#00806c;--t15:#d4572e;--tintA:#f1f8f7;--tintB:#fdf3ef}</style>
 </head>
-<body>
-<div class="wrap">
-
-<header>
-  <p class="backlink"><a href="../../category.html?cat=news-analysis">← 新聞解析</a></p>
-  <p class="kicker">新聞解析｜資料截至 2026-12-19 18:11（台灣時間）</p>
-  <h1>歐盟藥品新法：藥廠停止供貨要提早半年到一年通報，2027 年 6 月才開始適用</h1>
-
-  <div class="hero3" role="img" aria-label="三個重點：缺藥通報提前量從 2 個月拉長到 6 個月或 12 個月；通報新制 2027-06-24 開始適用；歐盟層級罰款上限是歐盟營業額 5%，舊法就有">
-    <div class="num"><b>2→6／12 個月</b><span>停供前多久要通報<br>暫停 6、永久停供 12</span></div>
-    <div class="mid"><b>2027-06-24</b><span>通報新制開始適用<br>不是 12/23 生效日</span></div>
-    <div class="num"><b>5%</b><span>歐盟層級罰款上限<br>舊法就有，不是新增</span></div>
-  </div>
-  <ol class="steps" aria-label="進度：2023-04-26 提案、2026-11-25 議會二讀、2026-12-03 刊登公報（現在）、2026-12-23 生效、2027-06-24 缺藥通報適用、2028-12-24 全面適用">
-    <li class="done"><b>提案</b>2023-04</li>
-    <li class="done"><b>二讀</b>2026-11</li>
-    <li class="now"><b>刊登公報</b>12-03</li>
-    <li><b>生效</b>12-23</li>
-    <li><b>通報適用</b>2027-06</li>
-    <li><b>全面適用</b>2028-12</li>
-  </ol>
-
-  <div class="four">
-    <h2>先看結論</h2>
-    <p class="take"><b>影響到誰：</b>在歐盟持有藥品上市許可證的藥廠，已經核准的舊藥也算。條文沒有提到台灣；台灣的原料藥與學名藥供應商，可能先碰到歐盟客戶來要供應鏈資料。<sup><a href="#fn1">1</a></sup></p>
-    <p class="take"><b>有多大：</b>停止供貨的通報，從至少 2 個月前，提早到至少 6 個月前（暫停）或 12 個月前（永久）；處方藥都要有缺藥預防計畫。罰款上限是歐盟營業額的 5%，舊法就有，不是新增。<sup><a href="#fn1">1</a><a href="#fn6">6</a><a href="#fn7">7</a></sup></p>
-    <p class="take"><b>什麼時候開始：</b>12 月 23 日生效，但那天還不用照新制通報。缺藥通報 2027-06-24 才開始適用，整套法 2028-12-24 才全面適用。<sup><a href="#fn1">1</a></sup></p>
-    <dl>
-      <dt>之前已經知道的</dt>
-      <dd>歐盟 2023 年提案翻修藥品法，2025-12-11 談成協議。<sup><a href="#fn13">13</a></sup></dd>
-      <dt>這次新增的</dt>
-      <dd>兩部新法 2026-12-03 刊登公報，內容定案。除了缺藥通報，另一個大改變是新藥：專利沒有動，但法律另外給新藥的基本保護期，從 10 年減為 9 年。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a></sup> <span class="rj">研究者推算</span></dd>
-      <dt>還沒定的</dt>
-      <dd>各國自己的罰款金額（2028-06-24 前要訂好）；歐盟關鍵藥品清單哪一天正式採認；另一部《關鍵藥品法》什麼時候刊登公報。<sup><a href="#fn1">1</a><a href="#fn10">10</a><a href="#fn9">9</a></sup></dd>
-      <dt>下一個驗證點</dt>
-      <dd>2026-12-23 生效，看關鍵藥品清單是否送交歐盟執委會；2027-06-24 通報新制上路，看各國的通報窗口與格式。<sup><a href="#fn10">10</a><a href="#fn1">1</a></sup></dd>
-    </dl>
-  </div>
-
-  <nav class="jump">
-    <a href="#s1">看缺藥通報、罰款、專利怎麼改 ↓</a>
-    <a href="#s3">看哪一天開始適用什麼 ↓</a>
-    <a href="#s5">看對台灣的影響 ↓</a>
-  </nav>
-  <nav class="toc">
-    <a href="#s1">原文寫了什麼</a><a href="#s2">標題與原文差在哪</a><a href="#s3">規模與時間線</a><a href="#s4">各方說法</a><a href="#s5">對台灣的影響</a><a href="#s6">接下來看什麼</a><a href="#sources">來源與核對</a>
-  </nav>
-  <details class="legend-pop"><summary>ⓘ 來源等級說明</summary>
-    <div>
-      <span><span class="lv lvA">A</span> 當事機關的原始文件：歐盟公報、歐洲藥品管理局、執委會、歐洲議會、理事會、台灣官方</span>
-      <span><span class="lv lvB">B</span> 兩個以上獨立來源一致（這篇沒有用到）</span>
-      <span><span class="lv lvC">C</span> 單一媒體或律師事務所</span>
-      <span><span class="lv lvU">單方說法</span> 當事人自己的主張</span>
-      <span><span class="rj">研究者推算</span> 依官方數字或條文自己換算、計數或解讀，不是官方數字</span>
-    </div>
-  </details>
-</header>
-
-<section id="s1">
-  <h2 class="sec">停供通報提早到半年或一年前；罰款上限照舊，專利沒動，新藥基本保護期少一年</h2>
-  <p class="take">改變最大的是缺藥通報：藥廠停止供貨，要比現在早 4 到 10 個月通報。罰款上限沒變，但可以罰的事變多；專利沒動，新藥的基本保護期少一年。歐盟這次換掉的是管藥品的兩部基本法：「規則」管核准程序、監督與缺藥，各國直接適用；「指令」管核准條件與保護年限，各國要先轉成國內法。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></p>
-
-  <h3 class="subh">停供前多久要通報：2 個月變成 6 個月或 12 個月</h3>
-  <div class="card band" role="img" aria-label="停止供貨前的通報提前量：舊制不分暫時或永久都是 2 個月；新制暫停供貨或預期中斷超過 2 週是 6 個月，永久停供或撤銷許可是 12 個月">
-    <div class="rowlab">舊制：停止供貨，不分暫時或永久</div>
-    <div class="track"><div class="seg ask" style="width:16.7%"></div><div class="seg" style="width:83.3%"></div></div>
-    <div class="rowlab">新制：暫停供貨，或預期中斷超過 2 週</div>
-    <div class="track"><div class="seg num" style="width:50%"></div><div class="seg" style="width:50%"></div></div>
-    <div class="rowlab">新制：永久停供，或申請撤銷許可</div>
-    <div class="track"><div class="seg num" style="width:100%"></div></div>
-    <div class="ticks"><span style="left:0">0</span><span style="left:16.7%">2</span><span style="left:50%">6</span><span style="left:100%">12 個月前</span></div>
-    <div class="keyl">
-      <span><i style="background:var(--b-add)"></i>舊制的最低提前量</span>
-      <span><i style="background:var(--b-net)"></i>新制的最低提前量，2027-06-24 起適用</span>
-    </div>
-  </div>
-  <p class="note">帶子長度照月數等比例，整條是 12 個月。新制的 6 個月是舊制的 3 倍，12 個月是 6 倍。<span class="rj">研究者推算</span> 三個數字都是「至少」。<sup><a href="#fn1">1</a><a href="#fn6">6</a></sup></p>
-
-  <h3 class="subh">新藥可以擋學名藥多久：基本少 1 年，上限不變</h3>
-  <div class="card band" role="img" aria-label="一般新藥的保護年限：舊制資料保護 8 年加市場保護 2 年，再加新適應症 1 年，上限 11 年；新制資料保護 8 年加市場保護 1 年，再加條件式延長最多 2 年，上限仍是 11 年">
-    <div class="rowlab">舊制：一般新藥</div>
-    <div class="track"><div class="seg num" style="width:72.7%"></div><div class="seg ask" style="width:18.2%"></div><div class="seg mid" style="width:9.1%"></div></div>
-    <div class="rowlab">新制：一般新藥</div>
-    <div class="track"><div class="seg num" style="width:72.7%"></div><div class="seg ask" style="width:9.1%"></div><div class="seg mid" style="width:18.2%"></div></div>
-    <div class="ticks"><span style="left:0">0</span><span style="left:72.7%">8</span><span class="low" style="left:81.8%">9</span><span style="left:90.9%">10</span><span class="low" style="left:100%">11 年</span></div>
-    <div class="keyl">
-      <span><i style="background:var(--b-net)"></i>資料保護：別的藥廠不能引用原廠的試驗資料</span>
-      <span><i style="background:var(--b-add)"></i>市場保護：學名藥就算核准也還不能上市</span>
-      <span><i style="background:var(--mid)"></i>要符合條件才有的延長</span>
-    </div>
-  </div>
-  <p class="note">帶子長度照年數等比例，整條是 11 年。基本保護 10 年變 9 年、上限 11 年，是把各段年數相加。<span class="rj">研究者推算</span> 歐洲議會的新聞稿也寫上限 11 年。<sup><a href="#fn2">2</a><a href="#fn6">6</a><a href="#fn13">13</a></sup></p>
-
-  <h3 class="subh">三個問題，逐項看</h3>
-  <div class="g3">
-    <div class="card gc g232">
-      <h3>缺藥要多早通報</h3>
-      <p class="sub">2027-06-24 起適用</p>
-      <ul>
-        <li><b>誰要報：</b>持有上市許可證的藥廠，各國核准與歐盟集中審查核准的都算。<sup><a href="#fn1">1</a></sup></li>
-        <li><b>暫停供貨、預期中斷超過 2 週：</b>盡快報，至少 6 個月前。<sup><a href="#fn1">1</a></sup>
-          <details class="oq"><summary>原文：規則第 120 條第 1 款 (d)</summary><q>any temporary disruption in supply of a medicinal product in that Member State of an expected duration of more than two weeks based on the demand forecast of the marketing authorisation holder, as soon as possible and in any event no less than six months before the start of such temporary disruption of supply.</q></details></li>
-        <li><b>永久停供、申請撤銷許可：</b>至少 12 個月前。<sup><a href="#fn1">1</a></sup>
-          <details class="oq"><summary>原文：規則第 120 條第 1 款 (a)</summary><q>any decision to permanently cease the marketing of a medicinal product in that Member State no less than 12 months before the last supply of that medicinal product into the market of that Member State by the marketing authorisation holder</q></details></li>
-        <li><b>報給誰：</b>藥品上市國的主管機關；集中審查的藥再加報歐洲藥品管理局（EMA）。<sup><a href="#fn1">1</a></sup></li>
-        <li><b>例外：</b>供貨中斷因為特殊情況來不及提前報，而且能證明，一知道就要報。<sup><a href="#fn1">1</a></sup></li>
-        <li><b>預防計畫：</b>處方藥都要有，而且持續更新；執委會之後可以再指定其他藥品。計畫要列出製造場址、所在地與各場址的產量占比。<sup><a href="#fn1">1</a></sup>
-          <details class="oq"><summary>原文：規則第 121 條第 1 款</summary><q>The marketing authorisation holder shall establish and maintain an up-to-date shortage prevention plan for medicinal products subject to medical prescription and for medicinal products identified in accordance with Article 132(4).</q></details></li>
-        <li><b>多久要交：</b>收到要求後 2 天內。<sup><a href="#fn1">1</a></sup>
-          <details class="oq"><summary>原文：規則第 121 條第 3 款</summary><q>The marketing authorisation holder shall submit that plan within two days of receipt of such request.</q></details></li>
-      </ul>
-    </div>
-    <div class="card gc g232">
-      <h3>違規罰多少</h3>
-      <p class="sub">歐盟罰一層，各國罰一層</p>
-      <ul>
-        <li><b>歐盟層級：</b>執委會可罰藥廠前一年度歐盟營業額的 5% 以內；一直不改，再按日加罰，每天不超過日均歐盟營業額的 2.5%。<sup><a href="#fn1">1</a></sup>
-          <details class="oq"><summary>原文：規則第 178 條第 6 款</summary><q>Where the Commission finds that the marketing authorisation holder has failed, intentionally or negligently, to comply with its obligations, as referred to in paragraph 1, it may adopt a decision imposing a fine not exceeding 5 % of the marketing authorisation holder’s Union turnover in the business year preceding the date of that decision.</q></details></li>
-        <li><b>5% 不是新的：</b>舊法規已經有同一句，2.5% 也是。<sup><a href="#fn7">7</a></sup>
-          <details class="oq"><summary>原文：舊法規 726/2004 第 84a 條第 6 款</summary><q>Where the Commission finds that the marketing authorisation holder has failed, intentionally or negligently, to comply with its obligations, as referred to in paragraph 1, it may adopt a decision imposing a fine not exceeding 5 % of the marketing authorisation holder’s Union turnover in the business year preceding the date of that decision.</q></details></li>
-        <li><b>新的是可以罰哪些事：</b>舊法的清單只列了停止上市的通報；新法改成 6 與 12 個月的新通報義務，並加進預期中斷的通報、預防計畫和關鍵藥品的資料義務。<sup><a href="#fn7">7</a><a href="#fn1">1</a></sup>
-          <details class="oq"><summary>原文：規則附件二第 26 項</summary><q>the obligations in accordance with Article 120(1), first subparagraph, points (a), (b), (c) and (d), Article 121, Article 123, Article 130, Article 134 and Article 139</q></details></li>
-        <li><b>歐盟只罰哪些藥：</b>由歐盟集中審查核准的藥。<sup><a href="#fn1">1</a></sup></li>
-        <li><b>會員國層級：</b>各國在 2028-06-24 前自己訂罰則，條文只要求有效、相稱、有嚇阻力，沒有寫金額。<sup><a href="#fn1">1</a></sup>
-          <details class="oq"><summary>原文：規則第 177 條第 1 款</summary><q>By 24 June 2028, Member States shall lay down the rules on penalties applicable to infringements of this Regulation and shall take all measures necessary to ensure that they are implemented.</q></details></li>
-      </ul>
-    </div>
-    <div class="card gc g232">
-      <h3>專利保護怎麼改</h3>
-      <p class="sub">2028-12-24 起適用</p>
-      <ul>
-        <li><b>專利與補充保護證書：沒動。</b>補充保護證書是專利到期後再延長一段保護的權利。做完兒科研究可以延長 6 個月的規定也保留。<sup><a href="#fn2">2</a></sup>
-          <details class="oq"><summary>原文：指令第 88 條第 1 款</summary><q>Where a marketing authorisation application includes the results of all studies conducted in compliance with an agreed paediatric investigation plan, the holder of the patent or supplementary protection certificate shall be entitled to a six-month extension of the period referred to in Article 13(1) and (2) of Regulation (EC) No 469/2009.</q></details></li>
-        <li><b>資料保護與市場保護：動了。</b>這是藥品法另外給的保護，跟專利分開算，新舊年數見下表。<sup><a href="#fn2">2</a></sup></li>
-        <li><b>學名藥提早準備的例外：擴大。</b>這個規定叫 Bolar 例外，讓學名藥廠在原廠專利還沒到期時，就能先做準備、不算侵權。舊制只涵蓋申請許可需要的研究與試驗；新制加上衛生技術評估（評估新藥值不值得給付）、定價與給付核定、參加採購標案。<sup><a href="#fn6">6</a><a href="#fn2">2</a><a href="#fn13">13</a></sup>
-          <details class="oq"><summary>原文：歐洲議會 2025-12-11 新聞稿，「Regulatory data and market protection」一節</summary><q>Patent rights would not be infringed when necessary studies, trials and other activities are conducted for the purposes of obtaining marketing authorisations, conducting health technology assessments, obtaining pricing and reimbursement approvals, or submitting procurement tender applications.</q></details></li>
-        <li><b>但不能先開賣：</b>例外不包括把做出來的藥上市。<sup><a href="#fn2">2</a></sup>
-          <details class="oq"><summary>原文：指令第 87 條第 3 款</summary><q>The exception provided for in this Article shall not cover the placing on the market of the medicinal products resulting from such activities.</q></details></li>
-      </ul>
-    </div>
-  </div>
-
-  <h3 class="subh">保護年限新舊對照</h3>
-  <div class="tbl-wrap">
-    <table class="ctbl">
-      <thead><tr><th>項目</th><th>新制</th><th>舊制</th><th>新制條文</th></tr></thead>
-      <tbody>
-        <tr><td><b>資料保護</b></td><td>8 年；用上抗微生物藥憑證是 9 年</td><td>8 年</td><td>指令第 83 條第 1 款</td></tr>
-        <tr><td><b>市場保護</b></td><td><b>1 年</b></td><td>2 年</td><td>指令第 83 條第 2 款</td></tr>
-        <tr><td><b>條件式延長</b></td><td>加 12 個月，例如藥品對應「未被滿足的醫療需求」（重病還沒有核准的藥，或比現有治療更有效、更安全），或做了對照試驗並優先在歐盟送件</td><td>沒有這一項</td><td>指令第 84 條第 1 款</td></tr>
-        <tr><td><b>新適應症有顯著臨床效益</b></td><td>再加 1 年，限一次</td><td>再加 1 年</td><td>指令第 84 條第 2 款</td></tr>
-        <tr><td><b>合計上限</b></td><td>11 年；用上憑證是 12 年 <span class="rj">研究者推算</span></td><td>11 年</td><td>指令第 84 條第 3 款</td></tr>
-        <tr><td><b>孤兒藥市場獨占</b></td><td><b>9 年</b>；突破性孤兒藥 11 年</td><td>10 年</td><td>規則第 73 條第 2 款</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="note">抗微生物藥憑證是給新抗生素這類藥品開發者的獎勵，能換到多 1 年的資料保護。孤兒藥是治療罕見疾病的藥。舊制年數取自舊指令第 10 條與舊孤兒藥法規第 8 條。<sup><a href="#fn2">2</a><a href="#fn1">1</a><a href="#fn6">6</a><a href="#fn8">8</a></sup></p>
-  <p class="take">年限新制不回頭套用：2028-12-24 之前送件申請上市的參考藥（被學名藥對照的原廠藥）和孤兒藥，都照舊制的年數。<sup><a href="#fn2">2</a><a href="#fn1">1</a></sup></p>
-  <details class="oq"><summary>原文：指令第 221 條第 5 款</summary><q>By way of derogation from Article 84 of this Directive, reference medicinal products for which the application for marketing authorisation has been submitted before 24 December 2028 shall be subject to the provisions on data protection periods set out in Article 10 of Directive 2001/83/EC as applicable on 24 December 2028.</q></details>
-
-  <details class="gloss-pop"><summary>名詞速查</summary>
-    <dl>
-      <dt>上市許可證持有者（MAH）</dt><dd>拿到某個藥品上市許可的公司，新法的通報與計畫義務都在它身上，不一定是實際製造的工廠。</dd>
-      <dt>集中審查／國家審查</dt><dd>集中審查由 EMA 審、歐盟執委會核准，一次通行全歐盟；國家審查由個別會員國核准，只在該國有效。</dd>
-      <dt>EMA</dt><dd>歐洲藥品管理局，歐盟自己的藥品監管機構。</dd>
-      <dt>MSSG</dt><dd>缺藥與藥品安全執行指導小組，設在 EMA，負責協調跨國缺藥，也負責提出歐盟關鍵藥品清單。</dd>
-      <dt>施行細則（implementing act）</dt><dd>執委會依母法授權訂的執行規定。關鍵藥品清單就是用這種形式採認。</dd>
-      <dt>資料保護、市場保護</dt><dd>藥品法給新藥的保護，跟專利分開。資料保護期內別人不能引用原廠資料；市場保護期內學名藥可以核准、不能上市。</dd>
-      <dt>Bolar 例外</dt><dd>專利期間內，學名藥廠為了申請許可等目的做研究與試驗，不算侵權。</dd>
-      <dt>抗微生物藥憑證（可轉讓資料獨占憑證）</dt><dd>開發出優先抗微生物藥的公司可以拿到的獎勵，能讓一款藥的資料保護多 12 個月，也可以轉讓一次。</dd>
-      <dt>ATC</dt><dd>國際通用的藥品分類碼，第一個字母代表作用的身體系統，例如 J 是全身性抗感染藥。</dd>
-      <dt>HS 編碼</dt><dd>各國海關共用的商品分類碼，第 30 章是藥品。</dd>
-    </dl>
-  </details>
-</section>
-
-<section id="s2">
-  <h2 class="sec">生效不等於開始適用，5% 罰款不是新的，改的也不是專利</h2>
-  <p class="take">常見說法的大方向多半沒錯，容易誤會的是省略掉的條件。綠色是成立、黃色是部分成立、紅色是不成立。</p>
-  <div class="vs">
-    <div class="vr"><div class="h">「12/23 生效，藥廠就要照做」<small>常見說法</small></div><div class="o"><span class="chip mid">部分成立</span> 12/23 是生效日。缺藥通報與預防計畫 2027-06-24 才適用，整部規則 2028-12-24 才適用。<sup><a href="#fn1">1</a></sup>
-      <details class="oq"><summary>原文：規則第 187 條</summary><q>It shall apply from 24 December 2028. … Articles 120 to 132 shall apply from 24 June 2027.</q></details>
-      兩處文件對不上：EMA 12/3 的新聞稿把「處方藥強制預防計畫」寫在 12/23 起適用的那一段，但規則第 187 條和 EMA 自己的缺藥專頁都是生效六個月後；律師事務所 Crowell 則把生效日寫成 12/24。原因不明，本文的日期依條文與 EMA 專頁。<sup><a href="#fn4">4</a><a href="#fn5">5</a><a href="#fn21">21</a></sup></div></div>
-    <div class="vr"><div class="h">「缺藥要提早 6 個月通報」<small>常見說法</small></div><div class="o"><span class="chip mid">部分成立</span> 6 個月只管暫停供貨和預期中斷超過 2 週。永久停供是 12 個月，而且兩種都是最低要求。<sup><a href="#fn1">1</a></sup></div></div>
-    <div class="vr"><div class="h">「違規最高罰營業額 5%」<small>常見說法</small></div><div class="o"><span class="chip mid">部分成立</span> 數字對，但算的是歐盟營業額，舊法就有，只管集中審查核准的藥。從哪天起可以用在新的通報義務？罰則不在提前適用的條文名單裡，讀起來是 2028-12-24，比通報義務晚 18 個月，不過還沒有官方說明可以確認。<span class="rj">研究者推算</span> 舊法規在那之前仍然有效，所以不能讀成「2028 年底前不會被罰」。<sup><a href="#fn1">1</a><a href="#fn7">7</a></sup></div></div>
-    <div class="vr"><div class="h">「專利保護變短」<small>常見說法；Euronews 也把這類延長寫成專利保護</small></div><div class="o"><span class="chip bad">不成立</span> 專利與補充保護證書的期限沒有改。少掉的 1 年是市場保護，原文用的詞是 <q>regulatory market protection period</q>。<sup><a href="#fn2">2</a><a href="#fn25">25</a></sup></div></div>
-    <div class="vr"><div class="h">「保護最長 11 年」和「最長 12 年」<small>歐洲議會寫 11 年；CMS、Crowell 等律所另寫 12 年</small></div><div class="o"><span class="chip ok">兩個都成立</span> 一般新藥上限 11 年。用上抗微生物藥憑證的那一款藥，資料保護多 1 年，才會到 12 年。<sup><a href="#fn2">2</a><a href="#fn13">13</a><a href="#fn22">22</a><a href="#fn21">21</a></sup></div></div>
-    <div class="vr"><div class="h">「關鍵產品才要有缺藥預防計畫」<small>丹麥法規網站 lovguiden 轉述歐洲議會研究處</small></div><div class="o"><span class="chip mid">部分成立</span> 條文的範圍更大：處方藥全部都要，再加上執委會之後指定的藥品。<sup><a href="#fn1">1</a><a href="#fn24">24</a></sup></div></div>
-    <div class="vr"><div class="h">「關鍵藥品清單」就是《關鍵藥品法》<small>容易混用的兩個名稱</small></div><div class="o"><span class="chip bad">不成立</span> 清單是這次的「規則」裡訂的。《關鍵藥品法》是另一部法，管採購與產能，歐洲議會 2026-11-25 通過、理事會 2026-12-11 決議。兩者的關係是：《關鍵藥品法》要等清單的施行細則（執委會訂的執行規定）適用後才適用。<sup><a href="#fn1">1</a><a href="#fn9">9</a></sup>
-      <details class="oq"><summary>原文：《關鍵藥品法》理事會文本第 33 條（第 113 頁）</summary><q>It shall apply from the date of application of the implementing act establishing the Union list of critical medicinal products pursuant to Article 137 of Regulation (EU) 2026/…+ or from … [OJ: please insert the day following that of the entry into force of this Regulation], whichever is later.</q></details></div></div>
-    <div class="vr"><div class="h">「清單有 270 多種藥」<small>歐盟執委會頁面</small></div><div class="o"><span class="chip ok">成立，口徑不同</span> 執委會說的是 2024 年版的有效成分數，<q>over 270 active substances</q>；EMA 2026-11-04 的清單檔是 299 項、285 個名稱。<span class="rj">研究者推算</span><sup><a href="#fn12">12</a><a href="#fn11">11</a></sup></div></div>
-  </div>
-</section>
-
-<section id="s3">
-  <h2 class="sec">缺藥通報 2027 年 6 月先上路，整套法要到 2028 年底才全面適用</h2>
-  <p class="take">新法分批上路。缺藥通報在生效後 6 個月開始，各國罰則在第 18 個月前訂好，保護年限新制要等滿 2 年。關鍵藥品清單已經列了 299 項，但還要執委會正式採認，才有法律效力。<sup><a href="#fn1">1</a><a href="#fn10">10</a><a href="#fn11">11</a></sup></p>
-
-  <h3 class="subh">生效之後，每一步隔多久</h3>
-  <div class="card ms" role="img" aria-label="從 2026-12-23 生效起算：第 6 個月缺藥通報適用，第 12 個月關鍵藥品清單首次修訂期限，第 18 個月各國訂好罰則，第 24 個月全面適用，第 30 個月孤兒藥登記冊適用">
-    <div class="bars">
-      <div><b>0</b><i style="height:0%"></i></div>
-      <div><b>+6</b><i style="height:20%"></i></div>
-      <div><b>+12</b><i style="height:40%"></i></div>
-      <div><b>+18</b><i style="height:60%"></i></div>
-      <div><b>+24</b><i style="height:80%"></i></div>
-      <div><b>+30</b><i style="height:100%"></i></div>
-    </div>
-    <div class="lab">
-      <div>2026<br>12-23<small>生效</small></div>
-      <div>2027<br>06-24<small>缺藥<br>通報</small></div>
-      <div>2027<br>12-23<small>清單<br>首修</small></div>
-      <div>2028<br>06-24<small>各國<br>罰則</small></div>
-      <div>2028<br>12-24<small>全面<br>適用</small></div>
-      <div>2029<br>06-24<small>孤兒藥<br>登記冊</small></div>
-    </div>
-    <div class="ruler" aria-hidden="true">
-      <span class="wait" style="flex:6">6 個月</span><span style="flex:18">18 個月：通報新制先適用</span><span style="flex:6">6 個月</span>
-    </div>
-  </div>
-  <p class="note">柱子上的數字是生效後第幾個月，高度照月數等比例。<span class="rj">研究者推算</span> 每個日期依據的條文見下表。<sup><a href="#fn1">1</a></sup></p>
-
-  <div class="tbl-wrap">
-    <table class="ctbl">
-      <thead><tr><th>日期</th><th>開始適用或要完成什麼</th><th>性質</th><th>條文</th></tr></thead>
-      <tbody>
-        <tr><td><b>2026-12-23</b></td><td>兩部法生效。監管沙盒（在監管下試行新規則）、抗微生物藥憑證、關鍵藥品供應安全與清單的條文當天適用</td><td>生效，部分適用</td><td>規則第 41～45、116～119、133～140 條等</td></tr>
-        <tr><td><b>2027-06-24</b></td><td>缺藥通報、預防計畫、缺藥監測</td><td>提前適用</td><td>規則第 120～132 條</td></tr>
-        <tr><td><b>2027-12-23</b></td><td>歐盟關鍵藥品清單完成第一次修訂 <span class="rj">研究者推算</span></td><td>期限</td><td>規則第 137 條第 2 款</td></tr>
-        <tr><td><b>2027-12-24</b></td><td>EMA 擴充歐洲缺藥監測平台；會員國可以提前適用「要求藥廠在該國供貨」的條款</td><td>期限／各國可選</td><td>規則第 127 條第 6 款；指令第 222 條第 2 款</td></tr>
-        <tr><td><b>2028-06-24</b></td><td>各會員國訂好違反規則的罰則</td><td>期限</td><td>規則第 177 條第 1 款</td></tr>
-        <tr><td><b>2028-12-24</b></td><td>規則與指令全面適用，舊法廢止，保護年限新制開始</td><td>全面適用</td><td>規則第 185、187 條；指令第 220、222 條</td></tr>
-        <tr><td><b>2029-06-24</b></td><td>孤兒藥登記冊</td><td>較晚適用</td><td>規則第 69、187 條</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="note">條文依據見規則與指令的公報全文。清單修訂期限是從生效日起算一年。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></p>
-
-  <h3 class="subh">關鍵藥品清單裡有什麼：抗感染藥最多</h3>
-  <div class="card rates" role="img" aria-label="EMA 關鍵藥品清單 299 項的分布：抗感染 90、抗癌與免疫 64、血液 27、神經 27、心血管 23、其他類 20、消化與代謝 12、荷爾蒙 12、其餘五類合計 24">
-    <div class="rr"><div class="nm">抗感染</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>90 項</b><small>含抗生素、疫苗</small></div></div>
-    <div class="rr"><div class="nm">抗癌與免疫</div><div class="tr"><i class="net" style="width:71.1%"></i></div><div class="v"><b>64 項</b></div></div>
-    <div class="rr"><div class="nm">血液</div><div class="tr"><i class="net" style="width:30%"></i></div><div class="v"><b>27 項</b></div></div>
-    <div class="rr"><div class="nm">神經</div><div class="tr"><i class="net" style="width:30%"></i></div><div class="v"><b>27 項</b></div></div>
-    <div class="rr"><div class="nm">心血管</div><div class="tr"><i class="net" style="width:25.6%"></i></div><div class="v"><b>23 項</b></div></div>
-    <div class="rr"><div class="nm">其他類</div><div class="tr"><i class="net" style="width:22.2%"></i></div><div class="v"><b>20 項</b><small>分類碼 V</small></div></div>
-    <div class="rr"><div class="nm">消化代謝</div><div class="tr"><i class="net" style="width:13.3%"></i></div><div class="v"><b>12 項</b></div></div>
-    <div class="rr"><div class="nm">荷爾蒙</div><div class="tr"><i class="net" style="width:13.3%"></i></div><div class="v"><b>12 項</b></div></div>
-    <div class="rr"><div class="nm">其餘五類</div><div class="tr"><i class="net" style="width:26.7%"></i></div><div class="v"><b>24 項</b><small>合計</small></div></div>
-  </div>
-  <p class="note">依 ATC 分類碼的第一個字母計數，橫條以 90 項為滿格。<span class="rj">研究者推算</span> 清單的一項是一個最細層的藥品分類代碼，同一成分可能因為給藥途徑不同而分成兩項。其餘五類是感覺器官 7、肌肉骨骼 6、呼吸 6、抗寄生蟲 3、泌尿生殖 2。<sup><a href="#fn11">11</a></sup></p>
-  <p class="take">抗感染的 90 項裡，抗菌藥有 35 項。全部 299 項中，262 項在 2023 年第一版就列入，所以這份清單不是這次新法才產生的；新法給它的是正式採認程序。<span class="rj">研究者推算</span> 生效後，歐盟的缺藥與藥品安全執行指導小組（MSSG）會把現行版本提案給執委會採認。<sup><a href="#fn11">11</a><a href="#fn10">10</a></sup></p>
-
-  <h3 class="subh">從提案到今天</h3>
-  <ol class="tl">
-    <li class="tw"><div class="d">2015<small>台灣</small></div><div class="e">台灣藥事法增訂第 27-2 條，必要藥品至少 6 個月前通報。<sup><a href="#fn17">17</a></sup></div></li>
-    <li class="us"><div class="d">2023-04-26<small>程序</small></div><div class="e">歐盟執委會提出藥品改革提案。<sup><a href="#fn13">13</a></sup></div></li>
-    <li class="us"><div class="d">2024-04-10<small>程序</small></div><div class="e">歐洲議會一讀通過立場，當時主張資料保護 7.5 年，不是最後版本。<sup><a href="#fn14">14</a></sup></div></li>
-    <li class="us"><div class="d">2025-12-11<small>程序</small></div><div class="e">歐洲議會與理事會談成暫定協議，資料保護維持 8 年。<sup><a href="#fn13">13</a></sup></div></li>
-    <li class="tw"><div class="d">2026-03-04<small>台灣</small></div><div class="e">總統公布藥事法修正，施行日由行政院另訂。<sup><a href="#fn16">16</a></sup></div></li>
-    <li class="tw"><div class="d">2026-06-22<small>台灣</small></div><div class="e">食藥署預告兩份配套辦法的草案，徵求意見 60 日。<sup><a href="#fn19">19</a></sup></div></li>
-    <li class="us"><div class="d">2026-09-28<small>程序</small></div><div class="e">理事會通過一讀立場。<sup><a href="#fn1">1</a></sup></div></li>
-    <li class="us"><div class="d">2026-11-25<small>程序</small></div><div class="e">歐洲議會二讀。律所與媒體說是由議長宣布「視為通過」，沒有另外表決。<sup><a href="#fn1">1</a><a href="#fn22">22</a><a href="#fn24">24</a></sup></div></li>
-    <li class="big"><div class="d">2026-12-03<small>刊登公報</small></div><div class="e"><b>兩部新法刊登歐盟官方公報</b>，20 天後生效。<sup><a href="#fn3">3</a></sup></div></li>
-    <li class="us"><div class="d">2026-12-11<small>另一部法</small></div><div class="e">理事會對《關鍵藥品法》做成決議。<sup><a href="#fn9">9</a></sup></div></li>
-    <li class="fut"><div class="d">2026-12-23 起<small>生效與適用</small></div><div class="e">到 2029-06-24 為止的各道期限，見上面的表。<sup><a href="#fn1">1</a></sup></div></li>
-    <li class="fut"><div class="d">2032-12-24<small>期限</small></div><div class="e">執委會提出報告，檢討會員國「要求藥廠供貨」的條款用得如何。<sup><a href="#fn1">1</a></sup></div></li>
-    <li class="fut"><div class="d">2041-12-24<small>期限</small></div><div class="e">抗微生物藥憑證制度到期；如果更早發滿 5 張，就提前結束。<sup><a href="#fn1">1</a></sup></div></li>
-  </ol>
-</section>
-
-<section id="s4">
-  <h2 class="sec">主管機關稱這是二十多年來最大改革，原廠藥業界說力道不夠</h2>
-  <p class="take">主管機關強調供應安全，原廠藥業界在意保護年限與 Bolar 例外，律師事務所提醒的是日期分批。業界說法是 2025 年 12 月協議當天發的，不是定案後的回應。<sup><a href="#fn4">4</a><a href="#fn20">20</a><a href="#fn21">21</a></sup></p>
-  <div class="cl">
-    <div class="card cc"><div class="top"><span class="lv lvA">A</span><b>歐洲藥品管理局（EMA）</b></div><p>2026-12-03 稱這是 <q>most significant reform … in more than two decades</q>，並點名更早的通報、供應鏈脆弱度評估和處方藥強制預防計畫。<sup><a href="#fn4">4</a></sup></p><p class="chk">核對：「二十多年來最重大」是 EMA 的自我評價，不是第三方統計。</p></div>
-    <div class="card cc"><div class="top"><span class="lv lvA">A</span><b>歐盟執委會</b></div><p>說 2023 年提出的是 <q>largest reform … in over 20 years</q>，目標包括處理缺藥與確保供應安全。<sup><a href="#fn12">12</a></sup></p><p class="chk">核對：提案人的自我評價；這一頁講的是 2023 年的提案，不是定案條文。</p></div>
-    <div class="card cc"><div class="top"><span class="lv lvA">A</span><b>歐洲議會</b></div><p>2025-12-11 說明協議：資料保護 8 年、市場保護 1 年，合計上限 11 年；擴大 Bolar 例外是為了讓學名藥與生物相似藥（生物藥的仿製品）更早上市。<sup><a href="#fn13">13</a></sup></p><p class="chk">核對：和公報上的指令第 83、84、87 條一致。</p></div>
-    <div class="card cc"><div class="top"><span class="lv lvA">A</span><b>歐盟理事會</b></div><p>取得的公開文件是《關鍵藥品法》的法律文本，寫明議會與理事會的通過日期，以及採購時要優先考慮在歐盟製造的規定。<sup><a href="#fn9">9</a></sup></p><p class="chk">核對：文本裡的公報編號與日期還是空白，截至 12/19 沒有查到刊登紀錄。</p></div>
-    <div class="card cc"><div class="top"><span class="lv lvU">單方說法</span><b>歐洲製藥工業協會聯盟（EFPIA，原廠藥業界）</b></div><p>2025-12-11 說整套改革 <q>not strong enough to move the needle on European competitiveness</q>，並認為擴大 Bolar 例外沒有必要。罕見病用藥的誘因是退步，但有其他條款抵銷一部分。<sup><a href="#fn20">20</a></sup></p>
-      <details class="oq"><summary>原文：EFPIA 2025-12-11 聲明，談資料保護的段落</summary><q>The situation is worse for rare diseases, with erosion of market exclusivity incentives (10 to 9 years), although this is balanced by other positive provisions for breakthrough therapies.</q></details>
-      <p class="chk">核對：10 年變 9 年與條文相符；「不夠強」是業界立場。</p></div>
-    <div class="card cc"><div class="top"><span class="lv lvC">C</span><b>丹麥衛生部長、歐洲議會議員</b></div><p>丹麥部長在協議時說，這會帶來更快的治療、較少的官僚程序；議會公共衛生委員會主席 11/25 稱這是負責、經過仔細平衡的妥協。<sup><a href="#fn24">24</a><a href="#fn25">25</a></sup></p><p class="chk">核對：媒體轉述的政治表態，沒有可以查證的數字。</p></div>
-    <div class="card cc"><div class="top"><span class="lv lvC">C</span><b>律師事務所</b></div><p>Crowell 提醒公司不要把 2028-12-24 當成唯一的期限；Arthur Cox 認為缺藥監測義務會是生效後頭六個月的重點；CMS 建議準備送件的藥廠留意 24 個月的分界，送件日會決定適用新制或舊制。<sup><a href="#fn21">21</a><a href="#fn23">23</a><a href="#fn22">22</a></sup></p><p class="chk">核對：分批日期與公報第 187 條一致；生效日 Crowell 寫 12/24，和官方不同。</p></div>
-    <div class="card cc"><div class="top"><span class="lv lvA">A</span><b>台灣食藥署</b></div><p>2023 年說明，必要藥品的許可證持有藥商要至少 6 個月前通報；當時被報導短缺的品項，多項是輸入藥品，原因是國外生產供應問題。2026-06-22 預告修法後的配套辦法草案。<sup><a href="#fn17">17</a><a href="#fn19">19</a></sup></p><p class="chk">核對：這是台灣自己的制度說明，沒有評論歐盟新法。</p></div>
-  </div>
-</section>
-
-<section id="s5">
-  <h2 class="sec">歐盟很少從台灣進口藥品；台灣供應商可能先碰到的，是客戶來要資料</h2>
-  <p class="take">歐盟新法的義務跟著許可證走：誰持有歐盟的上市許可，誰就要通報、做計畫，條文沒有提到台灣。從歐盟的進口統計看，台灣的量很小，2025 年占歐盟從區外進口藥品的 0.055%，不到千分之一。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a><a href="#fn15">15</a></sup></p>
-
-  <h3 class="subh">歐盟從台灣進口多少藥品</h3>
-  <div class="card rates" role="img" aria-label="歐盟 27 國自台灣進口藥品（HS 第 30 章）：2023 年 4,113 萬歐元、2024 年 4,156 萬歐元、2025 年 6,427 萬歐元">
-    <div class="rr"><div class="nm">2023 年</div><div class="tr"><i class="net" style="width:64%"></i></div><div class="v"><b>4,113 萬</b><small>歐元</small></div></div>
-    <div class="rr"><div class="nm">2024 年</div><div class="tr"><i class="net" style="width:64.7%"></i></div><div class="v"><b>4,156 萬</b><small>歐元</small></div></div>
-    <div class="rr"><div class="nm">2025 年</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>6,427 萬</b><small>歐元</small></div></div>
-  </div>
-  <p class="note">歐盟統計局 Comext 資料庫，歐盟 27 國進口額，藥品指 HS 第 30 章。橫條長度和 2025 年等比例。<sup><a href="#fn15">15</a></sup></p>
-  <div class="tbl-wrap">
-    <table class="ctbl">
-      <thead><tr><th>品項（HS 編碼）</th><th>2025 年自台灣進口</th><th>比 2024 年</th><th>台灣占歐盟區外進口</th></tr></thead>
-      <tbody>
-        <tr><td><b>藥品（第 30 章）</b></td><td>6,427 萬歐元</td><td>多 54.6%</td><td>0.055%</td></tr>
-        <tr><td>　其中：已分劑量的藥品（3004）</td><td>3,746 萬歐元</td><td>多 33.2%</td><td>0.070%</td></tr>
-        <tr><td>　其中：未分劑量的藥品（3003）</td><td>110 萬歐元</td><td>少 50.1%</td><td>0.046%</td></tr>
-        <tr><td><b>含氮雜環化合物（2933），包含多種原料藥</b></td><td>3,645 萬歐元</td><td>少 49.6%</td><td>0.096%</td></tr>
-        <tr><td><b>抗生素（2941）</b></td><td>574 萬歐元</td><td>少 5.6%</td><td>0.299%</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="note">增減與占比都是 <span class="rj">研究者推算</span>，品名是依 HS 編碼補上的中文說明。2933 也包含不做藥用的化學品，不能直接當成原料藥出口額。<sup><a href="#fn15">15</a></sup></p>
-
-  <h3 class="subh">可能怎麼傳到台灣供應商</h3>
-  <div class="f3">
-    <div class="card fc f-now">
-      <h3>1. 客戶來要供應鏈資料</h3>
-      <p>預防計畫要列原料藥與成品的製造商、每個場址的位置與產量占比。<sup><a href="#fn1">1</a></sup></p>
-      <p><b>推論：</b>持有許可證的客戶要填這張表，就會向學名藥與原料藥供應商要資料；計畫 2 天內要交，所以會事先備好。</p>
-    </div>
-    <div class="card fc f-now">
-      <h3>2. 公共採購偏向歐盟製造</h3>
-      <p>《關鍵藥品法》要求：某個關鍵藥品如果高度依賴單一或少數區外國家，公共採購要優先選歐盟製造。做法包括保留至少一個標項、占總量 50% 以上，或用評分加權。<sup><a href="#fn9">9</a></sup></p>
-      <p><b>推論：</b>會不會影響台灣品項，要看哪些藥被認定為高度依賴。</p>
-    </div>
-    <div class="card fc f-now">
-      <h3>3. 原料藥進口要有書面確認</h3>
-      <p>原料藥進歐盟，要附出口國主管機關的書面確認，證明生產品質與歐盟相當；列入歐盟名單的國家免附。新指令的這項規定 2028-12-24 起適用。<sup><a href="#fn2">2</a></sup></p>
-      <p><b>不是新增：</b>舊指令已經有類似規定。<sup><a href="#fn6">6</a></sup></p>
-    </div>
-  </div>
-  <details class="oq"><summary>原文：《關鍵藥品法》理事會文本第 18 條第 2 款（第 78 頁）</summary><q>For public procurement procedures of critical medicinal products for which a vulnerability in the supply chains has been established through a vulnerability evaluation pointing to a high level of dependency on a single third country or a limited number of third countries, the contracting authorities shall favour manufacturing of such critical medicinal products in the Union.</q></details>
-
-  <h3 class="subh">台灣自己的缺藥通報：同樣是 6 個月，但只管「必要藥品」</h3>
-  <p class="take">台灣從 2015 年起就要求必要藥品提早 6 個月通報，這一點比歐盟舊制的 2 個月早。差別在範圍：歐盟新制管所有持有許可證的藥，永久停供拉到 12 個月，還要有預防計畫。台灣 2026-03-04 公布的修正條文寫進了定期申報與罰鍰，施行日還沒定。<sup><a href="#fn17">17</a><a href="#fn1">1</a><a href="#fn16">16</a></sup></p>
-  <div class="tbl-wrap">
-    <table class="ctbl">
-      <thead><tr><th>面向</th><th>台灣（藥事法）</th><th>歐盟（規則 2026/2648）</th></tr></thead>
-      <tbody>
-        <tr><td><b>管哪些藥</b></td><td>衛福部公告的「必要藥品」</td><td>通報：所有持有許可證的藥；預防計畫：處方藥，可再指定</td></tr>
-        <tr><td><b>多久前通報</b></td><td>無法繼續製造、輸入或供應不足之虞，至少 6 個月前</td><td>暫停或預期中斷超過 2 週 6 個月；永久停供 12 個月</td></tr>
-        <tr><td><b>來不及時</b></td><td>修正後：天災或不可歸責的事由，事實發生次日起 30 日內</td><td>供貨中斷有能證明的特殊情況，一知道就報</td></tr>
-        <tr><td><b>平時要交什麼</b></td><td>修正後：定期申報製造、輸入與供應情形</td><td>持續更新預防計畫，要求後 2 天內交</td></tr>
-        <tr><td><b>報給誰</b></td><td>衛福部</td><td>上市國主管機關；集中審查的藥加報 EMA</td></tr>
-        <tr><td><b>對外公開</b></td><td>食藥署把短缺與替代藥品資訊放在藥品供應資訊平台</td><td>各國公布實際缺藥；EMA 公布歐盟層級的關鍵缺藥</td></tr>
-        <tr><td><b>罰則</b></td><td>修正後：可公布藥商名稱與違規情節；情節重大或再犯，罰新臺幣 6 萬～30 萬元</td><td>集中審查的藥最高歐盟營業額 5%；其他由各國訂</td></tr>
-        <tr><td><b>什麼時候算數</b></td><td>6 個月通報現行有效；<b>修正後的內容施行日未定</b>，由行政院另訂</td><td>2027-06-24 起通報；2028-12-24 全面適用</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="note">台灣的平台，食藥署稱「藥品供應資訊平台」，衛福部 2023-06-14 的新聞稿寫「西藥供應資訊平台」。修正條文的配套辦法 2026-06-22 才預告草案。<sup><a href="#fn16">16</a><a href="#fn17">17</a><a href="#fn18">18</a><a href="#fn19">19</a><a href="#fn1">1</a></sup></p>
-</section>
-
-<section id="s6">
-  <h2 class="sec">先看關鍵藥品清單何時採認，再看 2027 年 6 月要怎麼通報</h2>
-  <p class="take">最近的兩個觀察點，是關鍵藥品清單何時採認，以及 EMA 與各國怎麼收通報。清單採認會一起決定《關鍵藥品法》從哪天開始適用。<sup><a href="#fn9">9</a><a href="#fn10">10</a></sup></p>
-  <div class="nx">
-    <div class="nr"><div class="d">2026-12-23</div><div class="t"><b>看歐洲藥品管理局（EMA）的關鍵藥品清單頁。</b>如果清單已送執委會、也排出採認日期，「清單何時定還不知道」這個判斷就要改。<sup><a href="#fn10">10</a></sup></div></div>
-    <div class="nr"><div class="d">2027-01-31</div><div class="t"><b>看 EMA 的抗微生物藥憑證指引。</b>公開諮詢這天截止；定稿會說明憑證怎麼申請，影響哪些藥用得到 12 年上限。<sup><a href="#fn4">4</a></sup></div></div>
-    <div class="nr"><div class="d">2027-06-24 前</div><div class="t"><b>看 EMA 公布的電子通報格式，和各國主管機關的窗口。</b>規則要求用 EMA 提供的格式電子通報；格式若沒有準時出來，藥廠實際怎麼報就要重看。<sup><a href="#fn1">1</a></sup></div></div>
-    <div class="nr"><div class="d">2027 年 12 月</div><div class="t"><b>看清單的第一次修訂。</b>若標出「高度依賴單一或少數區外國家」的藥，採購偏好會用在哪些品項才有答案。<sup><a href="#fn1">1</a><a href="#fn9">9</a></sup></div></div>
-    <div class="nr"><div class="d">2028-06-24 前</div><div class="t"><b>看各會員國公布的罰則。</b>金額是否分級、和歐盟層級的 5% 差多少，決定各國自行核准的藥會被罰多重。<sup><a href="#fn1">1</a></sup></div></div>
-    <div class="nr"><div class="d">2028-12-24</div><div class="t"><b>看執委會對罰款起算日的說明。</b>如果官方說歐盟層級罰款更早就能用在通報新義務，第 2 節的讀法要改。<sup><a href="#fn1">1</a></sup></div></div>
-    <div class="nr"><div class="d u">日期未定</div><div class="t"><b>看歐盟公報有沒有刊登《關鍵藥品法》。</b>刊登後第 20 天生效，適用日再看清單的施行細則。<sup><a href="#fn9">9</a></sup></div></div>
-    <div class="nr"><div class="d u">日期未定（台灣）</div><div class="t"><b>看行政院公告的施行日，和食藥署兩份辦法的定案版。</b>公告之後，定期申報與 6 萬～30 萬元罰鍰才會上路。<sup><a href="#fn16">16</a><a href="#fn19">19</a></sup></div></div>
-  </div>
-  <div class="miss">
-    <h3>這篇沒涵蓋的</h3>
-    <ul>
-      <li>歐盟理事會與執委會對定案版本的新聞稿：網頁沒有取得，理事會部分只有《關鍵藥品法》文本</li>
-      <li>歐盟層級罰款從哪天起可用於新義務：沒有官方或律所的明確說法，文中是依條文的讀法</li>
-      <li>EMA 說已經公布預防計畫的範本與指引，內容這次沒有讀到</li>
-      <li>學名藥業界的立場，以及原廠藥業界在 2026 年定案後的聲明</li>
-      <li>台灣是否在歐盟原料藥進口免附書面確認的名單上；新舊指令的這一段也沒有逐字比對</li>
-      <li>台灣海關端的出口統計：文中只有歐盟進口端的數字</li>
-      <li>台灣修法前後的罰則差異，以及兩份配套辦法是否已經定案</li>
-      <li>歐盟各國實際缺藥的件數：沒有找到統一口徑的官方統計</li>
-    </ul>
-  </div>
-
-  <div class="related">
-    <h3>相關議題<small>這篇沒展開、值得再追的問題；之後做成解析會在這裡加連結</small></h3>
-    <ol>
-      <li><span class="rq">歐盟關鍵藥品清單的 299 列，哪些藥理類別最依賴非歐盟進口？</span><span class="rw">《關鍵藥品法》的採購偏好只套在高度依賴第三國的品項，答案決定誰先受影響。</span></li>
-      <li><span class="rq">歐盟現有的缺藥案件，多半是原料藥出問題，還是需求暴增？</span><span class="rw">預防計畫要求列出供應鏈地圖，若原因多在需求面，新規能擋下的缺藥有限。</span></li>
-      <li><span class="rq">台灣公告的必要藥品，和歐盟關鍵藥品清單有多少成分重疊？</span><span class="rw">重疊多，兩邊的缺藥通報就會碰到同一批供應商，補上台灣怎麼對照的一塊。</span></li>
-      <li><span class="rq">台灣藥品對歐盟 2025 年多出的約 2,270 萬歐元，來自哪些品項？</span><span class="rw">若集中在少數品項，「占歐盟進口 0.055%」的量級判斷要改成逐項看。</span></li>
-    </ol>
-  </div>
-</section>
-
-<section id="sources">
-  <h2 class="sec">來源與核對</h2>
-  <p class="trial"><b>這篇怎麼寫的：</b>新制的每個數字都回到歐盟官方公報的條文核對，再拿三部舊法的合併版對照新舊差異。媒體與律師事務所只用來說明他們怎麼解讀，不當作數字的來源。自己換算、計數或解讀的地方都標了「研究者推算」。</p>
-  <div class="card srcbar" role="img" aria-label="註腳 25 則：官方原文 19 則、業界單方說法 1 則、律所與媒體 5 則">
-    <div class="track">
-      <i class="a" style="width:76%">官方原文 19</i><i class="u" style="width:4%">1</i><i class="c" style="width:20%">律所媒體 5</i>
-    </div>
-    <div class="keyl">
-      <span><i style="background:var(--ok)"></i>A 當事機關原文：19 則</span>
-      <span><i style="background:var(--tw)"></i>單方說法（業界團體）：1 則</span>
-      <span><i style="background:var(--mid)"></i>C 律師事務所與媒體：5 則</span>
-    </div>
-  </div>
-  <div class="stats">
-    <div class="stat"><b>25 則</b><span>來源，其中 19 則是官方原始文件</span></div>
-    <div class="stat"><b>2 部</b><span>新法，對照公報英文全文</span></div>
-    <div class="stat"><b>3 部</b><span>舊法合併版，用來比新舊差異</span></div>
-  </div>
-  <div class="card fn">
-    <ol>
-      <li id="fn1"><span class="lv lvA">A</span>歐盟官方公報，Regulation (EU) 2026/2648（本文稱「規則」），2026-12-03 刊登，<a href="https://eur-lex.europa.eu/eli/reg/2026/2648/oj/eng">eur-lex.europa.eu</a>；核對用的是歐盟出版局提供的同一份公報全文，<a href="http://publications.europa.eu/resource/cellar/18c298af-eeba-11f1-a9c0-01aa75ed71a1.0006.03/DOC_1">publications.europa.eu</a>。缺藥通報在第 120 條，預防計畫在第 121 條，關鍵藥品清單在第 137 條，罰則在第 177、178 條，適用日期在第 187 條。</li>
-      <li id="fn2"><span class="lv lvA">A</span>歐盟官方公報，Directive (EU) 2026/2649（本文稱「指令」），2026-12-03 刊登，<a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026L2649">eur-lex.europa.eu</a>；核對用全文見<a href="http://publications.europa.eu/resource/cellar/67655d52-eeba-11f1-a9c0-01aa75ed71a1.0006.03/DOC_1">publications.europa.eu</a>。保護年限在第 83、84 條，原料藥進口的書面確認在第 161、162 條。</li>
-      <li id="fn3"><span class="lv lvA">A</span>歐洲藥品管理局（EMA），New EU pharmaceutical legislation 專頁，2026-12-04 更新，<a href="https://www.ema.europa.eu/en/human-regulatory-overview/new-eu-pharmaceutical-legislation">ema.europa.eu</a>。</li>
-      <li id="fn4"><span class="lv lvA">A</span>EMA 新聞稿，EMA welcomes publication of new EU pharmaceutical legislation，2026-12-03（12-04 更新），<a href="https://www.ema.europa.eu/en/news/ema-welcomes-publication-new-eu-pharmaceutical-legislation">ema.europa.eu</a>。</li>
-      <li id="fn5"><span class="lv lvA">A</span>EMA，Medicine shortages and availability issues 專頁，2026-12-03 更新，<a href="https://www.ema.europa.eu/en/human-regulatory-overview/post-authorisation/medicine-shortages-availability-issues">ema.europa.eu</a>。寫明預防計畫義務在生效六個月後適用。</li>
-      <li id="fn6"><span class="lv lvA">A</span>舊指令 Directive 2001/83/EC，2025-01-01 合併版，第 10、23a、46b 條，<a href="http://publications.europa.eu/resource/cellar/d105edf6-c200-11ef-91ed-01aa75ed71a1.0007.02/DOC_1">publications.europa.eu</a>。</li>
-      <li id="fn7"><span class="lv lvA">A</span>舊法規 Regulation (EC) No 726/2004，2022-01-28 合併版，第 13、84、84a 條與附件二，<a href="http://publications.europa.eu/resource/cellar/94cafb70-72f4-11ec-9136-01aa75ed71a1.0006.02/DOC_2">publications.europa.eu</a>。</li>
-      <li id="fn8"><span class="lv lvA">A</span>舊孤兒藥法規 Regulation (EC) No 141/2000，2019-07-26 合併版，第 8 條，<a href="http://publications.europa.eu/resource/cellar/ddbf4837-e08a-11e9-9c4e-01aa75ed71a1.0001.03/DOC_1">publications.europa.eu</a>。</li>
-      <li id="fn9"><span class="lv lvA">A</span>歐盟理事會，《關鍵藥品法》（Critical Medicines Act）法律文本，PE-CONS 53/1/26 REV 1，<a href="https://data.consilium.europa.eu/doc/document/PE-53-2026-REV-1/en/pdf">data.consilium.europa.eu</a>。</li>
-      <li id="fn10"><span class="lv lvA">A</span>EMA，Union list of critical medicines 專頁，2026-12-14 更新，<a href="https://www.ema.europa.eu/en/human-regulatory-overview/post-authorisation/medicine-shortages-availability-issues/availability-medicines-during-crises/union-list-critical-medicines">ema.europa.eu</a>。</li>
-      <li id="fn11"><span class="lv lvA">A</span>EMA，Union list of critical medicines - version 2.1 (revision 2)，EMA/229885/2026，2026-11-04，<a href="https://www.ema.europa.eu/en/documents/other/union-list-critical-medicines-en.xlsx">ema.europa.eu 清單檔</a>。項數與分類是本文計數，抗菌藥指分類碼 J01。</li>
-      <li id="fn12"><span class="lv lvA">A</span>歐盟執委會，Modernising the EU pharmaceutical legislation 專頁，2026-12-19 查閱，<a href="https://commission.europa.eu/topics/public-health/european-health-union/modernising-eu-pharmaceutical-legislation_en">commission.europa.eu</a>。</li>
-      <li id="fn13"><span class="lv lvA">A</span>歐洲議會新聞稿，Deal on comprehensive reform of EU pharmaceutical legislation，2025-12-11，<a href="https://www.europarl.europa.eu/news/en/press-room/20251209IPR32110/deal-on-comprehensive-reform-of-eu-pharmaceutical-legislation">europarl.europa.eu</a>。</li>
-      <li id="fn14"><span class="lv lvA">A</span>歐洲議會新聞稿，Parliament adopts its position on EU pharmaceutical reform，2024-04-10，<a href="https://www.europarl.europa.eu/news/en/press-room/20240408IPR20308/">europarl.europa.eu</a>。</li>
-      <li id="fn15"><span class="lv lvA">A</span>歐盟統計局 Comext 資料集 DS-045409，歐盟 27 國進口額，夥伴為台灣與全部非歐盟國家，2023～2025 年，2026-12-16 資料版本，<a href="https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/">ec.europa.eu/eurostat</a>。</li>
-      <li id="fn16"><span class="lv lvA">A</span>總統令，藥事法增訂第 27-3 條並修正第 27-2 條等條文，華總一義字第 11500017931 號，2026-03-04，<a href="https://www.president.gov.tw/File/Doc/19a85e8d-fc6a-42ee-836b-986bfb563a0c">president.gov.tw</a>。</li>
-      <li id="fn17"><span class="lv lvA">A</span>食品藥物管理署新聞，〈有關媒體報導個別藥品短缺，食藥署已即時因應處理〉，2023-02-24，<a href="https://www.fda.gov.tw/TC/newsContent.aspx?cid=4&amp;id=t601541">fda.gov.tw</a>。</li>
-      <li id="fn18"><span class="lv lvA">A</span>衛生福利部新聞，〈食藥署持續強化資訊傳遞、主動監測及協調藥品妥善分配，確保藥品穩定供應〉，2023-06-14，<a href="https://mohw.gov.tw/cp-16-74894-1.html">mohw.gov.tw</a>。</li>
-      <li id="fn19"><span class="lv lvA">A</span>食品藥物管理署，預告訂定「必要藥品申報及通報辦法」及「藥品短缺登錄及專案核准製造輸入辦法」草案，2026-06-22，<a href="https://www.fda.gov.tw/Tc/newsContent.aspx?cid=5072&amp;id=31575">fda.gov.tw</a>。</li>
-      <li id="fn20"><span class="lv lvU">單方</span>EFPIA 聲明，EFPIA response to pharmaceutical package agreement: More to do to keep European pharma competitive，2025-12-11，<a href="https://efpia.eu/news-events/the-efpia-view/statements-press-releases/efpia-response-to-pharmaceutical-package-agreement-more-to-do-to-keep-european-pharma-competitive/">efpia.eu</a>。</li>
-      <li id="fn21"><span class="lv lvC">C</span>Crowell &amp; Moring 律師事務所，The New EU “Pharma Package” has been published，2026-12-03，<a href="https://www.crowell.com/en/insights/client-alerts/the-new-eu-pharma-package-has-been-published-what-does-it-entail-and-what-comes-next">crowell.com</a>。</li>
-      <li id="fn22"><span class="lv lvC">C</span>CMS 律師事務所，EU Pharmaceutical Package adopted: What the final texts mean for companies，2026-11-26，<a href="https://cms.law/en/aut/legal-updates/eu-pharmaceutical-package-adopted-what-the-final-texts-mean-for-companies">cms.law</a>。</li>
-      <li id="fn23"><span class="lv lvC">C</span>Arthur Cox 律師事務所，EU Pharma Package: Are you in the readiness zone?，2026-11-26，<a href="https://www.arthurcox.com/knowledge/eu-pharma-package-are-you-in-the-readiness-zone/">arthurcox.com</a>。</li>
-      <li id="fn24"><span class="lv lvC">C</span>lovguiden（丹麥法規資訊網站），EU pharma reform finally adopted: 11-year protection cap and shortage rules，2026-11-25，<a href="https://www.lovguiden.dk/en/det-offentlige/den-europaeiske-union/2026-11-25-eu-pharma-reform-finally-adopted-11-year-protection-cap-and-shortage-rules">lovguiden.dk</a>。英文版是機器翻譯。</li>
-      <li id="fn25"><span class="lv lvC">C</span>Euronews，European Parliament approves new EU medicines rules. What happens next?，2026-11-25，<a href="https://euronews.com/2026/11/25/european-parliament-approves-new-eu-medicines-rules-what-happens-next">euronews.com</a>。</li>
-    </ol>
-  </div>
-  <p class="foot">歐盟條文以官方公報的原文為準，中文是本文的說明，不是官方譯本。台灣法規以總統府公報與主管機關公告為準。這頁是資訊整理，不是投資建議。</p>
-</section>
-
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="hatch" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="var(--rule)"/><line x1="0" y1="0" x2="0" y2="7" stroke="var(--ink3)" stroke-width="2"/></pattern></defs></svg>
+<header class="hero">
+<div class="site"><a class="brand" href="../../index.html">charles16888</a><nav aria-label="網站"><a href="../../category.html?cat=sectors">族群</a><a href="../../category.html?cat=taiex">大盤</a><a href="../../category.html?cat=calendar">行事曆</a><a href="../../category.html?cat=txo">選擇權</a><a href="../../category.html?cat=chips">籌碼</a><a href="../../category.html?cat=stocks">個股</a><a href="../../category.html?cat=research">研報統計</a><a href="../../category.html?cat=us-watch">美股觀察</a><a href="../../category.html?cat=ai-research">AI 研析</a><a href="../../category.html?cat=news-analysis" aria-current=page>新聞解析</a></nav></div>
+<div class="hero-in"><div class="hero-t"><p class="kick">新<span class="nb">聞解析</span></p>
+<h1><span class="h1a xlong"><span class="ph">歐盟<wbr>藥品<wbr>新法：</span><span class="ph">藥廠<wbr>停止<wbr>供貨<wbr>要提早<wbr>半年<wbr>到一年<wbr>通報</span></span><span class="h1b">2027 年 6 月<wbr>才開始<wbr>適用</span></h1><p class="asof">資料截至 2026-⁠12-⁠19 18:11（台<span class="nb">灣時間）</span></p></div>
+<div class="hero-v"><svg viewBox="0 0 600 400" role="img" aria-label="膠囊數是要提前幾個月通報：現在 2 個月，新法暫停供貨 6 個月，永久停供 12 個月" preserveAspectRatio="xMidYMid slice"><rect width="600" height="400" fill="#0d5c58"/><text x="38" y="101" style="font-size:22px;font-weight:600;fill:#d6f1ea">現在</text><g transform="translate(168,92) rotate(18)"><rect x="-10" y="-26" width="20" height="52" rx="10" fill="#fff"/><path d="M-10,0V-16a10,10 0 0 1 20,0V0z" fill="#8fb8b0"/></g><g transform="translate(201.5,92) rotate(18)"><rect x="-10" y="-26" width="20" height="52" rx="10" fill="#fff"/><path d="M-10,0V-16a10,10 0 0 1 20,0V0z" fill="#8fb8b0"/></g><text x="38" y="193" style="font-size:22px;font-weight:600;fill:#d6f1ea">暫停供貨</text><g transform="translate(168,184) rotate(18)"><rect x="-10" y="-26" width="20" height="52" rx="10" fill="#fff"/><path d="M-10,0V-16a10,10 0 0 1 20,0V0z" fill="#ff8f6b"/></g><g transform="translate(201.5,184) rotate(18)"><rect x="-10" y="-26" width="20" height="52" rx="10" fill="#fff"/><path d="M-10,0V-16a10,10 0 0 1 20,0V0z" fill="#ff8f6b"/></g><g transform="translate(235,184) rotate(18)"><rect x="-10" y="-26" width="20" height="52" rx="10" fill="#fff"/><path d="M-10,0V-16a10,10 0 0 1 20,0V0z" fill="#ff8f6b"/></g><g transform="translate(268.5,184) rotate(18)"><rect x="-10" y="-26" width="20" height="52" rx="10" fill="#fff"/><path d="M-10,0V-16a10,10 0 0 1 20,0V0z" fill="#ff8f6b"/></g><g transform="translate(302,184) rotate(18)"><rect x="-10" y="-26" width="20" height="52" rx="10" fill="#fff"/><path d="M-10,0V-16a10,10 0 0 1 20,0V0z" fill="#ff8f6b"/></g><g transform="translate(335.5,184) rotate(18)"><rect x="-10" y="-26" width="20" height="52" rx="10" fill="#fff"/><path d="M-10,0V-16a10,10 0 0 1 20,0V0z" fill="#ff8f6b"/></g><text x="38" y="285" style="font-size:22px;font-weight:600;fill:#d6f1ea">永久停供</text><g transform="translate(168,276) rotate(18)"><rect x="-10" y="-26" width="20" height="52" rx="10" fill="#fff"/><path d="M-10,0V-16a10,10 0 0 1 20,0V0z" fill="#ff8f6b"/></g><g transform="translate(201.5,276) rotate(18)"><rect x="-10" y="-26" width="20" height="52" rx="10" fill="#fff"/><path d="M-10,0V-16a10,10 0 0 1 20,0V0z" fill="#ff8f6b"/></g><g transform="translate(235,276) rotate(18)"><rect x="-10" y="-26" width="20" height="52" rx="10" fill="#fff"/><path d="M-10,0V-16a10,10 0 0 1 20,0V0z" fill="#ff8f6b"/></g><g transform="translate(268.5,276) rotate(18)"><rect x="-10" y="-26" width="20" height="52" rx="10" fill="#fff"/><path d="M-10,0V-16a10,10 0 0 1 20,0V0z" fill="#ff8f6b"/></g><g transform="translate(302,276) rotate(18)"><rect x="-10" y="-26" width="20" height="52" rx="10" fill="#fff"/><path d="M-10,0V-16a10,10 0 0 1 20,0V0z" fill="#ff8f6b"/></g><g transform="translate(335.5,276) rotate(18)"><rect x="-10" y="-26" width="20" height="52" rx="10" fill="#fff"/><path d="M-10,0V-16a10,10 0 0 1 20,0V0z" fill="#ff8f6b"/></g><g transform="translate(369,276) rotate(18)"><rect x="-10" y="-26" width="20" height="52" rx="10" fill="#fff"/><path d="M-10,0V-16a10,10 0 0 1 20,0V0z" fill="#ff8f6b"/></g><g transform="translate(402.5,276) rotate(18)"><rect x="-10" y="-26" width="20" height="52" rx="10" fill="#fff"/><path d="M-10,0V-16a10,10 0 0 1 20,0V0z" fill="#ff8f6b"/></g><g transform="translate(436,276) rotate(18)"><rect x="-10" y="-26" width="20" height="52" rx="10" fill="#fff"/><path d="M-10,0V-16a10,10 0 0 1 20,0V0z" fill="#ff8f6b"/></g><g transform="translate(469.5,276) rotate(18)"><rect x="-10" y="-26" width="20" height="52" rx="10" fill="#fff"/><path d="M-10,0V-16a10,10 0 0 1 20,0V0z" fill="#ff8f6b"/></g><g transform="translate(503,276) rotate(18)"><rect x="-10" y="-26" width="20" height="52" rx="10" fill="#fff"/><path d="M-10,0V-16a10,10 0 0 1 20,0V0z" fill="#ff8f6b"/></g><g transform="translate(536.5,276) rotate(18)"><rect x="-10" y="-26" width="20" height="52" rx="10" fill="#fff"/><path d="M-10,0V-16a10,10 0 0 1 20,0V0z" fill="#ff8f6b"/></g></svg><p class="cap">一顆膠囊是一個月：提前通報<span class="nb">要多早</span></p></div></div><div class="prog-w"><ol class="prog" aria-label="進度：2023-04-26 提案、2026-11-25 議會二讀、2026-12-03 刊登公報（現在）、2026-12-23 生效、2027-06-24 缺藥通報適用、2028-12-24 全面適用"><li class="done"><b>提案</b>2023-⁠04</li><li class="done"><b>二讀</b>2026-⁠11</li><li class="now"><b>刊登公報</b>12-⁠03</li><li class="next"><b>生效</b>12-⁠23</li><li class="next"><b>通報適用</b>2027-⁠06</li><li class="next"><b>全面適用</b>2028-⁠12</li></ol></div></header>
+<div class="g"><div class="keys full" role="group" aria-label="三個重點：缺藥通報提前量從 2 個月拉長到 6 個月或 12 個月；通報新制 2027-06-24 開始適用；歐盟層級罰款上限是歐盟營業額 5%，舊法就有"><div><b>2→6⁠／12<small><span class="nb">個月</span></small></b><span>停供前多久要通報<br/>暫停 6、永久停供 12</span></div><div><b>2027-⁠06-⁠24</b><span>通報新制開始適用<br/>不是 12/23 生效日</span></div><div><b>5%</b><span>歐盟層級罰款上限<br/>舊法就有，不是新增</span></div></div></div>
+<div class="g concl-w"><div class="full concl-r"></div><h2 class="lab clh">先看結論</h2><div class="w clb"><div class="qa"><div><h3>影響到誰</h3><p>在歐盟持有藥品上市許可證的藥廠，已經核准的舊藥也算。條文沒有提到台灣；台灣的原料藥與學名藥供應商，可能先碰到歐盟客戶來要供<span class="nb">應鏈資料。<sup><a href="#fn1">1</a></sup></span></p></div><div><h3>有多大</h3><p>停止供貨的通報，從至少 2 個月前，提早到至少 6 個月前（暫停）或 12 個月前（永久）；處方藥都要有缺藥預防計畫。罰款上限是歐盟營業額的 5%，舊法就有，<span class="nb">不是新增。<sup><a href="#fn1">1</a><a href="#fn6">6</a><a href="#fn7">7</a></sup></span></p></div><div><h3>什麼時候開始</h3><p>12 月 23 日生效，但那天還不用照新制通報。缺藥通報 2027-⁠06-⁠24 才開始適用，整套法 2028-⁠12-⁠24 才<span class="nb">全面適用。<sup><a href="#fn1">1</a></sup></span></p></div></div><dl class="know"><div><dt>之前已經知道的</dt><dd>歐盟 2023 年提案翻修藥品法，<span class="nb">2025-⁠12-⁠11 談成協議。<sup><a href="#fn13">13</a></sup></span></dd></div><div><dt>這次新增的</dt><dd>兩部新法 2026-⁠12-⁠03 刊登公報，內容定案。除了缺藥通報，另一個大改變是新藥：專利沒有動，但法律另外給新藥的基本保護期，從 10 年減為 <span class="nb">9 年。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a></sup></span> <span class="rj">研究者推算</span></dd></div><div><dt>還沒定的</dt><dd>各國自己的罰款金額（2028-⁠06-⁠24 前要訂好）；歐盟關鍵藥品清單哪一天正式採認；另一部《關鍵藥品法》什麼時候<span class="nb">刊登公報。<sup><a href="#fn1">1</a><a href="#fn10">10</a><a href="#fn9">9</a></sup></span></dd></div><div><dt>下一個驗證點</dt><dd>2026-⁠12-⁠23 生效，看關鍵藥品清單是否送交歐盟執委會；2027-⁠06-⁠24 通報新制上路，看各國的通報窗<span class="nb">口與格式。<sup><a href="#fn10">10</a><a href="#fn1">1</a></sup></span></dd></div></dl><nav class="jump">
+<a href="#s1">看缺藥通報、罰款、專利怎麼改 ↓</a>
+<a href="#s3">看哪一天開始適用什麼 ↓</a>
+<a href="#s5">看對台灣的影響 ↓</a>
+</nav><details class="pop"><summary>來源等級說明</summary>
+<div>
+<span><span class="lv lvA">A</span> 當事機關的原始文件：歐盟公報、歐洲藥品管理局、執委會、歐洲議會、理事會、台灣官方</span>
+<span><span class="lv lvB">B</span> 兩個以上獨立來源一致（這篇沒有用到）</span>
+<span><span class="lv lvC">C</span> 單一媒體或律師事務所</span>
+<span><span class="lv lvU">單方說法</span> 當事人自己的主張</span>
+<span><span class="rj">研究者推算</span> 依官方數字或條文自己換算、計數或解讀，不是官方數字</span>
 </div>
+</details></div></div>
+<main><div class="rail"><nav class="toc" aria-label="這篇的章節"><a href="#s1"><i>1</i><span>原文寫了什麼</span></a><a href="#s2"><i>2</i><span>標題與原文差在哪</span></a><a href="#s3"><i>3</i><span>規模與時間線</span></a><a href="#s4"><i>4</i><span>各方說法</span></a><a href="#s5"><i>5</i><span>對台灣的影響</span></a><a href="#s6"><i>6</i><span>接下來看什麼</span></a><a href="#sources"><i>·</i><span>來源與核對</span></a></nav></div><section id="s1" class=""><div class="g"><h2 class="sec"><span class="k"><i>1</i>原文寫了什麼</span><span class="c"><span class="ph">停供<wbr>通報<wbr>提早到<wbr>半年<wbr>或<wbr>一年前；</span><span class="ph">罰款<wbr>上限<wbr>照舊，</span><span class="ph">專利<wbr>沒動，</span><span class="ph">新藥<wbr>基本<wbr>保護期<wbr>少<wbr>一年</span></span></h2><p class="take">改變最大的是缺藥通報：藥廠停止供貨，要比現在早 4 到 10 個月通報。罰款上限沒變，但可以罰的事變多；專利沒動，新藥的基本保護期少一年。歐盟這次換掉的是管藥品的兩部基本法：「規則」管核准程序、監督與缺藥，各國直接適用；「指令」管核准條件與保護年限，各國要先轉<span class="nb">成國內法。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></span></p><figure class="fig w first"><figcaption><h3 class="ft"><span class="ph">停供前<wbr>多久<wbr>要通報：</span><span class="ph">2 個月<wbr>變成 6 個月<wbr>或 12 個月</span></h3></figcaption><div class="plot2"><div aria-label="停止供貨前的通報提前量：舊制不分暫時或永久都是 2 個月；新制暫停供貨或預期中斷超過 2 週是 6 個月，永久停供或撤銷許可是 12 個月" class="card band" role="img">
+<div class="rowlab">舊制：<wbr/>停止<wbr/>供貨，<wbr/>不分<wbr/>暫時<wbr/>或<wbr/>永久</div>
+<div class="track"><div class="seg ask" style="width:16.7%"></div><div class="seg" style="width:83.3%"></div></div>
+<div class="rowlab">新制：<wbr/>暫停<wbr/>供貨，<wbr/>或<wbr/>預期<wbr/>中斷<wbr/>超過 2 週</div>
+<div class="track"><div class="seg num" style="width:50%"></div><div class="seg" style="width:50%"></div></div>
+<div class="rowlab">新制：<wbr/>永久<wbr/>停供，<wbr/>或<wbr/>申請<wbr/>撤銷<wbr/>許可</div>
+<div class="track"><div class="seg num" style="width:100%"></div></div>
+<div class="ticks"><span style="left:0">0</span><span style="left:16.7%">2</span><span style="left:50%">6</span><span style="left:100%">12 個月前</span></div>
+<div class="keyl">
+<span><i style="background:var(--b-add)"></i>舊制的最低提前量</span>
+<span><i style="background:var(--b-net)"></i>新制的最低提前量，2027-⁠06-⁠24 起適用</span>
+</div>
+</div></div><div class="ff"><div class="fnote"><p>帶子長度照月數等比例，整條是 12 個月。新制的 6 個月是舊制的 3 倍，12 個月是 <span class="nb">6 倍。<span class="rj">研究者推算</span></span> 三個數字都是「<span class="nb">至少」。<sup><a href="#fn1">1</a><a href="#fn6">6</a></sup></span></p></div></div></figure><figure class="fig w"><figcaption><h3 class="ft"><span class="ph">新藥<wbr>可以<wbr>擋<wbr>學名藥<wbr>多久：</span><span class="ph">基本<wbr>少 1 年，</span><span class="ph">上限<wbr>不變</span></h3></figcaption><div class="plot2"><div aria-label="一般新藥的保護年限：舊制資料保護 8 年加市場保護 2 年，再加新適應症 1 年，上限 11 年；新制資料保護 8 年加市場保護 1 年，再加條件式延長最多 2 年，上限仍是 11 年" class="card band" role="img">
+<div class="rowlab">舊制：<wbr/>一般<wbr/>新藥</div>
+<div class="track"><div class="seg num" style="width:72.7%"></div><div class="seg ask" style="width:18.2%"></div><div class="seg mid" style="width:9.1%"></div></div>
+<div class="rowlab">新制：<wbr/>一般<wbr/>新藥</div>
+<div class="track"><div class="seg num" style="width:72.7%"></div><div class="seg ask" style="width:9.1%"></div><div class="seg mid" style="width:18.2%"></div></div>
+<div class="ticks"><span style="left:0">0</span><span style="left:72.7%">8</span><span class="low" style="left:81.8%">9</span><span style="left:90.9%">10</span><span class="low" style="left:100%">11 年</span></div>
+<div class="keyl">
+<span><i style="background:var(--b-net)"></i>資料保護：別的藥廠不能引用原廠的試驗資料</span>
+<span><i style="background:var(--b-add)"></i>市場保護：學名藥就算核准也還不能上市</span>
+<span><i style="background:var(--mid)"></i>要符合條件才有的延長</span>
+</div>
+</div></div><div class="ff"><div class="fnote"><p>帶子長度照年數等比例，整條是 11 年。基本保護 10 年變 9 年、上限 11 年，是把各段年<span class="nb">數相加。<span class="rj">研究者推算</span></span> 歐洲議會的新聞稿也寫上限 <span class="nb">11 年。<sup><a href="#fn2">2</a><a href="#fn6">6</a><a href="#fn13">13</a></sup></span></p></div></div></figure><h3 class="subh"><span class="ph">三個<wbr>問題，</span><span class="ph">逐項看</span></h3><div class="g3 w">
+<div class="card gc g232">
+<h3>缺藥<wbr/>要多早<wbr/>通報</h3>
+<p class="sub">2027-⁠06-⁠<span class="nb">24 起適用</span></p>
+<ul>
+<li><b>誰要報：</b>持有上市許可證的藥廠，各國核准與歐盟集中審查核<span class="nb">准的都算。<sup><a href="#fn1">1</a></sup></span></li>
+<li><b>暫停供貨、預期中斷超過 2 週：</b>盡快報，至少 <span class="nb">6 個月前。<sup><a href="#fn1">1</a></sup></span>
+<details class="oq"><summary><span><b>原文</b>規則<wbr/>第 120 條第 1 款 (d)</span></summary><q>any temporary disruption in supply of a medicinal product in that Member State of an expected duration of more than two weeks based on the demand forecast of the marketing authorisation holder, as soon as possible and in any event no less than six months before the start of such temporary disruption of supply.</q></details></li>
+<li><b>永久停供、申請撤銷許可：</b>至少 <span class="nb">12 個月前。<sup><a href="#fn1">1</a></sup></span>
+<details class="oq"><summary><span><b>原文</b>規則<wbr/>第 120 條第 1 款 (a)</span></summary><q>any decision to permanently cease the marketing of a medicinal product in that Member State no less than 12 months before the last supply of that medicinal product into the market of that Member State by the marketing authorisation holder</q></details></li>
+<li><b>報給誰：</b>藥品上市國的主管機關；集中審查的藥再加報歐洲藥品管理局（EMA<span class="nb">）。<sup><a href="#fn1">1</a></sup></span></li>
+<li><b>例外：</b>供貨中斷因為特殊情況來不及提前報，而且能證明，一知<span class="nb">道就要報。<sup><a href="#fn1">1</a></sup></span></li>
+<li><b>預防計畫：</b>處方藥都要有，而且持續更新；執委會之後可以再指定其他藥品。計畫要列出製造場址、所在地與各場址的<span class="nb">產量占比。<sup><a href="#fn1">1</a></sup></span>
+<details class="oq"><summary><span><b>原文</b>規則<wbr/>第 121 條第 1 款</span></summary><q>The marketing authorisation holder shall establish and maintain an up-to-date shortage prevention plan for medicinal products subject to medical prescription and for medicinal products identified in accordance with Article 132(4).</q></details></li>
+<li><b>多久要交：</b>收到要求後 <span class="nb">2 天內。<sup><a href="#fn1">1</a></sup></span>
+<details class="oq"><summary><span><b>原文</b>規則<wbr/>第 121 條第 3 款</span></summary><q>The marketing authorisation holder shall submit that plan within two days of receipt of such request.</q></details></li>
+</ul>
+</div>
+<div class="card gc g232">
+<h3>違規<wbr/>罰多少</h3>
+<p class="sub">歐盟罰一層，各國<span class="nb">罰一層</span></p>
+<ul>
+<li><b>歐盟層級：</b>執委會可罰藥廠前一年度歐盟營業額的 5% 以內；一直不改，再按日加罰，每天不超過日均歐盟營業額的 <span class="nb">2.5%。<sup><a href="#fn1">1</a></sup></span>
+<details class="oq"><summary><span><b>原文</b>規則<wbr/>第 178 條第 6 款</span></summary><q>Where the Commission finds that the marketing authorisation holder has failed, intentionally or negligently, to comply with its obligations, as referred to in paragraph 1, it may adopt a decision imposing a fine not exceeding 5 % of the marketing authorisation holder’s Union turnover in the business year preceding the date of that decision.</q></details></li>
+<li><b>5% 不是新的：</b>舊法規已經有同一句，<span class="nb">2.5% 也是。<sup><a href="#fn7">7</a></sup></span>
+<details class="oq"><summary><span><b>原文</b>舊<wbr/>法規 726/2004 第 84a 條<wbr/>第 6 款</span></summary><q>Where the Commission finds that the marketing authorisation holder has failed, intentionally or negligently, to comply with its obligations, as referred to in paragraph 1, it may adopt a decision imposing a fine not exceeding 5 % of the marketing authorisation holder’s Union turnover in the business year preceding the date of that decision.</q></details></li>
+<li><b>新的是可以罰哪些事：</b>舊法的清單只列了停止上市的通報；新法改成 6 與 12 個月的新通報義務，並加進預期中斷的通報、預防計畫和關鍵藥品的<span class="nb">資料義務。<sup><a href="#fn7">7</a><a href="#fn1">1</a></sup></span>
+<details class="oq"><summary><span><b>原文</b>規則<wbr/>附件<wbr/>二<wbr/>第 26 項</span></summary><q>the obligations in accordance with Article 120(1), first subparagraph, points (a), (b), (c) and (d), Article 121, Article 123, Article 130, Article 134 and Article 139</q></details></li>
+<li><b>歐盟只罰哪些藥：</b>由歐盟集中審查<span class="nb">核准的藥。<sup><a href="#fn1">1</a></sup></span></li>
+<li><b>會員國層級：</b>各國在 2028-⁠06-⁠24 前自己訂罰則，條文只要求有效、相稱、有嚇阻力，沒<span class="nb">有寫金額。<sup><a href="#fn1">1</a></sup></span>
+<details class="oq"><summary><span><b>原文</b>規則<wbr/>第 177 條第 1 款</span></summary><q>By 24 June 2028, Member States shall lay down the rules on penalties applicable to infringements of this Regulation and shall take all measures necessary to ensure that they are implemented.</q></details></li>
+</ul>
+</div>
+<div class="card gc g232">
+<h3>專利<wbr/>保護<wbr/>怎麼改</h3>
+<p class="sub">2028-⁠12-⁠<span class="nb">24 起適用</span></p>
+<ul>
+<li><b>專利與補充保護證書：沒動。</b>補充保護證書是專利到期後再延長一段保護的權利。做完兒科研究可以延長 6 個月的規<span class="nb">定也保留。<sup><a href="#fn2">2</a></sup></span>
+<details class="oq"><summary><span><b>原文</b>指令<wbr/>第 88 條第 1 款</span></summary><q>Where a marketing authorisation application includes the results of all studies conducted in compliance with an agreed paediatric investigation plan, the holder of the patent or supplementary protection certificate shall be entitled to a six-month extension of the period referred to in Article 13(1) and (2) of Regulation (EC) No 469/2009.</q></details></li>
+<li><b>資料保護與市場保護：動了。</b>這是藥品法另外給的保護，跟專利分開算，新舊年<span class="nb">數見下表。<sup><a href="#fn2">2</a></sup></span></li>
+<li><b>學名藥提早準備的例外：擴大。</b>這個規定叫 Bolar 例外，讓學名藥廠在原廠專利還沒到期時，就能先做準備、不算侵權。舊制只涵蓋申請許可需要的研究與試驗；新制加上衛生技術評估（評估新藥值不值得給付）、定價與給付核定、參加<span class="nb">採購標案。<sup><a href="#fn6">6</a><a href="#fn2">2</a><a href="#fn13">13</a></sup></span>
+<details class="oq"><summary><span><b>原文</b>歐洲議會 2025-⁠12-⁠11 新聞稿，<wbr/>「Regulatory data and market protection」<wbr/>一節</span></summary><q>Patent rights would not be infringed when necessary studies, trials and other activities are conducted for the purposes of obtaining marketing authorisations, conducting health technology assessments, obtaining pricing and reimbursement approvals, or submitting procurement tender applications.</q></details></li>
+<li><b>但不能先開賣：</b>例外不包括把做出來<span class="nb">的藥上市。<sup><a href="#fn2">2</a></sup></span>
+<details class="oq"><summary><span><b>原文</b>指令<wbr/>第 87 條第 3 款</span></summary><q>The exception provided for in this Article shall not cover the placing on the market of the medicinal products resulting from such activities.</q></details></li>
+</ul>
+</div>
+</div><h3 class="subh">保護<wbr>年限<wbr>新舊<wbr>對照</h3><div class="tbl-wrap w">
+<table class="ctbl cw"><colgroup><col style="width:23.8%"/><col style="width:44.4%"/><col style="width:13.3%"/><col style="width:18.5%"/></colgroup>
+<thead><tr><th>項目</th><th>新制</th><th>舊制</th><th>新制條文</th></tr></thead>
+<tbody>
+<tr><td><div><b>資料保護</b></div></td><td data-l="新制"><div>8 年；用上抗微生物藥憑證是 9 年</div></td><td data-l="舊制"><div>8 年</div></td><td data-l="新制​條文"><div>指令第 83 條第 1 款</div></td></tr>
+<tr><td><div><b>市場保護</b></div></td><td data-l="新制"><div><b>1 年</b></div></td><td data-l="舊制"><div>2 年</div></td><td data-l="新制​條文"><div>指令第 83 條第 2 款</div></td></tr>
+<tr><td><div><b>條件式延長</b></div></td><td data-l="新制"><div>加 12 個月，例如藥品對應「未被滿足的醫療需求」（重病還沒有核准的藥，或比現有治療更有效、更安全），或做了對照試驗並優先在歐<span class="nb">盟送件</span></div></td><td data-l="舊制"><div>沒有<span class="nb">這一項</span></div></td><td data-l="新制​條文"><div>指令第 84 條第 1 款</div></td></tr>
+<tr><td><div><b>新適應症有顯著臨床效益</b></div></td><td data-l="新制"><div>再加 1 年，<span class="nb">限一次</span></div></td><td data-l="舊制"><div>再加 1 年</div></td><td data-l="新制​條文"><div>指令第 84 條第 2 款</div></td></tr>
+<tr><td><div><b>合計上限</b></div></td><td data-l="新制"><div>11 年；用上憑證是 <span class="nb">12 年 <span class="rj">研究者推算</span></span></div></td><td data-l="舊制"><div>11 年</div></td><td data-l="新制​條文"><div>指令第 84 條第 3 款</div></td></tr>
+<tr><td><div><b>孤兒藥市場獨占</b></div></td><td data-l="新制"><div><b>9 年</b>；突破性孤兒藥 11 年</div></td><td data-l="舊制"><div>10 年</div></td><td data-l="新制​條文"><div>規則第 73 條第 2 款</div></td></tr>
+</tbody>
+</table>
+</div><p class="note">抗微生物藥憑證是給新抗生素這類藥品開發者的獎勵，能換到多 1 年的資料保護。孤兒藥是治療罕見疾病的藥。舊制年數取自舊指令第 10 條與舊孤兒藥法規第 <span class="nb">8 條。<sup><a href="#fn2">2</a><a href="#fn1">1</a><a href="#fn6">6</a><a href="#fn8">8</a></sup></span></p><p class="take">年限新制不回頭套用：2028-⁠12-⁠24 之前送件申請上市的參考藥（被學名藥對照的原廠藥）和孤兒藥，都照舊<span class="nb">制的年數。<sup><a href="#fn2">2</a><a href="#fn1">1</a></sup></span></p><div class="oqs"><details class="oq"><summary><span><b>原文</b>指令<wbr>第 221 條第 5 款</span></summary><q>By way of derogation from Article 84 of this Directive, reference medicinal products for which the application for marketing authorisation has been submitted before 24 December 2028 shall be subject to the provisions on data protection periods set out in Article 10 of Directive 2001/83/EC as applicable on 24 December 2028.</q></details></div><details class="gloss-pop w"><summary><span>名詞速查<small>10 個</small></span></summary><dl><div><dt>上市許可證持有者（MAH）</dt><dd>拿到某個藥品上市許可的公司，新法的通報與計畫義務都在它身上，不一定是實際製造<span class="nb">的工廠。</span></dd></div><div><dt>集中審查⁠／國家審查</dt><dd>集中審查由 EMA 審、歐盟執委會核准，一次通行全歐盟；國家審查由個別會員國核准，只在該<span class="nb">國有效。</span></dd></div><div><dt>EMA</dt><dd>歐洲藥品管理局，歐盟自己的藥品監<span class="nb">管機構。</span></dd></div><div><dt>MSSG</dt><dd>缺藥與藥品安全執行指導小組，設在 EMA，負責協調跨國缺藥，也負責提出歐盟關鍵藥<span class="nb">品清單。</span></dd></div><div><dt>施行細則（implementing act）</dt><dd>執委會依母法授權訂的執行規定。關鍵藥品清單就是用這種形<span class="nb">式採認。</span></dd></div><div><dt>資料保護、市場保護</dt><dd>藥品法給新藥的保護，跟專利分開。資料保護期內別人不能引用原廠資料；市場保護期內學名藥可以核准、不<span class="nb">能上市。</span></dd></div><div><dt>Bolar 例外</dt><dd>專利期間內，學名藥廠為了申請許可等目的做研究與試驗，不<span class="nb">算侵權。</span></dd></div><div><dt>抗微生物藥憑證（可轉讓資料獨占憑證）</dt><dd>開發出優先抗微生物藥的公司可以拿到的獎勵，能讓一款藥的資料保護多 12 個月，也可以轉<span class="nb">讓一次。</span></dd></div><div><dt>ATC</dt><dd>國際通用的藥品分類碼，第一個字母代表作用的身體系統，例如 J 是全身性抗<span class="nb">感染藥。</span></dd></div><div><dt>HS 編碼</dt><dd>各國海關共用的商品分類碼，第 30 章<span class="nb">是藥品。</span></dd></div></dl></details></div></section><section id="s2" class="tA"><div class="g"><h2 class="sec"><span class="k"><i>2</i>標題與原文差在哪</span><span class="c"><span class="ph">生效<wbr>不等於<wbr>開始<wbr>適用，</span><span class="ph">5% 罰款<wbr>不是新的，</span><span class="ph">改的<wbr>也不是<wbr>專利</span></span></h2><p class="take">常見說法的大方向多半沒錯，容易誤會的是省略掉的條件。打勾是成立、半圓是部分成立、打叉是<span class="nb">不成立。</span></p><div class="vs w">
+<div class="vr"><div class="h">「12/23 生效，<wbr/>藥廠<wbr/>就要<wbr/>照做」<small>常<span class="nb">見說法</span></small></div><div class="o"><span class="chip mid"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="none" r="7.2" stroke="currentColor" stroke-width="1.6"></circle><path d="M8.5 1.3a7.2 7.2 0 0 1 0 14.4z" fill="currentColor"></path></svg>部分成立</span> 12/23 是生效日。缺藥通報與預防計畫 2027-⁠06-⁠24 才適用，整部規則 <span class="nb">2028-⁠12-⁠24 才適用。<sup><a href="#fn1">1</a></sup></span>
+<details class="oq"><summary><span><b>原文</b>規則<wbr/>第 187 條</span></summary><q>It shall apply from 24 December 2028. … Articles 120 to 132 shall apply from 24 June 2027.</q></details>
+      兩處文件對不上：EMA 12/3 的新聞稿把「處方藥強制預防計畫」寫在 12/23 起適用的那一段，但規則第 187 條和 EMA 自己的缺藥專頁都是生效六個月後；律師事務所 Crowell 則把生效日寫成 12/24。原因不明，本文的日期依條文與 EMA <span class="nb">專頁。<sup><a href="#fn4">4</a><a href="#fn5">5</a><a href="#fn21">21</a></sup></span></div></div>
+<div class="vr"><div class="h">「缺藥<wbr/>要提早 6 個月<wbr/>通報」<small>常<span class="nb">見說法</span></small></div><div class="o"><span class="chip mid"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="none" r="7.2" stroke="currentColor" stroke-width="1.6"></circle><path d="M8.5 1.3a7.2 7.2 0 0 1 0 14.4z" fill="currentColor"></path></svg>部分成立</span> 6 個月只管暫停供貨和預期中斷超過 2 週。永久停供是 12 個月，而且兩種都是<span class="nb">最低要求。<sup><a href="#fn1">1</a></sup></span></div></div>
+<div class="vr"><div class="h">「違規<wbr/>最高<wbr/>罰營業額 5%」<small>常<span class="nb">見說法</span></small></div><div class="o"><span class="chip mid"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="none" r="7.2" stroke="currentColor" stroke-width="1.6"></circle><path d="M8.5 1.3a7.2 7.2 0 0 1 0 14.4z" fill="currentColor"></path></svg>部分成立</span> 數字對，但算的是歐盟營業額，舊法就有，只管集中審查核准的藥。從哪天起可以用在新的通報義務？罰則不在提前適用的條文名單裡，讀起來是 2028-⁠12-⁠24，比通報義務晚 18 個月，不過還沒有官方說明可<span class="nb">以確認。<span class="rj">研究者推算</span></span> 舊法規在那之前仍然有效，所以不能讀成「2028 年底前不<span class="nb">會被罰」。<sup><a href="#fn1">1</a><a href="#fn7">7</a></sup></span></div></div>
+<div class="vr"><div class="h">「專利保護變短」<small>常見說法；Euronews 也把這類延長寫成專<span class="nb">利保護</span></small></div><div class="o"><span class="chip bad"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="currentColor" r="8"></circle><path d="M5.6 5.6l5.8 5.8M11.4 5.6l-5.8 5.8" stroke="var(--paper)" stroke-width="1.8"></path></svg>不成立</span> 專利與補充保護證書的期限沒有改。少掉的 1 年是市場保護，原文用的詞是 <q>regulatory market protection period</q><span class="nb">。<sup><a href="#fn2">2</a><a href="#fn25">25</a></sup></span></div></div>
+<div class="vr"><div class="h">「保護<wbr/>最長 11 年」<wbr/>和「最長 12 年」<small>歐洲議會寫 11 年；CMS、Crowell 等律所另寫 12 年</small></div><div class="o"><span class="chip ok"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="currentColor" r="8"></circle><path d="M4.8 8.8l2.5 2.5 4.9-5.2" fill="none" stroke="var(--paper)" stroke-width="1.8"></path></svg>兩個都成立</span> 一般新藥上限 11 年。用上抗微生物藥憑證的那一款藥，資料保護多 1 年，才會到 <span class="nb">12 年。<sup><a href="#fn2">2</a><a href="#fn13">13</a><a href="#fn22">22</a><a href="#fn21">21</a></sup></span></div></div>
+<div class="vr"><div class="h">「關鍵<wbr/>產品<wbr/>才要有<wbr/>缺藥<wbr/>預防<wbr/>計畫」<small>丹麥法規網站 lovguiden 轉述歐洲議會<span class="nb">研究處</span></small></div><div class="o"><span class="chip mid"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="none" r="7.2" stroke="currentColor" stroke-width="1.6"></circle><path d="M8.5 1.3a7.2 7.2 0 0 1 0 14.4z" fill="currentColor"></path></svg>部分成立</span> 條文的範圍更大：處方藥全部都要，再加上執委會之後指<span class="nb">定的藥品。<sup><a href="#fn1">1</a><a href="#fn24">24</a></sup></span></div></div>
+<div class="vr"><div class="h">「關鍵藥品清單」<wbr/>就是<wbr/>《關鍵<wbr/>藥品法》<small>容易混用的兩<span class="nb">個名稱</span></small></div><div class="o"><span class="chip bad"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="currentColor" r="8"></circle><path d="M5.6 5.6l5.8 5.8M11.4 5.6l-5.8 5.8" stroke="var(--paper)" stroke-width="1.8"></path></svg>不成立</span> 清單是這次的「規則」裡訂的。《關鍵藥品法》是另一部法，管採購與產能，歐洲議會 2026-⁠11-⁠25 通過、理事會 2026-⁠12-⁠11 決議。兩者的關係是：《關鍵藥品法》要等清單的施行細則（執委會訂的執行規定）適用<span class="nb">後才適用。<sup><a href="#fn1">1</a><a href="#fn9">9</a></sup></span>
+<details class="oq"><summary><span><b>原文</b>《關鍵<wbr/>藥品法》<wbr/>理事會<wbr/>文本<wbr/>第 33 條（第 113 頁）</span></summary><q>It shall apply from the date of application of the implementing act establishing the Union list of critical medicinal products pursuant to Article 137 of Regulation (EU) 2026/…+ or from … [OJ: please insert the day following that of the entry into force of this Regulation], whichever is later.</q></details></div></div>
+<div class="vr"><div class="h">「清單<wbr/>有 270 多種藥」<small>歐盟執委<span class="nb">會頁面</span></small></div><div class="o"><span class="chip ok"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="currentColor" r="8"></circle><path d="M4.8 8.8l2.5 2.5 4.9-5.2" fill="none" stroke="var(--paper)" stroke-width="1.8"></path></svg>成立，口徑不同</span> 執委會說的是 2024 年版的有效成分數，<q>over 270 active substances</q>；EMA 2026-⁠11-⁠04 的清單檔是 299 項、<span class="nb">285 個名稱。<span class="rj">研究者推算</span><sup><a href="#fn12">12</a><a href="#fn11">11</a></sup></span></div></div>
+</div></div></section><section id="s3" class=""><div class="g"><h2 class="sec"><span class="k"><i>3</i>規模與時間線</span><span class="c"><span class="ph">缺藥<wbr>通報 2027 年 6 月<wbr>先上路，</span><span class="ph">整套<wbr>法<wbr>要到 2028 年底<wbr>才全面<wbr>適用</span></span></h2><p class="take">新法分批上路。缺藥通報在生效後 6 個月開始，各國罰則在第 18 個月前訂好，保護年限新制要等滿 2 年。關鍵藥品清單已經列了 299 項，但還要執委會正式採認，才有<span class="nb">法律效力。<sup><a href="#fn1">1</a><a href="#fn10">10</a><a href="#fn11">11</a></sup></span></p><figure class="fig w first"><figcaption><h3 class="ft"><span class="ph">生效<wbr>之後，</span><span class="ph">每一步<wbr>隔<wbr>多久</span></h3></figcaption><div class="plot2"><div aria-label="從 2026-12-23 生效起算：第 6 個月缺藥通報適用，第 12 個月關鍵藥品清單首次修訂期限，第 18 個月各國訂好罰則，第 24 個月全面適用，第 30 個月孤兒藥登記冊適用" class="card ms" role="img">
+<div class="bars">
+<div><b>0</b><i style="height:0%"></i></div>
+<div><b>+6</b><i style="height:20%"></i></div>
+<div><b>+12</b><i style="height:40%"></i></div>
+<div><b>+18</b><i style="height:60%"></i></div>
+<div><b>+24</b><i style="height:80%"></i></div>
+<div><b>+30</b><i style="height:100%"></i></div>
+</div>
+<div class="lab">
+<div>2026<br/>12-⁠23<small><span class="nb">生效</span></small></div>
+<div>2027<br/>06-⁠24<small>缺藥<br/><span class="nb">通報</span></small></div>
+<div>2027<br/>12-⁠23<small>清單<br/><span class="nb">首修</span></small></div>
+<div>2028<br/>06-⁠24<small>各國<br/><span class="nb">罰則</span></small></div>
+<div>2028<br/>12-⁠24<small>全面<br/><span class="nb">適用</span></small></div>
+<div>2029<br/>06-⁠24<small>孤兒藥<br/><span class="nb">登記冊</span></small></div>
+</div>
+<div aria-hidden="true" class="ruler">
+<span class="wait s" style="flex:6">6 個月</span><span style="flex:18">18 個月：<wbr/>通報<wbr/>新制<wbr/>先適用</span><span class="s" style="flex:6">6 個月</span>
+</div>
+</div></div><div class="ff"><div class="fnote"><p>柱子上的數字是生效後第幾個月，高度照月數<span class="nb">等比例。<span class="rj">研究者推算</span></span> 每個日期依據的條<span class="nb">文見下表。<sup><a href="#fn1">1</a></sup></span></p></div></div></figure><div class="tbl-wrap w">
+<table class="ctbl cw"><colgroup><col style="width:14.6%"/><col style="width:41.1%"/><col style="width:16.8%"/><col style="width:27.5%"/></colgroup>
+<thead><tr><th>日期</th><th>開始適用或要完成什麼</th><th>性質</th><th>條文</th></tr></thead>
+<tbody>
+<tr><td><div><b>2026-⁠12-⁠23</b></div></td><td data-l="開始​適用​或​要完成​什麼"><div>兩部法生效。監管沙盒（在監管下試行新規則）、抗微生物藥憑證、關鍵藥品供應安全與清單的條文當<span class="nb">天適用</span></div></td><td data-l="性質"><div>生效，部<span class="nb">分適用</span></div></td><td data-l="條文"><div>規則第 41⁠～⁠45、116⁠～⁠119、133⁠～⁠<span class="nb">140 條等</span></div></td></tr>
+<tr><td><div><b>2027-⁠06-⁠24</b></div></td><td data-l="開始​適用​或​要完成​什麼"><div>缺藥通報、預防計畫、缺<span class="nb">藥監測</span></div></td><td data-l="性質"><div>提<span class="nb">前適用</span></div></td><td data-l="條文"><div>規則第 120⁠～⁠132 條</div></td></tr>
+<tr><td><div><b>2027-⁠12-⁠23</b></div></td><td data-l="開始​適用​或​要完成​什麼"><div>歐盟關鍵藥品清單完成第一<span class="nb">次修訂 <span class="rj">研究者推算</span></span></div></td><td data-l="性質"><div><span class="nb">期限</span></div></td><td data-l="條文"><div>規則第 137 條第 2 款</div></td></tr>
+<tr><td><div><b>2027-⁠12-⁠24</b></div></td><td data-l="開始​適用​或​要完成​什麼"><div>EMA 擴充歐洲缺藥監測平台；會員國可以提前適用「要求藥廠在該國供貨」<span class="nb">的條款</span></div></td><td data-l="性質"><div>期限⁠／各<span class="nb">國可選</span></div></td><td data-l="條文"><div>規則第 127 條第 6 款；指令第 222 條第 2 款</div></td></tr>
+<tr><td><div><b>2028-⁠06-⁠24</b></div></td><td data-l="開始​適用​或​要完成​什麼"><div>各會員國訂好違反規則<span class="nb">的罰則</span></div></td><td data-l="性質"><div><span class="nb">期限</span></div></td><td data-l="條文"><div>規則第 177 條第 1 款</div></td></tr>
+<tr><td><div><b>2028-⁠12-⁠24</b></div></td><td data-l="開始​適用​或​要完成​什麼"><div>規則與指令全面適用，舊法廢止，保護年限新<span class="nb">制開始</span></div></td><td data-l="性質"><div>全<span class="nb">面適用</span></div></td><td data-l="條文"><div>規則第 185、187 條；指令第 220、222 條</div></td></tr>
+<tr><td><div><b>2029-⁠06-⁠24</b></div></td><td data-l="開始​適用​或​要完成​什麼"><div>孤兒藥<span class="nb">登記冊</span></div></td><td data-l="性質"><div>較<span class="nb">晚適用</span></div></td><td data-l="條文"><div>規則第 69、187 條</div></td></tr>
+</tbody>
+</table>
+</div><p class="note">條文依據見規則與指令的公報全文。清單修訂期限是從生效日<span class="nb">起算一年。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></span></p><figure class="fig w"><figcaption><h3 class="ft"><span class="ph">關鍵<wbr>藥品<wbr>清單裡<wbr>有<wbr>什麼：</span><span class="ph">抗感染藥<wbr>最多</span></h3></figcaption><div class="plot2"><div aria-label="EMA 關鍵藥品清單 299 項的分布：抗感染 90、抗癌與免疫 64、血液 27、神經 27、心血管 23、其他類 20、消化與代謝 12、荷爾蒙 12、其餘五類合計 24" class="card rates" role="img">
+<div class="rr"><div class="nm">抗感染</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>90 項</b><small>含<wbr/>抗生素、<wbr/><span class="nb">疫苗</span></small></div></div>
+<div class="rr"><div class="nm">抗癌<wbr/>與免疫</div><div class="tr"><i class="net" style="width:71.1%"></i></div><div class="v"><b>64 項</b></div></div>
+<div class="rr"><div class="nm">血液</div><div class="tr"><i class="net" style="width:30%"></i></div><div class="v"><b>27 項</b></div></div>
+<div class="rr"><div class="nm">神經</div><div class="tr"><i class="net" style="width:30%"></i></div><div class="v"><b>27 項</b></div></div>
+<div class="rr"><div class="nm">心血管</div><div class="tr"><i class="net" style="width:25.6%"></i></div><div class="v"><b>23 項</b></div></div>
+<div class="rr"><div class="nm">其他類</div><div class="tr"><i class="net" style="width:22.2%"></i></div><div class="v"><b>20 項</b><small>分類<wbr/>碼 V</small></div></div>
+<div class="rr"><div class="nm">消化<wbr/>代謝</div><div class="tr"><i class="net" style="width:13.3%"></i></div><div class="v"><b>12 項</b></div></div>
+<div class="rr"><div class="nm">荷爾蒙</div><div class="tr"><i class="net" style="width:13.3%"></i></div><div class="v"><b>12 項</b></div></div>
+<div class="rr"><div class="nm">其餘<wbr/>五類</div><div class="tr"><i class="net" style="width:26.7%"></i></div><div class="v"><b>24 項</b><small><span class="nb">合計</span></small></div></div>
+</div></div><div class="ff"><div class="fnote"><p>依 ATC 分類碼的第一個字母計數，橫條以 90 項<span class="nb">為滿格。<span class="rj">研究者推算</span></span> 清單的一項是一個最細層的藥品分類代碼，同一成分可能因為給藥途徑不同而分成兩項。其餘五類是感覺器官 7、肌肉骨骼 6、呼吸 6、抗寄生蟲 3、泌尿生殖 <span class="nb">2。<sup><a href="#fn11">11</a></sup></span></p></div></div></figure><p class="take">抗感染的 90 項裡，抗菌藥有 35 項。全部 299 項中，262 項在 2023 年第一版就列入，所以這份清單不是這次新法才產生的；新法給它的是正式採<span class="nb">認程序。<span class="rj">研究者推算</span></span> 生效後，歐盟的缺藥與藥品安全執行指導小組（MSSG）會把現行版本提案給執<span class="nb">委會採認。<sup><a href="#fn11">11</a><a href="#fn10">10</a></sup></span></p><h3 class="subh">從提案<wbr>到今天</h3><ol class="tl w">
+<li class="tw"><div class="d">2015<small><span class="nb">台灣</span></small></div><div class="e">台灣藥事法增訂第 27-⁠2 條，必要藥品至少 6 個<span class="nb">月前通報。<sup><a href="#fn17">17</a></sup></span></div></li>
+<li class="us"><div class="d">2023-⁠04-⁠26<small><span class="nb">程序</span></small></div><div class="e">歐盟執委會提出藥品<span class="nb">改革提案。<sup><a href="#fn13">13</a></sup></span></div></li>
+<li class="us"><div class="d">2024-⁠04-⁠10<small><span class="nb">程序</span></small></div><div class="e">歐洲議會一讀通過立場，當時主張資料保護 7.5 年，不是<span class="nb">最後版本。<sup><a href="#fn14">14</a></sup></span></div></li>
+<li class="us"><div class="d">2025-⁠12-⁠11<small><span class="nb">程序</span></small></div><div class="e">歐洲議會與理事會談成暫定協議，資料保護維持 <span class="nb">8 年。<sup><a href="#fn13">13</a></sup></span></div></li>
+<li class="tw"><div class="d">2026-⁠03-⁠04<small><span class="nb">台灣</span></small></div><div class="e">總統公布藥事法修正，施行日由行<span class="nb">政院另訂。<sup><a href="#fn16">16</a></sup></span></div></li>
+<li class="tw"><div class="d">2026-⁠06-⁠22<small><span class="nb">台灣</span></small></div><div class="e">食藥署預告兩份配套辦法的草案，徵求意見 <span class="nb">60 日。<sup><a href="#fn19">19</a></sup></span></div></li>
+<li class="us"><div class="d">2026-⁠09-⁠28<small><span class="nb">程序</span></small></div><div class="e">理事會通過<span class="nb">一讀立場。<sup><a href="#fn1">1</a></sup></span></div></li>
+<li class="us"><div class="d">2026-⁠11-⁠25<small><span class="nb">程序</span></small></div><div class="e">歐洲議會二讀。律所與媒體說是由議長宣布「視為通過」，沒有<span class="nb">另外表決。<sup><a href="#fn1">1</a><a href="#fn22">22</a><a href="#fn24">24</a></sup></span></div></li>
+<li class="big"><div class="d">2026-⁠12-⁠03<small>刊<span class="nb">登公報</span></small></div><div class="e"><b>兩部新法刊登歐盟官方公報</b>，<span class="nb">20 天後生效。<sup><a href="#fn3">3</a></sup></span></div></li>
+<li class="us"><div class="d">2026-⁠12-⁠11<small>另<span class="nb">一部法</span></small></div><div class="e">理事會對《關鍵藥品法》<span class="nb">做成決議。<sup><a href="#fn9">9</a></sup></span></div></li>
+<li class="fut"><div class="d">2026-⁠12-⁠23 起<small>生效<span class="nb">與適用</span></small></div><div class="e">到 2029-⁠06-⁠24 為止的各道期限，見<span class="nb">上面的表。<sup><a href="#fn1">1</a></sup></span></div></li>
+<li class="fut"><div class="d">2032-⁠12-⁠24<small><span class="nb">期限</span></small></div><div class="e">執委會提出報告，檢討會員國「要求藥廠供貨」的條款<span class="nb">用得如何。<sup><a href="#fn1">1</a></sup></span></div></li>
+<li class="fut"><div class="d">2041-⁠12-⁠24<small><span class="nb">期限</span></small></div><div class="e">抗微生物藥憑證制度到期；如果更早發滿 5 張，就<span class="nb">提前結束。<sup><a href="#fn1">1</a></sup></span></div></li>
+</ol></div></section><section id="s4" class="tA"><div class="g"><h2 class="sec"><span class="k"><i>4</i>各方說法</span><span class="c"><span class="ph">主管機關<wbr>稱<wbr>這是<wbr>二十多年<wbr>來<wbr>最大<wbr>改革，</span><span class="ph">原廠藥<wbr>業界<wbr>說力道<wbr>不夠</span></span></h2><p class="take">主管機關強調供應安全，原廠藥業界在意保護年限與 Bolar 例外，律師事務所提醒的是日期分批。業界說法是 2025 年 12 月協議當天發的，不是定案<span class="nb">後的回應。<sup><a href="#fn4">4</a><a href="#fn20">20</a><a href="#fn21">21</a></sup></span></p><div class="cl w"><div class="cc"><div class="top"><span class="lv lvA">A</span></div><p class="who">歐洲<wbr>藥品<wbr>管理局<wbr>（EMA）</p><p class="say">2026-⁠12-⁠03 稱這是 <q>most significant reform … in more than two decades</q>，並點名更早的通報、供應鏈脆弱度評估和處方藥強制<span class="nb">預防計畫。<sup><a href="#fn4">4</a></sup></span></p><p class="chk"><b>核對</b>「二十多年來最重大」是 EMA 的自我評價，不是第三<span class="nb">方統計。</span></p></div><div class="cc"><div class="top"><span class="lv lvA">A</span></div><p class="who">歐盟<wbr><span class="nb">執委會</span></p><p class="say">說 2023 年提出的是 <q>largest reform … in over 20 years</q>，目標包括處理缺藥與確保<span class="nb">供應安全。<sup><a href="#fn12">12</a></sup></span></p><p class="chk"><b>核對</b>提案人的自我評價；這一頁講的是 2023 年的提案，不是定<span class="nb">案條文。</span></p></div><div class="cc"><div class="top"><span class="lv lvA">A</span></div><p class="who">歐<span class="nb">洲議會</span></p><p class="say">2025-⁠12-⁠11 說明協議：資料保護 8 年、市場保護 1 年，合計上限 11 年；擴大 Bolar 例外是為了讓學名藥與生物相似藥（生物藥的仿製品）<span class="nb">更早上市。<sup><a href="#fn13">13</a></sup></span></p><p class="chk"><b>核對</b>和公報上的指令第 83、84、<span class="nb">87 條一致。</span></p></div><div class="cc"><div class="top"><span class="lv lvA">A</span></div><p class="who">歐盟<wbr><span class="nb">理事會</span></p><p class="say">取得的公開文件是《關鍵藥品法》的法律文本，寫明議會與理事會的通過日期，以及採購時要優先考慮在歐盟製<span class="nb">造的規定。<sup><a href="#fn9">9</a></sup></span></p><p class="chk"><b>核對</b>文本裡的公報編號與日期還是空白，截至 12/19 沒有查到刊<span class="nb">登紀錄。</span></p></div><div class="cc"><div class="top"><span class="lv lvU">單方說法</span></div><p class="who"><span class="ph">歐洲<wbr>製藥<wbr>工業協會<wbr>聯盟<wbr>（EFPIA，</span><span class="ph">原廠藥<wbr>業界）</span></p><p class="say">2025-⁠12-⁠11 說整套改革 <q>not strong enough to move the needle on European competitiveness</q>，並認為擴大 Bolar 例外沒有必要。罕見病用藥的誘因是退步，但有其他條款抵<span class="nb">銷一部分。<sup><a href="#fn20">20</a></sup></span></p><details class="oq"><summary><span><b>原文</b>EFPIA 2025-⁠12-⁠11 聲明，<wbr>談<wbr>資料<wbr>保護的<wbr>段落</span></summary><q>The situation is worse for rare diseases, with erosion of market exclusivity incentives (10 to 9 years), although this is balanced by other positive provisions for breakthrough therapies.</q></details><p class="chk"><b>核對</b>10 年變 9 年與條文相符；「不夠強」是業<span class="nb">界立場。</span></p></div><div class="cc"><div class="top"><span class="lv lvC">C</span></div><p class="who">丹麥<wbr>衛生部長、<wbr>歐洲議會<wbr><span class="nb">議員</span></p><p class="say">丹麥部長在協議時說，這會帶來更快的治療、較少的官僚程序；議會公共衛生委員會主席 11/25 稱這是負責、經過仔細平<span class="nb">衡的妥協。<sup><a href="#fn24">24</a><a href="#fn25">25</a></sup></span></p><p class="chk"><b>核對</b>媒體轉述的政治表態，沒有可以查證<span class="nb">的數字。</span></p></div><div class="cc"><div class="top"><span class="lv lvC">C</span></div><p class="who">律師<wbr><span class="nb">事務所</span></p><p class="say">Crowell 提醒公司不要把 2028-⁠12-⁠24 當成唯一的期限；Arthur Cox 認為缺藥監測義務會是生效後頭六個月的重點；CMS 建議準備送件的藥廠留意 24 個月的分界，送件日會決定適用新<span class="nb">制或舊制。<sup><a href="#fn21">21</a><a href="#fn23">23</a><a href="#fn22">22</a></sup></span></p><p class="chk"><b>核對</b>分批日期與公報第 187 條一致；生效日 Crowell 寫 12/24，和官<span class="nb">方不同。</span></p></div><div class="cc"><div class="top"><span class="lv lvA">A</span></div><p class="who">台灣<wbr><span class="nb">食藥署</span></p><p class="say">2023 年說明，必要藥品的許可證持有藥商要至少 6 個月前通報；當時被報導短缺的品項，多項是輸入藥品，原因是國外生產供應問題。2026-⁠06-⁠22 預告修法後的配套<span class="nb">辦法草案。<sup><a href="#fn17">17</a><a href="#fn19">19</a></sup></span></p><p class="chk"><b>核對</b>這是台灣自己的制度說明，沒有評論歐<span class="nb">盟新法。</span></p></div></div></div></section><section id="s5" class="tB"><div class="g"><h2 class="sec"><span class="k"><i>5</i>對台灣的影響</span><span class="c"><span class="ph">歐盟<wbr>很少<wbr>從台灣<wbr>進口<wbr>藥品；</span><span class="ph">台灣<wbr>供應商<wbr>可能<wbr>先碰到的，</span><span class="ph">是<wbr>客戶<wbr>來<wbr>要資料</span></span></h2><p class="take">歐盟新法的義務跟著許可證走：誰持有歐盟的上市許可，誰就要通報、做計畫，條文沒有提到台灣。從歐盟的進口統計看，台灣的量很小，2025 年占歐盟從區外進口藥品的 0.055%，不到千<span class="nb">分之一。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a><a href="#fn15">15</a></sup></span></p><figure class="fig w first"><figcaption><h3 class="ft">歐盟<wbr>從台灣<wbr>進口<wbr>多少<wbr>藥品</h3></figcaption><div class="plot2"><div aria-label="歐盟 27 國自台灣進口藥品（HS 第 30 章）：2023 年 4,113 萬歐元、2024 年 4,156 萬歐元、2025 年 6,427 萬歐元" class="card rates" role="img">
+<div class="rr"><div class="nm">2023 年</div><div class="tr"><i class="net" style="width:64%"></i></div><div class="v"><b>4,113 萬</b><small><span class="nb">歐元</span></small></div></div>
+<div class="rr"><div class="nm">2024 年</div><div class="tr"><i class="net" style="width:64.7%"></i></div><div class="v"><b>4,156 萬</b><small><span class="nb">歐元</span></small></div></div>
+<div class="rr"><div class="nm">2025 年</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>6,427 萬</b><small><span class="nb">歐元</span></small></div></div>
+</div></div><div class="ff"><div class="fnote"><p>歐盟統計局 Comext 資料庫，歐盟 27 國進口額，藥品指 HS 第 30 章。橫條長度和 <span class="nb">2025 年等比例。<sup><a href="#fn15">15</a></sup></span></p></div></div></figure><div class="tbl-wrap w">
+<table class="ctbl">
+<thead><tr><th>品項（HS 編碼）</th><th>2025 年自台灣進口</th><th>比 2024 年</th><th>台灣占歐盟區外進口</th></tr></thead>
+<tbody>
+<tr><td><div><b>藥品（第 30 章）</b></div></td><td data-l="2025 年​自​台灣​進口"><div><span class="nb">6,427 萬歐元</span></div></td><td data-l="比 2024 年"><div>多 54.6%</div></td><td data-l="台灣​占​歐盟​區外​進口"><div>0.055%</div></td></tr>
+<tr><td><div>其中：已分劑量的藥品（3004）</div></td><td data-l="2025 年​自​台灣​進口"><div><span class="nb">3,746 萬歐元</span></div></td><td data-l="比 2024 年"><div>多 33.2%</div></td><td data-l="台灣​占​歐盟​區外​進口"><div>0.070%</div></td></tr>
+<tr><td><div>其中：未分劑量的藥品（3003）</div></td><td data-l="2025 年​自​台灣​進口"><div><span class="nb">110 萬歐元</span></div></td><td data-l="比 2024 年"><div>少 50.1%</div></td><td data-l="台灣​占​歐盟​區外​進口"><div>0.046%</div></td></tr>
+<tr><td><div><b>含氮雜環化合物（2933），包含多種原料藥</b></div></td><td data-l="2025 年​自​台灣​進口"><div><span class="nb">3,645 萬歐元</span></div></td><td data-l="比 2024 年"><div>少 49.6%</div></td><td data-l="台灣​占​歐盟​區外​進口"><div>0.096%</div></td></tr>
+<tr><td><div><b>抗生素（2941）</b></div></td><td data-l="2025 年​自​台灣​進口"><div><span class="nb">574 萬歐元</span></div></td><td data-l="比 2024 年"><div>少 5.6%</div></td><td data-l="台灣​占​歐盟​區外​進口"><div>0.299%</div></td></tr>
+</tbody>
+</table>
+</div><p class="note">增減與占<span class="nb">比都是 <span class="rj">研究者推算</span>，</span>品名是依 HS 編碼補上的中文說明。2933 也包含不做藥用的化學品，不能直接當成原料<span class="nb">藥出口額。<sup><a href="#fn15">15</a></sup></span></p><h3 class="subh">可能<wbr>怎麼<wbr>傳到<wbr>台灣<wbr>供應商</h3><div class="f3 w">
+<div class="card fc f-now">
+<h3>1. 客戶<wbr/>來<wbr/>要供應鏈<wbr/>資料</h3>
+<p>預防計畫要列原料藥與成品的製造商、每個場址的位置與<span class="nb">產量占比。<sup><a href="#fn1">1</a></sup></span></p>
+<p><b>推論：</b>持有許可證的客戶要填這張表，就會向學名藥與原料藥供應商要資料；計畫 2 天內要交，所以會事<span class="nb">先備好。</span></p>
+</div>
+<div class="card fc f-now">
+<h3>2. 公共<wbr/>採購<wbr/>偏向<wbr/>歐盟<wbr/>製造</h3>
+<p>《關鍵藥品法》要求：某個關鍵藥品如果高度依賴單一或少數區外國家，公共採購要優先選歐盟製造。做法包括保留至少一個標項、占總量 50% 以上，或用<span class="nb">評分加權。<sup><a href="#fn9">9</a></sup></span></p>
+<p><b>推論：</b>會不會影響台灣品項，要看哪些藥被認定為高<span class="nb">度依賴。</span></p>
+</div>
+<div class="card fc f-now">
+<h3>3. 原料藥<wbr/>進口<wbr/>要有<wbr/>書面<wbr/>確認</h3>
+<p>原料藥進歐盟，要附出口國主管機關的書面確認，證明生產品質與歐盟相當；列入歐盟名單的國家免附。新指令的這項規定 <span class="nb">2028-⁠12-⁠24 起適用。<sup><a href="#fn2">2</a></sup></span></p>
+<p><b>不是新增：</b>舊指令已經有<span class="nb">類似規定。<sup><a href="#fn6">6</a></sup></span></p>
+</div>
+</div><div class="oqs"><details class="oq"><summary><span><b>原文</b>《關鍵<wbr>藥品法》<wbr>理事會<wbr>文本<wbr>第 18 條第 2 款<wbr>（第 78 頁）</span></summary><q>For public procurement procedures of critical medicinal products for which a vulnerability in the supply chains has been established through a vulnerability evaluation pointing to a high level of dependency on a single third country or a limited number of third countries, the contracting authorities shall favour manufacturing of such critical medicinal products in the Union.</q></details></div><h3 class="subh"><span class="ph">台灣<wbr>自己的<wbr>缺藥<wbr>通報：</span><span class="ph">同樣<wbr>是 6 個月，</span><span class="ph">但<wbr>只管<wbr>「必要藥品」</span></h3><p class="take">台灣從 2015 年起就要求必要藥品提早 6 個月通報，這一點比歐盟舊制的 2 個月早。差別在範圍：歐盟新制管所有持有許可證的藥，永久停供拉到 12 個月，還要有預防計畫。台灣 2026-⁠03-⁠04 公布的修正條文寫進了定期申報與罰鍰，施行<span class="nb">日還沒定。<sup><a href="#fn17">17</a><a href="#fn1">1</a><a href="#fn16">16</a></sup></span></p><div class="tbl-wrap w">
+<table class="ctbl cw"><colgroup><col style="width:15.1%"/><col style="width:45.5%"/><col style="width:39.4%"/></colgroup>
+<thead><tr><th>面向</th><th>台灣（藥事法）</th><th>歐盟（規則 2026/2648）</th></tr></thead>
+<tbody>
+<tr><td><div><b>管哪些藥</b></div></td><td data-l="台灣​（藥​事法）"><div>衛福部公告的「必<span class="nb">要藥品」</span></div></td><td data-l="歐盟​（規則 2026/2648）"><div>通報：所有持有許可證的藥；預防計畫：處方藥，可<span class="nb">再指定</span></div></td></tr>
+<tr><td><div><b>多久前通報</b></div></td><td data-l="台灣​（藥​事法）"><div>無法繼續製造、輸入或供應不足之虞，至少 <span class="nb">6 個月前</span></div></td><td data-l="歐盟​（規則 2026/2648）"><div>暫停或預期中斷超過 2 週 6 個月；永久停供 <span class="nb">12 個月</span></div></td></tr>
+<tr><td><div><b>來不及時</b></div></td><td data-l="台灣​（藥​事法）"><div>修正後：天災或不可歸責的事由，事實發生次日起 <span class="nb">30 日內</span></div></td><td data-l="歐盟​（規則 2026/2648）"><div>供貨中斷有能證明的特殊情況，一知<span class="nb">道就報</span></div></td></tr>
+<tr><td><div><b>平時要交什麼</b></div></td><td data-l="台灣​（藥​事法）"><div>修正後：定期申報製造、輸入與供<span class="nb">應情形</span></div></td><td data-l="歐盟​（規則 2026/2648）"><div>持續更新預防計畫，要求後 <span class="nb">2 天內交</span></div></td></tr>
+<tr><td><div><b>報給誰</b></div></td><td data-l="台灣​（藥​事法）"><div><span class="nb">衛福部</span></div></td><td data-l="歐盟​（規則 2026/2648）"><div>上市國主管機關；集中審查的藥加報 EMA</div></td></tr>
+<tr><td><div><b>對外公開</b></div></td><td data-l="台灣​（藥​事法）"><div>食藥署把短缺與替代藥品資訊放在藥品供應資<span class="nb">訊平台</span></div></td><td data-l="歐盟​（規則 2026/2648）"><div>各國公布實際缺藥；EMA 公布歐盟層級的關<span class="nb">鍵缺藥</span></div></td></tr>
+<tr><td><div><b>罰則</b></div></td><td data-l="台灣​（藥​事法）"><div>修正後：可公布藥商名稱與違規情節；情節重大或再犯，罰新臺幣 6 萬～<span class="nb">30 萬元</span></div></td><td data-l="歐盟​（規則 2026/2648）"><div>集中審查的藥最高歐盟營業額 5%；其他由<span class="nb">各國訂</span></div></td></tr>
+<tr><td><div><b>什麼時候算數</b></div></td><td data-l="台灣​（藥​事法）"><div>6 個月通報現行有效；<b>修正後的內容施行日未定</b>，由行政<span class="nb">院另訂</span></div></td><td data-l="歐盟​（規則 2026/2648）"><div>2027-⁠06-⁠24 起通報；2028-⁠12-⁠24 全<span class="nb">面適用</span></div></td></tr>
+</tbody>
+</table>
+</div><p class="note">台灣的平台，食藥署稱「藥品供應資訊平台」，衛福部 2023-⁠06-⁠14 的新聞稿寫「西藥供應資訊平台」。修正條文的配套辦法 2026-⁠06-⁠22 才<span class="nb">預告草案。<sup><a href="#fn16">16</a><a href="#fn17">17</a><a href="#fn18">18</a><a href="#fn19">19</a><a href="#fn1">1</a></sup></span></p></div></section><section id="s6" class=""><div class="g"><h2 class="sec"><span class="k"><i>6</i>接下來看什麼</span><span class="c"><span class="ph">先看<wbr>關鍵<wbr>藥品<wbr>清單<wbr>何時<wbr>採認，</span><span class="ph">再看 2027 年 6 月<wbr>要怎麼<wbr>通報</span></span></h2><p class="take">最近的兩個觀察點，是關鍵藥品清單何時採認，以及 EMA 與各國怎麼收通報。清單採認會一起決定《關鍵藥品法》從哪天<span class="nb">開始適用。<sup><a href="#fn9">9</a><a href="#fn10">10</a></sup></span></p><div class="nx w">
+<div class="nr"><div class="d">2026-⁠12-⁠23</div><div class="t"><b>看歐洲藥品管理局（EMA）的關鍵藥品清單頁。</b>如果清單已送執委會、也排出採認日期，「清單何時定還不知道」這個判<span class="nb">斷就要改。<sup><a href="#fn10">10</a></sup></span></div></div>
+<div class="nr"><div class="d">2027-⁠01-⁠31</div><div class="t"><b>看 EMA 的抗微生物藥憑證指引。</b>公開諮詢這天截止；定稿會說明憑證怎麼申請，影響哪些藥用得到 <span class="nb">12 年上限。<sup><a href="#fn4">4</a></sup></span></div></div>
+<div class="nr"><div class="d">2027-⁠06-⁠24 前</div><div class="t"><b>看 EMA 公布的電子通報格式，和各國主管機關的窗口。</b>規則要求用 EMA 提供的格式電子通報；格式若沒有準時出來，藥廠實際怎麼報<span class="nb">就要重看。<sup><a href="#fn1">1</a></sup></span></div></div>
+<div class="nr"><div class="d">2027 年 12 月</div><div class="t"><b>看清單的第一次修訂。</b>若標出「高度依賴單一或少數區外國家」的藥，採購偏好會用在哪些品項<span class="nb">才有答案。<sup><a href="#fn1">1</a><a href="#fn9">9</a></sup></span></div></div>
+<div class="nr"><div class="d">2028-⁠06-⁠24 前</div><div class="t"><b>看各會員國公布的罰則。</b>金額是否分級、和歐盟層級的 5% 差多少，決定各國自行核准的藥會<span class="nb">被罰多重。<sup><a href="#fn1">1</a></sup></span></div></div>
+<div class="nr"><div class="d">2028-⁠12-⁠24</div><div class="t"><b>看執委會對罰款起算日的說明。</b>如果官方說歐盟層級罰款更早就能用在通報新義務，第 2 節的<span class="nb">讀法要改。<sup><a href="#fn1">1</a></sup></span></div></div>
+<div class="nr"><div class="d u">日期未定</div><div class="t"><b>看歐盟公報有沒有刊登《關鍵藥品法》。</b>刊登後第 20 天生效，適用日再看清單的<span class="nb">施行細則。<sup><a href="#fn9">9</a></sup></span></div></div>
+<div class="nr"><div class="d u">日期未定（台灣）</div><div class="t"><b>看行政院公告的施行日，和食藥署兩份辦法的定案版。</b>公告之後，定期申報與 6 萬～30 萬元罰鍰<span class="nb">才會上路。<sup><a href="#fn16">16</a><a href="#fn19">19</a></sup></span></div></div>
+</div><div class="miss w">
+<h3>這篇<wbr/>沒涵蓋的</h3>
+<ul>
+<li>歐盟理事會與執委會對定案版本的新聞稿：網頁沒有取得，理事會部分只有《關鍵藥品法》文本</li>
+<li>歐盟層級罰款從哪天起可用於新義務：沒有官方或律所的明確說法，文中是依條文的讀法</li>
+<li>EMA 說已經公布預防計畫的範本與指引，內容這次沒有讀到</li>
+<li>學名藥業界的立場，以及原廠藥業界在 2026 年定案後的聲明</li>
+<li>台灣是否在歐盟原料藥進口免附書面確認的名單上；新舊指令的這一段也沒有逐字比對</li>
+<li>台灣海關端的出口統計：文中只有歐盟進口端的數字</li>
+<li>台灣修法前後的罰則差異，以及兩份配套辦法是否已經定案</li>
+<li>歐盟各國實際缺藥的件數：沒有找到統一口徑的官方統計</li>
+</ul>
+</div><div class="related w">
+<h3>相關議題<small>這篇沒展開、值得再追的問題；之後做成解析會在這裡<span class="nb">加連結</span></small></h3>
+<ol>
+<li><span class="rq">歐盟<wbr/>關鍵<wbr/>藥品<wbr/>清單的 299 列，<wbr/>哪些<wbr/>藥理<wbr/>類別<wbr/>最依賴<wbr/>非<wbr/>歐盟<wbr/>進口？</span><span class="rw">《關鍵藥品法》的採購偏好只套在高度依賴第三國的品項，答案決定誰先受影響。</span></li>
+<li><span class="rq">歐盟<wbr/>現有的<wbr/>缺藥<wbr/>案件，<wbr/>多半<wbr/>是<wbr/>原料藥<wbr/>出<wbr/>問題，<wbr/>還是<wbr/>需求<wbr/>暴增？</span><span class="rw">預防計畫要求列出供應鏈地圖，若原因多在需求面，新規能擋下的缺藥有限。</span></li>
+<li><span class="rq">台灣<wbr/>公告的<wbr/>必要<wbr/>藥品，<wbr/>和歐盟<wbr/>關鍵<wbr/>藥品<wbr/>清單<wbr/>有<wbr/>多少<wbr/>成分<wbr/>重疊？</span><span class="rw">重疊多，兩邊的缺藥通報就會碰到同一批供應商，補上台灣怎麼對照的一塊。</span></li>
+<li><span class="rq">台灣<wbr/>藥品<wbr/>對歐盟 2025 年<wbr/>多出的<wbr/>約 2,270 萬歐元，<wbr/>來自<wbr/>哪些<wbr/>品項？</span><span class="rw">若集中在少數品項，「占歐盟進口 0.055%」的量級判斷要改成逐項看。</span></li>
+</ol>
+</div></div></section></main><section id="sources" class="src"><div class="g"><h2 class="sec"><span class="k"><i></i></span><span class="c">來源<wbr>與核對</span></h2><p class="trial"><b>這篇怎麼寫的：</b>新制的每個數字都回到歐盟官方公報的條文核對，再拿三部舊法的合併版對照新舊差異。媒體與律師事務所只用來說明他們怎麼解讀，不當作數字的來源。自己換算、計數或解讀的地方都標了「研究<span class="nb">者推算」。</span></p><div class="w"><svg class="dots" viewBox="0 0 884 30" role="img" aria-label="註腳 25 則：官方原文 19 則、單方說法 1 則、單一媒體 5 則" xmlns="http://www.w3.org/2000/svg"><circle class="sd sdA" cx="15" cy="15" r="12.5" data-t="第 1 則|官方原文" /><text class="sdt sdtA" x="15" y="19.6" text-anchor="middle" >1</text><circle class="sd sdA" cx="49" cy="15" r="12.5" data-t="第 2 則|官方原文" /><text class="sdt sdtA" x="49" y="19.6" text-anchor="middle" >2</text><circle class="sd sdA" cx="83" cy="15" r="12.5" data-t="第 3 則|官方原文" /><text class="sdt sdtA" x="83" y="19.6" text-anchor="middle" >3</text><circle class="sd sdA" cx="117" cy="15" r="12.5" data-t="第 4 則|官方原文" /><text class="sdt sdtA" x="117" y="19.6" text-anchor="middle" >4</text><circle class="sd sdA" cx="151" cy="15" r="12.5" data-t="第 5 則|官方原文" /><text class="sdt sdtA" x="151" y="19.6" text-anchor="middle" >5</text><circle class="sd sdA" cx="185" cy="15" r="12.5" data-t="第 6 則|官方原文" /><text class="sdt sdtA" x="185" y="19.6" text-anchor="middle" >6</text><circle class="sd sdA" cx="219" cy="15" r="12.5" data-t="第 7 則|官方原文" /><text class="sdt sdtA" x="219" y="19.6" text-anchor="middle" >7</text><circle class="sd sdA" cx="253" cy="15" r="12.5" data-t="第 8 則|官方原文" /><text class="sdt sdtA" x="253" y="19.6" text-anchor="middle" >8</text><circle class="sd sdA" cx="287" cy="15" r="12.5" data-t="第 9 則|官方原文" /><text class="sdt sdtA" x="287" y="19.6" text-anchor="middle" >9</text><circle class="sd sdA" cx="321" cy="15" r="12.5" data-t="第 10 則|官方原文" /><text class="sdt sdtA" x="321" y="19.6" text-anchor="middle" >10</text><circle class="sd sdA" cx="355" cy="15" r="12.5" data-t="第 11 則|官方原文" /><text class="sdt sdtA" x="355" y="19.6" text-anchor="middle" >11</text><circle class="sd sdA" cx="389" cy="15" r="12.5" data-t="第 12 則|官方原文" /><text class="sdt sdtA" x="389" y="19.6" text-anchor="middle" >12</text><circle class="sd sdA" cx="423" cy="15" r="12.5" data-t="第 13 則|官方原文" /><text class="sdt sdtA" x="423" y="19.6" text-anchor="middle" >13</text><circle class="sd sdA" cx="457" cy="15" r="12.5" data-t="第 14 則|官方原文" /><text class="sdt sdtA" x="457" y="19.6" text-anchor="middle" >14</text><circle class="sd sdA" cx="491" cy="15" r="12.5" data-t="第 15 則|官方原文" /><text class="sdt sdtA" x="491" y="19.6" text-anchor="middle" >15</text><circle class="sd sdA" cx="525" cy="15" r="12.5" data-t="第 16 則|官方原文" /><text class="sdt sdtA" x="525" y="19.6" text-anchor="middle" >16</text><circle class="sd sdA" cx="559" cy="15" r="12.5" data-t="第 17 則|官方原文" /><text class="sdt sdtA" x="559" y="19.6" text-anchor="middle" >17</text><circle class="sd sdA" cx="593" cy="15" r="12.5" data-t="第 18 則|官方原文" /><text class="sdt sdtA" x="593" y="19.6" text-anchor="middle" >18</text><circle class="sd sdA" cx="627" cy="15" r="12.5" data-t="第 19 則|官方原文" /><text class="sdt sdtA" x="627" y="19.6" text-anchor="middle" >19</text><circle class="sd sdU" cx="661" cy="15" r="12.5" data-t="第 20 則|單方說法" /><text class="sdt sdtU" x="661" y="19.6" text-anchor="middle" >20</text><circle class="sd sdC" cx="695" cy="15" r="12.5" data-t="第 21 則|單一媒體" /><text class="sdt sdtC" x="695" y="19.6" text-anchor="middle" >21</text><circle class="sd sdC" cx="729" cy="15" r="12.5" data-t="第 22 則|單一媒體" /><text class="sdt sdtC" x="729" y="19.6" text-anchor="middle" >22</text><circle class="sd sdC" cx="763" cy="15" r="12.5" data-t="第 23 則|單一媒體" /><text class="sdt sdtC" x="763" y="19.6" text-anchor="middle" >23</text><circle class="sd sdC" cx="797" cy="15" r="12.5" data-t="第 24 則|單一媒體" /><text class="sdt sdtC" x="797" y="19.6" text-anchor="middle" >24</text><circle class="sd sdC" cx="831" cy="15" r="12.5" data-t="第 25 則|單一媒體" /><text class="sdt sdtC" x="831" y="19.6" text-anchor="middle" >25</text></svg><ul class="lg srck"><li><i class="kA"></i>官方原文 19 則</li><li><i class="kU"></i>單方說法 1 則</li><li><i class="kC"></i>單一媒體 5 則</li></ul><p class="note srcn">圓點裡的數字就是註<span class="nb">腳編號。</span></p></div><div class="stats">
+<div class="stat"><b>25 則</b><span>來源，<wbr/>其中 19 則是<wbr/>官方<wbr/>原始<wbr/>文件</span></div>
+<div class="stat"><b>2 部</b><span>新法，<wbr/>對照<wbr/>公報<wbr/>英文<wbr/>全文</span></div>
+<div class="stat"><b>3 部</b><span>舊法<wbr/>合併版，<wbr/>用來<wbr/>比<wbr/>新舊<wbr/>差異</span></div>
+</div><div class="fn full2"><ol>
+<li id="fn1"><span class="lv lvA">A</span>歐盟官方公報，Regulation (EU) 2026/2648（本文稱「規則」），2026-⁠12-⁠03 刊登，<a href="https://eur-lex.europa.eu/eli/reg/2026/2648/oj/eng">eur-lex.europa.eu</a>；核對用的是歐盟出版局提供的同一份公報全文，<a href="http://publications.europa.eu/resource/cellar/18c298af-eeba-11f1-a9c0-01aa75ed71a1.0006.03/DOC_1">publications.europa.eu</a>。缺藥通報在第 120 條，預防計畫在第 121 條，關鍵藥品清單在第 137 條，罰則在第 177、178 條，適用日期在第 187 條。</li>
+<li id="fn2"><span class="lv lvA">A</span>歐盟官方公報，Directive (EU) 2026/2649（本文稱「指令」），2026-⁠12-⁠03 刊登，<a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026L2649">eur-lex.europa.eu</a>；核對用全文見<a href="http://publications.europa.eu/resource/cellar/67655d52-eeba-11f1-a9c0-01aa75ed71a1.0006.03/DOC_1">publications.europa.eu</a>。保護年限在第 83、84 條，原料藥進口的書面確認在第 161、162 條。</li>
+<li id="fn3"><span class="lv lvA">A</span>歐洲藥品管理局（EMA），New EU pharmaceutical legislation 專頁，2026-⁠12-⁠04 更新，<a href="https://www.ema.europa.eu/en/human-regulatory-overview/new-eu-pharmaceutical-legislation">ema.europa.eu</a>。</li>
+<li id="fn4"><span class="lv lvA">A</span>EMA 新聞稿，EMA welcomes publication of new EU pharmaceutical legislation，2026-⁠12-⁠03（12-⁠04 更新），<a href="https://www.ema.europa.eu/en/news/ema-welcomes-publication-new-eu-pharmaceutical-legislation">ema.europa.eu</a>。</li>
+<li id="fn5"><span class="lv lvA">A</span>EMA，Medicine shortages and availability issues 專頁，2026-⁠12-⁠03 更新，<a href="https://www.ema.europa.eu/en/human-regulatory-overview/post-authorisation/medicine-shortages-availability-issues">ema.europa.eu</a>。寫明預防計畫義務在生效六個月後適用。</li>
+<li id="fn6"><span class="lv lvA">A</span>舊指令 Directive 2001/83/EC，2025-⁠01-⁠01 合併版，第 10、23a、46b 條，<a href="http://publications.europa.eu/resource/cellar/d105edf6-c200-11ef-91ed-01aa75ed71a1.0007.02/DOC_1">publications.europa.eu</a>。</li>
+<li id="fn7"><span class="lv lvA">A</span>舊法規 Regulation (EC) No 726/2004，2022-⁠01-⁠28 合併版，第 13、84、84a 條與附件二，<a href="http://publications.europa.eu/resource/cellar/94cafb70-72f4-11ec-9136-01aa75ed71a1.0006.02/DOC_2">publications.europa.eu</a>。</li>
+<li id="fn8"><span class="lv lvA">A</span>舊孤兒藥法規 Regulation (EC) No 141/2000，2019-⁠07-⁠26 合併版，第 8 條，<a href="http://publications.europa.eu/resource/cellar/ddbf4837-e08a-11e9-9c4e-01aa75ed71a1.0001.03/DOC_1">publications.europa.eu</a>。</li>
+<li id="fn9"><span class="lv lvA">A</span>歐盟理事會，《關鍵藥品法》（Critical Medicines Act）法律文本，PE-CONS 53/1/26 REV 1，<a href="https://data.consilium.europa.eu/doc/document/PE-53-2026-REV-1/en/pdf">data.consilium.europa.eu</a>。</li>
+<li id="fn10"><span class="lv lvA">A</span>EMA，Union list of critical medicines 專頁，2026-⁠12-⁠14 更新，<a href="https://www.ema.europa.eu/en/human-regulatory-overview/post-authorisation/medicine-shortages-availability-issues/availability-medicines-during-crises/union-list-critical-medicines">ema.europa.eu</a>。</li>
+<li id="fn11"><span class="lv lvA">A</span>EMA，Union list of critical medicines - version 2.1 (revision 2)，EMA/229885/2026，2026-⁠11-⁠04，<a href="https://www.ema.europa.eu/en/documents/other/union-list-critical-medicines-en.xlsx">ema.europa.eu 清單檔</a>。項數與分類是本文計數，抗菌藥指分類碼 J01。</li>
+<li id="fn12"><span class="lv lvA">A</span>歐盟執委會，Modernising the EU pharmaceutical legislation 專頁，2026-⁠12-⁠19 查閱，<a href="https://commission.europa.eu/topics/public-health/european-health-union/modernising-eu-pharmaceutical-legislation_en">commission.europa.eu</a>。</li>
+<li id="fn13"><span class="lv lvA">A</span>歐洲議會新聞稿，Deal on comprehensive reform of EU pharmaceutical legislation，2025-⁠12-⁠11，<a href="https://www.europarl.europa.eu/news/en/press-room/20251209IPR32110/deal-on-comprehensive-reform-of-eu-pharmaceutical-legislation">europarl.europa.eu</a>。</li>
+<li id="fn14"><span class="lv lvA">A</span>歐洲議會新聞稿，Parliament adopts its position on EU pharmaceutical reform，2024-⁠04-⁠10，<a href="https://www.europarl.europa.eu/news/en/press-room/20240408IPR20308/">europarl.europa.eu</a>。</li>
+<li id="fn15"><span class="lv lvA">A</span>歐盟統計局 Comext 資料集 DS-⁠045409，歐盟 27 國進口額，夥伴為台灣與全部非歐盟國家，2023⁠～⁠2025 年，2026-⁠12-⁠16 資料版本，<a href="https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/DS-045409/">ec.europa.eu/eurostat</a>。</li>
+<li id="fn16"><span class="lv lvA">A</span>總統令，藥事法增訂第 27-⁠3 條並修正第 27-⁠2 條等條文，華總一義字第 11500017931 號，2026-⁠03-⁠04，<a href="https://www.president.gov.tw/File/Doc/19a85e8d-fc6a-42ee-836b-986bfb563a0c">president.gov.tw</a>。</li>
+<li id="fn17"><span class="lv lvA">A</span>食品藥物管理署新聞，〈有關媒體報導個別藥品短缺，食藥署已即時因應處理〉，2023-⁠02-⁠24，<a href="https://www.fda.gov.tw/TC/newsContent.aspx?cid=4&amp;id=t601541">fda.gov.tw</a>。</li>
+<li id="fn18"><span class="lv lvA">A</span>衛生福利部新聞，〈食藥署持續強化資訊傳遞、主動監測及協調藥品妥善分配，確保藥品穩定供應〉，2023-⁠06-⁠14，<a href="https://mohw.gov.tw/cp-16-74894-1.html">mohw.gov.tw</a>。</li>
+<li id="fn19"><span class="lv lvA">A</span>食品藥物管理署，預告訂定「必要藥品申報及通報辦法」及「藥品短缺登錄及專案核准製造輸入辦法」草案，2026-⁠06-⁠22，<a href="https://www.fda.gov.tw/Tc/newsContent.aspx?cid=5072&amp;id=31575">fda.gov.tw</a>。</li>
+<li id="fn20"><span class="lv lvU">單方</span>EFPIA 聲明，EFPIA response to pharmaceutical package agreement: More to do to keep European pharma competitive，2025-⁠12-⁠11，<a href="https://efpia.eu/news-events/the-efpia-view/statements-press-releases/efpia-response-to-pharmaceutical-package-agreement-more-to-do-to-keep-european-pharma-competitive/">efpia.eu</a>。</li>
+<li id="fn21"><span class="lv lvC">C</span>Crowell &amp; Moring 律師事務所，The New EU “Pharma Package” has been published，2026-⁠12-⁠03，<a href="https://www.crowell.com/en/insights/client-alerts/the-new-eu-pharma-package-has-been-published-what-does-it-entail-and-what-comes-next">crowell.com</a>。</li>
+<li id="fn22"><span class="lv lvC">C</span>CMS 律師事務所，EU Pharmaceutical Package adopted: What the final texts mean for companies，2026-⁠11-⁠26，<a href="https://cms.law/en/aut/legal-updates/eu-pharmaceutical-package-adopted-what-the-final-texts-mean-for-companies">cms.law</a>。</li>
+<li id="fn23"><span class="lv lvC">C</span>Arthur Cox 律師事務所，EU Pharma Package: Are you in the readiness zone?，2026-⁠11-⁠26，<a href="https://www.arthurcox.com/knowledge/eu-pharma-package-are-you-in-the-readiness-zone/">arthurcox.com</a>。</li>
+<li id="fn24"><span class="lv lvC">C</span>lovguiden（丹麥法規資訊網站），EU pharma reform finally adopted: 11-year protection cap and shortage rules，2026-⁠11-⁠25，<a href="https://www.lovguiden.dk/en/det-offentlige/den-europaeiske-union/2026-11-25-eu-pharma-reform-finally-adopted-11-year-protection-cap-and-shortage-rules">lovguiden.dk</a>。英文版是機器翻譯。</li>
+<li id="fn25"><span class="lv lvC">C</span>Euronews，European Parliament approves new EU medicines rules. What happens next?，2026-⁠11-⁠25，<a href="https://euronews.com/2026/11/25/european-parliament-approves-new-eu-medicines-rules-what-happens-next">euronews.com</a>。</li>
+</ol></div><p class="foot">歐盟條文以官方公報的原文為準，中文是本文的說明，不是官方譯本。台灣法規以總統府公報與主管機關公告為準。這頁是資訊整理，不是投<span class="nb">資建議。</span></p></div></section>
+<div id="tip" role="status"></div>
+<script>(function(){
+  var tip=document.getElementById('tip');
+  function show(parts,x,y,cls){
+    tip.className=cls||'';tip.textContent='';
+    parts.forEach(function(p,i){var e=document.createElement(i?'span':'b');e.textContent=p;e.style.display='block';tip.appendChild(e);});
+    tip.classList.add('on');
+    var w=tip.offsetWidth,h=tip.offsetHeight,X=x+16,Y=y+18;
+    if(X+w>innerWidth-10)X=Math.max(10,x-w-14);
+    if(Y+h>innerHeight-10)Y=y-h-14;
+    tip.style.left=X+'px';tip.style.top=Y+'px';
+  }
+  function hide(){tip.classList.remove('on');}
+  function look(ev){
+    var t=ev.target.closest&&ev.target.closest('[data-t]');
+    if(t){show(t.getAttribute('data-t').split('|'),ev.clientX,ev.clientY);return;}
+    var a=ev.target.closest&&ev.target.closest('sup a');
+    if(a){var li=document.querySelector(a.getAttribute('href'));
+      if(li){show(['來源 '+a.textContent,li.textContent.replace(/\s+/g,' ').trim().replace(/^(A|B|C|單方)/,'').slice(0,150)],ev.clientX,ev.clientY,'src');return;}}
+    hide();
+  }
+  document.addEventListener('pointermove',look,{passive:true});
+  document.addEventListener('pointerdown',look,{passive:true});   /* 手機：點一下也能看 */
+  document.addEventListener('pointerleave',hide);
+  addEventListener('scroll',hide,{passive:true});
+  var cur=document.querySelector('.site nav a[aria-current]'),nv=document.querySelector('.site nav');
+  if(cur&&nv&&nv.scrollWidth>nv.clientWidth)nv.scrollLeft=cur.offsetLeft-nv.offsetLeft-nv.clientWidth+cur.offsetWidth+20;
+  if(nv){var sc=function(){nv.classList.toggle('sc',nv.scrollLeft>4);};nv.addEventListener('scroll',sc,{passive:true});sc();}
+  var links=[].slice.call(document.querySelectorAll('.toc a'));
+  if(links.length&&'IntersectionObserver' in window){
+    var seen={};
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){seen[e.target.id]=e.isIntersecting;});
+      var cur=null;links.forEach(function(l){var id=l.getAttribute('href').slice(1);if(seen[id]&&!cur)cur=l;});
+      if(cur)links.forEach(function(l){l.classList.toggle('on',l===cur);});
+    },{rootMargin:'-18% 0px -70% 0px'});
+    links.forEach(function(l){var s=document.querySelector(l.getAttribute('href'));if(s)io.observe(s);});
+  }
+})();
+</script>
 </body>
 </html>
