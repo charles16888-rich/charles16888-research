@@ -15,6 +15,7 @@
     manifest: null,
     categories: null,
     calendar: null,
+    pulse: null,
     page: document.body.dataset.page || 'index',
   };
 
@@ -100,14 +101,33 @@
     // resolve the same JSON file as the index. Works on python -m http.server and
     // on Cloudflare Pages root deployment.
     const bust = '?t=' + Date.now();
-    const [m, c, cal] = await Promise.all([
+    const needsPulse = Boolean(document.getElementById('cover-stats'));
+    const [m, c, cal, pulse] = await Promise.all([
       fetch('/manifest.json' + bust).then(r => r.ok ? r.json() : null).catch(() => null),
       fetch('/categories.json' + bust).then(r => r.ok ? r.json() : null).catch(() => null),
       fetch('/assets/calendar_events.json' + bust).then(r => r.ok ? r.json() : null).catch(() => null),
+      needsPulse
+        ? fetch('/assets/market_pulse.json' + bust).then(r => r.ok ? r.json() : null).catch(() => null)
+        : null,
     ]);
     STATE.manifest = m;
     STATE.categories = c;
     STATE.calendar = cal;
+    STATE.pulse = pulse;
+  }
+
+  function taipeiToday() {
+    return new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
+  }
+
+  function mmdd(isoDate) {
+    const { m, d } = parseDate(isoDate);
+    return `${m}/${d}`;
+  }
+
+  // 有些報告沒有 type；沒有標籤就不印，不能印出 undefined。
+  function typeLabelOf(entry) {
+    return TYPE_LABELS[entry.type] || entry.type_label || entry.type || '';
   }
 
   function entriesByCategory(catId) {
@@ -162,29 +182,59 @@
     }
 
     const dekEl = $('#cover-dek');
-    if (dekEl && m.market_summary) {
-      const ms = m.market_summary;
-      const leader = ms.leading_sector
-        ? `領漲族群 <strong style="color:var(--gold-soft)">${escapeHTML(ms.leading_sector)}</strong> +${fmtNum(ms.leading_sector_pct, { digits: 2 })}%。`
+    const snap = marketSnapshot();
+    if (dekEl && snap) {
+      const when = snap.date === taipeiToday() ? '本日' : `${mmdd(snap.date)} `;
+      const leader = snap.leader
+        ? `領漲族群 <strong style="color:var(--gold-soft)">${escapeHTML(snap.leader)}</strong>。`
         : '';
-      dekEl.innerHTML = `本日盤後 ${ms.industries_count} 個族群中 ${ms.industries_up} 個收紅，全市場成交 ${fmtNum(ms.volume_billion, { digits: 0 })} 億。${leader}`;
+      dekEl.innerHTML = `${when}盤後 ${snap.total} 個族群中 ${snap.up} 個收紅，合計成交 ${fmtNum(snap.turnover)} 億。${leader}`;
     }
   }
 
+  // 首頁最上面的數字讀 market_pulse.json（每個交易日更新）。
+  // manifest.market_summary 沒有流程在更新，會一直停在舊日期，不要再用它。
+  function marketSnapshot() {
+    const rows = (Array.isArray(STATE.pulse) ? STATE.pulse : [])
+      .filter(r => r && r.date && r.sectors_total)
+      .sort((x, y) => x.date.localeCompare(y.date));
+    const now = rows[rows.length - 1];
+    if (!now) return null;
+    const prev = rows[rows.length - 2] || null;
+    const daily = STATE.manifest.entries.find(e => e.category === 'sectors' && e.type === 'daily' && e.date === now.date);
+    const lead = daily && (daily.stats || []).find(s => s.label === '領漲族群');
+    return {
+      date: now.date,
+      total: now.sectors_total,
+      up: now.sectors_up,
+      avg: now.sectors_avg_pct,
+      prevAvg: prev ? prev.sectors_avg_pct : null,
+      turnover: now.turnover_billion,
+      limitUpShare: now.up_concentration_pct,
+      limitUp: now.limit_up_twse + now.limit_up_tpex,
+      limitDown: now.limit_down_twse + now.limit_down_tpex,
+      leader: lead ? lead.value : '',
+    };
+  }
+
   function renderCoverStats() {
-    const ms = STATE.manifest.market_summary;
-    if (!ms) return;
     const host = $('#cover-stats');
     if (!host) return;
+    const snap = marketSnapshot();
+    if (!snap) {
+      host.style.display = 'none';
+      return;
+    }
 
+    const signed = v => (v >= 0 ? '+' : '') + fmtNum(v, { digits: 2 }) + '%';
     const stats = [
-      { label: '族群', value: fmtNum(ms.industries_count), sub: `↑ ${ms.industries_up} / ↓ ${ms.industries_count - ms.industries_up}` },
-      { label: '全族群均幅', value: (ms.industries_avg_pct >= 0 ? '+' : '') + fmtNum(ms.industries_avg_pct, { digits: 2 }) + '%',
-        color: ms.industries_avg_pct >= 0 ? 'up' : 'down',
-        sub: `中位 ${(ms.industries_median_pct >= 0 ? '+' : '') + fmtNum(ms.industries_median_pct, { digits: 2 })}%` },
-      { label: '成交額', value: fmtNum(ms.volume_billion, { digits: 0 }), sub: '億 NT$' },
-      { label: '漲停集中', value: fmtNum(ms.limit_up_concentration_pct, { digits: 1 }) + '%',
-        sub: `TWSE ${ms.twse_up}↑ / ${ms.twse_down}↓` },
+      { label: '族群', value: fmtNum(snap.total), sub: `↑ ${snap.up} / 平跌 ${snap.total - snap.up}` },
+      { label: '全族群均幅', value: signed(snap.avg),
+        color: snap.avg >= 0 ? 'up' : 'down',
+        sub: snap.prevAvg == null ? '' : `前一交易日 ${signed(snap.prevAvg)}` },
+      { label: '成交額', value: fmtNum(snap.turnover), sub: '億 NT$' },
+      { label: '漲停集中', value: fmtNum(snap.limitUpShare, { digits: 1 }) + '%',
+        sub: `漲停 ${snap.limitUp} / 跌停 ${snap.limitDown}` },
     ];
 
     host.innerHTML = stats.map(s => `
@@ -292,34 +342,80 @@
     const tenant = payload && payload.tenant ? payload.tenant : {};
     const widget = tenant.homepage_widget || {};
     const minImportance = Number(tenant.min_importance || 1);
-    const today = new Date().toISOString().slice(0, 10);
+    const today = taipeiToday();
     const maxItems = Number(widget.max_items || 8);
 
-    const events = allEvents
+    const upcoming = allEvents
       .filter(e => e.status !== 'cancelled')
-      .filter(e => (e.event_date_local || '') >= today)
-      .filter(e => Number(e.importance || 1) >= minImportance)
-      .sort((a, b) =>
-        (a.event_date_local || '').localeCompare(b.event_date_local || '') ||
-        (a.event_time_local || '').localeCompare(b.event_time_local || '')
-      )
-      .slice(0, maxItems);
+      .filter(e => eventTaipeiKey(e).slice(0, 10) >= today)
+      .filter(e => Number(e.importance || 1) >= minImportance);
+    const rows = pickMarketEventRows(groupInvestorConferences(upcoming), maxItems);
 
     const meta = $('#market-events-meta');
     if (meta && payload) {
-      meta.textContent = `${payload.generated_at.slice(0, 10)} · ${events.length} EVENTS`;
+      meta.textContent = `${payload.generated_at.slice(0, 10)} · ${rows.reduce((n, r) => n + (r.companies ? r.companies.length : 1), 0)} EVENTS`;
     }
 
-    if (!events.length) {
+    if (!rows.length) {
       host.innerHTML = `<div class="placeholder">Calendar events pending</div>`;
       return;
     }
 
     host.innerHTML = `
       <div class="market-events-list">
-        ${events.map(renderMarketEventRow).join('')}
+        ${rows.map(r => r.companies ? renderConferenceDayRow(r) : renderMarketEventRow(r)).join('')}
       </div>
       <a class="market-events-cta" href="reports/financial-calendar.html">開啟完整行事曆</a>
+    `;
+  }
+
+  // 排序與顯示都用台北時間，例如「2026-12-31 03:00」
+  function eventTaipeiKey(e) {
+    return e.taipei_display_time || `${e.event_date_local || ''} ${(e.event_time_local || '').slice(0, 5)}`;
+  }
+
+  // 同一天的台股法說會合併成一列，不然一天幾十家會把總經數據擠掉
+  function groupInvestorConferences(events) {
+    const rows = [];
+    const days = {};
+    events.forEach(e => {
+      if (e.market !== 'TW' || e.event_type !== 'investor_conference') {
+        rows.push(e);
+        return;
+      }
+      const day = eventTaipeiKey(e).slice(0, 10);
+      if (!days[day]) {
+        days[day] = { day, importance: 1, taipei_display_time: day, companies: [] };
+        rows.push(days[day]);
+      }
+      days[day].companies.push(e);
+    });
+    return rows.map(r => (r.companies && r.companies.length === 1 ? r.companies[0] : r));
+  }
+
+  // 格數不夠時，高重要的先留，其餘照日期補；最後照時間排
+  function pickMarketEventRows(rows, maxItems) {
+    const byTime = (a, b) => eventTaipeiKey(a).localeCompare(eventTaipeiKey(b));
+    const high = rows.filter(r => Number(r.importance || 1) >= 3).sort(byTime).slice(0, maxItems);
+    const rest = rows.filter(r => Number(r.importance || 1) < 3).sort(byTime).slice(0, maxItems - high.length);
+    return high.concat(rest).sort(byTime);
+  }
+
+  function renderConferenceDayRow(row) {
+    const names = row.companies.map(e => e.symbol_name || e.title || '').filter(Boolean);
+    const shown = names.slice(0, 6).join('、') + (names.length > 6 ? ' 等' : '');
+    return `
+      <a class="market-event-row" href="reports/financial-calendar.html#${escapeHTML(row.companies[0].id)}">
+        <div class="market-event-row__date">${escapeHTML(row.day.slice(5))}</div>
+        <div class="market-event-row__body">
+          <div class="market-event-row__tags">
+            <span class="event-pill event-pill--TW">台股</span>
+            <span class="event-pill">法說會</span>
+          </div>
+          <strong>${row.companies.length} 家公司開法說會</strong>
+          <small>${escapeHTML(shown)}</small>
+        </div>
+      </a>
     `;
   }
 
@@ -379,13 +475,17 @@
   }
 
   function renderTodayReports() {
+    // manifest.today 只有每日更新會往前走，週末不動；週末上線的文章日期比它新，也要列出來。
+    const today = STATE.manifest.today;
     const todayEntries = STATE.manifest.entries
-      .filter(e => e.date === STATE.manifest.today)
-      .sort((a, b) => (b.time || '').localeCompare(a.time || ''));
+      .filter(e => e.date >= today)
+      .sort((a, b) => b.date.localeCompare(a.date) || (b.time || '').localeCompare(a.time || ''));
+    const newest = todayEntries.length ? todayEntries[0].date : today;
+    const mixed = newest !== today;
 
     const headEl = $('#today-section-meta');
     if (headEl) {
-      headEl.textContent = `${STATE.manifest.today} · ${todayEntries.length} ENTRIES`;
+      headEl.textContent = `${today}${mixed ? ` ～ ${newest.slice(5)}` : ''} · ${todayEntries.length} ENTRIES`;
     }
 
     const major = todayEntries[0];
@@ -398,7 +498,7 @@
 
     const minorHost = $('#today-minor');
     if (minorHost) {
-      minorHost.innerHTML = minors.map(renderMinorCard).join('');
+      minorHost.innerHTML = minors.map(e => renderMinorCard(e, mixed)).join('');
       if (minors.length === 0) {
         minorHost.innerHTML = `<div class="placeholder">No additional entries today</div>`;
       }
@@ -407,13 +507,13 @@
 
   function renderMajorCard(entry) {
     const cat = getCategory(entry.category);
-    const typeLabel = TYPE_LABELS[entry.type] || entry.type;
+    const typeLabel = typeLabelOf(entry);
     const catName = cat ? cat.name_zh : entry.category;
 
     return `
       <a class="report-major" href="${escapeHTML(entry.url)}">
         <div class="report-major__spec">
-          <span class="spec-line spec-line--gold">${escapeHTML(catName)} · ${escapeHTML(typeLabel)}</span>
+          <span class="spec-line spec-line--gold">${escapeHTML([catName, typeLabel].filter(Boolean).join(' · '))}</span>
           <span class="spec-line">${escapeHTML(entry.date)} ${escapeHTML(entry.time || '')}</span>
         </div>
         <h2 class="report-major__title">${emphasizeTitle(entry.title, entry.title_em)}</h2>
@@ -425,14 +525,15 @@
     `;
   }
 
-  function renderMinorCard(entry) {
+  function renderMinorCard(entry, showDate = false) {
     const cat = getCategory(entry.category);
-    const typeLabel = TYPE_LABELS[entry.type] || entry.type;
+    const typeLabel = typeLabelOf(entry);
     const firstStat = (entry.stats && entry.stats[0]) || null;
     return `
       <a class="report-minor" href="${escapeHTML(entry.url)}">
         <div class="report-minor__spec">
-          <span class="spec-line spec-line--gold">${escapeHTML(cat ? cat.name_zh : entry.category)} · ${escapeHTML(typeLabel)}</span>
+          <span class="spec-line spec-line--gold">${escapeHTML([cat ? cat.name_zh : entry.category, typeLabel].filter(Boolean).join(' · '))}</span>
+          ${showDate ? `<span class="spec-line">${escapeHTML(entry.date.slice(5))}</span>` : ''}
         </div>
         <h3 class="report-minor__title">${emphasizeTitle(entry.title, entry.title_em)}</h3>
         ${firstStat ? `<div class="report-minor__stat"><strong>${escapeHTML(firstStat.label)}</strong>　${escapeHTML(firstStat.value)}</div>` : ''}
@@ -1011,7 +1112,7 @@
   }
 
   function renderReportRow(entry) {
-    const typeLabel = TYPE_LABELS[entry.type] || entry.type;
+    const typeLabel = typeLabelOf(entry);
     return `
       <a class="report-row" href="${escapeHTML(entry.url)}">
         <div class="report-row__date">${escapeHTML(entry.date)}</div>
