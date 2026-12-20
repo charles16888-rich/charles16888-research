@@ -1,669 +1,729 @@
 <!doctype html>
-<html lang="zh-Hant" data-theme="light">
+<html lang="zh-Hant" data-mode="light">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
-<meta name="robots" content="noindex, nofollow">
-<title>黃金重挫與官方買盤</title>
-<style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="robots" content="noindex, nofollow"><title>黃金重挫與官方買盤</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@300..900&amp;family=Noto+Sans+TC:wght@300..900&amp;family=Noto+Serif+TC:wght@400..900&amp;display=swap">
+<style>/* 新聞解析・新版樣式。顏色都在最上面的變數；每篇只要換 --hero 到 --gold 這一組，就是另一個主題色 */
 :root{
-  --bg:#f5f6f8; --card:#ffffff; --ink:#1b2230; --muted:#5a6577; --line:#dfe3ea; --soft:#eef1f5;
-  --acc:#1a5fd0; --acc-bg:#e1ecfd;
-  --tw:#c2410c; --tw-bg:#fdecdb;
-  --ok:#14804a; --ok-bg:#dcf3e6;
-  --mid:#a86b00; --mid-bg:#fbefd4;
-  --bad:#c0392b; --bad-bg:#fbe3df;
-  --b-net:#1a5fd0; --b-add:#8fb3ef; --b-oth:#7d8796;
-  --s-mfn:#7d8796; --s-old:#1a5fd0; --s-new:#c2410c;
-  --shadow:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.05);
+  --sans:"Libre Franklin","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --serif:"Noto Serif TC","Songti TC",serif;
+  --paper:#fff;--ink:#17211c;--ink2:#46524b;--ink3:#5f6b64;--rule:#d9e1db;--rule2:#ebf0ec;
+  --hero:#14392b;--hero2:#1b4837;--heroink:#f7f3e2;--heromut:#b3c7ba;--heroline:#2e5c49;
+  --acc:#1b6b48;--gold:#be7e0a;--goldtx:#8a5a00;--bright:#ffdc73;
+  --tintA:#f2f6f1;--tintB:#fbf5db;
+  --t5:#dda62b;--t10:#c0740f;--t15:#8c4409;--in5:#17211c;--in10:#fff;--in15:#fff;
+  --fed:#1e7e54;--fedsoft:#d3e6da;--over:#23694a;--under:#8dbb9f;
+  --dem:#2f62b5;--rep:#c8402f;--ctx:#b9c4bd;--bad:#b3382a;--tip:#17211c;--tipink:#fff;
+  /* 舊文章圖例用到的變數名稱，對應到新顏色 */
+  --b-net:var(--fed);--b-add:var(--under);--b-oth:var(--ctx);--s-mfn:var(--ink3);--s-old:var(--fed);--s-new:var(--gold);
+  --ok:var(--fedsoft);--mid:var(--gold);--tw:var(--gold);--soft:var(--rule2);--ok-bg:var(--fedsoft);--acc-bg:var(--fedsoft);--mid-bg:var(--tintB);--tw-bg:var(--tintB);--bad-bg:color-mix(in srgb,var(--bad) 14%,var(--paper));--bg:var(--paper);--shadow:none;--line:var(--rule);--card:var(--paper);--muted:var(--ink3);
 }
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
-    --acc:#86b4ff; --acc-bg:#172a4b;
-    --tw:#ffa06b; --tw-bg:#3e2815;
-    --ok:#4cc586; --ok-bg:#12341f;
-    --mid:#e8ab3c; --mid-bg:#3a2c0c;
-    --bad:#ff7b6e; --bad-bg:#3d1a16;
-    --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
-    --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
-    --shadow:none;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
-  --acc:#86b4ff; --acc-bg:#172a4b;
-  --tw:#ffa06b; --tw-bg:#3e2815;
-  --ok:#4cc586; --ok-bg:#12341f;
-  --mid:#e8ab3c; --mid-bg:#3a2c0c;
-  --bad:#ff7b6e; --bad-bg:#3d1a16;
-  --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
-  --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
-  --shadow:none;
+:root[data-mode="dark"]{
+  --paper:#0e1613;--ink:#edf2ee;--ink2:#b7c3bb;--ink3:#8b9891;--rule:#2b3832;--rule2:#1c2722;
+  --hero:#0b2a1e;--hero2:#113828;--heroink:#f7f3e2;--heromut:#a9beb1;--heroline:#275040;
+  --acc:#83d6ac;--gold:#c9921f;--goldtx:#f2ca62;--bright:#ffdc73;
+  --tintA:#131e19;--tintB:#1d1c11;
+  --t5:#7d6a2a;--t10:#c2962f;--t15:#ffd96b;--in5:#fff;--in10:#17211c;--in15:#17211c;
+  --fed:#2f9e6c;--fedsoft:#1d3b2e;--over:#3c7f5f;--under:#a7ddbe;
+  --dem:#6e9be8;--rep:#e8705e;--ctx:#56635b;--bad:#f0897b;--tip:#f4f7f5;--tipink:#101713;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;overflow-wrap:anywhere}
-.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 64px}
-h1,h2,h3,h4,p{margin:0}
-sup{font-size:.7em;line-height:0}
-sup a{color:var(--acc);text-decoration:none;padding:0 1px}
-sup a + a::before{content:",";color:var(--muted);padding-right:1px}
-.kicker{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.03em}
-h1{font-size:clamp(23px,3.3vw,33px);line-height:1.32;margin-top:4px}
-.trial{margin-top:12px;font-size:14px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
-.trial b{color:var(--ink)}
-.three{margin-top:16px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
-.three h2{font-size:17px}
-.three ol{margin:8px 0 0;padding-left:1.4em;display:grid;gap:8px;font-size:16px}
-.legend{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:14px;align-items:center;font-size:13px;color:var(--muted)}
-.lv{display:inline-flex;align-items:center;font-size:12px;font-weight:700;border-radius:6px;padding:0 7px;line-height:1.7;white-space:nowrap}
-.lvA{color:var(--ok);background:var(--ok-bg)}
-.lvB{color:var(--acc);background:var(--acc-bg)}
-.lvC{color:var(--mid);background:var(--mid-bg)}
-.lvU{color:var(--tw);background:var(--tw-bg)}
-.rj{background:var(--mid-bg);border-radius:4px;padding:0 4px;font-size:.92em;white-space:nowrap}
-.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.toc a{font-size:13.5px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:3px 11px}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:40px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.9 var(--sans);text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure,blockquote{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:inherit}
+b{font-weight:700}
+.ph{display:inline-block;text-wrap:balance}
+.h1a,.h1b,h2.sec .c,.ft,h3.subh,.vr .h,.rq,.gc h3,.fc h3,.chain li>b,.cc .who,.issue,.rr .nm,.rr .v small,.sr .nm,.pr .pn,.urow .nm,.rowlab,.ms .lab,.ms .ruler span{word-break:keep-all;overflow-wrap:anywhere}
+.vr .h small,.issue small{word-break:normal}.cc .who .ph{display:inline}.h1a,.issue,.rq,.vr .h,.rr .nm,.sr .nm,.pr .pn,.urow .nm,.rowlab,.ms .lab{text-wrap:balance}
+p,dd,li,.o,.why,.t,td>div{text-wrap:pretty}
+.h1a.long{font-size:clamp(32px,3.75vw,50px);line-height:1.32}
+.h1a.xlong{font-size:clamp(29px,3vw,40px);line-height:1.42}
+.site nav.sc{-webkit-mask-image:linear-gradient(90deg,transparent,#000 26px);mask-image:linear-gradient(90deg,transparent,#000 26px)}
+i{font-style:normal}
+svg{display:block;width:100%;height:auto}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
 
-section{margin-top:42px}
-h2.sec{font-size:clamp(20px,2.4vw,24px);line-height:1.35}
-.take{margin-top:8px;font-size:16px;max-width:54em}
-.note{margin-top:10px;font-size:13.5px;color:var(--muted)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+/* ---------- 封面 ---------- */
+.hero{position:relative;background:var(--hero);color:var(--heroink);overflow:hidden}
+.hero-bg{position:absolute;inset:0;pointer-events:none}
+.hero-bg svg{position:absolute;width:100%;height:100%}
+.hero-bg path{fill:none;stroke:var(--hero2);stroke-width:1.5}
+.site{position:relative;max-width:1248px;margin:0 auto;padding:22px 24px;display:flex;align-items:baseline;gap:40px;font-size:15px}
+.site .brand{font-weight:800;font-size:17px;text-decoration:none;letter-spacing:.01em;white-space:nowrap}
+.site nav{display:flex;flex-wrap:wrap;gap:4px 22px}
+.site nav a{text-decoration:none;color:var(--heromut);white-space:nowrap;border-bottom:2px solid transparent;padding-bottom:3px}
+.site nav a:hover{color:var(--heroink)}
+.site nav a[aria-current]{color:var(--heroink);border-bottom-color:var(--bright)}
+.hero-in{position:relative;max-width:1248px;margin:0 auto;padding:52px 24px 64px;display:grid;grid-template-columns:minmax(0,1fr) 622px;gap:56px;align-items:center}
+.kick{font-size:15px;color:var(--heromut)}
+.hero h1{font-family:var(--serif);margin-top:20px}
+.h1a{display:block;font-weight:900;font-size:clamp(38px,4.7vw,64px);line-height:1.24;letter-spacing:.01em}
+.h1b{display:block;font-weight:600;font-size:clamp(20px,1.95vw,26px);line-height:1.62;margin-top:26px;color:var(--heroink)}
+.asof{margin-top:30px;font-size:14px;color:var(--heromut)}
+.hero-v .cap{font-size:15px;color:var(--heromut);margin-top:18px;line-height:1.7}
+.m0{fill:none;stroke:#5f8a75;stroke-width:1.5}.m5{fill:#8a7a35}.m10{fill:#cfa23a}.m15{fill:#ffdc73}
+.mt{font:500 12.5px/1 var(--sans);pointer-events:none}.mts{font:700 11.5px/1 var(--sans)}
+.mt0{fill:#b3c7ba}.mt5{fill:#fff}.mt10,.mt15{fill:#1a2a1f}
+.map rect:hover{stroke:#fff;stroke-width:2}
+.mlg{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:10px 18px;margin-top:22px}
+.mlg li{display:grid;grid-template-columns:14px auto;column-gap:9px;align-items:baseline}
+.mlg i{width:14px;height:14px;border-radius:2px;transform:translateY(1px)}
+.mlg i.m0{background:none;border:1.5px solid #5f8a75}.mlg i.m5{background:#8a7a35}.mlg i.m10{background:#cfa23a}.mlg i.m15{background:#ffdc73}
+.mlg b{font-size:20px;line-height:1.3}.mlg span{grid-column:2;font-size:14px;color:var(--heromut);line-height:1.5}
+.map-n{display:none}
 
 /* 進度 */
-.ladder{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-.ladder li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 10px 12px;font-size:13px;line-height:1.5}
-.ladder li b{display:block;font-size:14.5px;line-height:1.35;margin-bottom:3px}
-.ladder li span{color:var(--muted)}
-.ladder li.done{border-top:5px solid var(--ok)}
-.ladder li.now{border:2px solid var(--tw);border-top-width:5px;background:var(--tw-bg)}
-.ladder li.now::before{content:"現在在這";position:absolute;top:-13px;left:8px;background:var(--tw);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:0 8px;line-height:1.8}
-.ladder li.next{border-top:5px dashed var(--line)}
+.prog-w{position:relative;border-top:1px solid var(--heroline)}
+.prog{max-width:1248px;margin:0 auto;padding:26px 24px 30px;display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
+.prog li{position:relative;padding-top:26px;font-size:14px;line-height:1.5;color:var(--heromut);font-variant-numeric:tabular-nums}
+.prog li b{display:block;font-size:17px;font-weight:700;color:var(--heroink);line-height:1.5}
+.prog li::before{content:"";position:absolute;left:0;top:5px;width:11px;height:11px;border-radius:50%;background:var(--heroink);z-index:1}
+.prog li::after{content:"";position:absolute;left:11px;right:0;top:10px;height:1px;background:var(--heroink)}
+.prog li.now::before{background:var(--bright);width:19px;height:19px;top:1px;box-shadow:0 0 0 5px rgba(255,220,115,.22)}
+.prog li.now b,.prog li.now{color:var(--bright)}
+.prog li.now::after,.prog li.next::after{left:19px;background:none;border-top:1px dashed var(--heromut);height:0}
+.prog li.next::before{background:var(--hero);border:1.5px solid var(--heromut)}
+.prog li.next::after{left:11px}
+.prog li:last-child::after{display:none}
+.prog li.next b{color:var(--heromut)}
 
-/* 稅率比較 */
-.rates{margin-top:16px;padding:14px 16px}
-.rr{display:grid;grid-template-columns:92px minmax(0,1fr) 128px;gap:10px;align-items:center;padding:4px 0}
-.rr .nm{font-size:14.5px;font-weight:700;text-align:right}
-.rr.tw .nm{color:var(--tw)}
-.rr .tr{position:relative;height:24px;background:var(--soft);border-radius:6px;overflow:hidden}
-.rr .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
-.rr .tr i.net{background:var(--b-net)}
-.rr .tr i.add{background:var(--b-add)}
-.rr .tr i.oth{background:var(--b-oth)}
-.rr.tw .tr{outline:2px solid var(--tw);outline-offset:1px}
-.rr .v{font-size:14px;line-height:1.35}
-.rr .v b{font-size:15.5px}
-.rr .v small{display:block;color:var(--muted);font-size:12px}
-.rkey{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13.5px}
-.rkey span{display:inline-flex;align-items:center;gap:6px}
-.rkey i{width:14px;height:12px;border-radius:3px;display:inline-block}
+/* ---------- 版面格線 ---------- */
+.g{max-width:1248px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:[rail] 188px 60px [text] minmax(0,664px) 40px [side] minmax(0,248px) [end]}
+.g>*{grid-column:text;min-width:0}
+.g>.w{grid-column:text/end}
+.g>.full{grid-column:rail/end}
+.g>.lab{grid-column:rail}
 
-/* 不疊加的算法 */
-.stk{margin-top:16px;padding:14px 16px;display:grid;gap:10px}
-.sr{display:grid;grid-template-columns:150px minmax(0,1fr) 58px;gap:10px;align-items:center}
-.sr .nm{font-size:14px;line-height:1.4;font-weight:700}
-.sr .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
-.sr .bar{display:flex;height:30px;border-radius:6px;overflow:hidden;background:var(--soft)}
-.sr .bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;min-width:0}
-.sr .bar .mfn{background:var(--s-mfn)}
-.sr .bar .old{background:var(--s-old)}
-.sr .bar .new{background:var(--s-new)}
-.sr .tot{font-size:18px;font-weight:800;text-align:right}
+/* 三個數字 */
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:64px 0 60px}
+.keys>div{padding:0 32px;border-left:1px solid var(--rule)}
+.keys>div:first-child{padding-left:0;border:0}
+.keys b{display:block;font-weight:700;font-size:clamp(34px,4vw,54px);line-height:1.1;letter-spacing:-.02em;white-space:nowrap}
+.keys b small{font-size:.42em;font-weight:700;letter-spacing:0;margin-left:.3em}
+.keys>div>span{display:block;margin-top:14px;font-size:16px;line-height:1.7;color:var(--ink2)}
 
-/* 時間線 */
-.tl{list-style:none;margin:16px 0 0;padding:0;position:relative}
-.tl::before{content:"";position:absolute;left:131px;top:6px;bottom:6px;width:2px;background:var(--line)}
-.tl li{position:relative;display:grid;grid-template-columns:118px minmax(0,1fr);gap:28px;padding:6px 0}
-.tl li::before{content:"";position:absolute;left:126px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--muted)}
-.tl li.us::before{border-color:var(--acc);background:var(--acc)}
-.tl li.tw::before{border-color:var(--tw);background:var(--tw)}
-.tl li.fut::before{border-style:dashed;background:var(--card)}
-.tl li.big::before{width:16px;height:16px;left:124px;top:12px;border-color:var(--tw);background:var(--tw);box-shadow:0 0 0 4px var(--tw-bg)}
-.tl .d{font-size:14px;font-weight:700;text-align:right;line-height:1.5;padding-top:4px}
-.tl .d small{display:block;font-weight:400;color:var(--muted);font-size:12px}
-.tl .e{font-size:15px;line-height:1.6;padding-top:3px}
-.tl .e .lv{margin-left:6px;vertical-align:1px}
+.kn{font-size:14.5px;line-height:1.75;color:var(--ink3);margin-top:-30px;padding-bottom:56px;max-width:820px}
+/* 先看結論 */
+.concl{border-top:1px solid var(--ink);padding-top:28px}
+.concl h2{font-family:var(--serif);font-weight:900;font-size:30px;line-height:1.3}
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:34px 56px}
+.qa h3{font-size:15px;font-weight:700;color:var(--acc);line-height:1.6}
+.qa p{font-size:18px;line-height:1.85;margin-top:4px}
+.qa .big{font-size:18px}
+.lead0{font-size:19px;line-height:1.85;margin-bottom:30px;max-width:664px}.how{margin-top:26px;max-width:664px}
+.c3{counter-reset:c3;border-top:1px solid var(--rule)}.c3>li{counter-increment:c3;position:relative;padding:16px 0 16px 40px;border-bottom:1px solid var(--rule);line-height:1.85}.c3>li::before{content:counter(c3);position:absolute;left:4px;top:14px;font:900 22px/1.5 var(--serif);color:var(--acc)}
+.know{margin-top:44px;border-top:1px solid var(--rule)}.clb>.know:first-child{margin-top:6px}
+.know>div{display:grid;grid-template-columns:168px minmax(0,1fr);gap:24px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.know dt{font-weight:700;font-size:16px;line-height:1.85}
+.know dd{font-size:16.5px;line-height:1.85;color:var(--ink2)}
+.jump{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:36px}
+.jump a{font-weight:700;font-size:16px;text-decoration:none;border-bottom:2px solid var(--gold);padding-bottom:2px}
+.jump a:hover{color:var(--acc)}
+.pop{margin-top:34px;font-size:15px}
+.pop summary{cursor:pointer;color:var(--ink2);font-weight:600}
 
-/* 豁免三欄 */
-.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
-.gc{padding:14px 16px;border-top:5px solid var(--c)}
-.gc h3{font-size:16px;color:var(--c);line-height:1.4}
-.gc p.sub{font-size:13px;color:var(--muted);margin-top:2px}
-.gc ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px}
-.gc li{font-size:14px;line-height:1.55;padding-left:12px;border-left:3px solid var(--line)}
-.gc li small{color:var(--muted)}
-.gok{--c:var(--ok)} .g232{--c:var(--acc)} .gno{--c:var(--bad)}
-.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
-.cnt div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
-.cnt b{display:block;font-size:22px;line-height:1.2}
-.cnt span{font-size:13px;color:var(--muted)}
+/* 左側目錄 */
+main{position:relative}
+.rail{position:absolute;top:0;bottom:0;left:0;right:0;max-width:1248px;margin:0 auto;padding:0 24px;pointer-events:none;z-index:2}
+.toc{position:sticky;top:56px;width:176px;padding:116px 0 80px;pointer-events:auto}
+.toc a{display:grid;grid-template-columns:20px 1fr;text-decoration:none;font-size:15px;line-height:1.55;color:var(--ink3);padding:7px 0}
+.toc a i{font-weight:700;font-variant-numeric:tabular-nums}
+.toc a:hover{color:var(--ink)}
+.toc a.on{color:var(--ink);font-weight:700}
+.toc a.on i{color:var(--gold)}
 
-/* 標題對原文 */
-.vs{display:grid;gap:10px;margin-top:16px}
-.vr{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
-.vr .h{background:var(--soft);padding:12px 14px;font-size:15px;font-weight:700;line-height:1.5}
-.vr .h small{display:block;font-size:12px;color:var(--muted);font-weight:400}
-.vr .o{padding:12px 16px;font-size:14.5px;line-height:1.65}
-.vr .o small{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
-.vr .o q{font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;color:var(--muted);quotes:"“" "”"}
+/* ---------- 章節 ---------- */
+section{padding:112px 0 116px}
+section.tA{background:var(--tintA)}
+section.tB{background:var(--tintB)}
+h2.sec{font-weight:400}
+h2.sec .k{display:flex;align-items:baseline;gap:10px;font:700 16px/1.6 var(--sans);color:var(--acc)}
+h2.sec .k i{font:900 26px/1 var(--serif);color:var(--gold)}
+h2.sec .c{display:block;font-family:var(--serif);font-weight:700;font-size:clamp(26px,2.75vw,37px);line-height:1.46;margin-top:14px;text-wrap:balance}
+.take{font-size:20px;line-height:1.9;margin-top:28px}
+.g>p:not([class]){margin-top:28px}
+.note{font-size:15.5px;line-height:1.85;color:var(--ink2);margin-top:18px}
+h3.subh{font-size:23px;line-height:1.5;font-weight:700;margin-top:76px;text-wrap:balance}
+sup{font-size:11.5px;line-height:0;margin-left:2px;font-weight:600;vertical-align:baseline;position:relative;top:-.55em}
+/* 封面時間軸裡的註腳；手機上一長串註腳要能換行 */
+.hero sup a{color:inherit!important}.nb sup:has(a:nth-of-type(5)){white-space:normal}.nb sup:has(a:nth-of-type(5)) a+a::before{content:"\200B·"!important}
+sup a{color:var(--acc);text-decoration:none;padding:2px 1.5px}
+sup a+a::before{content:"·";padding-right:3px;color:var(--ink3)}
+sup a:hover{background:var(--acc);color:var(--paper);border-radius:3px}
+.rj{font-size:.8em;color:var(--goldtx);border-bottom:1px dashed var(--gold);white-space:nowrap;padding-bottom:1px}
+q{quotes:none}
+p q,.o q{font-family:Georgia,var(--serif);font-size:.97em;color:var(--ink);background:linear-gradient(transparent 62%,color-mix(in srgb,var(--gold) 26%,transparent) 0)}
 
-/* 官方說法 */
-.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
-.cc{padding:12px 16px}
-.cc .top{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
-.cc p{font-size:14.5px;line-height:1.65}
-.cc p.chk{font-size:13px;color:var(--muted);margin-top:6px}
+/* ---------- 圖 ---------- */
+.fig{margin-top:80px;border-top:2px solid var(--ink);padding-top:18px}
+.fig.first{margin-top:56px}
+.ft{font-size:24px;line-height:1.48;font-weight:700;text-wrap:balance}
+.fs{font-size:16px;line-height:1.75;color:var(--ink2);margin-top:6px;max-width:664px}
+.plot{margin-top:26px}
+.plot-n{display:none;max-width:460px}
+.plot2{margin-top:24px}.fig>.plot2:first-child{margin-top:8px}.lvc>div{white-space:nowrap}
+.ff{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:baseline;justify-content:space-between;margin-top:18px;padding-top:12px;border-top:1px solid var(--rule);font-size:14.5px;line-height:1.8;color:var(--ink2)}
+.ff .fnote{flex:1 1 440px;max-width:690px}
+.ff .fnote p+p{margin-top:8px}
+.dt{flex:0 0 auto}
+.dt[open]{flex:1 1 100%}
+.dt summary{cursor:pointer;font-weight:700;color:var(--ink);list-style:none;white-space:nowrap;border-bottom:2px solid var(--rule);display:inline-block;line-height:1.6}
+.dt summary::-webkit-details-marker{display:none}
+.dt summary:hover{border-color:var(--gold)}
+.dt-w{max-height:340px;overflow:auto;margin-top:14px;border-top:1px solid var(--ink)}
+.dt table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
+.dt th,.dt td{text-align:left;padding:7px 16px 7px 0;border-bottom:1px solid var(--rule2);white-space:nowrap}
+.dt th{position:sticky;top:0;background:var(--paper);color:var(--ink3);font-weight:600}
+section.tA .dt th{background:var(--tintA)}section.tB .dt th{background:var(--tintB)}
+.lg{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:16px;font-size:14.5px;color:var(--ink2)}
+.lg li{display:flex;align-items:center;gap:8px}
+.lg i{width:13px;height:13px;border-radius:2px;flex:none}
+svg text{font-family:var(--sans);fill:var(--ink);font-variant-numeric:tabular-nums}
+.ax{font-size:14px;fill:var(--ink3)!important}.axs{font-size:12.5px;fill:var(--ink3)!important}.axv{font-size:12px;fill:var(--ink2)!important}
+.axb{font-size:14px;font-weight:700}text.axv.axb{font-size:12.5px;fill:var(--ink)!important}
+.axk{font-size:13.5px;fill:var(--ink3)!important}
+.lb{font-size:15px}.lbs{font-size:15px}.lbb{font-size:19px;font-weight:700}.lbb2{font-size:16px;font-weight:700}.lbh{font-weight:700}
+.lbg{font-size:16px;font-weight:700;fill:var(--goldtx)!important}.lbgs{font-size:13px;font-weight:700;fill:var(--goldtx)!important}
+.an{font-size:14.5px;fill:var(--ink2)!important}
+.vl{font-size:13.5px;font-weight:600}.vlm{font-size:17px;font-weight:600;fill:var(--ink2)!important}.vlb{font-size:16px;font-weight:700}
+.num20{font-size:20px;font-weight:700}.num26{font-size:27px;font-weight:700;letter-spacing:-.01em}.num32{font-size:34px;font-weight:700;letter-spacing:-.02em}.num40{font-size:44px;font-weight:700;letter-spacing:-.02em}
+.grid{stroke:var(--rule);stroke-width:1}.axis{stroke:var(--ink3);stroke-width:1}.tick{stroke:var(--rule);stroke-width:1}
+.ref{stroke:var(--gold);stroke-width:1.5;stroke-dasharray:5 4}.refs{stroke:var(--goldtx)}.lead{stroke:var(--goldtx);stroke-width:1}
+.hit{fill:transparent}.hit:hover{fill:color-mix(in srgb,var(--ink) 6%,transparent)}
+.zone{fill:var(--rule2);opacity:.55}.zdown{fill:color-mix(in srgb,var(--gold) 13%,transparent);opacity:1}
+.zbar{}
+.t0{fill:var(--paper);stroke:var(--ink3);stroke-width:1.5}.t5{fill:var(--t5)}.t10{fill:var(--t10)}.t15{fill:var(--t15)}
+.zbar.t0{fill:var(--ctx);stroke:none}
+.dot{stroke:var(--paper);stroke-width:1.5}.dot.t0{stroke:var(--ink3)}
+.dot:hover,.cell:hover{stroke:var(--ink);stroke-width:2.5}
+.in{font-size:15px;font-weight:700;pointer-events:none}.ins{font-size:12px}
+.in0{fill:var(--ink)!important}.in5{fill:var(--in5)!important}.in10{fill:var(--in10)!important}.in15{fill:var(--in15)!important}
+.tmnb{font-size:21px;font-weight:700;pointer-events:none}.tmn{font-size:14px;font-weight:600;pointer-events:none}
+.tmvb{font-size:18px;pointer-events:none}.tmv{font-size:13px;pointer-events:none}
+.ic-g{fill:var(--fed)}.ic-y{fill:var(--t5)}.ic-d{fill:var(--t15);opacity:.55}.ic-s{fill:none;stroke:var(--fed);stroke-width:2.4;stroke-linecap:round}
+.nb{white-space:nowrap}
+.brk{fill:none;stroke:var(--goldtx);stroke-width:1.5}
+.cf{fill:var(--fedsoft)}.cs{fill:var(--gold)}
+.ln{fill:none;stroke:var(--fed);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}.avg{stroke:var(--ink3);stroke-width:1.5;stroke-dasharray:2 3}
+.pt{fill:var(--fed);stroke:var(--paper);stroke-width:2}
+.over{fill:var(--over)}.under{fill:var(--under)}.us{fill:var(--gold)}.us2{fill:color-mix(in srgb,var(--gold) 45%,var(--paper))}
+.onbar{fill:var(--ink)!important}
+.fedb{fill:var(--fedsoft)}.stb{fill:var(--gold)}.gain{fill:none;stroke:var(--goldtx);stroke-width:2;stroke-dasharray:4 3}.adm{fill:var(--ctx)}
+.onst{font-size:14.5px;font-weight:700;fill:#fff!important}.onfed{font-size:14px;fill:var(--ink2)!important}.onadm{font-size:14px;fill:var(--ink)!important}
+.s-dy{fill:var(--dem)}.s-ry{fill:var(--rep)}.s-dn{fill:var(--paper);stroke:var(--dem);stroke-width:1.6}.s-rn{fill:var(--paper);stroke:var(--rep);stroke-width:1.6}
+.s-dx,.s-rx{fill:var(--ctx)}.s-iy{fill:var(--ink)}
+.tA .s-dn,.tA .s-rn{fill:var(--tintA)}
+.lbs.dem,.lbs.rep{font-weight:700}
+.k-dem{background:var(--dem)}.k-rep{background:var(--rep)}.lg i.ho{background:none;border:2px solid}.lg i.k-dem.ho{border-color:var(--dem)}.lg i.k-rep.ho{border-color:var(--rep)}.lg i.k-nv{background:var(--ctx);border-radius:50%;width:7px;height:7px}
+.lg i.k-dem,.lg i.k-rep,.seat{border-radius:50%}
+.yea{fill:var(--over)}.nay{fill:none;stroke:var(--over);stroke-width:1.4}
+.arh{fill:color-mix(in srgb,var(--fed) 14%,transparent)}.arc{fill:var(--rule2)}.tB .arc{fill:color-mix(in srgb,var(--ink) 6%,transparent)}
+.lnh{stroke:var(--fed);stroke-width:3}.lnc{stroke:var(--ctx);stroke-width:3}
+.ptc{fill:var(--ctx)}.ptc2{fill:var(--ink3)}.pth{fill:var(--fed)}.ptho{fill:var(--paper);stroke:var(--fed);stroke-width:2}.tB .ptho{fill:var(--tintB)}
+.dumb{stroke:var(--fed);stroke-width:3;opacity:.5}
+.vseg{fill:var(--fed)}.vrest{fill:color-mix(in srgb,var(--ink) 14%,transparent)}.onv{font-size:15px;font-weight:700;fill:#fff!important;pointer-events:none}.onr{font-size:15px;font-weight:600;pointer-events:none}text.onvs{font-size:12.5px}
+.mfn{fill:var(--fed)}.nw{fill:var(--gold)}.axe{fill:url(#hatch)}.onmfn{font-size:14px;font-weight:600;fill:#fff!important;pointer-events:none}.onaxe{font-size:14px;font-weight:600;pointer-events:none}
+.tB .grid,.tB .tick{stroke:color-mix(in srgb,var(--ink) 14%,transparent)}
+.k5{background:var(--t5)}.k10{background:var(--t10)}.k15{background:var(--t15)}.k-fed{background:var(--fedsoft)}.k-st{background:var(--gold)}.k-over{background:var(--over)}.k-under{background:var(--under)}.k-us{background:var(--gold)}
+.k-mfn{background:var(--fed)}.k-nw{background:var(--gold)}.k-axe{background:repeating-linear-gradient(45deg,var(--ink3) 0 1.5px,transparent 1.5px 5px);box-shadow:inset 0 0 0 1px var(--ink3)}
+.k-yea{background:var(--over)}.lg i.k-nay{border:1.5px solid var(--over)}.k-adm{background:var(--ctx)}
 
-/* 接下來 */
-.nx{display:grid;gap:8px;margin-top:16px}
-.nr{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
-.nr .d{font-weight:700;font-size:14.5px}
-.nr .d.u{color:var(--muted)}
-.nr .t{font-size:14.5px;line-height:1.6}
-.miss{margin-top:16px;background:var(--soft);border:1px dashed var(--muted);border-radius:12px;padding:12px 16px}
-.miss h3{font-size:15.5px}
-.miss ul{margin:6px 0 0;padding-left:1.2em;font-size:14.5px;display:grid;gap:4px}
+/* ---------- 各種版塊 ---------- */
+.card{background:none;border:0}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:80px}
+.gc{border-top:3px solid var(--c);padding-top:16px}
+.gok{--c:var(--fed)}.g232{--c:var(--gold)}.gno{--c:var(--ctx)}.gmid{--c:var(--gold)}
+.gc h3{font-size:22px;font-weight:700;line-height:1.5}
+.gc .sub{font-size:15px;color:var(--ink3);line-height:1.6}
+.gc ul{margin-top:14px}
+.gc li{font-size:16px;line-height:1.75;padding:12px 0;border-top:1px solid var(--rule)}
 
-/* 來源 */
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
-.stat b{display:block;font-size:clamp(19px,5vw,23px);line-height:1.25;white-space:nowrap}
-.stat span{display:block;font-size:13px;color:var(--muted)}
-.fn{margin-top:16px;padding:12px 16px}
-.fn ol{margin:0;padding-left:1.8em;display:grid;gap:7px;font-size:13.5px;line-height:1.6}
-.fn li .lv{margin-right:4px}
-.fn a{color:var(--acc);word-break:break-all}
-.foot{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.7}
+.oqs{margin-top:44px;border-top:1px solid var(--rule)}
+.oq{border-bottom:1px solid var(--rule)}
+.oq summary{display:grid;grid-template-columns:minmax(0,1fr) 20px;gap:16px;cursor:pointer;list-style:none;padding:13px 0;font-size:15.5px;line-height:1.7;color:var(--ink2)}
+.oq summary::-webkit-details-marker{display:none}
+.oq summary>span,.src .stat span{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}.oq summary b{color:var(--acc);margin-right:10px}
+.oq summary::after{content:"";width:13px;height:13px;margin-top:7px;justify-self:end;background:linear-gradient(var(--ink2),var(--ink2)) center/13px 1.5px no-repeat,linear-gradient(var(--ink2),var(--ink2)) center/1.5px 13px no-repeat}
+.oq[open] summary::after{background:linear-gradient(var(--ink2),var(--ink2)) center/13px 1.5px no-repeat}
+.oq summary:hover{color:var(--ink)}
+.oq q{display:block;background:none;font-family:Georgia,var(--serif);font-size:17px;line-height:1.75;padding:4px 36px 22px 20px;margin-left:0;border-left:2px solid var(--gold);margin-bottom:20px}
+.vr .oq,.cc .oq{border:0;margin-top:10px}.vr .oq summary,.cc .oq summary{padding:6px 0;font-size:14.5px;border-top:1px dotted var(--rule)}
 
-/* 新增：先搞懂背景與 17 項產品舉例 */
-.subh{margin-top:22px;font-size:16.5px;line-height:1.4}
-.bg-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
-.bgc{padding:14px 16px;display:grid;gap:8px;align-content:start}
-.bgc h3{font-size:16px;line-height:1.4}
-.bgc p{font-size:14.5px;line-height:1.65}
-.bgc ul{margin:0;padding-left:1.2em;display:grid;gap:5px;font-size:14px;line-height:1.55}
-.myth{margin-top:14px;background:var(--tw-bg);border:1px solid var(--tw);border-radius:12px;padding:12px 16px;font-size:14.5px;line-height:1.65}
-.myth h3{font-size:15.5px;color:var(--tw);margin-bottom:4px}
-.myth ul{margin:4px 0 0;padding-left:1.25em;display:grid;gap:5px}
+.tbl-wrap{margin-top:26px}
+.ctbl,.ptbl{width:100%;border-collapse:collapse;font-size:16px;line-height:1.75;border-top:2px solid var(--ink)}
+.ctbl th,.ptbl th{font-size:14px;font-weight:600;color:var(--ink3);text-align:left;padding:10px 28px 10px 0;border-bottom:1px solid var(--rule);white-space:nowrap}
+.ctbl td,.ptbl td{vertical-align:top;padding:15px 28px 15px 0;border-bottom:1px solid var(--rule);color:var(--ink2)}
+.ctbl td:first-child{color:var(--ink);width:25%}.ctbl.cw td:first-child{width:auto}
+.ctbl td:nth-child(2){color:var(--ink)}
 
-.tbl-wrap{margin-top:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
-.ctbl,.ptbl{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.55}
-.ctbl{min-width:540px}
-.ptbl{min-width:760px}
-.ctbl th,.ctbl td,.ptbl th,.ptbl td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-.ctbl thead th,.ptbl thead th{background:var(--soft);font-size:13px;font-weight:700;white-space:nowrap}
-.ctbl tbody tr:last-child td,.ptbl tbody tr:last-child td{border-bottom:none}
-.ptbl th.num,.ptbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.ptbl td.num b{font-size:14.5px}
-.ptbl tr.grp td{background:var(--soft);font-weight:700;font-size:13.5px;color:var(--ink);padding:7px 11px}
-.ptbl .code{display:block;font-size:12px;color:var(--muted);font-family:Consolas,"Cascadia Mono",monospace}
-.ptbl .subv{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
-.ptbl .hi{color:var(--tw)}
-.ptbl .ok{color:var(--ok)}
-.ptbl .bad{color:var(--bad)}
+.gloss-pop{margin-top:44px;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
+.gloss-pop>summary{display:flex;justify-content:space-between;align-items:baseline;cursor:pointer;list-style:none;padding:16px 0;font-weight:700;font-size:18px}
+.gloss-pop>summary small{font-weight:400;color:var(--ink3);font-size:15px;margin-left:12px}
+.gloss-pop>summary::-webkit-details-marker{display:none}
+.gloss-pop>summary::after{content:"展開";font-size:14.5px;color:var(--acc)}
+.gloss-pop[open]>summary::after{content:"收起"}
+.gloss-pop dl{display:grid;grid-template-columns:1fr 1fr;gap:26px 48px;padding:10px 0 32px}
+.gloss-pop .fold{padding:4px 0 32px}.gloss-pop .fold>:first-child{margin-top:0}
+.gloss-pop dt{font-weight:700;font-size:16.5px}
+.gloss-pop dd{font-size:15.5px;line-height:1.8;color:var(--ink2);margin-top:2px}
 
-.chain{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.chain li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;box-shadow:var(--shadow)}
-.chain li .step{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;font-size:12.5px;font-weight:700;color:var(--muted)}
-.chain li .num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;flex-shrink:0}
-.chain li.now-step{border:2px solid var(--tw);background:var(--tw-bg)}
-.chain li.now-step .num{background:var(--tw)}
-.chain li b{display:block;font-size:15px;line-height:1.4;margin-bottom:4px}
-.chain li .src{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:12px;color:var(--muted)}
+.vs{margin-top:48px}
+.vr{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:48px;padding:26px 0;border-top:1px solid var(--rule)}
+.vr:first-child{border-top:2px solid var(--ink)}
+.vr .h{font-family:var(--serif);font-weight:700;font-size:21px;line-height:1.65}
+.vr .h small{display:block;font:400 14px/1.6 var(--sans);color:var(--ink3);margin-top:8px}
+.vr .o{font-size:16.5px;line-height:1.85;color:var(--ink2)}
+.vr .o small{display:block;font-size:14px;font-weight:700;color:var(--acc);line-height:1.6;margin-bottom:2px}
 
-.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
-.gloss div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.6}
-.gloss b{display:block;font-size:14.5px;margin-bottom:2px}
+.rul{margin-top:44px;border-top:2px solid var(--ink)}
+.rul .r{display:grid;grid-template-columns:minmax(0,5fr) 124px minmax(0,6fr);gap:28px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--rule)}
+.issue{font-weight:700;font-size:17px;line-height:1.6}
+.issue small{display:block;font-weight:400;font-size:14.5px;color:var(--ink3)}
+.why{font-size:16px;line-height:1.75;color:var(--ink2)}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:15.5px;font-weight:700;white-space:nowrap}
+.chip svg{width:17px;height:17px;flex:none}
+.ctbl .chip{gap:5px;margin-right:14px}.chip.ok,.chip.new{color:var(--acc)}.chip.mid{color:var(--goldtx)}.chip.bad{color:var(--bad)}.chip.out{color:var(--ink3)}
 
-.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
-.fc{padding:12px 14px;border-top:4px solid var(--c)}
-.fc h3{font-size:15px;color:var(--c);line-height:1.35}
-.fc p{font-size:13.5px;line-height:1.6;margin-top:5px}
-.fc .eq{margin-top:6px;background:var(--soft);border-radius:8px;padding:6px 9px;font-size:13px;font-weight:700}
-.f-now{--c:var(--s-old)} .f-prop{--c:var(--tw)} .f-alt{--c:var(--bad)}
+.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin-top:26px}
+.cc{border-top:1px solid var(--rule);padding:22px 0 26px}
+.cc .who{font-family:var(--serif);font-weight:700;font-size:20px;line-height:1.5}
+.cc .role{font-size:14.5px;color:var(--ink3);line-height:1.6}
+.cc .say{font-size:16.5px;line-height:1.8;margin-top:10px}
+.cc .chk{font-size:15px;line-height:1.75;color:var(--ink2);margin-top:12px}
+.cc .chk b{color:var(--acc);margin-right:8px}
+.cc .top{float:right;display:flex;gap:6px;margin:4px 0 0 12px}
+.lv{font-family:var(--sans);display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;line-height:1;border-radius:10px;height:20px;min-width:20px;padding:0 6px;white-space:nowrap;vertical-align:2px}
+.lvA{background:var(--fed);color:var(--onfed,#fff)}.lvB{background:none;box-shadow:inset 0 0 0 1.5px var(--fed);color:var(--acc)}
+.lvC{background:var(--rule);color:var(--ink2)}.lvU{box-shadow:inset 0 0 0 1.5px var(--gold);color:var(--goldtx)}
+.tl .lv,.ctbl .lv{margin-left:8px}.nb>.lv+.rj,.nb>.lv+.lv{margin-left:5px}
 
-.assume{margin-top:14px;background:var(--mid-bg);border:1px dashed var(--mid);border-radius:12px;padding:11px 15px;font-size:14px;line-height:1.65}
-.assume b{color:var(--ink)}
+ol.tl{margin-top:34px;position:relative}
+ol.tl::before{content:"";position:absolute;left:151px;top:14px;bottom:20px;width:1.5px;background:var(--rule)}
+ol.tl li{position:relative;display:grid;grid-template-columns:130px minmax(0,1fr);gap:44px;padding:13px 0}
+ol.tl li::before{content:"";position:absolute;left:146px;top:25px;width:11px;height:11px;border-radius:50%;background:var(--paper);border:2px solid var(--ink3);box-shadow:0 0 0 4px var(--paper)}
+ol.tl li.us::before{background:var(--fed);border-color:var(--fed)}ol.tl li.tw::before{background:var(--gold);border-color:var(--gold)}
+ol.tl .d{font-size:15.5px;font-weight:600;color:var(--ink2);line-height:1.85;font-variant-numeric:tabular-nums}
+ol.tl .d small{display:block;font-weight:400;font-size:13.5px;color:var(--ink3);line-height:1.5}
+ol.tl .e{font-size:16.5px;line-height:1.8}
+ol.tl li.big{padding:20px 0}
+ol.tl li.big::before{width:19px;height:19px;left:142px;top:34px;background:var(--gold);border-color:var(--gold)}
+ol.tl li.big .e{font-size:22px;font-family:var(--serif);line-height:1.6}
+ol.tl li.big .d{font-size:18px;color:var(--ink);font-weight:700}
+ol.tl li.fut::before{background:var(--paper);border:1.5px dashed var(--ink3)}
 
-.pchart{margin-top:16px;padding:14px 16px;display:grid;gap:14px}
-.pr{display:grid;grid-template-columns:168px minmax(0,1fr);gap:12px;align-items:center}
-.pr .pn{font-size:14px;font-weight:700;line-height:1.4}
-.pr .pn small{display:block;font-weight:400;color:var(--muted);font-size:12px}
-.pr .bars{display:grid;gap:5px}
-.pr .br{display:grid;grid-template-columns:56px minmax(0,1fr) 48px;gap:8px;align-items:center;font-size:12.5px}
-.pr .br .lb{color:var(--muted);text-align:right;white-space:nowrap}
-.pr .br .tr{height:16px;background:var(--soft);border-radius:5px;overflow:hidden;position:relative}
-.pr .br .tr i{display:block;height:100%;border-radius:5px}
-.pr .br .tr i.c-now{background:var(--s-old)}
-.pr .br .tr i.c-prop{background:var(--s-new)}
-.pr .br .tr i.c-alt{background:var(--bad)}
-.pr .br .tr i.c-zero{background:var(--ok);min-width:4px}
-.pr .br .val{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-.scroll-hint{font-size:12.5px;color:var(--muted);margin-top:12px}
+.nx{margin-top:48px;border-top:2px solid var(--ink)}
+.nr{display:grid;grid-template-columns:232px minmax(0,1fr);gap:32px;padding:24px 0;border-bottom:1px solid var(--rule)}
+.nr .d{font-family:var(--serif);font-weight:700;font-size:22px;line-height:1.5}
+.nr .d.u{color:var(--ink3)}
+.nr .t{font-size:17px;line-height:1.85;color:var(--ink2)}
+.nr .t b:first-child{color:var(--ink)}
+.nr .turn{display:block;margin-top:8px;padding-left:22px;position:relative;color:var(--ink);font-size:16px}
+.nr .turn::before{content:"";position:absolute;left:0;top:.62em;width:11px;height:11px;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold)}
+.miss{margin-top:72px}
+.miss h3{font-size:22px}
+.miss ul{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin-top:14px}
+.miss li{font-size:16px;line-height:1.75;color:var(--ink2);padding:12px 0 12px 26px;border-top:1px solid var(--rule);position:relative}
+.miss li::before{content:"";position:absolute;left:0;top:22px;width:11px;height:11px;border:1.5px solid var(--ink3);border-radius:50%}
+.related{margin-top:72px}
+.related h3{font-size:22px}
+.related h3 small{display:block;font-weight:400;font-size:15px;color:var(--ink3)}
+.related ol{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin-top:14px}
+.related li{border-top:1px solid var(--rule);padding:16px 0 18px}
+.related .rq{display:block;font-family:var(--serif);font-weight:700;font-size:18px;line-height:1.6}
+.related .rw{display:block;font-size:15px;line-height:1.7;color:var(--ink2);margin-top:4px}
 
-@media (max-width:900px){
-  .ladder{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}
-  .g3,.cnt,.bg-cards,.chain,.f3{grid-template-columns:minmax(0,1fr)}
-  .cl,.gloss{grid-template-columns:minmax(0,1fr)}
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* ---------- 來源（深色底收尾） ---------- */
+section.src{background:var(--hero);color:var(--heroink);padding:96px 0 72px;--acc:var(--bright);--ink2:var(--heromut);--ink3:var(--heromut);--rule:var(--heroline);--ink:var(--heroink);--goldtx:var(--bright)}
+.src h2.sec .k{color:var(--bright)}.src h2.sec .c{font-size:30px}
+.src .trial{font-size:17px;line-height:1.9;margin-top:20px;color:var(--heromut)}
+.src .trial b{color:var(--heroink)}
+.src .dots{margin-top:36px;max-width:884px}
+.sdA{fill:var(--heroink)}.sdC{fill:none;stroke:var(--heromut);stroke-width:1.5}.sdU{fill:var(--srcu,var(--bright))}.sdB{fill:var(--hero2);stroke:var(--heroink);stroke-width:2.5}
+.sdt{font-size:12px!important;font-weight:700;pointer-events:none}.sdtA{fill:var(--hero)!important}.sdtU{fill:var(--srcut,var(--hero))!important}.sdtC,.sdtB{fill:var(--heroink)!important}
+.srck{margin-top:22px;color:var(--heromut)}.srck i{width:14px;height:14px;border-radius:50%}.srck .kA{background:var(--heroink)}.srck .kU{background:var(--srcu,var(--bright))}.srck .kC{box-shadow:inset 0 0 0 1.5px var(--heromut)}.srck .kB{background:var(--hero2);box-shadow:inset 0 0 0 2.5px var(--heroink)}.src .srcn{font-size:14px;margin-top:6px;color:var(--heromut)}
+.src .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 40px;margin-top:30px}.g>.stats{grid-column:text/end}
+.src .stat b{font-size:26px;line-height:1.4}.src .stat span{display:block;text-wrap:balance;font-size:15px;line-height:1.7;color:var(--heromut)}
+.src .fn{margin-top:44px}
+.g>.fn{grid-column:rail/end}
+.src .fn ol{columns:3;column-gap:52px;counter-reset:n}
+.src .fn li{break-inside:avoid;counter-increment:n;position:relative;padding:12px 0 14px 34px;border-top:1px solid var(--heroline);font-size:14px;line-height:1.75;color:var(--heromut);overflow-wrap:anywhere}
+.src .fn li::before{content:counter(n);position:absolute;left:0;top:12px;font-weight:700;color:var(--heroink)}
+.src .fn li a{color:var(--heroink);text-underline-offset:3px;text-decoration-color:var(--heroline)}
+.src .fn li .lv{margin-right:8px}.src .lvA{background:var(--heroink);color:var(--hero)}.src .lvB{box-shadow:inset 0 0 0 2px var(--heroink);color:var(--heroink)}.src .lvC{background:none;box-shadow:inset 0 0 0 1.5px var(--heromut);color:var(--heroink)}.src .lvU{background:var(--srcu,var(--bright));color:var(--srcut,var(--hero));box-shadow:none}
+.src .fn li:target{background:var(--hero2)}
+.src .foot{margin-top:40px;font-size:14px;line-height:1.85;color:var(--heromut)}
+
+/* ---------- 浮動提示 ---------- */
+#tip{position:fixed;z-index:50;pointer-events:none;background:var(--tip);color:var(--tipink);border-radius:4px;padding:9px 13px;font-size:14px;line-height:1.6;max-width:330px;opacity:0;transition:opacity .12s;box-shadow:0 6px 24px rgba(0,0,0,.22)}
+#tip.on{opacity:1}
+#tip b{display:block;font-size:15.5px}
+#tip.src{font-size:13.5px}
+
+/* ---------- 舊文章的 CSS 長條圖：沿用原本的標記，只換樣子 ---------- */
+.band .rowlab{font-size:15px;line-height:1.6;color:var(--ink2)}.band .track+.rowlab{margin-top:22px}.band .rowlab+.track{margin-top:7px}
+.track{position:relative;display:flex;gap:2px;height:40px;margin-top:12px}
+/* 顏色一律跟圖例同一個變數；沒有名字的段落是「剩下的部分」，用最淺的底 */
+.seg{height:100%;background:var(--rule2);box-shadow:inset 0 0 0 1px var(--rule)}.seg[class*=" "]{box-shadow:none}.seg.no{background:var(--b-oth)}.seg.ok{background:var(--ok)}.seg.ask{background:var(--b-add)}.seg.num{background:var(--b-net)}.seg.mid,.seg.hot{background:var(--gold)}.seg.bad{background:var(--bad)}
+.ticks{position:relative;height:26px;font-size:14px;color:var(--ink3)}.ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}.ticks span:first-child{transform:none}.ticks span:last-child{transform:translateX(-100%)}
+.keyl,.rkey{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14.5px;color:var(--ink2);margin-top:14px}
+.keyl span,.rkey span{display:inline-flex;align-items:center;gap:8px}.keyl i,.rkey i{width:13px;height:13px;border-radius:2px}
+.rr{display:grid;grid-template-columns:132px minmax(0,1fr) 150px;gap:16px;align-items:center;padding:7px 0}
+.rr .nm{font-size:16px;text-align:right}.rr.tw .nm{font-weight:700}
+.rr .tr{position:relative;height:22px}.rr .tr i{position:absolute;inset:0 auto 0 0;border-radius:0 4px 4px 0;background:var(--fed)}
+.rr .tr i.oth{background:var(--b-oth)}.rr .tr i.add{background:var(--b-add)}.rr.tw .tr i{background:var(--gold)}.card:has(.rkey) .rr.tw .tr i{background:var(--b-net);outline:2px solid var(--gold);outline-offset:2px}.card:has(.rkey) .rr.tw .tr i.add{background:var(--b-add)}.card:has(.rkey) .rr.tw .tr i.oth{background:var(--b-oth)}.rr .tr .thr{position:absolute;top:-7px;bottom:-7px;width:0;border-left:1.5px dashed var(--goldtx)}
+.rr .v b{font-size:17px}.rr .v small{display:block;text-wrap:balance;font-size:13.5px;color:var(--ink3);line-height:1.4}
+.sr{display:grid;grid-template-columns:210px minmax(0,1fr) 70px;gap:18px;align-items:center;padding:8px 0}
+.sr .nm{font-size:16px;font-weight:700;line-height:1.5}.sr .nm small{display:block;font-weight:400;font-size:14px;color:var(--ink3)}
+.sr .bar{display:flex;gap:2px;height:24px}.sr .bar i{display:flex;align-items:center;padding-left:8px;font-size:14px;font-weight:700;color:#fff;white-space:nowrap;min-width:0}
+.sr .bar i:last-child{border-radius:0 4px 4px 0}.bar .mfn{background:var(--s-mfn)}.bar .old{background:var(--s-old)}.sr .bar .old{color:var(--onfed,#fff)}.sr .bar .new{color:var(--onnew,#fff)}.bar .new{background:var(--s-new)}.sr .bar .sv-low{background:var(--rule);color:var(--ink)}.sr .bar i{overflow:hidden}
+.sr .tot{font-size:21px;font-weight:700;white-space:nowrap}
+.pr{display:grid;grid-template-columns:200px minmax(0,1fr);gap:22px;align-items:center;padding:12px 0}
+.pr .pn{font-size:18px;font-weight:700;line-height:1.5}.pr .pn.in{padding-left:18px}.pr .pn small{display:block;font-weight:400;font-size:14px;color:var(--ink3)}
+.pr .br{display:grid;grid-template-columns:70px minmax(0,1fr) 62px;gap:12px;align-items:center;padding:3px 0;font-size:14.5px}
+.pr .br .lb{font-size:14px;color:var(--ink3);text-align:right;fill:none}.pr .br .tr{height:18px}.pr .br .tr i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--ctx)}.pr .br .tr i.c-now{background:var(--s-old)}.pr .br .tr i.c-prop{background:var(--s-new)}.pr .br .tr i.c-alt{background:var(--bad)}.pr .br .tr i.c-zero{background:var(--fed);min-width:4px}.pr .br .val{font-weight:700}
+.ms .bars{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:20px;height:180px;align-items:end;border-bottom:1px solid var(--ink3)}
+.ms .bars>div{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.ms .bars b{font-size:19px}.ms .bars i{display:block;width:56px;background:var(--gold);border-radius:4px 4px 0 0}
+.ms .lab{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:20px;text-align:center;font-size:14.5px;margin-top:10px;line-height:1.5}.ms .lab small{display:block;color:var(--ink3);font-size:13.5px}
+.ms .ruler{display:flex;margin-top:14px;font-size:14px;color:var(--ink2)}.ms .ruler span{border-top:2px solid var(--rule);padding:6px 8px 0;text-align:center;text-wrap:balance}.ms .ruler .s{display:flex;justify-content:center;min-width:0;padding-left:0;padding-right:0;white-space:nowrap}.ms .ruler .wait{border-color:var(--gold);color:var(--goldtx);font-weight:700}
+
+.band .ticks .low{top:17px}.band .ticks:has(.low){height:44px}.ms .ruler .none-listed{border-color:var(--ctx);color:var(--ink3)}
+.units{display:grid;gap:20px}
+.urow{display:grid;grid-template-columns:190px minmax(0,1fr);gap:24px;align-items:start}
+.urow .nm{font-size:16px;font-weight:700;line-height:1.5}.urow .nm small{display:block;font-weight:400;font-size:14px;color:var(--ink3)}
+.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:3px;max-width:722px}
+.cells i{aspect-ratio:1;border-radius:2px;background:var(--fed)}.cells.plan i{background:var(--under)}.cells.real i{background:var(--ctx)}.cells.focus i{background:var(--gold)}
+.cells i.half{background:linear-gradient(90deg,var(--fed) 50%,var(--rule2) 50%)}.cells.plan i.half{background:linear-gradient(90deg,var(--under) 50%,var(--rule2) 50%)}.cells.real i.half{background:linear-gradient(90deg,var(--ctx) 50%,var(--rule2) 50%)}.cells.focus i.half{background:linear-gradient(90deg,var(--gold) 50%,var(--rule2) 50%)}
+
+/* 一步一步的流程、三欄說明、三個小數字、補充說明 */
+.chain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:40px}
+.chain li{position:relative;border-top:2px solid var(--fed);padding-top:16px;font-size:16px;line-height:1.75;color:var(--ink2)}
+.chain li::after{content:"";position:absolute;right:-25px;top:-6px;width:9px;height:9px;border-top:2px solid var(--fed);border-right:2px solid var(--fed);transform:rotate(45deg)}
+.chain li:last-child::after,.chain li:nth-child(3n)::after{display:none}
+.chain:has(>li:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr));gap:30px}.chain:has(>li:nth-child(4):last-child) li:nth-child(3)::after{display:block}.chain:has(>li:nth-child(4):last-child) li::after{right:-20px}
+.chain .step{display:flex;flex-direction:row-reverse;justify-content:flex-end;align-items:baseline;gap:10px;font-size:14.5px;color:var(--ink3)}
+.chain .num{font:900 28px/1 var(--serif);color:var(--fed)}
+.chain li b{display:block;font-size:18px;line-height:1.55;color:var(--ink);margin:8px 0 4px}
+.chain li.now-step{border-color:var(--gold)}.chain li.now-step .num,.chain li.now-step .step{color:var(--goldtx);font-weight:700}
+.srcs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13.5px;line-height:1.6;color:var(--ink3);margin-top:10px}.srcs sup{top:0;line-height:1}
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:48px}
+.fc{border-top:3px solid var(--c,var(--fed));padding-top:16px}.f-now{--c:var(--fed)}.g-mid{--c:var(--gold)}.g-out,.gout{--c:var(--ctx)}
+.fc h3{font-size:19px;line-height:1.6}.fc p{font-size:16px;line-height:1.8;color:var(--ink2);margin-top:10px}.fc p b{color:var(--ink)}
+.fc .eq{margin-top:16px;border-top:1px solid var(--rule);padding-top:10px;font-size:15px;font-weight:700}
+.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:32px}
+.cnt>div{border-top:1px solid var(--rule);padding-top:14px}.cnt>div>b{display:block;font-size:36px;line-height:1.2;letter-spacing:-.01em}.cnt>div>span{display:block;font-size:15px;line-height:1.7;color:var(--ink2);margin-top:6px}
+.assume{margin-top:32px;border-left:3px solid var(--gold);padding-left:22px;font-size:16px;line-height:1.85;color:var(--ink2)}.assume b{color:var(--ink)}
+.xlst,.pts{margin-top:20px;display:grid;gap:12px}.xlst li,.pts li{position:relative;padding-left:22px;font-size:16.5px;line-height:1.85;color:var(--ink2)}.xlst li::before,.pts li::before{content:"";position:absolute;left:2px;top:.82em;width:7px;height:7px;border-radius:50%;background:var(--fed)}.xlst b,.pts b{color:var(--ink)}
+.para,.txt{margin-top:24px}.tsub{display:block;font-size:14px;color:var(--ink3);line-height:1.6}
+.scroll-hint{display:none}
+.ptbl th.num,.ptbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.ptbl td:first-child{color:var(--ink);font-weight:700}
+.ptbl .code,.ptbl .subv{display:block;font-size:14px;color:var(--ink3);font-weight:400}.ptbl .hi{color:var(--goldtx)}.ptbl .grp td{font-weight:700;color:var(--ink);padding-top:26px}
+
+/* ---------- 窄螢幕 ---------- */
+@media (max-width:1180px){
+  .g{grid-template-columns:[rail text] minmax(0,1fr) [side end]}
+  .g>.w,.g>.full,.g>.lab{grid-column:text}
+  .g>p,.g>.take,.g>h2,.g>h3,.g>.oqs,.g>.gloss-pop{max-width:720px}
+  .rail{display:none}
+  .g>.fn{grid-column:text}.src .fn ol{columns:2}
+  .hero-in{grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:36px}
+  .concl .w{margin-top:20px}
 }
-@media (max-width:640px){
-  .ladder{grid-template-columns:minmax(0,1fr);row-gap:14px}
-  .ladder li.now{margin-top:6px}
-  .rr{grid-template-columns:64px minmax(0,1fr) 96px;gap:8px}
-  .rr .nm{font-size:13.5px}
-  .rr .v{font-size:13px}
-  .sr{grid-template-columns:minmax(0,1fr) 52px;row-gap:4px}
-  .sr .nm{grid-column:1 / -1}
-  .pr{grid-template-columns:minmax(0,1fr);gap:6px}
-  .pr .br{grid-template-columns:50px minmax(0,1fr) 46px;gap:6px}
-  .tl::before{left:7px}
-  .tl li{grid-template-columns:minmax(0,1fr);gap:2px;padding:6px 0 6px 28px}
-  .tl li::before{left:2px}
-  .tl li.big::before{left:0}
-  .tl .d{text-align:left}
-  .vr{grid-template-columns:minmax(0,1fr)}
-  .nr{grid-template-columns:minmax(0,1fr);gap:2px}
+@media (min-width:721px){.ctbl td.ponly{display:none}}
+@media (max-width:940px){
+  .hero-in{grid-template-columns:minmax(0,1fr);padding:28px 24px 44px}
+  .hero-v{max-width:600px}
+  .g3,.f3,.chain,.chain:has(>li:nth-child(4):last-child){grid-template-columns:1fr;gap:44px}
+  .chain li:nth-child(3n):not(:last-child)::after{display:block}.src .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .chain li::after,.chain:has(>li:nth-child(4):last-child) li::after{right:auto;left:8px;top:auto;bottom:-29px;transform:rotate(135deg)}
+  .cnt{gap:24px}
+  .cl,.gloss-pop dl,.miss ul,.related ol{grid-template-columns:1fr}
+  .src .fn ol{columns:1}
+  .g>.fn{grid-column:text}
 }
-/* ===== 共用追加樣式（301 那篇沒有、之後每篇都用）。init_template.py 會把這個檔併進 template\head.html ===== */
-
-/* 長引文自己一行 */
-.qline{display:block;margin-top:6px;font-family:Consolas,"Cascadia Mono",monospace;font-size:12.5px;line-height:1.6;color:var(--muted);quotes:"\201c" "\201d"}
-
-/* --- v2 結構：首屏四問、跳轉按鈕、收合的來源等級／名詞速查／原文 --- */
-.four{margin-top:14px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
-.four h2{font-size:17px}
-.four dl{margin:8px 0 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 12px}
-.four dt{font-size:13.5px;font-weight:800;color:var(--acc);padding-top:1px}
-.four dd{margin:0;font-size:15.5px;line-height:1.65}
-.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.jump a{flex:1 1 220px;display:block;text-decoration:none;font-size:14.5px;font-weight:700;color:var(--acc);background:var(--acc-bg);border:1px solid var(--acc);border-radius:10px;padding:9px 12px}
-.legend-pop,.gloss-pop{margin-top:12px;font-size:13.5px}
-.legend-pop summary,.gloss-pop summary{cursor:pointer;color:var(--acc);font-weight:700}
-.legend-pop>div,.legend-pop>ul,.gloss-pop>dl{margin:8px 0 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
-.legend-pop>div,.legend-pop>ul{display:grid;gap:6px;list-style:none}
-.gloss-pop dl{display:grid;gap:6px}
-.gloss-pop dt{font-weight:700}
-.gloss-pop dd{margin:0 0 4px;color:var(--muted)}
-.oq{margin:6px 0 2px;font-size:13px}
-.oq summary{cursor:pointer;color:var(--muted);font-weight:600}
-.oq q{display:block;margin-top:6px;padding:8px 12px;background:var(--soft);border-left:3px solid var(--acc);border-radius:6px;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.6;color:var(--ink);quotes:"\201c" "\201d"}
-
-/* --- v3 圖像元件（2026-12-01）。顏色語意固定：綠＝准或已確認、黃＝附條件或延後、紅＝駁回或沒准、灰＝不在權限或媒體說法、藍＝中性數字 --- */
-
-/* 1 首屏：三個大數字＋進度條 */
-.hero3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
-.hero3 div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow)}
-.hero3 b{display:block;font-size:clamp(19px,5.6vw,28px);line-height:1.2}
-.hero3 span{display:block;font-size:12.5px;color:var(--muted);line-height:1.45}
-.hero3 .ok b{color:var(--ok)} .hero3 .mid b{color:var(--mid)} .hero3 .bad b{color:var(--bad)} .hero3 .num b{color:var(--acc)}
-.steps{display:flex;gap:4px;margin:10px 0 0;padding:0;list-style:none}
-.steps li{flex:1 1 0;min-width:0;font-size:11.5px;line-height:1.35;text-align:center;padding:6px 3px;border-radius:8px;background:var(--soft);color:var(--muted)}
-.steps li b{display:block;font-size:12.5px}
-.steps li.done{background:var(--ok-bg);color:var(--ok)}
-.steps li.now{background:var(--tw);color:var(--card)}
-
-/* 2 範圍帶：把一段範圍（高度、金額、稅率區間）照比例切成幾段 */
-.band{margin-top:14px;padding:16px 16px 14px}
-.band .rowlab{font-size:13px;font-weight:700;margin:10px 0 4px}
-.band .rowlab:first-child{margin-top:0}
-.band .track{position:relative;display:flex;height:30px;border-radius:7px;overflow:hidden;background:var(--soft)}
-.band .seg{height:100%}
-.seg.ok{background:var(--ok)} .seg.mid{background:var(--mid)} .seg.bad{background:var(--bad)} .seg.ask{background:var(--b-add)} .seg.num{background:var(--b-net)}
-.seg.no{background:repeating-linear-gradient(45deg,var(--b-oth) 0 6px,transparent 6px 12px)}
-.band .ticks{position:relative;height:34px;font-size:11.5px;color:var(--muted)}
-.band .ticks span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
-.band .ticks span.low{top:17px}
-.band .ticks span:first-child{transform:none}
-.band .ticks span:last-child{transform:translateX(-100%)}
-.keyl{display:grid;gap:5px;margin-top:10px;font-size:13.5px}
-.keyl span{display:flex;gap:8px;align-items:baseline}
-.keyl i{flex:0 0 14px;height:12px;border-radius:3px;display:inline-block;transform:translateY(1px)}
-
-/* 3 單位圖：一格代表固定數量，量級差很多時用（橫條會細到看不見） */
-.units{margin-top:14px;padding:14px 16px;display:grid;gap:12px}
-.urow{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:start}
-.urow .nm{font-size:13.5px;font-weight:700;line-height:1.4}
-.urow .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
-.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:2px;max-width:560px}
-.cells i{aspect-ratio:1;border-radius:2px;background:var(--b-net)}
-.cells.plan i{background:var(--b-add)}
-.cells.real i{background:var(--b-oth)}
-.cells i.half{background:linear-gradient(90deg,var(--b-net) 50%,var(--soft) 50%)}
-.cells.plan i.half{background:linear-gradient(90deg,var(--b-add) 50%,var(--soft) 50%)}
-.cells.real i.half{background:linear-gradient(90deg,var(--b-oth) 50%,var(--soft) 50%)}
-
-/* 4 階梯圖＋時間尺：幾個期限各要做到多少、彼此隔多久 */
-.ms{margin-top:14px;padding:16px}
-.ms .bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;align-items:end;height:150px;border-bottom:2px solid var(--line)}
-.ms .bars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
-.ms .bars b{font-size:14px;margin-bottom:3px}
-.ms .bars i{display:block;background:var(--b-net);border-radius:6px 6px 0 0;min-height:4px}
-.ms .lab{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;text-align:center;font-size:12.5px;margin-top:6px}
-.ms .lab small{display:block;color:var(--muted);font-size:11.5px}
-.ruler{display:flex;margin-top:14px;font-size:11.5px;color:var(--muted);text-align:center}
-.ruler span{border-top:4px solid var(--b-add);padding-top:4px;min-width:0}
-.ruler span.wait{border-top-color:var(--mid)}
-
-/* 5 裁決列：一列一個爭點，中間的色塊是結果 */
-.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;white-space:nowrap}
-.chip.ok{background:var(--ok-bg);color:var(--ok)} .chip.mid{background:var(--mid-bg);color:var(--mid)}
-.chip.bad{background:var(--bad-bg);color:var(--bad)} .chip.out{background:var(--soft);color:var(--muted)}
-.rul{display:grid;gap:8px;margin-top:14px}
-.rul .r{display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(0,1.6fr);gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
-.rul .r .chip{justify-self:start}
-.rul .issue{font-size:14.5px;font-weight:700;line-height:1.4}
-.rul .issue small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
-.rul .why{font-size:13.5px;line-height:1.5;color:var(--muted)}
-
-/* 6 來源強度條：這篇有多少靠官方原文 */
-.srcbar{margin-top:14px;padding:14px 16px}
-.srcbar .track{display:flex;height:26px;border-radius:7px;overflow:hidden}
-.srcbar .track i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:var(--card);min-width:0;white-space:nowrap;overflow:hidden}
-.srcbar .track i.a{background:var(--ok)} .srcbar .track i.b{background:var(--acc)} .srcbar .track i.u{background:var(--tw)} .srcbar .track i.c{background:var(--mid)}
-
-@media (max-width:640px){
-  .four dl{grid-template-columns:minmax(0,1fr);gap:2px}
-  .four dd{margin-bottom:8px}
-  .hero3{grid-template-columns:minmax(0,1fr)}
-  .hero3 div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center}
-  .hero3 b{font-size:20px;line-height:1.25}
-  .steps li{font-size:10.5px}
-  .steps li b{font-size:11.5px}
-  .urow{grid-template-columns:minmax(0,1fr);gap:4px}
-  .rul .r{grid-template-columns:minmax(0,1fr);gap:4px}
+@media (max-width:720px){
+  body{font-size:17px;line-height:1.88}
+  .g,.hero-in,.site,.prog{padding-left:20px;padding-right:20px}
+  .site{gap:20px;overflow:hidden;padding-top:16px;padding-bottom:12px}
+  .site nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:18px}
+  .site nav::after{content:"";flex:0 0 12px}
+  .hero-in{padding-top:20px}
+  .h1a{font-size:38px}.h1a.xlong{font-size:30px}.h1b{font-size:19px;margin-top:18px}
+  .kn{margin-top:-8px;padding-bottom:34px}
+  .asof{margin-top:20px}
+  .map-w{display:none}.map-n{display:block}
+  .mlg{grid-template-columns:repeat(4,auto);gap:8px}.mlg li{grid-template-columns:11px auto;column-gap:6px}.mlg i{width:11px;height:11px}.mlg b{font-size:16px}.mlg span{font-size:12.5px;white-space:nowrap}
+  .prog{grid-auto-flow:row;grid-auto-columns:auto;padding-top:20px;padding-bottom:22px}
+  .prog li{padding:0 0 16px 30px;display:flex;gap:12px;align-items:baseline}
+  .prog li b{font-size:16px;min-width:5.2em}
+  .prog li::before{top:7px}.prog li.now::before{left:-4px;top:4px}
+  .prog li::after,.prog li.next::after{left:5px;right:auto;top:18px;bottom:-7px;width:1px;height:auto}
+  .prog li.now::after{left:5px;top:24px;border-top:0;border-left:1px dashed var(--heromut);height:auto}
+  .prog li:last-child{padding-bottom:0}
+  .keys{grid-template-columns:1fr;padding:36px 0 34px}
+  .keys>div{padding:20px 0;border-left:0;border-top:1px solid var(--rule)}
+  .keys>div:first-child{border-top:0;padding-top:0}
+  .keys b{font-size:40px}.keys>div>span{margin-top:8px;font-size:15.5px}
+  .qa{grid-template-columns:1fr;gap:24px}
+  .know>div{grid-template-columns:1fr;gap:2px;padding:16px 0}
+  section{padding:72px 0 76px}
+  h2.sec .c{font-size:26px}
+  .take{font-size:18px;margin-top:20px}
+  .fig{margin-top:60px}.ft{font-size:21px}.fs{font-size:15px}
+  .plot-w{display:none}.plot-n{display:block}
+  h3.subh{font-size:21px;margin-top:60px}
+  .ctbl,.ctbl tbody,.ctbl tr,.ctbl td{display:block;width:auto}
+  .ctbl thead{display:none}
+  .ctbl tr{padding:16px 0;border-bottom:1px solid var(--rule)}
+  .ctbl td,.ctbl td:first-child{border:0;padding:0;width:auto}
+  .ctbl td:first-child{font-size:17.5px;margin-bottom:8px}
+  .ctbl td[data-l]{display:grid;grid-template-columns:102px minmax(0,1fr);gap:10px;padding:5px 0}
+  .ctbl td.ponly{color:var(--ink3)}
+  .ctbl td[data-l]::before{content:attr(data-l);color:var(--ink3);font-size:14px;line-height:1.5;padding-top:.3em;white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere}
+  .vr{grid-template-columns:1fr;gap:12px;padding:22px 0}.vr .h{font-size:20px}
+  .rul .r{grid-template-columns:minmax(0,1fr) auto;gap:4px 14px}.rul .why{grid-column:1/-1}
+  .nr{grid-template-columns:1fr;gap:6px}.nr .d{font-size:20px}
+  ol.tl::before{left:5px}ol.tl li{grid-template-columns:1fr;gap:0;padding:12px 0 12px 30px}
+  ol.tl li.big{padding:16px 0 18px 30px}
+  ol.tl li::before{left:0;top:21px}ol.tl li.big::before{left:-4px;top:24px}
+  ol.tl li.big .e{font-size:20px}
+  ol.tl .d small{display:inline;margin-left:8px}
+  .oq q{padding-right:8px;font-size:16px}
+  .src .dots,.src .srcn{display:none}.src .stat span{font-size:14px}
+  .urow{grid-template-columns:1fr;gap:8px}.cnt{grid-template-columns:1fr}.tbl-wrap:has(.ptbl){overflow-x:auto}.ptbl{min-width:620px}.ptbl.fit{min-width:0;font-size:15px}.ptbl.fit th{white-space:normal;font-size:13.5px}.ptbl.fit th,.ptbl.fit td{padding-right:12px}.scroll-hint{display:block;font-size:14px;color:var(--ink3);margin-top:20px}
+  .rr{grid-template-columns:88px minmax(0,1fr) 104px;gap:10px}.rr .nm{font-size:14.5px}.rr .v b{font-size:15px}
+  .sr{grid-template-columns:minmax(0,1fr) auto;row-gap:6px;padding:10px 0}.sr .tot{grid-area:1/2;align-self:end;font-size:19px}.sr .bar{grid-area:2/1/3/-1;height:26px}.sr .bar i{padding-left:6px;font-size:13px}
+  .pr{grid-template-columns:1fr;gap:4px}
+  .ms .lab{font-size:12px;gap:4px;letter-spacing:-.01em}.ms .lab small{font-size:12px}.ms .lab:has(>:nth-child(6)){gap:2px;font-size:11.5px;letter-spacing:-.03em}.ms .bars{gap:4px}.ms .ruler{font-size:13px}.ms .ruler span{padding-left:3px;padding-right:3px}.ms .bars b{font-size:15px}.ms .bars i{width:38px}
 }
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#tip{transition:none}}
+@media print{.rail,#tip,.site nav{display:none}}
 
-/* 相關議題（2026-12-06）：文末延伸問題，像 Perplexity；related.md 由 assemble_page.py 放進第 6 節最後 */
-.related{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 4px;box-shadow:var(--shadow)}
-.related h3{font-size:15.5px;margin:0}
-.related h3 small{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:2px}
-.related ol{list-style:none;margin:8px 0 0;padding:0}
-.related li{position:relative;border-top:1px solid var(--line);padding:9px 56px 9px 0}
-.related li::after{content:"\5F85\89E3\6790";position:absolute;right:0;top:11px;font-size:11.5px;line-height:1.4;padding:1px 6px;border-radius:8px;background:var(--soft);color:var(--muted)}
-.related li.done::after{content:"\2192";background:none;font-size:16px;top:8px;font-weight:700;color:var(--tw)}
-.related .rq{display:block;font-weight:600;line-height:1.5}
-.related .rw{display:block;font-size:13px;line-height:1.5;color:var(--muted);margin-top:2px}
-.related li.done a{display:block;color:inherit;text-decoration:none}
-.related li.done .rq{color:var(--tw)}
-/* 本篇追加 */
-/* 僅補待確認狀態；圖表沿用共用元件。 */
-.gold-pending { --c: var(--mid); }
-.backlink{margin:0 0 8px;font-size:14px}.backlink a{color:var(--acc);text-decoration:none}.backlink a:hover{text-decoration:underline}
-</style>
+/* D 級來源（匿名、社群）：虛線圈 */
+.lvD{background:none;box-shadow:none;border:1.5px dashed currentColor;color:var(--ink2)}.src .lvD{color:var(--heroink)}
+.sdD{fill:none;stroke:var(--heromut);stroke-width:1.5;stroke-dasharray:3 3}.sdtD{fill:var(--heroink)!important}.srck .kD{border:1.5px dashed var(--heromut);box-sizing:border-box}
+
+/* 對比補正（2026-12-20）：深色版主色偏亮，上面的字用深色 */
+:root[data-mode="dark"] .lvA{color:var(--paper)}:root[data-mode="dark"] .src .lvA{color:var(--hero)}
+:root[data-mode="dark"] .sr .bar i,:root[data-mode="dark"] .sr .bar .old,:root[data-mode="dark"] .sr .bar .new{color:var(--paper)}:root[data-mode="dark"] .sr .bar .sv-low{color:var(--ink)}
+
+/* 這篇自帶的圖表樣式 */
+
+/* 12/19 以前文章的圖表補充 */
+:root{--mid-bg:color-mix(in srgb,var(--gold) 15%,var(--paper));--tw-bg:var(--mid-bg)}:root[data-mode="dark"]{--mid-bg:color-mix(in srgb,var(--gold) 26%,var(--paper));--bad-bg:color-mix(in srgb,var(--bad) 26%,var(--paper))}
+.ms .bars i{background:var(--b-net)}.ms .bars i.wait{background:var(--mid)}
+.seg.no{background:repeating-linear-gradient(45deg,var(--b-oth) 0 6px,transparent 6px 12px)}.seg.no[class*=" "]{box-shadow:inset 0 0 0 1px var(--b-oth)}.seg.oth,.seg.real{background:var(--b-oth)}.keyl i.hatch{background:repeating-linear-gradient(45deg,var(--b-oth) 0 3px,transparent 3px 6px)!important;box-shadow:inset 0 0 0 1px var(--b-oth)}
+.ptbl .hi,.ctbl .hi{color:var(--goldtx)}.ptbl .ok,.ctbl .ok{color:var(--acc)}.ptbl .bad,.ctbl .bad{color:var(--bad)}.ptbl tr.flip small{margin-left:.6em}
+.rr .nm small{display:block;font-weight:400;font-size:13.5px;color:var(--ink3)}
+.pchart .br .tr i.out{background:var(--bad)}.pr.now .pn{color:var(--goldtx)}
+ol.tl li.big.us::before{background:var(--fed);border-color:var(--fed)}ol.tl .d{word-break:keep-all;overflow-wrap:normal}
+ol.ladder,section ol.steps{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--rule)}ol.ladder li,section ol.steps li{position:relative;padding:11px 0 11px 26px;border-bottom:1px solid var(--rule);line-height:1.6;color:var(--ink2)}ol.ladder li b,section ol.steps li b{display:inline-block;min-width:9.5em;margin-right:14px;color:var(--ink)}ol.ladder li::before,section ol.steps li::before{content:"";position:absolute;left:2px;top:18px;width:11px;height:11px;border-radius:50%;box-sizing:border-box;border:1.5px solid var(--ink3)}ol.ladder li.done::before,section ol.steps li.done::before{background:var(--fed);border-color:var(--fed)}ol.ladder li.now::before,section ol.steps li.now::before{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 4px var(--mid-bg)}ol.ladder li.now b,section ol.steps li.now b{color:var(--goldtx)}
+.ruler{display:flex;margin-top:14px;font-size:14px;color:var(--ink2)}.ruler>span{border-top:2px solid var(--b-add);padding:6px 8px 0;text-align:center;min-width:0;text-wrap:balance}.ruler>span.wait{border-top-color:var(--gold)}.ms .ruler>span:not(.wait){border-top-color:var(--rule)}
+.bg-cards,.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 48px;margin-top:18px}.gloss{font-size:16px;line-height:1.8;color:var(--ink2)}.gloss>div,.bgc{border-top:1px solid var(--rule);padding-top:14px}.gloss>div>b:first-child{display:block;color:var(--ink)}.bgc h3{font-size:19px;line-height:1.6}.bgc p,.bgc li{font-size:16px;line-height:1.8;color:var(--ink2);margin-top:8px}.bgc ul,.myth ul{padding-left:1.2em;margin:0}
+.myth{margin-top:26px;background:var(--mid-bg);padding:18px 22px;font-size:16px;line-height:1.8}.myth h3{font-size:18px;color:var(--goldtx)}.myth li{margin-top:8px}
+.aside-fig sup a{color:var(--ink2)}.cc .top.row{float:none;flex-wrap:wrap;margin:0 0 8px}.card.cc .top{float:none;flex-wrap:wrap;align-items:center;margin:0 0 8px;font-size:18px;line-height:1.5}
+.rkey i.net{background:var(--b-net)}.rkey i.add{background:var(--b-add)}.rkey i.oth{background:var(--b-oth)}
+.nr .d small{display:block;font-family:var(--sans);font-weight:400;font-size:14.5px;line-height:1.6;color:var(--ink3)}
+.ctbl caption,.ptbl caption{text-align:left;font-weight:700;font-size:17px;line-height:1.6;padding:0 0 12px;color:var(--ink)}.ctbl caption.note,.ptbl caption.note{font-weight:400;font-size:15px;color:var(--ink2)}
+.ctbl td:first-child{min-width:7.6em}.ctbl td:first-child div>small{display:block}.g:empty{height:64px}.g>.g2{grid-column:text/end;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 40px;margin-top:80px}.g>.bg-cards,.g>.gloss,.g>.myth{grid-column:text/end}.g>.bg-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.chip{margin-right:.5em}.rul .r .chip{margin-right:0}.seg.ok,i[style*="var(--ok)"]{box-shadow:inset 0 0 0 1.5px var(--fed)}
+.f-prop{--c:var(--gold)}.f-alt{--c:var(--bad)}.qline{display:block;margin-top:8px;font-size:15px;line-height:1.7;color:var(--ink3)}section .kicker{font-size:14px;font-weight:700;color:var(--ink3);margin:0}
+.pr .br .tr i.c-zero{background:var(--ok)!important;min-width:4px}
+@media(max-width:820px){.ctbl caption{display:block;width:auto;padding:14px 0 4px}.ctbl td:first-child small{display:block}.ctbl td:first-child{min-width:0}.g>.g2,.g>.bg-cards{grid-template-columns:1fr}.g>.g2,.g>.bg-cards,.g>.gloss,.g>.myth{grid-column:text}ol.ladder li b,section ol.steps li b{display:block;margin-right:0}.ptbl:not(.fit) td:last-child:not(.num){min-width:15em}.bg-cards,.gloss{grid-template-columns:1fr}.ruler{font-size:13px}.ruler>span{padding-left:3px;padding-right:3px}.ruler>span:not(.s){min-width:3.6em}.ptbl td:first-child{min-width:7em}}
+.tone-mid>.h,.tone-bad>.h{padding:10px 14px}
+.fnote p{overflow-wrap:anywhere}.note .hi{color:var(--goldtx)}.note .ok{color:var(--acc)}.note .bad{color:var(--bad)}
+.fig>.plot2:first-child>.rul{border-top:0;margin-top:0;padding-top:0}.fig>.plot2:first-child>:first-child>h4:first-child,.fig>.plot2:first-child>:first-child>:first-child>h4:first-child{margin-top:0}
+.gold-pending{--c: var(--mid);}
+</style><style>:root{--hero:#1d3799;--hero2:#2745b0;--heroink:#f3f6ff;--heromut:#c0ccf7;--heroline:#4561c6;--bright:#ffd84d;--acc:#2a50c8;--fed:#2a50c8;--fedsoft:#dce4fb;--gold:#bb8500;--goldtx:#7f5b00;--over:#2a50c8;--under:#9fb3ee;--t5:#9fb3ee;--t10:#2a50c8;--t15:#bb8500;--tintA:#f3f6fe;--tintB:#fcf7e4;--onnew:#0a0f0d}</style>
 </head>
-<body>
-<div class="wrap">
-
-<header>
-  <p class="backlink"><a href="../../category.html?cat=news-analysis">← 新聞解析</a></p>
-  <p class="kicker">新聞解析｜資料截至 2026-12-12 10:27（台灣時間）</p>
-  <h1>金價回落下的官方買盤：中國增持、德州改持金條，新增需求要分開看</h1>
-  <div class="hero3" role="img" aria-label="美元金價2026年初至11月30日報酬負16.4%，近35%是從1月高點回落；中國11月底持金7,894萬金衡盎司；德州已交割334根金條">
-    <div class="num"><b>-16.4%</b><span>WGC美元基準，年初至11/30<br>近35%是從1月高點回落<sup><a href="#fn1">1</a></sup></span></div>
-    <div class="num"><b>7,894萬盎司</b><span>中國2026年11月底黃金量<br>單位為金衡盎司<sup><a href="#fn2">2</a></sup></span></div>
-    <div class="num"><b>334根</b><span>德州已交割金條<br>12/11當地日期公告<sup><a href="#fn3">3</a></sup></span></div>
-  </div>
-  <ol class="steps" role="img" aria-label="德州程序：2015設庫，2018開業，原有黃金ETF曝險但起始日期未列，2026年12月11日公告已交割為現在，後續部位揭露日期未定">
-    <li class="done"><b>設庫</b>2015</li>
-    <li class="done"><b>開業</b>2018</li>
-    <li class="done"><b>既有ETF</b>日期未列</li>
-    <li class="now"><b>已交割</b>2026-12-11</li>
-    <li><b>部位揭露</b>日期未定</li>
-  </ol>
-  <p class="note">進度條只列德州；12/11為德州當地日期，官方未列時分。原有ETF與後續揭露均無確定日期，格寬不代表時間長短。<sup><a href="#fn3">3</a><a href="#fn4">4</a></sup></p>
-  <div class="four">
-    <h2>先看結論</h2>
-    <dl>
-      <dt>之前已經知道的</dt><dd>中國2024年5～10月曾連6個月存量不增；德州基金在這次交割前已有黃金ETF曝險。<span class="rj">研究者推算</span><sup><a href="#fn5">5</a><a href="#fn4">4</a></sup></dd>
-      <dt>這次新增的</dt><dd>中國11月底7,894萬金衡盎司，月增64萬，逐月核算連增25個月；德州已交割334根金條，但附件明言未改投資組合策略。<span class="rj">研究者推算</span><sup><a href="#fn2">2</a><a href="#fn5">5</a><a href="#fn6">6</a><a href="#fn3">3</a><a href="#fn4">4</a></sup></dd>
-      <dt>還沒定的</dt><dd>德州ETF與實物合計增加多少仍不明；上海12/11擴圍方向僅有媒體轉述，新名單、金額、生效日未取得。<sup><a href="#fn4">4</a><a href="#fn9">9</a></sup></dd>
-      <dt>下一個驗證點</dt><dd>2027-01-05世界銀行更新月價；中國下一期存量與德州整體曝險的公布日未確認，分別用月差與合計部位驗證。<sup><a href="#fn21">21</a><a href="#fn2">2</a><a href="#fn4">4</a></sup></dd>
-    </dl>
-  </div>
-  <nav class="jump"><a href="#s1">看德州改了什麼 ↓</a><a href="#s3">看金價與中國月增量 ↓</a><a href="#s6">看下一個驗證點 ↓</a></nav>
-  <nav class="toc"><a href="#s1">原文寫了什麼</a><a href="#s2">標題落差</a><a href="#s3">規模與時間線</a><a href="#s4">各方說法</a><a href="#s5">台灣官方數字</a><a href="#s6">接下來看什麼</a></nav>
-  <details class="legend-pop"><summary>ⓘ 來源等級說明</summary><ul>
-    <li><span class="lv lvA">A</span>當事機關或原發布者原文；其中的估計仍是估計。</li>
-    <li><span class="lv lvB">B</span>兩個以上獨立來源一致；本文未使用此級註腳。</li>
-    <li><span class="lv lvC">C</span>單一媒體轉述，未取得原文的項目維持此級。</li>
-    <li><span class="lv lvU">單方說法</span>當事人的理由或主張；有官方原稿也不等於已獲證實。</li>
-    <li><span class="rj">研究者推算</span>依原始數字作月差、換算或圖形比例，不是官方另行公布的交易明細。</li>
-  </ul></details>
-</header>
-
-<section id="s1">
-  <h2 class="sec">原文寫了什麼：中國有存量、德州有交割，上海仍是方向</h2>
-  <p class="take">這則消息最有增量的地方，是德州從既有黃金ETF曝險改為直接持有金條。中國公布的是月末儲備量；上海擴圍尚缺可核對的新增資金，三者不能合併成一波已到位的買盤。<sup><a href="#fn2">2</a><a href="#fn3">3</a><a href="#fn4">4</a><a href="#fn9">9</a></sup></p>
-  <div class="g3">
-    <div class="card gc g232"><h3>中國：公開存量增加</h3><p class="sub">11月底數量已公布</p><ul>
-      <li>國家外匯管理局（SAFE）列黃金7,894萬金衡盎司，10月底為7,830萬。這是期末持有量，並非交易流水。<sup><a href="#fn2">2</a></sup></li>
-      <li>連增25個月與每月增量見<a href="#s3">完整數表</a>；數表沒有說明每筆交易的動機、成交日或未來安排。<sup><a href="#fn2">2</a><a href="#fn5">5</a><a href="#fn6">6</a></sup></li>
-    </ul></div>
-    <div class="card gc gok"><h3>德州：州有金條已交割</h3><p class="sub">近5億美元，非精確5億</p><ul>
-      <li>12/11公告收到334根標準400盎司金條，純度至少99.5%；分5批運送，合計約133,000金衡盎司，存入州金庫。400盎司是規格，不能拿根數乘規格取代官方約數。<sup><a href="#fn3">3</a></sup></li>
-      <li>由德州財政託管信託公司（TTSTC）以經濟穩定基金（ESF，俗稱雨天基金）資產購買，配置不到ESF投資組合的2%，不是全州預算的占比。<sup><a href="#fn3">3</a></sup></li>
-      <li>附件說原本已透過ETF投資黃金，本次改執行方式、未改投資組合策略；未列ETF減量與交易轉換明細，無法確認多少是淨加碼。<sup><a href="#fn4">4</a></sup></li>
-    </ul></div>
-    <div class="card gc gold-pending"><h3>上海：擴圍待正式文件驗證</h3><p class="sub">官方原文本次未取得</p><ul>
-      <li>新浪12/11短訊轉述規劃提出保險資金試點擴圍、吸引中長期資金；新名單、金額及生效日未取得，不能寫成已買進。<span class="lv lvC">C</span><sup><a href="#fn9">9</a></sup></li>
-      <li>既有制度已於2025年允許10家保險公司試點；3/25上金所表示首批4家會員已入市。核准家數與參與家數，都不是投入金額。<sup><a href="#fn7">7</a><a href="#fn8">8</a></sup></li>
-      <li>舊制黃金投資帳面餘額不得超過公司上季末總資產1%，且不得辦理黃金實物出入庫。上限不代表實際用滿，這種投資也不同於德州收取金條。<sup><a href="#fn7">7</a></sup></li>
-    </ul></div>
-  </div>
-  <details class="oq"><summary>原文：TTSTC購金說明第1頁，Investment Rationale第2點</summary><q>TTSTC has maintained investment exposure to gold through an exchange-traded fund (ETF); this transaction represents a change in implementation rather than the introduction of a new asset class.</q><sup><a href="#fn4">4</a></sup></details>
-  <details class="oq"><summary>原文：TTSTC購金說明第1頁，Investment Summary第1點</summary><q>This is a prudent, measured investment, not a shift in portfolio strategy.</q><sup><a href="#fn4">4</a></sup></details>
-  <details class="oq"><summary>原文：金融監管總局試點通知第1頁，二（五）、二（九）</summary><q>试点保险公司投资黄金应当使用货币资金,不得办理黄金实物的出、入库业务。</q><q>(九)试点保险公司应当严格执行投资比例要求,投资黄金账面余额合计不超过本公司上季末总资产的1%。</q><sup><a href="#fn7">7</a></sup></details>
-  <details class="gloss-pop"><summary>名詞速查</summary><dl>
-    <dt>金衡盎司</dt><dd>本文黃金重量單位；1公噸等於約32,150.75金衡盎司。<sup><a href="#fn18">18</a></sup></dd>
-    <dt>月末存量</dt><dd>某月底持有多少；相鄰兩個月底相減才是本文的月增量。<sup><a href="#fn2">2</a></sup></dd>
-    <dt>月均價</dt><dd>月內每日報價的平均，不能當成某一天的最高價或月底價。<sup><a href="#fn15">15</a></sup></dd>
-    <dt>ESF</dt><dd>德州經濟穩定基金，也稱雨天基金；本文不到2%的分母是它的投資組合。<sup><a href="#fn3">3</a></sup></dd>
-    <dt>ETF曝險</dt><dd>藉由持有交易所交易基金參與黃金價格變動；與直接擁有金條的持有方式不同。<sup><a href="#fn4">4</a></sup></dd>
-  </dl></details>
-</section>
-
-<section id="s2">
-  <h2 class="sec">標題與原文差在哪：跌35%的起點，與首次買金的定義都不同</h2>
-  <p class="take">WGC的美元金價年初至今報酬為-16.4%，資料截至11/30；「近35%」是相對1月高點的回落。兩個起點不同，不能互換，也還不能把2026全年表現定案。<sup><a href="#fn1">1</a></sup></p>
-  <div class="vs">
-    <div class="vr"><div class="h">「黃金年內跌近35%」<small>鉅亨12/10標題節錄<sup><a href="#fn10">10</a></sup></small></div><div class="o"><b>年初至11/30跌16.4%；高點回落近35%。</b>WGC表2採美元LBMA下午基準價；「十多年最差」比較截至11月底，註腳列前一個較差年度為2013年、當年跌27%。當年的完整年度跌幅與今年截至11月底的數字，期間仍不同。<sup><a href="#fn1">1</a></sup></div></div>
-    <div class="vr"><div class="h">「德州砸近5億美元掃進334根金條」<small>鉅亨12/11標題節錄<sup><a href="#fn11">11</a></sup></small></div><div class="o"><b>近代首次以州名義持有實體金條，不等於基金首次投資黃金。</b>新聞稿說首次有州有黃金進入州金庫；附件同時揭露既有ETF曝險。先前替私人、企業與機構保管黃金，也不等於州政府自己持有。<sup><a href="#fn3">3</a><a href="#fn4">4</a></sup></div></div>
-    <div class="vr"><div class="h">「儲備躍居全球第三」<small>鉅亨12/9標題節錄<sup><a href="#fn12">12</a></sup></small></div><div class="o"><b>排名仍是有條件的跨月比較。</b>南華早報用「可能」描述中國11月超過義、法，所引兩國數字分別為8月2,451.8公噸與7月2,437公噸，並說兩國11月數據未公布；WGC排名數值原始活頁簿本次遭HTTP 403，未完整核對。<span class="lv lvC">C</span><sup><a href="#fn14">14</a></sup>WGC方法頁亦說多數國家資料為9月，晚報者為6月或更早，不能當11月同期世界排行。<sup><a href="#fn13">13</a></sup></div></div>
-    <div class="vr"><div class="h">「上海推進保險資金試點擴圍」<small>新浪12/11短訊主旨<sup><a href="#fn9">9</a></sup></small></div><div class="o"><b>擴圍方向與資金已投入，要用不同證據確認。</b>目前只有媒體轉述，官方原文本次未取得；2025年的10家試點與1%上限只能說明既有制度，不能補成新增買進量。<sup><a href="#fn9">9</a><a href="#fn7">7</a><a href="#fn8">8</a></sup></div></div>
-  </div>
-  <details class="oq"><summary>原文：WGC 2027展望，回落幅度段落（表3之前）</summary><q>Gold has pulled back nearly 35% from its January peak – an outcome previously recorded only three times since the 1970s (Table 3).</q><sup><a href="#fn1">1</a></sup></details>
-  <p class="note">盤後報價另有截點限制，本文未用不同媒體現貨報價重建跌幅；未取得的項目列於<a href="#s6">查核限制</a>。</p>
-</section>
-
-<section id="s3">
-  <h2 class="sec">規模與時間線：中國增量有快有慢，全球合計也含大量估計</h2>
-  <p class="take">中國11月月增64萬金衡盎司，低於10月83萬；全球第3季官方部門淨需求估計321.2公噸，也含未公開活動的估計。數字能說明量級，仍不足以證明價格已到低點。<span class="rj">研究者推算</span><sup><a href="#fn2">2</a><a href="#fn17">17</a></sup></p>
-  <h3 class="subh">金價月均：2月最高，11月回到3,821美元</h3>
-  <div class="card rates" role="img" aria-label="2026年1至11月黃金月均價，美元每金衡盎司：1月4753，2月5020，3月4856，4月4721，5月4587，6月4228，7月4073，8月4411，9月4319，10月4105，11月3821">
-    <div class="rr"><div class="nm">1月</div><div class="tr"><i class="net" style="width:94.68%"></i></div><div class="v"><b>4,753</b></div></div>
-    <div class="rr"><div class="nm">2月</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>5,020</b></div></div>
-    <div class="rr"><div class="nm">3月</div><div class="tr"><i class="net" style="width:96.73%"></i></div><div class="v"><b>4,856</b></div></div>
-    <div class="rr"><div class="nm">4月</div><div class="tr"><i class="net" style="width:94.04%"></i></div><div class="v"><b>4,721</b></div></div>
-    <div class="rr"><div class="nm">5月</div><div class="tr"><i class="net" style="width:91.37%"></i></div><div class="v"><b>4,587</b></div></div>
-    <div class="rr"><div class="nm">6月</div><div class="tr"><i class="net" style="width:84.22%"></i></div><div class="v"><b>4,228</b></div></div>
-    <div class="rr"><div class="nm">7月</div><div class="tr"><i class="net" style="width:81.14%"></i></div><div class="v"><b>4,073</b></div></div>
-    <div class="rr"><div class="nm">8月</div><div class="tr"><i class="net" style="width:87.87%"></i></div><div class="v"><b>4,411</b></div></div>
-    <div class="rr"><div class="nm">9月</div><div class="tr"><i class="net" style="width:86.04%"></i></div><div class="v"><b>4,319</b></div></div>
-    <div class="rr"><div class="nm">10月</div><div class="tr"><i class="net" style="width:81.77%"></i></div><div class="v"><b>4,105</b></div></div>
-    <div class="rr"><div class="nm">11月</div><div class="tr"><i class="net" style="width:76.12%"></i></div><div class="v"><b>3,821</b></div></div>
-  </div>
-  <p class="note">來源：世界銀行12/2月價資料，單位為美元／金衡盎司；9～11月另與同日PDF覆核。寬度＝當月月均價÷5,020×100%，取至小數2位。<span class="rj">研究者推算</span><sup><a href="#fn15">15</a><a href="#fn16">16</a></sup></p>
-  <p class="take">月均最高出現在2月，與WGC所說的1月盤中高點並不矛盾：一個月的平均與一天盤中極值是不同口徑。本圖不是LBMA每日價格序列，也不能倒推WGC的年初至今-16.4%或近35%回落。<sup><a href="#fn1">1</a><a href="#fn15">15</a></sup></p>
-  <p class="note">世界銀行自2025-06變更為每日現貨報價平均，之前採倫敦下午定盤平均；因此主圖只用2026年同一定義的月份，不跨斷點算精確報酬。WGC回顧提及1月底盤中突破5,500美元、11月下旬一度低於3,500美元，但本文未取得可供重建該回落的完整日序列。<sup><a href="#fn15">15</a><a href="#fn1">1</a></sup></p>
-
-  <h3 class="subh">中國月增量：一格代表1萬金衡盎司</h3>
-  <div class="card units" role="img" aria-label="中國月末存量差，一格1萬金衡盎司。2024年5至10月每月0；2026年2月3格，3月16格，6月48格，9月74格，10月83格，11月64格；均為相鄰月存量差推算">
-    <div class="urow"><div class="nm">2024年5～10月<small>每月0｜0格｜存量差</small><span class="rj">研究者推算</span></div><div class="cells" data-n="0"></div></div>
-    <div class="urow"><div class="nm">2026年2月<small>3萬｜3格｜存量差</small><span class="rj">研究者推算</span></div><div class="cells" data-n="3"><i></i><i></i><i></i></div></div>
-    <div class="urow"><div class="nm">3月<small>16萬｜16格｜存量差</small><span class="rj">研究者推算</span></div><div class="cells" data-n="16"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-    <div class="urow"><div class="nm">6月<small>48萬｜48格｜存量差</small><span class="rj">研究者推算</span></div><div class="cells" data-n="48"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="hatch" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="var(--rule)"/><line x1="0" y1="0" x2="0" y2="7" stroke="var(--ink3)" stroke-width="2"/></pattern></defs></svg>
+<header class="hero">
+<div class="site"><a class="brand" href="../../index.html">charles16888</a><nav aria-label="網站"><a href="../../category.html?cat=sectors">族群</a><a href="../../category.html?cat=taiex">大盤</a><a href="../../category.html?cat=calendar">行事曆</a><a href="../../category.html?cat=txo">選擇權</a><a href="../../category.html?cat=chips">籌碼</a><a href="../../category.html?cat=stocks">個股</a><a href="../../category.html?cat=research">研報統計</a><a href="../../category.html?cat=us-watch">美股觀察</a><a href="../../category.html?cat=ai-research">AI 研析</a><a href="../../category.html?cat=news-analysis" aria-current=page>新聞解析</a></nav></div>
+<div class="hero-in"><div class="hero-t"><p class="kick">新<span class="nb">聞解析</span></p>
+<h1><span class="h1a">金價<wbr>回落下的<wbr>官方<wbr>買盤</span><span class="h1b"><span class="ph">中國<wbr>增持、<wbr>德州<wbr>改<wbr>持<wbr>金條，</span><span class="ph">新增<wbr>需求<wbr>要分開看</span></span></h1><p class="asof">資料截至 2026-⁠12-⁠12 10:27（台<span class="nb">灣時間）</span></p></div>
+<div class="hero-v"><svg viewBox="0 0 600 400" role="img" aria-label="美元金價年初至 11/30 −16.4%" preserveAspectRatio="xMidYMid slice"><rect width="600" height="400" fill="#1d3799"/><text x="40" y="78" style="font-size:38px;font-weight:500;fill:#ffd84d">美元金價年初至 11/30</text><text x="34" y="300" style="font-weight:700;fill:#ffd84d"><tspan style="font-size:126px">−16.4%</tspan></text></svg></div></div><div class="prog-w"><ol class="prog" aria-label="德州程序：2015設庫，2018開業，原有黃金ETF曝險但起始日期未列，2026年12月11日公告已交割為現在，後續部位揭露日期未定"><li class="done"><b>設庫</b><span class="pd">2015</span></li><li class="done"><b>開業</b><span class="pd">2018</span></li><li class="done"><b>既有ETF</b><span class="pd">日期未列</span></li><li class="now"><b>已交割</b><span class="pd">2026-⁠12-⁠11</span></li><li class="next"><b>部位揭露</b><span class="pd">日期未定</span></li></ol></div></header>
+<div class="g"><div class="keys full" role="group" aria-label="美元金價2026年初至11月30日報酬負16.4%，近35%是從1月高點回落；中國11月底持金7,894萬金衡盎司；德州已交割334根金條"><div><b>-16.4%</b><span>WGC美元基準，年初至11/30<br/>近35%是從<span class="nb">1⁠月高點回落<sup><a href="#fn1">1</a></sup></span></span></div><div><b>7,894<small><span class="nb">萬盎司</span></small></b><span>中國2026⁠年11⁠月底黃金量<br/>單位<span class="nb">為金衡盎司<sup><a href="#fn2">2</a></sup></span></span></div><div><b>334<small>根</small></b><span>德州已交割金條<br/>12/11當<span class="nb">地日期公告<sup><a href="#fn3">3</a></sup></span></span></div></div><p class="kn full">進度條只列德州；12/11為德州當地日期，官方未列時分。原有ETF與後續揭露均無確定日期，格寬不代表<span class="nb">時間長短。<sup><a href="#fn3">3</a><a href="#fn4">4</a></sup></span></p></div>
+<div class="g concl-w"><div class="full concl-r"></div><h2 class="lab clh">先看結論</h2><div class="w clb"><dl class="know"><div><dt>之前已經知道的</dt><dd>中國2024⁠年5⁠～⁠10⁠月曾連6⁠個月存量不增；德州基金在這次交割前已有黃金ETF<span class="nb">曝險。<span class="rj">研究者推算</span><sup><a href="#fn5">5</a><a href="#fn4">4</a></sup></span></dd></div><div><dt>這次新增的</dt><dd>中國11⁠月底7,894⁠萬金衡盎司，月增64⁠萬，逐月核算連增25⁠個月；德州已交割334根金條，但附件明言未改投資組<span class="nb">合策略。<span class="rj">研究者推算</span><sup><a href="#fn2">2</a><a href="#fn5">5</a><a href="#fn6">6</a><a href="#fn3">3</a><a href="#fn4">4</a></sup></span></dd></div><div><dt>還沒定的</dt><dd>德州ETF與實物合計增加多少仍不明；上海12/11擴圍方向僅有媒體轉述，新名單、金額、生效<span class="nb">日未取得。<sup><a href="#fn4">4</a><a href="#fn9">9</a></sup></span></dd></div><div><dt>下一個驗證點</dt><dd>2027-⁠01-⁠05世界銀行更新月價；中國下一期存量與德州整體曝險的公布日未確認，分別用月差與合計<span class="nb">部位驗證。<sup><a href="#fn21">21</a><a href="#fn2">2</a><a href="#fn4">4</a></sup></span></dd></div></dl><nav class="jump"><a href="#s1">看德州改了什麼 ↓</a><a href="#s3">看金價與中國月增量 ↓</a><a href="#s6">看下一個驗證點 ↓</a></nav><details class="pop"><summary>來源等級說明</summary><ul>
+<li><span class="lv lvA">A</span>當事機關或原發布者原文；其中的估計仍是估計。</li>
+<li><span class="lv lvB">B</span>兩個以上獨立來源一致；本文未使用此級註腳。</li>
+<li><span class="lv lvC">C</span>單一媒體轉述，未取得原文的項目維持此級。</li>
+<li><span class="lv lvU">單方說法</span>當事人的理由或主張；有官方原稿也不等於已獲證實。</li>
+<li><span class="rj">研究者推算</span> 依原始數字作月差、換算或圖形比例，不是官方另行公布的交易明細。</li>
+</ul></details></div></div>
+<main><div class="rail"><nav class="toc" aria-label="這篇的章節"><a href="#s1"><i>1</i><span>原文寫了什麼</span></a><a href="#s2"><i>2</i><span>標題落差</span></a><a href="#s3"><i>3</i><span>規模與時間線</span></a><a href="#s4"><i>4</i><span>各方說法</span></a><a href="#s5"><i>5</i><span>台灣官方數字</span></a><a href="#s6"><i>6</i><span>接下來看什麼</span></a></nav></div><section id="s1" class=""><div class="g"><h2 class="sec"><span class="k"><i>1</i>原文寫了什麼</span><span class="c"><span class="ph">中國<wbr>有<wbr>存量、<wbr>德州<wbr>有<wbr>交割，</span><span class="ph">上海<wbr>仍<wbr>是<wbr>方向</span></span></h2><p class="take">這則消息最有增量的地方，是德州從既有黃金ETF曝險改為直接持有金條。中國公布的是月末儲備量；上海擴圍尚缺可核對的新增資金，三者不能合併成一波已到<span class="nb">位的買盤。<sup><a href="#fn2">2</a><a href="#fn3">3</a><a href="#fn4">4</a><a href="#fn9">9</a></sup></span></p><div class="g3 w">
+<div class="card gc g232"><h3><span class="ph">中國：</span><span class="ph">公開<wbr/>存量<wbr/>增加</span></h3><p class="sub">11⁠月底數量<span class="nb">已公布</span></p><ul>
+<li>國家外匯管理局（SAFE）列黃金7,894⁠萬金衡盎司，10⁠月底為7,830⁠萬。這是期末持有量，並非<span class="nb">交易流水。<sup><a href="#fn2">2</a></sup></span></li>
+<li>連增25⁠個月與每月增量見<a href="#s3">完整數表</a>；數表沒有說明每筆交易的動機、成交日或<span class="nb">未來安排。<sup><a href="#fn2">2</a><a href="#fn5">5</a><a href="#fn6">6</a></sup></span></li>
+</ul></div>
+<div class="card gc gok"><h3><span class="ph">德州：</span><span class="ph">州<wbr/>有<wbr/>金條<wbr/>已交割</span></h3><p class="sub">近5⁠億美元，非精確5⁠億</p><ul>
+<li>12/11公告收到334根標準400盎司金條，純度至少99.5%；分5批運送，合計約133,000金衡盎司，存入州金庫。400盎司是規格，不能拿根數乘規格取代<span class="nb">官方約數。<sup><a href="#fn3">3</a></sup></span></li>
+<li>由德州財政託管信託公司（TTSTC）以經濟穩定基金（ESF，俗稱雨天基金）資產購買，配置不到ESF投資組合的2%，不是全州預<span class="nb">算的占比。<sup><a href="#fn3">3</a></sup></span></li>
+<li>附件說原本已透過ETF投資黃金，本次改執行方式、未改投資組合策略；未列ETF減量與交易轉換明細，無法確認多少<span class="nb">是淨加碼。<sup><a href="#fn4">4</a></sup></span></li>
+</ul></div>
+<div class="card gc gold-pending"><h3><span class="ph">上海：</span><span class="ph">擴<wbr/>圍<wbr/>待<wbr/>正式<wbr/>文件<wbr/>驗證</span></h3><p class="sub">官方原文本次<span class="nb">未取得</span></p><ul>
+<li>新浪12/11短訊轉述規劃提出保險資金試點擴圍、吸引中長期資金；新名單、金額及生效日未取得，不能寫成<span class="nb">已買進。<span class="lv lvC">C</span><sup><a href="#fn9">9</a></sup></span></li>
+<li>既有制度已於2025⁠年允許10⁠家保險公司試點；3/25上金所表示首批4⁠家會員已入市。核准家數與參與家數，都不是<span class="nb">投入金額。<sup><a href="#fn7">7</a><a href="#fn8">8</a></sup></span></li>
+<li>舊制黃金投資帳面餘額不得超過公司上季末總資產1%，且不得辦理黃金實物出入庫。上限不代表實際用滿，這種投資也不同於德州<span class="nb">收取金條。<sup><a href="#fn7">7</a></sup></span></li>
+</ul></div>
+</div><div class="oqs"><details class="oq"><summary><span><b>原文</b>TTSTC<wbr>購<wbr>金<wbr>說明<wbr>第1頁，<wbr>Investment Rationale<wbr>第2點</span></summary><q>TTSTC has maintained investment exposure to gold through an exchange-traded fund (ETF); this transaction represents a change in implementation rather than the introduction of a new asset class.</q><sup><a href="#fn4">4</a></sup></details><details class="oq"><summary><span><b>原文</b>TTSTC<wbr>購<wbr>金<wbr>說明<wbr>第1頁，<wbr>Investment Summary<wbr>第1點</span></summary><q>This is a prudent, measured investment, not a shift in portfolio strategy.</q><sup><a href="#fn4">4</a></sup></details><details class="oq"><summary><span><b>原文</b>金融監管<wbr>總局<wbr>試點<wbr>通知<wbr>第1頁，<wbr>二<wbr>（五）、<wbr>二<wbr>（九）</span></summary><q>试点保险公司投资黄金应当使用货币资金,不得办理黄金实物的出、入库业务。</q><q>(九)试点保险公司应当严格执行投资比例要求,投资黄金账面余额合计不超过本公司上季末总资产的1%。</q><sup><a href="#fn7">7</a></sup></details></div><details class="gloss-pop w"><summary><span>名詞速查<small>5 個</small></span></summary><dl><div><dt>金衡盎司</dt><dd>本文黃金重量單位；1公噸等於約<span class="nb">32,150.75金衡盎司。<sup><a href="#fn18">18</a></sup></span></dd></div><div><dt>月末存量</dt><dd>某月底持有多少；相鄰兩個月底相減才是本文<span class="nb">的月增量。<sup><a href="#fn2">2</a></sup></span></dd></div><div><dt>月均價</dt><dd>月內每日報價的平均，不能當成某一天的最高價<span class="nb">或月底價。<sup><a href="#fn15">15</a></sup></span></dd></div><div><dt>ESF</dt><dd>德州經濟穩定基金，也稱雨天基金；本文不到2%的分母是它的<span class="nb">投資組合。<sup><a href="#fn3">3</a></sup></span></dd></div><div><dt>ETF曝險</dt><dd>藉由持有交易所交易基金參與黃金價格變動；與直接擁有金條的持有<span class="nb">方式不同。<sup><a href="#fn4">4</a></sup></span></dd></div></dl></details></div></section><section id="s2" class="tA"><div class="g"><h2 class="sec"><span class="k"><i>2</i>標題落差</span><span class="c"><span class="ph">標題<wbr>與原文<wbr>差<wbr>在哪：</span><span class="ph">跌<wbr>35%的<wbr>起點，</span><span class="ph">與首次<wbr>買金的<wbr>定義<wbr>都不同</span></span></h2><p class="take">WGC的美元金價年初至今報酬為-16.4%，資料截至11/30；「近35%」是相對1⁠月高點的回落。兩個起點不同，不能互換，也還不能把2026全年<span class="nb">表現定案。<sup><a href="#fn1">1</a></sup></span></p><div class="vs w">
+<div class="vr"><div class="h">「黃金<wbr/>年內<wbr/>跌<wbr/>近<wbr/>35%」<small>鉅亨<span class="nb">12/10標題節錄<sup><a href="#fn10">10</a></sup></span></small></div><div class="o"><b>年初至11/30跌16.4%；高點回落近35%。</b>WGC表2採美元LBMA下午基準價；「十多年最差」比較截至11⁠月底，註腳列前一個較差年度為2013⁠年、當年跌27%。當年的完整年度跌幅與今年截至11⁠月底的數字，期<span class="nb">間仍不同。<sup><a href="#fn1">1</a></sup></span></div></div>
+<div class="vr"><div class="h">「德州<wbr/>砸<wbr/>近<wbr/>5⁠億美元<wbr/>掃進<wbr/>334根<wbr/>金條」<small>鉅亨<span class="nb">12/11標題節錄<sup><a href="#fn11">11</a></sup></span></small></div><div class="o"><b>近代首次以州名義持有實體金條，不等於基金首次投資黃金。</b>新聞稿說首次有州有黃金進入州金庫；附件同時揭露既有ETF曝險。先前替私人、企業與機構保管黃金，也不等於州政府<span class="nb">自己持有。<sup><a href="#fn3">3</a><a href="#fn4">4</a></sup></span></div></div>
+<div class="vr"><div class="h">「儲備<wbr/>躍居<wbr/>全球<wbr/>第三」<small>鉅亨<span class="nb">12/9標題節錄<sup><a href="#fn12">12</a></sup></span></small></div><div class="o"><b>排名仍是有條件的跨月比較。</b>南華早報用「可能」描述中國11⁠月超過義、法，所引兩國數字分別為8⁠月2,451.8公噸與7⁠月2,437公噸，並說兩國11⁠月數據未公布；WGC排名數值原始活頁簿本次遭HTTP 403，未完<span class="nb">整核對。<span class="lv lvC">C</span><sup><a href="#fn14">14</a></sup></span>WGC方法頁亦說多數國家資料為9⁠月，晚報者為6⁠月或更早，不能當11⁠月同期<span class="nb">世界排行。<sup><a href="#fn13">13</a></sup></span></div></div>
+<div class="vr"><div class="h">「上海<wbr/>推進<wbr/>保險資金<wbr/>試點<wbr/>擴圍」<small>新浪<span class="nb">12/11短訊主旨<sup><a href="#fn9">9</a></sup></span></small></div><div class="o"><b>擴圍方向與資金已投入，要用不同證據確認。</b>目前只有媒體轉述，官方原文本次未取得；2025⁠年的10⁠家試點與1%上限只能說明既有制度，不能補成新<span class="nb">增買進量。<sup><a href="#fn9">9</a><a href="#fn7">7</a><a href="#fn8">8</a></sup></span></div></div>
+</div><div class="oqs"><details class="oq"><summary><span><b>原文</b>WGC 2027展望，<wbr>回落<wbr>幅度<wbr>段落<wbr>（表<wbr>3之前）</span></summary><q>Gold has pulled back nearly 35% from its January peak – an outcome previously recorded only three times since the 1970s (Table 3).</q><sup><a href="#fn1">1</a></sup></details></div><p class="note">盤後報價另有截點限制，本文未用不同媒體現貨報價重建跌幅；未取得的項目列於<a href="#s6">查核限制</a>。</p></div></section><section id="s3" class=""><div class="g"><h2 class="sec"><span class="k"><i>3</i>規模與時間線</span><span class="c"><span class="ph">中國<wbr>增量<wbr>有快有慢，</span><span class="ph">全球<wbr>合計<wbr>也含<wbr>大量<wbr>估計</span></span></h2><p class="take">中國11⁠月月增64⁠萬金衡盎司，低於10⁠月83⁠萬；全球第3季官方部門淨需求估計321.2公噸，也含未公開活動的估計。數字能說明量級，仍不足以證明價格已<span class="nb">到低點。<span class="rj">研究者推算</span><sup><a href="#fn2">2</a><a href="#fn17">17</a></sup></span></p><figure class="fig w first"><figcaption><h3 class="ft"><span class="ph">金價<wbr>月均：</span><span class="ph">2⁠月<wbr>最高，</span><span class="ph">11⁠月<wbr>回到<wbr>3,821美元</span></h3></figcaption><div class="plot2"><div aria-label="2026年1至11月黃金月均價，美元每金衡盎司：1月4753，2月5020，3月4856，4月4721，5月4587，6月4228，7月4073，8月4411，9月4319，10月4105，11月3821" class="card rates" role="img">
+<div class="rr"><div class="nm">1⁠月</div><div class="tr"><i class="net" style="width:94.68%"></i></div><div class="v"><b>4,753</b></div></div>
+<div class="rr"><div class="nm">2⁠月</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>5,020</b></div></div>
+<div class="rr"><div class="nm">3⁠月</div><div class="tr"><i class="net" style="width:96.73%"></i></div><div class="v"><b>4,856</b></div></div>
+<div class="rr"><div class="nm">4⁠月</div><div class="tr"><i class="net" style="width:94.04%"></i></div><div class="v"><b>4,721</b></div></div>
+<div class="rr"><div class="nm">5⁠月</div><div class="tr"><i class="net" style="width:91.37%"></i></div><div class="v"><b>4,587</b></div></div>
+<div class="rr"><div class="nm">6⁠月</div><div class="tr"><i class="net" style="width:84.22%"></i></div><div class="v"><b>4,228</b></div></div>
+<div class="rr"><div class="nm">7⁠月</div><div class="tr"><i class="net" style="width:81.14%"></i></div><div class="v"><b>4,073</b></div></div>
+<div class="rr"><div class="nm">8⁠月</div><div class="tr"><i class="net" style="width:87.87%"></i></div><div class="v"><b>4,411</b></div></div>
+<div class="rr"><div class="nm">9⁠月</div><div class="tr"><i class="net" style="width:86.04%"></i></div><div class="v"><b>4,319</b></div></div>
+<div class="rr"><div class="nm">10⁠月</div><div class="tr"><i class="net" style="width:81.77%"></i></div><div class="v"><b>4,105</b></div></div>
+<div class="rr"><div class="nm">11⁠月</div><div class="tr"><i class="net" style="width:76.12%"></i></div><div class="v"><b>3,821</b></div></div>
+</div></div><div class="ff"><div class="fnote"><p>來源：世界銀行12/2⁠月價資料，單位為美元⁠／金衡盎司；9⁠～⁠11⁠月另與同日PDF覆核。寬度＝當月月均價÷5,020×100%，取至小數<span class="nb">2位。<span class="rj">研究者推算</span><sup><a href="#fn15">15</a><a href="#fn16">16</a></sup></span></p></div></div></figure><p class="take">月均最高出現在2⁠月，與WGC所說的1⁠月盤中高點並不矛盾：一個月的平均與一天盤中極值是不同口徑。本圖不是LBMA每日價格序列，也不能倒推WGC的年初至今-16.4%或近<span class="nb">35%回落。<sup><a href="#fn1">1</a><a href="#fn15">15</a></sup></span></p><p class="note">世界銀行自2025-⁠06變更為每日現貨報價平均，之前採倫敦下午定盤平均；因此主圖只用2026⁠年同一定義的月份，不跨斷點算精確報酬。WGC回顧提及1⁠月底盤中突破5,500美元、11⁠月下旬一度低於3,500美元，但本文未取得可供重建該回落的完<span class="nb">整日序列。<sup><a href="#fn15">15</a><a href="#fn1">1</a></sup></span></p><figure class="fig w"><figcaption><h3 class="ft"><span class="ph">中國<wbr>月<wbr>增量：</span><span class="ph">一格<wbr>代表<wbr>1⁠萬金衡<wbr>盎司</span></h3></figcaption><div class="plot2"><div aria-label="中國月末存量差，一格1萬金衡盎司。2024年5至10月每月0；2026年2月3格，3月16格，6月48格，9月74格，10月83格，11月64格；均為相鄰月存量差推算" class="card units" role="img">
+<div class="urow"><div class="nm">2024⁠年<wbr/>5～<wbr/>10⁠月<small>每月<wbr/>0⁠｜<wbr/>0格⁠｜<wbr/><span class="nb">存量差</span></small><span class="rj">研究者<wbr/>推算</span></div><div class="cells" data-n="0"></div></div>
+<div class="urow"><div class="nm">2026⁠年<wbr/>2⁠月<small>3⁠萬⁠｜<wbr/>3格⁠｜<wbr/><span class="nb">存量差</span></small><span class="rj">研究者<wbr/>推算</span></div><div class="cells" data-n="3"><i></i><i></i><i></i></div></div>
+<div class="urow"><div class="nm">3⁠月<small>16⁠萬⁠｜<wbr/>16格⁠｜<wbr/><span class="nb">存量差</span></small><span class="rj">研究者<wbr/>推算</span></div><div class="cells" data-n="16"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="urow"><div class="nm">6⁠月<small>48⁠萬⁠｜<wbr/>48格⁠｜<wbr/><span class="nb">存量差</span></small><span class="rj">研究者<wbr/>推算</span></div><div class="cells" data-n="48"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
 <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-    <div class="urow"><div class="nm">9月<small>74萬｜74格｜存量差</small><span class="rj">研究者推算</span></div><div class="cells" data-n="74"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<div class="urow"><div class="nm">9⁠月<small>74⁠萬⁠｜<wbr/>74格⁠｜<wbr/><span class="nb">存量差</span></small><span class="rj">研究者<wbr/>推算</span></div><div class="cells" data-n="74"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
 <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
 <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-    <div class="urow"><div class="nm">10月<small>83萬｜83格｜存量差</small><span class="rj">研究者推算</span></div><div class="cells" data-n="83"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<div class="urow"><div class="nm">10⁠月<small>83⁠萬⁠｜<wbr/>83格⁠｜<wbr/><span class="nb">存量差</span></small><span class="rj">研究者<wbr/>推算</span></div><div class="cells" data-n="83"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
 <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
 <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
 <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-    <div class="urow"><div class="nm">11月<small>64萬｜64格｜存量差</small><span class="rj">研究者推算</span></div><div class="cells" data-n="64"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<div class="urow"><div class="nm">11⁠月<small>64⁠萬⁠｜<wbr/>64格⁠｜<wbr/><span class="nb">存量差</span></small><span class="rj">研究者<wbr/>推算</span></div><div class="cells" data-n="64"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
 <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
 <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-  </div>
-  <p class="note">來源：SAFE三年月表。每格＝1萬金衡盎司，格數＝月增量÷1萬；選取月份呈現量級，完整2026年數表如下。最大83與最小正值3相差逾20倍，採單位圖；2024年5～10月各月均為0，並非缺值。2024-01因缺前月資料，未畫成0。<span class="rj">研究者推算</span><sup><a href="#fn2">2</a><a href="#fn5">5</a><a href="#fn6">6</a></sup></p>
-  <p class="take">以2024年10月底7,280萬為基期，11月起逐月增加，經2025全年到2026年11月，共25個月；累計增加614萬金衡盎司，約190.98公噸。11月底存量約2,455.31公噸、當月增加約19.91公噸。這些都是公開存量的差額與換算，不能據此辨識每筆成交動機。<span class="rj">研究者推算</span><sup><a href="#fn2">2</a><a href="#fn5">5</a><a href="#fn6">6</a><a href="#fn18">18</a></sup></p>
-  <div class="tbl-wrap"><table class="ptbl"><caption>中國2026年月末黃金量與相鄰月差（萬金衡盎司）</caption><thead><tr><th>月份</th><th class="num">月增量</th><th class="num">月末存量</th><th>月差性質／來源</th></tr></thead><tbody>
-    <tr><td>1月</td><td class="num">4</td><td class="num">7,419</td><td><span class="rj">研究者推算</span><sup><a href="#fn2">2</a><a href="#fn6">6</a></sup></td></tr>
-    <tr><td>2月</td><td class="num">3</td><td class="num">7,422</td><td><span class="rj">研究者推算</span><sup><a href="#fn2">2</a></sup></td></tr>
-    <tr><td>3月</td><td class="num">16</td><td class="num">7,438</td><td><span class="rj">研究者推算</span><sup><a href="#fn2">2</a></sup></td></tr>
-    <tr><td>4月</td><td class="num">26</td><td class="num">7,464</td><td><span class="rj">研究者推算</span><sup><a href="#fn2">2</a></sup></td></tr>
-    <tr><td>5月</td><td class="num">32</td><td class="num">7,496</td><td><span class="rj">研究者推算</span><sup><a href="#fn2">2</a></sup></td></tr>
-    <tr><td>6月</td><td class="num">48</td><td class="num">7,544</td><td><span class="rj">研究者推算</span><sup><a href="#fn2">2</a></sup></td></tr>
-    <tr><td>7月</td><td class="num">64</td><td class="num">7,608</td><td><span class="rj">研究者推算</span><sup><a href="#fn2">2</a></sup></td></tr>
-    <tr><td>8月</td><td class="num">65</td><td class="num">7,673</td><td><span class="rj">研究者推算</span><sup><a href="#fn2">2</a></sup></td></tr>
-    <tr><td>9月</td><td class="num">74</td><td class="num">7,747</td><td><span class="rj">研究者推算</span><sup><a href="#fn2">2</a></sup></td></tr>
-    <tr><td>10月</td><td class="num">83</td><td class="num">7,830</td><td><span class="rj">研究者推算</span><sup><a href="#fn2">2</a></sup></td></tr>
-    <tr><td>11月</td><td class="num">64</td><td class="num">7,894</td><td><span class="rj">研究者推算</span><sup><a href="#fn2">2</a></sup></td></tr>
-  </tbody></table></div>
-  <p class="note">月差＝當月減前月；2026年1月以前一年底7,415萬為基期。2026年初每月僅3～4萬，10月增至83萬，11月又降為64萬，連續增加與速度固定是兩回事。<span class="rj">研究者推算</span><sup><a href="#fn2">2</a><a href="#fn6">6</a></sup></p>
-
-  <h3 class="subh">全球官方需求：同季增加，已揭露部分只占合計一部分</h3>
-  <div class="card rates" role="img" aria-label="WGC官方部門淨需求估計，同為第3季：2025年226.3公噸，2026年321.2公噸，WGC表列年增42%">
-    <div class="rr"><div class="nm">2025-Q3</div><div class="tr"><i class="net" style="width:70.45%"></i></div><div class="v"><b>226.3噸</b><small>含估計</small></div></div>
-    <div class="rr"><div class="nm">2026-Q3</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>321.2噸</b><small>含估計</small></div></div>
-  </div>
-  <p class="note">來源：WGC第3季需求報告，官方部門包含央行與其他官方機構；同季比較，WGC表列年增42%。橫條寬度＝各季數量÷321.2×100%。<span class="rj">研究者推算</span><sup><a href="#fn17">17</a></sup></p>
-  <div class="card band" role="img" aria-label="2026年第3季官方需求總估計321.2公噸：已揭露淨買進約120噸，占約37.36%；其餘估計差額約201.2噸，占約62.64%；差額僅供圖示">
-    <div class="rowlab">2026-Q3總估計321.2公噸，拆成兩部分</div>
-    <div class="track"><div class="seg num" style="width:37.36%"></div><div class="seg no" style="width:62.64%"></div></div>
-    <div class="keyl"><span><i style="background:var(--b-net)"></i>已揭露淨買進：約120噸（約37.36%）</span><span><i style="background:var(--b-oth)"></i>其餘估計差額：約201.2噸（約62.64%）</span></div>
-  </div>
-  <p class="note">120噸為原文四捨五入約數；其餘約201.2＝321.2−120，分段各除以321.2換算比例。這是同一合計的拆分，不能再相加為額外需求，也不是精確未揭露交易量。<span class="rj">研究者推算</span><sup><a href="#fn17">17</a></sup></p>
-  <p class="take">WGC指出約63%的當季官方需求來自未揭露活動估計，可能涉及延遲申報或不公開，不能全指定為中國購買。同季俄羅斯持有量減少19噸，也顯示官方買方並未一致行動；這筆國別變動不能再從另一國買量扣除，當成全球合計。<sup><a href="#fn17">17</a></sup></p>
-
-  <h3 class="subh">程序日期：明確更新、一般慣例與報送期限分開</h3>
-  <div class="tbl-wrap"><table class="ctbl"><thead><tr><th>程序</th><th>何時</th><th>日期的用途</th></tr></thead><tbody>
-    <tr><td>世界銀行月價</td><td>2027-01-05</td><td>已排定更新；未列時分、時區，結果未公布。<sup><a href="#fn21">21</a></sup></td></tr>
-    <tr><td>WGC儲備月檔</td><td>每月前10日</td><td>一般更新慣例，資料通常落後2個月，非指定單日承諾。<sup><a href="#fn13">13</a></sup></td></tr>
-    <tr><td>保險試點季報</td><td>12/31季末後5個工作日內</td><td>向監管報送；不等於公眾發布日，不換算未核對假日的日曆日期。<sup><a href="#fn7">7</a></sup></td></tr>
-  </tbody></table></div>
-  <h3 class="subh">從暫停增持、既有試點，到本次交割</h3>
-  <ol class="tl">
-    <li class="us"><div class="d">2024-05～10<small>中國月末</small></div><div class="e">黃金量維持7,280萬金衡盎司，每月差額均為0。<span class="rj">研究者推算</span><sup><a href="#fn5">5</a></sup></div></li>
-    <li class="us"><div class="d">2024-11</div><div class="e">增至7,296萬金衡盎司，本輪連增起點。<span class="rj">研究者推算</span><sup><a href="#fn5">5</a></sup></div></li>
-    <li class="us"><div class="d">2025-02-07</div><div class="e">保險資金黃金試點通知公開發文；文件落款為1/22，兩個日期用途不同。<sup><a href="#fn7">7</a></sup></div></li>
-    <li class="us"><div class="d">2025-03-25</div><div class="e">上金所公布首批4家保險機構會員已入市。<sup><a href="#fn8">8</a></sup></div></li>
-    <li class="tw"><div class="d">2026-03-31<br>2026-06-30</div><div class="e">台灣央行兩期黃金量同為13.63百萬純金金衡盎司，詳見<a href="#s5">官方數表</a>。<sup><a href="#fn19">19</a><a href="#fn20">20</a></sup></div></li>
-    <li class="us"><div class="d">2026-11-03</div><div class="e">WGC發布第3季需求估計，觀察期截至9/30。<sup><a href="#fn17">17</a></sup></div></li>
-    <li class="us"><div class="d">2026-11-30</div><div class="e">中國月末持金7,894萬金衡盎司；WGC美元金價年初至今報酬亦以這一天為截止日。<sup><a href="#fn2">2</a><a href="#fn1">1</a></sup></div></li>
-    <li class="us"><div class="d">2026-12-02</div><div class="e">世界銀行更新月價，11月黃金月均為3,821美元／金衡盎司。<sup><a href="#fn15">15</a><a href="#fn16">16</a></sup></div></li>
-    <li class="us big"><div class="d">2026-12-11<small>德州當地；時分未列</small></div><div class="e">德州公告金條已交割，附件揭露原有ETF曝險與工具改變。此為公告日，不是逐筆成交日。<sup><a href="#fn3">3</a><a href="#fn4">4</a></sup></div></li>
-    <li class="us"><div class="d">2026-12-11<small>15:37，台灣／北京時間</small></div><div class="e">新浪轉述上海規劃；官方原文與新增規模未取得。<span class="lv lvC">C</span><sup><a href="#fn9">9</a></sup></div></li>
-    <li class="fut"><div class="d">2027-01-05<small>時分／時區未列</small></div><div class="e">世界銀行已排定下一次月價更新；12月結果尚未公布。<sup><a href="#fn21">21</a></sup></div></li>
-  </ol>
-  <p class="note">各國事件按日期排列，並非共同政策程序；德州公告未列時分，不能推算與台灣當日報導的發布先後。<sup><a href="#fn3">3</a><a href="#fn11">11</a></sup></p>
-</section>
-
-<section id="s4">
-  <h2 class="sec">各方說法：持有黃金的理由，不能當成價格保證</h2>
-  <p class="take">數量、制度與官員立場要分開讀。德州官員談保險，基金附件強調小配置；中國數表沒有逐筆動機，WGC合計又有估計缺口，均不足以推出「官方全面轉向」。<sup><a href="#fn22">22</a><a href="#fn4">4</a><a href="#fn2">2</a><a href="#fn17">17</a></sup></p>
-  <div class="cl">
-    <div class="card cc"><div class="top"><b>WGC：合計需求含估計</b><span class="lv lvA">A</span></div><p>報告估計第3季官方淨需求321.2噸，並交代已揭露淨買進約120噸。<sup><a href="#fn17">17</a></sup></p><p class="chk">核對：這是原發布者的需求估計，並非各政府逐筆交易統計；其註腳也保留遲報後修訂的可能。<sup><a href="#fn17">17</a></sup></p></div>
-    <div class="card cc"><div class="top"><b>SAFE：公布量，未交代每筆理由</b><span class="lv lvA">A</span></div><p>三年月表可用來核算連續增加與速度變化，不能替每筆成交補上政策動機。<sup><a href="#fn2">2</a><a href="#fn5">5</a><a href="#fn6">6</a></sup></p><p class="chk">核對：2024年曾停增，2026年11月也比10月放緩；連續性不等於固定節奏。<span class="rj">研究者推算</span><sup><a href="#fn5">5</a><a href="#fn2">2</a></sup></p></div>
-    <div class="card cc"><div class="top"><b>德州主計長：貨幣貶值保險</b><span class="lv lvU">單方說法</span></div><p>主計長Don Huffines（哈芬斯）稱黃金可保護德州民眾、作為貨幣貶值保險。這是官員持金理由，不能據此證明美元已發生信用事件。<sup><a href="#fn22">22</a></sup></p><details class="oq"><summary>原文：德州12/11新聞稿，主計長引語末段</summary><q>Texas needs insurance, and this gold will help protect Texans as the currency is debased.</q><sup><a href="#fn22">22</a></sup></details><p class="chk">核對：交割可由新聞稿確認；保障效果仍是當事人的主張。<sup><a href="#fn3">3</a><a href="#fn22">22</a></sup></p></div>
-    <div class="card cc"><div class="top"><b>TTSTC：改工具，未改策略</b><span class="lv lvA">A</span></div><p>附件把交易定位為適量配置，延續既有黃金曝險；另列已取得0美元保管費安排。<sup><a href="#fn4">4</a></sup></p><p class="chk">核對：保管費為零不代表運送、交易等總成本為零。新聞稿的不到2%與附件的未改策略，限制了把本筆交易解讀成整體轉向的空間。<sup><a href="#fn3">3</a><a href="#fn4">4</a></sup></p></div>
-    <div class="card cc"><div class="top"><b>金融監管總局：有上限，也有操作限制</b><span class="lv lvA">A</span></div><p>2025試點要求遵守1%帳面餘額上限、不得實物出入庫，並在季末後5個工作日內向監管報送。<sup><a href="#fn7">7</a></sup></p><p class="chk">核對：這些是舊制條件，不是上海擴圍的新核准；也不能以首批4家除以10家，當成資金到位率。<sup><a href="#fn7">7</a><a href="#fn8">8</a><a href="#fn9">9</a></sup></p></div>
-  </div>
-  <p class="note">本文未取得獨立反對者針對這筆德州交易的聲明。可核對的限制包括中國停增前例、德州未改策略，以及俄羅斯第3季減持19噸；這些只限制外推，也不能反過來證明本次買盤一定只是一次性。<sup><a href="#fn5">5</a><a href="#fn4">4</a><a href="#fn17">17</a></sup></p>
-</section>
-
-<section id="s5">
-  <h2 class="sec">對台灣：央行兩期黃金量相同，帳面金額按成本列示</h2>
-  <p class="take">本文取得的台灣央行2026年3月底與6月底資料，黃金數量均為13.63百萬純金金衡盎司；帳面金額分別為4,834與4,861百萬美元。不能單憑金額變動寫成購金。<sup><a href="#fn19">19</a><a href="#fn20">20</a></sup></p>
-  <div class="tbl-wrap"><table class="ptbl"><caption>台灣央行黃金官方數字；重量與金額單位各期一致</caption><thead><tr><th>期末日期</th><th class="num">黃金數量<br>百萬純金金衡盎司</th><th class="num">黃金帳面成本<br>百萬美元</th><th>來源</th></tr></thead><tbody>
-    <tr><td>2026-03-31</td><td class="num">13.63</td><td class="num">4,834</td><td>央行第1、6頁<sup><a href="#fn19">19</a></sup></td></tr>
-    <tr><td>2026-06-30</td><td class="num">13.63</td><td class="num">4,861</td><td>央行第1、6頁<sup><a href="#fn20">20</a></sup></td></tr>
-  </tbody></table></div>
-  <p class="note">13.63百萬即1,363萬純金金衡盎司；4,834／4,861百萬美元即48.34／48.61億美元。這是單位換算，不是用金價估算市值。<span class="rj">研究者推算</span><sup><a href="#fn19">19</a><a href="#fn20">20</a></sup></p>
-  <p class="take">央行把黃金與外匯存底分列在「官方準備資產」之下，並註明黃金按成本列帳。以6月底為例，外匯存底597,152百萬美元、官方準備資產602,013百萬美元，黃金4,861百萬美元另列；因此不能把外匯存底稱為已包含黃金市值。這些是指定期末數字，並非12月即時部位。<sup><a href="#fn20">20</a></sup></p>
-</section>
-
-<section id="s6">
-  <h2 class="sec">接下來看什麼：用月差、合計曝險與正式名單更新判斷</h2>
-  <p class="take">判斷是否有新增需求，要確認持有量是否增加、工具轉換後合計部位是否變大，以及規劃是否出現正式文件與實際資金。已確認的單一更新日是世界銀行2027-01-05，其餘須保留各自的日期狀態。<sup><a href="#fn2">2</a><a href="#fn4">4</a><a href="#fn9">9</a><a href="#fn21">21</a></sup></p>
-  <div class="nx">
-    <div class="nr"><div class="d">2027-01-05</div><div class="t"><b>世界銀行商品價格資料：</b>看12月黃金月均價及歷史修訂，依新數字更新月價圖。官網未列時分或時區；價格變動本身仍無法辨認官方購金的影響。<sup><a href="#fn21">21</a><a href="#fn15">15</a></sup></div></div>
-    <div class="nr"><div class="d">每月前10日<br>一般慣例</div><div class="t"><b>WGC官方黃金儲備月檔：</b>核對各國數量、觀察月份及是否包含國際組織；取得原始數值表，才能提高「第三名」比較的查核程度。資料一般落後2個月，這不是承諾某個單日發布。<sup><a href="#fn13">13</a><a href="#fn14">14</a></sup></div></div>
-    <div class="nr"><div class="d u">中國12月數據<br>發布日未確認</div><div class="t"><b>SAFE官方儲備資產表：</b>看黃金金衡盎司及相鄰月差；若不再增加，連增月數就須更新。單次減速只能寫速度變慢，不能以美元估值升降判定是否買進。<sup><a href="#fn2">2</a><a href="#fn5">5</a><a href="#fn6">6</a></sup></div></div>
-    <div class="nr"><div class="d">12/31季末後<br>5個工作日內</div><div class="t"><b>保險試點業務定期報告：</b>這是向金融監管總局報送的期限，並非公眾發布日。只有公開的名單與實際部位，才能確認參與和投入規模；本文未換算確切日曆日。<sup><a href="#fn7">7</a></sup></div></div>
-    <div class="nr"><div class="d u">日期未定</div><div class="t"><b>TTSTC／ESF後續投資與財務文件：</b>同看ETF、實物與合計黃金曝險，不能只數新增金條。須有可比較的合計部位，才能區分工具替換與淨加碼；本次附件未提供續買排程。<sup><a href="#fn3">3</a><a href="#fn4">4</a></sup></div></div>
-    <div class="nr"><div class="d u">日期未定</div><div class="t"><b>上海規劃原文及監管正式擴圍文件：</b>先確認新增名單、資格、上限與生效日，再核對公開實際部位；正式規則與投入量都有證據，才把政策方向改寫為可量化進展。<sup><a href="#fn9">9</a><a href="#fn7">7</a><a href="#fn8">8</a></sup></div></div>
-    <div class="nr"><div class="d u">後續報告日<br>本材料未確認</div><div class="t"><b>WGC需求報告與各國儲備月表：</b>看第3季需求是否修訂、揭露缺口是否縮小，以及買方與賣方分布。若合計或國別資料修訂，規模比較也須同步更新。<sup><a href="#fn17">17</a><a href="#fn13">13</a></sup></div></div>
-  </div>
-  <div class="miss"><h3>這篇沒涵蓋的</h3><ul>
-    <li>WGC完整排名數值原表未取得，不能確認11月同期國家排行。<sup><a href="#fn13">13</a><a href="#fn14">14</a></sup></li>
-    <li>上海官方規劃原文、新試點名單與金額未取得；未知不是0。<sup><a href="#fn9">9</a></sup></li>
-    <li>德州ETF出售數量、轉換明細、逐筆成交日與成交價未列，不能用近5億美元、334根及約133,000盎司互除推算成交價或淨加碼。<sup><a href="#fn3">3</a><a href="#fn4">4</a></sup></li>
-    <li>12/11媒體盤後現貨跌幅有3.3%與3.91%兩種報價，官方同截點數據與精確取價時刻未取得，本文不裁定；兩家都寫現貨，不能解釋成期貨與現貨之差。<sup><a href="#fn23">23</a><a href="#fn24">24</a></sup></li>
-  </ul></div>
-
-  <div class="related">
-    <h3>相關議題<small>這篇沒展開、值得再追的問題；之後做成解析會在這裡加連結</small></h3>
-    <ol>
-      <li><span class="rq">中國持金數量增加，為何黃金儲備美元估值仍下降？</span><span class="rw">把買進數量與價格效應拆開，才能判斷配置變化。</span></li>
-      <li><span class="rq">官方購金的未揭露估計，和各國公開增持差多少？</span><span class="rw">缺口大小影響能否把需求歸因到個別買方。</span></li>
-      <li><span class="rq">黃金今年的回落，換成不同貨幣計價差多少？</span><span class="rw">可分辨金價與匯率變化對本幣價格的不同影響。</span></li>
-      <li><span class="rq">保險黃金試點的投資上限，和實際參與規模差多少？</span><span class="rw">避免把准許名單與最高額度當成已到位資金。</span></li>
-    </ol>
-  </div>
-</section>
-
-<section id="sources">
-  <h2 class="sec">來源與核對</h2>
-  <p class="trial"><b>這篇怎麼寫的：</b>本文以官方文件及原發布者數表為主，媒體只用標題與短述；未核實的排名與上海新規劃維持C級。月差、重量換算與圖形比例標示推算，WGC需求估計與官員立場分開處理。</p>
-  <div class="card srcbar" role="img" aria-label="實際引用註腳24則：A原始文件16則、單方說法1則、C媒體7則；依註腳則數計算，不依事實句數">
-    <div class="track"><i class="a" style="width:66.67%">原始文件16</i><i class="u" style="width:4.16%">1</i><i class="c" style="width:29.17%">媒體7</i></div>
-    <div class="keyl"><span><i style="background:var(--ok)"></i>A機關或原發布者原文：16則</span><span><i style="background:var(--tw)"></i>單方說法：1則（有官方原稿）</span><span><i style="background:var(--mid)"></i>C媒體：7則；B：0則</span></div>
-  </div>
-  <p class="note">按下列24則實際引用註腳計，每則只歸1級；同篇德州新聞稿的交割事實與官員立場分列註腳3、22。寬度＝各級則數÷24×100%，四捨五入後合計校正為100%。來源等級不代表估計已成實際交易。<span class="rj">研究者推算</span></p>
-  <div class="stats"><div class="stat"><b>24則</b><span>實際引用註腳</span></div><div class="stat"><b>16則</b><span>A級原始文件註腳</span></div><div class="stat"><b>7則</b><span>C級媒體註腳</span></div></div>
-  <div class="card fn"><ol>
-    <li id="fn1"><span class="lv lvA">A</span>世界黃金協會（WGC），《Gold Outlook 2027: Navigating the bends》，2026-12-10，表2、回落幅度段落及註1；本文只採已發生回顧與口徑。<a href="https://www.gold.org/goldhub/research/gold-outlook-2027">報告原文</a>。</li>
-    <li id="fn2"><span class="lv lvA">A</span>中國國家外匯管理局，《官方儲備資產》2026年月表，資料至2026-11；月差由本文核算。<a href="https://www.safe.gov.cn/safe/2026/0206/27116.html">2026年月表</a>。</li>
-    <li id="fn3"><span class="lv lvA">A</span>德州主計長，〈Comptroller Don Huffines Takes Delivery of Nearly Half a Billion Dollars in Gold, the First Gold Owned by the State in Modern History〉，2026-12-11（當地日期），交割、資金與金庫沿革段。<a href="https://comptroller.texas.gov/about/media-center/news/20261211-comptroller-don-huffines-takes-delivery-of-nearly-half-a-billion-dollars-in-gold-the-first-gold-owned-by-the-state-in-modern-history-1796934664310">交割新聞稿</a>。</li>
-    <li id="fn4"><span class="lv lvA">A</span>TTSTC，購金說明附件，隨2026-12-11新聞稿發布，第1頁Investment Rationale、Cost Efficiency與Investment Summary。<a href="https://assets.comptroller.texas.gov/press-release/12/12-11-26%20TRUST_GoldFS_12-10-26%20Handout_Proof2.pdf">官方附件</a>。既有ETF、未改策略與保管費安排；無淨加碼明細。</li>
-    <li id="fn5"><span class="lv lvA">A</span>中國國家外匯管理局，《官方儲備資產》2024年月表，資料至2024-12；月差、停增期間由本文核算。<a href="https://www.safe.gov.cn/safe/2022/0207/23934.html">2024年月表</a>。</li>
-    <li id="fn6"><span class="lv lvA">A</span>中國國家外匯管理局，《官方儲備資產》2025年月表，資料至2025-12；與前後年月表逐月銜接核算25個月。<a href="https://www.safe.gov.cn/safe/2025/0206/27115.html">2025年月表</a>。</li>
-    <li id="fn7"><span class="lv lvA">A</span>中國金融監管總局辦公廳，〈關於開展保險資金投資黃金業務試點的通知〉，金辦發〔2025〕7號；落款2025-01-22、公開發文2025-02-07，第1頁二（五）、二（九）、三（一）。<a href="https://www.nfra.gov.cn/cbircweb/download/downloadPdf?docId=1198119&amp;generaltype=1&amp;itemId=861">監管原始文件</a>。</li>
-    <li id="fn8"><span class="lv lvA">A</span>上海黃金交易所，〈多元市場凝聚合力，共築健康發展基石——上海黃金交易所首批保險類會員入市〉，2025-03-25。<a href="https://www.sge.com.cn/xwzx/NewsCenter_sge/10006597">入市公告</a>。</li>
-    <li id="fn9"><span class="lv lvC">C</span>新浪財經，上海保險資金試點擴圍短訊，2026-12-11 15:37（台灣／北京時間）。<a href="https://finance.sina.cn/7x24/2026-12-11/detail-inkctzrf3337788.d.html">媒體短訊</a>。官方原文本次未取得，保留規劃與缺值限制。</li>
-    <li id="fn10"><span class="lv lvC">C</span>鉅亨，〈10多年來最慘！黃金年內跌近35% 世界黃金協會：跌不深了 2027年反彈契機浮現〉，2026-12-10 15:50（台灣時間）。<a href="https://news.cnyes.com/news/id/6688175">原標題</a>。只用於核對標題口徑，不採預測。</li>
-    <li id="fn11"><span class="lv lvC">C</span>鉅亨，〈德州砸近5億美元掃進334根金條 財政主計長直言不信任美元〉，2026-12-11 16:10（台灣時間）。<a href="https://anuenews.cnyes.com/news/id/6690361">同篇報導</a>。僅核對標題，事實與官員引語回到註腳3、4、22。</li>
-    <li id="fn12"><span class="lv lvC">C</span>鉅亨，〈中國連續25個月增持黃金 儲備躍居全球第三 僅次於美、德〉，2026-12-09 20:20（台灣時間）。<a href="https://news.cnyes.com/news/id/6686450">原標題</a>。名次未升格為同期原表查核結果。</li>
-    <li id="fn13"><span class="lv lvA">A</span>WGC，《Gold Reserves by Country》，2026-12-03，資料月份與Update Schedule。<a href="https://www.gold.org/goldhub/data/gold-reserves-by-country">排名方法與更新說明</a>。數值原始活頁簿本次HTTP 403，未完整核對。</li>
-    <li id="fn14"><span class="lv lvC">C</span>南華早報，〈Has China’s 25-month gold-buying streak made it the world’s No 3 holder?〉，2026-12-09 17:30、17:32更新（香港時間）。<a href="https://www.scmp.com/economy/global-economy/article/3377431/has-chinas-25-month-gold-buying-streak-made-it-worlds-no-3-holder">排名報導</a>。保留「可能」及義、法不同觀察月限制。</li>
-    <li id="fn15"><span class="lv lvA">A</span>世界銀行，《Commodity Price Data》月資料活頁簿，2026-12-02更新，Monthly Prices!BR799～BR809及Description黃金定義。<a href="https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx">月價原表</a>。</li>
-    <li id="fn16"><span class="lv lvA">A</span>世界銀行，《World Bank Commodities Price Data (The Pink Sheet)》，2026-12-02，第2頁黃金列，用以覆核2026年9～11月月均價。<a href="https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf">月價PDF</a>。</li>
-    <li id="fn17"><span class="lv lvA">A</span>WGC，《Gold Demand Trends: Q3 2026 — Central Banks》，2026-11-03；數據至2026-09-30，含估計與後續修訂限制。<a href="https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-q3-2026/central-banks">需求報告</a>。</li>
-    <li id="fn18"><span class="lv lvA">A</span>WGC，《Methodology: Historical gold prices》，2025-11-20，第1頁Weights；1公噸＝約32,150.75金衡盎司。<a href="https://www.gold.org/sites/default/files/downloads/2025-12/historical_pricing_methodology.pdf">換算方法</a>。</li>
-    <li id="fn19"><span class="lv lvA">A</span>台灣中央銀行，《國際準備及外幣流動性資料》，期末2026-03-31，第1頁黃金數量與金額、第6頁成本註記。<a href="https://www.cbc.gov.tw/tw/dl-227165-ce5bb255defb44948bc9076bf9a79e12.html">3月底資料</a>。</li>
-    <li id="fn20"><span class="lv lvA">A</span>台灣中央銀行，《國際準備及外幣流動性資料》，期末2026-06-30，第1頁官方準備分類與黃金、第6頁成本註記。<a href="https://www.cbc.gov.tw/tw/dl-227783-7cce71fe863b4a5fa246143fa65eae99.html">6月底資料</a>。</li>
-    <li id="fn21"><span class="lv lvA">A</span>世界銀行，《Commodity Markets》商品價格頁，2026-12-02本期更新，列下一次價格更新2027-01-05，未列時分與時區。<a href="https://www.worldbank.org/en/research/commodity-markets">價格更新日程</a>。</li>
-    <li id="fn22"><span class="lv lvU">單方說法</span>德州主計長Don Huffines，2026-12-11新聞稿引語末段，貨幣貶值保險主張；有官方原稿，但效果未經獨立驗證。<a href="https://comptroller.texas.gov/about/media-center/news/20261211-comptroller-don-huffines-takes-delivery-of-nearly-half-a-billion-dollars-in-gold-the-first-gold-owned-by-the-state-in-modern-history-1796934664310">官員原話</a>。</li>
-    <li id="fn23"><span class="lv lvC">C</span>鉅亨，〈貴金屬盤後〉報導，2026-12-11 06:47（台灣時間），現貨跌3.3%。<a href="https://anuenews.cnyes.com/news/id/6688217">媒體報價</a>。精確取價截點與官方同時報價未取得。</li>
-    <li id="fn24"><span class="lv lvC">C</span>新浪財經，國際金價盤後報導，2026-12-11 06:00（北京時間），紐約尾盤現貨跌3.91%。<a href="https://finance.sina.cn/7x24/2026-12-11/detail-inkctemx5022654.d.html">媒體報價</a>。與註腳23未取得可比截點，僅列查核限制。</li>
-  </ol></div>
-  <p class="foot">原始文件中的數量、估計、上限及當事人立場分開列示；未取得的原文與報價截點保留限制。這頁是資訊整理，不是投資建議。</p>
-</section>
-
-</div>
+</div></div><div class="ff"><div class="fnote"><p>來源：SAFE三年月表。每格＝1⁠萬金衡盎司，格數＝月增量÷1⁠萬；選取月份呈現量級，完整2026⁠年數表如下。最大83與最小正值3相差逾20⁠倍，採單位圖；2024⁠年5⁠～⁠10⁠月各月均為0，並非缺值。2024-⁠01因缺前月資料，未畫成0。<span class="nb"><span class="rj">研究者推算</span><sup><a href="#fn2">2</a><a href="#fn5">5</a><a href="#fn6">6</a></sup></span></p></div></div></figure><p class="take">以2024⁠年10⁠月底7,280⁠萬為基期，11⁠月起逐月增加，經2025全年到2026⁠年11⁠月，共25⁠個月；累計增加614⁠萬金衡盎司，約190.98公噸。11⁠月底存量約2,455.31公噸、當月增加約19.91公噸。這些都是公開存量的差額與換算，不能據此辨識每筆成<span class="nb">交動機。<span class="rj">研究者推算</span><sup><a href="#fn2">2</a><a href="#fn5">5</a><a href="#fn6">6</a><a href="#fn18">18</a></sup></span></p><div class="tbl-wrap w"><table class="ptbl"><caption>中國2026⁠年月末黃金量與相鄰月差（萬金衡盎司）</caption><thead><tr><th>月份</th><th class="num">月增量</th><th class="num">月末存量</th><th>月差性質⁠／來源</th></tr></thead><tbody>
+<tr><td>1⁠月</td><td class="num">4</td><td class="num">7,419</td><td><span class="nb"><span class="rj">研究者推算</span><sup><a href="#fn2">2</a><a href="#fn6">6</a></sup></span></td></tr>
+<tr><td>2⁠月</td><td class="num">3</td><td class="num">7,422</td><td><span class="nb"><span class="rj">研究者推算</span><sup><a href="#fn2">2</a></sup></span></td></tr>
+<tr><td>3⁠月</td><td class="num">16</td><td class="num">7,438</td><td><span class="nb"><span class="rj">研究者推算</span><sup><a href="#fn2">2</a></sup></span></td></tr>
+<tr><td>4⁠月</td><td class="num">26</td><td class="num">7,464</td><td><span class="nb"><span class="rj">研究者推算</span><sup><a href="#fn2">2</a></sup></span></td></tr>
+<tr><td>5⁠月</td><td class="num">32</td><td class="num">7,496</td><td><span class="nb"><span class="rj">研究者推算</span><sup><a href="#fn2">2</a></sup></span></td></tr>
+<tr><td>6⁠月</td><td class="num">48</td><td class="num">7,544</td><td><span class="nb"><span class="rj">研究者推算</span><sup><a href="#fn2">2</a></sup></span></td></tr>
+<tr><td>7⁠月</td><td class="num">64</td><td class="num">7,608</td><td><span class="nb"><span class="rj">研究者推算</span><sup><a href="#fn2">2</a></sup></span></td></tr>
+<tr><td>8⁠月</td><td class="num">65</td><td class="num">7,673</td><td><span class="nb"><span class="rj">研究者推算</span><sup><a href="#fn2">2</a></sup></span></td></tr>
+<tr><td>9⁠月</td><td class="num">74</td><td class="num">7,747</td><td><span class="nb"><span class="rj">研究者推算</span><sup><a href="#fn2">2</a></sup></span></td></tr>
+<tr><td>10⁠月</td><td class="num">83</td><td class="num">7,830</td><td><span class="nb"><span class="rj">研究者推算</span><sup><a href="#fn2">2</a></sup></span></td></tr>
+<tr><td>11⁠月</td><td class="num">64</td><td class="num">7,894</td><td><span class="nb"><span class="rj">研究者推算</span><sup><a href="#fn2">2</a></sup></span></td></tr>
+</tbody></table></div><p class="note">月差＝當月減前月；2026⁠年1⁠月以前一年底7,415⁠萬為基期。2026⁠年初每月僅3⁠～⁠4⁠萬，10⁠月增至83⁠萬，11⁠月又降為64⁠萬，連續增加與速度固定是<span class="nb">兩回事。<span class="rj">研究者推算</span><sup><a href="#fn2">2</a><a href="#fn6">6</a></sup></span></p><figure class="fig w"><figcaption><h3 class="ft"><span class="ph">全球<wbr>官方<wbr>需求：</span><span class="ph">同<wbr>季<wbr>增加，</span><span class="ph">已揭露<wbr>部分<wbr>只占<wbr>合計<wbr>一部分</span></h3></figcaption><div class="plot2"><div aria-label="WGC官方部門淨需求估計，同為第3季：2025年226.3公噸，2026年321.2公噸，WGC表列年增42%" class="card rates" role="img">
+<div class="rr"><div class="nm">2025-Q3</div><div class="tr"><i class="net" style="width:70.45%"></i></div><div class="v"><b>226.3噸</b><small>含<wbr/><span class="nb">估計</span></small></div></div>
+<div class="rr"><div class="nm">2026-Q3</div><div class="tr"><i class="net" style="width:100%"></i></div><div class="v"><b>321.2噸</b><small>含<wbr/><span class="nb">估計</span></small></div></div>
+</div></div><div class="ff"><div class="fnote"><p>來源：WGC第3季需求報告，官方部門包含央行與其他官方機構；同季比較，WGC表列年增42%。橫條寬度＝各季數量÷321.2×100%。<span class="nb"><span class="rj">研究者推算</span><sup><a href="#fn17">17</a></sup></span></p></div></div></figure><figure class="fig w"><div class="plot2"><div aria-label="2026年第3季官方需求總估計321.2公噸：已揭露淨買進約120噸，占約37.36%；其餘估計差額約201.2噸，占約62.64%；差額僅供圖示" class="card band" role="img">
+<div class="rowlab">2026-Q3總<wbr/>估計<wbr/>321.2公噸，<wbr/>拆成<wbr/>兩<wbr/>部分</div>
+<div class="track"><div class="seg num" style="width:37.36%"></div><div class="seg no" style="width:62.64%"></div></div>
+<div class="keyl"><span><i style="background:var(--b-net)"></i>已揭露淨買進：約120噸（約37.36%）</span><span><i style="background:var(--b-oth);color:var(--ink)"></i>其餘估計差額：約201.2噸（約62.64%）</span></div>
+</div></div></figure><p class="note">120噸為原文四捨五入約數；其餘約201.2＝321.2−120，分段各除以321.2換算比例。這是同一合計的拆分，不能再相加為額外需求，也不是精確未揭露<span class="nb">交易量。<span class="rj">研究者推算</span><sup><a href="#fn17">17</a></sup></span></p><p class="take">WGC指出約63%的當季官方需求來自未揭露活動估計，可能涉及延遲申報或不公開，不能全指定為中國購買。同季俄羅斯持有量減少19噸，也顯示官方買方並未一致行動；這筆國別變動不能再從另一國買量扣除，當成<span class="nb">全球合計。<sup><a href="#fn17">17</a></sup></span></p><h3 class="subh"><span class="ph">程序<wbr>日期：</span><span class="ph">明確<wbr>更新、<wbr>一般<wbr>慣例<wbr>與報送<wbr>期限<wbr>分開</span></h3><div class="tbl-wrap w"><table class="ctbl"><thead><tr><th>程序</th><th>何時</th><th>日期的用途</th></tr></thead><tbody>
+<tr><td><div>世界銀<span class="nb">行月價</span></div></td><td data-l="何時"><div>2027-⁠01-⁠05</div></td><td data-l="日期的​用途"><div>已排定更新；未列時分、時區，結<span class="nb">果未公布。<sup><a href="#fn21">21</a></sup></span></div></td></tr>
+<tr><td><div>WGC儲<span class="nb">備月檔</span></div></td><td data-l="何時"><div>每月前10⁠日</div></td><td data-l="日期的​用途"><div>一般更新慣例，資料通常落後2⁠個月，非指定<span class="nb">單日承諾。<sup><a href="#fn13">13</a></sup></span></div></td></tr>
+<tr><td><div>保險試<span class="nb">點季報</span></div></td><td data-l="何時"><div>12/31季末後5⁠個工<span class="nb">作日內</span></div></td><td data-l="日期的​用途"><div>向監管報送；不等於公眾發布日，不換算未核對假日的<span class="nb">日曆日期。<sup><a href="#fn7">7</a></sup></span></div></td></tr>
+</tbody></table></div><h3 class="subh"><span class="ph">從暫停<wbr>增持、<wbr>既有<wbr>試點，</span><span class="ph">到本次<wbr>交割</span></h3><ol class="tl w">
+<li class="us"><div class="d">2024-⁠05⁠～<wbr>⁠10<small>中<span class="nb">國月末</span></small></div><div class="e">黃金量維持7,280⁠萬金衡盎司，每月差額均為0。<span class="nb"><span class="rj">研究者推算</span><sup><a href="#fn5">5</a></sup></span></div></li>
+<li class="us"><div class="d">2024-⁠11</div><div class="e">增至7,296⁠萬金衡盎司，本輪連<span class="nb">增起點。<span class="rj">研究者推算</span><sup><a href="#fn5">5</a></sup></span></div></li>
+<li class="us"><div class="d">2025-⁠02-⁠07</div><div class="e">保險資金黃金試點通知公開發文；文件落款為1/22，兩個日期<span class="nb">用途不同。<sup><a href="#fn7">7</a></sup></span></div></li>
+<li class="us"><div class="d">2025-⁠03-⁠25</div><div class="e">上金所公布首批4⁠家保險機構會<span class="nb">員已入市。<sup><a href="#fn8">8</a></sup></span></div></li>
+<li class="tw"><div class="d">2026-⁠03-⁠31<br/>2026-⁠06-⁠30</div><div class="e">台灣央行兩期黃金量同為13.63百萬純金金衡盎司，詳見<a href="#s5">官方數表</a><span class="nb">。<sup><a href="#fn19">19</a><a href="#fn20">20</a></sup></span></div></li>
+<li class="us"><div class="d">2026-⁠11-⁠03</div><div class="e">WGC發布第3季需求估計，觀察期截至<span class="nb">9/30。<sup><a href="#fn17">17</a></sup></span></div></li>
+<li class="us"><div class="d">2026-⁠11-⁠30</div><div class="e">中國月末持金7,894⁠萬金衡盎司；WGC美元金價年初至今報酬亦以這一天<span class="nb">為截止日。<sup><a href="#fn2">2</a><a href="#fn1">1</a></sup></span></div></li>
+<li class="us"><div class="d">2026-⁠12-⁠02</div><div class="e">世界銀行更新月價，11⁠月黃金月均為3,821美元⁠／<span class="nb">金衡盎司。<sup><a href="#fn15">15</a><a href="#fn16">16</a></sup></span></div></li>
+<li class="us big"><div class="d">2026-⁠12-⁠11<small>德州當地；時<span class="nb">分未列</span></small></div><div class="e">德州公告金條已交割，附件揭露原有ETF曝險與工具改變。此為公告日，不是逐<span class="nb">筆成交日。<sup><a href="#fn3">3</a><a href="#fn4">4</a></sup></span></div></li>
+<li class="us"><div class="d">2026-⁠12-⁠11<small>15:37，台灣⁠／北<span class="nb">京時間</span></small></div><div class="e">新浪轉述上海規劃；官方原文與新增規模<span class="nb">未取得。<span class="lv lvC">C</span><sup><a href="#fn9">9</a></sup></span></div></li>
+<li class="fut"><div class="d">2027-⁠01-⁠05<small>時分⁠／時<span class="nb">區未列</span></small></div><div class="e">世界銀行已排定下一次月價更新；12⁠月結果<span class="nb">尚未公布。<sup><a href="#fn21">21</a></sup></span></div></li>
+</ol><p class="note">各國事件按日期排列，並非共同政策程序；德州公告未列時分，不能推算與台灣當日報導的<span class="nb">發布先後。<sup><a href="#fn3">3</a><a href="#fn11">11</a></sup></span></p></div></section><section id="s4" class="tA"><div class="g"><h2 class="sec"><span class="k"><i>4</i>各方說法</span><span class="c"><span class="ph">持有<wbr>黃金的<wbr>理由，</span><span class="ph">不能<wbr>當成<wbr>價格<wbr>保證</span></span></h2><p class="take">數量、制度與官員立場要分開讀。德州官員談保險，基金附件強調小配置；中國數表沒有逐筆動機，WGC合計又有估計缺口，均不足以推出「官方全<span class="nb">面轉向」。<sup><a href="#fn22">22</a><a href="#fn4">4</a><a href="#fn2">2</a><a href="#fn17">17</a></sup></span></p><div class="cl w"><div class="cc"><div class="top"><span class="lv lvA">A</span></div><p class="who"><span class="ph">WGC：</span><span class="ph">合計<wbr>需求<wbr>含<wbr>估計</span></p><p class="say">報告估計第3季官方淨需求321.2噸，並交代已揭露淨買進約<span class="nb">120噸。<sup><a href="#fn17">17</a></sup></span></p><p class="chk"><b>核對</b>這是原發布者的需求估計，並非各政府逐筆交易統計；其註腳也保留遲報後修<span class="nb">訂的可能。<sup><a href="#fn17">17</a></sup></span></p></div><div class="cc"><div class="top"><span class="lv lvA">A</span></div><p class="who"><span class="ph">SAFE：</span><span class="ph">公布量，</span><span class="ph">未交代<wbr>每筆<wbr>理由</span></p><p class="say">三年月表可用來核算連續增加與速度變化，不能替每筆成交補上<span class="nb">政策動機。<sup><a href="#fn2">2</a><a href="#fn5">5</a><a href="#fn6">6</a></sup></span></p><p class="chk"><b>核對</b>2024⁠年曾停增，2026⁠年11⁠月也比10⁠月放緩；連續性不等於固<span class="nb">定節奏。<span class="rj">研究者推算</span><sup><a href="#fn5">5</a><a href="#fn2">2</a></sup></span></p></div><div class="cc"><div class="top"><span class="lv lvU">單方說法</span></div><p class="who"><span class="ph">德州<wbr>主計長：</span><span class="ph">貨幣貶值<wbr>保險</span></p><p class="say">主計長Don Huffines（哈芬斯）稱黃金可保護德州民眾、作為貨幣貶值保險。這是官員持金理由，不能據此證明美元已發生<span class="nb">信用事件。<sup><a href="#fn22">22</a></sup></span></p><details class="oq"><summary><span><b>原文</b>德州<wbr>12/11新聞稿，<wbr>主計長<wbr>引語<wbr>末段</span></summary><q>Texas needs insurance, and this gold will help protect Texans as the currency is debased.</q><sup><a href="#fn22">22</a></sup></details><p class="chk"><b>核對</b>交割可由新聞稿確認；保障效果仍是當事<span class="nb">人的主張。<sup><a href="#fn3">3</a><a href="#fn22">22</a></sup></span></p></div><div class="cc"><div class="top"><span class="lv lvA">A</span></div><p class="who"><span class="ph">TTSTC：</span><span class="ph">改<wbr>工具，</span><span class="ph">未改<wbr>策略</span></p><p class="say">附件把交易定位為適量配置，延續既有黃金曝險；另列已取得0美元保<span class="nb">管費安排。<sup><a href="#fn4">4</a></sup></span></p><p class="chk"><b>核對</b>保管費為零不代表運送、交易等總成本為零。新聞稿的不到2%與附件的未改策略，限制了把本筆交易解讀成整體轉<span class="nb">向的空間。<sup><a href="#fn3">3</a><a href="#fn4">4</a></sup></span></p></div><div class="cc"><div class="top"><span class="lv lvA">A</span></div><p class="who"><span class="ph">金融監管<wbr>總局：</span><span class="ph">有<wbr>上限，</span><span class="ph">也有<wbr>操作<wbr>限制</span></p><p class="say">2025試點要求遵守1%帳面餘額上限、不得實物出入庫，並在季末後5⁠個工作日內向<span class="nb">監管報送。<sup><a href="#fn7">7</a></sup></span></p><p class="chk"><b>核對</b>這些是舊制條件，不是上海擴圍的新核准；也不能以首批4⁠家除以10⁠家，當成資<span class="nb">金到位率。<sup><a href="#fn7">7</a><a href="#fn8">8</a><a href="#fn9">9</a></sup></span></p></div></div><p class="note">本文未取得獨立反對者針對這筆德州交易的聲明。可核對的限制包括中國停增前例、德州未改策略，以及俄羅斯第3季減持19噸；這些只限制外推，也不能反過來證明本次買盤一定只<span class="nb">是一次性。<sup><a href="#fn5">5</a><a href="#fn4">4</a><a href="#fn17">17</a></sup></span></p></div></section><section id="s5" class="tB"><div class="g"><h2 class="sec"><span class="k"><i>5</i>台灣官方數字</span><span class="c"><span class="ph">對台灣：</span><span class="ph">央行<wbr>兩期<wbr>黃金<wbr>量<wbr>相同，</span><span class="ph">帳面<wbr>金額<wbr>按<wbr>成本<wbr>列示</span></span></h2><p class="take">本文取得的台灣央行2026⁠年3⁠月底與6⁠月底資料，黃金數量均為13.63百萬純金金衡盎司；帳面金額分別為4,834與4,861百萬美元。不能單憑金額變動<span class="nb">寫成購金。<sup><a href="#fn19">19</a><a href="#fn20">20</a></sup></span></p><div class="tbl-wrap w"><table class="ptbl"><caption>台灣央行黃金官方數字；重量與金額單位各期一致</caption><thead><tr><th>期末日期</th><th class="num">黃金數量<br/>百萬純金金衡盎司</th><th class="num">黃金帳面成本<br/>百萬美元</th><th>來源</th></tr></thead><tbody>
+<tr><td>2026-⁠03-⁠31</td><td class="num">13.63</td><td class="num">4,834</td><td>央行第1、<span class="nb">6頁<sup><a href="#fn19">19</a></sup></span></td></tr>
+<tr><td>2026-⁠06-⁠30</td><td class="num">13.63</td><td class="num">4,861</td><td>央行第1、<span class="nb">6頁<sup><a href="#fn20">20</a></sup></span></td></tr>
+</tbody></table></div><p class="note">13.63百萬即1,363⁠萬純金金衡盎司；4,834⁠／4,861百萬美元即48.34⁠／48.61⁠億美元。這是單位換算，不是用金價估<span class="nb">算市值。<span class="rj">研究者推算</span><sup><a href="#fn19">19</a><a href="#fn20">20</a></sup></span></p><p class="take">央行把黃金與外匯存底分列在「官方準備資產」之下，並註明黃金按成本列帳。以6⁠月底為例，外匯存底597,152百萬美元、官方準備資產602,013百萬美元，黃金4,861百萬美元另列；因此不能把外匯存底稱為已包含黃金市值。這些是指定期末數字，並非12⁠月<span class="nb">即時部位。<sup><a href="#fn20">20</a></sup></span></p></div></section><section id="s6" class=""><div class="g"><h2 class="sec"><span class="k"><i>6</i>接下來看什麼</span><span class="c">用<wbr>月差、<wbr>合計<wbr>曝<wbr>險<wbr>與正式<wbr>名單<wbr>更新<wbr>判斷</span></h2><p class="take">判斷是否有新增需求，要確認持有量是否增加、工具轉換後合計部位是否變大，以及規劃是否出現正式文件與實際資金。已確認的單一更新日是世界銀行2027-⁠01-⁠05，其餘須保留各自的<span class="nb">日期狀態。<sup><a href="#fn2">2</a><a href="#fn4">4</a><a href="#fn9">9</a><a href="#fn21">21</a></sup></span></p><div class="nx w">
+<div class="nr"><div class="d">2027-⁠01-⁠05</div><div class="t"><b>世界銀行商品價格資料：</b>看12⁠月黃金月均價及歷史修訂，依新數字更新月價圖。官網未列時分或時區；價格變動本身仍無法辨認官方購<span class="nb">金的影響。<sup><a href="#fn21">21</a><a href="#fn15">15</a></sup></span></div></div>
+<div class="nr"><div class="d">每月前10⁠日<br/>一般慣例</div><div class="t"><b>WGC官方黃金儲備月檔：</b>核對各國數量、觀察月份及是否包含國際組織；取得原始數值表，才能提高「第三名」比較的查核程度。資料一般落後2⁠個月，這不是承諾某個<span class="nb">單日發布。<sup><a href="#fn13">13</a><a href="#fn14">14</a></sup></span></div></div>
+<div class="nr"><div class="d u">中國12⁠月數據<br/>發布日未確認</div><div class="t"><b>SAFE官方儲備資產表：</b>看黃金金衡盎司及相鄰月差；若不再增加，連增月數就須更新。單次減速只能寫速度變慢，不能以美元估值升降判定<span class="nb">是否買進。<sup><a href="#fn2">2</a><a href="#fn5">5</a><a href="#fn6">6</a></sup></span></div></div>
+<div class="nr"><div class="d">12/31季末後<br/>5⁠個工作日內</div><div class="t"><b>保險試點業務定期報告：</b>這是向金融監管總局報送的期限，並非公眾發布日。只有公開的名單與實際部位，才能確認參與和投入規模；本文未換算確<span class="nb">切日曆日。<sup><a href="#fn7">7</a></sup></span></div></div>
+<div class="nr"><div class="d u">日期未定</div><div class="t"><b>TTSTC／ESF後續投資與財務文件：</b>同看ETF、實物與合計黃金曝險，不能只數新增金條。須有可比較的合計部位，才能區分工具替換與淨加碼；本次附件未提供<span class="nb">續買排程。<sup><a href="#fn3">3</a><a href="#fn4">4</a></sup></span></div></div>
+<div class="nr"><div class="d u">日期未定</div><div class="t"><b>上海規劃原文及監管正式擴圍文件：</b>先確認新增名單、資格、上限與生效日，再核對公開實際部位；正式規則與投入量都有證據，才把政策方向改寫為可<span class="nb">量化進展。<sup><a href="#fn9">9</a><a href="#fn7">7</a><a href="#fn8">8</a></sup></span></div></div>
+<div class="nr"><div class="d u">後續報告日<br/>本材料未確認</div><div class="t"><b>WGC需求報告與各國儲備月表：</b>看第3季需求是否修訂、揭露缺口是否縮小，以及買方與賣方分布。若合計或國別資料修訂，規模比較也須<span class="nb">同步更新。<sup><a href="#fn17">17</a><a href="#fn13">13</a></sup></span></div></div>
+</div><div class="miss w"><h3>這篇<wbr/>沒涵蓋的</h3><ul>
+<li>WGC完整排名數值原表未取得，不能確認11⁠月同期<span class="nb">國家排行。<sup><a href="#fn13">13</a><a href="#fn14">14</a></sup></span></li>
+<li>上海官方規劃原文、新試點名單與金額未取得；未<span class="nb">知不是0。<sup><a href="#fn9">9</a></sup></span></li>
+<li>德州ETF出售數量、轉換明細、逐筆成交日與成交價未列，不能用近5⁠億美元、334根及約133,000盎司互除推算成交價<span class="nb">或淨加碼。<sup><a href="#fn3">3</a><a href="#fn4">4</a></sup></span></li>
+<li>12/11媒體盤後現貨跌幅有3.3%與3.91%兩種報價，官方同截點數據與精確取價時刻未取得，本文不裁定；兩家都寫現貨，不能解釋成期貨與<span class="nb">現貨之差。<sup><a href="#fn23">23</a><a href="#fn24">24</a></sup></span></li>
+</ul></div><div class="related w">
+<h3>相關議題<small>這篇沒展開、值得再追的問題；之後做成解析會在這裡<span class="nb">加連結</span></small></h3>
+<ol>
+<li><span class="rq">中國<wbr/>持<wbr/>金<wbr/>數量<wbr/>增加，<wbr/>為何<wbr/>黃金<wbr/>儲備<wbr/>美元<wbr/>估值<wbr/>仍<wbr/>下降？</span><span class="rw">把買進數量與價格效應拆開，才能判斷配置變化。</span></li>
+<li><span class="rq">官方<wbr/>購金的<wbr/>未揭露<wbr/>估計，<wbr/>和各國<wbr/>公開<wbr/>增<wbr/>持<wbr/>差<wbr/>多少？</span><span class="rw">缺口大小影響能否把需求歸因到個別買方。</span></li>
+<li><span class="rq">黃金<wbr/>今年的<wbr/>回落，<wbr/>換成<wbr/>不同<wbr/>貨幣<wbr/>計價<wbr/>差<wbr/>多少？</span><span class="rw">可分辨金價與匯率變化對本幣價格的不同影響。</span></li>
+<li><span class="rq">保險<wbr/>黃金<wbr/>試點的<wbr/>投資<wbr/>上限，<wbr/>和實際<wbr/>參與<wbr/>規模<wbr/>差<wbr/>多少？</span><span class="rw">避免把准許名單與最高額度當成已到位資金。</span></li>
+</ol>
+</div></div></section></main><section id="sources" class="src"><div class="g"><h2 class="sec"><span class="k"><i></i></span><span class="c">來源<wbr>與核對</span></h2><p class="trial"><b>這篇怎麼寫的：</b>本文以官方文件及原發布者數表為主，媒體只用標題與短述；未核實的排名與上海新規劃維持C級。月差、重量換算與圖形比例標示推算，WGC需求估計與官員立場分<span class="nb">開處理。</span></p><div class="w"><svg class="dots" viewBox="0 0 884 30" role="img" aria-label="註腳 24 則：官方原文 16 則、單方說法 1 則、單一媒體 7 則" xmlns="http://www.w3.org/2000/svg"><circle class="sd sdA" cx="15" cy="15" r="12.5" data-t="第 1 則|官方原文" /><text class="sdt sdtA" x="15" y="19.6" text-anchor="middle" >1</text><circle class="sd sdA" cx="49" cy="15" r="12.5" data-t="第 2 則|官方原文" /><text class="sdt sdtA" x="49" y="19.6" text-anchor="middle" >2</text><circle class="sd sdA" cx="83" cy="15" r="12.5" data-t="第 3 則|官方原文" /><text class="sdt sdtA" x="83" y="19.6" text-anchor="middle" >3</text><circle class="sd sdA" cx="117" cy="15" r="12.5" data-t="第 4 則|官方原文" /><text class="sdt sdtA" x="117" y="19.6" text-anchor="middle" >4</text><circle class="sd sdA" cx="151" cy="15" r="12.5" data-t="第 5 則|官方原文" /><text class="sdt sdtA" x="151" y="19.6" text-anchor="middle" >5</text><circle class="sd sdA" cx="185" cy="15" r="12.5" data-t="第 6 則|官方原文" /><text class="sdt sdtA" x="185" y="19.6" text-anchor="middle" >6</text><circle class="sd sdA" cx="219" cy="15" r="12.5" data-t="第 7 則|官方原文" /><text class="sdt sdtA" x="219" y="19.6" text-anchor="middle" >7</text><circle class="sd sdA" cx="253" cy="15" r="12.5" data-t="第 8 則|官方原文" /><text class="sdt sdtA" x="253" y="19.6" text-anchor="middle" >8</text><circle class="sd sdC" cx="287" cy="15" r="12.5" data-t="第 9 則|單一媒體" /><text class="sdt sdtC" x="287" y="19.6" text-anchor="middle" >9</text><circle class="sd sdC" cx="321" cy="15" r="12.5" data-t="第 10 則|單一媒體" /><text class="sdt sdtC" x="321" y="19.6" text-anchor="middle" >10</text><circle class="sd sdC" cx="355" cy="15" r="12.5" data-t="第 11 則|單一媒體" /><text class="sdt sdtC" x="355" y="19.6" text-anchor="middle" >11</text><circle class="sd sdC" cx="389" cy="15" r="12.5" data-t="第 12 則|單一媒體" /><text class="sdt sdtC" x="389" y="19.6" text-anchor="middle" >12</text><circle class="sd sdA" cx="423" cy="15" r="12.5" data-t="第 13 則|官方原文" /><text class="sdt sdtA" x="423" y="19.6" text-anchor="middle" >13</text><circle class="sd sdC" cx="457" cy="15" r="12.5" data-t="第 14 則|單一媒體" /><text class="sdt sdtC" x="457" y="19.6" text-anchor="middle" >14</text><circle class="sd sdA" cx="491" cy="15" r="12.5" data-t="第 15 則|官方原文" /><text class="sdt sdtA" x="491" y="19.6" text-anchor="middle" >15</text><circle class="sd sdA" cx="525" cy="15" r="12.5" data-t="第 16 則|官方原文" /><text class="sdt sdtA" x="525" y="19.6" text-anchor="middle" >16</text><circle class="sd sdA" cx="559" cy="15" r="12.5" data-t="第 17 則|官方原文" /><text class="sdt sdtA" x="559" y="19.6" text-anchor="middle" >17</text><circle class="sd sdA" cx="593" cy="15" r="12.5" data-t="第 18 則|官方原文" /><text class="sdt sdtA" x="593" y="19.6" text-anchor="middle" >18</text><circle class="sd sdA" cx="627" cy="15" r="12.5" data-t="第 19 則|官方原文" /><text class="sdt sdtA" x="627" y="19.6" text-anchor="middle" >19</text><circle class="sd sdA" cx="661" cy="15" r="12.5" data-t="第 20 則|官方原文" /><text class="sdt sdtA" x="661" y="19.6" text-anchor="middle" >20</text><circle class="sd sdA" cx="695" cy="15" r="12.5" data-t="第 21 則|官方原文" /><text class="sdt sdtA" x="695" y="19.6" text-anchor="middle" >21</text><circle class="sd sdU" cx="729" cy="15" r="12.5" data-t="第 22 則|單方說法" /><text class="sdt sdtU" x="729" y="19.6" text-anchor="middle" >22</text><circle class="sd sdC" cx="763" cy="15" r="12.5" data-t="第 23 則|單一媒體" /><text class="sdt sdtC" x="763" y="19.6" text-anchor="middle" >23</text><circle class="sd sdC" cx="797" cy="15" r="12.5" data-t="第 24 則|單一媒體" /><text class="sdt sdtC" x="797" y="19.6" text-anchor="middle" >24</text></svg><ul class="lg srck"><li><i class="kA"></i>官方原文 16 則</li><li><i class="kU"></i>單方說法 1 則</li><li><i class="kC"></i>單一媒體 7 則</li></ul><p class="note srcn">圓點裡的數字就是註<span class="nb">腳編號。</span></p></div><p class="note">按下列24則實際引用註腳計，每則只歸1⁠級；同篇德州新聞稿的交割事實與官員立場分列註腳3、22。寬度＝各級則數÷24×100%，四捨五入後合計校正為100%。來源等級不代表估計已成實<span class="nb">際交易。<span class="rj">研究者推算</span></span></p><div class="stats"><div class="stat"><b>24則</b><span>實際<wbr/>引用<wbr/>註腳</span></div><div class="stat"><b>16則</b><span>A<wbr/>級<wbr/>原始<wbr/>文件<wbr/>註腳</span></div><div class="stat"><b>7則</b><span>C<wbr/>級<wbr/>媒體<wbr/>註腳</span></div></div><div class="fn full2"><ol>
+<li id="fn1"><span class="lv lvA">A</span>世界黃金協會（WGC），《Gold Outlook 2027: Navigating the bends》，2026-⁠12-⁠10，表2、回落幅度段落及註1；本文只採已發生回顧與口徑。<a href="https://www.gold.org/goldhub/research/gold-outlook-2027">報告原文</a>。</li>
+<li id="fn2"><span class="lv lvA">A</span>中國國家外匯管理局，《官方儲備資產》2026⁠年月表，資料至2026-⁠11；月差由本文核算。<a href="https://www.safe.gov.cn/safe/2026/0206/27116.html">2026⁠年月表</a>。</li>
+<li id="fn3"><span class="lv lvA">A</span>德州主計長，〈Comptroller Don Huffines Takes Delivery of Nearly Half a Billion Dollars in Gold, the First Gold Owned by the State in Modern History〉，2026-⁠12-⁠11（當地日期），交割、資金與金庫沿革段。<a href="https://comptroller.texas.gov/about/media-center/news/20261211-comptroller-don-huffines-takes-delivery-of-nearly-half-a-billion-dollars-in-gold-the-first-gold-owned-by-the-state-in-modern-history-1796934664310">交割新聞稿</a>。</li>
+<li id="fn4"><span class="lv lvA">A</span>TTSTC，購金說明附件，隨2026-⁠12-⁠11新聞稿發布，第1頁Investment Rationale、Cost Efficiency與Investment Summary。<a href="https://assets.comptroller.texas.gov/press-release/12/12-11-26%20TRUST_GoldFS_12-10-26%20Handout_Proof2.pdf">官方附件</a>。既有ETF、未改策略與保管費安排；無淨加碼明細。</li>
+<li id="fn5"><span class="lv lvA">A</span>中國國家外匯管理局，《官方儲備資產》2024⁠年月表，資料至2024-⁠12；月差、停增期間由本文核算。<a href="https://www.safe.gov.cn/safe/2022/0207/23934.html">2024⁠年月表</a>。</li>
+<li id="fn6"><span class="lv lvA">A</span>中國國家外匯管理局，《官方儲備資產》2025⁠年月表，資料至2025-⁠12；與前後年月表逐月銜接核算25⁠個月。<a href="https://www.safe.gov.cn/safe/2025/0206/27115.html">2025⁠年月表</a>。</li>
+<li id="fn7"><span class="lv lvA">A</span>中國金融監管總局辦公廳，〈關於開展保險資金投資黃金業務試點的通知〉，金辦發〔2025〕7號；落款2025-⁠01-⁠22、公開發文2025-⁠02-⁠07，第1頁二（五）、二（九）、三（一）。<a href="https://www.nfra.gov.cn/cbircweb/download/downloadPdf?docId=1198119&amp;generaltype=1&amp;itemId=861">監管原始文件</a>。</li>
+<li id="fn8"><span class="lv lvA">A</span>上海黃金交易所，〈多元市場凝聚合力，共築健康發展基石——上海黃金交易所首批保險類會員入市〉，2025-⁠03-⁠25。<a href="https://www.sge.com.cn/xwzx/NewsCenter_sge/10006597">入市公告</a>。</li>
+<li id="fn9"><span class="lv lvC">C</span>新浪財經，上海保險資金試點擴圍短訊，2026-⁠12-⁠11 15:37（台灣⁠／北京時間）。<a href="https://finance.sina.cn/7x24/2026-12-11/detail-inkctzrf3337788.d.html">媒體短訊</a>。官方原文本次未取得，保留規劃與缺值限制。</li>
+<li id="fn10"><span class="lv lvC">C</span>鉅亨，〈10多年來最慘！黃金年內跌近35% 世界黃金協會：跌不深了 2027⁠年反彈契機浮現〉，2026-⁠12-⁠10 15:50（台灣時間）。<a href="https://news.cnyes.com/news/id/6688175">原標題</a>。只用於核對標題口徑，不採預測。</li>
+<li id="fn11"><span class="lv lvC">C</span>鉅亨，〈德州砸近5⁠億美元掃進334根金條 財政主計長直言不信任美元〉，2026-⁠12-⁠11 16:10（台灣時間）。<a href="https://anuenews.cnyes.com/news/id/6690361">同篇報導</a>。僅核對標題，事實與官員引語回到註腳3、4、22。</li>
+<li id="fn12"><span class="lv lvC">C</span>鉅亨，〈中國連續25⁠個月增持黃金 儲備躍居全球第三 僅次於美、德〉，2026-⁠12-⁠09 20:20（台灣時間）。<a href="https://news.cnyes.com/news/id/6686450">原標題</a>。名次未升格為同期原表查核結果。</li>
+<li id="fn13"><span class="lv lvA">A</span>WGC，《Gold Reserves by Country》，2026-⁠12-⁠03，資料月份與Update Schedule。<a href="https://www.gold.org/goldhub/data/gold-reserves-by-country">排名方法與更新說明</a>。數值原始活頁簿本次HTTP 403，未完整核對。</li>
+<li id="fn14"><span class="lv lvC">C</span>南華早報，〈Has China’s 25-month gold-buying streak made it the world’s No 3 holder?〉，2026-⁠12-⁠09 17:30、17:32更新（香港時間）。<a href="https://www.scmp.com/economy/global-economy/article/3377431/has-chinas-25-month-gold-buying-streak-made-it-worlds-no-3-holder">排名報導</a>。保留「可能」及義、法不同觀察月限制。</li>
+<li id="fn15"><span class="lv lvA">A</span>世界銀行，《Commodity Price Data》月資料活頁簿，2026-⁠12-⁠02更新，Monthly Prices!BR799～BR809及Description黃金定義。<a href="https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx">月價原表</a>。</li>
+<li id="fn16"><span class="lv lvA">A</span>世界銀行，《World Bank Commodities Price Data (The Pink Sheet)》，2026-⁠12-⁠02，第2頁黃金列，用以覆核2026⁠年9⁠～⁠11⁠月月均價。<a href="https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf">月價PDF</a>。</li>
+<li id="fn17"><span class="lv lvA">A</span>WGC，《Gold Demand Trends: Q3 2026 — Central Banks》，2026-⁠11-⁠03；數據至2026-⁠09-⁠30，含估計與後續修訂限制。<a href="https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-q3-2026/central-banks">需求報告</a>。</li>
+<li id="fn18"><span class="lv lvA">A</span>WGC，《Methodology: Historical gold prices》，2025-⁠11-⁠20，第1頁Weights；1公噸＝約32,150.75金衡盎司。<a href="https://www.gold.org/sites/default/files/downloads/2025-12/historical_pricing_methodology.pdf">換算方法</a>。</li>
+<li id="fn19"><span class="lv lvA">A</span>台灣中央銀行，《國際準備及外幣流動性資料》，期末2026-⁠03-⁠31，第1頁黃金數量與金額、第6頁成本註記。<a href="https://www.cbc.gov.tw/tw/dl-227165-ce5bb255defb44948bc9076bf9a79e12.html">3⁠月底資料</a>。</li>
+<li id="fn20"><span class="lv lvA">A</span>台灣中央銀行，《國際準備及外幣流動性資料》，期末2026-⁠06-⁠30，第1頁官方準備分類與黃金、第6頁成本註記。<a href="https://www.cbc.gov.tw/tw/dl-227783-7cce71fe863b4a5fa246143fa65eae99.html">6⁠月底資料</a>。</li>
+<li id="fn21"><span class="lv lvA">A</span>世界銀行，《Commodity Markets》商品價格頁，2026-⁠12-⁠02本期更新，列下一次價格更新2027-⁠01-⁠05，未列時分與時區。<a href="https://www.worldbank.org/en/research/commodity-markets">價格更新日程</a>。</li>
+<li id="fn22"><span class="lv lvU">單方說法</span>德州主計長Don Huffines，2026-⁠12-⁠11新聞稿引語末段，貨幣貶值保險主張；有官方原稿，但效果未經獨立驗證。<a href="https://comptroller.texas.gov/about/media-center/news/20261211-comptroller-don-huffines-takes-delivery-of-nearly-half-a-billion-dollars-in-gold-the-first-gold-owned-by-the-state-in-modern-history-1796934664310">官員原話</a>。</li>
+<li id="fn23"><span class="lv lvC">C</span>鉅亨，〈貴金屬盤後〉報導，2026-⁠12-⁠11 06:47（台灣時間），現貨跌3.3%。<a href="https://anuenews.cnyes.com/news/id/6688217">媒體報價</a>。精確取價截點與官方同時報價未取得。</li>
+<li id="fn24"><span class="lv lvC">C</span>新浪財經，國際金價盤後報導，2026-⁠12-⁠11 06:00（北京時間），紐約尾盤現貨跌3.91%。<a href="https://finance.sina.cn/7x24/2026-12-11/detail-inkctemx5022654.d.html">媒體報價</a>。與註腳23未取得可比截點，僅列查核限制。</li>
+</ol></div><p class="foot">原始文件中的數量、估計、上限及當事人立場分開列示；未取得的原文與報價截點保留限制。這頁是資訊整理，不是投<span class="nb">資建議。</span></p></div></section>
+<div id="tip" role="status"></div>
+<script>(function(){
+  var tip=document.getElementById('tip');
+  function show(parts,x,y,cls){
+    tip.className=cls||'';tip.textContent='';
+    parts.forEach(function(p,i){var e=document.createElement(i?'span':'b');e.textContent=p;e.style.display='block';tip.appendChild(e);});
+    tip.classList.add('on');
+    var w=tip.offsetWidth,h=tip.offsetHeight,X=x+16,Y=y+18;
+    if(X+w>innerWidth-10)X=Math.max(10,x-w-14);
+    if(Y+h>innerHeight-10)Y=y-h-14;
+    tip.style.left=X+'px';tip.style.top=Y+'px';
+  }
+  function hide(){tip.classList.remove('on');}
+  function look(ev){
+    var t=ev.target.closest&&ev.target.closest('[data-t]');
+    if(t){show(t.getAttribute('data-t').split('|'),ev.clientX,ev.clientY);return;}
+    var a=ev.target.closest&&ev.target.closest('sup a');
+    if(a){var li=document.querySelector(a.getAttribute('href'));
+      if(li){show(['來源 '+a.textContent,li.textContent.replace(/\s+/g,' ').trim().replace(/^(A|B|C|單方)/,'').slice(0,150)],ev.clientX,ev.clientY,'src');return;}}
+    hide();
+  }
+  document.addEventListener('pointermove',look,{passive:true});
+  document.addEventListener('pointerdown',look,{passive:true});   /* 手機：點一下也能看 */
+  document.addEventListener('pointerleave',hide);
+  addEventListener('scroll',hide,{passive:true});
+  var cur=document.querySelector('.site nav a[aria-current]'),nv=document.querySelector('.site nav');
+  if(cur&&nv&&nv.scrollWidth>nv.clientWidth)nv.scrollLeft=cur.offsetLeft-nv.offsetLeft-nv.clientWidth+cur.offsetWidth+20;
+  if(nv){var sc=function(){nv.classList.toggle('sc',nv.scrollLeft>4);};nv.addEventListener('scroll',sc,{passive:true});sc();}
+  var links=[].slice.call(document.querySelectorAll('.toc a'));
+  if(links.length&&'IntersectionObserver' in window){
+    var seen={};
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){seen[e.target.id]=e.isIntersecting;});
+      var cur=null;links.forEach(function(l){var id=l.getAttribute('href').slice(1);if(seen[id]&&!cur)cur=l;});
+      if(cur)links.forEach(function(l){l.classList.toggle('on',l===cur);});
+    },{rootMargin:'-18% 0px -70% 0px'});
+    links.forEach(function(l){var s=document.querySelector(l.getAttribute('href'));if(s)io.observe(s);});
+  }
+})();
+</script>
 </body>
 </html>

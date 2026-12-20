@@ -1,1181 +1,1037 @@
 <!doctype html>
-<html lang="zh-Hant" data-theme="light">
+<html lang="zh-Hant" data-mode="light">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
-<meta name="robots" content="noindex, nofollow">
-<title>AI 勞動權益指引</title>
-<style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="robots" content="noindex, nofollow"><title>AI 勞動權益指引</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@300..900&amp;family=Noto+Sans+TC:wght@300..900&amp;family=Noto+Serif+TC:wght@400..900&amp;display=swap">
+<style>/* 新聞解析・新版樣式。顏色都在最上面的變數；每篇只要換 --hero 到 --gold 這一組，就是另一個主題色 */
 :root{
-  --bg:#f5f6f8; --card:#ffffff; --ink:#1b2230; --muted:#5a6577; --line:#dfe3ea; --soft:#eef1f5;
-  --acc:#1a5fd0; --acc-bg:#e1ecfd;
-  --tw:#c2410c; --tw-bg:#fdecdb;
-  --ok:#14804a; --ok-bg:#dcf3e6;
-  --mid:#a86b00; --mid-bg:#fbefd4;
-  --bad:#c0392b; --bad-bg:#fbe3df;
-  --b-net:#1a5fd0; --b-add:#8fb3ef; --b-oth:#7d8796;
-  --s-mfn:#7d8796; --s-old:#1a5fd0; --s-new:#c2410c;
-  --shadow:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.05);
+  --sans:"Libre Franklin","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --serif:"Noto Serif TC","Songti TC",serif;
+  --paper:#fff;--ink:#17211c;--ink2:#46524b;--ink3:#5f6b64;--rule:#d9e1db;--rule2:#ebf0ec;
+  --hero:#14392b;--hero2:#1b4837;--heroink:#f7f3e2;--heromut:#b3c7ba;--heroline:#2e5c49;
+  --acc:#1b6b48;--gold:#be7e0a;--goldtx:#8a5a00;--bright:#ffdc73;
+  --tintA:#f2f6f1;--tintB:#fbf5db;
+  --t5:#dda62b;--t10:#c0740f;--t15:#8c4409;--in5:#17211c;--in10:#fff;--in15:#fff;
+  --fed:#1e7e54;--fedsoft:#d3e6da;--over:#23694a;--under:#8dbb9f;
+  --dem:#2f62b5;--rep:#c8402f;--ctx:#b9c4bd;--bad:#b3382a;--tip:#17211c;--tipink:#fff;
+  /* 舊文章圖例用到的變數名稱，對應到新顏色 */
+  --b-net:var(--fed);--b-add:var(--under);--b-oth:var(--ctx);--s-mfn:var(--ink3);--s-old:var(--fed);--s-new:var(--gold);
+  --ok:var(--fedsoft);--mid:var(--gold);--tw:var(--gold);--soft:var(--rule2);--ok-bg:var(--fedsoft);--acc-bg:var(--fedsoft);--mid-bg:var(--tintB);--tw-bg:var(--tintB);--bad-bg:color-mix(in srgb,var(--bad) 14%,var(--paper));--bg:var(--paper);--shadow:none;--line:var(--rule);--card:var(--paper);--muted:var(--ink3);
 }
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
-    --acc:#86b4ff; --acc-bg:#172a4b;
-    --tw:#ffa06b; --tw-bg:#3e2815;
-    --ok:#4cc586; --ok-bg:#12341f;
-    --mid:#e8ab3c; --mid-bg:#3a2c0c;
-    --bad:#ff7b6e; --bad-bg:#3d1a16;
-    --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
-    --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
-    --shadow:none;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#10141b; --card:#1a202b; --ink:#e7ebf2; --muted:#9ba7b9; --line:#2d3646; --soft:#222a37;
-  --acc:#86b4ff; --acc-bg:#172a4b;
-  --tw:#ffa06b; --tw-bg:#3e2815;
-  --ok:#4cc586; --ok-bg:#12341f;
-  --mid:#e8ab3c; --mid-bg:#3a2c0c;
-  --bad:#ff7b6e; --bad-bg:#3d1a16;
-  --b-net:#5b9bff; --b-add:#2f4f86; --b-oth:#7d8796;
-  --s-mfn:#7d8796; --s-old:#5b9bff; --s-new:#ff8a4c;
-  --shadow:none;
+:root[data-mode="dark"]{
+  --paper:#0e1613;--ink:#edf2ee;--ink2:#b7c3bb;--ink3:#8b9891;--rule:#2b3832;--rule2:#1c2722;
+  --hero:#0b2a1e;--hero2:#113828;--heroink:#f7f3e2;--heromut:#a9beb1;--heroline:#275040;
+  --acc:#83d6ac;--gold:#c9921f;--goldtx:#f2ca62;--bright:#ffdc73;
+  --tintA:#131e19;--tintB:#1d1c11;
+  --t5:#7d6a2a;--t10:#c2962f;--t15:#ffd96b;--in5:#fff;--in10:#17211c;--in15:#17211c;
+  --fed:#2f9e6c;--fedsoft:#1d3b2e;--over:#3c7f5f;--under:#a7ddbe;
+  --dem:#6e9be8;--rep:#e8705e;--ctx:#56635b;--bad:#f0897b;--tip:#f4f7f5;--tipink:#101713;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;overflow-wrap:anywhere}
-.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 64px}
-h1,h2,h3,h4,p{margin:0}
-sup{font-size:.7em;line-height:0}
-sup a{color:var(--acc);text-decoration:none;padding:0 1px}
-sup a + a::before{content:",";color:var(--muted);padding-right:1px}
-.kicker{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.03em}
-h1{font-size:clamp(23px,3.3vw,33px);line-height:1.32;margin-top:4px}
-.trial{margin-top:12px;font-size:14px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
-.trial b{color:var(--ink)}
-.three{margin-top:16px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
-.three h2{font-size:17px}
-.three ol{margin:8px 0 0;padding-left:1.4em;display:grid;gap:8px;font-size:16px}
-.legend{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:14px;align-items:center;font-size:13px;color:var(--muted)}
-.lv{display:inline-flex;align-items:center;font-size:12px;font-weight:700;border-radius:6px;padding:0 7px;line-height:1.7;white-space:nowrap}
-.lvA{color:var(--ok);background:var(--ok-bg)}
-.lvB{color:var(--acc);background:var(--acc-bg)}
-.lvC{color:var(--mid);background:var(--mid-bg)}
-.lvU{color:var(--tw);background:var(--tw-bg)}
-.rj{background:var(--mid-bg);border-radius:4px;padding:0 4px;font-size:.92em;white-space:nowrap}
-.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.toc a{font-size:13.5px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:3px 11px}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:40px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.9 var(--sans);text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure,blockquote{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:inherit}
+b{font-weight:700}
+.ph{display:inline-block;text-wrap:balance}
+.h1a,.h1b,h2.sec .c,.ft,h3.subh,.vr .h,.rq,.gc h3,.fc h3,.chain li>b,.cc .who,.issue,.rr .nm,.rr .v small,.sr .nm,.pr .pn,.urow .nm,.rowlab,.ms .lab,.ms .ruler span{word-break:keep-all;overflow-wrap:anywhere}
+.vr .h small,.issue small{word-break:normal}.cc .who .ph{display:inline}.h1a,.issue,.rq,.vr .h,.rr .nm,.sr .nm,.pr .pn,.urow .nm,.rowlab,.ms .lab{text-wrap:balance}
+p,dd,li,.o,.why,.t,td>div{text-wrap:pretty}
+.h1a.long{font-size:clamp(32px,3.75vw,50px);line-height:1.32}
+.h1a.xlong{font-size:clamp(29px,3vw,40px);line-height:1.42}
+.site nav.sc{-webkit-mask-image:linear-gradient(90deg,transparent,#000 26px);mask-image:linear-gradient(90deg,transparent,#000 26px)}
+i{font-style:normal}
+svg{display:block;width:100%;height:auto}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
 
-section{margin-top:42px}
-h2.sec{font-size:clamp(20px,2.4vw,24px);line-height:1.35}
-.take{margin-top:8px;font-size:16px;max-width:54em}
-.note{margin-top:10px;font-size:13.5px;color:var(--muted)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+/* ---------- 封面 ---------- */
+.hero{position:relative;background:var(--hero);color:var(--heroink);overflow:hidden}
+.hero-bg{position:absolute;inset:0;pointer-events:none}
+.hero-bg svg{position:absolute;width:100%;height:100%}
+.hero-bg path{fill:none;stroke:var(--hero2);stroke-width:1.5}
+.site{position:relative;max-width:1248px;margin:0 auto;padding:22px 24px;display:flex;align-items:baseline;gap:40px;font-size:15px}
+.site .brand{font-weight:800;font-size:17px;text-decoration:none;letter-spacing:.01em;white-space:nowrap}
+.site nav{display:flex;flex-wrap:wrap;gap:4px 22px}
+.site nav a{text-decoration:none;color:var(--heromut);white-space:nowrap;border-bottom:2px solid transparent;padding-bottom:3px}
+.site nav a:hover{color:var(--heroink)}
+.site nav a[aria-current]{color:var(--heroink);border-bottom-color:var(--bright)}
+.hero-in{position:relative;max-width:1248px;margin:0 auto;padding:52px 24px 64px;display:grid;grid-template-columns:minmax(0,1fr) 622px;gap:56px;align-items:center}
+.kick{font-size:15px;color:var(--heromut)}
+.hero h1{font-family:var(--serif);margin-top:20px}
+.h1a{display:block;font-weight:900;font-size:clamp(38px,4.7vw,64px);line-height:1.24;letter-spacing:.01em}
+.h1b{display:block;font-weight:600;font-size:clamp(20px,1.95vw,26px);line-height:1.62;margin-top:26px;color:var(--heroink)}
+.asof{margin-top:30px;font-size:14px;color:var(--heromut)}
+.hero-v .cap{font-size:15px;color:var(--heromut);margin-top:18px;line-height:1.7}
+.m0{fill:none;stroke:#5f8a75;stroke-width:1.5}.m5{fill:#8a7a35}.m10{fill:#cfa23a}.m15{fill:#ffdc73}
+.mt{font:500 12.5px/1 var(--sans);pointer-events:none}.mts{font:700 11.5px/1 var(--sans)}
+.mt0{fill:#b3c7ba}.mt5{fill:#fff}.mt10,.mt15{fill:#1a2a1f}
+.map rect:hover{stroke:#fff;stroke-width:2}
+.mlg{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:10px 18px;margin-top:22px}
+.mlg li{display:grid;grid-template-columns:14px auto;column-gap:9px;align-items:baseline}
+.mlg i{width:14px;height:14px;border-radius:2px;transform:translateY(1px)}
+.mlg i.m0{background:none;border:1.5px solid #5f8a75}.mlg i.m5{background:#8a7a35}.mlg i.m10{background:#cfa23a}.mlg i.m15{background:#ffdc73}
+.mlg b{font-size:20px;line-height:1.3}.mlg span{grid-column:2;font-size:14px;color:var(--heromut);line-height:1.5}
+.map-n{display:none}
 
 /* 進度 */
-.ladder{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-.ladder li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 10px 12px;font-size:13px;line-height:1.5}
-.ladder li b{display:block;font-size:14.5px;line-height:1.35;margin-bottom:3px}
-.ladder li span{color:var(--muted)}
-.ladder li.done{border-top:5px solid var(--ok)}
-.ladder li.now{border:2px solid var(--tw);border-top-width:5px;background:var(--tw-bg)}
-.ladder li.now::before{content:"現在在這";position:absolute;top:-13px;left:8px;background:var(--tw);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:0 8px;line-height:1.8}
-.ladder li.next{border-top:5px dashed var(--line)}
+.prog-w{position:relative;border-top:1px solid var(--heroline)}
+.prog{max-width:1248px;margin:0 auto;padding:26px 24px 30px;display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
+.prog li{position:relative;padding-top:26px;font-size:14px;line-height:1.5;color:var(--heromut);font-variant-numeric:tabular-nums}
+.prog li b{display:block;font-size:17px;font-weight:700;color:var(--heroink);line-height:1.5}
+.prog li::before{content:"";position:absolute;left:0;top:5px;width:11px;height:11px;border-radius:50%;background:var(--heroink);z-index:1}
+.prog li::after{content:"";position:absolute;left:11px;right:0;top:10px;height:1px;background:var(--heroink)}
+.prog li.now::before{background:var(--bright);width:19px;height:19px;top:1px;box-shadow:0 0 0 5px rgba(255,220,115,.22)}
+.prog li.now b,.prog li.now{color:var(--bright)}
+.prog li.now::after,.prog li.next::after{left:19px;background:none;border-top:1px dashed var(--heromut);height:0}
+.prog li.next::before{background:var(--hero);border:1.5px solid var(--heromut)}
+.prog li.next::after{left:11px}
+.prog li:last-child::after{display:none}
+.prog li.next b{color:var(--heromut)}
 
-/* 稅率比較 */
-.rates{margin-top:16px;padding:14px 16px}
-.rr{display:grid;grid-template-columns:92px minmax(0,1fr) 128px;gap:10px;align-items:center;padding:4px 0}
-.rr .nm{font-size:14.5px;font-weight:700;text-align:right}
-.rr.tw .nm{color:var(--tw)}
-.rr .tr{position:relative;height:24px;background:var(--soft);border-radius:6px;overflow:hidden}
-.rr .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
-.rr .tr i.net{background:var(--b-net)}
-.rr .tr i.add{background:var(--b-add)}
-.rr .tr i.oth{background:var(--b-oth)}
-.rr.tw .tr{outline:2px solid var(--tw);outline-offset:1px}
-.rr .v{font-size:14px;line-height:1.35}
-.rr .v b{font-size:15.5px}
-.rr .v small{display:block;color:var(--muted);font-size:12px}
-.rkey{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13.5px}
-.rkey span{display:inline-flex;align-items:center;gap:6px}
-.rkey i{width:14px;height:12px;border-radius:3px;display:inline-block}
+/* ---------- 版面格線 ---------- */
+.g{max-width:1248px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:[rail] 188px 60px [text] minmax(0,664px) 40px [side] minmax(0,248px) [end]}
+.g>*{grid-column:text;min-width:0}
+.g>.w{grid-column:text/end}
+.g>.full{grid-column:rail/end}
+.g>.lab{grid-column:rail}
 
-/* 不疊加的算法 */
-.stk{margin-top:16px;padding:14px 16px;display:grid;gap:10px}
-.sr{display:grid;grid-template-columns:150px minmax(0,1fr) 58px;gap:10px;align-items:center}
-.sr .nm{font-size:14px;line-height:1.4;font-weight:700}
-.sr .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
-.sr .bar{display:flex;height:30px;border-radius:6px;overflow:hidden;background:var(--soft)}
-.sr .bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;min-width:0}
-.sr .bar .mfn{background:var(--s-mfn)}
-.sr .bar .old{background:var(--s-old)}
-.sr .bar .new{background:var(--s-new)}
-.sr .tot{font-size:18px;font-weight:800;text-align:right}
+/* 三個數字 */
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:64px 0 60px}
+.keys>div{padding:0 32px;border-left:1px solid var(--rule)}
+.keys>div:first-child{padding-left:0;border:0}
+.keys b{display:block;font-weight:700;font-size:clamp(34px,4vw,54px);line-height:1.1;letter-spacing:-.02em;white-space:nowrap}
+.keys b small{font-size:.42em;font-weight:700;letter-spacing:0;margin-left:.3em}
+.keys>div>span{display:block;margin-top:14px;font-size:16px;line-height:1.7;color:var(--ink2)}
 
-/* 時間線 */
-.tl{list-style:none;margin:16px 0 0;padding:0;position:relative}
-.tl::before{content:"";position:absolute;left:131px;top:6px;bottom:6px;width:2px;background:var(--line)}
-.tl li{position:relative;display:grid;grid-template-columns:118px minmax(0,1fr);gap:28px;padding:6px 0}
-.tl li::before{content:"";position:absolute;left:126px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--muted)}
-.tl li.us::before{border-color:var(--acc);background:var(--acc)}
-.tl li.tw::before{border-color:var(--tw);background:var(--tw)}
-.tl li.fut::before{border-style:dashed;background:var(--card)}
-.tl li.big::before{width:16px;height:16px;left:124px;top:12px;border-color:var(--tw);background:var(--tw);box-shadow:0 0 0 4px var(--tw-bg)}
-.tl .d{font-size:14px;font-weight:700;text-align:right;line-height:1.5;padding-top:4px}
-.tl .d small{display:block;font-weight:400;color:var(--muted);font-size:12px}
-.tl .e{font-size:15px;line-height:1.6;padding-top:3px}
-.tl .e .lv{margin-left:6px;vertical-align:1px}
+.kn{font-size:14.5px;line-height:1.75;color:var(--ink3);margin-top:-30px;padding-bottom:56px;max-width:820px}
+/* 先看結論 */
+.concl{border-top:1px solid var(--ink);padding-top:28px}
+.concl h2{font-family:var(--serif);font-weight:900;font-size:30px;line-height:1.3}
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:34px 56px}
+.qa h3{font-size:15px;font-weight:700;color:var(--acc);line-height:1.6}
+.qa p{font-size:18px;line-height:1.85;margin-top:4px}
+.qa .big{font-size:18px}
+.lead0{font-size:19px;line-height:1.85;margin-bottom:30px;max-width:664px}.how{margin-top:26px;max-width:664px}
+.c3{counter-reset:c3;border-top:1px solid var(--rule)}.c3>li{counter-increment:c3;position:relative;padding:16px 0 16px 40px;border-bottom:1px solid var(--rule);line-height:1.85}.c3>li::before{content:counter(c3);position:absolute;left:4px;top:14px;font:900 22px/1.5 var(--serif);color:var(--acc)}
+.know{margin-top:44px;border-top:1px solid var(--rule)}.clb>.know:first-child{margin-top:6px}
+.know>div{display:grid;grid-template-columns:168px minmax(0,1fr);gap:24px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.know dt{font-weight:700;font-size:16px;line-height:1.85}
+.know dd{font-size:16.5px;line-height:1.85;color:var(--ink2)}
+.jump{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:36px}
+.jump a{font-weight:700;font-size:16px;text-decoration:none;border-bottom:2px solid var(--gold);padding-bottom:2px}
+.jump a:hover{color:var(--acc)}
+.pop{margin-top:34px;font-size:15px}
+.pop summary{cursor:pointer;color:var(--ink2);font-weight:600}
 
-/* 豁免三欄 */
-.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
-.gc{padding:14px 16px;border-top:5px solid var(--c)}
-.gc h3{font-size:16px;color:var(--c);line-height:1.4}
-.gc p.sub{font-size:13px;color:var(--muted);margin-top:2px}
-.gc ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px}
-.gc li{font-size:14px;line-height:1.55;padding-left:12px;border-left:3px solid var(--line)}
-.gc li small{color:var(--muted)}
-.gok{--c:var(--ok)} .g232{--c:var(--acc)} .gno{--c:var(--bad)}
-.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
-.cnt div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
-.cnt b{display:block;font-size:22px;line-height:1.2}
-.cnt span{font-size:13px;color:var(--muted)}
+/* 左側目錄 */
+main{position:relative}
+.rail{position:absolute;top:0;bottom:0;left:0;right:0;max-width:1248px;margin:0 auto;padding:0 24px;pointer-events:none;z-index:2}
+.toc{position:sticky;top:56px;width:176px;padding:116px 0 80px;pointer-events:auto}
+.toc a{display:grid;grid-template-columns:20px 1fr;text-decoration:none;font-size:15px;line-height:1.55;color:var(--ink3);padding:7px 0}
+.toc a i{font-weight:700;font-variant-numeric:tabular-nums}
+.toc a:hover{color:var(--ink)}
+.toc a.on{color:var(--ink);font-weight:700}
+.toc a.on i{color:var(--gold)}
 
-/* 標題對原文 */
-.vs{display:grid;gap:10px;margin-top:16px}
-.vr{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
-.vr .h{background:var(--soft);padding:12px 14px;font-size:15px;font-weight:700;line-height:1.5}
-.vr .h small{display:block;font-size:12px;color:var(--muted);font-weight:400}
-.vr .o{padding:12px 16px;font-size:14.5px;line-height:1.65}
-.vr .o small{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
-.vr .o q{font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;color:var(--muted);quotes:"“" "”"}
+/* ---------- 章節 ---------- */
+section{padding:112px 0 116px}
+section.tA{background:var(--tintA)}
+section.tB{background:var(--tintB)}
+h2.sec{font-weight:400}
+h2.sec .k{display:flex;align-items:baseline;gap:10px;font:700 16px/1.6 var(--sans);color:var(--acc)}
+h2.sec .k i{font:900 26px/1 var(--serif);color:var(--gold)}
+h2.sec .c{display:block;font-family:var(--serif);font-weight:700;font-size:clamp(26px,2.75vw,37px);line-height:1.46;margin-top:14px;text-wrap:balance}
+.take{font-size:20px;line-height:1.9;margin-top:28px}
+.g>p:not([class]){margin-top:28px}
+.note{font-size:15.5px;line-height:1.85;color:var(--ink2);margin-top:18px}
+h3.subh{font-size:23px;line-height:1.5;font-weight:700;margin-top:76px;text-wrap:balance}
+sup{font-size:11.5px;line-height:0;margin-left:2px;font-weight:600;vertical-align:baseline;position:relative;top:-.55em}
+/* 封面時間軸裡的註腳；手機上一長串註腳要能換行 */
+.hero sup a{color:inherit!important}.nb sup:has(a:nth-of-type(5)){white-space:normal}.nb sup:has(a:nth-of-type(5)) a+a::before{content:"\200B·"!important}
+sup a{color:var(--acc);text-decoration:none;padding:2px 1.5px}
+sup a+a::before{content:"·";padding-right:3px;color:var(--ink3)}
+sup a:hover{background:var(--acc);color:var(--paper);border-radius:3px}
+.rj{font-size:.8em;color:var(--goldtx);border-bottom:1px dashed var(--gold);white-space:nowrap;padding-bottom:1px}
+q{quotes:none}
+p q,.o q{font-family:Georgia,var(--serif);font-size:.97em;color:var(--ink);background:linear-gradient(transparent 62%,color-mix(in srgb,var(--gold) 26%,transparent) 0)}
 
-/* 官方說法 */
-.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
-.cc{padding:12px 16px}
-.cc .top{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
-.cc p{font-size:14.5px;line-height:1.65}
-.cc p.chk{font-size:13px;color:var(--muted);margin-top:6px}
+/* ---------- 圖 ---------- */
+.fig{margin-top:80px;border-top:2px solid var(--ink);padding-top:18px}
+.fig.first{margin-top:56px}
+.ft{font-size:24px;line-height:1.48;font-weight:700;text-wrap:balance}
+.fs{font-size:16px;line-height:1.75;color:var(--ink2);margin-top:6px;max-width:664px}
+.plot{margin-top:26px}
+.plot-n{display:none;max-width:460px}
+.plot2{margin-top:24px}.fig>.plot2:first-child{margin-top:8px}.lvc>div{white-space:nowrap}
+.ff{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:baseline;justify-content:space-between;margin-top:18px;padding-top:12px;border-top:1px solid var(--rule);font-size:14.5px;line-height:1.8;color:var(--ink2)}
+.ff .fnote{flex:1 1 440px;max-width:690px}
+.ff .fnote p+p{margin-top:8px}
+.dt{flex:0 0 auto}
+.dt[open]{flex:1 1 100%}
+.dt summary{cursor:pointer;font-weight:700;color:var(--ink);list-style:none;white-space:nowrap;border-bottom:2px solid var(--rule);display:inline-block;line-height:1.6}
+.dt summary::-webkit-details-marker{display:none}
+.dt summary:hover{border-color:var(--gold)}
+.dt-w{max-height:340px;overflow:auto;margin-top:14px;border-top:1px solid var(--ink)}
+.dt table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
+.dt th,.dt td{text-align:left;padding:7px 16px 7px 0;border-bottom:1px solid var(--rule2);white-space:nowrap}
+.dt th{position:sticky;top:0;background:var(--paper);color:var(--ink3);font-weight:600}
+section.tA .dt th{background:var(--tintA)}section.tB .dt th{background:var(--tintB)}
+.lg{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:16px;font-size:14.5px;color:var(--ink2)}
+.lg li{display:flex;align-items:center;gap:8px}
+.lg i{width:13px;height:13px;border-radius:2px;flex:none}
+svg text{font-family:var(--sans);fill:var(--ink);font-variant-numeric:tabular-nums}
+.ax{font-size:14px;fill:var(--ink3)!important}.axs{font-size:12.5px;fill:var(--ink3)!important}.axv{font-size:12px;fill:var(--ink2)!important}
+.axb{font-size:14px;font-weight:700}text.axv.axb{font-size:12.5px;fill:var(--ink)!important}
+.axk{font-size:13.5px;fill:var(--ink3)!important}
+.lb{font-size:15px}.lbs{font-size:15px}.lbb{font-size:19px;font-weight:700}.lbb2{font-size:16px;font-weight:700}.lbh{font-weight:700}
+.lbg{font-size:16px;font-weight:700;fill:var(--goldtx)!important}.lbgs{font-size:13px;font-weight:700;fill:var(--goldtx)!important}
+.an{font-size:14.5px;fill:var(--ink2)!important}
+.vl{font-size:13.5px;font-weight:600}.vlm{font-size:17px;font-weight:600;fill:var(--ink2)!important}.vlb{font-size:16px;font-weight:700}
+.num20{font-size:20px;font-weight:700}.num26{font-size:27px;font-weight:700;letter-spacing:-.01em}.num32{font-size:34px;font-weight:700;letter-spacing:-.02em}.num40{font-size:44px;font-weight:700;letter-spacing:-.02em}
+.grid{stroke:var(--rule);stroke-width:1}.axis{stroke:var(--ink3);stroke-width:1}.tick{stroke:var(--rule);stroke-width:1}
+.ref{stroke:var(--gold);stroke-width:1.5;stroke-dasharray:5 4}.refs{stroke:var(--goldtx)}.lead{stroke:var(--goldtx);stroke-width:1}
+.hit{fill:transparent}.hit:hover{fill:color-mix(in srgb,var(--ink) 6%,transparent)}
+.zone{fill:var(--rule2);opacity:.55}.zdown{fill:color-mix(in srgb,var(--gold) 13%,transparent);opacity:1}
+.zbar{}
+.t0{fill:var(--paper);stroke:var(--ink3);stroke-width:1.5}.t5{fill:var(--t5)}.t10{fill:var(--t10)}.t15{fill:var(--t15)}
+.zbar.t0{fill:var(--ctx);stroke:none}
+.dot{stroke:var(--paper);stroke-width:1.5}.dot.t0{stroke:var(--ink3)}
+.dot:hover,.cell:hover{stroke:var(--ink);stroke-width:2.5}
+.in{font-size:15px;font-weight:700;pointer-events:none}.ins{font-size:12px}
+.in0{fill:var(--ink)!important}.in5{fill:var(--in5)!important}.in10{fill:var(--in10)!important}.in15{fill:var(--in15)!important}
+.tmnb{font-size:21px;font-weight:700;pointer-events:none}.tmn{font-size:14px;font-weight:600;pointer-events:none}
+.tmvb{font-size:18px;pointer-events:none}.tmv{font-size:13px;pointer-events:none}
+.ic-g{fill:var(--fed)}.ic-y{fill:var(--t5)}.ic-d{fill:var(--t15);opacity:.55}.ic-s{fill:none;stroke:var(--fed);stroke-width:2.4;stroke-linecap:round}
+.nb{white-space:nowrap}
+.brk{fill:none;stroke:var(--goldtx);stroke-width:1.5}
+.cf{fill:var(--fedsoft)}.cs{fill:var(--gold)}
+.ln{fill:none;stroke:var(--fed);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}.avg{stroke:var(--ink3);stroke-width:1.5;stroke-dasharray:2 3}
+.pt{fill:var(--fed);stroke:var(--paper);stroke-width:2}
+.over{fill:var(--over)}.under{fill:var(--under)}.us{fill:var(--gold)}.us2{fill:color-mix(in srgb,var(--gold) 45%,var(--paper))}
+.onbar{fill:var(--ink)!important}
+.fedb{fill:var(--fedsoft)}.stb{fill:var(--gold)}.gain{fill:none;stroke:var(--goldtx);stroke-width:2;stroke-dasharray:4 3}.adm{fill:var(--ctx)}
+.onst{font-size:14.5px;font-weight:700;fill:#fff!important}.onfed{font-size:14px;fill:var(--ink2)!important}.onadm{font-size:14px;fill:var(--ink)!important}
+.s-dy{fill:var(--dem)}.s-ry{fill:var(--rep)}.s-dn{fill:var(--paper);stroke:var(--dem);stroke-width:1.6}.s-rn{fill:var(--paper);stroke:var(--rep);stroke-width:1.6}
+.s-dx,.s-rx{fill:var(--ctx)}.s-iy{fill:var(--ink)}
+.tA .s-dn,.tA .s-rn{fill:var(--tintA)}
+.lbs.dem,.lbs.rep{font-weight:700}
+.k-dem{background:var(--dem)}.k-rep{background:var(--rep)}.lg i.ho{background:none;border:2px solid}.lg i.k-dem.ho{border-color:var(--dem)}.lg i.k-rep.ho{border-color:var(--rep)}.lg i.k-nv{background:var(--ctx);border-radius:50%;width:7px;height:7px}
+.lg i.k-dem,.lg i.k-rep,.seat{border-radius:50%}
+.yea{fill:var(--over)}.nay{fill:none;stroke:var(--over);stroke-width:1.4}
+.arh{fill:color-mix(in srgb,var(--fed) 14%,transparent)}.arc{fill:var(--rule2)}.tB .arc{fill:color-mix(in srgb,var(--ink) 6%,transparent)}
+.lnh{stroke:var(--fed);stroke-width:3}.lnc{stroke:var(--ctx);stroke-width:3}
+.ptc{fill:var(--ctx)}.ptc2{fill:var(--ink3)}.pth{fill:var(--fed)}.ptho{fill:var(--paper);stroke:var(--fed);stroke-width:2}.tB .ptho{fill:var(--tintB)}
+.dumb{stroke:var(--fed);stroke-width:3;opacity:.5}
+.vseg{fill:var(--fed)}.vrest{fill:color-mix(in srgb,var(--ink) 14%,transparent)}.onv{font-size:15px;font-weight:700;fill:#fff!important;pointer-events:none}.onr{font-size:15px;font-weight:600;pointer-events:none}text.onvs{font-size:12.5px}
+.mfn{fill:var(--fed)}.nw{fill:var(--gold)}.axe{fill:url(#hatch)}.onmfn{font-size:14px;font-weight:600;fill:#fff!important;pointer-events:none}.onaxe{font-size:14px;font-weight:600;pointer-events:none}
+.tB .grid,.tB .tick{stroke:color-mix(in srgb,var(--ink) 14%,transparent)}
+.k5{background:var(--t5)}.k10{background:var(--t10)}.k15{background:var(--t15)}.k-fed{background:var(--fedsoft)}.k-st{background:var(--gold)}.k-over{background:var(--over)}.k-under{background:var(--under)}.k-us{background:var(--gold)}
+.k-mfn{background:var(--fed)}.k-nw{background:var(--gold)}.k-axe{background:repeating-linear-gradient(45deg,var(--ink3) 0 1.5px,transparent 1.5px 5px);box-shadow:inset 0 0 0 1px var(--ink3)}
+.k-yea{background:var(--over)}.lg i.k-nay{border:1.5px solid var(--over)}.k-adm{background:var(--ctx)}
 
-/* 接下來 */
-.nx{display:grid;gap:8px;margin-top:16px}
-.nr{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
-.nr .d{font-weight:700;font-size:14.5px}
-.nr .d.u{color:var(--muted)}
-.nr .t{font-size:14.5px;line-height:1.6}
-.miss{margin-top:16px;background:var(--soft);border:1px dashed var(--muted);border-radius:12px;padding:12px 16px}
-.miss h3{font-size:15.5px}
-.miss ul{margin:6px 0 0;padding-left:1.2em;font-size:14.5px;display:grid;gap:4px}
+/* ---------- 各種版塊 ---------- */
+.card{background:none;border:0}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:80px}
+.gc{border-top:3px solid var(--c);padding-top:16px}
+.gok{--c:var(--fed)}.g232{--c:var(--gold)}.gno{--c:var(--ctx)}.gmid{--c:var(--gold)}
+.gc h3{font-size:22px;font-weight:700;line-height:1.5}
+.gc .sub{font-size:15px;color:var(--ink3);line-height:1.6}
+.gc ul{margin-top:14px}
+.gc li{font-size:16px;line-height:1.75;padding:12px 0;border-top:1px solid var(--rule)}
 
-/* 來源 */
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
-.stat b{display:block;font-size:clamp(19px,5vw,23px);line-height:1.25;white-space:nowrap}
-.stat span{display:block;font-size:13px;color:var(--muted)}
-.fn{margin-top:16px;padding:12px 16px}
-.fn ol{margin:0;padding-left:1.8em;display:grid;gap:7px;font-size:13.5px;line-height:1.6}
-.fn li .lv{margin-right:4px}
-.fn a{color:var(--acc);word-break:break-all}
-.foot{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.7}
+.oqs{margin-top:44px;border-top:1px solid var(--rule)}
+.oq{border-bottom:1px solid var(--rule)}
+.oq summary{display:grid;grid-template-columns:minmax(0,1fr) 20px;gap:16px;cursor:pointer;list-style:none;padding:13px 0;font-size:15.5px;line-height:1.7;color:var(--ink2)}
+.oq summary::-webkit-details-marker{display:none}
+.oq summary>span,.src .stat span{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}.oq summary b{color:var(--acc);margin-right:10px}
+.oq summary::after{content:"";width:13px;height:13px;margin-top:7px;justify-self:end;background:linear-gradient(var(--ink2),var(--ink2)) center/13px 1.5px no-repeat,linear-gradient(var(--ink2),var(--ink2)) center/1.5px 13px no-repeat}
+.oq[open] summary::after{background:linear-gradient(var(--ink2),var(--ink2)) center/13px 1.5px no-repeat}
+.oq summary:hover{color:var(--ink)}
+.oq q{display:block;background:none;font-family:Georgia,var(--serif);font-size:17px;line-height:1.75;padding:4px 36px 22px 20px;margin-left:0;border-left:2px solid var(--gold);margin-bottom:20px}
+.vr .oq,.cc .oq{border:0;margin-top:10px}.vr .oq summary,.cc .oq summary{padding:6px 0;font-size:14.5px;border-top:1px dotted var(--rule)}
 
-/* 新增：先搞懂背景與 17 項產品舉例 */
-.subh{margin-top:22px;font-size:16.5px;line-height:1.4}
-.bg-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
-.bgc{padding:14px 16px;display:grid;gap:8px;align-content:start}
-.bgc h3{font-size:16px;line-height:1.4}
-.bgc p{font-size:14.5px;line-height:1.65}
-.bgc ul{margin:0;padding-left:1.2em;display:grid;gap:5px;font-size:14px;line-height:1.55}
-.myth{margin-top:14px;background:var(--tw-bg);border:1px solid var(--tw);border-radius:12px;padding:12px 16px;font-size:14.5px;line-height:1.65}
-.myth h3{font-size:15.5px;color:var(--tw);margin-bottom:4px}
-.myth ul{margin:4px 0 0;padding-left:1.25em;display:grid;gap:5px}
+.tbl-wrap{margin-top:26px}
+.ctbl,.ptbl{width:100%;border-collapse:collapse;font-size:16px;line-height:1.75;border-top:2px solid var(--ink)}
+.ctbl th,.ptbl th{font-size:14px;font-weight:600;color:var(--ink3);text-align:left;padding:10px 28px 10px 0;border-bottom:1px solid var(--rule);white-space:nowrap}
+.ctbl td,.ptbl td{vertical-align:top;padding:15px 28px 15px 0;border-bottom:1px solid var(--rule);color:var(--ink2)}
+.ctbl td:first-child{color:var(--ink);width:25%}.ctbl.cw td:first-child{width:auto}
+.ctbl td:nth-child(2){color:var(--ink)}
 
-.tbl-wrap{margin-top:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
-.ctbl,.ptbl{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.55}
-.ctbl{min-width:540px}
-.ptbl{min-width:760px}
-.ctbl th,.ctbl td,.ptbl th,.ptbl td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-.ctbl thead th,.ptbl thead th{background:var(--soft);font-size:13px;font-weight:700;white-space:nowrap}
-.ctbl tbody tr:last-child td,.ptbl tbody tr:last-child td{border-bottom:none}
-.ptbl th.num,.ptbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.ptbl td.num b{font-size:14.5px}
-.ptbl tr.grp td{background:var(--soft);font-weight:700;font-size:13.5px;color:var(--ink);padding:7px 11px}
-.ptbl .code{display:block;font-size:12px;color:var(--muted);font-family:Consolas,"Cascadia Mono",monospace}
-.ptbl .subv{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
-.ptbl .hi{color:var(--tw)}
-.ptbl .ok{color:var(--ok)}
-.ptbl .bad{color:var(--bad)}
+.gloss-pop{margin-top:44px;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
+.gloss-pop>summary{display:flex;justify-content:space-between;align-items:baseline;cursor:pointer;list-style:none;padding:16px 0;font-weight:700;font-size:18px}
+.gloss-pop>summary small{font-weight:400;color:var(--ink3);font-size:15px;margin-left:12px}
+.gloss-pop>summary::-webkit-details-marker{display:none}
+.gloss-pop>summary::after{content:"展開";font-size:14.5px;color:var(--acc)}
+.gloss-pop[open]>summary::after{content:"收起"}
+.gloss-pop dl{display:grid;grid-template-columns:1fr 1fr;gap:26px 48px;padding:10px 0 32px}
+.gloss-pop .fold{padding:4px 0 32px}.gloss-pop .fold>:first-child{margin-top:0}
+.gloss-pop dt{font-weight:700;font-size:16.5px}
+.gloss-pop dd{font-size:15.5px;line-height:1.8;color:var(--ink2);margin-top:2px}
 
-.chain{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.chain li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;box-shadow:var(--shadow)}
-.chain li .step{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;font-size:12.5px;font-weight:700;color:var(--muted)}
-.chain li .num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;flex-shrink:0}
-.chain li.now-step{border:2px solid var(--tw);background:var(--tw-bg)}
-.chain li.now-step .num{background:var(--tw)}
-.chain li b{display:block;font-size:15px;line-height:1.4;margin-bottom:4px}
-.chain li .src{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:12px;color:var(--muted)}
+.vs{margin-top:48px}
+.vr{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:48px;padding:26px 0;border-top:1px solid var(--rule)}
+.vr:first-child{border-top:2px solid var(--ink)}
+.vr .h{font-family:var(--serif);font-weight:700;font-size:21px;line-height:1.65}
+.vr .h small{display:block;font:400 14px/1.6 var(--sans);color:var(--ink3);margin-top:8px}
+.vr .o{font-size:16.5px;line-height:1.85;color:var(--ink2)}
+.vr .o small{display:block;font-size:14px;font-weight:700;color:var(--acc);line-height:1.6;margin-bottom:2px}
 
-.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
-.gloss div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.6}
-.gloss b{display:block;font-size:14.5px;margin-bottom:2px}
+.rul{margin-top:44px;border-top:2px solid var(--ink)}
+.rul .r{display:grid;grid-template-columns:minmax(0,5fr) 124px minmax(0,6fr);gap:28px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--rule)}
+.issue{font-weight:700;font-size:17px;line-height:1.6}
+.issue small{display:block;font-weight:400;font-size:14.5px;color:var(--ink3)}
+.why{font-size:16px;line-height:1.75;color:var(--ink2)}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:15.5px;font-weight:700;white-space:nowrap}
+.chip svg{width:17px;height:17px;flex:none}
+.ctbl .chip{gap:5px;margin-right:14px}.chip.ok,.chip.new{color:var(--acc)}.chip.mid{color:var(--goldtx)}.chip.bad{color:var(--bad)}.chip.out{color:var(--ink3)}
 
-.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
-.fc{padding:12px 14px;border-top:4px solid var(--c)}
-.fc h3{font-size:15px;color:var(--c);line-height:1.35}
-.fc p{font-size:13.5px;line-height:1.6;margin-top:5px}
-.fc .eq{margin-top:6px;background:var(--soft);border-radius:8px;padding:6px 9px;font-size:13px;font-weight:700}
-.f-now{--c:var(--s-old)} .f-prop{--c:var(--tw)} .f-alt{--c:var(--bad)}
+.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin-top:26px}
+.cc{border-top:1px solid var(--rule);padding:22px 0 26px}
+.cc .who{font-family:var(--serif);font-weight:700;font-size:20px;line-height:1.5}
+.cc .role{font-size:14.5px;color:var(--ink3);line-height:1.6}
+.cc .say{font-size:16.5px;line-height:1.8;margin-top:10px}
+.cc .chk{font-size:15px;line-height:1.75;color:var(--ink2);margin-top:12px}
+.cc .chk b{color:var(--acc);margin-right:8px}
+.cc .top{float:right;display:flex;gap:6px;margin:4px 0 0 12px}
+.lv{font-family:var(--sans);display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;line-height:1;border-radius:10px;height:20px;min-width:20px;padding:0 6px;white-space:nowrap;vertical-align:2px}
+.lvA{background:var(--fed);color:var(--onfed,#fff)}.lvB{background:none;box-shadow:inset 0 0 0 1.5px var(--fed);color:var(--acc)}
+.lvC{background:var(--rule);color:var(--ink2)}.lvU{box-shadow:inset 0 0 0 1.5px var(--gold);color:var(--goldtx)}
+.tl .lv,.ctbl .lv{margin-left:8px}.nb>.lv+.rj,.nb>.lv+.lv{margin-left:5px}
 
-.assume{margin-top:14px;background:var(--mid-bg);border:1px dashed var(--mid);border-radius:12px;padding:11px 15px;font-size:14px;line-height:1.65}
-.assume b{color:var(--ink)}
+ol.tl{margin-top:34px;position:relative}
+ol.tl::before{content:"";position:absolute;left:151px;top:14px;bottom:20px;width:1.5px;background:var(--rule)}
+ol.tl li{position:relative;display:grid;grid-template-columns:130px minmax(0,1fr);gap:44px;padding:13px 0}
+ol.tl li::before{content:"";position:absolute;left:146px;top:25px;width:11px;height:11px;border-radius:50%;background:var(--paper);border:2px solid var(--ink3);box-shadow:0 0 0 4px var(--paper)}
+ol.tl li.us::before{background:var(--fed);border-color:var(--fed)}ol.tl li.tw::before{background:var(--gold);border-color:var(--gold)}
+ol.tl .d{font-size:15.5px;font-weight:600;color:var(--ink2);line-height:1.85;font-variant-numeric:tabular-nums}
+ol.tl .d small{display:block;font-weight:400;font-size:13.5px;color:var(--ink3);line-height:1.5}
+ol.tl .e{font-size:16.5px;line-height:1.8}
+ol.tl li.big{padding:20px 0}
+ol.tl li.big::before{width:19px;height:19px;left:142px;top:34px;background:var(--gold);border-color:var(--gold)}
+ol.tl li.big .e{font-size:22px;font-family:var(--serif);line-height:1.6}
+ol.tl li.big .d{font-size:18px;color:var(--ink);font-weight:700}
+ol.tl li.fut::before{background:var(--paper);border:1.5px dashed var(--ink3)}
 
-.pchart{margin-top:16px;padding:14px 16px;display:grid;gap:14px}
-.pr{display:grid;grid-template-columns:168px minmax(0,1fr);gap:12px;align-items:center}
-.pr .pn{font-size:14px;font-weight:700;line-height:1.4}
-.pr .pn small{display:block;font-weight:400;color:var(--muted);font-size:12px}
-.pr .bars{display:grid;gap:5px}
-.pr .br{display:grid;grid-template-columns:56px minmax(0,1fr) 48px;gap:8px;align-items:center;font-size:12.5px}
-.pr .br .lb{color:var(--muted);text-align:right;white-space:nowrap}
-.pr .br .tr{height:16px;background:var(--soft);border-radius:5px;overflow:hidden;position:relative}
-.pr .br .tr i{display:block;height:100%;border-radius:5px}
-.pr .br .tr i.c-now{background:var(--s-old)}
-.pr .br .tr i.c-prop{background:var(--s-new)}
-.pr .br .tr i.c-alt{background:var(--bad)}
-.pr .br .tr i.c-zero{background:var(--ok);min-width:4px}
-.pr .br .val{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-.scroll-hint{font-size:12.5px;color:var(--muted);margin-top:12px}
+.nx{margin-top:48px;border-top:2px solid var(--ink)}
+.nr{display:grid;grid-template-columns:232px minmax(0,1fr);gap:32px;padding:24px 0;border-bottom:1px solid var(--rule)}
+.nr .d{font-family:var(--serif);font-weight:700;font-size:22px;line-height:1.5}
+.nr .d.u{color:var(--ink3)}
+.nr .t{font-size:17px;line-height:1.85;color:var(--ink2)}
+.nr .t b:first-child{color:var(--ink)}
+.nr .turn{display:block;margin-top:8px;padding-left:22px;position:relative;color:var(--ink);font-size:16px}
+.nr .turn::before{content:"";position:absolute;left:0;top:.62em;width:11px;height:11px;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold)}
+.miss{margin-top:72px}
+.miss h3{font-size:22px}
+.miss ul{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin-top:14px}
+.miss li{font-size:16px;line-height:1.75;color:var(--ink2);padding:12px 0 12px 26px;border-top:1px solid var(--rule);position:relative}
+.miss li::before{content:"";position:absolute;left:0;top:22px;width:11px;height:11px;border:1.5px solid var(--ink3);border-radius:50%}
+.related{margin-top:72px}
+.related h3{font-size:22px}
+.related h3 small{display:block;font-weight:400;font-size:15px;color:var(--ink3)}
+.related ol{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin-top:14px}
+.related li{border-top:1px solid var(--rule);padding:16px 0 18px}
+.related .rq{display:block;font-family:var(--serif);font-weight:700;font-size:18px;line-height:1.6}
+.related .rw{display:block;font-size:15px;line-height:1.7;color:var(--ink2);margin-top:4px}
 
-@media (max-width:900px){
-  .ladder{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}
-  .g3,.cnt,.bg-cards,.chain,.f3{grid-template-columns:minmax(0,1fr)}
-  .cl,.gloss{grid-template-columns:minmax(0,1fr)}
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* ---------- 來源（深色底收尾） ---------- */
+section.src{background:var(--hero);color:var(--heroink);padding:96px 0 72px;--acc:var(--bright);--ink2:var(--heromut);--ink3:var(--heromut);--rule:var(--heroline);--ink:var(--heroink);--goldtx:var(--bright)}
+.src h2.sec .k{color:var(--bright)}.src h2.sec .c{font-size:30px}
+.src .trial{font-size:17px;line-height:1.9;margin-top:20px;color:var(--heromut)}
+.src .trial b{color:var(--heroink)}
+.src .dots{margin-top:36px;max-width:884px}
+.sdA{fill:var(--heroink)}.sdC{fill:none;stroke:var(--heromut);stroke-width:1.5}.sdU{fill:var(--srcu,var(--bright))}.sdB{fill:var(--hero2);stroke:var(--heroink);stroke-width:2.5}
+.sdt{font-size:12px!important;font-weight:700;pointer-events:none}.sdtA{fill:var(--hero)!important}.sdtU{fill:var(--srcut,var(--hero))!important}.sdtC,.sdtB{fill:var(--heroink)!important}
+.srck{margin-top:22px;color:var(--heromut)}.srck i{width:14px;height:14px;border-radius:50%}.srck .kA{background:var(--heroink)}.srck .kU{background:var(--srcu,var(--bright))}.srck .kC{box-shadow:inset 0 0 0 1.5px var(--heromut)}.srck .kB{background:var(--hero2);box-shadow:inset 0 0 0 2.5px var(--heroink)}.src .srcn{font-size:14px;margin-top:6px;color:var(--heromut)}
+.src .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 40px;margin-top:30px}.g>.stats{grid-column:text/end}
+.src .stat b{font-size:26px;line-height:1.4}.src .stat span{display:block;text-wrap:balance;font-size:15px;line-height:1.7;color:var(--heromut)}
+.src .fn{margin-top:44px}
+.g>.fn{grid-column:rail/end}
+.src .fn ol{columns:3;column-gap:52px;counter-reset:n}
+.src .fn li{break-inside:avoid;counter-increment:n;position:relative;padding:12px 0 14px 34px;border-top:1px solid var(--heroline);font-size:14px;line-height:1.75;color:var(--heromut);overflow-wrap:anywhere}
+.src .fn li::before{content:counter(n);position:absolute;left:0;top:12px;font-weight:700;color:var(--heroink)}
+.src .fn li a{color:var(--heroink);text-underline-offset:3px;text-decoration-color:var(--heroline)}
+.src .fn li .lv{margin-right:8px}.src .lvA{background:var(--heroink);color:var(--hero)}.src .lvB{box-shadow:inset 0 0 0 2px var(--heroink);color:var(--heroink)}.src .lvC{background:none;box-shadow:inset 0 0 0 1.5px var(--heromut);color:var(--heroink)}.src .lvU{background:var(--srcu,var(--bright));color:var(--srcut,var(--hero));box-shadow:none}
+.src .fn li:target{background:var(--hero2)}
+.src .foot{margin-top:40px;font-size:14px;line-height:1.85;color:var(--heromut)}
+
+/* ---------- 浮動提示 ---------- */
+#tip{position:fixed;z-index:50;pointer-events:none;background:var(--tip);color:var(--tipink);border-radius:4px;padding:9px 13px;font-size:14px;line-height:1.6;max-width:330px;opacity:0;transition:opacity .12s;box-shadow:0 6px 24px rgba(0,0,0,.22)}
+#tip.on{opacity:1}
+#tip b{display:block;font-size:15.5px}
+#tip.src{font-size:13.5px}
+
+/* ---------- 舊文章的 CSS 長條圖：沿用原本的標記，只換樣子 ---------- */
+.band .rowlab{font-size:15px;line-height:1.6;color:var(--ink2)}.band .track+.rowlab{margin-top:22px}.band .rowlab+.track{margin-top:7px}
+.track{position:relative;display:flex;gap:2px;height:40px;margin-top:12px}
+/* 顏色一律跟圖例同一個變數；沒有名字的段落是「剩下的部分」，用最淺的底 */
+.seg{height:100%;background:var(--rule2);box-shadow:inset 0 0 0 1px var(--rule)}.seg[class*=" "]{box-shadow:none}.seg.no{background:var(--b-oth)}.seg.ok{background:var(--ok)}.seg.ask{background:var(--b-add)}.seg.num{background:var(--b-net)}.seg.mid,.seg.hot{background:var(--gold)}.seg.bad{background:var(--bad)}
+.ticks{position:relative;height:26px;font-size:14px;color:var(--ink3)}.ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}.ticks span:first-child{transform:none}.ticks span:last-child{transform:translateX(-100%)}
+.keyl,.rkey{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14.5px;color:var(--ink2);margin-top:14px}
+.keyl span,.rkey span{display:inline-flex;align-items:center;gap:8px}.keyl i,.rkey i{width:13px;height:13px;border-radius:2px}
+.rr{display:grid;grid-template-columns:132px minmax(0,1fr) 150px;gap:16px;align-items:center;padding:7px 0}
+.rr .nm{font-size:16px;text-align:right}.rr.tw .nm{font-weight:700}
+.rr .tr{position:relative;height:22px}.rr .tr i{position:absolute;inset:0 auto 0 0;border-radius:0 4px 4px 0;background:var(--fed)}
+.rr .tr i.oth{background:var(--b-oth)}.rr .tr i.add{background:var(--b-add)}.rr.tw .tr i{background:var(--gold)}.card:has(.rkey) .rr.tw .tr i{background:var(--b-net);outline:2px solid var(--gold);outline-offset:2px}.card:has(.rkey) .rr.tw .tr i.add{background:var(--b-add)}.card:has(.rkey) .rr.tw .tr i.oth{background:var(--b-oth)}.rr .tr .thr{position:absolute;top:-7px;bottom:-7px;width:0;border-left:1.5px dashed var(--goldtx)}
+.rr .v b{font-size:17px}.rr .v small{display:block;text-wrap:balance;font-size:13.5px;color:var(--ink3);line-height:1.4}
+.sr{display:grid;grid-template-columns:210px minmax(0,1fr) 70px;gap:18px;align-items:center;padding:8px 0}
+.sr .nm{font-size:16px;font-weight:700;line-height:1.5}.sr .nm small{display:block;font-weight:400;font-size:14px;color:var(--ink3)}
+.sr .bar{display:flex;gap:2px;height:24px}.sr .bar i{display:flex;align-items:center;padding-left:8px;font-size:14px;font-weight:700;color:#fff;white-space:nowrap;min-width:0}
+.sr .bar i:last-child{border-radius:0 4px 4px 0}.bar .mfn{background:var(--s-mfn)}.bar .old{background:var(--s-old)}.sr .bar .old{color:var(--onfed,#fff)}.sr .bar .new{color:var(--onnew,#fff)}.bar .new{background:var(--s-new)}.sr .bar .sv-low{background:var(--rule);color:var(--ink)}.sr .bar i{overflow:hidden}
+.sr .tot{font-size:21px;font-weight:700;white-space:nowrap}
+.pr{display:grid;grid-template-columns:200px minmax(0,1fr);gap:22px;align-items:center;padding:12px 0}
+.pr .pn{font-size:18px;font-weight:700;line-height:1.5}.pr .pn.in{padding-left:18px}.pr .pn small{display:block;font-weight:400;font-size:14px;color:var(--ink3)}
+.pr .br{display:grid;grid-template-columns:70px minmax(0,1fr) 62px;gap:12px;align-items:center;padding:3px 0;font-size:14.5px}
+.pr .br .lb{font-size:14px;color:var(--ink3);text-align:right;fill:none}.pr .br .tr{height:18px}.pr .br .tr i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--ctx)}.pr .br .tr i.c-now{background:var(--s-old)}.pr .br .tr i.c-prop{background:var(--s-new)}.pr .br .tr i.c-alt{background:var(--bad)}.pr .br .tr i.c-zero{background:var(--fed);min-width:4px}.pr .br .val{font-weight:700}
+.ms .bars{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:20px;height:180px;align-items:end;border-bottom:1px solid var(--ink3)}
+.ms .bars>div{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.ms .bars b{font-size:19px}.ms .bars i{display:block;width:56px;background:var(--gold);border-radius:4px 4px 0 0}
+.ms .lab{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:20px;text-align:center;font-size:14.5px;margin-top:10px;line-height:1.5}.ms .lab small{display:block;color:var(--ink3);font-size:13.5px}
+.ms .ruler{display:flex;margin-top:14px;font-size:14px;color:var(--ink2)}.ms .ruler span{border-top:2px solid var(--rule);padding:6px 8px 0;text-align:center;text-wrap:balance}.ms .ruler .s{display:flex;justify-content:center;min-width:0;padding-left:0;padding-right:0;white-space:nowrap}.ms .ruler .wait{border-color:var(--gold);color:var(--goldtx);font-weight:700}
+
+.band .ticks .low{top:17px}.band .ticks:has(.low){height:44px}.ms .ruler .none-listed{border-color:var(--ctx);color:var(--ink3)}
+.units{display:grid;gap:20px}
+.urow{display:grid;grid-template-columns:190px minmax(0,1fr);gap:24px;align-items:start}
+.urow .nm{font-size:16px;font-weight:700;line-height:1.5}.urow .nm small{display:block;font-weight:400;font-size:14px;color:var(--ink3)}
+.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:3px;max-width:722px}
+.cells i{aspect-ratio:1;border-radius:2px;background:var(--fed)}.cells.plan i{background:var(--under)}.cells.real i{background:var(--ctx)}.cells.focus i{background:var(--gold)}
+.cells i.half{background:linear-gradient(90deg,var(--fed) 50%,var(--rule2) 50%)}.cells.plan i.half{background:linear-gradient(90deg,var(--under) 50%,var(--rule2) 50%)}.cells.real i.half{background:linear-gradient(90deg,var(--ctx) 50%,var(--rule2) 50%)}.cells.focus i.half{background:linear-gradient(90deg,var(--gold) 50%,var(--rule2) 50%)}
+
+/* 一步一步的流程、三欄說明、三個小數字、補充說明 */
+.chain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:40px}
+.chain li{position:relative;border-top:2px solid var(--fed);padding-top:16px;font-size:16px;line-height:1.75;color:var(--ink2)}
+.chain li::after{content:"";position:absolute;right:-25px;top:-6px;width:9px;height:9px;border-top:2px solid var(--fed);border-right:2px solid var(--fed);transform:rotate(45deg)}
+.chain li:last-child::after,.chain li:nth-child(3n)::after{display:none}
+.chain:has(>li:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr));gap:30px}.chain:has(>li:nth-child(4):last-child) li:nth-child(3)::after{display:block}.chain:has(>li:nth-child(4):last-child) li::after{right:-20px}
+.chain .step{display:flex;flex-direction:row-reverse;justify-content:flex-end;align-items:baseline;gap:10px;font-size:14.5px;color:var(--ink3)}
+.chain .num{font:900 28px/1 var(--serif);color:var(--fed)}
+.chain li b{display:block;font-size:18px;line-height:1.55;color:var(--ink);margin:8px 0 4px}
+.chain li.now-step{border-color:var(--gold)}.chain li.now-step .num,.chain li.now-step .step{color:var(--goldtx);font-weight:700}
+.srcs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13.5px;line-height:1.6;color:var(--ink3);margin-top:10px}.srcs sup{top:0;line-height:1}
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:48px}
+.fc{border-top:3px solid var(--c,var(--fed));padding-top:16px}.f-now{--c:var(--fed)}.g-mid{--c:var(--gold)}.g-out,.gout{--c:var(--ctx)}
+.fc h3{font-size:19px;line-height:1.6}.fc p{font-size:16px;line-height:1.8;color:var(--ink2);margin-top:10px}.fc p b{color:var(--ink)}
+.fc .eq{margin-top:16px;border-top:1px solid var(--rule);padding-top:10px;font-size:15px;font-weight:700}
+.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:32px}
+.cnt>div{border-top:1px solid var(--rule);padding-top:14px}.cnt>div>b{display:block;font-size:36px;line-height:1.2;letter-spacing:-.01em}.cnt>div>span{display:block;font-size:15px;line-height:1.7;color:var(--ink2);margin-top:6px}
+.assume{margin-top:32px;border-left:3px solid var(--gold);padding-left:22px;font-size:16px;line-height:1.85;color:var(--ink2)}.assume b{color:var(--ink)}
+.xlst,.pts{margin-top:20px;display:grid;gap:12px}.xlst li,.pts li{position:relative;padding-left:22px;font-size:16.5px;line-height:1.85;color:var(--ink2)}.xlst li::before,.pts li::before{content:"";position:absolute;left:2px;top:.82em;width:7px;height:7px;border-radius:50%;background:var(--fed)}.xlst b,.pts b{color:var(--ink)}
+.para,.txt{margin-top:24px}.tsub{display:block;font-size:14px;color:var(--ink3);line-height:1.6}
+.scroll-hint{display:none}
+.ptbl th.num,.ptbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.ptbl td:first-child{color:var(--ink);font-weight:700}
+.ptbl .code,.ptbl .subv{display:block;font-size:14px;color:var(--ink3);font-weight:400}.ptbl .hi{color:var(--goldtx)}.ptbl .grp td{font-weight:700;color:var(--ink);padding-top:26px}
+
+/* ---------- 窄螢幕 ---------- */
+@media (max-width:1180px){
+  .g{grid-template-columns:[rail text] minmax(0,1fr) [side end]}
+  .g>.w,.g>.full,.g>.lab{grid-column:text}
+  .g>p,.g>.take,.g>h2,.g>h3,.g>.oqs,.g>.gloss-pop{max-width:720px}
+  .rail{display:none}
+  .g>.fn{grid-column:text}.src .fn ol{columns:2}
+  .hero-in{grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:36px}
+  .concl .w{margin-top:20px}
 }
-@media (max-width:640px){
-  .ladder{grid-template-columns:minmax(0,1fr);row-gap:14px}
-  .ladder li.now{margin-top:6px}
-  .rr{grid-template-columns:64px minmax(0,1fr) 96px;gap:8px}
-  .rr .nm{font-size:13.5px}
-  .rr .v{font-size:13px}
-  .sr{grid-template-columns:minmax(0,1fr) 52px;row-gap:4px}
-  .sr .nm{grid-column:1 / -1}
-  .pr{grid-template-columns:minmax(0,1fr);gap:6px}
-  .pr .br{grid-template-columns:50px minmax(0,1fr) 46px;gap:6px}
-  .tl::before{left:7px}
-  .tl li{grid-template-columns:minmax(0,1fr);gap:2px;padding:6px 0 6px 28px}
-  .tl li::before{left:2px}
-  .tl li.big::before{left:0}
-  .tl .d{text-align:left}
-  .vr{grid-template-columns:minmax(0,1fr)}
-  .nr{grid-template-columns:minmax(0,1fr);gap:2px}
+@media (min-width:721px){.ctbl td.ponly{display:none}}
+@media (max-width:940px){
+  .hero-in{grid-template-columns:minmax(0,1fr);padding:28px 24px 44px}
+  .hero-v{max-width:600px}
+  .g3,.f3,.chain,.chain:has(>li:nth-child(4):last-child){grid-template-columns:1fr;gap:44px}
+  .chain li:nth-child(3n):not(:last-child)::after{display:block}.src .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .chain li::after,.chain:has(>li:nth-child(4):last-child) li::after{right:auto;left:8px;top:auto;bottom:-29px;transform:rotate(135deg)}
+  .cnt{gap:24px}
+  .cl,.gloss-pop dl,.miss ul,.related ol{grid-template-columns:1fr}
+  .src .fn ol{columns:1}
+  .g>.fn{grid-column:text}
 }
-/* ===== 共用追加樣式（301 那篇沒有、之後每篇都用）。init_template.py 會把這個檔併進 template\head.html ===== */
-
-/* 長引文自己一行 */
-.qline{display:block;margin-top:6px;font-family:Consolas,"Cascadia Mono",monospace;font-size:12.5px;line-height:1.6;color:var(--muted);quotes:"\201c" "\201d"}
-
-/* --- v2 結構：首屏四問、跳轉按鈕、收合的來源等級／名詞速查／原文 --- */
-.four{margin-top:14px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
-.four h2{font-size:17px}
-.four dl{margin:8px 0 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 12px}
-.four dt{font-size:13.5px;font-weight:800;color:var(--acc);padding-top:1px}
-.four dd{margin:0;font-size:15.5px;line-height:1.65}
-.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.jump a{flex:1 1 220px;display:block;text-decoration:none;font-size:14.5px;font-weight:700;color:var(--acc);background:var(--acc-bg);border:1px solid var(--acc);border-radius:10px;padding:9px 12px}
-.legend-pop,.gloss-pop{margin-top:12px;font-size:13.5px}
-.legend-pop summary,.gloss-pop summary{cursor:pointer;color:var(--acc);font-weight:700}
-.legend-pop>div,.legend-pop>ul,.gloss-pop>dl{margin:8px 0 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
-.legend-pop>div,.legend-pop>ul{display:grid;gap:6px;list-style:none}
-.gloss-pop dl{display:grid;gap:6px}
-.gloss-pop dt{font-weight:700}
-.gloss-pop dd{margin:0 0 4px;color:var(--muted)}
-.oq{margin:6px 0 2px;font-size:13px}
-.oq summary{cursor:pointer;color:var(--muted);font-weight:600}
-.oq q{display:block;margin-top:6px;padding:8px 12px;background:var(--soft);border-left:3px solid var(--acc);border-radius:6px;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.6;color:var(--ink);quotes:"\201c" "\201d"}
-
-/* --- v3 圖像元件（2026-12-01）。顏色語意固定：綠＝准或已確認、黃＝附條件或延後、紅＝駁回或沒准、灰＝不在權限或媒體說法、藍＝中性數字 --- */
-
-/* 1 首屏：三個大數字＋進度條 */
-.hero3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
-.hero3 div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow)}
-.hero3 b{display:block;font-size:clamp(19px,5.6vw,28px);line-height:1.2}
-.hero3 span{display:block;font-size:12.5px;color:var(--muted);line-height:1.45}
-.hero3 .ok b{color:var(--ok)} .hero3 .mid b{color:var(--mid)} .hero3 .bad b{color:var(--bad)} .hero3 .num b{color:var(--acc)}
-.steps{display:flex;gap:4px;margin:10px 0 0;padding:0;list-style:none}
-.steps li{flex:1 1 0;min-width:0;font-size:11.5px;line-height:1.35;text-align:center;padding:6px 3px;border-radius:8px;background:var(--soft);color:var(--muted)}
-.steps li b{display:block;font-size:12.5px}
-.steps li.done{background:var(--ok-bg);color:var(--ok)}
-.steps li.now{background:var(--tw);color:var(--card)}
-
-/* 2 範圍帶：把一段範圍（高度、金額、稅率區間）照比例切成幾段 */
-.band{margin-top:14px;padding:16px 16px 14px}
-.band .rowlab{font-size:13px;font-weight:700;margin:10px 0 4px}
-.band .rowlab:first-child{margin-top:0}
-.band .track{position:relative;display:flex;height:30px;border-radius:7px;overflow:hidden;background:var(--soft)}
-.band .seg{height:100%}
-.seg.ok{background:var(--ok)} .seg.mid{background:var(--mid)} .seg.bad{background:var(--bad)} .seg.ask{background:var(--b-add)} .seg.num{background:var(--b-net)}
-.seg.no{background:repeating-linear-gradient(45deg,var(--b-oth) 0 6px,transparent 6px 12px)}
-.band .ticks{position:relative;height:34px;font-size:11.5px;color:var(--muted)}
-.band .ticks span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
-.band .ticks span.low{top:17px}
-.band .ticks span:first-child{transform:none}
-.band .ticks span:last-child{transform:translateX(-100%)}
-.keyl{display:grid;gap:5px;margin-top:10px;font-size:13.5px}
-.keyl span{display:flex;gap:8px;align-items:baseline}
-.keyl i{flex:0 0 14px;height:12px;border-radius:3px;display:inline-block;transform:translateY(1px)}
-
-/* 3 單位圖：一格代表固定數量，量級差很多時用（橫條會細到看不見） */
-.units{margin-top:14px;padding:14px 16px;display:grid;gap:12px}
-.urow{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:start}
-.urow .nm{font-size:13.5px;font-weight:700;line-height:1.4}
-.urow .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
-.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:2px;max-width:560px}
-.cells i{aspect-ratio:1;border-radius:2px;background:var(--b-net)}
-.cells.plan i{background:var(--b-add)}
-.cells.real i{background:var(--b-oth)}
-.cells i.half{background:linear-gradient(90deg,var(--b-net) 50%,var(--soft) 50%)}
-.cells.plan i.half{background:linear-gradient(90deg,var(--b-add) 50%,var(--soft) 50%)}
-.cells.real i.half{background:linear-gradient(90deg,var(--b-oth) 50%,var(--soft) 50%)}
-
-/* 4 階梯圖＋時間尺：幾個期限各要做到多少、彼此隔多久 */
-.ms{margin-top:14px;padding:16px}
-.ms .bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;align-items:end;height:150px;border-bottom:2px solid var(--line)}
-.ms .bars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
-.ms .bars b{font-size:14px;margin-bottom:3px}
-.ms .bars i{display:block;background:var(--b-net);border-radius:6px 6px 0 0;min-height:4px}
-.ms .lab{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;text-align:center;font-size:12.5px;margin-top:6px}
-.ms .lab small{display:block;color:var(--muted);font-size:11.5px}
-.ruler{display:flex;margin-top:14px;font-size:11.5px;color:var(--muted);text-align:center}
-.ruler span{border-top:4px solid var(--b-add);padding-top:4px;min-width:0}
-.ruler span.wait{border-top-color:var(--mid)}
-
-/* 5 裁決列：一列一個爭點，中間的色塊是結果 */
-.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;white-space:nowrap}
-.chip.ok{background:var(--ok-bg);color:var(--ok)} .chip.mid{background:var(--mid-bg);color:var(--mid)}
-.chip.bad{background:var(--bad-bg);color:var(--bad)} .chip.out{background:var(--soft);color:var(--muted)}
-.rul{display:grid;gap:8px;margin-top:14px}
-.rul .r{display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(0,1.6fr);gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
-.rul .r .chip{justify-self:start}
-.rul .issue{font-size:14.5px;font-weight:700;line-height:1.4}
-.rul .issue small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
-.rul .why{font-size:13.5px;line-height:1.5;color:var(--muted)}
-
-/* 6 來源強度條：這篇有多少靠官方原文 */
-.srcbar{margin-top:14px;padding:14px 16px}
-.srcbar .track{display:flex;height:26px;border-radius:7px;overflow:hidden}
-.srcbar .track i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:var(--card);min-width:0;white-space:nowrap;overflow:hidden}
-.srcbar .track i.a{background:var(--ok)} .srcbar .track i.b{background:var(--acc)} .srcbar .track i.u{background:var(--tw)} .srcbar .track i.c{background:var(--mid)}
-
-@media (max-width:640px){
-  .four dl{grid-template-columns:minmax(0,1fr);gap:2px}
-  .four dd{margin-bottom:8px}
-  .hero3{grid-template-columns:minmax(0,1fr)}
-  .hero3 div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center}
-  .hero3 b{font-size:20px;line-height:1.25}
-  .steps li{font-size:10.5px}
-  .steps li b{font-size:11.5px}
-  .urow{grid-template-columns:minmax(0,1fr);gap:4px}
-  .rul .r{grid-template-columns:minmax(0,1fr);gap:4px}
+@media (max-width:720px){
+  body{font-size:17px;line-height:1.88}
+  .g,.hero-in,.site,.prog{padding-left:20px;padding-right:20px}
+  .site{gap:20px;overflow:hidden;padding-top:16px;padding-bottom:12px}
+  .site nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:18px}
+  .site nav::after{content:"";flex:0 0 12px}
+  .hero-in{padding-top:20px}
+  .h1a{font-size:38px}.h1a.xlong{font-size:30px}.h1b{font-size:19px;margin-top:18px}
+  .kn{margin-top:-8px;padding-bottom:34px}
+  .asof{margin-top:20px}
+  .map-w{display:none}.map-n{display:block}
+  .mlg{grid-template-columns:repeat(4,auto);gap:8px}.mlg li{grid-template-columns:11px auto;column-gap:6px}.mlg i{width:11px;height:11px}.mlg b{font-size:16px}.mlg span{font-size:12.5px;white-space:nowrap}
+  .prog{grid-auto-flow:row;grid-auto-columns:auto;padding-top:20px;padding-bottom:22px}
+  .prog li{padding:0 0 16px 30px;display:flex;gap:12px;align-items:baseline}
+  .prog li b{font-size:16px;min-width:5.2em}
+  .prog li::before{top:7px}.prog li.now::before{left:-4px;top:4px}
+  .prog li::after,.prog li.next::after{left:5px;right:auto;top:18px;bottom:-7px;width:1px;height:auto}
+  .prog li.now::after{left:5px;top:24px;border-top:0;border-left:1px dashed var(--heromut);height:auto}
+  .prog li:last-child{padding-bottom:0}
+  .keys{grid-template-columns:1fr;padding:36px 0 34px}
+  .keys>div{padding:20px 0;border-left:0;border-top:1px solid var(--rule)}
+  .keys>div:first-child{border-top:0;padding-top:0}
+  .keys b{font-size:40px}.keys>div>span{margin-top:8px;font-size:15.5px}
+  .qa{grid-template-columns:1fr;gap:24px}
+  .know>div{grid-template-columns:1fr;gap:2px;padding:16px 0}
+  section{padding:72px 0 76px}
+  h2.sec .c{font-size:26px}
+  .take{font-size:18px;margin-top:20px}
+  .fig{margin-top:60px}.ft{font-size:21px}.fs{font-size:15px}
+  .plot-w{display:none}.plot-n{display:block}
+  h3.subh{font-size:21px;margin-top:60px}
+  .ctbl,.ctbl tbody,.ctbl tr,.ctbl td{display:block;width:auto}
+  .ctbl thead{display:none}
+  .ctbl tr{padding:16px 0;border-bottom:1px solid var(--rule)}
+  .ctbl td,.ctbl td:first-child{border:0;padding:0;width:auto}
+  .ctbl td:first-child{font-size:17.5px;margin-bottom:8px}
+  .ctbl td[data-l]{display:grid;grid-template-columns:102px minmax(0,1fr);gap:10px;padding:5px 0}
+  .ctbl td.ponly{color:var(--ink3)}
+  .ctbl td[data-l]::before{content:attr(data-l);color:var(--ink3);font-size:14px;line-height:1.5;padding-top:.3em;white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere}
+  .vr{grid-template-columns:1fr;gap:12px;padding:22px 0}.vr .h{font-size:20px}
+  .rul .r{grid-template-columns:minmax(0,1fr) auto;gap:4px 14px}.rul .why{grid-column:1/-1}
+  .nr{grid-template-columns:1fr;gap:6px}.nr .d{font-size:20px}
+  ol.tl::before{left:5px}ol.tl li{grid-template-columns:1fr;gap:0;padding:12px 0 12px 30px}
+  ol.tl li.big{padding:16px 0 18px 30px}
+  ol.tl li::before{left:0;top:21px}ol.tl li.big::before{left:-4px;top:24px}
+  ol.tl li.big .e{font-size:20px}
+  ol.tl .d small{display:inline;margin-left:8px}
+  .oq q{padding-right:8px;font-size:16px}
+  .src .dots,.src .srcn{display:none}.src .stat span{font-size:14px}
+  .urow{grid-template-columns:1fr;gap:8px}.cnt{grid-template-columns:1fr}.tbl-wrap:has(.ptbl){overflow-x:auto}.ptbl{min-width:620px}.ptbl.fit{min-width:0;font-size:15px}.ptbl.fit th{white-space:normal;font-size:13.5px}.ptbl.fit th,.ptbl.fit td{padding-right:12px}.scroll-hint{display:block;font-size:14px;color:var(--ink3);margin-top:20px}
+  .rr{grid-template-columns:88px minmax(0,1fr) 104px;gap:10px}.rr .nm{font-size:14.5px}.rr .v b{font-size:15px}
+  .sr{grid-template-columns:minmax(0,1fr) auto;row-gap:6px;padding:10px 0}.sr .tot{grid-area:1/2;align-self:end;font-size:19px}.sr .bar{grid-area:2/1/3/-1;height:26px}.sr .bar i{padding-left:6px;font-size:13px}
+  .pr{grid-template-columns:1fr;gap:4px}
+  .ms .lab{font-size:12px;gap:4px;letter-spacing:-.01em}.ms .lab small{font-size:12px}.ms .lab:has(>:nth-child(6)){gap:2px;font-size:11.5px;letter-spacing:-.03em}.ms .bars{gap:4px}.ms .ruler{font-size:13px}.ms .ruler span{padding-left:3px;padding-right:3px}.ms .bars b{font-size:15px}.ms .bars i{width:38px}
 }
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#tip{transition:none}}
+@media print{.rail,#tip,.site nav{display:none}}
 
-/* 相關議題（2026-12-06）：文末延伸問題，像 Perplexity；related.md 由 assemble_page.py 放進第 6 節最後 */
-.related{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 4px;box-shadow:var(--shadow)}
-.related h3{font-size:15.5px;margin:0}
-.related h3 small{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:2px}
-.related ol{list-style:none;margin:8px 0 0;padding:0}
-.related li{position:relative;border-top:1px solid var(--line);padding:9px 56px 9px 0}
-.related li::after{content:"\5F85\89E3\6790";position:absolute;right:0;top:11px;font-size:11.5px;line-height:1.4;padding:1px 6px;border-radius:8px;background:var(--soft);color:var(--muted)}
-.related li.done::after{content:"\2192";background:none;font-size:16px;top:8px;font-weight:700;color:var(--tw)}
-.related .rq{display:block;font-weight:600;line-height:1.5}
-.related .rw{display:block;font-size:13px;line-height:1.5;color:var(--muted);margin-top:2px}
-.related li.done a{display:block;color:inherit;text-decoration:none}
-.related li.done .rq{color:var(--tw)}
-/* 本篇追加 */
-/* 標題對照列的判斷色：不成立紅邊、部分成立黃邊、成立綠邊。只新增 class。 */
+/* D 級來源（匿名、社群）：虛線圈 */
+.lvD{background:none;box-shadow:none;border:1.5px dashed currentColor;color:var(--ink2)}.src .lvD{color:var(--heroink)}
+.sdD{fill:none;stroke:var(--heromut);stroke-width:1.5;stroke-dasharray:3 3}.sdtD{fill:var(--heroink)!important}.srck .kD{border:1.5px dashed var(--heromut);box-sizing:border-box}
+
+/* 對比補正（2026-12-20）：深色版主色偏亮，上面的字用深色 */
+:root[data-mode="dark"] .lvA{color:var(--paper)}:root[data-mode="dark"] .src .lvA{color:var(--hero)}
+:root[data-mode="dark"] .sr .bar i,:root[data-mode="dark"] .sr .bar .old,:root[data-mode="dark"] .sr .bar .new{color:var(--paper)}:root[data-mode="dark"] .sr .bar .sv-low{color:var(--ink)}
+
+/* 這篇自帶的圖表樣式 */
+
+/* 12/19 以前文章的圖表補充 */
+:root{--mid-bg:color-mix(in srgb,var(--gold) 15%,var(--paper));--tw-bg:var(--mid-bg)}:root[data-mode="dark"]{--mid-bg:color-mix(in srgb,var(--gold) 26%,var(--paper));--bad-bg:color-mix(in srgb,var(--bad) 26%,var(--paper))}
+.ms .bars i{background:var(--b-net)}.ms .bars i.wait{background:var(--mid)}
+.seg.no{background:repeating-linear-gradient(45deg,var(--b-oth) 0 6px,transparent 6px 12px)}.seg.no[class*=" "]{box-shadow:inset 0 0 0 1px var(--b-oth)}.seg.oth,.seg.real{background:var(--b-oth)}.keyl i.hatch{background:repeating-linear-gradient(45deg,var(--b-oth) 0 3px,transparent 3px 6px)!important;box-shadow:inset 0 0 0 1px var(--b-oth)}
+.ptbl .hi,.ctbl .hi{color:var(--goldtx)}.ptbl .ok,.ctbl .ok{color:var(--acc)}.ptbl .bad,.ctbl .bad{color:var(--bad)}.ptbl tr.flip small{margin-left:.6em}
+.rr .nm small{display:block;font-weight:400;font-size:13.5px;color:var(--ink3)}
+.pchart .br .tr i.out{background:var(--bad)}.pr.now .pn{color:var(--goldtx)}
+ol.tl li.big.us::before{background:var(--fed);border-color:var(--fed)}ol.tl .d{word-break:keep-all;overflow-wrap:normal}
+ol.ladder,section ol.steps{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--rule)}ol.ladder li,section ol.steps li{position:relative;padding:11px 0 11px 26px;border-bottom:1px solid var(--rule);line-height:1.6;color:var(--ink2)}ol.ladder li b,section ol.steps li b{display:inline-block;min-width:9.5em;margin-right:14px;color:var(--ink)}ol.ladder li::before,section ol.steps li::before{content:"";position:absolute;left:2px;top:18px;width:11px;height:11px;border-radius:50%;box-sizing:border-box;border:1.5px solid var(--ink3)}ol.ladder li.done::before,section ol.steps li.done::before{background:var(--fed);border-color:var(--fed)}ol.ladder li.now::before,section ol.steps li.now::before{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 4px var(--mid-bg)}ol.ladder li.now b,section ol.steps li.now b{color:var(--goldtx)}
+.ruler{display:flex;margin-top:14px;font-size:14px;color:var(--ink2)}.ruler>span{border-top:2px solid var(--b-add);padding:6px 8px 0;text-align:center;min-width:0;text-wrap:balance}.ruler>span.wait{border-top-color:var(--gold)}.ms .ruler>span:not(.wait){border-top-color:var(--rule)}
+.bg-cards,.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 48px;margin-top:18px}.gloss{font-size:16px;line-height:1.8;color:var(--ink2)}.gloss>div,.bgc{border-top:1px solid var(--rule);padding-top:14px}.gloss>div>b:first-child{display:block;color:var(--ink)}.bgc h3{font-size:19px;line-height:1.6}.bgc p,.bgc li{font-size:16px;line-height:1.8;color:var(--ink2);margin-top:8px}.bgc ul,.myth ul{padding-left:1.2em;margin:0}
+.myth{margin-top:26px;background:var(--mid-bg);padding:18px 22px;font-size:16px;line-height:1.8}.myth h3{font-size:18px;color:var(--goldtx)}.myth li{margin-top:8px}
+.aside-fig sup a{color:var(--ink2)}.cc .top.row{float:none;flex-wrap:wrap;margin:0 0 8px}.card.cc .top{float:none;flex-wrap:wrap;align-items:center;margin:0 0 8px;font-size:18px;line-height:1.5}
+.rkey i.net{background:var(--b-net)}.rkey i.add{background:var(--b-add)}.rkey i.oth{background:var(--b-oth)}
+.nr .d small{display:block;font-family:var(--sans);font-weight:400;font-size:14.5px;line-height:1.6;color:var(--ink3)}
+.ctbl caption,.ptbl caption{text-align:left;font-weight:700;font-size:17px;line-height:1.6;padding:0 0 12px;color:var(--ink)}.ctbl caption.note,.ptbl caption.note{font-weight:400;font-size:15px;color:var(--ink2)}
+.ctbl td:first-child{min-width:7.6em}.ctbl td:first-child div>small{display:block}.g:empty{height:64px}.g>.g2{grid-column:text/end;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 40px;margin-top:80px}.g>.bg-cards,.g>.gloss,.g>.myth{grid-column:text/end}.g>.bg-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.chip{margin-right:.5em}.rul .r .chip{margin-right:0}.seg.ok,i[style*="var(--ok)"]{box-shadow:inset 0 0 0 1.5px var(--fed)}
+.f-prop{--c:var(--gold)}.f-alt{--c:var(--bad)}.qline{display:block;margin-top:8px;font-size:15px;line-height:1.7;color:var(--ink3)}section .kicker{font-size:14px;font-weight:700;color:var(--ink3);margin:0}
+.pr .br .tr i.c-zero{background:var(--ok)!important;min-width:4px}
+@media(max-width:820px){.ctbl caption{display:block;width:auto;padding:14px 0 4px}.ctbl td:first-child small{display:block}.ctbl td:first-child{min-width:0}.g>.g2,.g>.bg-cards{grid-template-columns:1fr}.g>.g2,.g>.bg-cards,.g>.gloss,.g>.myth{grid-column:text}ol.ladder li b,section ol.steps li b{display:block;margin-right:0}.ptbl:not(.fit) td:last-child:not(.num){min-width:15em}.bg-cards,.gloss{grid-template-columns:1fr}.ruler{font-size:13px}.ruler>span{padding-left:3px;padding-right:3px}.ruler>span:not(.s){min-width:3.6em}.ptbl td:first-child{min-width:7em}}
+.tone-mid>.h,.tone-bad>.h{padding:10px 14px}
+.fnote p{overflow-wrap:anywhere}.note .hi{color:var(--goldtx)}.note .ok{color:var(--acc)}.note .bad{color:var(--bad)}
+.fig>.plot2:first-child>.rul{border-top:0;margin-top:0;padding-top:0}.fig>.plot2:first-child>:first-child>h4:first-child,.fig>.plot2:first-child>:first-child>:first-child>h4:first-child{margin-top:0}
 .vr.j-bad{border-color:var(--bad);border-left-width:6px}
 .vr.j-mid{border-color:var(--mid);border-left-width:6px}
-.vr.j-ok{border-color:var(--ok);border-left-width:6px}
-.backlink{margin:0 0 8px;font-size:14px}.backlink a{color:var(--acc);text-decoration:none}.backlink a:hover{text-decoration:underline}
-</style>
+</style><style>:root{--hero:#141b41;--hero2:#1d2757;--heroink:#f3f4ff;--heromut:#b3bbe0;--heroline:#34407c;--bright:#ff9d5c;--acc:#4456b8;--fed:#4456b8;--fedsoft:#dde1f5;--gold:#d4601c;--goldtx:#a8460e;--over:#4456b8;--under:#a3aede;--t5:#a3aede;--t10:#4456b8;--t15:#d4601c;--tintA:#f3f4fb;--tintB:#fdf3ec;--onnew:#0a0f0d}</style>
 </head>
-<body>
-<div class="wrap">
-
-<header>
-  <p class="backlink"><a href="../../category.html?cat=news-analysis">← 新聞解析</a></p>
-  <p class="kicker">新聞解析｜資料截至 2026-12-15 23:42（台灣時間）</p>
-  <h1>勞動部 AI 指引沒有新罰則：用 AI 打考績、資遣，會罰的仍是三部舊法</h1>
-  <div class="hero3" role="img" aria-label="三個重點：五項原則；四類涉及重大勞動權益影響情形，媒體稱敏感紅線但原文沒有這四個字；就業服務法就業歧視罰鍰新臺幣 30 萬元至 150 萬元，不是違反指引的罰">
-    <div class="num"><b>5</b><span>五項原則<br>不是五項新權利</span></div>
-    <div class="mid"><b>4</b><span>四類重大影響情形<br>原文沒有「敏感紅線」</span></div>
-    <div class="num"><b>30萬～150萬</b><span>就業歧視的現行罰鍰<br>不是違反指引的罰</span></div>
-  </div>
-  <ol class="steps" aria-label="台灣進度：基本法 2026-01-14 已施行，風險分類框架 2026-07-07 已生效，勞動權益指引 2026-12-15 今天發布，法規盤點目標 2027-06-30 為推算，基本法二年窗口 2028-01-14 為推算">
-    <li class="done"><b>基本法施行</b>2026-01-14</li>
-    <li class="done"><b>框架生效</b>2026-07-07</li>
-    <li class="now"><b>指引發布</b>2026-12-15</li>
-    <li><b>法規盤點</b>2027-06-30 推算</li>
-    <li><b>二年窗口</b>2028-01-14 推算</li>
-  </ol>
-  <div class="four">
-    <h2>先看結論</h2>
-    <dl>
-      <dt>之前已經知道的</dt>
-      <dd>人工智慧基本法於 2026-01-14 公布並同日施行。數發部 2026-07-07 公告「人工智慧風險分類框架」，自即日生效。框架要目的事業主管機關自己認定高風險，沒有把考績或解僱自動列成一份清單。<sup><a href="#fn4">4</a><a href="#fn8">8</a><a href="#fn9">9</a></sup></dd>
-      <dt>這次新增的</dt>
-      <dd>2026-12-15 勞動部發布「雇主運用人工智慧之勞動權益保障指引」。新聞稿寫：依據現有勞動法令，未增加新的法定義務。同日歐盟執委會提案《優質工作法案》，寫演算法不得決定是否解僱，這還是提案。<sup><a href="#fn1">1</a><a href="#fn11">11</a></sup></dd>
-      <dt>還沒定的</dt>
-      <dd>優質工作法案沒有通過日，通過後會員國再有兩年。數發部「明年 6 月底」的法規盤點是機關目標，不是法條到期日。指引說只改工具不符勞基法第 11 條第 4 款，沒有附判決件數。<sup><a href="#fn2">2</a><a href="#fn3">3</a><a href="#fn11">11</a></sup></dd>
-      <dt>下一個驗證點</dt>
-      <dd>依 2026-12-15 的「明年 6 月底」推算，2027-06-30 前若出現帶罰則的勞動管理規範，「沒有新義務」就要改。執委會網頁另寫，含就業的若干高風險規則自 2027-12-02 適用。<span class="rj">研究者推算</span><sup><a href="#fn3">3</a><a href="#fn13">13</a></sup></dd>
-    </dl>
-  </div>
-  <nav class="jump">
-    <a href="#s1">看原文寫了什麼、沒寫什麼 ↓</a>
-    <a href="#s2">標題和原文差在哪 ↓</a>
-    <a href="#s5">雇主現在對哪幾部舊法 ↓</a>
-  </nav>
-  <nav class="toc">
-    <a href="#s1">原文寫了什麼</a>
-    <a href="#s2">標題與原文差在哪</a>
-    <a href="#s3">規模與時間線</a>
-    <a href="#s4">各方說法</a>
-    <a href="#s5">對台灣的影響</a>
-    <a href="#s6">接下來看什麼</a>
-    <a href="#sources">來源與核對</a>
-  </nav>
-  <details class="legend-pop">
-    <summary>ⓘ 來源等級說明</summary>
-    <ul>
-      <li><span class="lv lvA">A</span> 當事機關、法律或官方文件原文</li>
-      <li><span class="lv lvB">B</span> 兩個以上獨立來源一致。這篇沒有用到這一等級</li>
-      <li><span class="lv lvC">C</span> 單一媒體。兩家媒體轉述同一場口述、找不到官方逐字稿時，仍標 C</li>
-      <li><span class="lv lvU">單方說法</span> 當事人自己的主張或預測。這篇沒有單獨列這一等級</li>
-      <li><span class="rj">研究者推算</span> 文件沒有寫成那一天或那個比例。算式寫在該圖下面</li>
-    </ul>
-  </details>
-</header>
-
-<section id="s1">
-  <h2 class="sec">今天這份是行政指引；歐盟同一天的解僱限制還是提案</h2>
-  <p class="take">勞動部 2026-12-15 發布的文件，協助企業看現行勞動法令與風險，並寫明沒有增加新的法定義務，使用 AI 本身不表示違法。五項是原則，四類是「涉及重大勞動權益影響情形」。同一天歐盟執委會提案寫，演算法不得決定是否解僱或施以重大紀律措施；下一步是歐洲議會與理事會，通過後會員國再有兩年。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn11">11</a></sup></p>
-
-  <div class="g3">
-    <article class="card gc gok">
-      <h3>台灣指引已寫明</h3>
-      <p class="sub">行政指引，2026-12-15 發布</p>
-      <ul>
-        <li>五項原則：透明化、隱私及個人資料保護、人為決策與監督、勞資溝通與對話、就業權益維護與再就業。<sup><a href="#fn2">2</a></sup></li>
-        <li>四類情形：就業歧視、求職者或勞工隱私、職業安全衛生、勞動契約之成立或終止。<sup><a href="#fn2">2</a></sup></li>
-        <li>沒有新增管制義務。使用 AI 不表示就違反勞動法令。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></li>
-        <li>考績、陞遷排序：事前主動公開說明。輸入或蒐集的資料「不得」對特定群體有偏差及歧視。<sup><a href="#fn2">2</a></sup></li>
-        <li>AI 產出的解僱名單，「需」由人員確認並做最終決定。<sup><a href="#fn2">2</a></sup></li>
-        <li>只改工具、業務本質沒變：實務上不符勞基法第 11 條第 4 款。不能適應新技術時，「應」先安置，「不得」直接用第 5 款任意終止。<sup><a href="#fn2">2</a></sup></li>
-      </ul>
-    </article>
-    <article class="card gc g232">
-      <h3>歐盟當天提案已寫明</h3>
-      <p class="sub">官方草案，還沒通過</p>
-      <ul>
-        <li>演算法不得決定是否解僱勞工，或施以重大紀律措施。<sup><a href="#fn11">11</a></sup></li>
-        <li>勞工可要求說明重大決定，並請求人工覆核，不得無故拖延。<sup><a href="#fn11">11</a></sup></li>
-        <li>不得用演算法管理工具處理腦部資料、推論敏感個資，或預測個別勞工的行為，或預測勞工如何行使權利。<sup><a href="#fn11">11</a></sup></li>
-        <li>下一步是歐洲議會與歐盟理事會。指令通過後，會員國有兩年納入國內法。通過日還沒有。<sup><a href="#fn11">11</a></sup></li>
-        <li>提案不新增雇主的申報義務。這句不等於解僱規則已經生效。<sup><a href="#fn11">11</a></sup></li>
-      </ul>
-    </article>
-    <article class="card gc gno">
-      <h3>兩邊都沒有寫成法律的</h3>
-      <p class="sub">不要把提案或原則讀成新罰則</p>
-      <ul>
-        <li>指引沒有罰則條文，也沒有「紅線」或「敏感紅線」。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></li>
-        <li>勞基法第 11 條沒有「人工智慧」，也沒有「最後手段」。這四個字是指引的用語。<sup><a href="#fn2">2</a><a href="#fn5">5</a></sup></li>
-        <li>執委會網頁把就業列為高風險使用案例，例子是招募時的履歷篩選，適用日寫 2027-12-02。不是今天起的解僱禁令。官方公報全文這次沒有取得，本文不引附件項次。<sup><a href="#fn13">13</a><a href="#fn14">14</a></sup></li>
-        <li>台灣的風險分類框架沒有把考績、解僱自動列成高風險清單。<sup><a href="#fn9">9</a></sup></li>
-      </ul>
-    </article>
-  </div>
-
-  <h3 class="subh">指引怎麼區分「本來就該做」和「建議」</h3>
-  <p>指引自己定了用字：現行法已有明文義務的，原則用「應」「不得」，並附法令依據；建議措施原則用「建議」「宜」「可」或「視情形」。是否違法，仍看具體事實。<sup><a href="#fn2">2</a></sup></p>
-  <details class="oq">
-    <summary>原文：指引印行第 4 頁，用字規則</summary>
-    <q>為利事業單位辨識，本指引涉及現行法令已有明文義務者，原則以「應」、「不得」等文字表述，並提供相關法令依據；如屬建議措施者原則以「建議」、「宜」、「可」或「視情形」等文字表述。惟是否構成違反相關法令，仍應依具體事實內容判斷。</q>
-  </details>
-  <p>新聞稿對錄取、考核、陞遷、解僱的最終判斷用「宜」。指引只在 AI 產出解僱名單時寫「仍需」由人確認。數發部同日稿也是「宜」。鉅亨寫「仍須」。三種強度並列，都不因此新增罰鍰。完整對照在<a href="#s4">各方說法</a>。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a><a href="#fn16">16</a></sup></p>
-
-  <h3 class="subh">考績：事前說明是這段的要求，歧視才回到現行罰則</h3>
-  <p>契約履行期間若用 AI 做績效評比、陞遷排序，指引寫要事前主動公開說明，以避免偏差或歧視。這句沒有寫「應」，也沒有寫「用 AI 打考績」這個動作本身違法。<sup><a href="#fn2">2</a></sup></p>
-  <details class="oq">
-    <summary>原文：指引印行第 16 頁，履行勞動契約期間</summary>
-    <q>事前公開說明：雇主在勞動契約履行期間，關於勞工調動、考績、陞遷、教育訓練、薪資給付、福利措施、退休、資遣、離職及解僱等階段，使用AI 進行管理，例如以AI 進行績效評比、陞遷排序等，於事前主動公開說明，避免產生偏差或歧視。</q>
-  </details>
-  <p>同一節對資料用的是「不得」：使用 AI 時輸入或蒐集的資料，不得對特定群體有偏差及歧視。若因此違反就業服務法第 5 條第 1 項、性別平等工作法第 7 條至第 11 條，或中高齡者及高齡者就業促進法第 12 條，仍受各該法規罰則規範。後兩部法律的全文這次沒有取得，本文不寫它們的罰鍰金額。<sup><a href="#fn2">2</a></sup></p>
-  <details class="oq">
-    <summary>原文：指引印行第 15 頁，就業歧視基本原則第 (1) 點</summary>
-    <q>雇主在使用AI 時，所輸入或蒐集的資料，不得對特定群體有偏差及歧視。</q>
-  </details>
-
-  <h3 class="subh">資遣：第 4 款卡「業務本質」，第 5 款卡「先安置」</h3>
-  <p>指引寫，雇主不以取代勞工為使用 AI 的目的；終止契約應符合勞基法第 11 條所定事由，並遵守「解僱最後手段性」原則。PDF 把第 12 號註腳黏在條號上，印成「第11條12」。第 11 條原文沒有「最後手段」。<sup><a href="#fn2">2</a><a href="#fn5">5</a></sup></p>
-  <p>只改工作方法或工具，例如導入 AI，業務內容本質沒變，指引寫實務上不符合第 11 條第 4 款，不適合作為終止理由，並要避免發生違法解僱。這句沒有附判決字號或件數。指引另舉業務性質真的改變的例子：由實體零售轉為跨境電商，或由電子零件製造業轉為餐飲服務業，且符合第 4 款時，才可能進一步考慮終止。<sup><a href="#fn2">2</a></sup></p>
-  <details class="oq">
-    <summary>原文：指引印行第 23 頁，終止契約基本原則第 (3) 點</summary>
-    <q>如果僅為工作方法或使用工具，例如導入AI 之調整，而事業單位的業務內容本質並未改變，實務上並不符合前開《勞動基準法》第11條第4款規定之適用情形，不適合作為終止勞動契約之理由。</q>
-  </details>
-  <p>勞工無法適應新技術時，指引用「應」「不得」：終止前應先溝通、輔導、培訓或調動，不得直接用第 11 條第 5 款任意終止，避免觸法。<sup><a href="#fn2">2</a></sup></p>
-  <details class="oq">
-    <summary>原文：指引印行第 23 頁，終止契約基本原則第 (4) 點</summary>
-    <q>雇主應善盡前述解僱最後手段原則之安置勞工義務，不得直接以《勞動基準法》第11條第5款為理由，任意終止勞動契約，避免觸法。</q>
-  </details>
-  <p>名單出來之後，指引的用字是「需」，不是新聞稿的「宜」。<sup><a href="#fn2">2</a></sup></p>
-  <details class="oq">
-    <summary>原文：指引印行第 24 頁，決策偏差檢視</summary>
-    <q>AI 產出解僱名單後，仍需由人員進行確認並作出最終決定，並進一步了解名單中勞工的個別情況，以及名單是否集中於工會相關人員、中高齡或身心障礙者等特定對象，避免做出不當解僱。</q>
-  </details>
-  <p>指引附錄有一則標成【情境】的設例：30 人的出版社、一名任職 12 年的客服。那是案例，不是社會新聞，本文不把它寫成真實的人被解僱。<sup><a href="#fn2">2</a></sup></p>
-
-  <h3 class="subh">歐盟：提案句、網頁上的適用日、勞動部的轉述，三件分開</h3>
-  <p>執委會就業總署網頁寫「今天」提案《優質工作法案》（Quality Jobs Act，把工作條件的若干規則收成一部指令的草案）。頁面沒有標歐洲中部時間的幾點。網頁取得時間是 2026-12-15 23:20（台灣時間）。歐洲中部時間比台灣晚 7 小時，約當同日 16:20，所以「今天」對得上 2026-12-15。<span class="rj">研究者推算</span><sup><a href="#fn11">11</a></sup></p>
-  <details class="oq">
-    <summary>原文：執委會 2026-12-15 提案新聞，演算法與解僱</summary>
-    <q>Algorithms are not allowed to decide on whether to dismiss a worker or impose significant disciplinary measures.</q>
-  </details>
-  <details class="oq">
-    <summary>原文：同一則提案新聞，下一步</summary>
-    <q>The Commission's proposal will now be discussed by the European Parliament and the Council. Once the directive is adopted, EU countries will have two years to incorporate it into their national law.</q>
-  </details>
-  <p>同一提案的說明頁用另一句寫重大決定：必須由人做成，不能只由系統做成。這仍是提案說明，不是已生效條文。<sup><a href="#fn10">10</a></sup></p>
-  <details class="oq">
-    <summary>原文：執委會「未來工作」說明頁，人做重大決定</summary>
-    <q>human decisions on serious work matters: decisions with major impact (e.g. dismissal, disciplinary action) must be taken by a human, not by a system alone</q>
-  </details>
-  <p>就業類高風險規則的適用日，以執委會架構頁的 2027-12-02 為準。同頁的例子是招募履歷篩選軟體。問答頁的例子是精準求才廣告、過濾申請、評估應徵者。問答這句沒有寫解僱或績效監測。<sup><a href="#fn13">13</a><a href="#fn14">14</a></sup></p>
-  <details class="oq">
-    <summary>原文：執委會 AI 法架構頁，高風險適用日</summary>
-    <q>Rules for systems used in certain high-risk areas — including biometrics, critical infrastructure, education, employment, migration, asylum and border control — will apply from 2 December 2027.</q>
-  </details>
-  <details class="oq">
-    <summary>原文：執委會 AI 法問答，就業類例子</summary>
-    <q>AI systems used for certain tasks in employment and workers management and access to self-employment. E.g. to place targeted job advertisements, to analyse and filter job applications, and to evaluate candidates.</q>
-  </details>
-  <p>勞動部指引的前言把歐盟高風險寫到「招募、選才、工作條件、任務分派及績效監測」。這是勞動部的轉述，範圍寬於執委會問答的例子。本文不把這句當成歐盟公報原文。<sup><a href="#fn2">2</a><a href="#fn14">14</a></sup></p>
-  <p>平台工作指令只寫兩件已核到的事：轉換期限是 2026-12-02；新聞頁把「重大決定的人工覆核」列為給平台工作者的清單項目。本文不寫「指令規定解僱必須由人做成」，也不寫已有幾國完成轉換。12 月 2 日那則新聞曾寫執委會即將提案優質工作法案；12 月 15 日已經提案，以提案稿為準。<sup><a href="#fn12">12</a><a href="#fn11">11</a></sup></p>
-  <details class="oq">
-    <summary>原文：執委會 2026-12-02 新聞，轉換期限</summary>
-    <q>Today marks the deadline for EU countries to incorporate the Platform Work Directive into national law.</q>
-  </details>
-
-  <details class="gloss-pop">
-    <summary>名詞速查</summary>
-    <dl>
-      <dt>行政指引</dt>
-      <dd>主管機關整理現行法與作法的文件。這份新聞稿寫未增加新的法定義務，本身沒有罰則條文。</dd>
-      <dt>人為決策與監督（Human-in-the-Loop）</dt>
-      <dd>指引的原則：AI 是輔助工具，人保留審核。新聞稿對重要人事決定用「宜」，解僱名單另用「需」。</dd>
-      <dt>涉及重大勞動權益影響情形</dt>
-      <dd>指引對四類事項的正式名稱。不是「敏感紅線」，也不是四個新罪名。</dd>
-      <dt>解僱最後手段性</dt>
-      <dd>指引的用語：終止前要先安置，解僱應是不得已的最後措施。勞基法第 11 條條文沒有這四個字。</dd>
-      <dt>大量解僱</dt>
-      <dd>大量解僱勞工保護法的門檻。同一廠場或同一事業單位在六十日內或單日達到法定人數，才走那部法的通知程序。五款不能折成一個百分比。</dd>
-      <dt>高風險人工智慧應用</dt>
-      <dd>在台灣，框架要目的事業主管機關認定「可能造成嚴重危害」的情境。在歐盟網頁，就業是高風險使用案例之一，例子是招募篩選，適用日寫 2027-12-02。</dd>
-      <dt>優質工作法案（Quality Jobs Act）</dt>
-      <dd>歐盟執委會 2026-12-15 的指令提案。還不是法律。</dd>
-      <dt>自動就業決策工具</dt>
-      <dd>紐約市 2021 年地方法第 144 號的對象。使用前要有一年內的偏誤稽核、公開與通知。該頁沒有寫禁止用 AI 解僱。</dd>
-      <dt>演算法管理</dt>
-      <dd>執委會用來描述以資料自動組織、監測、監督或評估工作的說法。約 4,800 萬人是估計，不是普查。</dd>
-    </dl>
-  </details>
-</section>
-
-<section id="s2">
-  <h2 class="sec">「將違法」對不上原文；「敏感紅線」是名稱對不上</h2>
-  <p class="take">鉅亨標題把指引說成用 AI 打考績、炒魷魚將違法，並稱有 4 條敏感紅線。新聞稿與指引都寫沒有增加新的法定義務，使用 AI 不表示違法。四類情形有寫，官方名稱不是紅線。中央社「業務未變不得直接資遣」對得上第 11 條第 4 款的適用說明，口述比書面強。新浪的「據悉」在同一天已被執委會的正式提案取代，提案還沒通過。勞動部新聞稿沒有記者會鐘點；17:34 是中央社、17:55 是鉅亨。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn16">16</a><a href="#fn17">17</a><a href="#fn18">18</a></sup></p>
-
-  <div class="vs">
-    <div class="vr j-bad">
-      <div class="h">用AI打考績炒魷魚將違法<small>鉅亨標題，2026-12-15 17:55</small></div>
-      <div class="o">
-        <small>判斷</small>
-        <span class="chip bad">不成立</span>
-        <p>新聞稿寫「亦未增加新的法定義務」。指引寫「亦不表示只要使用AI即有違反勞動法令的情形」。同一篇鉅亨內文也轉述「並非增加企業額外的管制義務」。會碰到現行法的，是歧視、沒有法定解僱事由、沒給預告或資遣費，不是「打考績」變成新罪名。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn16">16</a></sup></p>
-      </div>
-    </div>
-    <div class="vr j-bad">
-      <div class="h">4敏感紅線<small>鉅亨標題裡的說法</small></div>
-      <div class="o">
-        <small>判斷</small>
-        <span class="chip bad">名稱不成立</span>
-        <p>指引的名稱是四類「涉及重大勞動權益影響情形」：就業歧視、求職者或勞工隱私、職業安全衛生、勞動契約之成立或終止。數發部稿寫「四類對勞工權益影響重大的情形」，隱私寫成「隱私及個資保護」，和指引的「求職者或勞工隱私」用字略有不同。兩邊都沒有「紅線」。四類事情本身有寫。<sup><a href="#fn2">2</a><a href="#fn3">3</a><a href="#fn16">16</a></sup></p>
-      </div>
-    </div>
-    <div class="vr j-mid">
-      <div class="h">企業用AI若業務未變不得直接資遣<small>中央社標題，2026-12-15 17:34；19:39 更新</small></div>
-      <div class="o">
-        <small>判斷</small>
-        <span class="chip mid">部分成立</span>
-        <p>導語寫「明定……不得直接資遣勞工」。指引的對應句是：僅工作方法或工具改變、業務內容本質沒變，「實務上並不符合」第 11 條第 4 款，「不適合作為終止勞動契約之理由」。同稿又引李健鴻：訂指引不是要新增管制規範。這是現行法第 4 款怎麼適用的說明，不是指引新設的禁令，而且沒有判決字號。鉅亨內文也寫成「明確規範不得」，同樣比書面強。<sup><a href="#fn2">2</a><a href="#fn16">16</a><a href="#fn17">17</a></sup></p>
-      </div>
-    </div>
-    <div class="vr j-mid">
-      <div class="h">欧盟据悉寻求限制使用人工智能解雇员工<small>新浪財經標題；頁面標 12.15 11:08，沒有時區</small></div>
-      <div class="o">
-        <small>判斷</small>
-        <span class="chip mid">部分成立</span>
-        <p>方向後來有正式提案：演算法不得決定是否解僱或施以重大紀律措施。尚未經歐洲議會與理事會通過，不是已施行的禁令。新浪正文沒有載入。「據悉」和「11:08」不能寫成比執委會提案更早、已經證實的內部消息。<sup><a href="#fn11">11</a><a href="#fn18">18</a></sup></p>
-      </div>
-    </div>
-  </div>
-  <p class="note">左欄是媒體標題或標題裡的說法，右欄是官方文件看得到的範圍。紅邊是不成立或名稱不成立，黃邊是部分成立。這四列沒有一列可以整句畫成綠。</p>
-</section>
-
-<section id="s3">
-  <h2 class="sec">會被罰的金額都在舊法裡；接下來三個日期才可能改寫「沒有新義務」</h2>
-  <p class="take">就業歧視與未依法給資遣費，上限都是新臺幣 150 萬元，但是兩部法律，不能相加，也不是「違反指引罰 30 萬到 150 萬」。第 11 條本身和這份指引都沒有罰鍰條文。大量解僱仍是五款門檻，預告仍是 10、20、30 日。時間上，台灣這條線的下兩個推算日是 2027-06-30 與 2028-01-14；歐盟網頁上的就業高風險適用日是 2027-12-02。<sup><a href="#fn5">5</a><a href="#fn6">6</a><a href="#fn7">7</a><a href="#fn3">3</a><a href="#fn4">4</a><a href="#fn13">13</a></sup></p>
-
-  <h3 class="subh">從基本法公布日到二年窗口</h3>
-  <div class="card ms" role="img" aria-label="六個日期的時間位置，以 2026-01-14 到 2028-01-14 共 730 日為 100%：基本法當天 0%，框架 2026-07-07 為 23.8%，指引與歐盟提案 2026-12-15 為 45.9%，法規盤點 2027-06-30 為 72.9% 且是推算，高風險適用 2027-12-02 為 94.1%，二年窗口 2028-01-14 為 100% 且是推算。間隔依序 174、161、197、155、43 日">
-    <div class="bars">
-      <div><b>起點</b><i style="height:0%"></i></div>
-      <div><b>23.8%</b><i style="height:23.8%"></i></div>
-      <div><b>45.9%</b><i style="height:45.9%"></i></div>
-      <div><b>72.9%</b><i style="height:72.9%"></i></div>
-      <div><b>94.1%</b><i style="height:94.1%"></i></div>
-      <div><b>100%</b><i style="height:100%"></i></div>
-    </div>
-    <div class="lab">
-      <div>2026-01-14<small>台灣・基本法</small></div>
-      <div>2026-07-07<small>台灣・框架</small></div>
-      <div>2026-12-15<small>指引・歐盟提案</small></div>
-      <div>2027-06-30<small>盤點・推算</small></div>
-      <div>2027-12-02<small>歐盟高風險</small></div>
-      <div>2028-01-14<small>二年・推算</small></div>
-    </div>
-    <div class="ruler" aria-hidden="true">
-      <span style="flex:174">174 日</span>
-      <span style="flex:161">161 日</span>
-      <span class="wait" style="flex:197">現在起 197 日</span>
-      <span style="flex:155">155 日</span>
-      <span style="flex:43">43 日</span>
-    </div>
-  </div>
-  <p class="note">柱高＝該日與 2026-01-14 的日數差÷730×100%。730 日是公布日加二年到 2028-01-14。0%、23.8%、45.9%、72.9%、94.1%、100% 對應 0、174、335、532、687、730 日。柱高只表示時間位置，不是義務輕重，也不是罰鍰。黃段是 2026-12-15 到 2027-06-30。平台工作指令期限 2026-12-02 落在框架與指引之間（距起點 322 日），這張圖最多六欄，沒有單獨成柱，見下方時間線。2027-06-30 與 2028-01-14 是推算。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a><a href="#fn3">3</a><a href="#fn4">4</a><a href="#fn8">8</a><a href="#fn11">11</a><a href="#fn12">12</a><a href="#fn13">13</a></sup></p>
-
-  <h3 class="subh">現行罰鍰的上限：五條有罰，兩條沒有</h3>
-  <div class="card rates" role="img" aria-label="罰鍰上限，以 150 萬元為 100%：就業歧視 150 萬元、非就業所需隱私資料 30 萬元、未依法預告 30 萬元、未依法給資遣費 150 萬元、大量解僱未於期限前通知 50 萬元。第 11 條與指引本身沒有畫進圖">
-    <div class="rr">
-      <div class="nm">就業歧視</div>
-      <div class="tr"><i class="net" style="width:100%"></i></div>
-      <div class="v"><b>150萬</b><small>就業服務法第65條<br>區間 30萬～150萬</small></div>
-    </div>
-    <div class="rr">
-      <div class="nm">隱私資料</div>
-      <div class="tr"><i class="net" style="width:20%"></i></div>
-      <div class="v"><b>30萬</b><small>就業服務法第67條<br>區間 6萬～30萬</small></div>
-    </div>
-    <div class="rr">
-      <div class="nm">未依法預告</div>
-      <div class="tr"><i class="net" style="width:20%"></i></div>
-      <div class="v"><b>30萬</b><small>勞基法第79條<br>區間 2萬～30萬</small></div>
-    </div>
-    <div class="rr">
-      <div class="nm">資遣費</div>
-      <div class="tr"><i class="net" style="width:100%"></i></div>
-      <div class="v"><b>150萬</b><small>勞基法第78條<br>區間 30萬～150萬</small></div>
-    </div>
-    <div class="rr">
-      <div class="nm">大量解僱</div>
-      <div class="tr"><i class="net" style="width:33.3%"></i></div>
-      <div class="v"><b>50萬</b><small>大量解僱法第17條<br>區間 10萬～50萬</small></div>
-    </div>
-    <div class="rkey"><span><i style="background:var(--b-net)"></i>藍色是各條罰鍰上限，長度以 150 萬元為 100%</span></div>
-  </div>
-  <p class="note">寬度＝上限÷150萬×100%。150÷150＝100%，30÷150＝20%，50÷150＝33.3%。<span class="rj">研究者推算</span> 兩筆 150 萬元是兩部法律：就業服務法罰的是歧視，勞基法第 78 條罰的是未依第 17 條標準或期限給資遣費。預告這條用的是第 79 條裡點名第 16 條的那一檔（2 萬元以上 30 萬元以下）；同條另有一檔最高 100 萬元，罰的不是預告，沒有畫進來。大量解僱未通知是 10 萬元以上 50 萬元以下，屆期未做還會按日連續處罰，圖上沒有把按日累加畫出來。這些數字都不是這份指引新設的，也不能相加。<sup><a href="#fn5">5</a><a href="#fn6">6</a><a href="#fn7">7</a></sup></p>
-  <p>另外兩項沒有罰鍰條文，所以不畫成長度 0 的條：勞動基準法第 11 條本身（第 79 條點名的條號有第 16 條，沒有第 11 條）；這份指引本身（新聞稿寫未增加新的法定義務）。沒有行政罰鍰，不等於沒有第 11 條事由的終止就合法。效力見<a href="#s5">對台灣的影響</a>裡的大量解僱法第 13 條第 2 項。<sup><a href="#fn1">1</a><a href="#fn5">5</a><a href="#fn7">7</a></sup></p>
-
-  <h3 class="subh">大量解僱仍是五款，不能折成一個百分比</h3>
-  <p>門檻沒有因為這份指引改寫。計算人數不含就業服務法第 46 條所定定期契約勞工。前提仍是有勞基法第 11 條各款之一，或因併購、改組而解僱。<sup><a href="#fn7">7</a></sup></p>
-  <div class="tbl-wrap">
-    <table class="ctbl">
-      <thead>
-        <tr>
-          <th>款次</th>
-          <th>門檻</th>
-          <th>僱用規模</th>
-          <th>範圍</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>第1款</td>
-          <td>六十日內逾 10 人</td>
-          <td>未滿 30 人</td>
-          <td>同一廠場</td>
-        </tr>
-        <tr>
-          <td>第2款</td>
-          <td>六十日內逾三分之一，或單日逾 20 人</td>
-          <td>30 人以上未滿 200 人</td>
-          <td>同一廠場</td>
-        </tr>
-        <tr>
-          <td>第3款</td>
-          <td>六十日內逾四分之一，或單日逾 50 人</td>
-          <td>200 人以上未滿 500 人</td>
-          <td>同一廠場</td>
-        </tr>
-        <tr>
-          <td>第4款</td>
-          <td>六十日內逾五分之一，或單日逾 80 人</td>
-          <td>500 人以上</td>
-          <td>同一廠場</td>
-        </tr>
-        <tr>
-          <td>第5款</td>
-          <td>六十日內逾 200 人，或單日逾 100 人</td>
-          <td>不限單一廠場規模</td>
-          <td>同一事業單位</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="note">第 1 款沒有單日門檻。六十日的起算點，法條、指引彙整表、附錄設例三說並列，法條優先，對照在<a href="#s5">下一節</a>。<sup><a href="#fn2">2</a><a href="#fn7">7</a></sup></p>
-
-  <h3 class="subh">預告仍是 10、20、30 日</h3>
-  <div class="card rates" role="img" aria-label="勞動基準法第 16 條預告日數：繼續工作三個月以上未滿一年為 10 日，一年以上未滿三年為 20 日，三年以上為 30 日。長度以 30 日為 100%">
-    <div class="rr">
-      <div class="nm">10 日</div>
-      <div class="tr"><i class="net" style="width:33.3%"></i></div>
-      <div class="v"><b>10日前</b><small>三個月以上<br>未滿一年</small></div>
-    </div>
-    <div class="rr">
-      <div class="nm">20 日</div>
-      <div class="tr"><i class="net" style="width:66.7%"></i></div>
-      <div class="v"><b>20日前</b><small>一年以上<br>未滿三年</small></div>
-    </div>
-    <div class="rr">
-      <div class="nm">30 日</div>
-      <div class="tr"><i class="net" style="width:100%"></i></div>
-      <div class="v"><b>30日前</b><small>三年以上</small></div>
-    </div>
-    <div class="rkey"><span><i style="background:var(--b-net)"></i>藍色是預告日數，以 30 日為 100%</span></div>
-  </div>
-  <p class="note">寬度＝日數÷30×100%。10÷30＝33.3%，20÷30＝66.7%，30÷30＝100%。<span class="rj">研究者推算</span> 條文是勞動基準法第 16 條。未依期間預告而終止，應給付預告期間的工資；另有第 79 條罰鍰。這次指引沒有改這三個日數。<sup><a href="#fn5">5</a></sup></p>
-
-  <h3 class="subh">五份文件的效力對照，不是排名</h3>
-  <div class="tbl-wrap">
-    <table class="ctbl">
-      <thead>
-        <tr>
-          <th>文件</th>
-          <th>法律效力</th>
-          <th>日期</th>
-          <th>地區</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>雇主運用人工智慧之勞動權益保障指引</td>
-          <td>行政指引。新聞稿寫未增加新的法定義務</td>
-          <td>2026-12-15 發布</td>
-          <td>台灣</td>
-        </tr>
-        <tr>
-          <td>AI 法高風險領域（含就業）</td>
-          <td>執委會網頁所述。官方公報這次沒有取得，不引條號</td>
-          <td>網頁寫自 2027-12-02 適用</td>
-          <td>歐盟</td>
-        </tr>
-        <tr>
-          <td>平台工作指令</td>
-          <td>新聞寫當天是納入國內法的期限。完成幾國沒有數字</td>
-          <td>轉換期限 2026-12-02</td>
-          <td>歐盟</td>
-        </tr>
-        <tr>
-          <td>優質工作法案</td>
-          <td>官方草案。還要歐洲議會與理事會；通過後會員國再有兩年</td>
-          <td>2026-12-15 提案</td>
-          <td>歐盟</td>
-        </tr>
-        <tr>
-          <td>紐約市 2021 年地方法第 144 號</td>
-          <td>已施行的地方性法律。該頁沒有罰鍰金額</td>
-          <td>市府寫執法自 2023-07-05</td>
-          <td>美國紐約市</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="tbl-wrap">
-    <table class="ctbl">
-      <thead>
-        <tr>
-          <th>文件</th>
-          <th>人做決定怎麼寫</th>
-          <th>跟解僱的關係</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>台灣這份指引</td>
-          <td>錄取、考核、陞遷、解僱，最終仍「宜」由人。解僱名單另寫仍「需」由人確認</td>
-          <td>使用 AI 本身不表示違法。只改工具而業務本質沒變，指引說實務上不符現行第 11 條第 4 款</td>
-        </tr>
-        <tr>
-          <td>歐盟 AI 法高風險</td>
-          <td>網頁例子是招募履歷篩選軟體，不是「演算法不得解僱」</td>
-          <td>高風險義務的適用日寫在網頁上，不是今天才開始罰</td>
-        </tr>
-        <tr>
-          <td>平台工作指令</td>
-          <td>新聞把「重大決定的人工覆核」列為清單項目，對象是平台工作者</td>
-          <td>沒有核到「終止合約必須由人做成」的條文</td>
-        </tr>
-        <tr>
-          <td>優質工作法案</td>
-          <td>提案寫演算法不得決定是否解僱或施以重大紀律措施</td>
-          <td>尚未通過，不是已生效的禁令</td>
-        </tr>
-        <tr>
-          <td>紐約市地方法第 144 號</td>
-          <td>使用前一年內須有偏誤稽核、公開稽核結果，並通知員工或求職者</td>
-          <td>這頁沒有寫用 AI 解僱即違法</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="note">五列放在一起是為了看效力差在哪，不是哪一份比較嚴。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn11">11</a><a href="#fn12">12</a><a href="#fn13">13</a><a href="#fn15">15</a></sup></p>
-
-  <h3 class="subh">約 4,800 萬人是同一句估計，不是普查</h3>
-  <p>執委會 2026 年研究的估計寫：約 22% 的勞工、約 4,800 萬人，處於密集演算法管理。定義是自動監測，再加上至少一種自動指揮或評估。提案新聞只有約 4,800 萬人，沒有再寫 22%。兩種說法來自同一組估計，不是兩個獨立總數。本文不把 22% 畫成頁面上的份數。<sup><a href="#fn10">10</a><a href="#fn11">11</a></sup></p>
-  <details class="oq">
-    <summary>原文：執委會「未來工作」說明頁，估計與定義</summary>
-    <q>A 2026 Commission study estimates that around 22% of workers, about 48 million people, are estimated to be subject to intensive algorithmic management.</q>
-  </details>
-  <details class="oq">
-    <summary>原文：同一頁的下一句，定義</summary>
-    <q>This means automated monitoring combined with at least one form of automated direction or evaluation.</q>
-  </details>
-
-  <h3 class="subh">完整時間線：台灣與歐盟分開標</h3>
-  <ol class="tl">
-    <li class="tw">
-      <div class="d">2026-01-14<small>台灣</small></div>
-      <div class="e">人工智慧基本法公布施行。第 20 條：自公布之日起施行。勞動部新聞稿寫 115 年 1 月 14 日公布施行。<sup><a href="#fn1">1</a><a href="#fn4">4</a></sup></div>
-    </li>
-    <li class="tw">
-      <div class="d">2026-07-07<small>台灣</small></div>
-      <div class="e">數發部公告訂定風險分類框架，自即日生效。發文日期中華民國 115 年 7 月 7 日，發文字號數位策略字第 1150015933 號。<sup><a href="#fn8">8</a></sup></div>
-    </li>
-    <li class="us">
-      <div class="d">2026-07-27<small>歐盟</small></div>
-      <div class="e">執委會網頁寫 AI Omnibus 於這一天生效。官方公報全文這次沒有取得，本文只記網頁上的日期。<sup><a href="#fn13">13</a></sup></div>
-    </li>
-    <li class="us">
-      <div class="d">2026-12-02<small>歐盟</small></div>
-      <div class="e">平台工作指令：會員國納入國內法的期限日。新聞未標鐘點，也沒有寫各國都已完成。人工覆核是清單上的一項。<sup><a href="#fn12">12</a></sup></div>
-    </li>
-    <li class="tw big">
-      <div class="d">2026-12-15<small>台灣</small></div>
-      <div class="e">勞動部發布勞動權益指引。稿只寫「今（12月15）日」，沒有鐘點。新聞稿寫未增加新的法定義務。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></div>
-    </li>
-    <li class="us">
-      <div class="d">2026-12-15<small>歐盟</small></div>
-      <div class="e">執委會提案優質工作法案。頁面寫 Today，未標幾點。以台灣時間約 23:20 回推，約當歐洲中部時間同日 16:20。<span class="rj">研究者推算</span><sup><a href="#fn11">11</a></sup></div>
-    </li>
-    <li class="tw fut">
-      <div class="d">2027-06-30<small>台灣・推算</small></div>
-      <div class="e">數發部稱「明年 6 月底前」完成首輪法規調適盤點。是機關目標，不是法律條文的到期日。<span class="rj">研究者推算</span><sup><a href="#fn3">3</a></sup></div>
-    </li>
-    <li class="us fut">
-      <div class="d">2027-12-02<small>歐盟</small></div>
-      <div class="e">執委會網頁：若干高風險領域（含就業）的規則這天起適用。例子是招募篩選，不是解僱禁令。<sup><a href="#fn13">13</a></sup></div>
-    </li>
-    <li class="tw fut">
-      <div class="d">2028-01-14<small>台灣・推算</small></div>
-      <div class="e">基本法第 18 條「施行後二年」的日曆日。條文只寫二年內，沒有寫成這一天。<span class="rj">研究者推算</span><sup><a href="#fn4">4</a></sup></div>
-    </li>
-  </ol>
-  <p class="note">橘點是台灣，藍點是歐盟。虛線是還沒到的日期。放大的點是今天這份指引。優質工作法案的通過日未定，不畫進這條線，放在<a href="#s6">接下來看什麼</a>。</p>
-</section>
-
-<section id="s4">
-  <h2 class="sec">「宜」「需」「仍須」是三種強度，都沒有因此新增罰鍰</h2>
-  <p class="take">勞動部新聞稿與數發部稿對錄取、考核、陞遷、解僱用「宜」。指引只對 AI 產出的解僱名單用「需」。鉅亨寫「仍須」。李健鴻、丁玉珍的規則口述只見媒體，官方新聞稿沒有收成引號。歐盟執委會當天的新限制是提案。紐約市該頁規範的是偏誤稽核與通知，不是解僱禁令。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a><a href="#fn11">11</a><a href="#fn15">15</a><a href="#fn16">16</a></sup></p>
-
-  <div class="rul" role="img" aria-label="五個爭點：用 AI 打考績就違法，不成立；敏感紅線這四個字，沒有；最終決定必須由人，宜與需並列；只改工具就資遣，指引說實務上不符第 4 款；歐盟今天已禁止，提案未過">
-    <div class="r">
-      <div class="issue">用 AI 打考績就違法？<small>鉅亨標題</small></div>
-      <span class="chip bad">不成立</span>
-      <div class="why">新聞稿與指引都寫沒有新義務，使用 AI 不表示違法。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></div>
-    </div>
-    <div class="r">
-      <div class="issue">有沒有四條敏感紅線？<small>鉅亨標題</small></div>
-      <span class="chip bad">沒有這四字</span>
-      <div class="why">官方寫的是四類重大勞動權益影響情形。<sup><a href="#fn2">2</a></sup></div>
-    </div>
-    <div class="r">
-      <div class="issue">最終決定必須由人做？<small>三種用字</small></div>
-      <span class="chip mid">宜與需並列</span>
-      <div class="why">新聞稿是宜，解僱名單是需，都沒有新罰鍰。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></div>
-    </div>
-    <div class="r">
-      <div class="issue">只改工具就能資遣？<small>指引對第 4 款</small></div>
-      <span class="chip mid">實務上不符</span>
-      <div class="why">指引這樣寫，但沒有判決件數。第 11 條本身沒有罰鍰。<sup><a href="#fn2">2</a><a href="#fn5">5</a></sup></div>
-    </div>
-    <div class="r">
-      <div class="issue">歐盟今天禁止 AI 解僱？<small>執委會提案</small></div>
-      <span class="chip mid">提案未過</span>
-      <div class="why">演算法不得決定解僱是提案句，不是已施行的法律。<sup><a href="#fn11">11</a></sup></div>
-    </div>
-  </div>
-
-  <div class="cl">
-    <article class="card cc">
-      <div class="top"><span class="lv lvA">A</span><b>勞動部新聞稿</b></div>
-      <p>依據現有勞動法令，不限制企業用 AI，未增加新的法定義務。AI 是輔助決策及管理的工具。涉及錄取、考核、陞遷或解僱，最終仍「宜」由人員判斷與審核，雇主負決策責任。<sup><a href="#fn1">1</a></sup></p>
-      <details class="oq">
-        <summary>原文：勞動部 2026-12-15 新聞稿</summary>
-        <q>無論AI技術如何發展，AI仍應定位為輔助決策及管理的工具，以人為決策與監督（Human-in-the-Loop）為原則，涉及錄取、考核、陞遷或解僱等重要勞動權益事項，最終仍宜由人員進行判斷與審核，並由雇主負決策責任。</q>
-      </details>
-      <p class="chk">核對：這句是「宜」，不是罰則。同稿沒有「敏感紅線」，也沒有記者會鐘點。</p>
-    </article>
-    <article class="card cc">
-      <div class="top"><span class="lv lvA">A</span><b>指引正文</b></div>
-      <p>並非額外增加新的管制義務，使用 AI 不表示就違反勞動法令。解僱名單「仍需」由人員做最終決定。不能適應時，不得直接用第 11 條第 5 款任意終止，避免觸法。只改工具而業務本質沒變，實務上不符第 4 款，避免發生違法解僱。<sup><a href="#fn2">2</a></sup></p>
-      <p class="chk">核對：「需」只出現在解僱名單這段，沒有因此寫出新的罰鍰。第 11 條條文本身沒有「最後手段」。</p>
-    </article>
-    <article class="card cc">
-      <div class="top"><span class="lv lvA">A</span><b>侯宜秀</b><span>數位發展部政務次長，數發部新聞稿引述</span></div>
-      <p>勞動部是框架 8 個優先部會之一，也是第一個協作部會。數發部自 114 年起與勞動部協作，至今 9 場會議。框架採「分類」而非分級，因為同一項 AI 用在不同場景，風險不同。<sup><a href="#fn3">3</a></sup></p>
-      <details class="oq">
-        <summary>原文：數發部 2026-12-15 新聞稿</summary>
-        <q>侯次長指出，框架採「分類」而非分級，是因為同一項AI應用服務，如果用在不同場景就會有不同的風險、涉及不同的利害關係人，所以由最了解產業現場與利害關係人的部會主責、邀集產業討論，數發部提供協助，這正是「協作治理」的精神 。</q>
-      </details>
-      <p class="chk">核對：「分類而非分級」只出現在這份新聞稿。框架 PDF 裡沒有這句，不要寫進框架本文。<sup><a href="#fn9">9</a></sup></p>
-    </article>
-    <article class="card cc">
-      <div class="top"><span class="lv lvA">A</span><b>洪申翰</b><span>勞動部部長，只出現在數發部稿的一句</span></div>
-      <p>數發部稿寫：勞動部在洪申翰部長支持與同仁投入下，逐一檢視勞動領域的 AI 應用。同稿的目標是明年 6 月底前完成首輪法規調適盤點。<sup><a href="#fn3">3</a></sup></p>
-      <p class="chk">核對：這句是支持這項工作。稿沒有引他對考績或解僱的規則。</p>
-    </article>
-    <article class="card cc">
-      <div class="top"><span class="lv lvC">C</span><b>李健鴻</b><span>媒體稱勞動部次長。官方新聞稿沒有這段口述</span></div>
-      <p>中央社轉述：只要業務內容沒實質明顯變化，就不能單以導入使用 AI 作為解僱事由。同稿又說，訂指引不是要新增管制規範。鉅亨也寫他主持記者會，並轉述不是額外管制義務。<sup><a href="#fn16">16</a><a href="#fn17">17</a></sup></p>
-      <p class="chk">核對：「就不能單以導入使用 AI 作為解雇事由」不在勞動部新聞稿。兩家媒體都寫到「不是新增管制」，仍是記者會口述，沒有官方逐字稿。中央社另寫 2027 年將投入更多資源幫勞工學習，只有這一家；官方新聞稿沒有這句，也沒有預算金額。<sup><a href="#fn17">17</a><a href="#fn1">1</a></sup></p>
-    </article>
-    <article class="card cc">
-      <div class="top"><span class="lv lvC">C</span><b>丁玉珍</b><span>只見鉅亨。鉅亨稱綜合規劃司司長</span></div>
-      <p>鉅亨轉述的五項原則名稱，與指引一致：透明化、隱私及個人資料保護、人為決策與監督、勞資溝通與對話、就業權益維護與再就業。同段還寫，導入前或導入後「皆應」向勞工揭露 AI 運作目的與角色，並建立反映與人工覆核機制。<sup><a href="#fn16">16</a><a href="#fn2">2</a></sup></p>
-      <p class="chk">核對：五個名稱對得上指引。口述的「皆應揭露」比新聞稿的「宜」強，沒有對到指引的哪一個「應」，不要單獨當成新義務。</p>
-    </article>
-    <article class="card cc">
-      <div class="top"><span class="lv lvA">A</span><b>歐盟執委會</b><span>2026-12-15 提案，不是法律</span></div>
-      <p>演算法不得決定是否解僱或施以重大紀律措施。勞工可要求說明並請求人工覆核。不得用演算法管理工具處理腦部資料或推論敏感個資。約 4,800 萬名勞工被估計處於密集演算法管理之下。提案不新增雇主申報義務。議會與理事會還沒通過。<sup><a href="#fn11">11</a><a href="#fn10">10</a></sup></p>
-      <p class="chk">核對：進度停在提案。歐洲議會與理事會通過之前，這句沒有法律效力。<sup><a href="#fn11">11</a></sup></p>
-    </article>
-    <article class="card cc">
-      <div class="top"><span class="lv lvA">A</span><b>紐約市消費者與勞工保護局</b></div>
-      <p>2021 年地方法第 144 號：使用自動就業決策工具前，須在一年內做過偏誤稽核、公開稽核資訊，並給員工或求職者規定通知。市府寫執法自 2023-07-05 開始。<sup><a href="#fn15">15</a></sup></p>
-      <details class="oq">
-        <summary>原文：紐約市自動就業決策工具頁，執法日</summary>
-        <q>Note: DCWP will begin enforcement of this law and rule on July 5, 2023.</q>
-      </details>
-      <p class="chk">核對：這頁沒有罰鍰金額，也沒有「用 AI 解僱即違法」。美國其他州的官網全文這次沒有取得，本文不補。</p>
-    </article>
-    <article class="card cc">
-      <div class="top"><span class="lv lvC">C</span><b>段維中</b><span>鉅亨寫他出席</span></div>
-      <p>鉅亨寫台灣機械業工會聯合會理事長段維中出席發布會。這次引用的文本沒有他對指引內容的主張。<sup><a href="#fn16">16</a></sup></p>
-      <p class="chk">核對：只記出席。文本裡沒有他贊成或反對的主張。官方新聞稿的發布單位是勞動部。鉅亨名單另有一家雲端服務業者，沒有寫成共同發布單位。<sup><a href="#fn1">1</a><a href="#fn16">16</a></sup></p>
-    </article>
-  </div>
-</section>
-
-<section id="s5">
-  <h2 class="sec">雇主現在要對的是三部舊法，不是這份指引的新罰則</h2>
-  <p class="take">從 2026-12-15 起，勞動部給的是一份對現行法的說明。會被罰或被認定終止不生效力的，仍是就業服務法的歧視與隱私資料、勞動基準法的預告與資遣費、大量解僱的通知，以及沒有第 11 條事由的終止。本次引用的版本是：勞基法法規頁修正日期民國 113 年 7 月 31 日、就業服務法民國 114 年 1 月 20 日、大量解僱勞工保護法民國 104 年 7 月 1 日。<sup><a href="#fn1">1</a><a href="#fn5">5</a><a href="#fn6">6</a><a href="#fn7">7</a></sup></p>
-
-  <h3 class="subh">第 11 條第 4 款、第 5 款各卡在哪</h3>
-  <p>第 11 條規定，非有五款情事之一，雇主不得預告勞工終止勞動契約。條文沒有「人工智慧」。五款是：歇業或轉讓；虧損或業務緊縮；不可抗力暫停工作在一個月以上；業務性質變更，有減少勞工之必要，又無適當工作可供安置；勞工對於所擔任之工作確不能勝任。<sup><a href="#fn5">5</a></sup></p>
-  <p>第 4 款卡的是「業務性質變更」，再加上有減少勞工的必要、又無適當工作可安置。指引的適用說明是：只改方法或工具、業務內容本質沒變，實務上不符合這一款。第 5 款卡的是「確不能勝任」。指引對這一款用「應」「不得」：要先安置，不得直接拿這一款任意終止。<sup><a href="#fn2">2</a><a href="#fn5">5</a></sup></p>
-  <p>第 11 條不在第 79 條的罰鍰清單裡。沒有單獨的行政罰鍰，不等於沒有法定事由的終止就合法。大量解僱法第 13 條第 2 項寫：違反第 1 項或勞動基準法第 11 條者，勞動契約之終止不生效力。指引自己的用語是「避免發生違法解僱」「避免觸法」。<sup><a href="#fn2">2</a><a href="#fn5">5</a><a href="#fn7">7</a></sup></p>
-  <div class="tbl-wrap">
-    <table class="ctbl">
-      <thead>
-        <tr>
-          <th>條文</th>
-          <th>效果寫在哪</th>
-          <th>範圍</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>大量解僱法第 13 條第 2 項</td>
-          <td>終止不生效力</td>
-          <td>違反第 1 項，或違反勞基法第 11 條</td>
-        </tr>
-        <tr>
-          <td>大量解僱法第 13 條第 3 項</td>
-          <td>限期回復職務；逾期不回復，主管機關協助訴訟</td>
-          <td>只寫主管機關發現違反第 1 項。第 1 項是歧視或擔任工會職務等理由</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-  <p>指引印行第 25 頁把「不生效力」和「主管機關並應協助被解僱勞工進行訴訟」接在違反勞基法第 11 條後面，比第 13 條的分項寬。本文分項寫，不合成一句。<sup><a href="#fn2">2</a><a href="#fn7">7</a></sup></p>
-  <details class="oq">
-    <summary>原文：指引印行第 25 頁，大量解僱與第 13 條</summary>
-    <q>若大量解僱涉及違反《勞動基準法》第11條規定者，依《大量解僱勞工保護法》第13條規定，其勞動契約之終止不生效力，主管機關並應協助被解僱勞工進行訴訟(詳見頁26法規彙整表)。</q>
-  </details>
-
-  <h3 class="subh">六十日：法條的起算點優先</h3>
-  <p>三個地方都在講六十日，起算點不一樣。法條優先。<sup><a href="#fn2">2</a><a href="#fn7">7</a></sup></p>
-  <div class="tbl-wrap">
-    <table class="ctbl">
-      <thead>
-        <tr>
-          <th>出處</th>
-          <th>六十日怎麼寫</th>
-          <th>本文怎麼處理</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>大量解僱法第 4 條第 1 項</td>
-          <td>符合第二條規定情形之日起六十日前</td>
-          <td>以這句為準。天災、事變或突發事件不受六十日限制</td>
-        </tr>
-        <tr>
-          <td>指引法規彙整表（印行第 36 頁）</td>
-          <td>應於實施日60日前</td>
-          <td>和法條的起算點不同，不拿來取代法條</td>
-        </tr>
-        <tr>
-          <td>指引附錄設例（印行第 47 頁）</td>
-          <td>需於60日前提出解僱計畫書</td>
-          <td>沒有寫起算點。設例不是法條</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-  <details class="oq">
-    <summary>原文：大量解僱勞工保護法第 4 條第 1 項</summary>
-    <q>事業單位大量解僱勞工時，應於符合第二條規定情形之日起六十日前，將解僱計畫書通知主管機關及相關單位或人員，並公告揭示。但因天災、事變或突發事件，不受六十日之限制。</q>
-  </details>
-  <p>未於期限前通知並公告，第 17 條是新臺幣 10 萬元以上 50 萬元以下，屆期未做按日連續處罰。金額見上一節橫條，這裡不重算。<sup><a href="#fn7">7</a></sup></p>
-
-  <h3 class="subh">預告與資遣費：日數沒改，計算方式仍是舊條文</h3>
-  <p>繼續工作三個月以上未滿一年，十日前預告；一年以上未滿三年，二十日前；三年以上，三十日前。未依期間預告而終止，應給付預告期間的工資。違反第 16 條的罰鍰是 2 萬元以上 30 萬元以下。<sup><a href="#fn5">5</a></sup></p>
-  <p>資遣費：同一雇主的事業單位繼續工作，每滿一年發給相當於一個月平均工資；剩餘月數或未滿一年按比例，未滿一個月以一個月計。終止後三十日內發給。未依第 17 條標準或期限給付，第 78 條是 30 萬元以上 150 萬元以下，限期給付，屆期按次處罰。這筆和就業歧視的 30 萬到 150 萬不是同一條。<sup><a href="#fn5">5</a><a href="#fn6">6</a></sup></p>
-
-  <h3 class="subh">就業歧視與隱私資料是兩條罰</h3>
-  <p>就業服務法第 5 條第 1 項：雇主不得以種族、階級、語言、思想、宗教、黨派、籍貫、出生地、性別、性傾向、年齡、婚姻、容貌、五官、身心障礙、星座、血型或以往工會會員身分為由，歧視求職人或員工。違反這一項，第 65 條是 30 萬元以上 150 萬元以下。這是現行法的罰，不是指引新設的罰。<sup><a href="#fn6">6</a></sup></p>
-  <p>要求提供非屬就業所需的隱私資料，罰則在第 67 條：6 萬元以上 30 萬元以下。和歧視的 30 萬至 150 萬不是同一條。<sup><a href="#fn6">6</a></sup></p>
-  <p>指引還點名性別平等工作法與中高齡者及高齡者就業促進法的條號。這兩部法律的罰鍰全文這次沒有取得。職業安全衛生法的罰鍰金額，本文也不寫。<sup><a href="#fn2">2</a></sup></p>
-
-  <h3 class="subh">這份指引在基本法裡的位置</h3>
-  <p>第 15 條要政府積極運用人工智慧確保勞動者的勞動權益。這是對政府的要求，不是對雇主的罰則。<sup><a href="#fn4">4</a></sup></p>
-  <p>第 16 條有兩層：數發部訂風險分類框架，並協助各目的事業主管機關訂管理規範；各目的事業主管機關視需要，循框架訂以風險為基礎的管理規範，並協助相關產業自己訂產業指引及行為規範。有第 5 條第 1 項情形的，應依法令限制或禁止。第 18 條則是：施行後二年內，不合本法或無法規可適用的，要完成法規制定、修正、廢止與行政措施改進。二年沒有寫成某一個日曆日。<sup><a href="#fn4">4</a></sup></p>
-  <p>勞動部這次發布的文件名稱是指引。勞動部與數發部都寫沒有增加新的法定義務。數發部稿把它寫成跨部會協作的成果。它不是第 18 條二年檢討已經做完的終點。在出現新的勞動罰則條文之前，「指引沒有新義務」這個判斷還成立。<sup><a href="#fn1">1</a><a href="#fn3">3</a><a href="#fn4">4</a></sup></p>
-  <p>框架對高風險的認定標準是：可能對國家安全、人民基本權利、生命、財產、社會秩序或生態環境造成嚴重危害時，目的事業主管機關應認定為基本法第 17 條第 1 項的高風險。附錄表格有一格例示「職場招募、入學審核之系統性差別待遇」。那是儲存格裡的例子，不是一份已經公布、把考績或解僱自動列為高風險的清單。框架本身也沒有禁止用 AI 打考績或解僱。<sup><a href="#fn9">9</a></sup></p>
-  <p>本文不點名個別公司，也不寫股價。文件沒有把哪一家事業單位列為適用對象；從發布日起，雇主要看的是上面這些舊法有沒有被具體事實碰上去。<sup><a href="#fn1">1</a></sup></p>
-</section>
-
-<section id="s6">
-  <h2 class="sec">看到新的罰則條文，「沒有新義務」就要改</h2>
-  <p class="take">還沒發生、而且會改寫這篇判斷的，是三個有日期的節點，加上優質工作法案的通過日。通過日目前沒有。本文不預測議會或理事會會不會通過。<sup><a href="#fn3">3</a><a href="#fn4">4</a><a href="#fn11">11</a><a href="#fn13">13</a></sup></p>
-  <div class="nx">
-    <div class="nr">
-      <div class="d">2027-06-30</div>
-      <div class="t">數發部 2026-12-15 稿寫「明年 6 月底前」完成首輪法規調適盤點。西元日期是推算，不是法定期限。<span class="rj">研究者推算</span> 若勞動領域從這份指引改成帶罰則的管理規範，「未增加法定義務」就要改。只重申指引、沒有新罰則，判斷維持。<sup><a href="#fn3">3</a></sup></div>
-    </div>
-    <div class="nr">
-      <div class="d">2027-12-02</div>
-      <div class="t">執委會網頁寫的就業等高風險規則適用日。例子仍是招募篩選，不是解僱禁令。官方公報全文這次沒有取得。若官方改期，或公報條文與網頁不同，日期與範圍要改。本文不引附件項次。<sup><a href="#fn13">13</a><a href="#fn14">14</a></sup></div>
-    </div>
-    <div class="nr">
-      <div class="d u">通過日未定</div>
-      <div class="t">優質工作法案。看到歐洲議會或理事會通過的文本，才能把「演算法不得決定是否解僱」從提案改成法律。通過之後，會員國期限是通過日起兩年。通過日目前沒有。不預測會不會過。<sup><a href="#fn11">11</a></sup></div>
-    </div>
-    <div class="nr">
-      <div class="d">2028-01-14</div>
-      <div class="t">基本法第 18 條「施行後二年」。算式是公布日 2026-01-14 加二年，條文沒有寫成這一天。<span class="rj">研究者推算</span> 若主管機關提早公布勞動法規的制定或修正，不必等到這一天就改判斷。<sup><a href="#fn4">4</a><a href="#fn1">1</a></sup></div>
-    </div>
-  </div>
-  <div class="miss">
-    <h3>這篇沒涵蓋的</h3>
-    <ul>
-      <li>性別平等工作法、中高齡者及高齡者就業促進法的罰鍰全文。指引只點名條號。</li>
-      <li>職業安全衛生法的罰鍰金額。</li>
-      <li>歐盟公報條號與附件項次。官方公報全文這次沒有取得。</li>
-      <li>平台工作指令已完成轉換的會員國數。</li>
-      <li>法院認定「只改工具不符第 11 條第 4 款」的判決件數與字號。</li>
-      <li>新浪那則的正文。頁面停在標題與「12.15 11:08」。</li>
-      <li>美國其他州的官網全文。本文只寫紐約市已取得的那一頁。</li>
-      <li>紐約市這頁的罰鍰金額。頁面上沒有。</li>
-      <li>記者會的官方逐字稿。李健鴻與丁玉珍目前只有媒體轉述。</li>
-    </ul>
-  </div>
-
-  <div class="related">
-    <h3>相關議題<small>這篇沒展開、值得再追的問題；之後做成解析會在這裡加連結</small></h3>
-    <ol>
-      <li><span class="rq">用AI打考績若涉性別或年齡，另外兩部法律的罰鍰各是多少？</span><span class="rw">這篇只核到就業服務法30萬到150萬，考績差別待遇主要寫在另外兩部法律。</span></li>
-      <li><span class="rq">法院認定只改用AI不符勞基法第11條第4款，有多少確定判決？</span><span class="rw">指引寫實務上不符合，但沒附判決數，件數會改變這句話的強度。</span></li>
-      <li><span class="rq">平台工作指令轉換期限過後，會員國已通知完成的有幾國？</span><span class="rw">人工覆核目前寫給平台工作者，實際覆蓋範圍取決於各國是否已轉換。</span></li>
-      <li><span class="rq">大量解僱法第13條協助訴訟，判決用在歧視解僱還是違法資遣？</span><span class="rw">指引把不生效力與協助訴訟寫在一起，法條第3項只對歧視性理由。</span></li>
-    </ol>
-  </div>
-</section>
-
-<section id="sources">
-  <h2 class="sec">來源與核對</h2>
-  <p class="trial"><b>這篇怎麼寫的：</b>重要說法都回到勞動部、數發部、三部勞動法律、人工智慧基本法，以及歐盟執委會與紐約市的網頁。媒體只用來對標題和記者會轉述，不把標題當成法條。自己換算的日期與圖上比例，標成研究者推算。這篇不談個股與股價。</p>
-  <div class="card srcbar" role="img" aria-label="註腳 18 則：官方原文 15 則、單一媒體 3 則">
-    <div class="track">
-      <i class="a" style="width:83.3%">官方原文 15</i><i class="c" style="width:16.7%">3</i>
-    </div>
-    <div class="keyl">
-      <span><i style="background:var(--ok)"></i>A 官方原文：15 則</span>
-      <span><i style="background:var(--mid)"></i>C 單一媒體：3 則</span>
-    </div>
-  </div>
-  <p class="note">寬度＝該等級則數÷18×100%。15÷18＝83.3%，3÷18＝16.7%。不到 18% 的那一段只標數字。<span class="rj">研究者推算</span> 這篇沒有 B，也沒有單獨列「單方說法」。</p>
-  <div class="stats">
-    <div class="stat"><b>18</b><span>註腳則數</span></div>
-    <div class="stat"><b>15</b><span>官方原文</span></div>
-    <div class="stat"><b>3</b><span>單一媒體</span></div>
-    <div class="stat"><b>68 頁</b><span>指引 PDF 頁數</span></div>
-  </div>
-  <div class="card fn">
-    <ol>
-      <li id="fn1"><span class="lv lvA">A</span>勞動部，新聞稿「勞動部發布『雇主運用人工智慧之勞動權益保障指引』」，2026-12-15，<a href="https://www.mol.gov.tw/1607/1632/1633/102661/?cprint=pt">https://www.mol.gov.tw/1607/1632/1633/102661/?cprint=pt</a>。</li>
-      <li id="fn2"><span class="lv lvA">A</span>勞動部，「雇主運用人工智慧之勞動權益保障指引」全文，封面日期 115 年 12 月 15 日，PDF 68 頁，<a href="https://www.mol.gov.tw/media/gx5bzm5c/%E9%99%84%E4%BB%B6_%E9%9B%87%E4%B8%BB%E9%81%8B%E7%94%A8%E4%BA%BA%E5%B7%A5%E6%99%BA%E6%85%A7%E4%B9%8B%E5%8B%9E%E5%8B%95%E6%AC%8A%E7%9B%8A%E4%BF%9D%E9%9A%9C%E6%8C%87%E5%BC%95.pdf?mediaDL=true">https://www.mol.gov.tw/media/gx5bzm5c/附件_雇主運用人工智慧之勞動權益保障指引.pdf?mediaDL=true</a>。</li>
-      <li id="fn3"><span class="lv lvA">A</span>數位發展部，新聞稿「數發部攜手勞動部落實AI風險分類框架」，2026-12-15，<a href="https://moda.gov.tw/press/press-releases/21822.html">https://moda.gov.tw/press/press-releases/21822.html</a>。</li>
-      <li id="fn4"><span class="lv lvA">A</span>全國法規資料庫，人工智慧基本法，公布日期民國 115 年 1 月 14 日，<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?media=print&pcode=H0160093">https://law.moj.gov.tw/LawClass/LawAll.aspx?media=print&pcode=H0160093</a>。</li>
-      <li id="fn5"><span class="lv lvA">A</span>全國法規資料庫，勞動基準法，法規頁修正日期民國 113 年 7 月 31 日，<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?media=print&pcode=N0030001">https://law.moj.gov.tw/LawClass/LawAll.aspx?media=print&pcode=N0030001</a>。</li>
-      <li id="fn6"><span class="lv lvA">A</span>全國法規資料庫，就業服務法，法規頁修正日期民國 114 年 1 月 20 日，<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?media=print&pcode=N0090001">https://law.moj.gov.tw/LawClass/LawAll.aspx?media=print&pcode=N0090001</a>。</li>
-      <li id="fn7"><span class="lv lvA">A</span>全國法規資料庫，大量解僱勞工保護法，法規頁修正日期民國 104 年 7 月 1 日，<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?media=print&pcode=N0020012">https://law.moj.gov.tw/LawClass/LawAll.aspx?media=print&pcode=N0020012</a>。</li>
-      <li id="fn8"><span class="lv lvA">A</span>數位發展部，公告「訂定人工智慧風險分類框架，並自即日生效」，發文日期中華民國 115 年 7 月 7 日，數位策略字第 1150015933 號，<a href="https://moda.gov.tw/press/bulletin/20086">https://moda.gov.tw/press/bulletin/20086</a>。</li>
-      <li id="fn9"><span class="lv lvA">A</span>數位發展部，「人工智慧風險分類框架」PDF，<a href="https://www-api.moda.gov.tw/File/Get/moda/zh-tw/UieEfux5Yv0iJuR">https://www-api.moda.gov.tw/File/Get/moda/zh-tw/UieEfux5Yv0iJuR</a>。</li>
-      <li id="fn10"><span class="lv lvA">A</span>歐盟執委會就業總署，「未來工作」說明頁，<a href="https://employment-social-affairs.ec.europa.eu/policies-and-activities/rights-work/future-work-europe-ai-platform-work-and-right-disconnect_en">https://employment-social-affairs.ec.europa.eu/policies-and-activities/rights-work/future-work-europe-ai-platform-work-and-right-disconnect_en</a>。</li>
-      <li id="fn11"><span class="lv lvA">A</span>歐盟執委會就業總署，優質工作法案提案新聞，2026-12-15，<a href="https://employment-social-affairs.ec.europa.eu/news/commission-proposes-quality-jobs-act-strengthen-workers-rights-and-give-businesses-clearer-rules-2026-12-15_en">https://employment-social-affairs.ec.europa.eu/news/commission-proposes-quality-jobs-act-strengthen-workers-rights-and-give-businesses-clearer-rules-2026-12-15_en</a>。</li>
-      <li id="fn12"><span class="lv lvA">A</span>歐盟執委會就業總署，平台工作指令轉換期限新聞，2026-12-02，<a href="https://employment-social-affairs.ec.europa.eu/news/commission-calls-eu-platform-work-rules-become-reality-across-eu-countries-2026-12-02_en">https://employment-social-affairs.ec.europa.eu/news/commission-calls-eu-platform-work-rules-become-reality-across-eu-countries-2026-12-02_en</a>。</li>
-      <li id="fn13"><span class="lv lvA">A</span>歐盟執委會，AI 法架構頁，<a href="https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai">https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai</a>。就業等高風險適用日以這頁的 2027-12-02 為準；官方公報全文這次沒有取得。</li>
-      <li id="fn14"><span class="lv lvA">A</span>歐盟執委會，AI 法問答頁，<a href="https://digital-strategy.ec.europa.eu/en/faqs/navigating-ai-act">https://digital-strategy.ec.europa.eu/en/faqs/navigating-ai-act</a>。</li>
-      <li id="fn15"><span class="lv lvA">A</span>紐約市消費者與勞工保護局，自動就業決策工具頁，<a href="https://www.nyc.gov/site/dca/about/automated-employment-decision-tools.page">https://www.nyc.gov/site/dca/about/automated-employment-decision-tools.page</a>。</li>
-      <li id="fn16"><span class="lv lvC">C</span>鉅亨，2026-12-15 17:55，<a href="https://news.cnyes.com/news/id/6694423">https://news.cnyes.com/news/id/6694423</a>。只用來對標題與記者會轉述。</li>
-      <li id="fn17"><span class="lv lvC">C</span>中央社，2026-12-15 17:34（19:39 更新），<a href="https://www.cna.com.tw/news/ahel/202612150243.aspx">https://www.cna.com.tw/news/ahel/202612150243.aspx</a>。同頁其他標題不用。</li>
-      <li id="fn18"><span class="lv lvC">C</span>新浪財經，頁面標 12.15 11:08、未標時區，正文沒有載入，<a href="https://finance.sina.cn/7x24/2026-12-15/detail-inkeermr4417377.d.html">https://finance.sina.cn/7x24/2026-12-15/detail-inkeermr4417377.d.html</a>。</li>
-    </ol>
-  </div>
-  <p class="foot">罰鍰區間、預告日數與大量解僱門檻都來自上列法律全文，圖上的百分比是上限或日數的比例。2027-06-30 與 2028-01-14 不是法條寫定的日曆日。這頁是資訊整理，不是投資建議。</p>
-</section>
-
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="hatch" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="var(--rule)"/><line x1="0" y1="0" x2="0" y2="7" stroke="var(--ink3)" stroke-width="2"/></pattern></defs></svg>
+<header class="hero">
+<div class="site"><a class="brand" href="../../index.html">charles16888</a><nav aria-label="網站"><a href="../../category.html?cat=sectors">族群</a><a href="../../category.html?cat=taiex">大盤</a><a href="../../category.html?cat=calendar">行事曆</a><a href="../../category.html?cat=txo">選擇權</a><a href="../../category.html?cat=chips">籌碼</a><a href="../../category.html?cat=stocks">個股</a><a href="../../category.html?cat=research">研報統計</a><a href="../../category.html?cat=us-watch">美股觀察</a><a href="../../category.html?cat=ai-research">AI 研析</a><a href="../../category.html?cat=news-analysis" aria-current=page>新聞解析</a></nav></div>
+<div class="hero-in"><div class="hero-t"><p class="kick">新<span class="nb">聞解析</span></p>
+<h1><span class="h1a">勞動部 AI 指引<wbr>沒有<wbr>新<wbr>罰則</span><span class="h1b"><span class="ph">用 AI 打<wbr>考績、<wbr>資遣，</span><span class="ph">會罰的<wbr>仍<wbr>是<wbr>三部<wbr>舊法</span></span></h1><p class="asof">資料截至 2026-⁠12-⁠15 23:42（台<span class="nb">灣時間）</span></p></div>
+<div class="hero-v"><svg viewBox="0 0 600 400" role="img" aria-label="五項原則 5" preserveAspectRatio="xMidYMid slice"><rect width="600" height="400" fill="#141b41"/><text x="40" y="78" style="font-size:38px;font-weight:500;fill:#ff9d5c">五項原則</text><text x="34" y="300" style="font-weight:700;fill:#ff9d5c"><tspan style="font-size:190px">5</tspan></text></svg></div></div><div class="prog-w"><ol class="prog" aria-label="台灣進度：基本法 2026-01-14 已施行，風險分類框架 2026-07-07 已生效，勞動權益指引 2026-12-15 今天發布，法規盤點目標 2027-06-30 為推算，基本法二年窗口 2028-01-14 為推算"><li class="done"><b>基本法施行</b><span class="pd">2026-⁠01-⁠14</span></li><li class="done"><b>框架生效</b><span class="pd">2026-⁠07-⁠07</span></li><li class="now"><b>指引發布</b><span class="pd">2026-⁠12-⁠15</span></li><li class="next"><b>法規盤點</b><span class="pd">2027-⁠06-⁠30 推算</span></li><li class="next"><b>二年窗口</b><span class="pd">2028-⁠01-⁠14 推算</span></li></ol></div></header>
+<div class="g"><div class="keys full" role="group" aria-label="三個重點：五項原則；四類涉及重大勞動權益影響情形，媒體稱敏感紅線但原文沒有這四個字；就業服務法就業歧視罰鍰新臺幣 30 萬元至 150 萬元，不是違反指引的罰"><div><b>5</b><span>五項原則<br/>不是五項新權利</span></div><div><b>4</b><span>四類重大影響情形<br/>原文沒有「敏感紅線」</span></div><div><b>30<small>萬～150⁠萬</small></b><span>就業歧視的現行罰鍰<br/>不是違反指引的罰</span></div></div></div>
+<div class="g concl-w"><div class="full concl-r"></div><h2 class="lab clh">先看結論</h2><div class="w clb"><dl class="know"><div><dt>之前已經知道的</dt><dd>人工智慧基本法於 2026-⁠01-⁠14 公布並同日施行。數發部 2026-⁠07-⁠07 公告「人工智慧風險分類框架」，自即日生效。框架要目的事業主管機關自己認定高風險，沒有把考績或解僱自動列成<span class="nb">一份清單。<sup><a href="#fn4">4</a><a href="#fn8">8</a><a href="#fn9">9</a></sup></span></dd></div><div><dt>這次新增的</dt><dd>2026-⁠12-⁠15 勞動部發布「雇主運用人工智慧之勞動權益保障指引」。新聞稿寫：依據現有勞動法令，未增加新的法定義務。同日歐盟執委會提案《優質工作法案》，寫演算法不得決定是否解僱，這<span class="nb">還是提案。<sup><a href="#fn1">1</a><a href="#fn11">11</a></sup></span></dd></div><div><dt>還沒定的</dt><dd>優質工作法案沒有通過日，通過後會員國再有兩年。數發部「明年 6 月底」的法規盤點是機關目標，不是法條到期日。指引說只改工具不符勞基法第 11 條第 4 款，沒有附<span class="nb">判決件數。<sup><a href="#fn2">2</a><a href="#fn3">3</a><a href="#fn11">11</a></sup></span></dd></div><div><dt>下一個驗證點</dt><dd>依 2026-⁠12-⁠15 的「明年 6 月底」推算，2027-⁠06-⁠30 前若出現帶罰則的勞動管理規範，「沒有新義務」就要改。執委會網頁另寫，含就業的若干高風險規則自 <span class="nb">2027-⁠12-⁠02 適用。<span class="rj">研究者推算</span><sup><a href="#fn3">3</a><a href="#fn13">13</a></sup></span></dd></div></dl><nav class="jump">
+<a href="#s1">看原文寫了什麼、沒寫什麼 ↓</a>
+<a href="#s2">標題和原文差在哪 ↓</a>
+<a href="#s5">雇主現在對哪幾部舊法 ↓</a>
+</nav><details class="pop">
+<summary>來源等級說明</summary>
+<ul>
+<li><span class="lv lvA">A</span> 當事機關、法律或官方文件原文</li>
+<li><span class="lv lvB">B</span> 兩個以上獨立來源一致。這篇沒有用到這一等級</li>
+<li><span class="lv lvC">C</span> 單一媒體。兩家媒體轉述同一場口述、找不到官方逐字稿時，仍標 C</li>
+<li><span class="lv lvU">單方說法</span> 當事人自己的主張或預測。這篇沒有單獨列這一等級</li>
+<li><span class="rj">研究者推算</span> 文件沒有寫成那一天或那個比例。算式寫在該圖下面</li>
+</ul>
+</details></div></div>
+<main><div class="rail"><nav class="toc" aria-label="這篇的章節"><a href="#s1"><i>1</i><span>原文寫了什麼</span></a><a href="#s2"><i>2</i><span>標題與原文差在哪</span></a><a href="#s3"><i>3</i><span>規模與時間線</span></a><a href="#s4"><i>4</i><span>各方說法</span></a><a href="#s5"><i>5</i><span>對台灣的影響</span></a><a href="#s6"><i>6</i><span>接下來看什麼</span></a><a href="#sources"><i>·</i><span>來源與核對</span></a></nav></div><section id="s1" class=""><div class="g"><h2 class="sec"><span class="k"><i>1</i>原文寫了什麼</span><span class="c"><span class="ph">今天<wbr>這份<wbr>是<wbr>行政<wbr>指引；</span><span class="ph">歐盟<wbr>同一天的<wbr>解僱<wbr>限制<wbr>還是<wbr>提案</span></span></h2><p class="take">勞動部 2026-⁠12-⁠15 發布的文件，協助企業看現行勞動法令與風險，並寫明沒有增加新的法定義務，使用 AI 本身不表示違法。五項是原則，四類是「涉及重大勞動權益影響情形」。同一天歐盟執委會提案寫，演算法不得決定是否解僱或施以重大紀律措施；下一步是歐洲議會與理事會，通過後會員國<span class="nb">再有兩年。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn11">11</a></sup></span></p><div class="g3 w">
+<article class="card gc gok">
+<h3>台灣<wbr/>指引<wbr/>已寫明</h3>
+<p class="sub">行政指引，2026-⁠12-⁠<span class="nb">15 發布</span></p>
+<ul>
+<li>五項原則：透明化、隱私及個人資料保護、人為決策與監督、勞資溝通與對話、就業權益維護<span class="nb">與再就業。<sup><a href="#fn2">2</a></sup></span></li>
+<li>四類情形：就業歧視、求職者或勞工隱私、職業安全衛生、勞動契約之成<span class="nb">立或終止。<sup><a href="#fn2">2</a></sup></span></li>
+<li>沒有新增管制義務。使用 AI 不表示就違反<span class="nb">勞動法令。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></span></li>
+<li>考績、陞遷排序：事前主動公開說明。輸入或蒐集的資料「不得」對特定群體有偏<span class="nb">差及歧視。<sup><a href="#fn2">2</a></sup></span></li>
+<li>AI 產出的解僱名單，「需」由人員確認並做<span class="nb">最終決定。<sup><a href="#fn2">2</a></sup></span></li>
+<li>只改工具、業務本質沒變：實務上不符勞基法第 11 條第 4 款。不能適應新技術時，「應」先安置，「不得」直接用第 5 款<span class="nb">任意終止。<sup><a href="#fn2">2</a></sup></span></li>
+</ul>
+</article>
+<article class="card gc g232">
+<h3>歐盟<wbr/>當天<wbr/>提案<wbr/>已寫明</h3>
+<p class="sub">官方草案，還<span class="nb">沒通過</span></p>
+<ul>
+<li>演算法不得決定是否解僱勞工，或施以重大<span class="nb">紀律措施。<sup><a href="#fn11">11</a></sup></span></li>
+<li>勞工可要求說明重大決定，並請求人工覆核，不得<span class="nb">無故拖延。<sup><a href="#fn11">11</a></sup></span></li>
+<li>不得用演算法管理工具處理腦部資料、推論敏感個資，或預測個別勞工的行為，或預測勞工如何<span class="nb">行使權利。<sup><a href="#fn11">11</a></sup></span></li>
+<li>下一步是歐洲議會與歐盟理事會。指令通過後，會員國有兩年納入國內法。通過<span class="nb">日還沒有。<sup><a href="#fn11">11</a></sup></span></li>
+<li>提案不新增雇主的申報義務。這句不等於解僱規則<span class="nb">已經生效。<sup><a href="#fn11">11</a></sup></span></li>
+</ul>
+</article>
+<article class="card gc gno">
+<h3>兩邊<wbr/>都沒有<wbr/>寫成<wbr/>法律的</h3>
+<p class="sub">不要把提案或原則讀成<span class="nb">新罰則</span></p>
+<ul>
+<li>指引沒有罰則條文，也沒有「紅線」或「敏<span class="nb">感紅線」。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></span></li>
+<li>勞基法第 11 條沒有「人工智慧」，也沒有「最後手段」。這四個字是指<span class="nb">引的用語。<sup><a href="#fn2">2</a><a href="#fn5">5</a></sup></span></li>
+<li>執委會網頁把就業列為高風險使用案例，例子是招募時的履歷篩選，適用日寫 2027-⁠12-⁠02。不是今天起的解僱禁令。官方公報全文這次沒有取得，本文不引<span class="nb">附件項次。<sup><a href="#fn13">13</a><a href="#fn14">14</a></sup></span></li>
+<li>台灣的風險分類框架沒有把考績、解僱自動列成高<span class="nb">風險清單。<sup><a href="#fn9">9</a></sup></span></li>
+</ul>
+</article>
+</div><h3 class="subh">指引<wbr>怎麼<wbr>區分<wbr>「本來就該做」<wbr>和「建議」</h3><p>指引自己定了用字：現行法已有明文義務的，原則用「應」「不得」，並附法令依據；建議措施原則用「建議」「宜」「可」或「視情形」。是否違法，仍看<span class="nb">具體事實。<sup><a href="#fn2">2</a></sup></span></p><div class="oqs"><details class="oq"><summary><span><b>原文</b>指引<wbr>印行<wbr>第 4 頁，<wbr>用字<wbr>規則</span></summary><q>為利事業單位辨識，本指引涉及現行法令已有明文義務者，原則以「應」、「不得」等文字表述，並提供相關法令依據；如屬建議措施者原則以「建議」、「宜」、「可」或「視情形」等文字表述。惟是否構成違反相關法令，仍應依具體事實內容判斷。</q></details></div><p>新聞稿對錄取、考核、陞遷、解僱的最終判斷用「宜」。指引只在 AI 產出解僱名單時寫「仍需」由人確認。數發部同日稿也是「宜」。鉅亨寫「仍須」。三種強度並列，都不因此新增罰鍰。完整對照在<a href="#s4">各方說法</a><span class="nb">。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a><a href="#fn16">16</a></sup></span></p><h3 class="subh"><span class="ph">考績：</span><span class="ph">事前<wbr>說明<wbr>是<wbr>這段的<wbr>要求，</span><span class="ph">歧視<wbr>才回到<wbr>現行<wbr>罰則</span></h3><p>契約履行期間若用 AI 做績效評比、陞遷排序，指引寫要事前主動公開說明，以避免偏差或歧視。這句沒有寫「應」，也沒有寫「用 AI 打考績」這個動作<span class="nb">本身違法。<sup><a href="#fn2">2</a></sup></span></p><div class="oqs"><details class="oq"><summary><span><b>原文</b>指引<wbr>印行<wbr>第 16 頁，<wbr>履行<wbr>勞動<wbr>契約<wbr>期間</span></summary><q>事前公開說明：雇主在勞動契約履行期間，關於勞工調動、考績、陞遷、教育訓練、薪資給付、福利措施、退休、資遣、離職及解僱等階段，使用AI 進行管理，例如以AI 進行績效評比、陞遷排序等，於事前主動公開說明，避免產生偏差或歧視。</q></details></div><p>同一節對資料用的是「不得」：使用 AI 時輸入或蒐集的資料，不得對特定群體有偏差及歧視。若因此違反就業服務法第 5 條第 1 項、性別平等工作法第 7 條至第 11 條，或中高齡者及高齡者就業促進法第 12 條，仍受各該法規罰則規範。後兩部法律的全文這次沒有取得，本文不寫它們的<span class="nb">罰鍰金額。<sup><a href="#fn2">2</a></sup></span></p><div class="oqs"><details class="oq"><summary><span><b>原文</b>指引<wbr>印行<wbr>第 15 頁，<wbr>就業<wbr>歧視<wbr>基本<wbr>原則<wbr>第 (1) 點</span></summary><q>雇主在使用AI 時，所輸入或蒐集的資料，不得對特定群體有偏差及歧視。</q></details></div><h3 class="subh"><span class="ph">資遣：</span><span class="ph">第 4 款<wbr>卡<wbr>「業務本質」，</span><span class="ph">第 5 款<wbr>卡<wbr>「先安置」</span></h3><p>指引寫，雇主不以取代勞工為使用 AI 的目的；終止契約應符合勞基法第 11 條所定事由，並遵守「解僱最後手段性」原則。PDF 把第 12 號註腳黏在條號上，印成「第11⁠條12」。第 11 條原文沒有「最<span class="nb">後手段」。<sup><a href="#fn2">2</a><a href="#fn5">5</a></sup></span></p><p>只改工作方法或工具，例如導入 AI，業務內容本質沒變，指引寫實務上不符合第 11 條第 4 款，不適合作為終止理由，並要避免發生違法解僱。這句沒有附判決字號或件數。指引另舉業務性質真的改變的例子：由實體零售轉為跨境電商，或由電子零件製造業轉為餐飲服務業，且符合第 4 款時，才可能進一步<span class="nb">考慮終止。<sup><a href="#fn2">2</a></sup></span></p><div class="oqs"><details class="oq"><summary><span><b>原文</b>指引<wbr>印行<wbr>第 23 頁，<wbr>終止<wbr>契約<wbr>基本<wbr>原則<wbr>第 (3) 點</span></summary><q>如果僅為工作方法或使用工具，例如導入AI 之調整，而事業單位的業務內容本質並未改變，實務上並不符合前開《勞動基準法》第11⁠條第4⁠款規定之適用情形，不適合作為終止勞動契約之理由。</q></details></div><p>勞工無法適應新技術時，指引用「應」「不得」：終止前應先溝通、輔導、培訓或調動，不得直接用第 11 條第 5 款任意終止，<span class="nb">避免觸法。<sup><a href="#fn2">2</a></sup></span></p><div class="oqs"><details class="oq"><summary><span><b>原文</b>指引<wbr>印行<wbr>第 23 頁，<wbr>終止<wbr>契約<wbr>基本<wbr>原則<wbr>第 (4) 點</span></summary><q>雇主應善盡前述解僱最後手段原則之安置勞工義務，不得直接以《勞動基準法》第11⁠條第5⁠款為理由，任意終止勞動契約，避免觸法。</q></details></div><p>名單出來之後，指引的用字是「需」，不是新聞稿的「<span class="nb">宜」。<sup><a href="#fn2">2</a></sup></span></p><div class="oqs"><details class="oq"><summary><span><b>原文</b>指引<wbr>印行<wbr>第 24 頁，<wbr>決策<wbr>偏差<wbr>檢視</span></summary><q>AI 產出解僱名單後，仍需由人員進行確認並作出最終決定，並進一步了解名單中勞工的個別情況，以及名單是否集中於工會相關人員、中高齡或身心障礙者等特定對象，避免做出不當解僱。</q></details></div><p>指引附錄有一則標成【情境】的設例：30 人的出版社、一名任職 12 年的客服。那是案例，不是社會新聞，本文不把它寫成真實的<span class="nb">人被解僱。<sup><a href="#fn2">2</a></sup></span></p><h3 class="subh"><span class="ph">歐盟：</span><span class="ph">提案句、<wbr>網頁上的<wbr>適用日、<wbr>勞動部的<wbr>轉述，</span><span class="ph">三件<wbr>分開</span></h3><p>執委會就業總署網頁寫「今天」提案《優質工作法案》（Quality Jobs Act，把工作條件的若干規則收成一部指令的草案）。頁面沒有標歐洲中部時間的幾點。網頁取得時間是 2026-⁠12-⁠15 23:20（台灣時間）。歐洲中部時間比台灣晚 7 小時，約當同日 16:20，所以「今天」對得上 2026-⁠12-⁠15。<span class="nb"><span class="rj">研究者推算</span><sup><a href="#fn11">11</a></sup></span></p><div class="oqs"><details class="oq"><summary><span><b>原文</b>執委會 2026-⁠12-⁠15 提案<wbr>新聞，<wbr>演算法<wbr>與解僱</span></summary><q>Algorithms are not allowed to decide on whether to dismiss a worker or impose significant disciplinary measures.</q></details><details class="oq"><summary><span><b>原文</b>同<wbr>一則<wbr>提案<wbr>新聞，下<wbr>一步</span></summary><q>The Commission's proposal will now be discussed by the European Parliament and the Council. Once the directive is adopted, EU countries will have two years to incorporate it into their national law.</q></details></div><p>同一提案的說明頁用另一句寫重大決定：必須由人做成，不能只由系統做成。這仍是提案說明，不是已<span class="nb">生效條文。<sup><a href="#fn10">10</a></sup></span></p><div class="oqs"><details class="oq"><summary><span><b>原文</b>執委會<wbr>「未來工作」<wbr>說明頁，<wbr>人<wbr>做<wbr>重大<wbr>決定</span></summary><q>human decisions on serious work matters: decisions with major impact (e.g. dismissal, disciplinary action) must be taken by a human, not by a system alone</q></details></div><p>就業類高風險規則的適用日，以執委會架構頁的 2027-⁠12-⁠02 為準。同頁的例子是招募履歷篩選軟體。問答頁的例子是精準求才廣告、過濾申請、評估應徵者。問答這句沒有寫解僱或<span class="nb">績效監測。<sup><a href="#fn13">13</a><a href="#fn14">14</a></sup></span></p><div class="oqs"><details class="oq"><summary><span><b>原文</b>執委會 AI 法<wbr>架構頁，<wbr>高風險<wbr>適用日</span></summary><q>Rules for systems used in certain high-risk areas — including biometrics, critical infrastructure, education, employment, migration, asylum and border control — will apply from 2 December 2027.</q></details><details class="oq"><summary><span><b>原文</b>執委會 AI 法<wbr>問答，<wbr>就業<wbr>類<wbr>例子</span></summary><q>AI systems used for certain tasks in employment and workers management and access to self-employment. E.g. to place targeted job advertisements, to analyse and filter job applications, and to evaluate candidates.</q></details></div><p>勞動部指引的前言把歐盟高風險寫到「招募、選才、工作條件、任務分派及績效監測」。這是勞動部的轉述，範圍寬於執委會問答的例子。本文不把這句當成歐盟<span class="nb">公報原文。<sup><a href="#fn2">2</a><a href="#fn14">14</a></sup></span></p><p>平台工作指令只寫兩件已核到的事：轉換期限是 2026-⁠12-⁠02；新聞頁把「重大決定的人工覆核」列為給平台工作者的清單項目。本文不寫「指令規定解僱必須由人做成」，也不寫已有幾國完成轉換。12 月 2 日那則新聞曾寫執委會即將提案優質工作法案；12 月 15 日已經提案，以提<span class="nb">案稿為準。<sup><a href="#fn12">12</a><a href="#fn11">11</a></sup></span></p><div class="oqs"><details class="oq"><summary><span><b>原文</b>執委會 2026-⁠12-⁠02 新聞，<wbr>轉換<wbr>期限</span></summary><q>Today marks the deadline for EU countries to incorporate the Platform Work Directive into national law.</q></details></div><details class="gloss-pop w"><summary><span>名詞速查<small>9 個</small></span></summary><dl><div><dt>行政指引</dt><dd>主管機關整理現行法與作法的文件。這份新聞稿寫未增加新的法定義務，本身沒有罰<span class="nb">則條文。</span></dd></div><div><dt>人為決策與監督（Human-in-the-Loop）</dt><dd>指引的原則：AI 是輔助工具，人保留審核。新聞稿對重要人事決定用「宜」，解僱名單另<span class="nb">用「需」。</span></dd></div><div><dt>涉及重大勞動權益影響情形</dt><dd>指引對四類事項的正式名稱。不是「敏感紅線」，也不是四個<span class="nb">新罪名。</span></dd></div><div><dt>解僱最後手段性</dt><dd>指引的用語：終止前要先安置，解僱應是不得已的最後措施。勞基法第 11 條條文沒有這<span class="nb">四個字。</span></dd></div><div><dt>大量解僱</dt><dd>大量解僱勞工保護法的門檻。同一廠場或同一事業單位在六十日內或單日達到法定人數，才走那部法的通知程序。五款不能折成一個<span class="nb">百分比。</span></dd></div><div><dt>高風險人工智慧應用</dt><dd>在台灣，框架要目的事業主管機關認定「可能造成嚴重危害」的情境。在歐盟網頁，就業是高風險使用案例之一，例子是招募篩選，適用日寫 2027-⁠12-⁠02。</dd></div><div><dt>優質工作法案（Quality Jobs Act）</dt><dd>歐盟執委會 2026-⁠12-⁠15 的指令提案。還不<span class="nb">是法律。</span></dd></div><div><dt>自動就業決策工具</dt><dd>紐約市 2021 年地方法第 144 號的對象。使用前要有一年內的偏誤稽核、公開與通知。該頁沒有寫禁止用 AI <span class="nb">解僱。</span></dd></div><div><dt>演算法管理</dt><dd>執委會用來描述以資料自動組織、監測、監督或評估工作的說法。約 4,800 萬人是估計，不<span class="nb">是普查。</span></dd></div></dl></details></div></section><section id="s2" class="tA"><div class="g"><h2 class="sec"><span class="k"><i>2</i>標題與原文差在哪</span><span class="c"><span class="ph">「將違法」<wbr>對不上<wbr>原文；</span><span class="ph">「敏感紅線」<wbr>是<wbr>名稱<wbr>對不上</span></span></h2><p class="take">鉅亨標題把指引說成用 AI 打考績、炒魷魚將違法，並稱有 4 條敏感紅線。新聞稿與指引都寫沒有增加新的法定義務，使用 AI 不表示違法。四類情形有寫，官方名稱不是紅線。中央社「業務未變不得直接資遣」對得上第 11 條第 4 款的適用說明，口述比書面強。新浪的「據悉」在同一天已被執委會的正式提案取代，提案還沒通過。勞動部新聞稿沒有記者會鐘點；17:34 是中央社、<span class="nb">17:55 是鉅亨。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn16">16</a><a href="#fn17">17</a><a href="#fn18">18</a></sup></span></p><div class="vs w">
+<div class="vr j-bad">
+<div class="h">用<wbr/>AI<wbr/>打<wbr/>考績<wbr/>炒魷魚<wbr/>將違法<small>鉅亨標題，2026-⁠12-⁠15 17:55</small></div>
+<div class="o">
+<small><span class="nb">判斷</span></small>
+<span class="chip bad"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="currentColor" r="8"></circle><path d="M5.6 5.6l5.8 5.8M11.4 5.6l-5.8 5.8" stroke="var(--paper)" stroke-width="1.8"></path></svg>不成立</span>
+<p>新聞稿寫「亦未增加新的法定義務」。指引寫「亦不表示只要使用AI即有違反勞動法令的情形」。同一篇鉅亨內文也轉述「並非增加企業額外的管制義務」。會碰到現行法的，是歧視、沒有法定解僱事由、沒給預告或資遣費，不是「打考績」變<span class="nb">成新罪名。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn16">16</a></sup></span></p>
 </div>
+</div>
+<div class="vr j-bad">
+<div class="h">4敏感<wbr/>紅線<small>鉅亨標題裡<span class="nb">的說法</span></small></div>
+<div class="o">
+<small><span class="nb">判斷</span></small>
+<span class="chip bad"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="currentColor" r="8"></circle><path d="M5.6 5.6l5.8 5.8M11.4 5.6l-5.8 5.8" stroke="var(--paper)" stroke-width="1.8"></path></svg>名稱不成立</span>
+<p>指引的名稱是四類「涉及重大勞動權益影響情形」：就業歧視、求職者或勞工隱私、職業安全衛生、勞動契約之成立或終止。數發部稿寫「四類對勞工權益影響重大的情形」，隱私寫成「隱私及個資保護」，和指引的「求職者或勞工隱私」用字略有不同。兩邊都沒有「紅線」。四類事情<span class="nb">本身有寫。<sup><a href="#fn2">2</a><a href="#fn3">3</a><a href="#fn16">16</a></sup></span></p>
+</div>
+</div>
+<div class="vr j-mid">
+<div class="h">企業<wbr/>用<wbr/>AI<wbr/>若<wbr/>業務<wbr/>未變<wbr/>不得<wbr/>直接<wbr/>資遣<small>中央社標題，2026-⁠12-⁠15 17:34；19:<span class="nb">39 更新</span></small></div>
+<div class="o">
+<small><span class="nb">判斷</span></small>
+<span class="chip mid"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="none" r="7.2" stroke="currentColor" stroke-width="1.6"></circle><path d="M8.5 1.3a7.2 7.2 0 0 1 0 14.4z" fill="currentColor"></path></svg>部分成立</span>
+<p>導語寫「明定……不得直接資遣勞工」。指引的對應句是：僅工作方法或工具改變、業務內容本質沒變，「實務上並不符合」第 11 條第 4 款，「不適合作為終止勞動契約之理由」。同稿又引李健鴻：訂指引不是要新增管制規範。這是現行法第 4 款怎麼適用的說明，不是指引新設的禁令，而且沒有判決字號。鉅亨內文也寫成「明確規範不得」，同樣<span class="nb">比書面強。<sup><a href="#fn2">2</a><a href="#fn16">16</a><a href="#fn17">17</a></sup></span></p>
+</div>
+</div>
+<div class="vr j-mid">
+<div class="h">欧盟<wbr/>据悉<wbr/>寻求<wbr/>限制<wbr/>使用<wbr/>人工智能<wbr/>解雇<wbr/>员工<small>新浪財經標題；頁面標 12.15 11:08，沒<span class="nb">有時區</span></small></div>
+<div class="o">
+<small><span class="nb">判斷</span></small>
+<span class="chip mid"><svg aria-hidden="true" viewbox="0 0 17 17"><circle cx="8.5" cy="8.5" fill="none" r="7.2" stroke="currentColor" stroke-width="1.6"></circle><path d="M8.5 1.3a7.2 7.2 0 0 1 0 14.4z" fill="currentColor"></path></svg>部分成立</span>
+<p>方向後來有正式提案：演算法不得決定是否解僱或施以重大紀律措施。尚未經歐洲議會與理事會通過，不是已施行的禁令。新浪正文沒有載入。「據悉」和「11:08」不能寫成比執委會提案更早、已經證實的<span class="nb">內部消息。<sup><a href="#fn11">11</a><a href="#fn18">18</a></sup></span></p>
+</div>
+</div>
+</div><p class="note">左欄是媒體標題或標題裡的說法，右欄是官方文件看得到的範圍。紅邊是不成立或名稱不成立，黃邊是部分成立。這四列沒有一列可以整句<span class="nb">畫成綠。</span></p></div></section><section id="s3" class=""><div class="g"><h2 class="sec"><span class="k"><i>3</i>規模與時間線</span><span class="c"><span class="ph">會被罰的<wbr>金額<wbr>都在舊法裡；</span><span class="ph">接下來<wbr>三個<wbr>日期<wbr>才可能<wbr>改寫<wbr>「沒有新義務」</span></span></h2><p class="take">就業歧視與未依法給資遣費，上限都是新臺幣 150 萬元，但是兩部法律，不能相加，也不是「違反指引罰 30 萬到 150 萬」。第 11 條本身和這份指引都沒有罰鍰條文。大量解僱仍是五款門檻，預告仍是 10、20、30 日。時間上，台灣這條線的下兩個推算日是 2027-⁠06-⁠30 與 2028-⁠01-⁠14；歐盟網頁上的就業高風險適用日是 <span class="nb">2027-⁠12-⁠02。<sup><a href="#fn5">5</a><a href="#fn6">6</a><a href="#fn7">7</a><a href="#fn3">3</a><a href="#fn4">4</a><a href="#fn13">13</a></sup></span></p><figure class="fig w first"><figcaption><h3 class="ft">從基本法<wbr>公布<wbr>日<wbr>到二年<wbr>窗口</h3></figcaption><div class="plot2"><div aria-label="六個日期的時間位置，以 2026-01-14 到 2028-01-14 共 730 日為 100%：基本法當天 0%，框架 2026-07-07 為 23.8%，指引與歐盟提案 2026-12-15 為 45.9%，法規盤點 2027-06-30 為 72.9% 且是推算，高風險適用 2027-12-02 為 94.1%，二年窗口 2028-01-14 為 100% 且是推算。間隔依序 174、161、197、155、43 日" class="card ms" role="img">
+<div class="bars">
+<div><b>起點</b><i style="height:0%"></i></div>
+<div><b>23.8%</b><i style="height:23.8%"></i></div>
+<div><b>45.9%</b><i style="height:45.9%"></i></div>
+<div><b>72.9%</b><i style="height:72.9%"></i></div>
+<div><b>94.1%</b><i style="height:94.1%"></i></div>
+<div><b>100%</b><i style="height:100%"></i></div>
+</div>
+<div class="lab">
+<div>2026-<wbr/>01-⁠14<small>台灣<wbr/>・<wbr/><span class="nb">基本法</span></small></div>
+<div>2026-<wbr/>07-⁠07<small>台灣<wbr/>・<wbr/><span class="nb">框架</span></small></div>
+<div>2026-<wbr/>12-⁠15<small>指引<wbr/>・<wbr/>歐盟<wbr/><span class="nb">提案</span></small></div>
+<div>2027-<wbr/>06-⁠30<small>盤點<wbr/>・<wbr/><span class="nb">推算</span></small></div>
+<div>2027-<wbr/>12-⁠02<small>歐盟<wbr/><span class="nb">高風險</span></small></div>
+<div>2028-<wbr/>01-⁠14<small>二年<wbr/>・<wbr/><span class="nb">推算</span></small></div>
+</div>
+<div aria-hidden="true" class="ruler">
+<span class="s" style="flex:174">174 日</span>
+<span class="s" style="flex:161">161 日</span>
+<span class="wait" style="flex:197">現在起 197 日</span>
+<span class="s" style="flex:155">155 日</span>
+<span class="s" style="flex:43">43 日</span>
+</div>
+</div></div><div class="ff"><div class="fnote"><p>柱高＝該日與 2026-⁠01-⁠14 的日數差÷730×100%。730 日是公布日加二年到 2028-⁠01-⁠14。0%、23.8%、45.9%、72.9%、94.1%、100% 對應 0、174、335、532、687、730 日。柱高只表示時間位置，不是義務輕重，也不是罰鍰。橘色那段是 2026-⁠12-⁠15 到 2027-⁠06-⁠30。平台工作指令期限 2026-⁠12-⁠02 落在框架與指引之間（距起點 322 日），這張圖最多六欄，沒有單獨成柱，見下方時間線。2027-⁠06-⁠30 與 <span class="nb">2028-⁠01-⁠14 是推算。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a><a href="#fn3">3</a><a href="#fn4">4</a><a href="#fn8">8</a><a href="#fn11">11</a><a href="#fn12">12</a><a href="#fn13">13</a></sup></span></p></div></div></figure><figure class="fig w"><figcaption><h3 class="ft"><span class="ph">現行<wbr>罰鍰的<wbr>上限：</span><span class="ph">五條<wbr>有罰，</span><span class="ph">兩條<wbr>沒有</span></h3></figcaption><div class="plot2"><div aria-label="罰鍰上限，以 150 萬元為 100%：就業歧視 150 萬元、非就業所需隱私資料 30 萬元、未依法預告 30 萬元、未依法給資遣費 150 萬元、大量解僱未於期限前通知 50 萬元。第 11 條與指引本身沒有畫進圖" class="card rates" role="img">
+<div class="rr">
+<div class="nm">就業<wbr/>歧視</div>
+<div class="tr"><i class="net" style="width:100%"></i></div>
+<div class="v"><b>150⁠萬</b><small>就業<wbr/>服務<wbr/>法<wbr/>第65⁠條<br/>區間 30⁠萬～<wbr/>150⁠萬</small></div>
+</div>
+<div class="rr">
+<div class="nm">隱私<wbr/>資料</div>
+<div class="tr"><i class="net" style="width:20%"></i></div>
+<div class="v"><b>30⁠萬</b><small>就業<wbr/>服務<wbr/>法<wbr/>第67⁠條<br/>區間 6⁠萬～<wbr/>30⁠萬</small></div>
+</div>
+<div class="rr">
+<div class="nm">未依法<wbr/>預告</div>
+<div class="tr"><i class="net" style="width:20%"></i></div>
+<div class="v"><b>30⁠萬</b><small>勞基法<wbr/>第79⁠條<br/>區間 2⁠萬～<wbr/>30⁠萬</small></div>
+</div>
+<div class="rr">
+<div class="nm">資<wbr/>遣費</div>
+<div class="tr"><i class="net" style="width:100%"></i></div>
+<div class="v"><b>150⁠萬</b><small>勞基法<wbr/>第78⁠條<br/>區間 30⁠萬～<wbr/>150⁠萬</small></div>
+</div>
+<div class="rr">
+<div class="nm">大量<wbr/>解僱</div>
+<div class="tr"><i class="net" style="width:33.3%"></i></div>
+<div class="v"><b>50⁠萬</b><small>大量<wbr/>解僱<wbr/>法<wbr/>第17⁠條<br/>區間 10⁠萬～<wbr/>50⁠萬</small></div>
+</div>
+<div class="rkey"><span><i style="background:var(--b-net)"></i>藍色是各條罰鍰上限，長度以 150 萬元為 100%</span></div>
+</div></div><div class="ff"><div class="fnote"><p>寬度＝上限÷150⁠萬×100%。150÷150＝100%，30÷150＝20%，50÷150＝33.3%。<span class="rj">研究者推算</span> 兩筆 150 萬元是兩部法律：就業服務法罰的是歧視，勞基法第 78 條罰的是未依第 17 條標準或期限給資遣費。預告這條用的是第 79 條裡點名第 16 條的那一檔（2 萬元以上 30 萬元以下）；同條另有一檔最高 100 萬元，罰的不是預告，沒有畫進來。大量解僱未通知是 10 萬元以上 50 萬元以下，屆期未做還會按日連續處罰，圖上沒有把按日累加畫出來。這些數字都不是這份指引新設的，也<span class="nb">不能相加。<sup><a href="#fn5">5</a><a href="#fn6">6</a><a href="#fn7">7</a></sup></span></p></div></div></figure><p>另外兩項沒有罰鍰條文，所以不畫成長度 0 的條：勞動基準法第 11 條本身（第 79 條點名的條號有第 16 條，沒有第 11 條）；這份指引本身（新聞稿寫未增加新的法定義務）。沒有行政罰鍰，不等於沒有第 11 條事由的終止就合法。效力見<a href="#s5">對台灣的影響</a>裡的大量解僱法第 13 條第 <span class="nb">2 項。<sup><a href="#fn1">1</a><a href="#fn5">5</a><a href="#fn7">7</a></sup></span></p><h3 class="subh"><span class="ph">大量<wbr>解僱<wbr>仍<wbr>是<wbr>五款，</span><span class="ph">不能<wbr>折成<wbr>一個<wbr>百分比</span></h3><p>門檻沒有因為這份指引改寫。計算人數不含就業服務法第 46 條所定定期契約勞工。前提仍是有勞基法第 11 條各款之一，或因併購、改<span class="nb">組而解僱。<sup><a href="#fn7">7</a></sup></span></p><div class="tbl-wrap w">
+<table class="ctbl">
+<thead>
+<tr>
+<th>款次</th>
+<th>門檻</th>
+<th>僱用規模</th>
+<th>範圍</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div>第1⁠款</div></td>
+<td data-l="門檻"><div>六十日內逾 10 人</div></td>
+<td data-l="僱用​規模"><div>未滿 30 人</div></td>
+<td data-l="範圍"><div>同<span class="nb">一廠場</span></div></td>
+</tr>
+<tr>
+<td><div>第2⁠款</div></td>
+<td data-l="門檻"><div>六十日內逾三分之一，或單日逾 20 人</div></td>
+<td data-l="僱用​規模"><div>30 人以上未滿 200 人</div></td>
+<td data-l="範圍"><div>同<span class="nb">一廠場</span></div></td>
+</tr>
+<tr>
+<td><div>第3⁠款</div></td>
+<td data-l="門檻"><div>六十日內逾四分之一，或單日逾 50 人</div></td>
+<td data-l="僱用​規模"><div>200 人以上未滿 500 人</div></td>
+<td data-l="範圍"><div>同<span class="nb">一廠場</span></div></td>
+</tr>
+<tr>
+<td><div>第4⁠款</div></td>
+<td data-l="門檻"><div>六十日內逾五分之一，或單日逾 80 人</div></td>
+<td data-l="僱用​規模"><div><span class="nb">500 人以上</span></div></td>
+<td data-l="範圍"><div>同<span class="nb">一廠場</span></div></td>
+</tr>
+<tr>
+<td><div>第5⁠款</div></td>
+<td data-l="門檻"><div>六十日內逾 200 人，或單日逾 100 人</div></td>
+<td data-l="僱用​規模"><div>不限單一廠<span class="nb">場規模</span></div></td>
+<td data-l="範圍"><div>同一事<span class="nb">業單位</span></div></td>
+</tr>
+</tbody>
+</table>
+</div><p class="note">第 1 款沒有單日門檻。六十日的起算點，法條、指引彙整表、附錄設例三說並列，法條優先，對照在<a href="#s5">下一節</a><span class="nb">。<sup><a href="#fn2">2</a><a href="#fn7">7</a></sup></span></p><figure class="fig w"><figcaption><h3 class="ft">預告<wbr>仍<wbr>是 10、<wbr>20、<wbr>30 日</h3></figcaption><div class="plot2"><div aria-label="勞動基準法第 16 條預告日數：繼續工作三個月以上未滿一年為 10 日，一年以上未滿三年為 20 日，三年以上為 30 日。長度以 30 日為 100%" class="card rates" role="img">
+<div class="rr">
+<div class="nm">10 日</div>
+<div class="tr"><i class="net" style="width:33.3%"></i></div>
+<div class="v"><b>10⁠日前</b><small>三個<wbr/>月以上<br/>未滿<wbr/><span class="nb">一年</span></small></div>
+</div>
+<div class="rr">
+<div class="nm">20 日</div>
+<div class="tr"><i class="net" style="width:66.7%"></i></div>
+<div class="v"><b>20⁠日前</b><small>一年以上<br/>未滿<wbr/><span class="nb">三年</span></small></div>
+</div>
+<div class="rr">
+<div class="nm">30 日</div>
+<div class="tr"><i class="net" style="width:100%"></i></div>
+<div class="v"><b>30⁠日前</b><small>三<span class="nb">年以上</span></small></div>
+</div>
+<div class="rkey"><span><i style="background:var(--b-net)"></i>藍色是預告日數，以 30 日為 100%</span></div>
+</div></div><div class="ff"><div class="fnote"><p>寬度＝日數÷30×100%。10÷30＝33.3%，20÷30＝66.7%，30÷30＝100%。<span class="rj">研究者推算</span> 條文是勞動基準法第 16 條。未依期間預告而終止，應給付預告期間的工資；另有第 79 條罰鍰。這次指引沒有改這<span class="nb">三個日數。<sup><a href="#fn5">5</a></sup></span></p></div></div></figure><h3 class="subh"><span class="ph">五<wbr>份文件的<wbr>效力<wbr>對照，</span><span class="ph">不是<wbr>排名</span></h3><div class="tbl-wrap w">
+<table class="ctbl cw"><colgroup><col style="width:25.0%"/><col style="width:35.8%"/><col style="width:25.9%"/><col style="width:13.3%"/></colgroup>
+<thead>
+<tr>
+<th>文件</th>
+<th>法律效力</th>
+<th>日期</th>
+<th>地區</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div>雇主運用人工智慧之勞動權益保<span class="nb">障指引</span></div></td>
+<td data-l="法律效力"><div>行政指引。新聞稿寫未增加新的法<span class="nb">定義務</span></div></td>
+<td data-l="日期"><div>2026-⁠12-⁠<span class="nb">15 發布</span></div></td>
+<td data-l="地區"><div><span class="nb">台灣</span></div></td>
+</tr>
+<tr>
+<td><div>AI 法高風險領域（<span class="nb">含就業）</span></div></td>
+<td data-l="法律效力"><div>執委會網頁所述。官方公報這次沒有取得，不<span class="nb">引條號</span></div></td>
+<td data-l="日期"><div>網頁寫自 2027-⁠12-⁠<span class="nb">02 適用</span></div></td>
+<td data-l="地區"><div><span class="nb">歐盟</span></div></td>
+</tr>
+<tr>
+<td><div>平台工<span class="nb">作指令</span></div></td>
+<td data-l="法律效力"><div>新聞寫當天是納入國內法的期限。完成幾國沒<span class="nb">有數字</span></div></td>
+<td data-l="日期"><div>轉換期限 2026-⁠12-⁠02</div></td>
+<td data-l="地區"><div><span class="nb">歐盟</span></div></td>
+</tr>
+<tr>
+<td><div>優質工<span class="nb">作法案</span></div></td>
+<td data-l="法律效力"><div>官方草案。還要歐洲議會與理事會；通過後會員國再<span class="nb">有兩年</span></div></td>
+<td data-l="日期"><div>2026-⁠12-⁠<span class="nb">15 提案</span></div></td>
+<td data-l="地區"><div><span class="nb">歐盟</span></div></td>
+</tr>
+<tr>
+<td><div>紐約市 2021 年地方法第 144 號</div></td>
+<td data-l="法律效力"><div>已施行的地方性法律。該頁沒有罰<span class="nb">鍰金額</span></div></td>
+<td data-l="日期"><div>市府寫執法自 2023-⁠07-⁠05</div></td>
+<td data-l="地區"><div>美國<span class="nb">紐約市</span></div></td>
+</tr>
+</tbody>
+</table>
+</div><div class="tbl-wrap w">
+<table class="ctbl cw"><colgroup><col style="width:22.6%"/><col style="width:37.3%"/><col style="width:40.1%"/></colgroup>
+<thead>
+<tr>
+<th>文件</th>
+<th>人做決定怎麼寫</th>
+<th>跟解僱的關係</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div>台灣這<span class="nb">份指引</span></div></td>
+<td data-l="人​做​決定​怎麼寫"><div>錄取、考核、陞遷、解僱，最終仍「宜」由人。解僱名單另寫仍「需」由<span class="nb">人確認</span></div></td>
+<td data-l="跟​解僱的​關係"><div>使用 AI 本身不表示違法。只改工具而業務本質沒變，指引說實務上不符現行第 11 條第 4 款</div></td>
+</tr>
+<tr>
+<td><div>歐盟 AI 法<span class="nb">高風險</span></div></td>
+<td data-l="人​做​決定​怎麼寫"><div>網頁例子是招募履歷篩選軟體，不是「演算法不<span class="nb">得解僱」</span></div></td>
+<td data-l="跟​解僱的​關係"><div>高風險義務的適用日寫在網頁上，不是今天才<span class="nb">開始罰</span></div></td>
+</tr>
+<tr>
+<td><div>平台工<span class="nb">作指令</span></div></td>
+<td data-l="人​做​決定​怎麼寫"><div>新聞把「重大決定的人工覆核」列為清單項目，對象是平台<span class="nb">工作者</span></div></td>
+<td data-l="跟​解僱的​關係"><div>沒有核到「終止合約必須由人做成」<span class="nb">的條文</span></div></td>
+</tr>
+<tr>
+<td><div>優質工<span class="nb">作法案</span></div></td>
+<td data-l="人​做​決定​怎麼寫"><div>提案寫演算法不得決定是否解僱或施以重大紀<span class="nb">律措施</span></div></td>
+<td data-l="跟​解僱的​關係"><div>尚未通過，不是已生效<span class="nb">的禁令</span></div></td>
+</tr>
+<tr>
+<td><div>紐約市地方法第 144 號</div></td>
+<td data-l="人​做​決定​怎麼寫"><div>使用前一年內須有偏誤稽核、公開稽核結果，並通知員工或<span class="nb">求職者</span></div></td>
+<td data-l="跟​解僱的​關係"><div>這頁沒有寫用 AI 解僱<span class="nb">即違法</span></div></td>
+</tr>
+</tbody>
+</table>
+</div><p class="note">五列放在一起是為了看效力差在哪，不是哪一<span class="nb">份比較嚴。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn11">11</a><a href="#fn12">12</a><a href="#fn13">13</a><a href="#fn15">15</a></sup></span></p><h3 class="subh"><span class="ph">約 4,800 萬人<wbr>是<wbr>同<wbr>一句<wbr>估計，</span><span class="ph">不是<wbr>普查</span></h3><p>執委會 2026 年研究的估計寫：約 22% 的勞工、約 4,800 萬人，處於密集演算法管理。定義是自動監測，再加上至少一種自動指揮或評估。提案新聞只有約 4,800 萬人，沒有再寫 22%。兩種說法來自同一組估計，不是兩個獨立總數。本文不把 22% 畫成頁面<span class="nb">上的份數。<sup><a href="#fn10">10</a><a href="#fn11">11</a></sup></span></p><div class="oqs"><details class="oq"><summary><span><b>原文</b>執委會<wbr>「未來工作」<wbr>說明頁，<wbr>估計<wbr>與定義</span></summary><q>A 2026 Commission study estimates that around 22% of workers, about 48 million people, are estimated to be subject to intensive algorithmic management.</q></details><details class="oq"><summary><span><b>原文</b>同<wbr>一頁的下<wbr>一句，<wbr>定義</span></summary><q>This means automated monitoring combined with at least one form of automated direction or evaluation.</q></details></div><h3 class="subh"><span class="ph">完整<wbr>時間線：</span><span class="ph">台灣<wbr>與歐盟<wbr>分<wbr>開標</span></h3><ol class="tl w">
+<li class="tw">
+<div class="d">2026-⁠01-⁠14<small><span class="nb">台灣</span></small></div>
+<div class="e">人工智慧基本法公布施行。第 20 條：自公布之日起施行。勞動部新聞稿寫 115 年 1 月 14 日<span class="nb">公布施行。<sup><a href="#fn1">1</a><a href="#fn4">4</a></sup></span></div>
+</li>
+<li class="tw">
+<div class="d">2026-⁠07-⁠07<small><span class="nb">台灣</span></small></div>
+<div class="e">數發部公告訂定風險分類框架，自即日生效。發文日期中華民國 115 年 7 月 7 日，發文字號數位策略字第 <span class="nb">1150015933 號。<sup><a href="#fn8">8</a></sup></span></div>
+</li>
+<li class="us">
+<div class="d">2026-⁠07-⁠27<small><span class="nb">歐盟</span></small></div>
+<div class="e">執委會網頁寫 AI Omnibus 於這一天生效。官方公報全文這次沒有取得，本文只記網頁<span class="nb">上的日期。<sup><a href="#fn13">13</a></sup></span></div>
+</li>
+<li class="us">
+<div class="d">2026-⁠12-⁠02<small><span class="nb">歐盟</span></small></div>
+<div class="e">平台工作指令：會員國納入國內法的期限日。新聞未標鐘點，也沒有寫各國都已完成。人工覆核是清單<span class="nb">上的一項。<sup><a href="#fn12">12</a></sup></span></div>
+</li>
+<li class="tw big">
+<div class="d">2026-⁠12-⁠15<small><span class="nb">台灣</span></small></div>
+<div class="e">勞動部發布勞動權益指引。稿只寫「今（12⁠月15）日」，沒有鐘點。新聞稿寫未增加新的<span class="nb">法定義務。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></span></div>
+</li>
+<li class="us">
+<div class="d">2026-⁠12-⁠15<small><span class="nb">歐盟</span></small></div>
+<div class="e">執委會提案優質工作法案。頁面寫 Today，未標幾點。以台灣時間約 23:20 回推，約當歐洲中部時間同日 16:20。<span class="nb"><span class="rj">研究者推算</span><sup><a href="#fn11">11</a></sup></span></div>
+</li>
+<li class="tw fut">
+<div class="d">2027-⁠06-⁠30<small>台灣・<span class="nb">推算</span></small></div>
+<div class="e">數發部稱「明年 6 月底前」完成首輪法規調適盤點。是機關目標，不是法律條文的<span class="nb">到期日。<span class="rj">研究者推算</span><sup><a href="#fn3">3</a></sup></span></div>
+</li>
+<li class="us fut">
+<div class="d">2027-⁠12-⁠02<small><span class="nb">歐盟</span></small></div>
+<div class="e">執委會網頁：若干高風險領域（含就業）的規則這天起適用。例子是招募篩選，不是<span class="nb">解僱禁令。<sup><a href="#fn13">13</a></sup></span></div>
+</li>
+<li class="tw fut">
+<div class="d">2028-⁠01-⁠14<small>台灣・<span class="nb">推算</span></small></div>
+<div class="e">基本法第 18 條「施行後二年」的日曆日。條文只寫二年內，沒有寫成<span class="nb">這一天。<span class="rj">研究者推算</span><sup><a href="#fn4">4</a></sup></span></div>
+</li>
+</ol><p class="note">橘點是台灣，藍點是歐盟。虛線是還沒到的日期。放大的點是今天這份指引。優質工作法案的通過日未定，不畫進這條線，放在<a href="#s6">接下來看什麼</a>。</p></div></section><section id="s4" class="tA"><div class="g"><h2 class="sec"><span class="k"><i>4</i>各方說法</span><span class="c"><span class="ph">「宜」<wbr>「需」<wbr>「仍須」<wbr>是<wbr>三種<wbr>強度，</span><span class="ph">都沒有<wbr>因此<wbr>新增<wbr>罰鍰</span></span></h2><p class="take">勞動部新聞稿與數發部稿對錄取、考核、陞遷、解僱用「宜」。指引只對 AI 產出的解僱名單用「需」。鉅亨寫「仍須」。李健鴻、丁玉珍的規則口述只見媒體，官方新聞稿沒有收成引號。歐盟執委會當天的新限制是提案。紐約市該頁規範的是偏誤稽核與通知，不是<span class="nb">解僱禁令。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a><a href="#fn11">11</a><a href="#fn15">15</a><a href="#fn16">16</a></sup></span></p><figure class="fig w"><div class="plot2"><div aria-label="五個爭點：用 AI 打考績就違法，不成立；敏感紅線這四個字，沒有；最終決定必須由人，宜與需並列；只改工具就資遣，指引說實務上不符第 4 款；歐盟今天已禁止，提案未過" class="rul" role="img">
+<div class="r">
+<div class="issue">用 AI 打考績就違法？<small>鉅<span class="nb">亨標題</span></small></div>
+<span class="chip bad">不成立</span>
+<div class="why">新聞稿與指引都寫沒有新義務，使用 AI 不<span class="nb">表示違法。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></span></div>
+</div>
+<div class="r">
+<div class="issue">有沒有四條敏感紅線？<small>鉅<span class="nb">亨標題</span></small></div>
+<span class="chip bad">沒有這四字</span>
+<div class="why">官方寫的是四類重大勞動權益<span class="nb">影響情形。<sup><a href="#fn2">2</a></sup></span></div>
+</div>
+<div class="r">
+<div class="issue">最終決定必須由人做？<small>三<span class="nb">種用字</span></small></div>
+<span class="chip mid">宜與需並列</span>
+<div class="why">新聞稿是宜，解僱名單是需，都沒<span class="nb">有新罰鍰。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></span></div>
+</div>
+<div class="r">
+<div class="issue">只改工具就能資遣？<small>指引對第 4 款</small></div>
+<span class="chip mid">實務上不符</span>
+<div class="why">指引這樣寫，但沒有判決件數。第 11 條本身<span class="nb">沒有罰鍰。<sup><a href="#fn2">2</a><a href="#fn5">5</a></sup></span></div>
+</div>
+<div class="r">
+<div class="issue">歐盟今天禁止 AI 解僱？<small>執委<span class="nb">會提案</span></small></div>
+<span class="chip mid">提案未過</span>
+<div class="why">演算法不得決定解僱是提案句，不是已施<span class="nb">行的法律。<sup><a href="#fn11">11</a></sup></span></div>
+</div>
+</div></div></figure><div class="cl w"><div class="cc"><div class="top"><span class="lv lvA">A</span></div><p class="who">勞動部<wbr><span class="nb">新聞稿</span></p><p class="say">依據現有勞動法令，不限制企業用 AI，未增加新的法定義務。AI 是輔助決策及管理的工具。涉及錄取、考核、陞遷或解僱，最終仍「宜」由人員判斷與審核，雇主負<span class="nb">決策責任。<sup><a href="#fn1">1</a></sup></span></p><details class="oq"><summary><span><b>原文</b>勞動部 2026-⁠12-⁠15 新聞稿</span></summary><q>無論AI技術如何發展，AI仍應定位為輔助決策及管理的工具，以人為決策與監督（Human-in-the-Loop）為原則，涉及錄取、考核、陞遷或解僱等重要勞動權益事項，最終仍宜由人員進行判斷與審核，並由雇主負決策責任。</q></details><p class="chk"><b>核對</b>這句是「宜」，不是罰則。同稿沒有「敏感紅線」，也沒有記者<span class="nb">會鐘點。</span></p></div><div class="cc"><div class="top"><span class="lv lvA">A</span></div><p class="who">指引<wbr><span class="nb">正文</span></p><p class="say">並非額外增加新的管制義務，使用 AI 不表示就違反勞動法令。解僱名單「仍需」由人員做最終決定。不能適應時，不得直接用第 11 條第 5 款任意終止，避免觸法。只改工具而業務本質沒變，實務上不符第 4 款，避免發生<span class="nb">違法解僱。<sup><a href="#fn2">2</a></sup></span></p><p class="chk"><b>核對</b>「需」只出現在解僱名單這段，沒有因此寫出新的罰鍰。第 11 條條文本身沒有「最<span class="nb">後手段」。</span></p></div><div class="cc"><div class="top"><span class="lv lvA">A</span><span>數位發展部政務次長，數發部新聞稿引述</span></div><p class="who">侯<wbr><span class="nb">宜秀</span></p><p class="say">勞動部是框架 8 個優先部會之一，也是第一個協作部會。數發部自 114 年起與勞動部協作，至今 9 場會議。框架採「分類」而非分級，因為同一項 AI 用在不同場景，<span class="nb">風險不同。<sup><a href="#fn3">3</a></sup></span></p><details class="oq"><summary><span><b>原文</b>數發<wbr>部 2026-⁠12-⁠15 新聞稿</span></summary><q>侯次長指出，框架採「分類」而非分級，是因為同一項AI應用服務，如果用在不同場景就會有不同的風險、涉及不同的利害關係人，所以由最了解產業現場與利害關係人的部會主責、邀集產業討論，數發部提供協助，這正是「協作治理」的精神 。</q></details><p class="chk"><b>核對</b>「分類而非分級」只出現在這份新聞稿。框架 PDF 裡沒有這句，不要寫進<span class="nb">框架本文。<sup><a href="#fn9">9</a></sup></span></p></div><div class="cc"><div class="top"><span class="lv lvA">A</span><span>勞動部部長，只出現在數發部稿的一句</span></div><p class="who">洪<wbr><span class="nb">申翰</span></p><p class="say">數發部稿寫：勞動部在洪申翰部長支持與同仁投入下，逐一檢視勞動領域的 AI 應用。同稿的目標是明年 6 月底前完成首輪法規<span class="nb">調適盤點。<sup><a href="#fn3">3</a></sup></span></p><p class="chk"><b>核對</b>這句是支持這項工作。稿沒有引他對考績或解僱<span class="nb">的規則。</span></p></div><div class="cc"><div class="top"><span class="lv lvC">C</span><span>媒體稱勞動部次長。官方新聞稿沒有這段口述</span></div><p class="who">李<wbr><span class="nb">健鴻</span></p><p class="say">中央社轉述：只要業務內容沒實質明顯變化，就不能單以導入使用 AI 作為解僱事由。同稿又說，訂指引不是要新增管制規範。鉅亨也寫他主持記者會，並轉述不是額外<span class="nb">管制義務。<sup><a href="#fn16">16</a><a href="#fn17">17</a></sup></span></p><p class="chk"><b>核對</b>「就不能單以導入使用 AI 作為解雇事由」不在勞動部新聞稿。兩家媒體都寫到「不是新增管制」，仍是記者會口述，沒有官方逐字稿。中央社另寫 2027 年將投入更多資源幫勞工學習，只有這一家；官方新聞稿沒有這句，也沒有<span class="nb">預算金額。<sup><a href="#fn17">17</a><a href="#fn1">1</a></sup></span></p></div><div class="cc"><div class="top"><span class="lv lvC">C</span><span>只見鉅亨。鉅亨稱綜合規劃司司長</span></div><p class="who"><span class="nb">丁玉珍</span></p><p class="say">鉅亨轉述的五項原則名稱，與指引一致：透明化、隱私及個人資料保護、人為決策與監督、勞資溝通與對話、就業權益維護與再就業。同段還寫，導入前或導入後「皆應」向勞工揭露 AI 運作目的與角色，並建立反映與人工<span class="nb">覆核機制。<sup><a href="#fn16">16</a><a href="#fn2">2</a></sup></span></p><p class="chk"><b>核對</b>五個名稱對得上指引。口述的「皆應揭露」比新聞稿的「宜」強，沒有對到指引的哪一個「應」，不要單獨當成<span class="nb">新義務。</span></p></div><div class="cc"><div class="top"><span class="lv lvA">A</span><span>2026-⁠12-⁠15 提案，不是法律</span></div><p class="who">歐盟<wbr><span class="nb">執委會</span></p><p class="say">演算法不得決定是否解僱或施以重大紀律措施。勞工可要求說明並請求人工覆核。不得用演算法管理工具處理腦部資料或推論敏感個資。約 4,800 萬名勞工被估計處於密集演算法管理之下。提案不新增雇主申報義務。議會與理事會<span class="nb">還沒通過。<sup><a href="#fn11">11</a><a href="#fn10">10</a></sup></span></p><p class="chk"><b>核對</b>進度停在提案。歐洲議會與理事會通過之前，這句沒有<span class="nb">法律效力。<sup><a href="#fn11">11</a></sup></span></p></div><div class="cc"><div class="top"><span class="lv lvA">A</span></div><p class="who">紐約市<wbr>消費者<wbr>與勞工<wbr><span class="nb">保護局</span></p><p class="say">2021 年地方法第 144 號：使用自動就業決策工具前，須在一年內做過偏誤稽核、公開稽核資訊，並給員工或求職者規定通知。市府寫執法自 <span class="nb">2023-⁠07-⁠05 開始。<sup><a href="#fn15">15</a></sup></span></p><details class="oq"><summary><span><b>原文</b>紐約市<wbr>自動<wbr>就業<wbr>決策<wbr>工具頁，<wbr>執法日</span></summary><q>Note: DCWP will begin enforcement of this law and rule on July 5, 2023.</q></details><p class="chk"><b>核對</b>這頁沒有罰鍰金額，也沒有「用 AI 解僱即違法」。美國其他州的官網全文這次沒有取得，本<span class="nb">文不補。</span></p></div><div class="cc"><div class="top"><span class="lv lvC">C</span><span>鉅亨寫他出席</span></div><p class="who">段<wbr><span class="nb">維中</span></p><p class="say">鉅亨寫台灣機械業工會聯合會理事長段維中出席發布會。這次引用的文本沒有他對指引內<span class="nb">容的主張。<sup><a href="#fn16">16</a></sup></span></p><p class="chk"><b>核對</b>只記出席。文本裡沒有他贊成或反對的主張。官方新聞稿的發布單位是勞動部。鉅亨名單另有一家雲端服務業者，沒有寫成共同<span class="nb">發布單位。<sup><a href="#fn1">1</a><a href="#fn16">16</a></sup></span></p></div></div></div></section><section id="s5" class="tB"><div class="g"><h2 class="sec"><span class="k"><i>5</i>對台灣的影響</span><span class="c"><span class="ph">雇主<wbr>現在<wbr>要對的<wbr>是<wbr>三部<wbr>舊法，</span><span class="ph">不是<wbr>這份<wbr>指引的<wbr>新<wbr>罰則</span></span></h2><p class="take">從 2026-⁠12-⁠15 起，勞動部給的是一份對現行法的說明。會被罰或被認定終止不生效力的，仍是就業服務法的歧視與隱私資料、勞動基準法的預告與資遣費、大量解僱的通知，以及沒有第 11 條事由的終止。本次引用的版本是：勞基法法規頁修正日期民國 113 年 7 月 31 日、就業服務法民國 114 年 1 月 20 日、大量解僱勞工保護法民國 104 年 7 月 <span class="nb">1 日。<sup><a href="#fn1">1</a><a href="#fn5">5</a><a href="#fn6">6</a><a href="#fn7">7</a></sup></span></p><h3 class="subh">第 11 條第 4 款、<wbr>第 5 款<wbr>各卡<wbr>在哪</h3><p>第 11 條規定，非有五款情事之一，雇主不得預告勞工終止勞動契約。條文沒有「人工智慧」。五款是：歇業或轉讓；虧損或業務緊縮；不可抗力暫停工作在一個月以上；業務性質變更，有減少勞工之必要，又無適當工作可供安置；勞工對於所擔任之工作確<span class="nb">不能勝任。<sup><a href="#fn5">5</a></sup></span></p><p>第 4 款卡的是「業務性質變更」，再加上有減少勞工的必要、又無適當工作可安置。指引的適用說明是：只改方法或工具、業務內容本質沒變，實務上不符合這一款。第 5 款卡的是「確不能勝任」。指引對這一款用「應」「不得」：要先安置，不得直接拿這一款<span class="nb">任意終止。<sup><a href="#fn2">2</a><a href="#fn5">5</a></sup></span></p><p>第 11 條不在第 79 條的罰鍰清單裡。沒有單獨的行政罰鍰，不等於沒有法定事由的終止就合法。大量解僱法第 13 條第 2 項寫：違反第 1 項或勞動基準法第 11 條者，勞動契約之終止不生效力。指引自己的用語是「避免發生違法解僱」「避<span class="nb">免觸法」。<sup><a href="#fn2">2</a><a href="#fn5">5</a><a href="#fn7">7</a></sup></span></p><div class="tbl-wrap w">
+<table class="ctbl cw"><colgroup><col style="width:25.0%"/><col style="width:34.4%"/><col style="width:40.6%"/></colgroup>
+<thead>
+<tr>
+<th>條文</th>
+<th>效果寫在哪</th>
+<th>範圍</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div>大量解僱法第 13 條第 2 項</div></td>
+<td data-l="效果​寫​在哪"><div>終止不<span class="nb">生效力</span></div></td>
+<td data-l="範圍"><div>違反第 1 項，或違反勞基法第 11 條</div></td>
+</tr>
+<tr>
+<td><div>大量解僱法第 13 條第 3 項</div></td>
+<td data-l="效果​寫​在哪"><div>限期回復職務；逾期不回復，主管機關協<span class="nb">助訴訟</span></div></td>
+<td data-l="範圍"><div>只寫主管機關發現違反第 1 項。第 1 項是歧視或擔任工會職務<span class="nb">等理由</span></div></td>
+</tr>
+</tbody>
+</table>
+</div><p>指引印行第 25 頁把「不生效力」和「主管機關並應協助被解僱勞工進行訴訟」接在違反勞基法第 11 條後面，比第 13 條的分項寬。本文分項寫，不<span class="nb">合成一句。<sup><a href="#fn2">2</a><a href="#fn7">7</a></sup></span></p><div class="oqs"><details class="oq"><summary><span><b>原文</b>指引<wbr>印行<wbr>第 25 頁，<wbr>大量<wbr>解僱<wbr>與第 13 條</span></summary><q>若大量解僱涉及違反《勞動基準法》第11⁠條規定者，依《大量解僱勞工保護法》第13⁠條規定，其勞動契約之終止不生效力，主管機關並應協助被解僱勞工進行訴訟(詳見頁26法規彙整表)。</q></details></div><h3 class="subh"><span class="ph">六十日：</span><span class="ph">法條的<wbr>起算<wbr>點<wbr>優先</span></h3><p>三個地方都在講六十日，起算點不一樣。<span class="nb">法條優先。<sup><a href="#fn2">2</a><a href="#fn7">7</a></sup></span></p><div class="tbl-wrap w">
+<table class="ctbl cw"><colgroup><col style="width:25.0%"/><col style="width:34.5%"/><col style="width:40.5%"/></colgroup>
+<thead>
+<tr>
+<th>出處</th>
+<th>六十日怎麼寫</th>
+<th>本文怎麼處理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><div>大量解僱法第 4 條第 1 項</div></td>
+<td data-l="六十日​怎麼寫"><div>符合第二條規定情形之日起六<span class="nb">十日前</span></div></td>
+<td data-l="本文​怎麼​處理"><div>以這句為準。天災、事變或突發事件不受六十<span class="nb">日限制</span></div></td>
+</tr>
+<tr>
+<td><div>指引法規彙整表（印行第 36 頁）</div></td>
+<td data-l="六十日​怎麼寫"><div>應於實施日60⁠<span class="nb">日前</span></div></td>
+<td data-l="本文​怎麼​處理"><div>和法條的起算點不同，不拿來取<span class="nb">代法條</span></div></td>
+</tr>
+<tr>
+<td><div>指引附錄設例（印行第 47 頁）</div></td>
+<td data-l="六十日​怎麼寫"><div>需於60⁠日前提出解僱<span class="nb">計畫書</span></div></td>
+<td data-l="本文​怎麼​處理"><div>沒有寫起算點。設例不<span class="nb">是法條</span></div></td>
+</tr>
+</tbody>
+</table>
+</div><div class="oqs"><details class="oq"><summary><span><b>原文</b>大量<wbr>解僱<wbr>勞工<wbr>保護法<wbr>第 4 條第 1 項</span></summary><q>事業單位大量解僱勞工時，應於符合第二條規定情形之日起六十日前，將解僱計畫書通知主管機關及相關單位或人員，並公告揭示。但因天災、事變或突發事件，不受六十日之限制。</q></details></div><p>未於期限前通知並公告，第 17 條是新臺幣 10 萬元以上 50 萬元以下，屆期未做按日連續處罰。金額見上一節橫條，這<span class="nb">裡不重算。<sup><a href="#fn7">7</a></sup></span></p><h3 class="subh"><span class="ph">預告<wbr>與資<wbr>遣費：</span><span class="ph">日數<wbr>沒改，</span><span class="ph">計算<wbr>方式<wbr>仍<wbr>是<wbr>舊<wbr>條文</span></h3><p>繼續工作三個月以上未滿一年，十日前預告；一年以上未滿三年，二十日前；三年以上，三十日前。未依期間預告而終止，應給付預告期間的工資。違反第 16 條的罰鍰是 2 萬元以上 <span class="nb">30 萬元以下。<sup><a href="#fn5">5</a></sup></span></p><p>資遣費：同一雇主的事業單位繼續工作，每滿一年發給相當於一個月平均工資；剩餘月數或未滿一年按比例，未滿一個月以一個月計。終止後三十日內發給。未依第 17 條標準或期限給付，第 78 條是 30 萬元以上 150 萬元以下，限期給付，屆期按次處罰。這筆和就業歧視的 30 萬到 150 萬不<span class="nb">是同一條。<sup><a href="#fn5">5</a><a href="#fn6">6</a></sup></span></p><h3 class="subh">就業<wbr>歧視<wbr>與隱私<wbr>資料<wbr>是<wbr>兩條罰</h3><p>就業服務法第 5 條第 1 項：雇主不得以種族、階級、語言、思想、宗教、黨派、籍貫、出生地、性別、性傾向、年齡、婚姻、容貌、五官、身心障礙、星座、血型或以往工會會員身分為由，歧視求職人或員工。違反這一項，第 65 條是 30 萬元以上 150 萬元以下。這是現行法的罰，不是指引<span class="nb">新設的罰。<sup><a href="#fn6">6</a></sup></span></p><p>要求提供非屬就業所需的隱私資料，罰則在第 67 條：6 萬元以上 30 萬元以下。和歧視的 30 萬至 150 萬不<span class="nb">是同一條。<sup><a href="#fn6">6</a></sup></span></p><p>指引還點名性別平等工作法與中高齡者及高齡者就業促進法的條號。這兩部法律的罰鍰全文這次沒有取得。職業安全衛生法的罰鍰金額，本<span class="nb">文也不寫。<sup><a href="#fn2">2</a></sup></span></p><h3 class="subh">這份<wbr>指引<wbr>在基本法裡的<wbr>位置</h3><p>第 15 條要政府積極運用人工智慧確保勞動者的勞動權益。這是對政府的要求，不是對雇<span class="nb">主的罰則。<sup><a href="#fn4">4</a></sup></span></p><p>第 16 條有兩層：數發部訂風險分類框架，並協助各目的事業主管機關訂管理規範；各目的事業主管機關視需要，循框架訂以風險為基礎的管理規範，並協助相關產業自己訂產業指引及行為規範。有第 5 條第 1 項情形的，應依法令限制或禁止。第 18 條則是：施行後二年內，不合本法或無法規可適用的，要完成法規制定、修正、廢止與行政措施改進。二年沒有寫成某一<span class="nb">個日曆日。<sup><a href="#fn4">4</a></sup></span></p><p>勞動部這次發布的文件名稱是指引。勞動部與數發部都寫沒有增加新的法定義務。數發部稿把它寫成跨部會協作的成果。它不是第 18 條二年檢討已經做完的終點。在出現新的勞動罰則條文之前，「指引沒有新義務」這個判<span class="nb">斷還成立。<sup><a href="#fn1">1</a><a href="#fn3">3</a><a href="#fn4">4</a></sup></span></p><p>框架對高風險的認定標準是：可能對國家安全、人民基本權利、生命、財產、社會秩序或生態環境造成嚴重危害時，目的事業主管機關應認定為基本法第 17 條第 1 項的高風險。附錄表格有一格例示「職場招募、入學審核之系統性差別待遇」。那是儲存格裡的例子，不是一份已經公布、把考績或解僱自動列為高風險的清單。框架本身也沒有禁止用 AI 打考<span class="nb">績或解僱。<sup><a href="#fn9">9</a></sup></span></p><p>本文不點名個別公司，也不寫股價。文件沒有把哪一家事業單位列為適用對象；從發布日起，雇主要看的是上面這些舊法有沒有被具體事<span class="nb">實碰上去。<sup><a href="#fn1">1</a></sup></span></p></div></section><section id="s6" class=""><div class="g"><h2 class="sec"><span class="k"><i>6</i>接下來看什麼</span><span class="c"><span class="ph">看到新的<wbr>罰則<wbr>條文，</span><span class="ph">「沒有新義務」<wbr>就要改</span></span></h2><p class="take">還沒發生、而且會改寫這篇判斷的，是三個有日期的節點，加上優質工作法案的通過日。通過日目前沒有。本文不預測議會或理事會會<span class="nb">不會通過。<sup><a href="#fn3">3</a><a href="#fn4">4</a><a href="#fn11">11</a><a href="#fn13">13</a></sup></span></p><div class="nx w">
+<div class="nr">
+<div class="d">2027-⁠06-⁠30</div>
+<div class="t">數發部 2026-⁠12-⁠15 稿寫「明年 6 月底前」完成首輪法規調適盤點。西元日期是推算，不是法<span class="nb">定期限。<span class="rj">研究者推算</span></span> 若勞動領域從這份指引改成帶罰則的管理規範，「未增加法定義務」就要改。只重申指引、沒有新罰則，<span class="nb">判斷維持。<sup><a href="#fn3">3</a></sup></span></div>
+</div>
+<div class="nr">
+<div class="d">2027-⁠12-⁠02</div>
+<div class="t">執委會網頁寫的就業等高風險規則適用日。例子仍是招募篩選，不是解僱禁令。官方公報全文這次沒有取得。若官方改期，或公報條文與網頁不同，日期與範圍要改。本文不引<span class="nb">附件項次。<sup><a href="#fn13">13</a><a href="#fn14">14</a></sup></span></div>
+</div>
+<div class="nr">
+<div class="d u">通過日未定</div>
+<div class="t">優質工作法案。看到歐洲議會或理事會通過的文本，才能把「演算法不得決定是否解僱」從提案改成法律。通過之後，會員國期限是通過日起兩年。通過日目前沒有。不預測<span class="nb">會不會過。<sup><a href="#fn11">11</a></sup></span></div>
+</div>
+<div class="nr">
+<div class="d">2028-⁠01-⁠14</div>
+<div class="t">基本法第 18 條「施行後二年」。算式是公布日 2026-⁠01-⁠14 加二年，條文沒有寫成<span class="nb">這一天。<span class="rj">研究者推算</span></span> 若主管機關提早公布勞動法規的制定或修正，不必等到這一天<span class="nb">就改判斷。<sup><a href="#fn4">4</a><a href="#fn1">1</a></sup></span></div>
+</div>
+</div><div class="miss w">
+<h3>這篇<wbr/>沒涵蓋的</h3>
+<ul>
+<li>性別平等工作法、中高齡者及高齡者就業促進法的罰鍰全文。指引只點名條號。</li>
+<li>職業安全衛生法的罰鍰金額。</li>
+<li>歐盟公報條號與附件項次。官方公報全文這次沒有取得。</li>
+<li>平台工作指令已完成轉換的會員國數。</li>
+<li>法院認定「只改工具不符第 11 條第 4 款」的判決件數與字號。</li>
+<li>新浪那則的正文。頁面停在標題與「12.15 11:08」。</li>
+<li>美國其他州的官網全文。本文只寫紐約市已取得的那一頁。</li>
+<li>紐約市這頁的罰鍰金額。頁面上沒有。</li>
+<li>記者會的官方逐字稿。李健鴻與丁玉珍目前只有媒體轉述。</li>
+</ul>
+</div><div class="related w">
+<h3>相關議題<small>這篇沒展開、值得再追的問題；之後做成解析會在這裡<span class="nb">加連結</span></small></h3>
+<ol>
+<li><span class="rq">用<wbr/>AI<wbr/>打<wbr/>考績<wbr/>若<wbr/>涉<wbr/>性別<wbr/>或<wbr/>年齡，<wbr/>另外<wbr/>兩部<wbr/>法律的<wbr/>罰鍰<wbr/>各是<wbr/>多少？</span><span class="rw">這篇只核到就業服務法30⁠萬到150⁠萬，考績差別待遇主要寫在另外兩部法律。</span></li>
+<li><span class="rq">法院<wbr/>認定<wbr/>只改用<wbr/>AI<wbr/>不符<wbr/>勞基法<wbr/>第11⁠條第4⁠款，<wbr/>有<wbr/>多少<wbr/>確定<wbr/>判決？</span><span class="rw">指引寫實務上不符合，但沒附判決數，件數會改變這句話的強度。</span></li>
+<li><span class="rq">平台<wbr/>工作<wbr/>指令<wbr/>轉換<wbr/>期限<wbr/>過後，<wbr/>會員國<wbr/>已通知<wbr/>完成的<wbr/>有<wbr/>幾國？</span><span class="rw">人工覆核目前寫給平台工作者，實際覆蓋範圍取決於各國是否已轉換。</span></li>
+<li><span class="rq">大量<wbr/>解僱<wbr/>法<wbr/>第13⁠條協助<wbr/>訴訟，<wbr/>判決<wbr/>用<wbr/>在歧視<wbr/>解僱<wbr/>還是<wbr/>違法<wbr/>資遣？</span><span class="rw">指引把不生效力與協助訴訟寫在一起，法條第3⁠項只對歧視性理由。</span></li>
+</ol>
+</div></div></section></main><section id="sources" class="src"><div class="g"><h2 class="sec"><span class="k"><i></i></span><span class="c">來源<wbr>與核對</span></h2><p class="trial"><b>這篇怎麼寫的：</b>重要說法都回到勞動部、數發部、三部勞動法律、人工智慧基本法，以及歐盟執委會與紐約市的網頁。媒體只用來對標題和記者會轉述，不把標題當成法條。自己換算的日期與圖上比例，標成研究者推算。這篇不談個股<span class="nb">與股價。</span></p><div class="w"><svg class="dots" viewBox="0 0 884 30" role="img" aria-label="註腳 18 則：官方原文 15 則、單方說法 0 則、單一媒體 3 則" xmlns="http://www.w3.org/2000/svg"><circle class="sd sdA" cx="15" cy="15" r="12.5" data-t="第 1 則|官方原文" /><text class="sdt sdtA" x="15" y="19.6" text-anchor="middle" >1</text><circle class="sd sdA" cx="49" cy="15" r="12.5" data-t="第 2 則|官方原文" /><text class="sdt sdtA" x="49" y="19.6" text-anchor="middle" >2</text><circle class="sd sdA" cx="83" cy="15" r="12.5" data-t="第 3 則|官方原文" /><text class="sdt sdtA" x="83" y="19.6" text-anchor="middle" >3</text><circle class="sd sdA" cx="117" cy="15" r="12.5" data-t="第 4 則|官方原文" /><text class="sdt sdtA" x="117" y="19.6" text-anchor="middle" >4</text><circle class="sd sdA" cx="151" cy="15" r="12.5" data-t="第 5 則|官方原文" /><text class="sdt sdtA" x="151" y="19.6" text-anchor="middle" >5</text><circle class="sd sdA" cx="185" cy="15" r="12.5" data-t="第 6 則|官方原文" /><text class="sdt sdtA" x="185" y="19.6" text-anchor="middle" >6</text><circle class="sd sdA" cx="219" cy="15" r="12.5" data-t="第 7 則|官方原文" /><text class="sdt sdtA" x="219" y="19.6" text-anchor="middle" >7</text><circle class="sd sdA" cx="253" cy="15" r="12.5" data-t="第 8 則|官方原文" /><text class="sdt sdtA" x="253" y="19.6" text-anchor="middle" >8</text><circle class="sd sdA" cx="287" cy="15" r="12.5" data-t="第 9 則|官方原文" /><text class="sdt sdtA" x="287" y="19.6" text-anchor="middle" >9</text><circle class="sd sdA" cx="321" cy="15" r="12.5" data-t="第 10 則|官方原文" /><text class="sdt sdtA" x="321" y="19.6" text-anchor="middle" >10</text><circle class="sd sdA" cx="355" cy="15" r="12.5" data-t="第 11 則|官方原文" /><text class="sdt sdtA" x="355" y="19.6" text-anchor="middle" >11</text><circle class="sd sdA" cx="389" cy="15" r="12.5" data-t="第 12 則|官方原文" /><text class="sdt sdtA" x="389" y="19.6" text-anchor="middle" >12</text><circle class="sd sdA" cx="423" cy="15" r="12.5" data-t="第 13 則|官方原文" /><text class="sdt sdtA" x="423" y="19.6" text-anchor="middle" >13</text><circle class="sd sdA" cx="457" cy="15" r="12.5" data-t="第 14 則|官方原文" /><text class="sdt sdtA" x="457" y="19.6" text-anchor="middle" >14</text><circle class="sd sdA" cx="491" cy="15" r="12.5" data-t="第 15 則|官方原文" /><text class="sdt sdtA" x="491" y="19.6" text-anchor="middle" >15</text><circle class="sd sdC" cx="525" cy="15" r="12.5" data-t="第 16 則|單一媒體" /><text class="sdt sdtC" x="525" y="19.6" text-anchor="middle" >16</text><circle class="sd sdC" cx="559" cy="15" r="12.5" data-t="第 17 則|單一媒體" /><text class="sdt sdtC" x="559" y="19.6" text-anchor="middle" >17</text><circle class="sd sdC" cx="593" cy="15" r="12.5" data-t="第 18 則|單一媒體" /><text class="sdt sdtC" x="593" y="19.6" text-anchor="middle" >18</text></svg><ul class="lg srck"><li><i class="kA"></i>官方原文 15 則</li><li><i class="kC"></i>單一媒體 3 則</li></ul><p class="note srcn">圓點裡的數字就是註<span class="nb">腳編號。</span></p></div><p class="note">寬度＝該等級則數÷18×100%。15÷18＝83.3%，3÷18＝16.7%。不到 18% 的那一段只<span class="nb">標數字。<span class="rj">研究者推算</span></span> 這篇沒有 B，也沒有單獨列「單<span class="nb">方說法」。</span></p><div class="stats">
+<div class="stat"><b>18</b><span>註腳<wbr/>則數</span></div>
+<div class="stat"><b>15</b><span>官方<wbr/>原文</span></div>
+<div class="stat"><b>3</b><span>單一<wbr/>媒體</span></div>
+<div class="stat"><b>68 頁</b><span>指引 PDF 頁數</span></div>
+</div><div class="fn full2"><ol>
+<li id="fn1"><span class="lv lvA">A</span>勞動部，新聞稿「勞動部發布『雇主運用人工智慧之勞動權益保障指引』」，2026-⁠12-⁠15，<a href="https://www.mol.gov.tw/1607/1632/1633/102661/?cprint=pt">https://www.mol.gov.tw/1607/1632/1633/102661/?cprint=pt</a>。</li>
+<li id="fn2"><span class="lv lvA">A</span>勞動部，「雇主運用人工智慧之勞動權益保障指引」全文，封面日期 115 年 12 月 15 日，PDF 68 頁，<a href="https://www.mol.gov.tw/media/gx5bzm5c/%E9%99%84%E4%BB%B6_%E9%9B%87%E4%B8%BB%E9%81%8B%E7%94%A8%E4%BA%BA%E5%B7%A5%E6%99%BA%E6%85%A7%E4%B9%8B%E5%8B%9E%E5%8B%95%E6%AC%8A%E7%9B%8A%E4%BF%9D%E9%9A%9C%E6%8C%87%E5%BC%95.pdf?mediaDL=true">https://www.mol.gov.tw/media/gx5bzm5c/附件_雇主運用人工智慧之勞動權益保障指引.pdf?mediaDL=true</a>。</li>
+<li id="fn3"><span class="lv lvA">A</span>數位發展部，新聞稿「數發部攜手勞動部落實AI風險分類框架」，2026-⁠12-⁠15，<a href="https://moda.gov.tw/press/press-releases/21822.html">https://moda.gov.tw/press/press-releases/21822.html</a>。</li>
+<li id="fn4"><span class="lv lvA">A</span>全國法規資料庫，人工智慧基本法，公布日期民國 115 年 1 月 14 日，<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?media=print&amp;pcode=H0160093">https://law.moj.gov.tw/LawClass/LawAll.aspx?media=print&amp;pcode=H0160093</a>。</li>
+<li id="fn5"><span class="lv lvA">A</span>全國法規資料庫，勞動基準法，法規頁修正日期民國 113 年 7 月 31 日，<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?media=print&amp;pcode=N0030001">https://law.moj.gov.tw/LawClass/LawAll.aspx?media=print&amp;pcode=N0030001</a>。</li>
+<li id="fn6"><span class="lv lvA">A</span>全國法規資料庫，就業服務法，法規頁修正日期民國 114 年 1 月 20 日，<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?media=print&amp;pcode=N0090001">https://law.moj.gov.tw/LawClass/LawAll.aspx?media=print&amp;pcode=N0090001</a>。</li>
+<li id="fn7"><span class="lv lvA">A</span>全國法規資料庫，大量解僱勞工保護法，法規頁修正日期民國 104 年 7 月 1 日，<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?media=print&amp;pcode=N0020012">https://law.moj.gov.tw/LawClass/LawAll.aspx?media=print&amp;pcode=N0020012</a>。</li>
+<li id="fn8"><span class="lv lvA">A</span>數位發展部，公告「訂定人工智慧風險分類框架，並自即日生效」，發文日期中華民國 115 年 7 月 7 日，數位策略字第 1150015933 號，<a href="https://moda.gov.tw/press/bulletin/20086">https://moda.gov.tw/press/bulletin/20086</a>。</li>
+<li id="fn9"><span class="lv lvA">A</span>數位發展部，「人工智慧風險分類框架」PDF，<a href="https://www-api.moda.gov.tw/File/Get/moda/zh-tw/UieEfux5Yv0iJuR">https://www-api.moda.gov.tw/File/Get/moda/zh-tw/UieEfux5Yv0iJuR</a>。</li>
+<li id="fn10"><span class="lv lvA">A</span>歐盟執委會就業總署，「未來工作」說明頁，<a href="https://employment-social-affairs.ec.europa.eu/policies-and-activities/rights-work/future-work-europe-ai-platform-work-and-right-disconnect_en">https://employment-social-affairs.ec.europa.eu/policies-and-activities/rights-work/future-work-europe-ai-platform-work-and-right-disconnect_en</a>。</li>
+<li id="fn11"><span class="lv lvA">A</span>歐盟執委會就業總署，優質工作法案提案新聞，2026-⁠12-⁠15，<a href="https://employment-social-affairs.ec.europa.eu/news/commission-proposes-quality-jobs-act-strengthen-workers-rights-and-give-businesses-clearer-rules-2026-12-15_en">https://employment-social-affairs.ec.europa.eu/news/commission-proposes-quality-jobs-act-strengthen-workers-rights-and-give-businesses-clearer-rules-2026-⁠12-⁠15_en</a>。</li>
+<li id="fn12"><span class="lv lvA">A</span>歐盟執委會就業總署，平台工作指令轉換期限新聞，2026-⁠12-⁠02，<a href="https://employment-social-affairs.ec.europa.eu/news/commission-calls-eu-platform-work-rules-become-reality-across-eu-countries-2026-12-02_en">https://employment-social-affairs.ec.europa.eu/news/commission-calls-eu-platform-work-rules-become-reality-across-eu-countries-2026-⁠12-⁠02_en</a>。</li>
+<li id="fn13"><span class="lv lvA">A</span>歐盟執委會，AI 法架構頁，<a href="https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai">https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai</a>。就業等高風險適用日以這頁的 2027-⁠12-⁠02 為準；官方公報全文這次沒有取得。</li>
+<li id="fn14"><span class="lv lvA">A</span>歐盟執委會，AI 法問答頁，<a href="https://digital-strategy.ec.europa.eu/en/faqs/navigating-ai-act">https://digital-strategy.ec.europa.eu/en/faqs/navigating-ai-act</a>。</li>
+<li id="fn15"><span class="lv lvA">A</span>紐約市消費者與勞工保護局，自動就業決策工具頁，<a href="https://www.nyc.gov/site/dca/about/automated-employment-decision-tools.page">https://www.nyc.gov/site/dca/about/automated-employment-decision-tools.page</a>。</li>
+<li id="fn16"><span class="lv lvC">C</span>鉅亨，2026-⁠12-⁠15 17:55，<a href="https://news.cnyes.com/news/id/6694423">https://news.cnyes.com/news/id/6694423</a>。只用來對標題與記者會轉述。</li>
+<li id="fn17"><span class="lv lvC">C</span>中央社，2026-⁠12-⁠15 17:34（19:39 更新），<a href="https://www.cna.com.tw/news/ahel/202612150243.aspx">https://www.cna.com.tw/news/ahel/202612150243.aspx</a>。同頁其他標題不用。</li>
+<li id="fn18"><span class="lv lvC">C</span>新浪財經，頁面標 12.15 11:08、未標時區，正文沒有載入，<a href="https://finance.sina.cn/7x24/2026-12-15/detail-inkeermr4417377.d.html">https://finance.sina.cn/7x24/2026-⁠12-⁠15/detail-inkeermr4417377.d.html</a>。</li>
+</ol></div><p class="foot">罰鍰區間、預告日數與大量解僱門檻都來自上列法律全文，圖上的百分比是上限或日數的比例。2027-⁠06-⁠30 與 2028-⁠01-⁠14 不是法條寫定的日曆日。這頁是資訊整理，不是投<span class="nb">資建議。</span></p></div></section>
+<div id="tip" role="status"></div>
+<script>(function(){
+  var tip=document.getElementById('tip');
+  function show(parts,x,y,cls){
+    tip.className=cls||'';tip.textContent='';
+    parts.forEach(function(p,i){var e=document.createElement(i?'span':'b');e.textContent=p;e.style.display='block';tip.appendChild(e);});
+    tip.classList.add('on');
+    var w=tip.offsetWidth,h=tip.offsetHeight,X=x+16,Y=y+18;
+    if(X+w>innerWidth-10)X=Math.max(10,x-w-14);
+    if(Y+h>innerHeight-10)Y=y-h-14;
+    tip.style.left=X+'px';tip.style.top=Y+'px';
+  }
+  function hide(){tip.classList.remove('on');}
+  function look(ev){
+    var t=ev.target.closest&&ev.target.closest('[data-t]');
+    if(t){show(t.getAttribute('data-t').split('|'),ev.clientX,ev.clientY);return;}
+    var a=ev.target.closest&&ev.target.closest('sup a');
+    if(a){var li=document.querySelector(a.getAttribute('href'));
+      if(li){show(['來源 '+a.textContent,li.textContent.replace(/\s+/g,' ').trim().replace(/^(A|B|C|單方)/,'').slice(0,150)],ev.clientX,ev.clientY,'src');return;}}
+    hide();
+  }
+  document.addEventListener('pointermove',look,{passive:true});
+  document.addEventListener('pointerdown',look,{passive:true});   /* 手機：點一下也能看 */
+  document.addEventListener('pointerleave',hide);
+  addEventListener('scroll',hide,{passive:true});
+  var cur=document.querySelector('.site nav a[aria-current]'),nv=document.querySelector('.site nav');
+  if(cur&&nv&&nv.scrollWidth>nv.clientWidth)nv.scrollLeft=cur.offsetLeft-nv.offsetLeft-nv.clientWidth+cur.offsetWidth+20;
+  if(nv){var sc=function(){nv.classList.toggle('sc',nv.scrollLeft>4);};nv.addEventListener('scroll',sc,{passive:true});sc();}
+  var links=[].slice.call(document.querySelectorAll('.toc a'));
+  if(links.length&&'IntersectionObserver' in window){
+    var seen={};
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){seen[e.target.id]=e.isIntersecting;});
+      var cur=null;links.forEach(function(l){var id=l.getAttribute('href').slice(1);if(seen[id]&&!cur)cur=l;});
+      if(cur)links.forEach(function(l){l.classList.toggle('on',l===cur);});
+    },{rootMargin:'-18% 0px -70% 0px'});
+    links.forEach(function(l){var s=document.querySelector(l.getAttribute('href'));if(s)io.observe(s);});
+  }
+})();
+</script>
 </body>
 </html>
