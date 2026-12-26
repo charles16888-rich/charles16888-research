@@ -1,0 +1,842 @@
+<!doctype html>
+<html lang="zh-Hant" data-mode="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="robots" content="noindex, nofollow"><title>雲端租用與機房需求</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@300..900&amp;family=Noto+Sans+TC:wght@300..900&amp;family=Noto+Serif+TC:wght@400..900&amp;display=swap">
+<style>/* 新聞解析・新版樣式。顏色都在最上面的變數；每篇只要換 --hero 到 --gold 這一組，就是另一個主題色 */
+:root{
+  --sans:"Libre Franklin","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --serif:"Noto Serif TC","Songti TC",serif;
+  --paper:#fff;--ink:#17211c;--ink2:#46524b;--ink3:#5f6b64;--rule:#d9e1db;--rule2:#ebf0ec;
+  --hero:#14392b;--hero2:#1b4837;--heroink:#f7f3e2;--heromut:#b3c7ba;--heroline:#2e5c49;
+  --acc:#1b6b48;--gold:#be7e0a;--goldtx:#8a5a00;--bright:#ffdc73;
+  --tintA:#f2f6f1;--tintB:#fbf5db;
+  --t5:#dda62b;--t10:#c0740f;--t15:#8c4409;--in5:#17211c;--in10:#fff;--in15:#fff;
+  --fed:#1e7e54;--fedsoft:#d3e6da;--over:#23694a;--under:#8dbb9f;
+  --dem:#2f62b5;--rep:#c8402f;--ctx:#b9c4bd;--bad:#b3382a;--tip:#17211c;--tipink:#fff;
+  /* 舊文章圖例用到的變數名稱，對應到新顏色 */
+  --b-net:var(--fed);--b-add:var(--under);--b-oth:var(--ctx);--s-mfn:var(--ink3);--s-old:var(--fed);--s-new:var(--gold);
+  --ok:var(--fedsoft);--mid:var(--gold);--tw:var(--gold);--soft:var(--rule2);--ok-bg:var(--fedsoft);--acc-bg:var(--fedsoft);--mid-bg:var(--tintB);--tw-bg:var(--tintB);--bad-bg:color-mix(in srgb,var(--bad) 14%,var(--paper));--bg:var(--paper);--shadow:none;--line:var(--rule);--card:var(--paper);--muted:var(--ink3);
+}
+:root[data-mode="dark"]{
+  --paper:#0e1613;--ink:#edf2ee;--ink2:#b7c3bb;--ink3:#8b9891;--rule:#2b3832;--rule2:#1c2722;
+  --hero:#0b2a1e;--hero2:#113828;--heroink:#f7f3e2;--heromut:#a9beb1;--heroline:#275040;
+  --acc:#83d6ac;--gold:#c9921f;--goldtx:#f2ca62;--bright:#ffdc73;
+  --tintA:#131e19;--tintB:#1d1c11;
+  --t5:#7d6a2a;--t10:#c2962f;--t15:#ffd96b;--in5:#fff;--in10:#17211c;--in15:#17211c;
+  --fed:#2f9e6c;--fedsoft:#1d3b2e;--over:#3c7f5f;--under:#a7ddbe;
+  --dem:#6e9be8;--rep:#e8705e;--ctx:#56635b;--bad:#f0897b;--tip:#f4f7f5;--tipink:#101713;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:40px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.9 var(--sans);text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure,blockquote{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:inherit}
+b{font-weight:700}
+.ph{display:inline-block;text-wrap:balance}
+.h1a,.h1b,h2.sec .c,.ft,h3.subh,.vr .h,.rq,.gc h3,.fc h3,.chain li>b,.cc .who,.issue,.rr .nm,.rr .v small,.sr .nm,.pr .pn,.urow .nm,.rowlab,.ms .lab,.ms .ruler span{word-break:keep-all;overflow-wrap:anywhere}
+.vr .h small,.issue small{word-break:normal}.cc .who .ph{display:inline}.h1a,.issue,.rq,.vr .h,.rr .nm,.sr .nm,.pr .pn,.urow .nm,.rowlab,.ms .lab{text-wrap:balance}
+p,dd,li,.o,.why,.t,td>div{text-wrap:pretty}
+.h1a.long{font-size:clamp(32px,3.75vw,50px);line-height:1.32}
+.h1a.xlong{font-size:clamp(29px,3vw,40px);line-height:1.42}
+.site nav.sc{-webkit-mask-image:linear-gradient(90deg,transparent,#000 26px);mask-image:linear-gradient(90deg,transparent,#000 26px)}
+i{font-style:normal}
+svg{display:block;width:100%;height:auto}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
+
+/* ---------- 封面 ---------- */
+.hero{position:relative;background:var(--hero);color:var(--heroink);overflow:hidden}
+.hero-bg{position:absolute;inset:0;pointer-events:none}
+.hero-bg svg{position:absolute;width:100%;height:100%}
+.hero-bg path{fill:none;stroke:var(--hero2);stroke-width:1.5}
+.site{position:relative;max-width:1248px;margin:0 auto;padding:22px 24px;display:flex;align-items:baseline;gap:40px;font-size:15px}
+.site .brand{font-weight:800;font-size:17px;text-decoration:none;letter-spacing:.01em;white-space:nowrap}
+.site nav{display:flex;flex-wrap:wrap;gap:4px 22px}
+.site nav a{text-decoration:none;color:var(--heromut);white-space:nowrap;border-bottom:2px solid transparent;padding-bottom:3px}
+.site nav a:hover{color:var(--heroink)}
+.site nav a[aria-current]{color:var(--heroink);border-bottom-color:var(--bright)}
+.hero-in{position:relative;max-width:1248px;margin:0 auto;padding:52px 24px 64px;display:grid;grid-template-columns:minmax(0,1fr) 622px;gap:56px;align-items:center}
+.kick{font-size:15px;color:var(--heromut)}
+.hero h1{font-family:var(--serif);margin-top:20px}
+.h1a{display:block;font-weight:900;font-size:clamp(38px,4.7vw,64px);line-height:1.24;letter-spacing:.01em}
+.h1b{display:block;font-weight:600;font-size:clamp(20px,1.95vw,26px);line-height:1.62;margin-top:26px;color:var(--heroink)}
+.asof{margin-top:30px;font-size:14px;color:var(--heromut)}
+.hero-v .cap{font-size:15px;color:var(--heromut);margin-top:18px;line-height:1.7}
+.m0{fill:none;stroke:#5f8a75;stroke-width:1.5}.m5{fill:#8a7a35}.m10{fill:#cfa23a}.m15{fill:#ffdc73}
+.mt{font:500 12.5px/1 var(--sans);pointer-events:none}.mts{font:700 11.5px/1 var(--sans)}
+.mt0{fill:#b3c7ba}.mt5{fill:#fff}.mt10,.mt15{fill:#1a2a1f}
+.map rect:hover{stroke:#fff;stroke-width:2}
+.mlg{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:10px 18px;margin-top:22px}
+.mlg li{display:grid;grid-template-columns:14px auto;column-gap:9px;align-items:baseline}
+.mlg i{width:14px;height:14px;border-radius:2px;transform:translateY(1px)}
+.mlg i.m0{background:none;border:1.5px solid #5f8a75}.mlg i.m5{background:#8a7a35}.mlg i.m10{background:#cfa23a}.mlg i.m15{background:#ffdc73}
+.mlg b{font-size:20px;line-height:1.3}.mlg span{grid-column:2;font-size:14px;color:var(--heromut);line-height:1.5}
+.map-n{display:none}
+
+/* 進度 */
+.prog-w{position:relative;border-top:1px solid var(--heroline)}
+.prog{max-width:1248px;margin:0 auto;padding:26px 24px 30px;display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
+.prog li{position:relative;padding-top:26px;font-size:14px;line-height:1.5;color:var(--heromut);font-variant-numeric:tabular-nums}
+.prog li b{display:block;font-size:17px;font-weight:700;color:var(--heroink);line-height:1.5}
+.prog li::before{content:"";position:absolute;left:0;top:5px;width:11px;height:11px;border-radius:50%;background:var(--heroink);z-index:1}
+.prog li::after{content:"";position:absolute;left:11px;right:0;top:10px;height:1px;background:var(--heroink)}
+.prog li.now::before{background:var(--bright);width:19px;height:19px;top:1px;box-shadow:0 0 0 5px rgba(255,220,115,.22)}
+.prog li.now b,.prog li.now{color:var(--bright)}
+.prog li.now::after,.prog li.next::after{left:19px;background:none;border-top:1px dashed var(--heromut);height:0}
+.prog li.next::before{background:var(--hero);border:1.5px solid var(--heromut)}
+.prog li.next::after{left:11px}
+.prog li:last-child::after{display:none}
+.prog li.next b{color:var(--heromut)}
+
+/* ---------- 版面格線 ---------- */
+.g{max-width:1248px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:[rail] 188px 60px [text] minmax(0,664px) 40px [side] minmax(0,248px) [end]}
+.g>*{grid-column:text;min-width:0}
+.g>.w{grid-column:text/end}
+.g>.full{grid-column:rail/end}
+.g>.lab{grid-column:rail}
+
+/* 三個數字 */
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:64px 0 60px}
+.keys>div{padding:0 32px;border-left:1px solid var(--rule)}
+.keys>div:first-child{padding-left:0;border:0}
+.keys b{display:block;font-weight:700;font-size:clamp(34px,4vw,54px);line-height:1.1;letter-spacing:-.02em;white-space:nowrap}
+.keys b small{font-size:.42em;font-weight:700;letter-spacing:0;margin-left:.3em}
+.keys>div>span{display:block;margin-top:14px;font-size:16px;line-height:1.7;color:var(--ink2)}
+
+.kn{font-size:14.5px;line-height:1.75;color:var(--ink3);margin-top:-30px;padding-bottom:56px;max-width:820px}
+/* 先看結論 */
+.concl{border-top:1px solid var(--ink);padding-top:28px}
+.concl h2{font-family:var(--serif);font-weight:900;font-size:30px;line-height:1.3}
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:34px 56px}
+.qa h3{font-size:15px;font-weight:700;color:var(--acc);line-height:1.6}
+.qa p{font-size:18px;line-height:1.85;margin-top:4px}
+.qa .big{font-size:18px}
+.lead0{font-size:19px;line-height:1.85;margin-bottom:30px;max-width:664px}.how{margin-top:26px;max-width:664px}
+.c3{counter-reset:c3;border-top:1px solid var(--rule)}.c3>li{counter-increment:c3;position:relative;padding:16px 0 16px 40px;border-bottom:1px solid var(--rule);line-height:1.85}.c3>li::before{content:counter(c3);position:absolute;left:4px;top:14px;font:900 22px/1.5 var(--serif);color:var(--acc)}
+.know{margin-top:44px;border-top:1px solid var(--rule)}.clb>.know:first-child{margin-top:6px}
+.know>div{display:grid;grid-template-columns:168px minmax(0,1fr);gap:24px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.know dt{font-weight:700;font-size:16px;line-height:1.85}
+.know dd{font-size:16.5px;line-height:1.85;color:var(--ink2)}
+.jump{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:36px}
+.jump a{font-weight:700;font-size:16px;text-decoration:none;border-bottom:2px solid var(--gold);padding-bottom:2px}
+.jump a:hover{color:var(--acc)}
+.pop{margin-top:34px;font-size:15px}
+.pop summary{cursor:pointer;color:var(--ink2);font-weight:600}
+
+/* 左側目錄 */
+main{position:relative}
+.rail{position:absolute;top:0;bottom:0;left:0;right:0;max-width:1248px;margin:0 auto;padding:0 24px;pointer-events:none;z-index:2}
+.toc{position:sticky;top:56px;width:176px;padding:116px 0 80px;pointer-events:auto}
+.toc a{display:grid;grid-template-columns:20px 1fr;text-decoration:none;font-size:15px;line-height:1.55;color:var(--ink3);padding:7px 0}
+.toc a i{font-weight:700;font-variant-numeric:tabular-nums}
+.toc a:hover{color:var(--ink)}
+.toc a.on{color:var(--ink);font-weight:700}
+.toc a.on i{color:var(--gold)}
+
+/* ---------- 章節 ---------- */
+section{padding:112px 0 116px}
+section.tA{background:var(--tintA)}
+section.tB{background:var(--tintB)}
+h2.sec{font-weight:400}
+h2.sec .k{display:flex;align-items:baseline;gap:10px;font:700 16px/1.6 var(--sans);color:var(--acc)}
+h2.sec .k i{font:900 26px/1 var(--serif);color:var(--gold)}
+h2.sec .c{display:block;font-family:var(--serif);font-weight:700;font-size:clamp(26px,2.75vw,37px);line-height:1.46;margin-top:14px;text-wrap:balance}
+.take{font-size:20px;line-height:1.9;margin-top:28px}
+.g>p:not([class]){margin-top:28px}
+.note{font-size:15.5px;line-height:1.85;color:var(--ink2);margin-top:18px}
+h3.subh{font-size:23px;line-height:1.5;font-weight:700;margin-top:76px;text-wrap:balance}
+sup{font-size:11.5px;line-height:0;margin-left:2px;font-weight:600;vertical-align:baseline;position:relative;top:-.55em}
+/* 封面時間軸裡的註腳；手機上一長串註腳要能換行 */
+.hero sup a{color:inherit!important}.nb sup:has(a:nth-of-type(5)){white-space:normal}.nb sup:has(a:nth-of-type(5)) a+a::before{content:"\200B·"!important}
+sup a{color:var(--acc);text-decoration:none;padding:2px 1.5px}
+sup a+a::before{content:"·";padding-right:3px;color:var(--ink3)}
+sup a:hover{background:var(--acc);color:var(--paper);border-radius:3px}
+.rj{font-size:.8em;color:var(--goldtx);border-bottom:1px dashed var(--gold);white-space:nowrap;padding-bottom:1px}
+q{quotes:none}
+p q,.o q{font-family:Georgia,var(--serif);font-size:.97em;color:var(--ink);background:linear-gradient(transparent 62%,color-mix(in srgb,var(--gold) 26%,transparent) 0)}
+
+/* ---------- 圖 ---------- */
+.fig{margin-top:80px;border-top:2px solid var(--ink);padding-top:18px}
+.fig.first{margin-top:56px}
+.ft{font-size:24px;line-height:1.48;font-weight:700;text-wrap:balance}
+.fs{font-size:16px;line-height:1.75;color:var(--ink2);margin-top:6px;max-width:664px}
+.plot{margin-top:26px}
+.plot-n{display:none;max-width:460px}
+.plot2{margin-top:24px}.fig>.plot2:first-child{margin-top:8px}.lvc>div{white-space:nowrap}
+.ff{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:baseline;justify-content:space-between;margin-top:18px;padding-top:12px;border-top:1px solid var(--rule);font-size:14.5px;line-height:1.8;color:var(--ink2)}
+.ff .fnote{flex:1 1 440px;max-width:690px}
+.ff .fnote p+p{margin-top:8px}
+.dt{flex:0 0 auto}
+.dt[open]{flex:1 1 100%}
+.dt summary{cursor:pointer;font-weight:700;color:var(--ink);list-style:none;white-space:nowrap;border-bottom:2px solid var(--rule);display:inline-block;line-height:1.6}
+.dt summary::-webkit-details-marker{display:none}
+.dt summary:hover{border-color:var(--gold)}
+.dt-w{max-height:340px;overflow:auto;margin-top:14px;border-top:1px solid var(--ink)}
+.dt table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
+.dt th,.dt td{text-align:left;padding:7px 16px 7px 0;border-bottom:1px solid var(--rule2);white-space:nowrap}
+.dt th{position:sticky;top:0;background:var(--paper);color:var(--ink3);font-weight:600}
+section.tA .dt th{background:var(--tintA)}section.tB .dt th{background:var(--tintB)}
+.lg{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:16px;font-size:14.5px;color:var(--ink2)}
+.lg li{display:flex;align-items:center;gap:8px}
+.lg i{width:13px;height:13px;border-radius:2px;flex:none}
+svg text{font-family:var(--sans);fill:var(--ink);font-variant-numeric:tabular-nums}
+.ax{font-size:14px;fill:var(--ink3)!important}.axs{font-size:12.5px;fill:var(--ink3)!important}.axv{font-size:12px;fill:var(--ink2)!important}
+.axb{font-size:14px;font-weight:700}text.axv.axb{font-size:12.5px;fill:var(--ink)!important}
+.axk{font-size:13.5px;fill:var(--ink3)!important}
+.lb{font-size:15px}.lbs{font-size:15px}.lbb{font-size:19px;font-weight:700}.lbb2{font-size:16px;font-weight:700}.lbh{font-weight:700}
+.lbg{font-size:16px;font-weight:700;fill:var(--goldtx)!important}.lbgs{font-size:13px;font-weight:700;fill:var(--goldtx)!important}
+.an{font-size:14.5px;fill:var(--ink2)!important}
+.vl{font-size:13.5px;font-weight:600}.vlm{font-size:17px;font-weight:600;fill:var(--ink2)!important}.vlb{font-size:16px;font-weight:700}
+.num20{font-size:20px;font-weight:700}.num26{font-size:27px;font-weight:700;letter-spacing:-.01em}.num32{font-size:34px;font-weight:700;letter-spacing:-.02em}.num40{font-size:44px;font-weight:700;letter-spacing:-.02em}
+.grid{stroke:var(--rule);stroke-width:1}.axis{stroke:var(--ink3);stroke-width:1}.tick{stroke:var(--rule);stroke-width:1}
+.ref{stroke:var(--gold);stroke-width:1.5;stroke-dasharray:5 4}.refs{stroke:var(--goldtx)}.lead{stroke:var(--goldtx);stroke-width:1}
+.hit{fill:transparent}.hit:hover{fill:color-mix(in srgb,var(--ink) 6%,transparent)}
+.zone{fill:var(--rule2);opacity:.55}.zdown{fill:color-mix(in srgb,var(--gold) 13%,transparent);opacity:1}
+.zbar{}
+.t0{fill:var(--paper);stroke:var(--ink3);stroke-width:1.5}.t5{fill:var(--t5)}.t10{fill:var(--t10)}.t15{fill:var(--t15)}
+.zbar.t0{fill:var(--ctx);stroke:none}
+.dot{stroke:var(--paper);stroke-width:1.5}.dot.t0{stroke:var(--ink3)}
+.dot:hover,.cell:hover{stroke:var(--ink);stroke-width:2.5}
+.in{font-size:15px;font-weight:700;pointer-events:none}.ins{font-size:12px}
+.in0{fill:var(--ink)!important}.in5{fill:var(--in5)!important}.in10{fill:var(--in10)!important}.in15{fill:var(--in15)!important}
+.tmnb{font-size:21px;font-weight:700;pointer-events:none}.tmn{font-size:14px;font-weight:600;pointer-events:none}
+.tmvb{font-size:18px;pointer-events:none}.tmv{font-size:13px;pointer-events:none}
+.ic-g{fill:var(--fed)}.ic-y{fill:var(--t5)}.ic-d{fill:var(--t15);opacity:.55}.ic-s{fill:none;stroke:var(--fed);stroke-width:2.4;stroke-linecap:round}
+.nb{white-space:nowrap}
+.brk{fill:none;stroke:var(--goldtx);stroke-width:1.5}
+.cf{fill:var(--fedsoft)}.cs{fill:var(--gold)}
+.ln{fill:none;stroke:var(--fed);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}.avg{stroke:var(--ink3);stroke-width:1.5;stroke-dasharray:2 3}
+.pt{fill:var(--fed);stroke:var(--paper);stroke-width:2}
+.over{fill:var(--over)}.under{fill:var(--under)}.us{fill:var(--gold)}.us2{fill:color-mix(in srgb,var(--gold) 45%,var(--paper))}
+.onbar{fill:var(--ink)!important}
+.fedb{fill:var(--fedsoft)}.stb{fill:var(--gold)}.gain{fill:none;stroke:var(--goldtx);stroke-width:2;stroke-dasharray:4 3}.adm{fill:var(--ctx)}
+.onst{font-size:14.5px;font-weight:700;fill:#fff!important}.onfed{font-size:14px;fill:var(--ink2)!important}.onadm{font-size:14px;fill:var(--ink)!important}
+.s-dy{fill:var(--dem)}.s-ry{fill:var(--rep)}.s-dn{fill:var(--paper);stroke:var(--dem);stroke-width:1.6}.s-rn{fill:var(--paper);stroke:var(--rep);stroke-width:1.6}
+.s-dx,.s-rx{fill:var(--ctx)}.s-iy{fill:var(--ink)}
+.tA .s-dn,.tA .s-rn{fill:var(--tintA)}
+.lbs.dem,.lbs.rep{font-weight:700}
+.k-dem{background:var(--dem)}.k-rep{background:var(--rep)}.lg i.ho{background:none;border:2px solid}.lg i.k-dem.ho{border-color:var(--dem)}.lg i.k-rep.ho{border-color:var(--rep)}.lg i.k-nv{background:var(--ctx);border-radius:50%;width:7px;height:7px}
+.lg i.k-dem,.lg i.k-rep,.seat{border-radius:50%}
+.yea{fill:var(--over)}.nay{fill:none;stroke:var(--over);stroke-width:1.4}
+.arh{fill:color-mix(in srgb,var(--fed) 14%,transparent)}.arc{fill:var(--rule2)}.tB .arc{fill:color-mix(in srgb,var(--ink) 6%,transparent)}
+.lnh{stroke:var(--fed);stroke-width:3}.lnc{stroke:var(--ctx);stroke-width:3}
+.ptc{fill:var(--ctx)}.ptc2{fill:var(--ink3)}.pth{fill:var(--fed)}.ptho{fill:var(--paper);stroke:var(--fed);stroke-width:2}.tB .ptho{fill:var(--tintB)}
+.dumb{stroke:var(--fed);stroke-width:3;opacity:.5}
+.vseg{fill:var(--fed)}.vrest{fill:color-mix(in srgb,var(--ink) 14%,transparent)}.onv{font-size:15px;font-weight:700;fill:#fff!important;pointer-events:none}.onr{font-size:15px;font-weight:600;pointer-events:none}text.onvs{font-size:12.5px}
+.mfn{fill:var(--fed)}.nw{fill:var(--gold)}.axe{fill:url(#hatch)}.onmfn{font-size:14px;font-weight:600;fill:#fff!important;pointer-events:none}.onaxe{font-size:14px;font-weight:600;pointer-events:none}
+.tB .grid,.tB .tick{stroke:color-mix(in srgb,var(--ink) 14%,transparent)}
+.k5{background:var(--t5)}.k10{background:var(--t10)}.k15{background:var(--t15)}.k-fed{background:var(--fedsoft)}.k-st{background:var(--gold)}.k-over{background:var(--over)}.k-under{background:var(--under)}.k-us{background:var(--gold)}
+.k-mfn{background:var(--fed)}.k-nw{background:var(--gold)}.k-axe{background:repeating-linear-gradient(45deg,var(--ink3) 0 1.5px,transparent 1.5px 5px);box-shadow:inset 0 0 0 1px var(--ink3)}
+.k-yea{background:var(--over)}.lg i.k-nay{border:1.5px solid var(--over)}.k-adm{background:var(--ctx)}
+
+/* ---------- 各種版塊 ---------- */
+.card{background:none;border:0}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:80px}
+.gc{border-top:3px solid var(--c);padding-top:16px}
+.gok{--c:var(--fed)}.g232{--c:var(--gold)}.gno{--c:var(--ctx)}.gmid{--c:var(--gold)}
+.gc h3{font-size:22px;font-weight:700;line-height:1.5}
+.gc .sub{font-size:15px;color:var(--ink3);line-height:1.6}
+.gc ul{margin-top:14px}
+.gc li{font-size:16px;line-height:1.75;padding:12px 0;border-top:1px solid var(--rule)}
+
+.oqs{margin-top:44px;border-top:1px solid var(--rule)}
+.oq{border-bottom:1px solid var(--rule)}
+.oq summary{display:grid;grid-template-columns:minmax(0,1fr) 20px;gap:16px;cursor:pointer;list-style:none;padding:13px 0;font-size:15.5px;line-height:1.7;color:var(--ink2)}
+.oq summary::-webkit-details-marker{display:none}
+.oq summary>span,.src .stat span{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}.oq summary b{color:var(--acc);margin-right:10px}
+.oq summary::after{content:"";width:13px;height:13px;margin-top:7px;justify-self:end;background:linear-gradient(var(--ink2),var(--ink2)) center/13px 1.5px no-repeat,linear-gradient(var(--ink2),var(--ink2)) center/1.5px 13px no-repeat}
+.oq[open] summary::after{background:linear-gradient(var(--ink2),var(--ink2)) center/13px 1.5px no-repeat}
+.oq summary:hover{color:var(--ink)}
+.oq q{display:block;background:none;font-family:Georgia,var(--serif);font-size:17px;line-height:1.75;padding:4px 36px 22px 20px;margin-left:0;border-left:2px solid var(--gold);margin-bottom:20px}
+.vr .oq,.cc .oq{border:0;margin-top:10px}.vr .oq summary,.cc .oq summary{padding:6px 0;font-size:14.5px;border-top:1px dotted var(--rule)}
+
+.tbl-wrap{margin-top:26px}
+.ctbl,.ptbl{width:100%;border-collapse:collapse;font-size:16px;line-height:1.75;border-top:2px solid var(--ink)}
+.ctbl th,.ptbl th{font-size:14px;font-weight:600;color:var(--ink3);text-align:left;padding:10px 28px 10px 0;border-bottom:1px solid var(--rule);white-space:nowrap}
+.ctbl td,.ptbl td{vertical-align:top;padding:15px 28px 15px 0;border-bottom:1px solid var(--rule);color:var(--ink2)}
+.ctbl td:first-child{color:var(--ink);width:25%}.ctbl.cw td:first-child{width:auto}
+.ctbl td:nth-child(2){color:var(--ink)}
+
+.gloss-pop{margin-top:44px;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
+.gloss-pop>summary{display:flex;justify-content:space-between;align-items:baseline;cursor:pointer;list-style:none;padding:16px 0;font-weight:700;font-size:18px}
+.gloss-pop>summary small{font-weight:400;color:var(--ink3);font-size:15px;margin-left:12px}
+.gloss-pop>summary::-webkit-details-marker{display:none}
+.gloss-pop>summary::after{content:"展開";font-size:14.5px;color:var(--acc)}
+.gloss-pop[open]>summary::after{content:"收起"}
+.gloss-pop dl{display:grid;grid-template-columns:1fr 1fr;gap:26px 48px;padding:10px 0 32px}
+.gloss-pop .fold{padding:4px 0 32px}.gloss-pop .fold>:first-child{margin-top:0}
+.gloss-pop dt{font-weight:700;font-size:16.5px}
+.gloss-pop dd{font-size:15.5px;line-height:1.8;color:var(--ink2);margin-top:2px}
+
+.vs{margin-top:48px}
+.vr{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:48px;padding:26px 0;border-top:1px solid var(--rule)}
+.vr:first-child{border-top:2px solid var(--ink)}
+.vr .h{font-family:var(--serif);font-weight:700;font-size:21px;line-height:1.65}
+.vr .h small{display:block;font:400 14px/1.6 var(--sans);color:var(--ink3);margin-top:8px}
+.vr .o{font-size:16.5px;line-height:1.85;color:var(--ink2)}
+.vr .o small{display:block;font-size:14px;font-weight:700;color:var(--acc);line-height:1.6;margin-bottom:2px}
+
+.rul{margin-top:44px;border-top:2px solid var(--ink)}
+.rul .r{display:grid;grid-template-columns:minmax(0,5fr) 124px minmax(0,6fr);gap:28px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--rule)}
+.issue{font-weight:700;font-size:17px;line-height:1.6}
+.issue small{display:block;font-weight:400;font-size:14.5px;color:var(--ink3)}
+.why{font-size:16px;line-height:1.75;color:var(--ink2)}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:15.5px;font-weight:700;white-space:nowrap}
+.chip svg{width:17px;height:17px;flex:none}
+.ctbl .chip{gap:5px;margin-right:14px}.chip.ok,.chip.new{color:var(--acc)}.chip.mid{color:var(--goldtx)}.chip.bad{color:var(--bad)}.chip.out{color:var(--ink3)}
+
+.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin-top:26px}
+.cc{border-top:1px solid var(--rule);padding:22px 0 26px}
+.cc .who{font-family:var(--serif);font-weight:700;font-size:20px;line-height:1.5}
+.cc .role{font-size:14.5px;color:var(--ink3);line-height:1.6}
+.cc .say{font-size:16.5px;line-height:1.8;margin-top:10px}
+.cc .chk{font-size:15px;line-height:1.75;color:var(--ink2);margin-top:12px}
+.cc .chk b{color:var(--acc);margin-right:8px}
+.cc .top{float:right;display:flex;gap:6px;margin:4px 0 0 12px}
+.lv{font-family:var(--sans);display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;line-height:1;border-radius:10px;height:20px;min-width:20px;padding:0 6px;white-space:nowrap;vertical-align:2px}
+.lvA{background:var(--fed);color:var(--onfed,#fff)}.lvB{background:none;box-shadow:inset 0 0 0 1.5px var(--fed);color:var(--acc)}
+.lvC{background:var(--rule);color:var(--ink2)}.lvU{box-shadow:inset 0 0 0 1.5px var(--gold);color:var(--goldtx)}
+.tl .lv,.ctbl .lv{margin-left:8px}.nb>.lv+.rj,.nb>.lv+.lv{margin-left:5px}
+
+ol.tl{margin-top:34px;position:relative}
+ol.tl::before{content:"";position:absolute;left:151px;top:14px;bottom:20px;width:1.5px;background:var(--rule)}
+ol.tl li{position:relative;display:grid;grid-template-columns:130px minmax(0,1fr);gap:44px;padding:13px 0}
+ol.tl li::before{content:"";position:absolute;left:146px;top:25px;width:11px;height:11px;border-radius:50%;background:var(--paper);border:2px solid var(--ink3);box-shadow:0 0 0 4px var(--paper)}
+ol.tl li.us::before{background:var(--fed);border-color:var(--fed)}ol.tl li.tw::before{background:var(--gold);border-color:var(--gold)}
+ol.tl .d{font-size:15.5px;font-weight:600;color:var(--ink2);line-height:1.85;font-variant-numeric:tabular-nums}
+ol.tl .d small{display:block;font-weight:400;font-size:13.5px;color:var(--ink3);line-height:1.5}
+ol.tl .e{font-size:16.5px;line-height:1.8}
+ol.tl li.big{padding:20px 0}
+ol.tl li.big::before{width:19px;height:19px;left:142px;top:34px;background:var(--gold);border-color:var(--gold)}
+ol.tl li.big .e{font-size:22px;font-family:var(--serif);line-height:1.6}
+ol.tl li.big .d{font-size:18px;color:var(--ink);font-weight:700}
+ol.tl li.fut::before{background:var(--paper);border:1.5px dashed var(--ink3)}
+
+.nx{margin-top:48px;border-top:2px solid var(--ink)}
+.nr{display:grid;grid-template-columns:232px minmax(0,1fr);gap:32px;padding:24px 0;border-bottom:1px solid var(--rule)}
+.nr .d{font-family:var(--serif);font-weight:700;font-size:22px;line-height:1.5}
+.nr .d.u{color:var(--ink3)}
+.nr .t{font-size:17px;line-height:1.85;color:var(--ink2)}
+.nr .t b:first-child{color:var(--ink)}
+.nr .turn{display:block;margin-top:8px;padding-left:22px;position:relative;color:var(--ink);font-size:16px}
+.nr .turn::before{content:"";position:absolute;left:0;top:.62em;width:11px;height:11px;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold)}
+.miss{margin-top:72px}
+.miss h3{font-size:22px}
+.miss ul{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin-top:14px}
+.miss li{font-size:16px;line-height:1.75;color:var(--ink2);padding:12px 0 12px 26px;border-top:1px solid var(--rule);position:relative}
+.miss li::before{content:"";position:absolute;left:0;top:22px;width:11px;height:11px;border:1.5px solid var(--ink3);border-radius:50%}
+.related{margin-top:72px}
+.related h3{font-size:22px}
+.related h3 small{display:block;font-weight:400;font-size:15px;color:var(--ink3)}
+.related ol{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin-top:14px}
+.related li{border-top:1px solid var(--rule);padding:16px 0 18px}
+.related .rq{display:block;font-family:var(--serif);font-weight:700;font-size:18px;line-height:1.6}
+.related .rw{display:block;font-size:15px;line-height:1.7;color:var(--ink2);margin-top:4px}
+
+/* ---------- 來源（深色底收尾） ---------- */
+section.src{background:var(--hero);color:var(--heroink);padding:96px 0 72px;--acc:var(--bright);--ink2:var(--heromut);--ink3:var(--heromut);--rule:var(--heroline);--ink:var(--heroink);--goldtx:var(--bright)}
+.src h2.sec .k{color:var(--bright)}.src h2.sec .c{font-size:30px}
+.src .trial{font-size:17px;line-height:1.9;margin-top:20px;color:var(--heromut)}
+.src .trial b{color:var(--heroink)}
+.src .dots{margin-top:36px;max-width:884px}
+.sdA{fill:var(--heroink)}.sdC{fill:none;stroke:var(--heromut);stroke-width:1.5}.sdU{fill:var(--srcu,var(--bright))}.sdB{fill:var(--hero2);stroke:var(--heroink);stroke-width:2.5}
+.sdt{font-size:12px!important;font-weight:700;pointer-events:none}.sdtA{fill:var(--hero)!important}.sdtU{fill:var(--srcut,var(--hero))!important}.sdtC,.sdtB{fill:var(--heroink)!important}
+.srck{margin-top:22px;color:var(--heromut)}.srck i{width:14px;height:14px;border-radius:50%}.srck .kA{background:var(--heroink)}.srck .kU{background:var(--srcu,var(--bright))}.srck .kC{box-shadow:inset 0 0 0 1.5px var(--heromut)}.srck .kB{background:var(--hero2);box-shadow:inset 0 0 0 2.5px var(--heroink)}.src .srcn{font-size:14px;margin-top:6px;color:var(--heromut)}
+.src .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 40px;margin-top:30px}.g>.stats{grid-column:text/end}
+.src .stat b{font-size:26px;line-height:1.4}.src .stat span{display:block;text-wrap:balance;font-size:15px;line-height:1.7;color:var(--heromut)}
+.src .fn{margin-top:44px}
+.g>.fn{grid-column:rail/end}
+.src .fn ol{columns:3;column-gap:52px;counter-reset:n}
+.src .fn li{break-inside:avoid;counter-increment:n;position:relative;padding:12px 0 14px 34px;border-top:1px solid var(--heroline);font-size:14px;line-height:1.75;color:var(--heromut);overflow-wrap:anywhere}
+.src .fn li::before{content:counter(n);position:absolute;left:0;top:12px;font-weight:700;color:var(--heroink)}
+.src .fn li a{color:var(--heroink);text-underline-offset:3px;text-decoration-color:var(--heroline)}
+.src .fn li .lv{margin-right:8px}.src .lvA{background:var(--heroink);color:var(--hero)}.src .lvB{box-shadow:inset 0 0 0 2px var(--heroink);color:var(--heroink)}.src .lvC{background:none;box-shadow:inset 0 0 0 1.5px var(--heromut);color:var(--heroink)}.src .lvU{background:var(--srcu,var(--bright));color:var(--srcut,var(--hero));box-shadow:none}
+.src .fn li:target{background:var(--hero2)}
+.src .foot{margin-top:40px;font-size:14px;line-height:1.85;color:var(--heromut)}
+
+/* ---------- 浮動提示 ---------- */
+#tip{position:fixed;z-index:50;pointer-events:none;background:var(--tip);color:var(--tipink);border-radius:4px;padding:9px 13px;font-size:14px;line-height:1.6;max-width:330px;opacity:0;transition:opacity .12s;box-shadow:0 6px 24px rgba(0,0,0,.22)}
+#tip.on{opacity:1}
+#tip b{display:block;font-size:15.5px}
+#tip.src{font-size:13.5px}
+
+/* ---------- 舊文章的 CSS 長條圖：沿用原本的標記，只換樣子 ---------- */
+.band .rowlab{font-size:15px;line-height:1.6;color:var(--ink2)}.band .track+.rowlab{margin-top:22px}.band .rowlab+.track{margin-top:7px}
+.track{position:relative;display:flex;gap:2px;height:40px;margin-top:12px}
+/* 顏色一律跟圖例同一個變數；沒有名字的段落是「剩下的部分」，用最淺的底 */
+.seg{height:100%;background:var(--rule2);box-shadow:inset 0 0 0 1px var(--rule)}.seg[class*=" "]{box-shadow:none}.seg.no{background:var(--b-oth)}.seg.ok{background:var(--ok)}.seg.ask{background:var(--b-add)}.seg.num{background:var(--b-net)}.seg.mid,.seg.hot{background:var(--gold)}.seg.bad{background:var(--bad)}
+.ticks{position:relative;height:26px;font-size:14px;color:var(--ink3)}.ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}.ticks span:first-child{transform:none}.ticks span:last-child{transform:translateX(-100%)}
+.keyl,.rkey{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14.5px;color:var(--ink2);margin-top:14px}
+.keyl span,.rkey span{display:inline-flex;align-items:center;gap:8px}.keyl i,.rkey i{width:13px;height:13px;border-radius:2px}
+.rr{display:grid;grid-template-columns:132px minmax(0,1fr) 150px;gap:16px;align-items:center;padding:7px 0}
+.rr .nm{font-size:16px;text-align:right}.rr.tw .nm{font-weight:700}
+.rr .tr{position:relative;height:22px}.rr .tr i{position:absolute;inset:0 auto 0 0;border-radius:0 4px 4px 0;background:var(--fed)}
+.rr .tr i.oth{background:var(--b-oth)}.rr .tr i.add{background:var(--b-add)}.rr.tw .tr i{background:var(--gold)}.card:has(.rkey) .rr.tw .tr i{background:var(--b-net);outline:2px solid var(--gold);outline-offset:2px}.card:has(.rkey) .rr.tw .tr i.add{background:var(--b-add)}.card:has(.rkey) .rr.tw .tr i.oth{background:var(--b-oth)}.rr .tr .thr{position:absolute;top:-7px;bottom:-7px;width:0;border-left:1.5px dashed var(--goldtx)}
+.rr .v b{font-size:17px}.rr .v small{display:block;text-wrap:balance;font-size:13.5px;color:var(--ink3);line-height:1.4}
+.sr{display:grid;grid-template-columns:210px minmax(0,1fr) 70px;gap:18px;align-items:center;padding:8px 0}
+.sr .nm{font-size:16px;font-weight:700;line-height:1.5}.sr .nm small{display:block;font-weight:400;font-size:14px;color:var(--ink3)}
+.sr .bar{display:flex;gap:2px;height:24px}.sr .bar i{display:flex;align-items:center;padding-left:8px;font-size:14px;font-weight:700;color:#fff;white-space:nowrap;min-width:0}
+.sr .bar i:last-child{border-radius:0 4px 4px 0}.bar .mfn{background:var(--s-mfn)}.bar .old{background:var(--s-old)}.sr .bar .old{color:var(--onfed,#fff)}.sr .bar .new{color:var(--onnew,#fff)}.bar .new{background:var(--s-new)}.sr .bar .sv-low{background:var(--rule);color:var(--ink)}.sr .bar i{overflow:hidden}
+.sr .tot{font-size:21px;font-weight:700;white-space:nowrap}
+.pr{display:grid;grid-template-columns:200px minmax(0,1fr);gap:22px;align-items:center;padding:12px 0}
+.pr .pn{font-size:18px;font-weight:700;line-height:1.5}.pr .pn.in{padding-left:18px}.pr .pn small{display:block;font-weight:400;font-size:14px;color:var(--ink3)}
+.pr .br{display:grid;grid-template-columns:70px minmax(0,1fr) 62px;gap:12px;align-items:center;padding:3px 0;font-size:14.5px}
+.pr .br .lb{font-size:14px;color:var(--ink3);text-align:right;fill:none}.pr .br .tr{height:18px}.pr .br .tr i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--ctx)}.pr .br .tr i.c-now{background:var(--s-old)}.pr .br .tr i.c-prop{background:var(--s-new)}.pr .br .tr i.c-alt{background:var(--bad)}.pr .br .tr i.c-zero{background:var(--fed);min-width:4px}.pr .br .val{font-weight:700}
+.ms .bars{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:20px;height:180px;align-items:end;border-bottom:1px solid var(--ink3)}
+.ms .bars>div{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.ms .bars b{font-size:19px}.ms .bars i{display:block;width:56px;background:var(--gold);border-radius:4px 4px 0 0}
+.ms .lab{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:20px;text-align:center;font-size:14.5px;margin-top:10px;line-height:1.5}.ms .lab small{display:block;color:var(--ink3);font-size:13.5px}
+.ms .ruler{display:flex;margin-top:14px;font-size:14px;color:var(--ink2)}.ms .ruler span{border-top:2px solid var(--rule);padding:6px 8px 0;text-align:center;text-wrap:balance}.ms .ruler .s{display:flex;justify-content:center;min-width:0;padding-left:0;padding-right:0;white-space:nowrap}.ms .ruler .wait{border-color:var(--gold);color:var(--goldtx);font-weight:700}
+
+.band .ticks .low{top:17px}.band .ticks:has(.low){height:44px}.ms .ruler .none-listed{border-color:var(--ctx);color:var(--ink3)}
+.units{display:grid;gap:20px}
+.urow{display:grid;grid-template-columns:190px minmax(0,1fr);gap:24px;align-items:start}
+.urow .nm{font-size:16px;font-weight:700;line-height:1.5}.urow .nm small{display:block;font-weight:400;font-size:14px;color:var(--ink3)}
+.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:3px;max-width:722px}
+.cells i{aspect-ratio:1;border-radius:2px;background:var(--fed)}.cells.plan i{background:var(--under)}.cells.real i{background:var(--ctx)}.cells.focus i{background:var(--gold)}
+.cells i.half{background:linear-gradient(90deg,var(--fed) 50%,var(--rule2) 50%)}.cells.plan i.half{background:linear-gradient(90deg,var(--under) 50%,var(--rule2) 50%)}.cells.real i.half{background:linear-gradient(90deg,var(--ctx) 50%,var(--rule2) 50%)}.cells.focus i.half{background:linear-gradient(90deg,var(--gold) 50%,var(--rule2) 50%)}
+
+/* 一步一步的流程、三欄說明、三個小數字、補充說明 */
+.chain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:40px}
+.chain li{position:relative;border-top:2px solid var(--fed);padding-top:16px;font-size:16px;line-height:1.75;color:var(--ink2)}
+.chain li::after{content:"";position:absolute;right:-25px;top:-6px;width:9px;height:9px;border-top:2px solid var(--fed);border-right:2px solid var(--fed);transform:rotate(45deg)}
+.chain li:last-child::after,.chain li:nth-child(3n)::after{display:none}
+.chain:has(>li:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr));gap:30px}.chain:has(>li:nth-child(4):last-child) li:nth-child(3)::after{display:block}.chain:has(>li:nth-child(4):last-child) li::after{right:-20px}
+.chain .step{display:flex;flex-direction:row-reverse;justify-content:flex-end;align-items:baseline;gap:10px;font-size:14.5px;color:var(--ink3)}
+.chain .num{font:900 28px/1 var(--serif);color:var(--fed)}
+.chain li b{display:block;font-size:18px;line-height:1.55;color:var(--ink);margin:8px 0 4px}
+.chain li.now-step{border-color:var(--gold)}.chain li.now-step .num,.chain li.now-step .step{color:var(--goldtx);font-weight:700}
+.srcs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13.5px;line-height:1.6;color:var(--ink3);margin-top:10px}.srcs sup{top:0;line-height:1}
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:48px}
+.fc{border-top:3px solid var(--c,var(--fed));padding-top:16px}.f-now{--c:var(--fed)}.g-mid{--c:var(--gold)}.g-out,.gout{--c:var(--ctx)}
+.fc h3{font-size:19px;line-height:1.6}.fc p{font-size:16px;line-height:1.8;color:var(--ink2);margin-top:10px}.fc p b{color:var(--ink)}
+.fc .eq{margin-top:16px;border-top:1px solid var(--rule);padding-top:10px;font-size:15px;font-weight:700}
+.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:32px}
+.cnt>div{border-top:1px solid var(--rule);padding-top:14px}.cnt>div>b{display:block;font-size:36px;line-height:1.2;letter-spacing:-.01em}.cnt>div>span{display:block;font-size:15px;line-height:1.7;color:var(--ink2);margin-top:6px}
+.assume{margin-top:32px;border-left:3px solid var(--gold);padding-left:22px;font-size:16px;line-height:1.85;color:var(--ink2)}.assume b{color:var(--ink)}
+.xlst,.pts{margin-top:20px;display:grid;gap:12px}.xlst li,.pts li{position:relative;padding-left:22px;font-size:16.5px;line-height:1.85;color:var(--ink2)}.xlst li::before,.pts li::before{content:"";position:absolute;left:2px;top:.82em;width:7px;height:7px;border-radius:50%;background:var(--fed)}.xlst b,.pts b{color:var(--ink)}
+.para,.txt{margin-top:24px}.tsub{display:block;font-size:14px;color:var(--ink3);line-height:1.6}
+.scroll-hint{display:none}
+.ptbl th.num,.ptbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.ptbl td:first-child{color:var(--ink);font-weight:700}
+.ptbl .code,.ptbl .subv{display:block;font-size:14px;color:var(--ink3);font-weight:400}.ptbl .hi{color:var(--goldtx)}.ptbl .grp td{font-weight:700;color:var(--ink);padding-top:26px}
+
+/* ---------- 窄螢幕 ---------- */
+@media (max-width:1180px){
+  .g{grid-template-columns:[rail text] minmax(0,1fr) [side end]}
+  .g>.w,.g>.full,.g>.lab{grid-column:text}
+  .g>p,.g>.take,.g>h2,.g>h3,.g>.oqs,.g>.gloss-pop{max-width:720px}
+  .rail{display:none}
+  .g>.fn{grid-column:text}.src .fn ol{columns:2}
+  .hero-in{grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:36px}
+  .concl .w{margin-top:20px}
+}
+@media (min-width:721px){.ctbl td.ponly{display:none}}
+@media (max-width:940px){
+  .hero-in{grid-template-columns:minmax(0,1fr);padding:28px 24px 44px}
+  .hero-v{max-width:600px}
+  .g3,.f3,.chain,.chain:has(>li:nth-child(4):last-child){grid-template-columns:1fr;gap:44px}
+  .chain li:nth-child(3n):not(:last-child)::after{display:block}.src .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .chain li::after,.chain:has(>li:nth-child(4):last-child) li::after{right:auto;left:8px;top:auto;bottom:-29px;transform:rotate(135deg)}
+  .cnt{gap:24px}
+  .cl,.gloss-pop dl,.miss ul,.related ol{grid-template-columns:1fr}
+  .src .fn ol{columns:1}
+  .g>.fn{grid-column:text}
+}
+@media (max-width:720px){
+  body{font-size:17px;line-height:1.88}
+  .g,.hero-in,.site,.prog{padding-left:20px;padding-right:20px}
+  .site{gap:20px;overflow:hidden;padding-top:16px;padding-bottom:12px}
+  .site nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:18px}
+  .site nav::after{content:"";flex:0 0 12px}
+  .hero-in{padding-top:20px}
+  .h1a{font-size:38px}.h1a.xlong{font-size:30px}.h1b{font-size:19px;margin-top:18px}
+  .kn{margin-top:-8px;padding-bottom:34px}
+  .asof{margin-top:20px}
+  .map-w{display:none}.map-n{display:block}
+  .mlg{grid-template-columns:repeat(4,auto);gap:8px}.mlg li{grid-template-columns:11px auto;column-gap:6px}.mlg i{width:11px;height:11px}.mlg b{font-size:16px}.mlg span{font-size:12.5px;white-space:nowrap}
+  .prog{grid-auto-flow:row;grid-auto-columns:auto;padding-top:20px;padding-bottom:22px}
+  .prog li{padding:0 0 16px 30px;display:flex;gap:12px;align-items:baseline}
+  .prog li b{font-size:16px;min-width:5.2em}
+  .prog li::before{top:7px}.prog li.now::before{left:-4px;top:4px}
+  .prog li::after,.prog li.next::after{left:5px;right:auto;top:18px;bottom:-7px;width:1px;height:auto}
+  .prog li.now::after{left:5px;top:24px;border-top:0;border-left:1px dashed var(--heromut);height:auto}
+  .prog li:last-child{padding-bottom:0}
+  .keys{grid-template-columns:1fr;padding:36px 0 34px}
+  .keys>div{padding:20px 0;border-left:0;border-top:1px solid var(--rule)}
+  .keys>div:first-child{border-top:0;padding-top:0}
+  .keys b{font-size:40px}.keys>div>span{margin-top:8px;font-size:15.5px}
+  .qa{grid-template-columns:1fr;gap:24px}
+  .know>div{grid-template-columns:1fr;gap:2px;padding:16px 0}
+  section{padding:72px 0 76px}
+  h2.sec .c{font-size:26px}
+  .take{font-size:18px;margin-top:20px}
+  .fig{margin-top:60px}.ft{font-size:21px}.fs{font-size:15px}
+  .plot-w{display:none}.plot-n{display:block}
+  h3.subh{font-size:21px;margin-top:60px}
+  .ctbl,.ctbl tbody,.ctbl tr,.ctbl td{display:block;width:auto}
+  .ctbl thead{display:none}
+  .ctbl tr{padding:16px 0;border-bottom:1px solid var(--rule)}
+  .ctbl td,.ctbl td:first-child{border:0;padding:0;width:auto}
+  .ctbl td:first-child{font-size:17.5px;margin-bottom:8px}
+  .ctbl td[data-l]{display:grid;grid-template-columns:102px minmax(0,1fr);gap:10px;padding:5px 0}
+  .ctbl td.ponly{color:var(--ink3)}
+  .ctbl td[data-l]::before{content:attr(data-l);color:var(--ink3);font-size:14px;line-height:1.5;padding-top:.3em;white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere}
+  .vr{grid-template-columns:1fr;gap:12px;padding:22px 0}.vr .h{font-size:20px}
+  .rul .r{grid-template-columns:minmax(0,1fr) auto;gap:4px 14px}.rul .why{grid-column:1/-1}
+  .nr{grid-template-columns:1fr;gap:6px}.nr .d{font-size:20px}
+  ol.tl::before{left:5px}ol.tl li{grid-template-columns:1fr;gap:0;padding:12px 0 12px 30px}
+  ol.tl li.big{padding:16px 0 18px 30px}
+  ol.tl li::before{left:0;top:21px}ol.tl li.big::before{left:-4px;top:24px}
+  ol.tl li.big .e{font-size:20px}
+  ol.tl .d small{display:inline;margin-left:8px}
+  .oq q{padding-right:8px;font-size:16px}
+  .src .dots,.src .srcn{display:none}.src .stat span{font-size:14px}
+  .urow{grid-template-columns:1fr;gap:8px}.cnt{grid-template-columns:1fr}.tbl-wrap:has(.ptbl){overflow-x:auto}.ptbl{min-width:620px}.ptbl.fit{min-width:0;font-size:15px}.ptbl.fit th{white-space:normal;font-size:13.5px}.ptbl.fit th,.ptbl.fit td{padding-right:12px}.scroll-hint{display:block;font-size:14px;color:var(--ink3);margin-top:20px}
+  .rr{grid-template-columns:88px minmax(0,1fr) 104px;gap:10px}.rr .nm{font-size:14.5px}.rr .v b{font-size:15px}
+  .sr{grid-template-columns:minmax(0,1fr) auto;row-gap:6px;padding:10px 0}.sr .tot{grid-area:1/2;align-self:end;font-size:19px}.sr .bar{grid-area:2/1/3/-1;height:26px}.sr .bar i{padding-left:6px;font-size:13px}
+  .pr{grid-template-columns:1fr;gap:4px}
+  .ms .lab{font-size:12px;gap:4px;letter-spacing:-.01em}.ms .lab small{font-size:12px}.ms .lab:has(>:nth-child(6)){gap:2px;font-size:11.5px;letter-spacing:-.03em}.ms .bars{gap:4px}.ms .ruler{font-size:13px}.ms .ruler span{padding-left:3px;padding-right:3px}.ms .bars b{font-size:15px}.ms .bars i{width:38px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#tip{transition:none}}
+@media print{.rail,#tip,.site nav{display:none}}
+
+/* D 級來源（匿名、社群）：虛線圈 */
+.lvD{background:none;box-shadow:none;border:1.5px dashed currentColor;color:var(--ink2)}.src .lvD{color:var(--heroink)}
+.sdD{fill:none;stroke:var(--heromut);stroke-width:1.5;stroke-dasharray:3 3}.sdtD{fill:var(--heroink)!important}.srck .kD{border:1.5px dashed var(--heromut);box-sizing:border-box}
+
+/* 對比補正（2026-12-20）：深色版主色偏亮，上面的字用深色 */
+:root[data-mode="dark"] .lvA{color:var(--paper)}:root[data-mode="dark"] .src .lvA{color:var(--hero)}
+:root[data-mode="dark"] .sr .bar i,:root[data-mode="dark"] .sr .bar .old,:root[data-mode="dark"] .sr .bar .new{color:var(--paper)}:root[data-mode="dark"] .sr .bar .sv-low{color:var(--ink)}
+/* ---------- 照內容畫的圖（fx）：只給 2026-12-22 起、有交 figures.json 的文章 ---------- */
+:root{--land:#f3eee2;--land2:#cdc3ad;--sea:#d3e4ea;--seatx:#2b6777;--landtx:#6b6043;--zoom:var(--tintB)}
+:root[data-mode="dark"]{--land:#2a2e29;--land2:#4d5144;--sea:#113640;--seatx:#86b9c6;--landtx:#a59c80;--zoom:#1b211d}
+/* 封面 */
+.cmap,.cvis{overflow:visible}.cmap text,.cvis text{font-family:var(--sans)}
+.map-w{display:block}.map-n{display:none}
+.hero:has(.cmap) .site{z-index:3}.hero:has(.cmap) .site::before{content:"";position:absolute;inset:0 -100vw;background:var(--hero);border-bottom:1px solid var(--heroline);z-index:-1}
+.hero:has(.cmap) .hero-in{max-width:none;padding:0 max(24px,calc((100vw - 1200px)/2));overflow:hidden;align-items:stretch}
+.hero:has(.cmap) .hero-t{position:relative;z-index:2;padding:54px 0 58px;align-self:center}
+.hero:has(.cmap) .hero-v{align-self:center;position:relative}
+.hero:has(.cmap) .hero-v .cap{position:relative;z-index:2;margin:0 0 26px -12px;width:fit-content;max-width:470px;padding:7px 12px;border-radius:4px;background:color-mix(in srgb,var(--hero) 90%,transparent)}
+.prog-w{background:var(--hero);z-index:2}.prog li{word-break:keep-all;overflow-wrap:anywhere}
+/* 圖例與字 */
+.q-lg svg{width:17px;height:17px;flex:none}
+.q-ink{fill:var(--ink)!important}.q-ink2{fill:var(--ink2)!important}.q-hot{fill:var(--goldtx)!important}.q-lab{font-size:13.5px}.q-ct{font-size:14.5px}.q-dim{fill:var(--ink3)!important}.q-warn{fill:var(--goldtx)!important;font-weight:700}
+.q-hl,.q-hs,.q-hp,.q-hz{paint-order:stroke;stroke-width:4.5px;stroke-linejoin:round}.q-hl{stroke:var(--land)}.q-hs{stroke:var(--sea)}.q-hp{stroke:var(--paper)}.q-hz{stroke:var(--zoom)}
+.tA .q-hp{stroke:var(--tintA)}.tB .q-hp{stroke:var(--tintB)}
+/* 四種語氣 */
+.q-hotf{fill:var(--gold)}.q-main{fill:var(--fed)}.q-soft{fill:var(--under)}.q-soft2{fill:color-mix(in srgb,var(--under) 45%,var(--paper))}.q-dimf{fill:var(--ctx)}.q-track{fill:var(--rule2)}.tB .q-track,.tA .q-track{fill:color-mix(in srgb,var(--ink) 7%,transparent)}
+.q-onA,.q-onB,.q-onH{font-weight:700;pointer-events:none}.q-onA{fill:var(--onA)!important}.q-onB{fill:var(--onB)!important}.q-onH{fill:var(--onH)!important}.q-on{font-size:17px}.q-ons{font-size:14px}.q-inb{font-size:13.5px;font-weight:700;pointer-events:none}
+.q-hatch{fill:var(--fed)}.q-hatched{stroke:var(--fed);stroke-width:1.2}.q-hatchedh{stroke:var(--gold)}
+.q-ref{stroke:var(--goldtx);stroke-width:1.5;stroke-dasharray:5 4}.q-need{stroke:var(--ink);stroke-width:1.6;stroke-dasharray:5 4}
+/* 地圖 */
+.q-sea{fill:var(--sea)}.q-land{fill:var(--land)}.q-shoal{fill:none;stroke:var(--seatx);stroke-opacity:.16;stroke-width:6;stroke-linejoin:round}.q-bord{fill:none;stroke:var(--land2);stroke-width:1}.q-bordx{stroke:var(--ink3);stroke-width:1.1;stroke-dasharray:4 3}
+.q-chot{fill:var(--gold);fill-opacity:.78}.q-cmain{fill:var(--fed);fill-opacity:.62}.q-csoft{fill:var(--fed);fill-opacity:.28}.q-cdim{fill:var(--ink3);fill-opacity:.34}.q-chot:hover,.q-cmain:hover,.q-csoft:hover,.q-cdim:hover{stroke:var(--ink);stroke-width:1.4}
+.q-sn{font-size:13.5px;fill:var(--seatx)!important;font-weight:500}.q-ln{font-size:13px;fill:var(--landtx)!important}
+.q-hit{fill:var(--gold);stroke:var(--paper);stroke-width:1.8}.q-claim{fill:var(--paper);stroke:var(--gold);stroke-width:2.8}.q-own{fill:var(--ink);stroke:var(--paper);stroke-width:1.5}.q-unk{fill:var(--ink3);stroke:var(--paper);stroke-width:1.5}.q-calm{fill:var(--fed);stroke:var(--paper);stroke-width:1.8}.q-note{fill:var(--ink3)}.q-city{fill:var(--ink);stroke:var(--paper);stroke-width:1.4}
+.q-hit:hover,.q-claim:hover,.q-own:hover,.q-unk:hover,.q-calm:hover{stroke:var(--ink)}.q-halo{fill:var(--gold);opacity:.2;pointer-events:none}
+.q-route{fill:none;stroke:var(--seatx);stroke-width:2.2;stroke-dasharray:1.5 5.5;stroke-linecap:round}.q-pline{fill:none;stroke:var(--ink2);stroke-width:2.4;stroke-dasharray:7 5}
+.q-focus{fill:none;stroke:var(--ink);stroke-width:1.6}.q-lead{stroke:var(--ink);stroke-width:1;stroke-opacity:.7}.q-scale{fill:none;stroke:var(--ink);stroke-width:1.4}
+/* 走勢 */
+.q-ln1,.q-ln2,.q-ln3,.q-lnh{fill:none;stroke-width:2.8;stroke-linejoin:round;stroke-linecap:round}.q-ln1{stroke:var(--fed)}.q-ln2{stroke:var(--under)}.q-ln3{stroke:var(--ink3)}.q-lnh{stroke:var(--gold);stroke-width:3.4}
+.q-pt1,.q-pt2,.q-pt3,.q-pth,.q-ptk{stroke:var(--paper);stroke-width:2}.q-pt1,.q-ptk{fill:var(--fed)}.q-pt2{fill:var(--under)}.q-pt3{fill:var(--ink3)}.q-pth{fill:var(--gold)}
+.q-pt0{fill:var(--paper);stroke:var(--ink3);stroke-width:2}.q-arr{fill:none;stroke:var(--fed);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:.7}.q-arrh{stroke:var(--gold);opacity:1}
+/* 矩陣 */
+.q-y{fill:var(--fed)}.q-tick,.q-stick{fill:none;stroke:var(--paper);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}.q-n{fill:var(--paper);stroke:var(--ctx);stroke-width:1.8}.tA .q-n{fill:var(--tintA)}.tB .q-n{fill:var(--tintB)}.q-y2{fill:var(--fed);pointer-events:none}.q-dash{stroke:var(--ink3);stroke-width:2.2;stroke-linecap:round}
+.q-band{fill:var(--fedsoft)}svg:has(>.q-band){overflow:visible}.fnote .nb sup:has(a:nth-of-type(5)){white-space:nowrap}
+/* 管子、圖案、票 */
+.q-pipe{fill:var(--rule2);stroke:var(--ink3);stroke-width:1.4}.tB .q-pipe,.tA .q-pipe{fill:color-mix(in srgb,var(--ink) 6%,transparent)}.q-fl{fill:var(--ink3)}.q-ext{fill:none;stroke:var(--ink3);stroke-width:1.4;stroke-dasharray:5 4}.q-x{fill:none;stroke:var(--gold);stroke-width:5;stroke-linecap:round}.q-gap{fill:var(--paper)}.tA .q-gap{fill:var(--tintA)}.tB .q-gap{fill:var(--tintB)}
+.q-q{font-size:17px;font-weight:700;paint-order:stroke;stroke:var(--paper);stroke-width:7px}.q-br{fill:none;stroke:var(--ink3);stroke-width:1.2}
+.q-i0{fill:var(--paper);stroke:var(--ink3);stroke-width:1.1}.tA .q-i0{fill:var(--tintA)}.tB .q-i0{fill:var(--tintB)}.q-gone{fill:none;stroke:var(--seatx);stroke-width:1.6;stroke-dasharray:4 3}.q-pan{fill:var(--rule2)}.tA .q-pan,.tB .q-pan{fill:color-mix(in srgb,var(--ink) 6%,transparent)}
+.q-no{fill:none;stroke:var(--ink3);stroke-width:1.4}
+/* 等級、時間線、達標章 */
+.q-lv{fill:color-mix(in srgb,var(--gold) var(--s),var(--paper))}.q-lva{fill:color-mix(in srgb,var(--gold) calc(var(--s)*.4),var(--paper))}
+.q-riser{stroke:var(--ink3);stroke-width:1.2;stroke-dasharray:2 3}.q-en{font-size:10.5px;fill:var(--ink3)!important;letter-spacing:.04em}
+.q-zoom{fill:var(--zoom)}.q-lane{stroke:var(--rule);stroke-width:2}.tB .q-lane,.tA .q-lane{stroke:color-mix(in srgb,var(--ink) 14%,transparent)}
+.q-stamp{fill:var(--fed)}.q-stamp0{fill:none;stroke:var(--goldtx);stroke-width:2;stroke-dasharray:5 4}
+.fig .plot use:hover{opacity:.85}
+@media (max-width:940px){.hero:has(.cmap) .hero-in{padding:0 24px;gap:0}.hero:has(.cmap) .hero-t{padding:30px 0 26px}.hero:has(.cmap) .hero-v{max-width:none}}
+@media (min-width:721px) and (max-width:940px){.hero:has(.cmap) .hero-v{margin:0 -24px;padding:0 52px 0 24px;overflow:hidden}}
+@media (min-width:721px) and (max-width:830px){.plot-w{margin-left:-16px;margin-right:-16px}}
+@media (max-width:720px){
+  .cnt{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.cnt>div b{font-size:27px}.cnt>div span{font-size:13px;line-height:1.6;word-break:keep-all}
+  section{padding:52px 0 54px}section.src,.src{padding-top:60px}.fig{margin-top:46px}h3.subh{margin-top:46px}.kn{padding-bottom:22px}
+  .map-w{display:none}.map-n{display:block}
+  .hero:has(.cmap) .hero-in{padding:0 20px}.hero:has(.cmap) .hero-t{padding:12px 0 0}.h1b{margin-top:14px}.asof{margin-top:12px}.hero:has(.cmap) .map-n{margin:0 -20px;width:calc(100% + 40px);overflow:hidden}.hero:has(.cmap) .hero-v .cap{margin:8px -12px 16px;background:none}
+  .prog{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr;padding:18px 14px 18px}
+  .prog li{display:block;padding:20px 0 0;font-size:12.5px;line-height:1.45;text-align:center}
+  .prog li b{font-size:13px;min-width:0;letter-spacing:-.02em}
+  .prog li::before,.prog li.now::before{left:50%;transform:translateX(-50%);top:3px}.prog li.now::before{top:-1px}
+  .prog li::after,.prog li.next::after,.prog li.now::after{left:50%;right:-50%;top:8px;bottom:auto;width:auto;height:1px}
+  .keys{padding:14px 0 18px}.keys>div,.keys>div:first-child{display:grid;grid-template-columns:128px minmax(0,1fr);gap:14px;align-items:center;padding:13px 0}
+  .keys b{font-size:30px;white-space:normal}.keys b small{font-size:.5em;margin-left:.2em}.keys>div>span{margin-top:0;font-size:15px;line-height:1.55}
+}
+/* 點開「看數字」：表格太寬就在自己的框裡左右滑，不要把整頁撐寬（2026-12-22 查到手機上會撐寬） */
+.dt[open]{min-width:0;max-width:100%}
+
+/* 這篇自帶的圖表樣式 */
+
+/* 12/19 以前文章的圖表補充 */
+:root{--mid-bg:color-mix(in srgb,var(--gold) 15%,var(--paper));--tw-bg:var(--mid-bg)}:root[data-mode="dark"]{--mid-bg:color-mix(in srgb,var(--gold) 26%,var(--paper));--bad-bg:color-mix(in srgb,var(--bad) 26%,var(--paper))}
+.ms .bars i{background:var(--b-net)}.ms .bars i.wait{background:var(--mid)}
+.seg.no{background:repeating-linear-gradient(45deg,var(--b-oth) 0 6px,transparent 6px 12px)}.seg.no[class*=" "]{box-shadow:inset 0 0 0 1px var(--b-oth)}.seg.oth,.seg.real{background:var(--b-oth)}.keyl i.hatch{background:repeating-linear-gradient(45deg,var(--b-oth) 0 3px,transparent 3px 6px)!important;box-shadow:inset 0 0 0 1px var(--b-oth)}
+.ptbl .hi,.ctbl .hi{color:var(--goldtx)}.ptbl .ok,.ctbl .ok{color:var(--acc)}.ptbl .bad,.ctbl .bad{color:var(--bad)}.ptbl tr.flip small{margin-left:.6em}
+.rr .nm small{display:block;font-weight:400;font-size:13.5px;color:var(--ink3)}
+.pchart .br .tr i.out{background:var(--bad)}.pr.now .pn{color:var(--goldtx)}
+ol.tl li.big.us::before{background:var(--fed);border-color:var(--fed)}ol.tl .d{word-break:keep-all;overflow-wrap:normal}
+ol.ladder,section ol.steps{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--rule)}ol.ladder li,section ol.steps li{position:relative;padding:11px 0 11px 26px;border-bottom:1px solid var(--rule);line-height:1.6;color:var(--ink2)}ol.ladder li b,section ol.steps li b{display:inline-block;min-width:9.5em;margin-right:14px;color:var(--ink)}ol.ladder li::before,section ol.steps li::before{content:"";position:absolute;left:2px;top:18px;width:11px;height:11px;border-radius:50%;box-sizing:border-box;border:1.5px solid var(--ink3)}ol.ladder li.done::before,section ol.steps li.done::before{background:var(--fed);border-color:var(--fed)}ol.ladder li.now::before,section ol.steps li.now::before{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 4px var(--mid-bg)}ol.ladder li.now b,section ol.steps li.now b{color:var(--goldtx)}
+.ruler{display:flex;margin-top:14px;font-size:14px;color:var(--ink2)}.ruler>span{border-top:2px solid var(--b-add);padding:6px 8px 0;text-align:center;min-width:0;text-wrap:balance}.ruler>span.wait{border-top-color:var(--gold)}.ms .ruler>span:not(.wait){border-top-color:var(--rule)}
+.bg-cards,.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 48px;margin-top:18px}.gloss{font-size:16px;line-height:1.8;color:var(--ink2)}.gloss>div,.bgc{border-top:1px solid var(--rule);padding-top:14px}.gloss>div>b:first-child{display:block;color:var(--ink)}.bgc h3{font-size:19px;line-height:1.6}.bgc p,.bgc li{font-size:16px;line-height:1.8;color:var(--ink2);margin-top:8px}.bgc ul,.myth ul{padding-left:1.2em;margin:0}
+.myth{margin-top:26px;background:var(--mid-bg);padding:18px 22px;font-size:16px;line-height:1.8}.myth h3{font-size:18px;color:var(--goldtx)}.myth li{margin-top:8px}
+.aside-fig sup a{color:var(--ink2)}.cc .top.row{float:none;flex-wrap:wrap;margin:0 0 8px}.card.cc .top{float:none;flex-wrap:wrap;align-items:center;margin:0 0 8px;font-size:18px;line-height:1.5}
+.rkey i.net{background:var(--b-net)}.rkey i.add{background:var(--b-add)}.rkey i.oth{background:var(--b-oth)}
+.nr .d small{display:block;font-family:var(--sans);font-weight:400;font-size:14.5px;line-height:1.6;color:var(--ink3)}
+.ctbl caption,.ptbl caption{text-align:left;font-weight:700;font-size:17px;line-height:1.6;padding:0 0 12px;color:var(--ink)}.ctbl caption.note,.ptbl caption.note{font-weight:400;font-size:15px;color:var(--ink2)}
+.ctbl td:first-child{min-width:7.6em}.ctbl td:first-child div>small{display:block}.g:empty{height:64px}.g>.g2{grid-column:text/end;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 40px;margin-top:80px}.g>.bg-cards,.g>.gloss,.g>.myth{grid-column:text/end}.g>.bg-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.chip{margin-right:.5em}.rul .r .chip{margin-right:0}.seg.ok,i[style*="var(--ok)"]{box-shadow:inset 0 0 0 1.5px var(--fed)}
+.f-prop{--c:var(--gold)}.f-alt{--c:var(--bad)}.qline{display:block;margin-top:8px;font-size:15px;line-height:1.7;color:var(--ink3)}section .kicker{font-size:14px;font-weight:700;color:var(--ink3);margin:0}
+.pr .br .tr i.c-zero{background:var(--ok)!important;min-width:4px}
+@media(max-width:820px){.ctbl caption{display:block;width:auto;padding:14px 0 4px}.ctbl td:first-child small{display:block}.ctbl td:first-child{min-width:0}.g>.g2,.g>.bg-cards{grid-template-columns:1fr}.g>.g2,.g>.bg-cards,.g>.gloss,.g>.myth{grid-column:text}ol.ladder li b,section ol.steps li b{display:block;margin-right:0}.ptbl:not(.fit) td:last-child:not(.num){min-width:15em}.bg-cards,.gloss{grid-template-columns:1fr}.ruler{font-size:13px}.ruler>span{padding-left:3px;padding-right:3px}.ruler>span:not(.s){min-width:3.6em}.ptbl td:first-child{min-width:7em}}
+.tone-mid>.h,.tone-bad>.h{padding:10px 14px}
+.fnote p{overflow-wrap:anywhere}.note .hi{color:var(--goldtx)}.note .ok{color:var(--acc)}.note .bad{color:var(--bad)}
+.fig>.plot2:first-child>.rul{border-top:0;margin-top:0;padding-top:0}.fig>.plot2:first-child>:first-child>h4:first-child,.fig>.plot2:first-child>:first-child>:first-child>h4:first-child{margin-top:0}
+</style><style>:root{--hero:#25235a;--hero2:#322f73;--heroink:#f4f3ff;--heromut:#bbb8e6;--heroline:#484590;--bright:#ff9478;--acc:#514cbe;--fed:#514cbe;--fedsoft:#e0dff6;--gold:#c94722;--goldtx:#ab3b1c;--over:#514cbe;--under:#aaa6e3;--t5:#aaa6e3;--t10:#514cbe;--t15:#c94722;--tintA:#f5f5fc;--tintB:#fdf2ee;--onA:#0b1512;--onB:#ffffff;--onH:#ffffff;--cland:#424071;--csea:#25235a;--cbord:#63618c;--csub:#8281a4;--croute:#f4f3ff}</style>
+</head>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="hatch" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="var(--rule)"/><line x1="0" y1="0" x2="0" y2="7" stroke="var(--ink3)" stroke-width="2"/></pattern></defs></svg>
+<header class="hero">
+<div class="site"><a class="brand" href="../../index.html">charles16888</a><nav aria-label="網站"><a href="../../category.html?cat=sectors">族群</a><a href="../../category.html?cat=taiex">大盤</a><a href="../../category.html?cat=calendar">行事曆</a><a href="../../category.html?cat=txo">選擇權</a><a href="../../category.html?cat=chips">籌碼</a><a href="../../category.html?cat=stocks">個股</a><a href="../../category.html?cat=research">研報統計</a><a href="../../category.html?cat=us-watch">美股觀察</a><a href="../../category.html?cat=ai-research">AI 研析</a><a href="../../category.html?cat=news-analysis" aria-current=page>新聞解析</a></nav></div>
+<div class="hero-in"><div class="hero-t"><p class="kick">新<span class="nb">聞解析</span></p>
+<h1><span class="h1a">中企租海外<br>AI算力受限</span><span class="h1b"><span class="ph">碰到<wbr>兩道<wbr>線<wbr>之一<wbr>要先拿<wbr>美國<wbr>許可，</span><span class="ph">美國境內<wbr>規則<wbr>還沒公布</span></span></h1><p class="asof">資料截至 2026-⁠12-⁠26 15:15（台<span class="nb">灣時間）</span></p></div>
+<div class="hero-v"><svg class="map-w cvis" viewBox="0 0 622 396.6" role="img" aria-label="封面圖：封面的伺服器：智庫推估 2026 年底中國公司在境外租用約 64 萬顆 B300 等效的算力，亮的 8 台是放在美國境內的部分，約 13%。" xmlns="http://www.w3.org/2000/svg"><defs><symbol id="x1" viewBox="0 0 18 22" overflow="visible"><path d="M1.2,0h15.6a1.2,1.2 0 0 1 1.2,1.2v4a1.2,1.2 0 0 1 -1.2,1.2h-15.6a1.2,1.2 0 0 1 -1.2,-1.2v-4a1.2,1.2 0 0 1 1.2,-1.2zM2.4,3.2a1,1 0 1 0 2,0a1,1 0 1 0 -2,0zM8.5,2.7h7v1h-7zM1.2,7.8h15.6a1.2,1.2 0 0 1 1.2,1.2v4a1.2,1.2 0 0 1 -1.2,1.2h-15.6a1.2,1.2 0 0 1 -1.2,-1.2v-4a1.2,1.2 0 0 1 1.2,-1.2zM2.4,11a1,1 0 1 0 2,0a1,1 0 1 0 -2,0zM8.5,10.5h7v1h-7zM1.2,15.6h15.6a1.2,1.2 0 0 1 1.2,1.2v4a1.2,1.2 0 0 1 -1.2,1.2h-15.6a1.2,1.2 0 0 1 -1.2,-1.2v-4a1.2,1.2 0 0 1 1.2,-1.2zM2.4,18.8a1,1 0 1 0 2,0a1,1 0 1 0 -2,0zM8.5,18.3h7v1h-7z" fill-rule="evenodd"/></symbol></defs><text x="-3.12" y="93.36" style="font-size:104px;font-weight:800;fill:var(--bright)" letter-spacing="-2.1">8／64</text><text x="2" y="128.36" style="font-size:20px;font-weight:600;fill:var(--heroink)">中企境外租的算力，在美國的部分</text><use href="#x1" x="0" y="162.36" width="31.82" height="38.89" fill="var(--bright)"/><use href="#x1" x="39.46" y="162.36" width="31.82" height="38.89" fill="var(--bright)"/><use href="#x1" x="78.92" y="162.36" width="31.82" height="38.89" fill="var(--bright)"/><use href="#x1" x="118.37" y="162.36" width="31.82" height="38.89" fill="var(--bright)"/><use href="#x1" x="157.83" y="162.36" width="31.82" height="38.89" fill="var(--bright)"/><use href="#x1" x="197.29" y="162.36" width="31.82" height="38.89" fill="var(--bright)"/><use href="#x1" x="236.75" y="162.36" width="31.82" height="38.89" fill="var(--bright)"/><use href="#x1" x="276.21" y="162.36" width="31.82" height="38.89" fill="var(--bright)"/><use href="#x1" x="315.67" y="162.36" width="31.82" height="38.89" fill="var(--heroline)"/><use href="#x1" x="355.12" y="162.36" width="31.82" height="38.89" fill="var(--heroline)"/><use href="#x1" x="394.58" y="162.36" width="31.82" height="38.89" fill="var(--heroline)"/><use href="#x1" x="434.04" y="162.36" width="31.82" height="38.89" fill="var(--heroline)"/><use href="#x1" x="473.5" y="162.36" width="31.82" height="38.89" fill="var(--heroline)"/><use href="#x1" x="512.96" y="162.36" width="31.82" height="38.89" fill="var(--heroline)"/><use href="#x1" x="552.41" y="162.36" width="31.82" height="38.89" fill="var(--heroline)"/><use href="#x1" x="591.87" y="162.36" width="31.82" height="38.89" fill="var(--heroline)"/><use href="#x1" x="0" y="212.92" width="31.82" height="38.89" fill="var(--heroline)"/><use href="#x1" x="39.46" y="212.92" width="31.82" height="38.89" fill="var(--heroline)"/><use href="#x1" x="78.92" y="212.92" width="31.82" height="38.89" fill="var(--heroline)"/><use href="#x1" x="118.37" y="212.92" width="31.82" height="38.89" fill="var(--heroline)"/><use href="#x1" x="157.83" y="212.92" width="31.82" height="38.89" fill="var(--heroline)"/><use href="#x1" x="197.29" y="212.92" width="31.82" height="38.89" fill="var(--heroline)"/><use href="#x1" x="236.75" y="212.92" width="31.82" height="38.89" fill="var(--heroline)"/><use href="#x1" x="276.21" y="212.92" width="31.82" height="38.89" fill="var(--heroline)"/><use href="#x1" x="315.67" y="212.92" width="31.82" height="38.89" fill="var(--heroline)"/><use href="#x1" x="355.12" y="212.92" width="31.82" height="38.89" fill="var(--heroline)"/><use href="#x1" x="394.58" y="212.92" width="31.82" height="38.89" fill="var(--heroline)"/><use href="#x1" x="434.04" y="212.92" width="31.82" height="38.89" fill="var(--heroline)"/><use href="#x1" x="473.5" y="212.92" width="31.82" height="38.89" fill="var(--heroline)"/><use href="#x1" x="512.96" y="212.92" width="31.82" height="38.89" fill="var(--heroline)"/><use href="#x1" x="552.41" y="212.92" width="31.82" height="38.89" fill="var(--heroline)"/><use href="#x1" x="591.87" y="212.92" width="31.82" height="38.89" fill="var(--heroline)"/><use href="#x1" x="0" y="263.48" width="31.82" height="38.89" fill="var(--heroline)"/><use href="#x1" x="39.46" y="263.48" width="31.82" height="38.89" fill="var(--heroline)"/><use href="#x1" x="78.92" y="263.48" width="31.82" height="38.89" fill="var(--heroline)"/><use href="#x1" x="118.37" y="263.48" width="31.82" height="38.89" fill="var(--heroline)"/><use href="#x1" x="157.83" y="263.48" width="31.82" height="38.89" fill="var(--heroline)"/><use href="#x1" x="197.29" y="263.48" width="31.82" height="38.89" fill="var(--heroline)"/><use href="#x1" x="236.75" y="263.48" width="31.82" height="38.89" fill="var(--heroline)"/><use href="#x1" x="276.21" y="263.48" width="31.82" height="38.89" fill="var(--heroline)"/><use href="#x1" x="315.67" y="263.48" width="31.82" height="38.89" fill="var(--heroline)"/><use href="#x1" x="355.12" y="263.48" width="31.82" height="38.89" fill="var(--heroline)"/><use href="#x1" x="394.58" y="263.48" width="31.82" height="38.89" fill="var(--heroline)"/><use href="#x1" x="434.04" y="263.48" width="31.82" height="38.89" fill="var(--heroline)"/><use href="#x1" x="473.5" y="263.48" width="31.82" height="38.89" fill="var(--heroline)"/><use href="#x1" x="512.96" y="263.48" width="31.82" height="38.89" fill="var(--heroline)"/><use href="#x1" x="552.41" y="263.48" width="31.82" height="38.89" fill="var(--heroline)"/><use href="#x1" x="591.87" y="263.48" width="31.82" height="38.89" fill="var(--heroline)"/><use href="#x1" x="0" y="314.04" width="31.82" height="38.89" fill="var(--heroline)"/><use href="#x1" x="39.46" y="314.04" width="31.82" height="38.89" fill="var(--heroline)"/><use href="#x1" x="78.92" y="314.04" width="31.82" height="38.89" fill="var(--heroline)"/><use href="#x1" x="118.37" y="314.04" width="31.82" height="38.89" fill="var(--heroline)"/><use href="#x1" x="157.83" y="314.04" width="31.82" height="38.89" fill="var(--heroline)"/><use href="#x1" x="197.29" y="314.04" width="31.82" height="38.89" fill="var(--heroline)"/><use href="#x1" x="236.75" y="314.04" width="31.82" height="38.89" fill="var(--heroline)"/><use href="#x1" x="276.21" y="314.04" width="31.82" height="38.89" fill="var(--heroline)"/><use href="#x1" x="315.67" y="314.04" width="31.82" height="38.89" fill="var(--heroline)"/><use href="#x1" x="355.12" y="314.04" width="31.82" height="38.89" fill="var(--heroline)"/><use href="#x1" x="394.58" y="314.04" width="31.82" height="38.89" fill="var(--heroline)"/><use href="#x1" x="434.04" y="314.04" width="31.82" height="38.89" fill="var(--heroline)"/><use href="#x1" x="473.5" y="314.04" width="31.82" height="38.89" fill="var(--heroline)"/><use href="#x1" x="512.96" y="314.04" width="31.82" height="38.89" fill="var(--heroline)"/><use href="#x1" x="552.41" y="314.04" width="31.82" height="38.89" fill="var(--heroline)"/><use href="#x1" x="591.87" y="314.04" width="31.82" height="38.89" fill="var(--heroline)"/><text x="0" y="384.6" style="font-size:15px;font-weight:500;fill:var(--heromut)">一台＝1萬顆B300等效</text></svg><svg class="map-n cvis" viewBox="0 0 390 262.25" role="img" aria-label="封面圖：封面的伺服器：智庫推估 2026 年底中國公司在境外租用約 64 萬顆 B300 等效的算力，亮的 8 台是放在美國境內的部分，約 13%。" xmlns="http://www.w3.org/2000/svg"><defs><symbol id="x2" viewBox="0 0 18 22" overflow="visible"><path d="M1.2,0h15.6a1.2,1.2 0 0 1 1.2,1.2v4a1.2,1.2 0 0 1 -1.2,1.2h-15.6a1.2,1.2 0 0 1 -1.2,-1.2v-4a1.2,1.2 0 0 1 1.2,-1.2zM2.4,3.2a1,1 0 1 0 2,0a1,1 0 1 0 -2,0zM8.5,2.7h7v1h-7zM1.2,7.8h15.6a1.2,1.2 0 0 1 1.2,1.2v4a1.2,1.2 0 0 1 -1.2,1.2h-15.6a1.2,1.2 0 0 1 -1.2,-1.2v-4a1.2,1.2 0 0 1 1.2,-1.2zM2.4,11a1,1 0 1 0 2,0a1,1 0 1 0 -2,0zM8.5,10.5h7v1h-7zM1.2,15.6h15.6a1.2,1.2 0 0 1 1.2,1.2v4a1.2,1.2 0 0 1 -1.2,1.2h-15.6a1.2,1.2 0 0 1 -1.2,-1.2v-4a1.2,1.2 0 0 1 1.2,-1.2zM2.4,18.8a1,1 0 1 0 2,0a1,1 0 1 0 -2,0zM8.5,18.3h7v1h-7z" fill-rule="evenodd"/></symbol></defs><text x="-1.98" y="59.44" style="font-size:66px;font-weight:800;fill:var(--bright)" letter-spacing="-1.3">8／64</text><text x="2" y="87.44" style="font-size:16px;font-weight:600;fill:var(--heroink)">中企境外租的算力，在美國的部分</text><use href="#x2" x="0" y="111.44" width="19.95" height="24.39" fill="var(--bright)"/><use href="#x2" x="24.74" y="111.44" width="19.95" height="24.39" fill="var(--bright)"/><use href="#x2" x="49.48" y="111.44" width="19.95" height="24.39" fill="var(--bright)"/><use href="#x2" x="74.22" y="111.44" width="19.95" height="24.39" fill="var(--bright)"/><use href="#x2" x="98.96" y="111.44" width="19.95" height="24.39" fill="var(--bright)"/><use href="#x2" x="123.7" y="111.44" width="19.95" height="24.39" fill="var(--bright)"/><use href="#x2" x="148.44" y="111.44" width="19.95" height="24.39" fill="var(--bright)"/><use href="#x2" x="173.18" y="111.44" width="19.95" height="24.39" fill="var(--bright)"/><use href="#x2" x="197.93" y="111.44" width="19.95" height="24.39" fill="var(--heroline)"/><use href="#x2" x="222.67" y="111.44" width="19.95" height="24.39" fill="var(--heroline)"/><use href="#x2" x="247.41" y="111.44" width="19.95" height="24.39" fill="var(--heroline)"/><use href="#x2" x="272.15" y="111.44" width="19.95" height="24.39" fill="var(--heroline)"/><use href="#x2" x="296.89" y="111.44" width="19.95" height="24.39" fill="var(--heroline)"/><use href="#x2" x="321.63" y="111.44" width="19.95" height="24.39" fill="var(--heroline)"/><use href="#x2" x="346.37" y="111.44" width="19.95" height="24.39" fill="var(--heroline)"/><use href="#x2" x="371.11" y="111.44" width="19.95" height="24.39" fill="var(--heroline)"/><use href="#x2" x="0" y="143.14" width="19.95" height="24.39" fill="var(--heroline)"/><use href="#x2" x="24.74" y="143.14" width="19.95" height="24.39" fill="var(--heroline)"/><use href="#x2" x="49.48" y="143.14" width="19.95" height="24.39" fill="var(--heroline)"/><use href="#x2" x="74.22" y="143.14" width="19.95" height="24.39" fill="var(--heroline)"/><use href="#x2" x="98.96" y="143.14" width="19.95" height="24.39" fill="var(--heroline)"/><use href="#x2" x="123.7" y="143.14" width="19.95" height="24.39" fill="var(--heroline)"/><use href="#x2" x="148.44" y="143.14" width="19.95" height="24.39" fill="var(--heroline)"/><use href="#x2" x="173.18" y="143.14" width="19.95" height="24.39" fill="var(--heroline)"/><use href="#x2" x="197.93" y="143.14" width="19.95" height="24.39" fill="var(--heroline)"/><use href="#x2" x="222.67" y="143.14" width="19.95" height="24.39" fill="var(--heroline)"/><use href="#x2" x="247.41" y="143.14" width="19.95" height="24.39" fill="var(--heroline)"/><use href="#x2" x="272.15" y="143.14" width="19.95" height="24.39" fill="var(--heroline)"/><use href="#x2" x="296.89" y="143.14" width="19.95" height="24.39" fill="var(--heroline)"/><use href="#x2" x="321.63" y="143.14" width="19.95" height="24.39" fill="var(--heroline)"/><use href="#x2" x="346.37" y="143.14" width="19.95" height="24.39" fill="var(--heroline)"/><use href="#x2" x="371.11" y="143.14" width="19.95" height="24.39" fill="var(--heroline)"/><use href="#x2" x="0" y="174.84" width="19.95" height="24.39" fill="var(--heroline)"/><use href="#x2" x="24.74" y="174.84" width="19.95" height="24.39" fill="var(--heroline)"/><use href="#x2" x="49.48" y="174.84" width="19.95" height="24.39" fill="var(--heroline)"/><use href="#x2" x="74.22" y="174.84" width="19.95" height="24.39" fill="var(--heroline)"/><use href="#x2" x="98.96" y="174.84" width="19.95" height="24.39" fill="var(--heroline)"/><use href="#x2" x="123.7" y="174.84" width="19.95" height="24.39" fill="var(--heroline)"/><use href="#x2" x="148.44" y="174.84" width="19.95" height="24.39" fill="var(--heroline)"/><use href="#x2" x="173.18" y="174.84" width="19.95" height="24.39" fill="var(--heroline)"/><use href="#x2" x="197.93" y="174.84" width="19.95" height="24.39" fill="var(--heroline)"/><use href="#x2" x="222.67" y="174.84" width="19.95" height="24.39" fill="var(--heroline)"/><use href="#x2" x="247.41" y="174.84" width="19.95" height="24.39" fill="var(--heroline)"/><use href="#x2" x="272.15" y="174.84" width="19.95" height="24.39" fill="var(--heroline)"/><use href="#x2" x="296.89" y="174.84" width="19.95" height="24.39" fill="var(--heroline)"/><use href="#x2" x="321.63" y="174.84" width="19.95" height="24.39" fill="var(--heroline)"/><use href="#x2" x="346.37" y="174.84" width="19.95" height="24.39" fill="var(--heroline)"/><use href="#x2" x="371.11" y="174.84" width="19.95" height="24.39" fill="var(--heroline)"/><use href="#x2" x="0" y="206.55" width="19.95" height="24.39" fill="var(--heroline)"/><use href="#x2" x="24.74" y="206.55" width="19.95" height="24.39" fill="var(--heroline)"/><use href="#x2" x="49.48" y="206.55" width="19.95" height="24.39" fill="var(--heroline)"/><use href="#x2" x="74.22" y="206.55" width="19.95" height="24.39" fill="var(--heroline)"/><use href="#x2" x="98.96" y="206.55" width="19.95" height="24.39" fill="var(--heroline)"/><use href="#x2" x="123.7" y="206.55" width="19.95" height="24.39" fill="var(--heroline)"/><use href="#x2" x="148.44" y="206.55" width="19.95" height="24.39" fill="var(--heroline)"/><use href="#x2" x="173.18" y="206.55" width="19.95" height="24.39" fill="var(--heroline)"/><use href="#x2" x="197.93" y="206.55" width="19.95" height="24.39" fill="var(--heroline)"/><use href="#x2" x="222.67" y="206.55" width="19.95" height="24.39" fill="var(--heroline)"/><use href="#x2" x="247.41" y="206.55" width="19.95" height="24.39" fill="var(--heroline)"/><use href="#x2" x="272.15" y="206.55" width="19.95" height="24.39" fill="var(--heroline)"/><use href="#x2" x="296.89" y="206.55" width="19.95" height="24.39" fill="var(--heroline)"/><use href="#x2" x="321.63" y="206.55" width="19.95" height="24.39" fill="var(--heroline)"/><use href="#x2" x="346.37" y="206.55" width="19.95" height="24.39" fill="var(--heroline)"/><use href="#x2" x="371.11" y="206.55" width="19.95" height="24.39" fill="var(--heroline)"/><text x="0" y="252.25" style="font-size:12.5px;font-weight:500;fill:var(--heromut)">一台＝1萬顆B300等效</text></svg><p class="cap">封面的伺服器：智庫推估 2026 年底中國公司在境外租用約 64 萬顆 B300 等效的算力，亮的 8 台是放在美國境內的部分，約 13%。</p></div></div><div class="prog-w"><ol class="prog" aria-label="進度：2026 年 11 月 19 日海外機房規則生效；12 月 16 日美國境內規則送白宮審查（現在）；美國境內規則公布日期未定；2027 年 2 月 17 日既有機房的授權期限"><li class="done"><b>海外<wbr/>生效</b><span class="pd">2026-⁠11-⁠19</span></li><li class="now"><b>境內<wbr/>送審</b><span class="pd">2026-⁠12-⁠16</span></li><li class="next"><b>境內<wbr/>公布</b><span class="pd">日期未定</span></li><li class="next"><b>舊<wbr/>客<wbr/>期限</b><span class="pd">2027-⁠02-⁠17</span></li></ol></div></header>
+<div class="g"><div class="keys full" role="group" aria-label="三個重點：許可門檻是超過 1,200 萬 TPP，換算約 758 顆 H100；2027 年 2 月 17 日是既有機房取得授權的期限；美國境內機房規則還沒公布"><div><b>758<small>顆</small></b><span>許可門檻換算成 H100<br/>條件是超過 1,200 萬 T<span class="nb">PP<sup><a href="#fn1">1</a><a href="#fn8">8</a></sup></span></span></div><div><b>2/17</b><span>2027 年，既有機房<br/>取得美方<span class="nb">授權的期限<sup><a href="#fn2">2</a></sup></span></span></div><div><b>未公布</b><span>美國境內機房的規則<br/>12/16 起<span class="nb">白宮審查中<sup><a href="#fn4">4</a></sup></span></span></div></div></div>
+<div class="g concl-w"><div class="full concl-r"></div><h2 class="lab clh">先看結論</h2><div class="w clb"><dl class="know"><div><dt>之前已經知道的</dt><dd>美國 11/19 起管海外機房：租給中國公司的算力合計超過 1,200 萬 TPP（算力的計分單位），或中國公司用掉機房過半算力，<span class="nb">都要許可。<sup><a href="#fn1">1</a></sup></span></dd></div><div><dt>這次新增的</dt><dd>管美國境內機房的規則 12/16 送進白宮審查。國會通過的 S.6088 法案也要求另訂一套遠端取用規則，12/21 已<span class="nb">送呈總統。<sup><a href="#fn4">4</a><a href="#fn5">5</a><a href="#fn6">6</a></sup></span></dd></div><div><dt>還沒定的</dt><dd>美國境內的門檻、例外和現有租約怎麼處理，都還看不到。機房實際空了多少，也還沒有<span class="nb">業者公布。<sup><a href="#fn4">4</a></sup></span></dd></div><div><dt>下一個驗證點</dt><dd>美國境內規則公布的條文（日期未定），以及 2027-⁠02-⁠17 海外既有機房的<span class="nb">授權期限。<sup><a href="#fn2">2</a><a href="#fn4">4</a></sup></span></dd></div></dl><nav class="jump">
+<a href="#s1">看哪些租法要許可 ↓</a>
+<a href="#s3">看機房會少收多少 ↓</a>
+</nav><details class="pop">
+<summary>來源等級說明</summary>
+<div>
+<p><span class="lv lvA">A</span> 政府公告、法令，或公司自己公布的規格、價格與營<span class="nb">運數字</span></p>
+<p><span class="lv lvB">B</span> 兩個以上獨立來源一致（這篇沒<span class="nb">有用到）</span></p>
+<p><span class="lv lvC">C</span> 單一媒體，只<span class="nb">引標題</span></p>
+<p><span class="lv lvU">單方說法</span> 當事人或智庫自己的主張、估計<span class="nb">或預測</span></p>
+<p><span class="rj">研究者推算</span> 用公開數字換算出來的，文件沒有<span class="nb">直接寫</span></p>
+</div>
+</details></div></div>
+<main><div class="rail"><nav class="toc" aria-label="這篇的章節"><a href="#s1"><i>1</i><span>規則寫了什麼</span></a><a href="#s2"><i>2</i><span>13% 是什麼</span></a><a href="#s3"><i>3</i><span>租金與利用率</span></a><a href="#s4"><i>4</i><span>各方怎麼說</span></a><a href="#s5"><i>5</i><span>對台灣</span></a><a href="#s6"><i>6</i><span>接下來看什麼</span></a><a href="#sources"><i>·</i><span>來源</span></a></nav></div><section id="s1" class=""><div class="g"><h2 class="sec"><span class="k"><i>1</i>規則寫了什麼</span><span class="c"><span class="ph">海外<wbr>機房<wbr>有<wbr>兩道線：</span><span class="ph">租給<wbr>中企的<wbr>算<wbr>力<wbr>太多，</span><span class="ph">或<wbr>中企<wbr>用掉<wbr>超過<wbr>一半，</span><span class="ph">都要美國<wbr>許可</span></span></h2><p class="take">買不到先進晶片，改成遠端租用，現在也要看美國的規則。美國商務部工業與安全局（BIS）的規則 11/19 生效，管的是海外機房能不能把受管制的 AI 晶片租給中國公司。超過線不等於一律禁止，要先申請，BIS <span class="nb">逐案審查。<sup><a href="#fn1">1</a></sup></span></p><figure class="fig w first"><figcaption><h3 class="ft">三套<wbr>規則<wbr>只有<wbr>一套<wbr>已經<wbr>生效</h3><p class="fs">一欄是一套規則，一列是一個問題。先看「現在有效嗎」，再看管誰、門<span class="nb">檻多少。</span></p></figcaption><ul class="lg q-lg"><li><svg viewBox="0 0 18 18" aria-hidden="true"><circle class="q-y" cx="9" cy="9" r="7.4" /><path class="q-tick" d="M5.67,9.15l2.37,2.52l4.14,-4.88" /></svg>已經寫明</li><li><svg viewBox="0 0 18 18" aria-hidden="true"><circle class="q-n" cx="9" cy="9" r="6.6" /><path class="q-y2" d="M9,2.4a6.6,6.6 0 0 1 0,13.2z" /></svg>只寫了一部分</li><li><svg viewBox="0 0 18 18" aria-hidden="true"><circle class="q-n" cx="9" cy="9" r="6.6" /></svg>還沒有效力</li><li><svg viewBox="0 0 18 18" aria-hidden="true"><line class="q-dash" x1="4.56" y1="9" x2="13.44" y2="9"/><rect class="hit" x="1.6" y="1.6" width="14.8" height="14.8" /></svg>沒公布或沒列</li></ul><div class="plot plot-w"><svg class="" viewBox="0 0 936 322" role="img" aria-label="三套規則只有一套已經生效" xmlns="http://www.w3.org/2000/svg"><text class="lbb2" x="116.9" y="20" >11/19 規則</text><text class="lbb2" x="389.93" y="20" >S.6088</text><text class="lbb2" x="662.97" y="20" >美國境內規則</text><line class="axis" x1="0" y1="34" x2="936" y2="34"/><text class="lbs lbh" x="0" y="62" >現在有效嗎</text><circle class="q-y" cx="125.9" cy="57" r="8.5" data-t="現在有效嗎|11/19 規則：11/19 起生效" /><path class="q-tick" d="M122.08,57.17l2.72,2.89l4.76,-5.61" /><text class="q-ct" x="142.9" y="62" >11/19 起生效</text><circle class="q-n" cx="398.93" cy="57" r="7.7" data-t="現在有效嗎|S.6088：送呈、未見簽署" /><text class="q-ct q-dim" x="415.93" y="62" >送呈、未見簽署</text><circle class="q-n" cx="671.97" cy="57" r="7.7" data-t="現在有效嗎|美國境內規則：白宮審查中" /><text class="q-ct q-dim" x="688.97" y="62" >白宮審查中</text><line class="grid" x1="0" y1="80" x2="936" y2="80"/><text class="lbs lbh" x="0" y="108" >管哪裡的機房</text><circle class="q-y" cx="125.9" cy="103" r="8.5" data-t="管哪裡的機房|11/19 規則：針對海外機房" /><path class="q-tick" d="M122.08,103.17l2.72,2.89l4.76,-5.61" /><text class="q-ct" x="142.9" y="108" >針對海外機房</text><circle class="q-n" cx="398.93" cy="103" r="7.7" data-t="管哪裡的機房|S.6088：沒限定地點" /><path class="q-y2" d="M398.93,95.3a7.7,7.7 0 0 1 0,15.4z" /><text class="q-ct" x="415.93" y="108" >沒限定地點</text><circle class="q-n" cx="671.97" cy="103" r="7.7" data-t="管哪裡的機房|美國境內規則：名稱寫美國機房" /><path class="q-y2" d="M671.97,95.3a7.7,7.7 0 0 1 0,15.4z" /><text class="q-ct" x="688.97" y="108" >名稱寫美國機房</text><line class="grid" x1="0" y1="126" x2="936" y2="126"/><text class="lbs lbh" x="0" y="154" >怎麼認客戶</text><circle class="q-y" cx="125.9" cy="149" r="8.5" data-t="怎麼認客戶|11/19 規則：看總部、母公司" /><path class="q-tick" d="M122.08,149.17l2.72,2.89l4.76,-5.61" /><text class="q-ct" x="142.9" y="154" >看總部、母公司</text><circle class="q-y" cx="398.93" cy="149" r="8.5" data-t="怎麼認客戶|S.6088：所在地也算" /><path class="q-tick" d="M395.11,149.17l2.72,2.89l4.76,-5.61" /><text class="q-ct" x="415.93" y="154" >所在地也算</text><line class="q-dash" x1="666.87" y1="149" x2="677.07" y2="149"/><rect class="hit" x="663.47" y="140.5" width="17" height="17" data-t="怎麼認客戶|美國境內規則：沒公布" /><text class="q-ct q-dim" x="688.97" y="154" >沒公布</text><line class="grid" x1="0" y1="172" x2="936" y2="172"/><text class="lbs lbh" x="0" y="200" >算力門檻</text><circle class="q-y" cx="125.9" cy="195" r="8.5" data-t="算力門檻|11/19 規則：1,200 萬 TPP" /><path class="q-tick" d="M122.08,195.17l2.72,2.89l4.76,-5.61" /><text class="q-ct" x="142.9" y="200" >1,200 萬 TPP</text><circle class="q-n" cx="398.93" cy="195" r="7.7" data-t="算力門檻|S.6088：商務部次長決定" /><path class="q-y2" d="M398.93,187.3a7.7,7.7 0 0 1 0,15.4z" /><text class="q-ct" x="415.93" y="200" >商務部次長決定</text><line class="q-dash" x1="666.87" y1="195" x2="677.07" y2="195"/><rect class="hit" x="663.47" y="186.5" width="17" height="17" data-t="算力門檻|美國境內規則：沒公布" /><text class="q-ct q-dim" x="688.97" y="200" >沒公布</text><line class="grid" x1="0" y1="218" x2="936" y2="218"/><text class="lbs lbh" x="0" y="246" >例外</text><circle class="q-y" cx="125.9" cy="241" r="8.5" data-t="例外|11/19 規則：商業推薦系統" /><path class="q-tick" d="M122.08,241.17l2.72,2.89l4.76,-5.61" /><text class="q-ct" x="142.9" y="246" >商業推薦系統</text><line class="q-dash" x1="393.83" y1="241" x2="404.03" y2="241"/><rect class="hit" x="390.43" y="232.5" width="17" height="17" data-t="例外|S.6088：這一項沒有列" /><text class="q-ct q-dim" x="415.93" y="246" >這一項沒有列</text><line class="q-dash" x1="666.87" y1="241" x2="677.07" y2="241"/><rect class="hit" x="663.47" y="232.5" width="17" height="17" data-t="例外|美國境內規則：沒公布" /><text class="q-ct q-dim" x="688.97" y="246" >沒公布</text><line class="grid" x1="0" y1="264" x2="936" y2="264"/><text class="lbs lbh" x="0" y="292" >下一道期限</text><circle class="q-y" cx="125.9" cy="287" r="8.5" data-t="下一道期限|11/19 規則：2027-02-17" /><path class="q-tick" d="M122.08,287.17l2.72,2.89l4.76,-5.61" /><text class="q-ct" x="142.9" y="292" >2027-02-17</text><circle class="q-n" cx="398.93" cy="287" r="7.7" data-t="下一道期限|S.6088：成法後 60 天內" /><path class="q-y2" d="M398.93,279.3a7.7,7.7 0 0 1 0,15.4z" /><text class="q-ct" x="415.93" y="292" >成法後 60 天內</text><line class="q-dash" x1="666.87" y1="287" x2="677.07" y2="287"/><rect class="hit" x="663.47" y="278.5" width="17" height="17" data-t="下一道期限|美國境內規則：沒公布" /><text class="q-ct q-dim" x="688.97" y="292" >沒公布</text><line class="grid" x1="0" y1="310" x2="936" y2="310"/></svg></div><div class="plot plot-n"><svg class="" viewBox="0 0 350 463" role="img" aria-label="三套規則只有一套已經生效" xmlns="http://www.w3.org/2000/svg"><text class="lbgs" x="0" y="13" >11/19 規則</text><text class="lbgs" x="116.67" y="13" >S.6088</text><text class="lbgs" x="233.33" y="13" >美國境內規則</text><line class="axis" x1="0" y1="22" x2="350" y2="22"/><text class="vl" x="0" y="42" >現在有效嗎</text><circle class="q-y" cx="8" cy="57" r="7.5" data-t="現在有效嗎|11/19 規則：11/19 起生效" /><path class="q-tick" d="M4.62,57.15l2.4,2.55l4.2,-4.95" /><text class="axs q-ink" x="21" y="62" >11/19 起生效</text><circle class="q-n" cx="124.67" cy="57" r="6.7" data-t="現在有效嗎|S.6088：送呈、未見簽署" /><text class="axs q-dim" x="137.67" y="62" >送呈、</text><text class="axs q-dim" x="137.67" y="79" >未見簽署</text><circle class="q-n" cx="241.33" cy="57" r="6.7" data-t="現在有效嗎|美國境內規則：白宮審查中" /><text class="axs q-dim" x="254.33" y="62" >白宮審查中</text><line class="grid" x1="0" y1="98" x2="350" y2="98"/><text class="vl" x="0" y="118" >管哪裡的機房</text><circle class="q-y" cx="8" cy="133" r="7.5" data-t="管哪裡的機房|11/19 規則：針對海外機房" /><path class="q-tick" d="M4.62,133.15l2.4,2.55l4.2,-4.95" /><text class="axs q-ink" x="21" y="138" >針對海外機房</text><circle class="q-n" cx="124.67" cy="133" r="6.7" data-t="管哪裡的機房|S.6088：沒限定地點" /><path class="q-y2" d="M124.67,126.3a6.7,6.7 0 0 1 0,13.4z" /><text class="axs q-ink" x="137.67" y="138" >沒限定地點</text><circle class="q-n" cx="241.33" cy="133" r="6.7" data-t="管哪裡的機房|美國境內規則：名稱寫美國機房" /><path class="q-y2" d="M241.33,126.3a6.7,6.7 0 0 1 0,13.4z" /><text class="axs q-ink" x="254.33" y="138" >名稱寫</text><text class="axs q-ink" x="254.33" y="155" >美國機房</text><line class="grid" x1="0" y1="174" x2="350" y2="174"/><text class="vl" x="0" y="194" >怎麼認客戶</text><circle class="q-y" cx="8" cy="209" r="7.5" data-t="怎麼認客戶|11/19 規則：看總部、母公司" /><path class="q-tick" d="M4.62,209.15l2.4,2.55l4.2,-4.95" /><text class="axs q-ink" x="21" y="214" >看總部、</text><text class="axs q-ink" x="21" y="231" >母公司</text><circle class="q-y" cx="124.67" cy="209" r="7.5" data-t="怎麼認客戶|S.6088：所在地也算" /><path class="q-tick" d="M121.29,209.15l2.4,2.55l4.2,-4.95" /><text class="axs q-ink" x="137.67" y="214" >所在地也算</text><line class="q-dash" x1="236.83" y1="209" x2="245.83" y2="209"/><rect class="hit" x="233.83" y="201.5" width="15" height="15" data-t="怎麼認客戶|美國境內規則：沒公布" /><text class="axs q-dim" x="254.33" y="214" >沒公布</text><line class="grid" x1="0" y1="250" x2="350" y2="250"/><text class="vl" x="0" y="270" >算力門檻</text><circle class="q-y" cx="8" cy="285" r="7.5" data-t="算力門檻|11/19 規則：1,200 萬 TPP" /><path class="q-tick" d="M4.62,285.15l2.4,2.55l4.2,-4.95" /><text class="axs q-ink" x="21" y="290" >1,200 萬 TPP</text><circle class="q-n" cx="124.67" cy="285" r="6.7" data-t="算力門檻|S.6088：商務部次長決定" /><path class="q-y2" d="M124.67,278.3a6.7,6.7 0 0 1 0,13.4z" /><text class="axs q-ink" x="137.67" y="290" >商務部</text><text class="axs q-ink" x="137.67" y="307" >次長決定</text><line class="q-dash" x1="236.83" y1="285" x2="245.83" y2="285"/><rect class="hit" x="233.83" y="277.5" width="15" height="15" data-t="算力門檻|美國境內規則：沒公布" /><text class="axs q-dim" x="254.33" y="290" >沒公布</text><line class="grid" x1="0" y1="326" x2="350" y2="326"/><text class="vl" x="0" y="346" >例外</text><circle class="q-y" cx="8" cy="361" r="7.5" data-t="例外|11/19 規則：商業推薦系統" /><path class="q-tick" d="M4.62,361.15l2.4,2.55l4.2,-4.95" /><text class="axs q-ink" x="21" y="366" >商業推薦系統</text><line class="q-dash" x1="120.17" y1="361" x2="129.17" y2="361"/><rect class="hit" x="117.17" y="353.5" width="15" height="15" data-t="例外|S.6088：這一項沒有列" /><text class="axs q-dim" x="137.67" y="366" >這一項沒有列</text><line class="q-dash" x1="236.83" y1="361" x2="245.83" y2="361"/><rect class="hit" x="233.83" y="353.5" width="15" height="15" data-t="例外|美國境內規則：沒公布" /><text class="axs q-dim" x="254.33" y="366" >沒公布</text><line class="grid" x1="0" y1="385" x2="350" y2="385"/><text class="vl" x="0" y="405" >下一道期限</text><circle class="q-y" cx="8" cy="420" r="7.5" data-t="下一道期限|11/19 規則：2027-02-17" /><path class="q-tick" d="M4.62,420.15l2.4,2.55l4.2,-4.95" /><text class="axs q-ink" x="21" y="425" >2027-02-17</text><circle class="q-n" cx="124.67" cy="420" r="6.7" data-t="下一道期限|S.6088：成法後 60 天內" /><path class="q-y2" d="M124.67,413.3a6.7,6.7 0 0 1 0,13.4z" /><text class="axs q-ink" x="137.67" y="425" >成法後</text><text class="axs q-ink" x="137.67" y="442" >60 天內</text><line class="q-dash" x1="236.83" y1="420" x2="245.83" y2="420"/><rect class="hit" x="233.83" y="412.5" width="15" height="15" data-t="下一道期限|美國境內規則：沒公布" /><text class="axs q-dim" x="254.33" y="425" >沒公布</text><line class="grid" x1="0" y1="461" x2="350" y2="461"/></svg></div><div class="ff"><div class="fnote"><p>11/19 規則的條文寫「全球任何目的地」，前言說明對象是海外機房。S.6088 連「人在當地」的客戶也算；11/19 的條文只看總部和最終母公司，不過 BIS 問答的註腳把所在地也寫了進去，兩份文件<span class="nb">寫法不同。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn4">4</a><a href="#fn5">5</a></sup></span></p></div><details class="dt"><summary>看數字</summary><div class="dt-w"><table><thead><tr><th>項目</th><th>11/19 規則</th><th>S.6088</th><th>美國境內規則</th></tr></thead><tbody><tr><td>現在有效嗎</td><td>11/19 起生效</td><td>送呈、未見簽署</td><td>白宮審查中</td></tr><tr><td>管哪裡的機房</td><td>針對海外機房</td><td>沒限定地點</td><td>名稱寫美國機房</td></tr><tr><td>怎麼認客戶</td><td>看總部、母公司</td><td>所在地也算</td><td>沒公布</td></tr><tr><td>算力門檻</td><td>1,200 萬 TPP</td><td>商務部次長決定</td><td>沒公布</td></tr><tr><td>例外</td><td>商業推薦系統</td><td>這一項沒有列</td><td>沒公布</td></tr><tr><td>下一道期限</td><td>2027-⁠02-⁠17</td><td>成法後 60 天內</td><td>沒公布</td></tr></tbody></table></div></details></div></figure><div class="g3 w">
+<div class="card gc gno">
+<h3>要先拿到<wbr/>許可的</h3>
+<p class="sub">兩道線，碰到一<span class="nb">道就算</span></p>
+<ul>
+<li><b>看總量：</b>一座機房（相連的機房合併計算）提供給中資總部公司的算力，合計超過 1,200 萬 TP<span class="nb">P。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></span></li>
+<li><b>看角色：</b>中資總部公司是晶片的買方，或用掉機房總算力超過 50%。這道線不看 <span class="nb">1,200 萬的門檻。<sup><a href="#fn1">1</a></sup></span></li>
+</ul>
+</div>
+<div class="card gc g232">
+<h3>可以<wbr/>繼續、<wbr/>但<wbr/>有<wbr/>條件的</h3>
+<p class="sub">期限<span class="nb">或申報</span></p>
+<ul>
+<li>11/19 當天已經超過 1,200 萬 TPP 的機房，要在 2027-⁠02-⁠17 前取得 BIS 授權。11/19 之後才開始的<span class="nb">沒有寬限。<sup><a href="#fn2">2</a></sup></span></li>
+<li>算力只供「商業推薦系統」使用（例如購物網站的商品推薦），完成申報就不受總量那<span class="nb">道線限制。<sup><a href="#fn1">1</a></sup></span></li>
+</ul>
+</div>
+<div class="card gc gok">
+<h3>目前<wbr/>不在<wbr/>這兩道<wbr/>線內的</h3>
+<p class="sub">照條<span class="nb">文範圍</span></p>
+<ul>
+<li>總部和最終母公司都不在澳門或 D:5 名單國家的客戶。但若知道客戶是在替這類公司訓練模型，或把模型提供給它們，仍<span class="nb">然算在內。<sup><a href="#fn1">1</a></sup></span></li>
+<li>沒有用到受管制先進晶片的一般<span class="nb">雲端服務。<sup><a href="#fn1">1</a></sup></span></li>
+<li>美國境內的機房，要等送審中的<span class="nb">那份規則。<sup><a href="#fn3">3</a><a href="#fn4">4</a></sup></span></li>
+</ul>
+</div>
+</div><div class="oqs"><details class="oq"><summary><span>原文<wbr>（看<wbr>總量）：<wbr>11/19 規則<wbr>前言，<wbr>聯邦<wbr>公報<wbr>第 74971 頁</span></summary><q>You may not knowingly export, reexport, or transfer (in-county) items specified in paragraph (a) of § 744.24 for use in a data center to or within any destination worldwide that will provide access to more than 12,000,000 ‘‘aggregate TPP’’ (either at one data center or through ‘linked data centers’ (including digitally-linked infrastructure, not just physically-linked infrastructure) to companies headquartered in, or whose ultimate parent company is headquartered in, Macau or a destination specified in Country Group D:5 in supplement no. 1 to part 740 of the EAR.</q></details><details class="oq"><summary><span>原文<wbr>（看<wbr>角色）：<wbr>11/19 規則<wbr>前言，<wbr>聯邦<wbr>公報<wbr>第 74973 頁</span></summary><q>This end-use control thus is not, and has never been limited only to exports, reexports, and transfers (in-country) destined to such entities of concern as ultimate consignees or end users, but extends to exports, reexports, or transfers (in-country) on behalf of these entities of concern, e.g., if an entity of concern was the purchaser in the transaction (directly or indirectly) or was the exclusive or primary (greater than 50 percent of total compute) remote end user of the data center computing capacity.</q></details><details class="oq"><summary><span>原文<wbr>（逐案<wbr>審查）：<wbr>11/19 規則<wbr>第 744.24 條 (c) 項</span></summary><q>Applications for licenses required by this section will be reviewed on a case-by-case basis.</q></details></div><p>第二道線不是新發明。BIS 說，2023 年的規則本來就管到這種情形，這次是把意思講明。已經違反這道線的機房，BIS 要求自行揭露；只有單純供商業推薦系統使用的，才同樣有到 <span class="nb">2027-⁠02-⁠17 的寬限。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></span></p><p>同一份規則還對運往印尼、馬來西亞、新加坡、巴西、泰國的先進晶片加了許可要求。那是管出貨，和遠端租用<span class="nb">是兩件事。<sup><a href="#fn1">1</a></sup></span></p><details class="gloss-pop w"><summary><span>名詞速查<small>11 個</small></span></summary><dl><div><dt>TPP（總處理效能）</dt><dd>美國出口管制替晶片算力打的分數。數字越大，算<span class="nb">得越快。</span></dd></div><div><dt>aggregate TPP（合計 TPP）</dt><dd>把一批晶片的 TPP 全部加起來。1,200 萬指的就是這個<span class="nb">合計數。</span></dd></div><div><dt>D:5 國家組</dt><dd>美國出口管制規則裡的一份國家名單，中國在內。本文說的「中資總部公司」，指總部或最終母公司在澳門或名單國家<span class="nb">的公司。</span></dd></div><div><dt>境外、海外</dt><dd>本文說的「境外租用」是指中國以外，包含美國；「海外機房」是指美國以外<span class="nb">的機房。</span></dd></div><div><dt>B300 等效</dt><dd>把不同型號的晶片折算成輝達 B300 的顆數，方<span class="nb">便相加。</span></dd></div><div><dt>資料中心利用率</dt><dd>機房裡的算力有多少比例真的租出去、在使用。本文另外提到的用電比例，是拿實際用電和簽約用電相比，算<span class="nb">法不同。</span></dd></div><div><dt>隨用價、預留價</dt><dd>隨用價按小時計費，用多少付多少；預留價一次簽 1、3 或 5 年，單<span class="nb">價較低。</span></dd></div><div><dt>備用容量價（Spot）</dt><dd>雲端業者把暫時沒人用的機器便宜租出去的價格。業者要用機器時，隨時可<span class="nb">以收回。</span></dd></div><div><dt>ESA（供電協議）</dt><dd>機房和電力公司簽的約，寫明最多會用到<span class="nb">多少電。</span></dd></div><div><dt>advisory opinion（諮詢意見）</dt><dd>BIS 針對個案發出的書面判斷。既有機房要靠這個程序取<span class="nb">得授權。</span></dd></div><div><dt>SI</dt><dd>規則原文用 Super Intelligence（SI）代替 AI，指的是同一<span class="nb">類技術。</span></dd></div></dl></details></div></section><section id="s2" class="tA"><div class="g"><h2 class="sec"><span class="k"><i>2</i>13% 是什麼</span><span class="c"><span class="ph">標題說的 13%，</span><span class="ph">是<wbr>中企<wbr>在境外租的<wbr>算<wbr>力裡<wbr>放在<wbr>美國的<wbr>那一塊</span></span></h2><p class="take">13% 找得到出處，是美國智庫 Center for Technology &amp; Statecraft（CTS）2026 年 12 月的報告，用模型推估 2026 年底的情況。分母是中國公司在境外租用的算力，不是中國全部的算力，也不是<span class="nb">官方統計。<sup><a href="#fn3">3</a></sup></span></p><div class="vs w">
+<div class="vr">
+<div class="h">美國<wbr/>擬<wbr/>禁<wbr/>中企<wbr/>遠端<wbr/>使用<wbr/>境內<wbr/>AI<wbr/>算<wbr/>力 中國<wbr/>13%<wbr/>海外<wbr/>算<wbr/>力<wbr/>恐<wbr/>受<wbr/>影響<small>鉅亨網標題，12/22；容易讀成中國整體少掉 <span class="nb">13%<sup><a href="#fn21">21</a></sup></span></small></div>
+<div class="o"><small>境外租用量裡的八<span class="nb">分之一</span></small>智庫估中企在境外租了約 64 萬顆 B300 等效的算力，其中約 8 萬顆在美國。中國境內自己的機房不在這<span class="nb">個分母裡。<sup><a href="#fn3">3</a></sup></span></div>
+</div>
+<div class="vr">
+<div class="h">13% 就是<wbr/>全部的<wbr/>影響<small>讀者容易<span class="nb">這樣想</span></small></div>
+<div class="o"><small>海外那一<span class="nb">塊更大</span></small>同一份報告估，已經生效的 11/19 規則另外讓約 50% 的境外租用量「有風險」。有風險不等於會失去，因為 BIS 可<span class="nb">能發許可。<sup><a href="#fn3">3</a></sup></span></div>
+</div>
+<div class="vr">
+<div class="h">美國<wbr/>全面<wbr/>封殺<wbr/>中國<wbr/>AI<wbr/>算力！<wbr/>連<wbr/>本土<wbr/>雲端<wbr/>資料中心<wbr/>也擬<wbr/>禁租<small>TVBS <span class="nb">標題<sup><a href="#fn22">22</a></sup></span></small></div>
+<div class="o"><small>有門檻、有例外、逐<span class="nb">案審查</span></small>已經生效的規則不是全面禁止。美國境內那份的正式名稱是 <q>Restricting Foreign Country of Concern Access to U.S. Data Centers</q>，用的字是限制，條文<span class="nb">還沒公布。<sup><a href="#fn1">1</a><a href="#fn4">4</a></sup></span></div>
+</div>
+</div><div class="oqs"><details class="oq"><summary><span>原文<wbr>（13% 的<wbr>出處）：<wbr>智庫<wbr>報告<wbr>附錄 F，<wbr>「在美國的<wbr>租用<wbr>算力」<wbr>一段</span></summary><q>Chinese companies use about 0.5% of the compute installed in the United States (Appendix E), which corresponds to about 80k B300e, which is about 13% of all of China’s remotely accessed compute.</q></details></div><p>讀報告會看到同一塊有三個比例：內文寫約 13%，表格四捨五入寫 15%，模型輸入值是 10%。它們講的是同一件事，差在四捨五入和<span class="nb">計算階段。<sup><a href="#fn3">3</a></sup></span></p></div></section><section id="s3" class=""><div class="g"><h2 class="sec"><span class="k"><i>3</i>租金與利用率</span><span class="c"><span class="ph">一道<wbr>門檻<wbr>約<wbr>當 758 顆 H100，</span><span class="ph">滿<wbr>租<wbr>一年的<wbr>牌價<wbr>約 8,161 萬美元</span></span></h2><p class="take">規則要影響到機房的收入，中間得走完四步。目前看得到第二步的規定，也算得出第四步的量級；第三步有沒有發生，還沒<span class="nb">有資料。</span></p><ol class="chain w">
+<li><b>客戶<wbr/>條件：</b>客戶是誰、租在哪裡、租多少。</li>
+<li class="now-step"><b>能不能<wbr/>照賣：</b>碰到許可線的機房，要先取得授權。</li>
+<li><b>換<wbr/>客戶：</b>拿不到授權，那批算力得租給別人，或是閒著。</li>
+<li><b>利用率<wbr/>與收入：</b>閒置越久，少收越多。</li>
+</ol><figure class="fig w"><figcaption><h3 class="ft"><span class="ph">中企<wbr>在境外租的 64 萬顆裡，</span><span class="ph">美國境內<wbr>只占 8 萬顆</span></h3><p class="fs">總量是 64 萬顆，分成三塊，每一塊的寬窄代表顆數多少。單位是萬顆 B300 等效，也就是把各種晶片折算成同一款來數。「境外」指中國以外，所以也包<span class="nb">含美國。</span></p></figcaption><div class="plot plot-w"><svg class="" viewBox="0 0 936 324" role="img" aria-label="中企在境外租的 64 萬顆裡，美國境內只占 8 萬顆" xmlns="http://www.w3.org/2000/svg"><text class="lbs" x="0" y="43" >中企境外租用算力</text><text class="num40" x="0" y="87" >64</text><text class="ax" x="0" y="111" >萬顆</text><text class="ax" x="0" y="133" >智庫推估</text><path class="q-hotf" d="M212,23C356,23 356,23 500,23H650v22H500C356,45 356,45 212,45z" data-t="在美國境內|8 萬顆|境內規則還在白宮審查" /><path class="q-hotf" d="M649.5,23H762l12.6,11L762,45H649.5z" data-t="在美國境內|8 萬顆|境內規則還在白宮審查" /><text class="vl lbh" x="506" y="15" >在美國境內</text><text class="num32" x="796" y="37" >8</text><text class="ax" x="796" y="58" >萬顆</text><text class="axs" x="506" y="62" >境內規則還在白宮審查</text><path class="q-main" d="M212,45C356,45 356,94 500,94H650v90.75H500C356,184.75 356,135.75 212,135.75z" data-t="美國以外、可能遵守|33 萬顆|有風險，但可能拿到許可" /><path class="q-main" d="M649.5,94H762l22,45.38L762,184.75H649.5z" data-t="美國以外、可能遵守|33 萬顆|有風險，但可能拿到許可" /><text class="q-on q-onB" x="506" y="145.38" >美國以外、可能遵守</text><text class="num32" x="796" y="142.38" >33</text><text class="ax" x="796" y="163.38" >萬顆</text><text class="axs" x="506" y="201.75" >有風險，但可能拿到許可</text><path class="q-soft" d="M212,135.75C356,135.75 356,233.75 500,233.75H650v63.25H500C356,297 356,199 212,199z" data-t="美國以外、不太可能配合|23 萬顆|智庫假設業者不會照做" /><path class="q-soft" d="M649.5,233.75H762l22,31.62L762,297H649.5z" data-t="美國以外、不太可能配合|23 萬顆|智庫假設業者不會照做" /><text class="q-on q-onA" x="506" y="271.38" >美國以外、不太可能配合</text><text class="num32" x="796" y="268.38" >23</text><text class="ax" x="796" y="289.38" >萬顆</text><text class="axs" x="506" y="314" >智庫假設業者不會照做</text></svg></div><div class="plot plot-n"><svg class="" viewBox="0 0 350 355.05" role="img" aria-label="中企在境外租的 64 萬顆裡，美國境內只占 8 萬顆" xmlns="http://www.w3.org/2000/svg"><text class="lbs" x="0" y="16" >中企境外租用算力</text><text class="num32" x="0" y="49" >64</text><text class="axs" x="57.39" y="34" >萬顆</text><text class="axs" x="57.39" y="51" >智庫推估</text><path class="q-hotf" d="M0,78C70,78 70,78 140,78H208v14.75H140C70,92.75 70,92.75 0,92.75z" data-t="在美國境內|8 萬顆|境內規則還在白宮審查" /><path class="q-hotf" d="M207.5,78H260l10.43,7.38L260,92.75H207.5z" data-t="在美國境內|8 萬顆|境內規則還在白宮審查" /><text class="vl lbh" x="146" y="70" >在美國境內</text><text class="num20" x="278" y="91" >8</text><text class="axs" x="278" y="107" >萬顆</text><text class="axs" x="350" y="129" text-anchor="end" >境內規則還在白宮審查</text><path class="q-main" d="M0,92.75C70,92.75 70,167 140,167H208v60.84H140C70,227.84 70,153.59 0,153.59z" data-t="美國以外、可能遵守|33 萬顆|有風險，但可能拿到許可" /><path class="q-main" d="M207.5,167H260l12,30.42L260,227.84H207.5z" data-t="美國以外、可能遵守|33 萬顆|有風險，但可能拿到許可" /><text class="vl lbh" x="146" y="159" >美國以外、可能遵守</text><text class="num20" x="278" y="200.42" >33</text><text class="axs" x="278" y="216.42" >萬顆</text><text class="axs" x="350" y="244.84" text-anchor="end" >有風險，但可能拿到許可</text><path class="q-soft" d="M0,153.59C70,153.59 70,282.84 140,282.84H208v42.41H140C70,325.25 70,196 0,196z" data-t="美國以外、不太可能配合|23 萬顆|智庫假設業者不會照做" /><path class="q-soft" d="M207.5,282.84H260l12,21.2L260,325.25H207.5z" data-t="美國以外、不太可能配合|23 萬顆|智庫假設業者不會照做" /><text class="vl lbh" x="146" y="274.84" >美國以外、不太可能配合</text><text class="num20" x="278" y="307.05" >23</text><text class="axs" x="278" y="323.05" >萬顆</text><text class="axs" x="350" y="345.05" text-anchor="end" >智庫假設業者不會照做</text></svg></div><div class="ff"><div class="fnote"><p>這是智庫對 2026 年底的推估，區間很寬：總量 32 萬～102 萬顆，美國那塊 2 萬～18 萬顆（報告的 80% 區間）。三塊是同一個模型的切分，「可能遵守」和「不太可能配合」是智庫對業<span class="nb">者的假設。<sup><a href="#fn3">3</a></sup></span></p></div><details class="dt"><summary>看數字</summary><div class="dt-w"><table><thead><tr><th>去向</th><th>萬顆</th><th>說明</th></tr></thead><tbody><tr><td>在美國境內</td><td>8</td><td>境內規則還在白宮審查</td></tr><tr><td>美國以外、可能遵守</td><td>33</td><td>有風險，但可能拿到許可</td></tr><tr><td>美國以外、不太可能配合</td><td>23</td><td>智庫假設業者不會照做</td></tr><tr><td>中企境外租用算力</td><td>64</td><td>智庫推估</td></tr></tbody></table></div></details></div></figure><h3 class="subh"><span class="ph">1,200 萬 TPP 約<wbr>是 95 台<wbr>伺服器，</span><span class="ph">用電<wbr>不到 1 MW</span></h3><p>法規看的是 TPP 合計有沒有超過 1,200 萬，不是數顆數；758 顆只是用 H100 換算，換一款晶片，顆數就不同。算法是：輝達標示 H100 的 FP8 算力 3,958 teraFLOPS（含稀疏加速），規則要用不含稀疏加速的值，取一半再乘 8 位元，每顆是 15,832 TPP。1,200 萬除以這個數約 758 顆，裝成 8 顆一台的伺服器約 95 台。這批機器滿載約用 0.97 MW 的電（還沒算冷卻）。智庫用較新的 B300 換算，是 200⁠～⁠300 顆。和中企境外租的 64 萬顆比，這道門<span class="nb">檻很低。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a><a href="#fn3">3</a><a href="#fn8">8</a><a href="#fn10">10</a><a href="#fn11">11</a></sup></span></p><figure class="fig w"><figcaption><h3 class="ft"><span class="ph">同<wbr>一批<wbr>晶片<wbr>租<wbr>滿<wbr>一年，</span><span class="ph">正常<wbr>出租<wbr>最高 8,161 萬美元，</span><span class="ph">當<wbr>備用<wbr>機器<wbr>只有 1,508 萬</span></h3><p class="fs">每一條是 758 顆 H100 整年租滿的牌價收入，單位是萬美元。隨用價和三種預留價是正常出租；備用容量價是把暫時沒人用的機器便宜<span class="nb">租出去。</span></p></figcaption><div class="plot plot-w"><svg class="" viewBox="0 0 936 248" role="img" aria-label="同一批晶片租滿一年，正常出租最高 8,161 萬美元，當備用機器只有 1,508 萬" xmlns="http://www.w3.org/2000/svg"><text class="lbs lbh" x="0" y="25" >隨用價</text><text class="axs" x="0" y="42" >按小時計費，整年租滿</text><rect class="q-hotf" x="158.88" y="17.5" width="665.58" height="23" rx="3" data-t="隨用價|8,161 萬美元|按小時計費，整年租滿" /><text class="vlb q-hot" x="833.45" y="34.5" >8,161 萬美元</text><text class="lbs" x="0" y="80" >1 年預留價</text><rect class="q-main" x="158.88" y="64.5" width="425.97" height="23" rx="3" data-t="1 年預留價|5,223 萬美元" /><text class="vlb" x="593.84" y="81.5" >5,223 萬美元</text><line class="grid" x1="0" y1="54" x2="936" y2="54"/><text class="lbs" x="0" y="119" >3 年預留價</text><text class="axs" x="0" y="136" >換算成一年</text><rect class="q-main" x="158.88" y="111.5" width="292.22" height="23" rx="3" data-t="3 年預留價|3,583 萬美元|換算成一年" /><text class="vlb" x="460.09" y="128.5" >3,583 萬美元</text><line class="grid" x1="0" y1="98" x2="936" y2="98"/><text class="lbs" x="0" y="169" >5 年預留價</text><text class="axs" x="0" y="186" >換算成一年</text><rect class="q-main" x="158.88" y="161.5" width="266.2" height="23" rx="3" data-t="5 年預留價|3,264 萬美元|換算成一年" /><text class="vlb" x="434.07" y="178.5" >3,264 萬美元</text><line class="grid" x1="0" y1="148" x2="936" y2="148"/><text class="lbs" x="0" y="219" >備用容量價</text><text class="axs" x="0" y="236" >有空才租，隨時可能收回</text><rect class="q-soft" x="158.88" y="211.5" width="122.99" height="23" rx="3" data-t="備用容量價|1,508 萬美元|有空才租，隨時可能收回" /><text class="vlb" x="290.86" y="228.5" >1,508 萬美元</text><line class="grid" x1="0" y1="198" x2="936" y2="198"/></svg></div><div class="plot plot-n"><svg class="" viewBox="0 0 350 334" role="img" aria-label="同一批晶片租滿一年，正常出租最高 8,161 萬美元，當備用機器只有 1,508 萬" xmlns="http://www.w3.org/2000/svg"><text class="lbs lbh" x="0" y="19" >隨用價</text><text class="vlb q-hot" x="350" y="19" text-anchor="end" >8,161 萬美元</text><rect class="q-track" x="0" y="26" width="350" height="13" rx="3" /><rect class="q-hotf" x="0" y="26" width="348" height="13" rx="3" data-t="隨用價|8,161 萬美元|按小時計費，整年租滿" /><text class="axs" x="0" y="54" >按小時計費，整年租滿</text><text class="lbs" x="0" y="88" >1 年預留價</text><text class="vlb" x="350" y="88" text-anchor="end" >5,223 萬美元</text><rect class="q-track" x="0" y="95" width="350" height="13" rx="3" /><rect class="q-main" x="0" y="95" width="222.72" height="13" rx="3" data-t="1 年預留價|5,223 萬美元" /><text class="lbs" x="0" y="140" >3 年預留價</text><text class="vlb" x="350" y="140" text-anchor="end" >3,583 萬美元</text><rect class="q-track" x="0" y="147" width="350" height="13" rx="3" /><rect class="q-main" x="0" y="147" width="152.79" height="13" rx="3" data-t="3 年預留價|3,583 萬美元|換算成一年" /><text class="axs" x="0" y="175" >換算成一年</text><text class="lbs" x="0" y="209" >5 年預留價</text><text class="vlb" x="350" y="209" text-anchor="end" >3,264 萬美元</text><rect class="q-track" x="0" y="216" width="350" height="13" rx="3" /><rect class="q-main" x="0" y="216" width="139.18" height="13" rx="3" data-t="5 年預留價|3,264 萬美元|換算成一年" /><text class="axs" x="0" y="244" >換算成一年</text><text class="lbs" x="0" y="278" >備用容量價</text><text class="vlb" x="350" y="278" text-anchor="end" >1,508 萬美元</text><rect class="q-track" x="0" y="285" width="350" height="13" rx="3" /><rect class="q-soft" x="0" y="285" width="64.3" height="13" rx="3" data-t="備用容量價|1,508 萬美元|有空才租，隨時可能收回" /><text class="axs" x="0" y="313" >有空才租，隨時可能收回</text></svg></div><div class="ff"><div class="fnote"><p>用微軟 Azure 美東的 Linux 公開價格換算，12/26 查得。隨用價和預留價的生效日是 2023-⁠12-⁠01，備用容量價是 2026-⁠01-⁠01；備用容量價會變動，微軟要用機器時也能隨時收回。這是牌價收入的量級，不是利潤、實際成交價，也不<span class="nb">是損失。<span class="rj">研究者推算</span><sup><a href="#fn9">9</a><a href="#fn10">10</a><a href="#fn25">25</a></sup></span></p></div><details class="dt"><summary>看數字</summary><div class="dt-w"><table><thead><tr><th>項目</th><th>數值</th><th>說明</th></tr></thead><tbody><tr><td>隨用價</td><td>8,161 萬美元</td><td>按小時計費，整年租滿</td></tr><tr><td>1 年預留價</td><td>5,223 萬美元</td><td></td></tr><tr><td>3 年預留價</td><td>3,583 萬美元</td><td>換算成一年</td></tr><tr><td>5 年預留價</td><td>3,264 萬美元</td><td>換算成一年</td></tr><tr><td>備用容量價</td><td>1,508 萬美元</td><td>有空才租，隨時可能收回</td></tr></tbody></table></div></details></div></figure><figure class="fig w"><figcaption><h3 class="ft"><span class="ph">假設<wbr>空出<wbr>三成<wbr>機器，</span><span class="ph">一年<wbr>少收<wbr>約 2,000 萬到 2,450 萬美元</span></h3><p class="fs">整條代表 758 顆用隨用價租滿一年的 8,161 萬美元，填滿的部分是還收得到的錢。差別在空出來的機器有沒<span class="nb">有人接。</span></p></figcaption><div class="plot plot-w"><svg class="" viewBox="0 0 936 268" role="img" aria-label="假設空出三成機器，一年少收約 2,000 萬到 2,450 萬美元" xmlns="http://www.w3.org/2000/svg"><line class="grid" x1="139.2" y1="24" x2="139.2" y2="262"/><text class="ax" x="139.2" y="17" text-anchor="middle" >0</text><line class="grid" x1="318.02" y1="24" x2="318.02" y2="262"/><text class="ax" x="318.02" y="17" text-anchor="middle" >2,000</text><line class="grid" x1="496.84" y1="24" x2="496.84" y2="262"/><text class="ax" x="496.84" y="17" text-anchor="middle" >4,000</text><line class="grid" x1="675.66" y1="24" x2="675.66" y2="262"/><text class="ax" x="675.66" y="17" text-anchor="middle" >6,000</text><line class="grid" x1="854.48" y1="24" x2="854.48" y2="262"/><text class="ax" x="854.48" y="17" text-anchor="middle" >8,000</text><text class="axs" x="936" y="17" text-anchor="end" >萬美元</text><text class="lbs lbh" x="0" y="50" >租滿一年</text><text class="vlb" x="882.87" y="56" >8,161</text><rect class="q-pipe" x="139.2" y="38" width="729.67" height="26" rx="3" /><rect class="q-soft" x="141.2" y="40" width="725.67" height="22" rx="2" data-t="租滿一年|8,161 萬美元" /><rect class="q-fl" x="137.2" y="34.5" width="4" height="33" rx="1" /><rect class="q-fl" x="316.02" y="34.5" width="4" height="33" rx="1" /><rect class="q-fl" x="494.84" y="34.5" width="4" height="33" rx="1" /><rect class="q-fl" x="673.66" y="34.5" width="4" height="33" rx="1" /><rect class="q-fl" x="852.48" y="34.5" width="4" height="33" rx="1" /><text class="lbs lbh" x="0" y="112" >空三成、賣備用價</text><text class="vlb" x="882.87" y="118" >6,165</text><rect class="q-pipe" x="139.2" y="100" width="729.67" height="26" rx="3" /><rect class="q-main" x="141.2" y="102" width="547.21" height="22" rx="2" data-t="空三成、賣備用價|6,165 萬美元" /><rect class="q-fl" x="137.2" y="96.5" width="4" height="33" rx="1" /><rect class="q-fl" x="316.02" y="96.5" width="4" height="33" rx="1" /><rect class="q-fl" x="494.84" y="96.5" width="4" height="33" rx="1" /><rect class="q-fl" x="673.66" y="96.5" width="4" height="33" rx="1" /><rect class="q-fl" x="852.48" y="96.5" width="4" height="33" rx="1" /><text class="lbs lbh" x="0" y="174" >空三成、沒人接</text><text class="vlb" x="882.87" y="180" >5,712</text><rect class="q-pipe" x="139.2" y="162" width="729.67" height="26" rx="3" /><rect class="q-main" x="141.2" y="164" width="506.71" height="22" rx="2" data-t="空三成、沒人接|5,712 萬美元" /><rect class="q-fl" x="137.2" y="158.5" width="4" height="33" rx="1" /><rect class="q-fl" x="316.02" y="158.5" width="4" height="33" rx="1" /><rect class="q-fl" x="494.84" y="158.5" width="4" height="33" rx="1" /><rect class="q-fl" x="673.66" y="158.5" width="4" height="33" rx="1" /><rect class="q-fl" x="852.48" y="158.5" width="4" height="33" rx="1" /><text class="lbs lbh" x="0" y="236" >空五成、沒人接</text><text class="vlb" x="882.87" y="242" >4,080</text><rect class="q-pipe" x="139.2" y="224" width="729.67" height="26" rx="3" /><rect class="q-main" x="141.2" y="226" width="360.79" height="22" rx="2" data-t="空五成、沒人接|4,080 萬美元" /><rect class="q-fl" x="137.2" y="220.5" width="4" height="33" rx="1" /><rect class="q-fl" x="316.02" y="220.5" width="4" height="33" rx="1" /><rect class="q-fl" x="494.84" y="220.5" width="4" height="33" rx="1" /><rect class="q-fl" x="673.66" y="220.5" width="4" height="33" rx="1" /><rect class="q-fl" x="852.48" y="220.5" width="4" height="33" rx="1" /></svg></div><div class="plot plot-n"><svg class="" viewBox="0 0 350 316" role="img" aria-label="假設空出三成機器，一年少收約 2,000 萬到 2,450 萬美元" xmlns="http://www.w3.org/2000/svg"><line class="grid" x1="0" y1="22" x2="0" y2="308"/><text class="axs" x="4.36" y="15" text-anchor="middle" >0</text><line class="grid" x1="207.08" y1="22" x2="207.08" y2="308"/><text class="axs" x="207.08" y="15" text-anchor="middle" >5,000</text><text class="lbs lbh" x="0" y="46" >租滿一年，8,161 萬美元</text><rect class="q-pipe" x="0" y="54" width="338" height="22" rx="3" /><rect class="q-soft" x="2" y="56" width="334" height="18" rx="2" data-t="租滿一年|8,161 萬美元" /><rect class="q-fl" x="-2" y="50.5" width="4" height="29" rx="1" /><rect class="q-fl" x="80.83" y="50.5" width="4" height="29" rx="1" /><rect class="q-fl" x="163.67" y="50.5" width="4" height="29" rx="1" /><rect class="q-fl" x="246.5" y="50.5" width="4" height="29" rx="1" /><rect class="q-fl" x="329.33" y="50.5" width="4" height="29" rx="1" /><text class="lbs lbh" x="0" y="120" >空三成、賣備用價</text><text class="axs q-ink2" x="133.2" y="120" >6,165</text><rect class="q-pipe" x="0" y="128" width="338" height="22" rx="3" /><rect class="q-main" x="2" y="130" width="251.33" height="18" rx="2" data-t="空三成、賣備用價|6,165 萬美元" /><rect class="q-fl" x="-2" y="124.5" width="4" height="29" rx="1" /><rect class="q-fl" x="80.83" y="124.5" width="4" height="29" rx="1" /><rect class="q-fl" x="163.67" y="124.5" width="4" height="29" rx="1" /><rect class="q-fl" x="246.5" y="124.5" width="4" height="29" rx="1" /><rect class="q-fl" x="329.33" y="124.5" width="4" height="29" rx="1" /><text class="lbs lbh" x="0" y="194" >空三成、沒人接</text><text class="axs q-ink2" x="118.05" y="194" >5,712</text><rect class="q-pipe" x="0" y="202" width="338" height="22" rx="3" /><rect class="q-main" x="2" y="204" width="232.57" height="18" rx="2" data-t="空三成、沒人接|5,712 萬美元" /><rect class="q-fl" x="-2" y="198.5" width="4" height="29" rx="1" /><rect class="q-fl" x="80.83" y="198.5" width="4" height="29" rx="1" /><rect class="q-fl" x="163.67" y="198.5" width="4" height="29" rx="1" /><rect class="q-fl" x="246.5" y="198.5" width="4" height="29" rx="1" /><rect class="q-fl" x="329.33" y="198.5" width="4" height="29" rx="1" /><text class="lbs lbh" x="0" y="268" >空五成、沒人接</text><text class="axs q-ink2" x="118.05" y="268" >4,080</text><rect class="q-pipe" x="0" y="276" width="338" height="22" rx="3" /><rect class="q-main" x="2" y="278" width="164.98" height="18" rx="2" data-t="空五成、沒人接|4,080 萬美元" /><rect class="q-fl" x="-2" y="272.5" width="4" height="29" rx="1" /><rect class="q-fl" x="80.83" y="272.5" width="4" height="29" rx="1" /><rect class="q-fl" x="163.67" y="272.5" width="4" height="29" rx="1" /><rect class="q-fl" x="246.5" y="272.5" width="4" height="29" rx="1" /><rect class="q-fl" x="329.33" y="272.5" width="4" height="29" rx="1" /></svg></div><div class="ff"><div class="fnote"><p>這是假設情境，不是預測：機房拿不到授權、原本的客戶離開，才會成立。空出來的三成如果改用備用容量價租掉，還能收回約 452 萬美元；完全沒人接就是零。這批晶片全部每空 1 個月，隨用價約少 680 萬美元，1 年預留價約少 <span class="nb">435 萬美元。<span class="rj">研究者推算</span><sup><a href="#fn9">9</a><a href="#fn25">25</a></sup></span></p></div><details class="dt"><summary>看數字</summary><div class="dt-w"><table><thead><tr><th>時間或項目</th><th>數量</th><th>說明</th></tr></thead><tbody><tr><td>租滿一年</td><td>8,161 萬美元</td><td></td></tr><tr><td>空三成、賣備用價</td><td>6,165 萬美元</td><td></td></tr><tr><td>空三成、沒人接</td><td>5,712 萬美元</td><td></td></tr><tr><td>空五成、沒人接</td><td>4,080 萬美元</td><td></td></tr></tbody></table></div></details></div></figure><p>所以看影響時，合約條件比標題重要。同樣走掉一個客戶，機房多快找到下一個、新客戶付的是正常價還是備用價、原本簽的是隨用還是長約，少收的錢都<span class="nb">不一樣。</span></p><figure class="fig w"><figcaption><h3 class="ft"><span class="ph">馬來西亞的<wbr>例子：</span><span class="ph">簽了約的<wbr>機房，</span><span class="ph">有<wbr>三成<wbr>多還沒完工</span></h3><p class="fs">舉馬來西亞，是因為它的國家電力公司（TNB）同時公布簽約量和實際用電，可以分開看。圖上是資料中心供電協議，單位是 GW，是合約寫的最大用電量，截至 2026 年 9 月。</p></figcaption><div class="plot plot-w"><svg class="" viewBox="0 0 936 323" role="img" aria-label="馬來西亞的例子：簽了約的機房，有三成多還沒完工" xmlns="http://www.w3.org/2000/svg"><text class="lbs" x="0" y="42" >已簽供電協議</text><text class="num40" x="0" y="86" >9.7</text><text class="ax" x="0" y="110" >GW</text><text class="ax" x="0" y="132" >73 案</text><path class="q-hotf" d="M212,22C356,22 356,22 500,22H650v110.86H500C356,132.86 356,132.86 212,132.86z" data-t="已完工|6.11 GW|55 案" /><path class="q-hotf" d="M649.5,22H762l22,55.43L762,132.86H649.5z" data-t="已完工|6.11 GW|55 案" /><text class="q-on q-onH" x="506" y="83.43" >已完工</text><text class="num32" x="796" y="80.43" >6.11</text><text class="ax" x="796" y="101.43" >GW</text><text class="axs" x="506" y="149.86" >55 案</text><path class="q-main" d="M212,132.86C356,132.86 356,181.86 500,181.86H650v40.46H500C356,222.32 356,173.32 212,173.32z" data-t="施工中|2.23 GW|14 案" /><path class="q-main" d="M649.5,181.86H762l18.14,20.23L762,222.32H649.5z" data-t="施工中|2.23 GW|14 案" /><text class="q-on q-onB" x="506" y="208.09" >施工中</text><text class="num32" x="796" y="205.09" >2.23</text><text class="ax" x="796" y="226.09" >GW</text><text class="axs" x="506" y="239.32" >14 案</text><path class="q-soft" d="M212,173.32C356,173.32 356,271.32 500,271.32H650v24.68H500C356,296 356,198 212,198z" data-t="已簽約、未動工|1.36 GW|4 案" /><path class="q-soft" d="M649.5,271.32H762l13.4,12.34L762,296H649.5z" data-t="已簽約、未動工|1.36 GW|4 案" /><text class="q-on q-onA" x="506" y="289.66" >已簽約、未動工</text><text class="num32" x="796" y="286.66" >1.36</text><text class="ax" x="796" y="307.66" >GW</text><text class="axs" x="506" y="313" >4 案</text></svg></div><div class="plot plot-n"><svg class="" viewBox="0 0 350 346.89" role="img" aria-label="馬來西亞的例子：簽了約的機房，有三成多還沒完工" xmlns="http://www.w3.org/2000/svg"><text class="lbs" x="0" y="16" >已簽供電協議</text><text class="num32" x="0" y="49" >9.7</text><text class="axs" x="63.23" y="34" >GW</text><text class="axs" x="63.23" y="51" >73 案</text><path class="q-hotf" d="M0,78C70,78 70,78 140,78H208v74.33H140C70,152.33 70,152.33 0,152.33z" data-t="已完工|6.11 GW|55 案" /><path class="q-hotf" d="M207.5,78H260l12,37.16L260,152.33H207.5z" data-t="已完工|6.11 GW|55 案" /><text class="q-on q-ons q-onH" x="146" y="121.16" >已完工</text><text class="num20" x="278" y="118.16" >6.11</text><text class="axs" x="278" y="134.16" >GW</text><text class="axs" x="350" y="169.33" text-anchor="end" >55 案</text><path class="q-main" d="M0,152.33C70,152.33 70,193.33 140,193.33H208v27.13H140C70,220.46 70,179.46 0,179.46z" data-t="施工中|2.23 GW|14 案" /><path class="q-main" d="M207.5,193.33H260l12,13.56L260,220.46H207.5z" data-t="施工中|2.23 GW|14 案" /><text class="q-on q-ons q-onB" x="146" y="212.89" >施工中</text><text class="num20" x="278" y="209.89" >2.23</text><text class="axs" x="278" y="225.89" >GW</text><text class="axs" x="350" y="247.89" text-anchor="end" >14 案</text><path class="q-soft" d="M0,179.46C70,179.46 70,285.89 140,285.89H208v16.54H140C70,302.44 70,196 0,196z" data-t="已簽約、未動工|1.36 GW|4 案" /><path class="q-soft" d="M207.5,285.89H260l10.96,8.27L260,302.44H207.5z" data-t="已簽約、未動工|1.36 GW|4 案" /><text class="vl lbh" x="146" y="277.89" >已簽約、未動工</text><text class="num20" x="278" y="298.89" >1.36</text><text class="axs" x="278" y="314.89" >GW</text><text class="axs" x="350" y="336.89" text-anchor="end" >4 案</text></svg></div><div class="ff"><div class="fnote"><p>三個階段合計 73 案，包含所有國籍的客戶。施工中加上未動工，約占 37%。<span class="nb"><span class="rj">研究者推算</span><sup><a href="#fn12">12</a></sup></span></p></div><details class="dt"><summary>看數字</summary><div class="dt-w"><table><thead><tr><th>去向</th><th>GW</th><th>說明</th></tr></thead><tbody><tr><td>已完工</td><td>6.11</td><td>55 案</td></tr><tr><td>施工中</td><td>2.23</td><td>14 案</td></tr><tr><td>已簽約、未動工</td><td>1.36</td><td>4 案</td></tr><tr><td>已簽供電協議</td><td>9.7</td><td>73 案</td></tr></tbody></table></div></details></div></figure><figure class="fig w"><figcaption><h3 class="ft"><span class="ph">11/19 規則<wbr>生效前，</span><span class="ph">實際<wbr>用電<wbr>每一季<wbr>都在增加</span></h3><p class="fs">每一根是當月資料中心的實際用電，單位是 MW（1 GW 等於 1,000 MW），一根<span class="nb">隔一季。</span></p></figcaption><div class="plot plot-w"><svg class="" viewBox="0 0 936 400" role="img" aria-label="11/19 規則生效前，實際用電每一季都在增加" xmlns="http://www.w3.org/2000/svg"><text class="ax" x="0" y="13" >MW</text><line class="axis" x1="50.88" y1="364" x2="936" y2="364"/><text class="ax" x="42.88" y="368.5" text-anchor="end" >0</text><line class="grid" x1="50.88" y1="252.67" x2="936" y2="252.67"/><text class="ax" x="42.88" y="257.17" text-anchor="end" >500</text><line class="grid" x1="50.88" y1="141.33" x2="936" y2="141.33"/><text class="ax" x="42.88" y="145.83" text-anchor="end" >1,000</text><line class="grid" x1="50.88" y1="30" x2="936" y2="30"/><text class="ax" x="42.88" y="34.5" text-anchor="end" >1,500</text><text class="ax" x="138.8" y="388" text-anchor="middle" >2025/9</text><text class="ax" x="314.62" y="388" text-anchor="middle" >2025/12</text><text class="ax" x="490.44" y="388" text-anchor="middle" >2026/3</text><text class="ax" x="666.27" y="388" text-anchor="middle" >2026/6</text><text class="ax" x="842.09" y="388" text-anchor="middle" >2026/9</text><rect class="q-hotf" x="75.5" y="205.91" width="126.59" height="158.09" rx="2" data-t="2025/9|710 MW" /><text class="vlb q-hot" x="138.8" y="199.91" text-anchor="middle" >710</text><rect class="q-hotf" x="251.32" y="174.73" width="126.59" height="189.27" rx="2" data-t="2025/12|850 MW" /><text class="vlb q-hot" x="314.62" y="168.73" text-anchor="middle" >850</text><rect class="q-hotf" x="427.15" y="129.31" width="126.59" height="234.69" rx="2" data-t="2026/3|1,054 MW" /><text class="vlb q-hot" x="490.44" y="123.31" text-anchor="middle" >1,054</text><rect class="q-hotf" x="602.97" y="84.33" width="126.59" height="279.67" rx="2" data-t="2026/6|1,256 MW" /><text class="vlb q-hot" x="666.27" y="78.33" text-anchor="middle" >1,256</text><rect class="q-hotf" x="778.79" y="31.56" width="126.59" height="332.44" rx="2" data-t="2026/9|1,493 MW" /><text class="vlb q-hot" x="842.09" y="25.56" text-anchor="middle" >1,493</text></svg></div><div class="plot plot-n"><svg class="" viewBox="0 0 350 300" role="img" aria-label="11/19 規則生效前，實際用電每一季都在增加" xmlns="http://www.w3.org/2000/svg"><text class="axs" x="0" y="13" >MW</text><line class="axis" x1="46.72" y1="270" x2="350" y2="270"/><text class="axs" x="38.72" y="274.5" text-anchor="end" >0</text><line class="grid" x1="46.72" y1="190" x2="350" y2="190"/><text class="axs" x="38.72" y="194.5" text-anchor="end" >500</text><line class="grid" x1="46.72" y1="110" x2="350" y2="110"/><text class="axs" x="38.72" y="114.5" text-anchor="end" >1,000</text><line class="grid" x1="46.72" y1="30" x2="350" y2="30"/><text class="axs" x="38.72" y="34.5" text-anchor="end" >1,500</text><text class="axs" x="76.25" y="290" text-anchor="middle" >2025/9</text><text class="axs" x="194.36" y="290" text-anchor="middle" >2026/3</text><text class="axs" x="312.47" y="290" text-anchor="middle" >2026/9</text><rect class="q-hotf" x="54.99" y="156.4" width="42.52" height="113.6" rx="2" data-t="2025/9|710 MW" /><text class="vlb q-hot" x="76.25" y="150.4" text-anchor="middle" >710</text><rect class="q-hotf" x="114.04" y="134" width="42.52" height="136" rx="2" data-t="2025/12|850 MW" /><text class="vlb q-hot" x="135.3" y="128" text-anchor="middle" >850</text><rect class="q-hotf" x="173.1" y="101.36" width="42.52" height="168.64" rx="2" data-t="2026/3|1,054 MW" /><text class="vlb q-hot" x="194.36" y="95.36" text-anchor="middle" >1,054</text><rect class="q-hotf" x="232.16" y="69.04" width="42.52" height="200.96" rx="2" data-t="2026/6|1,256 MW" /><text class="vlb q-hot" x="253.42" y="63.04" text-anchor="middle" >1,256</text><rect class="q-hotf" x="291.21" y="31.12" width="42.52" height="238.88" rx="2" data-t="2026/9|1,493 MW" /><text class="vlb q-hot" x="312.47" y="25.12" text-anchor="middle" >1,493</text></svg></div><div class="ff"><div class="fnote"><p>最後一筆是 2026 年 9 月，早於 11/19 規則生效，所以還看不出規則有沒有讓機<span class="nb">房閒下來。<sup><a href="#fn1">1</a><a href="#fn12">12</a></sup></span></p></div><details class="dt"><summary>看數字</summary><div class="dt-w"><table><thead><tr><th>時間</th><th>資料中心實際用電（MW）</th></tr></thead><tbody><tr><td>2025/9</td><td>710</td></tr><tr><td>2025/12</td><td>850</td></tr><tr><td>2026/3</td><td>1,054</td></tr><tr><td>2026/6</td><td>1,256</td></tr><tr><td>2026/9</td><td>1,493</td></tr></tbody></table></div></details></div></figure><p>9 月用電 1,493 MW，是已完工機房合約上限的 24.4%、全部簽約量的 15.4%。落差很大，但規則生效前就存在，主要原因不會是新規則。合約寫的是用電上限，機房通常分批進駐，用電會慢慢爬上來（後半句是研究者的判斷，TNB 沒有這<span class="nb">樣說明）。<span class="rj">研究者推算</span><sup><a href="#fn12">12</a></sup></span></p><p>之後就算看到利用率變動，也要先排除別的原因：</p><ul>
+<li><b>新機房完工：</b>TNB 還有 2.23 GW 在施工，剛蓋好、還沒住滿的機房會先把平均利<span class="nb">用率拉低。<sup><a href="#fn12">12</a></sup></span></li>
+<li><b>電力卡關：</b>機房蓋不蓋得成、用不用得滿，也看電網。台電就暫緩了北部 5 MW 以<span class="nb">上的申請。<sup><a href="#fn17">17</a></sup></span></li>
+<li><b>產品時程：</b>阿里巴巴說，雲端的模型服務收入要看新模型何時推出，算力供給要看國產晶片的<span class="nb">量產進度。<sup><a href="#fn13">13</a></sup></span></li>
+<li><b>別人接手：</b>阿里巴巴也說全球算力仍供不應求。若真是這樣，空出來的機器可能很快<span class="nb">租給別人。<sup><a href="#fn13">13</a></sup></span></li>
+</ul><figure class="fig w"><figcaption><h3 class="ft"><span class="ph">三道<wbr>有<wbr>日期的<wbr>期限，</span><span class="ph">最關鍵的<wbr>是 2027-⁠02-⁠17</span></h3><p class="fs">橫的方向是時間，從 2026 年 11 月到 2027 年 2 月，資料查到 12/26。橫條是一段期間，點是已經發生的事；美國境內規則只有送審日，公布日期<span class="nb">還沒定。</span></p></figcaption><div class="plot plot-w"><svg class="" viewBox="0 0 936 232" role="img" aria-label="三道有日期的期限，最關鍵的是 2027-02-17" xmlns="http://www.w3.org/2000/svg"><line class="grid" x1="184.76" y1="24" x2="184.76" y2="230"/><text class="ax q-hp" x="184.76" y="18" text-anchor="middle" >11/1</text><line class="grid" x1="272.2" y1="24" x2="272.2" y2="230"/><text class="ax q-hp" x="272.2" y="18" text-anchor="middle" >11/15</text><line class="grid" x1="359.64" y1="24" x2="359.64" y2="230"/><text class="ax q-hp" x="359.64" y="18" text-anchor="middle" >11/29</text><line class="grid" x1="447.08" y1="24" x2="447.08" y2="230"/><text class="ax q-hp" x="447.08" y="18" text-anchor="middle" >12/13</text><line class="grid" x1="534.52" y1="24" x2="534.52" y2="230"/><text class="ax q-hp" x="534.52" y="18" text-anchor="middle" >12/27</text><line class="grid" x1="621.96" y1="24" x2="621.96" y2="230"/><text class="ax q-hp" x="621.96" y="18" text-anchor="middle" >1/10</text><line class="grid" x1="709.4" y1="24" x2="709.4" y2="230"/><text class="ax q-hp" x="709.4" y="18" text-anchor="middle" >1/24</text><line class="grid" x1="796.84" y1="24" x2="796.84" y2="230"/><text class="ax q-hp" x="796.84" y="18" text-anchor="middle" >2/7</text><line class="grid" x1="884.28" y1="24" x2="884.28" y2="230"/><text class="ax q-hp" x="884.28" y="18" text-anchor="middle" >2/21</text><text class="lbs lbh" x="0" y="54" >既有機房取得授權</text><text class="axs" x="0" y="71" >11/19 當天已超過門檻的機房</text><rect class="q-hotf" x="297.18" y="46" width="562.12" height="24" rx="3" data-t="既有機房取得授權|到 2027-02-17|2026-11-19～2027-02-17" /><text class="q-inb q-onH" x="305.18" y="63" >到 2027-02-17</text><line class="grid" x1="0" y1="84" x2="936" y2="84"/><text class="lbs lbh" x="0" y="109" >11/19 規則收意見</text><rect class="q-main" x="297.18" y="93" width="380.99" height="24" rx="3" data-t="11/19 規則收意見|到 2027-01-19|2026-11-19～2027-01-19" /><text class="q-inb q-onB" x="305.18" y="110" >到 2027-01-19</text><line class="grid" x1="0" y1="126" x2="936" y2="126"/><text class="lbs lbh" x="0" y="148" >S.6088 等總統決定</text><text class="axs" x="0" y="165" >10 天，週日不計（推算）</text><rect class="q-main" x="497.04" y="140" width="68.7" height="24" rx="3" data-t="S.6088 等總統決定|到 2027-01-01|2026-12-21～2027-01-01" /><text class="vl q-hp" x="572.75" y="157" >到 2027-01-01</text><line class="grid" x1="0" y1="178" x2="936" y2="178"/><text class="lbs lbh" x="0" y="200" >美國境內機房規則</text><text class="axs" x="0" y="217" >公布日期未定</text><circle class="q-calm" cx="465.81" cy="204" r="7" data-t="美國境內機房規則|12/16 送白宮審查|2026-12-16" /><text class="vl q-hp" x="474.81" y="209" >12/16 送白宮審查</text></svg></div><div class="plot plot-n"><svg class="" viewBox="0 0 350 354" role="img" aria-label="三道有日期的期限，最關鍵的是 2027-02-17" xmlns="http://www.w3.org/2000/svg"><line class="grid" x1="4" y1="24" x2="4" y2="352"/><text class="axs q-hp" x="13.57" y="18" text-anchor="middle" >11 月</text><line class="grid" x1="89.21" y1="24" x2="89.21" y2="352"/><text class="axs q-hp" x="89.21" y="18" text-anchor="middle" >12 月</text><line class="grid" x1="177.26" y1="24" x2="177.26" y2="352"/><text class="axs q-hp" x="177.26" y="18" text-anchor="middle" >2027</text><line class="grid" x1="265.31" y1="24" x2="265.31" y2="352"/><text class="axs q-hp" x="265.31" y="18" text-anchor="middle" >2 月</text><text class="lbs lbh q-hp" x="0" y="49" >既有機房取得授權</text><text class="axs q-hp" x="0" y="65" >11/19 當天已超過門檻的機房</text><rect class="q-hotf" x="55.13" y="74" width="255.63" height="24" rx="3" data-t="既有機房取得授權|到 2027-02-17|2026-11-19～2027-02-17" /><text class="q-inb q-onH" x="63.13" y="91" >到 2027-02-17</text><line class="grid" x1="0" y1="116" x2="350" y2="116"/><text class="lbs lbh q-hp" x="0" y="133" >11/19 規則收意見</text><rect class="q-main" x="55.13" y="142" width="173.26" height="24" rx="3" data-t="11/19 規則收意見|到 2027-01-19|2026-11-19～2027-01-19" /><text class="q-inb q-onB" x="63.13" y="159" >到 2027-01-19</text><line class="grid" x1="0" y1="184" x2="350" y2="184"/><text class="lbs lbh q-hp" x="0" y="201" >S.6088 等總統決定</text><text class="axs q-hp" x="0" y="217" >10 天，週日不計（推算）</text><rect class="q-main" x="146.02" y="226" width="31.24" height="24" rx="3" data-t="S.6088 等總統決定|到 2027-01-01|2026-12-21～2027-01-01" /><text class="vl q-hp" x="184.26" y="243" >到 2027-01-01</text><line class="grid" x1="0" y1="268" x2="350" y2="268"/><text class="lbs lbh q-hp" x="0" y="285" >美國境內機房規則</text><text class="axs q-hp" x="0" y="301" >公布日期未定</text><circle class="q-calm" cx="131.82" cy="322" r="7" data-t="美國境內機房規則|12/16 送白宮審查|2026-12-16" /><text class="vl q-hp" x="140.82" y="327" >12/16 送白宮審查</text></svg></div><div class="ff"><div class="fnote"><p>S.6088 的 10 天是照美國憲法、扣掉週日數<span class="nb">出來的。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn6">6</a><a href="#fn15">15</a></sup></span></p></div><details class="dt"><summary>看數字</summary><div class="dt-w"><table><thead><tr><th>項目</th><th>日期</th><th>說明</th></tr></thead><tbody><tr><td>既有機房取得授權</td><td>2026-⁠11-⁠19⁠～⁠2027-⁠02-⁠17</td><td>到 2027-⁠02-⁠17</td></tr><tr><td>11/19 規則收意見</td><td>2026-⁠11-⁠19⁠～⁠2027-⁠01-⁠19</td><td>到 2027-⁠01-⁠19</td></tr><tr><td>S.6088 等總統決定</td><td>2026-⁠12-⁠21⁠～⁠2027-⁠01-⁠01</td><td>到 2027-⁠01-⁠01</td></tr><tr><td>美國境內機房規則</td><td>2026-⁠12-⁠16</td><td>12/16 送白宮審查</td></tr><tr><td>既有機房取得授權</td><td></td><td>11/19 當天已超過門檻的機房</td></tr><tr><td>S.6088 等總統決定</td><td></td><td>10 天，週日不計（推算）</td></tr><tr><td>美國境內機房規則</td><td></td><td>公布日期未定</td></tr></tbody></table></div></details></div></figure><div class="tbl-wrap w">
+<table class="ctbl cw"><colgroup><col style="width:22.4%"/><col style="width:37.5%"/><col style="width:40.1%"/></colgroup>
+<thead><tr><th>期限</th><th>誰要做什麼</th><th>過了會怎樣</th></tr></thead>
+<tbody>
+<tr><td><div>2027-⁠01-⁠01<span class="nb">（推算）</span></div></td><td data-l="誰​要做​什麼"><div>美國總統簽署或退回 S.<span class="nb">6088<sup><a href="#fn6">6</a><a href="#fn15">15</a></sup></span></div></td><td data-l="過了​會怎樣"><div>沒有退回就視同成法；若國會休會、無法退回，則<span class="nb">不成法</span></div></td></tr>
+<tr><td><div>2027-⁠01-⁠19</div></td><td data-l="誰​要做​什麼"><div>各界對 11/19 規則提意見，要在<span class="nb">這天前送達<sup><a href="#fn1">1</a></sup></span></div></td><td data-l="過了​會怎樣"><div>規則已經先生效，不必等意<span class="nb">見收完</span></div></td></tr>
+<tr><td><div>2027-⁠02-⁠17</div></td><td data-l="誰​要做​什麼"><div>11/19 當天已超過 1,200 萬 TPP 的機<span class="nb">房取得授權<sup><a href="#fn2">2</a></sup></span></div></td><td data-l="過了​會怎樣"><div>沒有授權還繼續提供，日後會面臨出<span class="nb">口限制</span></div></td></tr>
+<tr><td><div>S.6088 成法後 <span class="nb">60 天內</span></div></td><td data-l="誰​要做​什麼"><div>美國商務部發布遠端取用<span class="nb">的最終規則<sup><a href="#fn5">5</a></sup></span></div></td><td data-l="過了​會怎樣"><div>算力門檻由商務部次長決定，起算<span class="nb">日未定</span></div></td></tr>
+</tbody>
+</table>
+</div><ol class="tl w">
+<li class="us"><div class="d">2026-⁠11-⁠19</div><div class="e">海外機房規則生效。同一天，阿里巴巴在法說會上說新規則會影響<span class="nb">明年產品。<sup><a href="#fn1">1</a><a href="#fn13">13</a></sup></span></div></li>
+<li class="us"><div class="d">2026-⁠12-⁠01</div><div class="e">BIS 更新問答，寫明既有機房的授權期限和<span class="nb">申請方式。<sup><a href="#fn2">2</a></sup></span></div></li>
+<li class="tw"><div class="d">2026-⁠12-⁠09</div><div class="e">立法院印發《貿易法》部分條文修正草案，條文提到雲端服務和遠端存取；目前是「排入院會」，<span class="nb">沒有生效。<sup><a href="#fn28">28</a><a href="#fn29">29</a></sup></span></div></li>
+<li class="tw"><div class="d">2026-⁠12-⁠11</div><div class="e">台灣宣布「臺灣智慧國家行動方案」，目標 10 年內建置至少 2 GW 算力<span class="nb">基礎設施。<sup><a href="#fn19">19</a></sup></span></div></li>
+<li class="us big"><div class="d">2026-⁠12-⁠16</div><div class="e">美國境內機房的規則送進<span class="nb">白宮審查。<sup><a href="#fn4">4</a></sup></span></div></li>
+<li class="us"><div class="d">2026-⁠12-⁠20⁠～<wbr>⁠21</div><div class="e">參議院、眾議院先後通過 S.6088，<span class="nb">12/21 送呈總統。<sup><a href="#fn6">6</a></sup></span></div></li>
+<li class="us"><div class="d">2026-⁠12-⁠22</div><div class="e">中國外交部回應立場不變；鉅亨網報導 <span class="nb">13% 這個數字。<sup><a href="#fn14">14</a><a href="#fn21">21</a></sup></span></div></li>
+<li class="fut"><div class="d">2027 年</div><div class="e">1/1（推算）、1/19、2/17 三道期限依<span class="nb">序到期。</span></div></li>
+</ol></div></section><section id="s4" class="tA"><div class="g"><h2 class="sec"><span class="k"><i>4</i>各方怎麼說</span><span class="c"><span class="ph">阿里巴巴<wbr>說明<wbr>年<wbr>產品<wbr>會受<wbr>影響，</span><span class="ph">但<wbr>還沒有<wbr>業者<wbr>公布<wbr>機房空了<wbr>多少</span></span></h2><p class="take">美國說管制是為了國安，中國說立場不變。當事公司裡，阿里巴巴講得最具體：明年產品會受影響，長期建置目標可能下修，海外雲端的影響<span class="nb">還在評估。<sup><a href="#fn1">1</a><a href="#fn13">13</a><a href="#fn14">14</a></sup></span></p><div class="cl w"><div class="cc"><div class="top"><span class="lv lvA">A</span></div><p class="who"><span class="ph">美國商務部 BIS，</span><span class="ph">2026-⁠11-⁠19</span></p><p class="say">BIS 說，這個規模以上的算力足以訓練或執行先進 AI 模型，可能被用在武器研發和網路攻擊，所以要管<span class="nb">遠端取用。<sup><a href="#fn1">1</a></sup></span></p><p class="chk"><b>核對</b>規則保留了申請管道，也替商業推薦系統<span class="nb">開了例外。<sup><a href="#fn1">1</a></sup></span></p></div><div class="cc"><div class="top"><span class="lv lvU">單方說法</span></div><p class="who"><span class="ph">阿里巴巴<wbr>執行長，</span><span class="ph">2026-⁠11-⁠19</span></p><p class="say">分析師問，下一會計年度的雲端收入還有沒有把握成長 50% 以上。執行長回答，把各種因素算進去，營運目標預期落在成長 30%⁠～⁠45%。長期 20 GW 的建置目標可能下修，整體資本支出也會減少一些，但對中國國產算力的投資<span class="nb">會更積極。<sup><a href="#fn13">13</a></sup></span></p><p class="chk"><b>核對</b>30%⁠～⁠45% 是成長目標，不是衰退；這一季來自外部客戶的雲端收入成長 64%。公司同時提到全球供應鏈的不確定性和國產晶片進度，不能全部算在新規則頭上。執行長也說，很多細則還沒出來，要更多資料才能完整評估；如果產品進度受影響，應該是比<span class="nb">較短期的。<sup><a href="#fn13">13</a></sup></span></p></div><div class="cc"><div class="top"><span class="lv lvU">單方說法</span></div><p class="who"><span class="ph">智庫 CTS，</span><span class="ph">2026 年 12 月</span></p><p class="say">報告認為 11/19 規則只會限制到一部分的遠端租用，主張美國進<span class="nb">一步加嚴。<sup><a href="#fn3">3</a></sup></span></p><p class="chk"><b>核對</b>13% 和 50% 都出自這份報告。數字來自模型，作者又主張加嚴，引用時兩件事<span class="nb">要一起看。<sup><a href="#fn3">3</a></sup></span></p></div><div class="cc"><div class="top"><span class="lv lvA">A</span></div><p class="who"><span class="ph">中國外交部，</span><span class="ph">2026-⁠12-⁠22</span></p><p class="say">記者問到美國境內機房的規則，發言人郭嘉昆只回答，中方對相關法案和美國晶片限制的<span class="nb">立場不變。<sup><a href="#fn14">14</a></sup></span></p><p class="chk"><b>核對</b>這次回答只有一句話，沒有談到對中國公<span class="nb">司的影響。<sup><a href="#fn14">14</a></sup></span></p></div></div><div class="oqs"><details class="oq"><summary><span>原文<wbr>（明年<wbr>產品）：<wbr>阿里巴巴<wbr>法<wbr>說會逐字<wbr>稿<wbr>第 9 頁</span></summary><q>As for next year, the new global export control rules on compute will in fact affect next year's products.</q></details><details class="oq"><summary><span>原文<wbr>（建置<wbr>目標）：<wbr>阿里巴巴<wbr>法<wbr>說會逐字<wbr>稿<wbr>第 10 頁</span></summary><q>Based on our current preliminary assessment, the long-term 20 GW build-out target may be lowered, and our overall CapEx plan should also come down to some extent.</q></details><details class="oq"><summary><span>原文<wbr>（海外<wbr>雲端）：<wbr>阿里巴巴<wbr>法<wbr>說會逐字<wbr>稿<wbr>第 15 頁</span></summary><q>We are also assessing the impact of the compute export rules on our overseas cloud business, and the specifics will still require some time to analyze and assess.</q></details></div><h3 class="subh"><span class="ph">已經<wbr>發生的<wbr>代價：</span><span class="ph">看<wbr>得到<wbr>規則<wbr>和計畫<wbr>調整，</span><span class="ph">看不到<wbr>空置<wbr>數字</span></h3><div class="tbl-wrap w">
+<table class="ctbl cw"><colgroup><col style="width:25.0%"/><col style="width:48.5%"/><col style="width:26.5%"/></colgroup>
+<thead><tr><th>代價</th><th>目前看到什麼</th><th>性質</th></tr></thead>
+<tbody>
+<tr><td><div>申<span class="nb">請授權</span></div></td><td data-l="目前​看到​什麼"><div>11/19 起，新開始的租用一超過<span class="nb">線就要許可<sup><a href="#fn2">2</a></sup></span></div></td><td data-l="性質"><div>已<span class="nb">經發生</span></div></td></tr>
+<tr><td><div>行<span class="nb">政成本</span></div></td><td data-l="目前​看到​什麼"><div>BIS 估整份規則讓許可申請每年多約 <span class="nb">100 件<sup><a href="#fn1">1</a></sup></span></div></td><td data-l="性質"><div>官方估計，只算文<span class="nb">書負擔</span></div></td></tr>
+<tr><td><div>公<span class="nb">司計畫</span></div></td><td data-l="目前​看到​什麼"><div>阿里巴巴說明年產品受影響、長期目<span class="nb">標可能下修<sup><a href="#fn13">13</a></sup></span></div></td><td data-l="性質"><div>公司自己的初<span class="nb">步評估</span></div></td></tr>
+<tr><td><div>取消租約、認列損失、機<span class="nb">房空置</span></div></td><td data-l="目前​看到​什麼"><div>沒有查到業者正式公告。智庫報告提到一筆據報取消的大型租約，但沒有當事公司的文<span class="nb">件可以核對<sup><a href="#fn3">3</a></sup></span></div></td><td data-l="性質"><div>還不能當成<span class="nb">已證實</span></div></td></tr>
+</tbody>
+</table>
+</div></div></section><section id="s5" class="tB"><div class="g"><h2 class="sec"><span class="k"><i>5</i>對台灣</span><span class="c"><span class="ph">台灣<wbr>機房<wbr>也在美國<wbr>規則<wbr>範圍內，</span><span class="ph">不到 1 MW 的 H100 就會碰到<wbr>門檻</span></span></h2><p class="take">11/19 規則寫的是全球任何目的地，台灣沒有排除在外。台灣的機房如果用受管制的先進晶片，租給中資總部公司的算力碰到兩道線的任何一道，就要美國許可。這是美國的規則，不是台<span class="nb">灣的法規。<sup><a href="#fn1">1</a></sup></span></p><p>對業者最直接的影響是查客戶。規則要求海外機房查清楚客戶背後有沒有中資直接或間接持股、控制；機房不肯或無法提供資料，供應晶片的一方就要把它當成警訊，警訊沒有排除，就會被<span class="nb">推定知情。<sup><a href="#fn1">1</a></sup></span></p><h3 class="subh"><span class="ph">美國<wbr>看<wbr>客戶<wbr>是誰，</span><span class="ph">台灣<wbr>看<wbr>用<wbr>多少電</span></h3><p>美國那道總量門檻換成 H100，約是 0.97 MW 的設備用電。台灣把機房列入管理的起點是 5 MW。兩個門檻目的不同：小到不必送台灣用電審查的機房，仍然可能碰到美<span class="nb">國的線。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a><a href="#fn11">11</a><a href="#fn18">18</a></sup></span></p><div class="tbl-wrap w">
+<table class="ctbl cw"><colgroup><col style="width:25.0%"/><col style="width:40.2%"/><col style="width:34.8%"/></colgroup>
+<thead><tr><th>誰訂的</th><th>門檻或目標</th><th>管什麼</th></tr></thead>
+<tbody>
+<tr><td><div>美國 BIS</div></td><td data-l="門檻​或​目標"><div>1,200 萬 TPP，或中資總部公司是買方、用<span class="nb">掉過半算力<sup><a href="#fn1">1</a></sup></span></div></td><td data-l="管​什麼"><div>算力<span class="nb">租給誰</span></div></td></tr>
+<tr><td><div><span class="nb">台電</span></div></td><td data-l="門檻​或​目標"><div>北部 5 MW 以上，2023 年 9 月<span class="nb">起暫緩申請<sup><a href="#fn17">17</a></sup></span></div></td><td data-l="管​什麼"><div>北部電網撐不<span class="nb">撐得住</span></div></td></tr>
+<tr><td><div>經濟部<span class="nb">能源署</span></div></td><td data-l="門檻​或​目標"><div>5 MW 以上，新設或擴建要先審；PUE 超大型不超過 1.3、主機代管不超過 <span class="nb">1.4<sup><a href="#fn18">18</a></sup></span></div></td><td data-l="管​什麼"><div>用電效率（PUE 是總用電除以設備用電，越接近 <span class="nb">1 越省）</span></div></td></tr>
+<tr><td><div>《貿易法》修正草案（尚<span class="nb">未生效）</span></div></td><td data-l="門檻​或​目標"><div>運算規格和規模要等主<span class="nb">管機關公告<sup><a href="#fn29">29</a></sup></span></div></td><td data-l="管​什麼"><div>算力能不能提供給中國大陸等地<span class="nb">區的人</span></div></td></tr>
+<tr><td><div>國科<span class="nb">會方案</span></div></td><td data-l="門檻​或​目標"><div>10 年內至少 2 GW 算力基礎設施，帶動 <span class="nb">1,000 億美元投資<sup><a href="#fn19">19</a></sup></span></div></td><td data-l="管​什麼"><div>政策目標，不是現<span class="nb">有容量</span></div></td></tr>
+</tbody>
+</table>
+</div><p>也就是說，台灣機房要擴大，除了美國的規則，還要過電力這一關。經濟部估 2026⁠～⁠2035 年全國用電每年平均成長約 2.5%，已經把資料中心和 AI 的新增需求算進去；這是全國總量，不是<span class="nb">機房單項。<sup><a href="#fn20">20</a></sup></span></p><h3 class="subh"><span class="ph">台灣的<wbr>公開<wbr>價目：</span><span class="ph">保證<wbr>用<wbr>得到的<wbr>算力，</span><span class="ph">價格<wbr>是<wbr>排隊價的 3 倍</span></h3><p>國家高速網路與計算中心（國網中心）公開了算力價目。企業租「晶創26」主機的 GPU，要保留給自己用，每顆每小時 450 元；願意排隊、工作可能中斷，每顆每小時 150 元。3 倍是照這張企業費率表算的；同一台主機的 GB200 排隊價另列 250 元，費率表沒有寫 450 元適用哪一款晶片。固定客戶和臨時客戶付的錢差這麼多，所以機房少了長約客戶，就算晶片沒有閒著，收入也可<span class="nb">能變少。<span class="rj">研究者推算</span><sup><a href="#fn26">26</a></sup></span></p><p>國網中心的 H100 只列排隊價，企業每顆每小時 120 元。758 顆用這個價格跑滿一年，約 7.97 億元，這是換算量級用的，不是它的實際營收。國網中心在南科的機房有 15 MW 電量，官方說可以開放國內外業者進駐、自己建算力系統；進駐業者若用受管制的晶片租給中資總部公司，一樣要看美國那<span class="nb">兩道線。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a><a href="#fn26">26</a><a href="#fn27">27</a></sup></span></p><h3 class="subh"><span class="ph">台灣<wbr>也有<wbr>草案<wbr>想<wbr>管<wbr>雲端<wbr>算力，</span><span class="ph">但<wbr>還沒生效，</span><span class="ph">門檻<wbr>也還沒有<wbr>數字</span></h3><p>立委鍾佳濱等 17 人提出《貿易法》部分條文修正草案，立法院 12/9 印發，紀錄上的狀態是「排入院會」，還不是法律。草案第 13 條之 2 規劃，特定半導體項目輸出到中國大陸或政府公告的其他地區，要先取得許可；這些地區的人或受其實質控制的對象取得、使用，也<span class="nb">包含在內。<sup><a href="#fn28">28</a><a href="#fn29">29</a></sup></span></p><p>用租賃、託管、雲端服務或遠端存取提供算力，要達到主管機關公告的規格或規模才會納管，草案本身沒有寫數字。第 13 條之 3 另外規劃，業者要確認客戶身分、留存紀錄並通報。美國的 1,200 萬 TPP 和過半算力是美國的門檻，不能拿來當成這份草<span class="nb">案的門檻。<sup><a href="#fn1">1</a><a href="#fn29">29</a></sup></span></p><div class="oqs"><details class="oq"><summary><span>原文<wbr>（草案的<wbr>門檻）：<wbr>《貿易法》<wbr>草案<wbr>第 13 條之 2 第 3 項，<wbr>議案<wbr>關係<wbr>文書<wbr>第 4 頁</span></summary><q>以租賃、託管、雲端服務或遠端存取提供運算能力者，以達主管機關公告之運算規格或規模者為限</q></details></div><p>美國國會也有人提到台灣。眾議院中國問題特別委員會主席 John Moolenaar 12/13 寫信給商務部長，說 11/19 規則沒有把台灣列為轉運風險較高的地方，建議和台灣主管機關合作加強最終用途查核，並評估要不要增加許可要求。這是議員的建議，不是已經上路<span class="nb">的規定。<span class="lv lvU">單方說法</span><sup><a href="#fn30">30</a></sup></span></p><p>11/19 規則公布前後，媒體報導過經濟部的回應，但經濟部原文這次沒有找到，只列<span class="nb">標題供查。<sup><a href="#fn24">24</a></sup></span></p></div></section><section id="s6" class=""><div class="g"><h2 class="sec"><span class="k"><i>6</i>接下來看什麼</span><span class="c"><span class="ph">先看<wbr>美國境內<wbr>規則<wbr>怎麼寫，</span><span class="ph">再看 2027-⁠02-⁠17 有<wbr>多少<wbr>機房<wbr>拿到<wbr>授權</span></span></h2><div class="nx w">
+<div class="nr">
+<div class="d u">日期未定</div>
+<div class="t"><b>看美國境內機房規則的條文。</b>重點是有沒有門檻、現有租約能不能繼續。門檻高或保留舊約，13% 那一塊受的影響就要往小修；沒有門檻也沒有寬限，就往大修。送審的類型和 11/19 那份一樣是「暫行最終規則」，11/19 那份公布當天就生效，所以也要看它寫<span class="nb">的生效日。<sup><a href="#fn1">1</a><a href="#fn4">4</a></sup></span></div>
+</div>
+<div class="nr">
+<div class="d">2027-⁠01-⁠01</div>
+<div class="t"><b>看 S.6088 有沒有成法（日期是推算）。</b>截至 12/26 15:05，白宮公告清單沒有它的簽署紀錄；媒體報導川普說會簽。成法之後，60 天的訂規則期限<span class="nb">才開始算。<sup><a href="#fn7">7</a><a href="#fn15">15</a><a href="#fn23">23</a></sup></span></div>
+</div>
+<div class="nr">
+<div class="d">2027-⁠01-⁠13</div>
+<div class="t"><b>看美國商務部有沒有向眾院說明後續。</b>眾院中國問題特別委員會主席要求在這天前簡報，內容包括美國境內機房、推薦系統例外的查核，以及台灣。這是國會的要求，不是法定期限。商務部若說要收緊例外或對台灣增加許可，第 1 節「可以繼續」那一欄和台灣這一<span class="nb">節就要改。<sup><a href="#fn30">30</a></sup></span></div>
+</div>
+<div class="nr">
+<div class="d">2027-⁠01-⁠19</div>
+<div class="t"><b>看 11/19 規則收完意見後改不改。</b>門檻或例外有變，758 顆這個換算就要重做。到 12/26 為止，聯邦公報上沒有延後或修<span class="nb">改的公告。<sup><a href="#fn1">1</a><a href="#fn16">16</a></sup></span></div>
+</div>
+<div class="nr">
+<div class="d">2027-⁠02-⁠17</div>
+<div class="t"><b>看 BIS 發了多少授權、有沒有延期。</b>多數獲准，「有風險」那一半變成空機房的機會就小；有業者公告停止服務，才需要追那批算力有沒<span class="nb">有人接手。<sup><a href="#fn2">2</a><a href="#fn3">3</a></sup></span></div>
+</div>
+<div class="nr">
+<div class="d u">日期未定</div>
+<div class="t"><b>看 TNB 下一季的資料中心用電。</b>最近三季，每季都增加 200 MW 以上。照這個速度繼續增加，「機房大量閒置」就站不住；停住或下降，才要進一步查是不是規則<span class="nb">造成的。<span class="rj">研究者推算</span><sup><a href="#fn12">12</a></sup></span></div>
+</div>
+<div class="nr">
+<div class="d u">日期未定</div>
+<div class="t"><b>看阿里巴巴下一次法說會。</b>公司若把海外雲端的影響寫成金額，就能拿來檢驗這<span class="nb">篇的量級。<sup><a href="#fn13">13</a></sup></span></div>
+</div>
+<div class="nr">
+<div class="d u">日期未定</div>
+<div class="t"><b>看台灣《貿易法》修正草案有沒有通過，以及主管機關公告的運算門檻。</b>兩件都發生，台灣機房才會在美國許可之外，多一道台灣自己的許可；如果通過的條文拿掉雲端和遠端存取，就仍然只有美國<span class="nb">那兩道線。<sup><a href="#fn28">28</a><a href="#fn29">29</a></sup></span></div>
+</div>
+</div><div class="miss w">
+<h3>這篇<wbr/>沒涵蓋的</h3>
+<ul>
+<li>中國公司在各國機房實際占多少，沒有查到官方統計；智庫的估計也沒有經過官方驗證。</li>
+<li>沒有查到任何業者正式公告因為這些規則取消合約、認列損失或出現空置。</li>
+<li>租金只用 Azure 美東一個地區的牌價，其他地區、其他業者和議價後的價格沒有算進去。</li>
+<li>0.97 MW 是設備的最大用電，TNB 的 GW 是供電合約上限，兩者口徑不同，只能比量級。</li>
+<li>台灣這邊查過能源署、經濟部、國科會、國網中心、台電和立法院，沒有查到已經生效、針對境外客戶遠端使用台灣算力的規定，也沒有查到台灣雲端業者的中資客戶占比和利用率。</li>
+</ul>
+</div><div class="related w">
+<h3>相關議題<small>這篇沒展開、值得再追的問題；之後做成解析會在這裡<span class="nb">加連結</span></small></h3>
+<ol>
+<li><span class="rq">11/19 之後，<wbr/>馬來西亞<wbr/>資料中心的<wbr/>實際<wbr/>用電<wbr/>增速<wbr/>有沒有變？</span><span class="rw">若照舊每季增加，「機房因新規則閒置」的推論就站不住。</span></li>
+<li><span class="rq">雲端 H100 的<wbr/>隨用價、<wbr/>預留價，<wbr/>各地區<wbr/>差<wbr/>多少、<wbr/>有沒有變？</span><span class="rw">本篇只用美東牌價算量級，其他地區和變動還是空白。</span></li>
+<li><span class="rq">阿里巴巴的<wbr/>資本<wbr/>支出<wbr/>與雲端<wbr/>收入，<wbr/>哪些<wbr/>變動<wbr/>跟<wbr/>算<wbr/>力<wbr/>規則<wbr/>有關？</span><span class="rw">公司說影響明年產品，實際數字能檢驗影響有多大。</span></li>
+<li><span class="rq">美國<wbr/>對五<wbr/>國<wbr/>新增的<wbr/>出口<wbr/>許可，<wbr/>牽涉<wbr/>台灣<wbr/>多少<wbr/>電腦<wbr/>類<wbr/>出口？</span><span class="rw">同一規則的另一半管出貨，和遠端租用要分開算。</span></li>
+</ol>
+</div></div></section></main><section id="sources" class="src"><div class="g"><h2 class="sec"><span class="k"><i></i></span><span class="c">來源<wbr>與核對</span></h2><p class="trial"><b>這篇怎麼寫的：</b>許可線、期限和例外以 BIS 規則原文與問答為準，法案進度看國會和白宮的公開紀錄。13% 回到智庫報告核對分母。租金、用電和利用率是用公開規格與牌價換算，算出來的都<span class="nb">有標明。</span></p><div class="w"><svg class="dots" viewBox="0 0 884 64" role="img" aria-label="註腳 30 則：官方原文 23 則、單方說法 3 則、單一媒體 4 則" xmlns="http://www.w3.org/2000/svg"><circle class="sd sdA" cx="15" cy="15" r="12.5" data-t="第 1 則|官方原文" /><text class="sdt sdtA" x="15" y="19.6" text-anchor="middle" >1</text><circle class="sd sdA" cx="49" cy="15" r="12.5" data-t="第 2 則|官方原文" /><text class="sdt sdtA" x="49" y="19.6" text-anchor="middle" >2</text><circle class="sd sdU" cx="83" cy="15" r="12.5" data-t="第 3 則|單方說法" /><text class="sdt sdtU" x="83" y="19.6" text-anchor="middle" >3</text><circle class="sd sdA" cx="117" cy="15" r="12.5" data-t="第 4 則|官方原文" /><text class="sdt sdtA" x="117" y="19.6" text-anchor="middle" >4</text><circle class="sd sdA" cx="151" cy="15" r="12.5" data-t="第 5 則|官方原文" /><text class="sdt sdtA" x="151" y="19.6" text-anchor="middle" >5</text><circle class="sd sdA" cx="185" cy="15" r="12.5" data-t="第 6 則|官方原文" /><text class="sdt sdtA" x="185" y="19.6" text-anchor="middle" >6</text><circle class="sd sdA" cx="219" cy="15" r="12.5" data-t="第 7 則|官方原文" /><text class="sdt sdtA" x="219" y="19.6" text-anchor="middle" >7</text><circle class="sd sdA" cx="253" cy="15" r="12.5" data-t="第 8 則|官方原文" /><text class="sdt sdtA" x="253" y="19.6" text-anchor="middle" >8</text><circle class="sd sdA" cx="287" cy="15" r="12.5" data-t="第 9 則|官方原文" /><text class="sdt sdtA" x="287" y="19.6" text-anchor="middle" >9</text><circle class="sd sdA" cx="321" cy="15" r="12.5" data-t="第 10 則|官方原文" /><text class="sdt sdtA" x="321" y="19.6" text-anchor="middle" >10</text><circle class="sd sdA" cx="355" cy="15" r="12.5" data-t="第 11 則|官方原文" /><text class="sdt sdtA" x="355" y="19.6" text-anchor="middle" >11</text><circle class="sd sdA" cx="389" cy="15" r="12.5" data-t="第 12 則|官方原文" /><text class="sdt sdtA" x="389" y="19.6" text-anchor="middle" >12</text><circle class="sd sdU" cx="423" cy="15" r="12.5" data-t="第 13 則|單方說法" /><text class="sdt sdtU" x="423" y="19.6" text-anchor="middle" >13</text><circle class="sd sdA" cx="457" cy="15" r="12.5" data-t="第 14 則|官方原文" /><text class="sdt sdtA" x="457" y="19.6" text-anchor="middle" >14</text><circle class="sd sdA" cx="491" cy="15" r="12.5" data-t="第 15 則|官方原文" /><text class="sdt sdtA" x="491" y="19.6" text-anchor="middle" >15</text><circle class="sd sdA" cx="525" cy="15" r="12.5" data-t="第 16 則|官方原文" /><text class="sdt sdtA" x="525" y="19.6" text-anchor="middle" >16</text><circle class="sd sdA" cx="559" cy="15" r="12.5" data-t="第 17 則|官方原文" /><text class="sdt sdtA" x="559" y="19.6" text-anchor="middle" >17</text><circle class="sd sdA" cx="593" cy="15" r="12.5" data-t="第 18 則|官方原文" /><text class="sdt sdtA" x="593" y="19.6" text-anchor="middle" >18</text><circle class="sd sdA" cx="627" cy="15" r="12.5" data-t="第 19 則|官方原文" /><text class="sdt sdtA" x="627" y="19.6" text-anchor="middle" >19</text><circle class="sd sdA" cx="661" cy="15" r="12.5" data-t="第 20 則|官方原文" /><text class="sdt sdtA" x="661" y="19.6" text-anchor="middle" >20</text><circle class="sd sdC" cx="695" cy="15" r="12.5" data-t="第 21 則|單一媒體" /><text class="sdt sdtC" x="695" y="19.6" text-anchor="middle" >21</text><circle class="sd sdC" cx="729" cy="15" r="12.5" data-t="第 22 則|單一媒體" /><text class="sdt sdtC" x="729" y="19.6" text-anchor="middle" >22</text><circle class="sd sdC" cx="763" cy="15" r="12.5" data-t="第 23 則|單一媒體" /><text class="sdt sdtC" x="763" y="19.6" text-anchor="middle" >23</text><circle class="sd sdC" cx="797" cy="15" r="12.5" data-t="第 24 則|單一媒體" /><text class="sdt sdtC" x="797" y="19.6" text-anchor="middle" >24</text><circle class="sd sdA" cx="831" cy="15" r="12.5" data-t="第 25 則|官方原文" /><text class="sdt sdtA" x="831" y="19.6" text-anchor="middle" >25</text><circle class="sd sdA" cx="865" cy="15" r="12.5" data-t="第 26 則|官方原文" /><text class="sdt sdtA" x="865" y="19.6" text-anchor="middle" >26</text><circle class="sd sdA" cx="15" cy="49" r="12.5" data-t="第 27 則|官方原文" /><text class="sdt sdtA" x="15" y="53.6" text-anchor="middle" >27</text><circle class="sd sdA" cx="49" cy="49" r="12.5" data-t="第 28 則|官方原文" /><text class="sdt sdtA" x="49" y="53.6" text-anchor="middle" >28</text><circle class="sd sdA" cx="83" cy="49" r="12.5" data-t="第 29 則|官方原文" /><text class="sdt sdtA" x="83" y="53.6" text-anchor="middle" >29</text><circle class="sd sdU" cx="117" cy="49" r="12.5" data-t="第 30 則|單方說法" /><text class="sdt sdtU" x="117" y="53.6" text-anchor="middle" >30</text></svg><ul class="lg srck"><li><i class="kA"></i>官方原文 23 則</li><li><i class="kU"></i>單方說法 3 則</li><li><i class="kC"></i>單一媒體 4 則</li></ul><p class="note srcn">圓點裡的數字就是註<span class="nb">腳編號。</span></p></div><div class="stats">
+<div class="stat"><b>1,200 萬 TPP</b><span>海外<wbr/>機房的<wbr/>總量<wbr/>許可線</span></div>
+<div class="stat"><b>8⁠／64 萬顆</b><span>中企<wbr/>境外<wbr/>租用<wbr/>算<wbr/>力<wbr/>在美國的<wbr/>部分<wbr/>（智庫<wbr/>推估）</span></div>
+<div class="stat"><b>8,161 萬美元</b><span>758 顆 H100 滿<wbr/>租<wbr/>一年的<wbr/>隨<wbr/>用<wbr/>牌價</span></div>
+</div><div class="fn full2"><ol>
+<li id="fn1"><span class="lv lvA">A</span>美國商務部工業與安全局（BIS），Addressing Remote Access to Advanced Semiconductors，暫行最終規則，聯邦公報 2026-⁠11-⁠19，<a href="https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23529.pdf">govinfo.gov，2026-⁠23529</a>。第 744.23 條、第 744.24 條、TPP 定義、意見徵詢期限。</li>
+<li id="fn2"><span class="lv lvA">A</span>BIS，遠端存取規則常見問答，2026-⁠12-⁠01 更新，<a href="https://www.bis.gov/media/documents/faq-12.1.2026.pdf">bis.gov，faq-12.1.2026</a>。</li>
+<li id="fn3"><span class="lv lvU">單方說法</span>Center for Technology &amp; Statecraft，A US-China Net Assessment in AI Compute，2026 年 12 月，<a href="https://techstatecraft.org/compute/">techstatecraft.org，compute</a>。附錄 F 與表 F1、F2，模型估計。</li>
+<li id="fn4"><span class="lv lvA">A</span>白宮法規審查紀錄，RIN 0694-AK63，2026-⁠12-⁠16 收件，12/26 查詢仍待審，<a href="https://www.reginfo.gov/public/do/eoDetails?rrid=1635914">reginfo.gov，0694-AK63</a>。</li>
+<li id="fn5"><span class="lv lvA">A</span>美國國會，S.6088（Export Controls Modernization Act of 2026）送簽本，第 2 節 (f) 項，<a href="https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm">govinfo.gov，BILLS-⁠119s6088enr</a>。</li>
+<li id="fn6"><span class="lv lvA">A</span>美國國會，S.6088 法案狀態紀錄，2026-⁠12-⁠23 更新，<a href="https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s6088.xml">govinfo.gov，BILLSTATUS-⁠119s6088</a>。</li>
+<li id="fn7"><span class="lv lvA">A</span>白宮，聲明與公告清單，2026-⁠12-⁠26 15:05（台灣時間）查閱，<a href="https://www.whitehouse.gov/briefings-statements/">whitehouse.gov，聲明清單</a>。最新的法案簽署公告是 H.R. 11270。</li>
+<li id="fn8"><span class="lv lvA">A</span>NVIDIA，H100 產品頁規格表，2026-⁠12-⁠26 查閱，<a href="https://www.nvidia.com/en-us/data-center/h100/">nvidia.com，h100</a>。</li>
+<li id="fn9"><span class="lv lvA">A</span>微軟，Azure 零售牌價，ND96isr H100 v5，美東，2026-⁠12-⁠26 查詢，<a href="https://prices.azure.com/api/retail/prices?%24filter=armSkuName%20eq%20'Standard_ND96isr_H100_v5'%20and%20armRegionName%20eq%20'eastus'">prices.azure.com，H100 美東</a>。</li>
+<li id="fn10"><span class="lv lvA">A</span>微軟，ND H100 v5 系列規格，2026-⁠12-⁠26 查閱，<a href="https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/gpu-accelerated/ndh100v5-series">learn.microsoft.com，ndh100v5-series</a>。一台 8 顆 H100。</li>
+<li id="fn11"><span class="lv lvA">A</span>NVIDIA，DGX H100 使用手冊，2026-⁠12-⁠26 查閱，<a href="https://docs.nvidia.com/dgx/dgxh100-user-guide/introduction-to-dgxh100.html">docs.nvidia.com，dgxh100</a>。整機最大 10.2 kW。</li>
+<li id="fn12"><span class="lv lvA">A</span>Tenaga Nasional（TNB），2026 年第三季分析師說明會資料，2026-⁠11-⁠27，第 3、4 頁，<a href="https://www.tnb.com.my/assets/quarterly_results/Analyst_Briefing_-_3QFY2026.pdf">tnb.com.my，3QFY2026</a>。</li>
+<li id="fn13"><span class="lv lvU">單方說法</span>阿里巴巴集團，2026 年 9 月季法說會逐字稿（英譯），2026-⁠11-⁠19，<a href="https://data.alibabagroup.com/ecms-files/1508695866/87d58f6a-5e0e-4114-a706-92716642156a/EN%20Sep%202026%20Q%20-%20Alibaba%20Earnings%20Call.pdf">alibabagroup.com，法說逐字稿</a>。</li>
+<li id="fn14"><span class="lv lvA">A</span>中國外交部，例行記者會（英文），2026-⁠12-⁠22，<a href="https://www.fmprc.gov.cn/eng/xw/fyrbt/202612/t20261222_12084362.html">fmprc.gov.cn，2026-⁠12-⁠22</a>。</li>
+<li id="fn15"><span class="lv lvA">A</span>美國國家檔案館，美國憲法抄本，第 1 條第 7 款，<a href="https://www.archives.gov/founding-docs/constitution-transcript">archives.gov，constitution-transcript</a>。</li>
+<li id="fn16"><span class="lv lvA">A</span>美國聯邦公報，BIS 自 2026-⁠11-⁠20 起的文件清單，共 17 件，2026-⁠12-⁠26 查詢，<a href="https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=industry-and-security-bureau&amp;conditions%5Bpublication_date%5D%5Bgte%5D=2026-11-20&amp;per_page=100&amp;order=newest&amp;fields%5B%5D=title&amp;fields%5B%5D=type&amp;fields%5B%5D=publication_date&amp;fields%5B%5D=document_number&amp;fields%5B%5D=action&amp;fields%5B%5D=dates&amp;fields%5B%5D=html_url">federalregister.gov，BIS 文件清單</a>。</li>
+<li id="fn17"><span class="lv lvA">A</span>台灣電力公司，AI 資料中心用電專頁，2026-⁠08-⁠19 更新，<a href="https://www.taipower.com.tw/topic/2026_aidces/">taipower.com.tw，2026_aidces</a>。</li>
+<li id="fn18"><span class="lv lvA">A</span>經濟部能源署，能源使用說明書審查納入資訊服務業，2025-⁠11-⁠04，<a href="https://www.moeaea.gov.tw/ECW/populace/news/News.aspx?kind=1&amp;menu_id=41&amp;news_id=34268">moeaea.gov.tw，34268</a>。</li>
+<li id="fn19"><span class="lv lvA">A</span>國家科學及技術委員會，臺灣智慧國家行動方案新聞資料，2026-⁠12-⁠13，<a href="https://www.nstc.gov.tw/folksonomy/detail/ee59a1b4-1289-484a-9d85-b2dab393b4a4?l=CH">nstc.gov.tw，智慧國家行動方案</a>。</li>
+<li id="fn20"><span class="lv lvA">A</span>經濟部，114 年度全國電力資源供需報告新聞稿，2026-⁠06-⁠18，<a href="https://www.moea.gov.tw/Mns/populace/news/News.aspx?kind=1&amp;menu_id=40&amp;news_id=123066">moea.gov.tw，123066</a>。</li>
+<li id="fn21"><span class="lv lvC">C</span>鉅亨網，標題，2026-⁠12-⁠22，<a href="https://news.cnyes.com/news/id/6701183">news.cnyes.com，6701183</a>。</li>
+<li id="fn22"><span class="lv lvC">C</span>TVBS，標題，<a href="https://news.tvbs.com.tw/world/4068720">news.tvbs.com.tw，4068720</a>。</li>
+<li id="fn23"><span class="lv lvC">C</span>ABC News，標題「Trump says he'll sign chip export control bill that Congress passed unanimously」，<a href="https://abcnews.com/Politics/trump-hell-sign-chip-export-control-bill-congress/story?id=139175009">abcnews.com，139175009</a>。</li>
+<li id="fn24"><span class="lv lvC">C</span>經濟日報，標題「美國 BIS 對超級智慧晶片、伺服器遠端存取出口管制升級 經濟部說話了」，<a href="https://money.udn.com/money/story/7307/9884923">money.udn.com，9884923</a>。</li>
+<li id="fn25"><span class="lv lvA">A</span>微軟，Azure Spot 虛擬機器說明，2026-⁠12-⁠26 查閱，<a href="https://learn.microsoft.com/en-us/azure/virtual-machines/spot-vms">learn.microsoft.com，spot-vms</a>。</li>
+<li id="fn26"><span class="lv lvA">A</span>國家高速網路與計算中心，各項服務計價說明，2026-⁠12-⁠26 查閱，<a href="https://iservice.nchc.org.tw/nchc_service/nchc_service_qa.php?target=54">iservice.nchc.org.tw，計價說明</a>。</li>
+<li id="fn27"><span class="lv lvA">A</span>國家高速網路與計算中心，「國網雲端算力中心」啟用，2025-⁠12-⁠12，<a href="https://www.nchc.org.tw/Event/EventDetail/98?mid=63">nchc.org.tw，大事記要</a>。</li>
+<li id="fn28"><span class="lv lvA">A</span>立法院開放資料，「貿易法部分條文修正草案」，議案編號 202110266220000，2026-⁠12-⁠26 查詢，<a href="https://data.ly.gov.tw/odw/ID20Action.action?term=11&amp;sessionPeriod=06&amp;sessionTimes=10&amp;meetingTimes=&amp;billName=%E8%B2%BF%E6%98%93%E6%B3%95&amp;billOrg=&amp;billProposer=&amp;billCosignatory=&amp;fileType=json">data.ly.gov.tw，貿易法提案</a>。</li>
+<li id="fn29"><span class="lv lvA">A</span>立法院，議案關係文書，《貿易法部分條文修正草案》，議案編號 202110266220000，2026-⁠12-⁠09 印發，第 13 條之 2、第 13 條之 3，<a href="https://ppg.ly.gov.tw/ppg/download/agenda1/02/pdf/11/06/10/LCEWA01_110610_00101.pdf">ppg.ly.gov.tw，草案全文</a>。</li>
+<li id="fn30"><span class="lv lvU">單方說法</span>美國眾議院中國問題特別委員會主席 John Moolenaar，致商務部長信函，2026-⁠12-⁠13，第 3、4 頁，<a href="https://chinaselectcommittee.house.gov/sites/evo-subsites/selectcommitteeontheccp.house.gov/files/evo-media-document/letter-to-secretary-lutnick-on-follow-ups-to-november-rule.pdf">chinaselectcommittee.house.gov，12/13 信函</a>。</li>
+</ol></div><p class="foot">資料截至 2026-⁠12-⁠26 15:15（台灣時間）。這頁是資訊整理，不是投<span class="nb">資建議。</span></p></div></section>
+<div id="tip" role="status"></div>
+<script>(function(){
+  var tip=document.getElementById('tip');
+  function show(parts,x,y,cls){
+    tip.className=cls||'';tip.textContent='';
+    parts.forEach(function(p,i){var e=document.createElement(i?'span':'b');e.textContent=p;e.style.display='block';tip.appendChild(e);});
+    tip.classList.add('on');
+    var w=tip.offsetWidth,h=tip.offsetHeight,X=x+16,Y=y+18;
+    if(X+w>innerWidth-10)X=Math.max(10,x-w-14);
+    if(Y+h>innerHeight-10)Y=y-h-14;
+    tip.style.left=X+'px';tip.style.top=Y+'px';
+  }
+  function hide(){tip.classList.remove('on');}
+  function look(ev){
+    var t=ev.target.closest&&ev.target.closest('[data-t]');
+    if(t){show(t.getAttribute('data-t').split('|'),ev.clientX,ev.clientY);return;}
+    var a=ev.target.closest&&ev.target.closest('sup a');
+    if(a){var li=document.querySelector(a.getAttribute('href'));
+      if(li){show(['來源 '+a.textContent,li.textContent.replace(/\s+/g,' ').trim().replace(/^(A|B|C|單方)/,'').slice(0,150)],ev.clientX,ev.clientY,'src');return;}}
+    hide();
+  }
+  document.addEventListener('pointermove',look,{passive:true});
+  document.addEventListener('pointerdown',look,{passive:true});   /* 手機：點一下也能看 */
+  document.addEventListener('pointerleave',hide);
+  addEventListener('scroll',hide,{passive:true});
+  var cur=document.querySelector('.site nav a[aria-current]'),nv=document.querySelector('.site nav');
+  if(cur&&nv&&nv.scrollWidth>nv.clientWidth)nv.scrollLeft=cur.offsetLeft-nv.offsetLeft-nv.clientWidth+cur.offsetWidth+20;
+  if(nv){var sc=function(){nv.classList.toggle('sc',nv.scrollLeft>4);};nv.addEventListener('scroll',sc,{passive:true});sc();}
+  var links=[].slice.call(document.querySelectorAll('.toc a'));
+  if(links.length&&'IntersectionObserver' in window){
+    var seen={};
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){seen[e.target.id]=e.isIntersecting;});
+      var cur=null;links.forEach(function(l){var id=l.getAttribute('href').slice(1);if(seen[id]&&!cur)cur=l;});
+      if(cur)links.forEach(function(l){l.classList.toggle('on',l===cur);});
+    },{rootMargin:'-18% 0px -70% 0px'});
+    links.forEach(function(l){var s=document.querySelector(l.getAttribute('href'));if(s)io.observe(s);});
+  }
+})();
+</script>
+</body>
+</html>
