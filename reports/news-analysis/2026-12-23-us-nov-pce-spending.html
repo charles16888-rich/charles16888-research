@@ -1,0 +1,803 @@
+<!doctype html>
+<html lang="zh-Hant" data-mode="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="robots" content="noindex, nofollow"><title>美國物價與實質消費</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@300..900&amp;family=Noto+Sans+TC:wght@300..900&amp;family=Noto+Serif+TC:wght@400..900&amp;display=swap">
+<style>/* 新聞解析・新版樣式。顏色都在最上面的變數；每篇只要換 --hero 到 --gold 這一組，就是另一個主題色 */
+:root{
+  --sans:"Libre Franklin","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --serif:"Noto Serif TC","Songti TC",serif;
+  --paper:#fff;--ink:#17211c;--ink2:#46524b;--ink3:#5f6b64;--rule:#d9e1db;--rule2:#ebf0ec;
+  --hero:#14392b;--hero2:#1b4837;--heroink:#f7f3e2;--heromut:#b3c7ba;--heroline:#2e5c49;
+  --acc:#1b6b48;--gold:#be7e0a;--goldtx:#8a5a00;--bright:#ffdc73;
+  --tintA:#f2f6f1;--tintB:#fbf5db;
+  --t5:#dda62b;--t10:#c0740f;--t15:#8c4409;--in5:#17211c;--in10:#fff;--in15:#fff;
+  --fed:#1e7e54;--fedsoft:#d3e6da;--over:#23694a;--under:#8dbb9f;
+  --dem:#2f62b5;--rep:#c8402f;--ctx:#b9c4bd;--bad:#b3382a;--tip:#17211c;--tipink:#fff;
+  /* 舊文章圖例用到的變數名稱，對應到新顏色 */
+  --b-net:var(--fed);--b-add:var(--under);--b-oth:var(--ctx);--s-mfn:var(--ink3);--s-old:var(--fed);--s-new:var(--gold);
+  --ok:var(--fedsoft);--mid:var(--gold);--tw:var(--gold);--soft:var(--rule2);--ok-bg:var(--fedsoft);--acc-bg:var(--fedsoft);--mid-bg:var(--tintB);--tw-bg:var(--tintB);--bad-bg:color-mix(in srgb,var(--bad) 14%,var(--paper));--bg:var(--paper);--shadow:none;--line:var(--rule);--card:var(--paper);--muted:var(--ink3);
+}
+:root[data-mode="dark"]{
+  --paper:#0e1613;--ink:#edf2ee;--ink2:#b7c3bb;--ink3:#8b9891;--rule:#2b3832;--rule2:#1c2722;
+  --hero:#0b2a1e;--hero2:#113828;--heroink:#f7f3e2;--heromut:#a9beb1;--heroline:#275040;
+  --acc:#83d6ac;--gold:#c9921f;--goldtx:#f2ca62;--bright:#ffdc73;
+  --tintA:#131e19;--tintB:#1d1c11;
+  --t5:#7d6a2a;--t10:#c2962f;--t15:#ffd96b;--in5:#fff;--in10:#17211c;--in15:#17211c;
+  --fed:#2f9e6c;--fedsoft:#1d3b2e;--over:#3c7f5f;--under:#a7ddbe;
+  --dem:#6e9be8;--rep:#e8705e;--ctx:#56635b;--bad:#f0897b;--tip:#f4f7f5;--tipink:#101713;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:40px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.9 var(--sans);text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure,blockquote{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:inherit}
+b{font-weight:700}
+.ph{display:inline-block;text-wrap:balance}
+.h1a,.h1b,h2.sec .c,.ft,h3.subh,.vr .h,.rq,.gc h3,.fc h3,.chain li>b,.cc .who,.issue,.rr .nm,.rr .v small,.sr .nm,.pr .pn,.urow .nm,.rowlab,.ms .lab,.ms .ruler span{word-break:keep-all;overflow-wrap:anywhere}
+.vr .h small,.issue small{word-break:normal}.cc .who .ph{display:inline}.h1a,.issue,.rq,.vr .h,.rr .nm,.sr .nm,.pr .pn,.urow .nm,.rowlab,.ms .lab{text-wrap:balance}
+p,dd,li,.o,.why,.t,td>div{text-wrap:pretty}
+.h1a.long{font-size:clamp(32px,3.75vw,50px);line-height:1.32}
+.h1a.xlong{font-size:clamp(29px,3vw,40px);line-height:1.42}
+.site nav.sc{-webkit-mask-image:linear-gradient(90deg,transparent,#000 26px);mask-image:linear-gradient(90deg,transparent,#000 26px)}
+i{font-style:normal}
+svg{display:block;width:100%;height:auto}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
+
+/* ---------- 封面 ---------- */
+.hero{position:relative;background:var(--hero);color:var(--heroink);overflow:hidden}
+.hero-bg{position:absolute;inset:0;pointer-events:none}
+.hero-bg svg{position:absolute;width:100%;height:100%}
+.hero-bg path{fill:none;stroke:var(--hero2);stroke-width:1.5}
+.site{position:relative;max-width:1248px;margin:0 auto;padding:22px 24px;display:flex;align-items:baseline;gap:40px;font-size:15px}
+.site .brand{font-weight:800;font-size:17px;text-decoration:none;letter-spacing:.01em;white-space:nowrap}
+.site nav{display:flex;flex-wrap:wrap;gap:4px 22px}
+.site nav a{text-decoration:none;color:var(--heromut);white-space:nowrap;border-bottom:2px solid transparent;padding-bottom:3px}
+.site nav a:hover{color:var(--heroink)}
+.site nav a[aria-current]{color:var(--heroink);border-bottom-color:var(--bright)}
+.hero-in{position:relative;max-width:1248px;margin:0 auto;padding:52px 24px 64px;display:grid;grid-template-columns:minmax(0,1fr) 622px;gap:56px;align-items:center}
+.kick{font-size:15px;color:var(--heromut)}
+.hero h1{font-family:var(--serif);margin-top:20px}
+.h1a{display:block;font-weight:900;font-size:clamp(38px,4.7vw,64px);line-height:1.24;letter-spacing:.01em}
+.h1b{display:block;font-weight:600;font-size:clamp(20px,1.95vw,26px);line-height:1.62;margin-top:26px;color:var(--heroink)}
+.asof{margin-top:30px;font-size:14px;color:var(--heromut)}
+.hero-v .cap{font-size:15px;color:var(--heromut);margin-top:18px;line-height:1.7}
+.m0{fill:none;stroke:#5f8a75;stroke-width:1.5}.m5{fill:#8a7a35}.m10{fill:#cfa23a}.m15{fill:#ffdc73}
+.mt{font:500 12.5px/1 var(--sans);pointer-events:none}.mts{font:700 11.5px/1 var(--sans)}
+.mt0{fill:#b3c7ba}.mt5{fill:#fff}.mt10,.mt15{fill:#1a2a1f}
+.map rect:hover{stroke:#fff;stroke-width:2}
+.mlg{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:10px 18px;margin-top:22px}
+.mlg li{display:grid;grid-template-columns:14px auto;column-gap:9px;align-items:baseline}
+.mlg i{width:14px;height:14px;border-radius:2px;transform:translateY(1px)}
+.mlg i.m0{background:none;border:1.5px solid #5f8a75}.mlg i.m5{background:#8a7a35}.mlg i.m10{background:#cfa23a}.mlg i.m15{background:#ffdc73}
+.mlg b{font-size:20px;line-height:1.3}.mlg span{grid-column:2;font-size:14px;color:var(--heromut);line-height:1.5}
+.map-n{display:none}
+
+/* 進度 */
+.prog-w{position:relative;border-top:1px solid var(--heroline)}
+.prog{max-width:1248px;margin:0 auto;padding:26px 24px 30px;display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
+.prog li{position:relative;padding-top:26px;font-size:14px;line-height:1.5;color:var(--heromut);font-variant-numeric:tabular-nums}
+.prog li b{display:block;font-size:17px;font-weight:700;color:var(--heroink);line-height:1.5}
+.prog li::before{content:"";position:absolute;left:0;top:5px;width:11px;height:11px;border-radius:50%;background:var(--heroink);z-index:1}
+.prog li::after{content:"";position:absolute;left:11px;right:0;top:10px;height:1px;background:var(--heroink)}
+.prog li.now::before{background:var(--bright);width:19px;height:19px;top:1px;box-shadow:0 0 0 5px rgba(255,220,115,.22)}
+.prog li.now b,.prog li.now{color:var(--bright)}
+.prog li.now::after,.prog li.next::after{left:19px;background:none;border-top:1px dashed var(--heromut);height:0}
+.prog li.next::before{background:var(--hero);border:1.5px solid var(--heromut)}
+.prog li.next::after{left:11px}
+.prog li:last-child::after{display:none}
+.prog li.next b{color:var(--heromut)}
+
+/* ---------- 版面格線 ---------- */
+.g{max-width:1248px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:[rail] 188px 60px [text] minmax(0,664px) 40px [side] minmax(0,248px) [end]}
+.g>*{grid-column:text;min-width:0}
+.g>.w{grid-column:text/end}
+.g>.full{grid-column:rail/end}
+.g>.lab{grid-column:rail}
+
+/* 三個數字 */
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:64px 0 60px}
+.keys>div{padding:0 32px;border-left:1px solid var(--rule)}
+.keys>div:first-child{padding-left:0;border:0}
+.keys b{display:block;font-weight:700;font-size:clamp(34px,4vw,54px);line-height:1.1;letter-spacing:-.02em;white-space:nowrap}
+.keys b small{font-size:.42em;font-weight:700;letter-spacing:0;margin-left:.3em}
+.keys>div>span{display:block;margin-top:14px;font-size:16px;line-height:1.7;color:var(--ink2)}
+
+.kn{font-size:14.5px;line-height:1.75;color:var(--ink3);margin-top:-30px;padding-bottom:56px;max-width:820px}
+/* 先看結論 */
+.concl{border-top:1px solid var(--ink);padding-top:28px}
+.concl h2{font-family:var(--serif);font-weight:900;font-size:30px;line-height:1.3}
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:34px 56px}
+.qa h3{font-size:15px;font-weight:700;color:var(--acc);line-height:1.6}
+.qa p{font-size:18px;line-height:1.85;margin-top:4px}
+.qa .big{font-size:18px}
+.lead0{font-size:19px;line-height:1.85;margin-bottom:30px;max-width:664px}.how{margin-top:26px;max-width:664px}
+.c3{counter-reset:c3;border-top:1px solid var(--rule)}.c3>li{counter-increment:c3;position:relative;padding:16px 0 16px 40px;border-bottom:1px solid var(--rule);line-height:1.85}.c3>li::before{content:counter(c3);position:absolute;left:4px;top:14px;font:900 22px/1.5 var(--serif);color:var(--acc)}
+.know{margin-top:44px;border-top:1px solid var(--rule)}.clb>.know:first-child{margin-top:6px}
+.know>div{display:grid;grid-template-columns:168px minmax(0,1fr);gap:24px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.know dt{font-weight:700;font-size:16px;line-height:1.85}
+.know dd{font-size:16.5px;line-height:1.85;color:var(--ink2)}
+.jump{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:36px}
+.jump a{font-weight:700;font-size:16px;text-decoration:none;border-bottom:2px solid var(--gold);padding-bottom:2px}
+.jump a:hover{color:var(--acc)}
+.pop{margin-top:34px;font-size:15px}
+.pop summary{cursor:pointer;color:var(--ink2);font-weight:600}
+
+/* 左側目錄 */
+main{position:relative}
+.rail{position:absolute;top:0;bottom:0;left:0;right:0;max-width:1248px;margin:0 auto;padding:0 24px;pointer-events:none;z-index:2}
+.toc{position:sticky;top:56px;width:176px;padding:116px 0 80px;pointer-events:auto}
+.toc a{display:grid;grid-template-columns:20px 1fr;text-decoration:none;font-size:15px;line-height:1.55;color:var(--ink3);padding:7px 0}
+.toc a i{font-weight:700;font-variant-numeric:tabular-nums}
+.toc a:hover{color:var(--ink)}
+.toc a.on{color:var(--ink);font-weight:700}
+.toc a.on i{color:var(--gold)}
+
+/* ---------- 章節 ---------- */
+section{padding:112px 0 116px}
+section.tA{background:var(--tintA)}
+section.tB{background:var(--tintB)}
+h2.sec{font-weight:400}
+h2.sec .k{display:flex;align-items:baseline;gap:10px;font:700 16px/1.6 var(--sans);color:var(--acc)}
+h2.sec .k i{font:900 26px/1 var(--serif);color:var(--gold)}
+h2.sec .c{display:block;font-family:var(--serif);font-weight:700;font-size:clamp(26px,2.75vw,37px);line-height:1.46;margin-top:14px;text-wrap:balance}
+.take{font-size:20px;line-height:1.9;margin-top:28px}
+.g>p:not([class]){margin-top:28px}
+.note{font-size:15.5px;line-height:1.85;color:var(--ink2);margin-top:18px}
+h3.subh{font-size:23px;line-height:1.5;font-weight:700;margin-top:76px;text-wrap:balance}
+sup{font-size:11.5px;line-height:0;margin-left:2px;font-weight:600;vertical-align:baseline;position:relative;top:-.55em}
+/* 封面時間軸裡的註腳；手機上一長串註腳要能換行 */
+.hero sup a{color:inherit!important}.nb sup:has(a:nth-of-type(5)){white-space:normal}.nb sup:has(a:nth-of-type(5)) a+a::before{content:"\200B·"!important}
+sup a{color:var(--acc);text-decoration:none;padding:2px 1.5px}
+sup a+a::before{content:"·";padding-right:3px;color:var(--ink3)}
+sup a:hover{background:var(--acc);color:var(--paper);border-radius:3px}
+.rj{font-size:.8em;color:var(--goldtx);border-bottom:1px dashed var(--gold);white-space:nowrap;padding-bottom:1px}
+q{quotes:none}
+p q,.o q{font-family:Georgia,var(--serif);font-size:.97em;color:var(--ink);background:linear-gradient(transparent 62%,color-mix(in srgb,var(--gold) 26%,transparent) 0)}
+
+/* ---------- 圖 ---------- */
+.fig{margin-top:80px;border-top:2px solid var(--ink);padding-top:18px}
+.fig.first{margin-top:56px}
+.ft{font-size:24px;line-height:1.48;font-weight:700;text-wrap:balance}
+.fs{font-size:16px;line-height:1.75;color:var(--ink2);margin-top:6px;max-width:664px}
+.plot{margin-top:26px}
+.plot-n{display:none;max-width:460px}
+.plot2{margin-top:24px}.fig>.plot2:first-child{margin-top:8px}.lvc>div{white-space:nowrap}
+.ff{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:baseline;justify-content:space-between;margin-top:18px;padding-top:12px;border-top:1px solid var(--rule);font-size:14.5px;line-height:1.8;color:var(--ink2)}
+.ff .fnote{flex:1 1 440px;max-width:690px}
+.ff .fnote p+p{margin-top:8px}
+.dt{flex:0 0 auto}
+.dt[open]{flex:1 1 100%}
+.dt summary{cursor:pointer;font-weight:700;color:var(--ink);list-style:none;white-space:nowrap;border-bottom:2px solid var(--rule);display:inline-block;line-height:1.6}
+.dt summary::-webkit-details-marker{display:none}
+.dt summary:hover{border-color:var(--gold)}
+.dt-w{max-height:340px;overflow:auto;margin-top:14px;border-top:1px solid var(--ink)}
+.dt table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
+.dt th,.dt td{text-align:left;padding:7px 16px 7px 0;border-bottom:1px solid var(--rule2);white-space:nowrap}
+.dt th{position:sticky;top:0;background:var(--paper);color:var(--ink3);font-weight:600}
+section.tA .dt th{background:var(--tintA)}section.tB .dt th{background:var(--tintB)}
+.lg{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:16px;font-size:14.5px;color:var(--ink2)}
+.lg li{display:flex;align-items:center;gap:8px}
+.lg i{width:13px;height:13px;border-radius:2px;flex:none}
+svg text{font-family:var(--sans);fill:var(--ink);font-variant-numeric:tabular-nums}
+.ax{font-size:14px;fill:var(--ink3)!important}.axs{font-size:12.5px;fill:var(--ink3)!important}.axv{font-size:12px;fill:var(--ink2)!important}
+.axb{font-size:14px;font-weight:700}text.axv.axb{font-size:12.5px;fill:var(--ink)!important}
+.axk{font-size:13.5px;fill:var(--ink3)!important}
+.lb{font-size:15px}.lbs{font-size:15px}.lbb{font-size:19px;font-weight:700}.lbb2{font-size:16px;font-weight:700}.lbh{font-weight:700}
+.lbg{font-size:16px;font-weight:700;fill:var(--goldtx)!important}.lbgs{font-size:13px;font-weight:700;fill:var(--goldtx)!important}
+.an{font-size:14.5px;fill:var(--ink2)!important}
+.vl{font-size:13.5px;font-weight:600}.vlm{font-size:17px;font-weight:600;fill:var(--ink2)!important}.vlb{font-size:16px;font-weight:700}
+.num20{font-size:20px;font-weight:700}.num26{font-size:27px;font-weight:700;letter-spacing:-.01em}.num32{font-size:34px;font-weight:700;letter-spacing:-.02em}.num40{font-size:44px;font-weight:700;letter-spacing:-.02em}
+.grid{stroke:var(--rule);stroke-width:1}.axis{stroke:var(--ink3);stroke-width:1}.tick{stroke:var(--rule);stroke-width:1}
+.ref{stroke:var(--gold);stroke-width:1.5;stroke-dasharray:5 4}.refs{stroke:var(--goldtx)}.lead{stroke:var(--goldtx);stroke-width:1}
+.hit{fill:transparent}.hit:hover{fill:color-mix(in srgb,var(--ink) 6%,transparent)}
+.zone{fill:var(--rule2);opacity:.55}.zdown{fill:color-mix(in srgb,var(--gold) 13%,transparent);opacity:1}
+.zbar{}
+.t0{fill:var(--paper);stroke:var(--ink3);stroke-width:1.5}.t5{fill:var(--t5)}.t10{fill:var(--t10)}.t15{fill:var(--t15)}
+.zbar.t0{fill:var(--ctx);stroke:none}
+.dot{stroke:var(--paper);stroke-width:1.5}.dot.t0{stroke:var(--ink3)}
+.dot:hover,.cell:hover{stroke:var(--ink);stroke-width:2.5}
+.in{font-size:15px;font-weight:700;pointer-events:none}.ins{font-size:12px}
+.in0{fill:var(--ink)!important}.in5{fill:var(--in5)!important}.in10{fill:var(--in10)!important}.in15{fill:var(--in15)!important}
+.tmnb{font-size:21px;font-weight:700;pointer-events:none}.tmn{font-size:14px;font-weight:600;pointer-events:none}
+.tmvb{font-size:18px;pointer-events:none}.tmv{font-size:13px;pointer-events:none}
+.ic-g{fill:var(--fed)}.ic-y{fill:var(--t5)}.ic-d{fill:var(--t15);opacity:.55}.ic-s{fill:none;stroke:var(--fed);stroke-width:2.4;stroke-linecap:round}
+.nb{white-space:nowrap}
+.brk{fill:none;stroke:var(--goldtx);stroke-width:1.5}
+.cf{fill:var(--fedsoft)}.cs{fill:var(--gold)}
+.ln{fill:none;stroke:var(--fed);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}.avg{stroke:var(--ink3);stroke-width:1.5;stroke-dasharray:2 3}
+.pt{fill:var(--fed);stroke:var(--paper);stroke-width:2}
+.over{fill:var(--over)}.under{fill:var(--under)}.us{fill:var(--gold)}.us2{fill:color-mix(in srgb,var(--gold) 45%,var(--paper))}
+.onbar{fill:var(--ink)!important}
+.fedb{fill:var(--fedsoft)}.stb{fill:var(--gold)}.gain{fill:none;stroke:var(--goldtx);stroke-width:2;stroke-dasharray:4 3}.adm{fill:var(--ctx)}
+.onst{font-size:14.5px;font-weight:700;fill:#fff!important}.onfed{font-size:14px;fill:var(--ink2)!important}.onadm{font-size:14px;fill:var(--ink)!important}
+.s-dy{fill:var(--dem)}.s-ry{fill:var(--rep)}.s-dn{fill:var(--paper);stroke:var(--dem);stroke-width:1.6}.s-rn{fill:var(--paper);stroke:var(--rep);stroke-width:1.6}
+.s-dx,.s-rx{fill:var(--ctx)}.s-iy{fill:var(--ink)}
+.tA .s-dn,.tA .s-rn{fill:var(--tintA)}
+.lbs.dem,.lbs.rep{font-weight:700}
+.k-dem{background:var(--dem)}.k-rep{background:var(--rep)}.lg i.ho{background:none;border:2px solid}.lg i.k-dem.ho{border-color:var(--dem)}.lg i.k-rep.ho{border-color:var(--rep)}.lg i.k-nv{background:var(--ctx);border-radius:50%;width:7px;height:7px}
+.lg i.k-dem,.lg i.k-rep,.seat{border-radius:50%}
+.yea{fill:var(--over)}.nay{fill:none;stroke:var(--over);stroke-width:1.4}
+.arh{fill:color-mix(in srgb,var(--fed) 14%,transparent)}.arc{fill:var(--rule2)}.tB .arc{fill:color-mix(in srgb,var(--ink) 6%,transparent)}
+.lnh{stroke:var(--fed);stroke-width:3}.lnc{stroke:var(--ctx);stroke-width:3}
+.ptc{fill:var(--ctx)}.ptc2{fill:var(--ink3)}.pth{fill:var(--fed)}.ptho{fill:var(--paper);stroke:var(--fed);stroke-width:2}.tB .ptho{fill:var(--tintB)}
+.dumb{stroke:var(--fed);stroke-width:3;opacity:.5}
+.vseg{fill:var(--fed)}.vrest{fill:color-mix(in srgb,var(--ink) 14%,transparent)}.onv{font-size:15px;font-weight:700;fill:#fff!important;pointer-events:none}.onr{font-size:15px;font-weight:600;pointer-events:none}text.onvs{font-size:12.5px}
+.mfn{fill:var(--fed)}.nw{fill:var(--gold)}.axe{fill:url(#hatch)}.onmfn{font-size:14px;font-weight:600;fill:#fff!important;pointer-events:none}.onaxe{font-size:14px;font-weight:600;pointer-events:none}
+.tB .grid,.tB .tick{stroke:color-mix(in srgb,var(--ink) 14%,transparent)}
+.k5{background:var(--t5)}.k10{background:var(--t10)}.k15{background:var(--t15)}.k-fed{background:var(--fedsoft)}.k-st{background:var(--gold)}.k-over{background:var(--over)}.k-under{background:var(--under)}.k-us{background:var(--gold)}
+.k-mfn{background:var(--fed)}.k-nw{background:var(--gold)}.k-axe{background:repeating-linear-gradient(45deg,var(--ink3) 0 1.5px,transparent 1.5px 5px);box-shadow:inset 0 0 0 1px var(--ink3)}
+.k-yea{background:var(--over)}.lg i.k-nay{border:1.5px solid var(--over)}.k-adm{background:var(--ctx)}
+
+/* ---------- 各種版塊 ---------- */
+.card{background:none;border:0}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:80px}
+.gc{border-top:3px solid var(--c);padding-top:16px}
+.gok{--c:var(--fed)}.g232{--c:var(--gold)}.gno{--c:var(--ctx)}.gmid{--c:var(--gold)}
+.gc h3{font-size:22px;font-weight:700;line-height:1.5}
+.gc .sub{font-size:15px;color:var(--ink3);line-height:1.6}
+.gc ul{margin-top:14px}
+.gc li{font-size:16px;line-height:1.75;padding:12px 0;border-top:1px solid var(--rule)}
+
+.oqs{margin-top:44px;border-top:1px solid var(--rule)}
+.oq{border-bottom:1px solid var(--rule)}
+.oq summary{display:grid;grid-template-columns:minmax(0,1fr) 20px;gap:16px;cursor:pointer;list-style:none;padding:13px 0;font-size:15.5px;line-height:1.7;color:var(--ink2)}
+.oq summary::-webkit-details-marker{display:none}
+.oq summary>span,.src .stat span{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}.oq summary b{color:var(--acc);margin-right:10px}
+.oq summary::after{content:"";width:13px;height:13px;margin-top:7px;justify-self:end;background:linear-gradient(var(--ink2),var(--ink2)) center/13px 1.5px no-repeat,linear-gradient(var(--ink2),var(--ink2)) center/1.5px 13px no-repeat}
+.oq[open] summary::after{background:linear-gradient(var(--ink2),var(--ink2)) center/13px 1.5px no-repeat}
+.oq summary:hover{color:var(--ink)}
+.oq q{display:block;background:none;font-family:Georgia,var(--serif);font-size:17px;line-height:1.75;padding:4px 36px 22px 20px;margin-left:0;border-left:2px solid var(--gold);margin-bottom:20px}
+.vr .oq,.cc .oq{border:0;margin-top:10px}.vr .oq summary,.cc .oq summary{padding:6px 0;font-size:14.5px;border-top:1px dotted var(--rule)}
+
+.tbl-wrap{margin-top:26px}
+.ctbl,.ptbl{width:100%;border-collapse:collapse;font-size:16px;line-height:1.75;border-top:2px solid var(--ink)}
+.ctbl th,.ptbl th{font-size:14px;font-weight:600;color:var(--ink3);text-align:left;padding:10px 28px 10px 0;border-bottom:1px solid var(--rule);white-space:nowrap}
+.ctbl td,.ptbl td{vertical-align:top;padding:15px 28px 15px 0;border-bottom:1px solid var(--rule);color:var(--ink2)}
+.ctbl td:first-child{color:var(--ink);width:25%}.ctbl.cw td:first-child{width:auto}
+.ctbl td:nth-child(2){color:var(--ink)}
+
+.gloss-pop{margin-top:44px;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
+.gloss-pop>summary{display:flex;justify-content:space-between;align-items:baseline;cursor:pointer;list-style:none;padding:16px 0;font-weight:700;font-size:18px}
+.gloss-pop>summary small{font-weight:400;color:var(--ink3);font-size:15px;margin-left:12px}
+.gloss-pop>summary::-webkit-details-marker{display:none}
+.gloss-pop>summary::after{content:"展開";font-size:14.5px;color:var(--acc)}
+.gloss-pop[open]>summary::after{content:"收起"}
+.gloss-pop dl{display:grid;grid-template-columns:1fr 1fr;gap:26px 48px;padding:10px 0 32px}
+.gloss-pop .fold{padding:4px 0 32px}.gloss-pop .fold>:first-child{margin-top:0}
+.gloss-pop dt{font-weight:700;font-size:16.5px}
+.gloss-pop dd{font-size:15.5px;line-height:1.8;color:var(--ink2);margin-top:2px}
+
+.vs{margin-top:48px}
+.vr{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:48px;padding:26px 0;border-top:1px solid var(--rule)}
+.vr:first-child{border-top:2px solid var(--ink)}
+.vr .h{font-family:var(--serif);font-weight:700;font-size:21px;line-height:1.65}
+.vr .h small{display:block;font:400 14px/1.6 var(--sans);color:var(--ink3);margin-top:8px}
+.vr .o{font-size:16.5px;line-height:1.85;color:var(--ink2)}
+.vr .o small{display:block;font-size:14px;font-weight:700;color:var(--acc);line-height:1.6;margin-bottom:2px}
+
+.rul{margin-top:44px;border-top:2px solid var(--ink)}
+.rul .r{display:grid;grid-template-columns:minmax(0,5fr) 124px minmax(0,6fr);gap:28px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--rule)}
+.issue{font-weight:700;font-size:17px;line-height:1.6}
+.issue small{display:block;font-weight:400;font-size:14.5px;color:var(--ink3)}
+.why{font-size:16px;line-height:1.75;color:var(--ink2)}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:15.5px;font-weight:700;white-space:nowrap}
+.chip svg{width:17px;height:17px;flex:none}
+.ctbl .chip{gap:5px;margin-right:14px}.chip.ok,.chip.new{color:var(--acc)}.chip.mid{color:var(--goldtx)}.chip.bad{color:var(--bad)}.chip.out{color:var(--ink3)}
+
+.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin-top:26px}
+.cc{border-top:1px solid var(--rule);padding:22px 0 26px}
+.cc .who{font-family:var(--serif);font-weight:700;font-size:20px;line-height:1.5}
+.cc .role{font-size:14.5px;color:var(--ink3);line-height:1.6}
+.cc .say{font-size:16.5px;line-height:1.8;margin-top:10px}
+.cc .chk{font-size:15px;line-height:1.75;color:var(--ink2);margin-top:12px}
+.cc .chk b{color:var(--acc);margin-right:8px}
+.cc .top{float:right;display:flex;gap:6px;margin:4px 0 0 12px}
+.lv{font-family:var(--sans);display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;line-height:1;border-radius:10px;height:20px;min-width:20px;padding:0 6px;white-space:nowrap;vertical-align:2px}
+.lvA{background:var(--fed);color:var(--onfed,#fff)}.lvB{background:none;box-shadow:inset 0 0 0 1.5px var(--fed);color:var(--acc)}
+.lvC{background:var(--rule);color:var(--ink2)}.lvU{box-shadow:inset 0 0 0 1.5px var(--gold);color:var(--goldtx)}
+.tl .lv,.ctbl .lv{margin-left:8px}.nb>.lv+.rj,.nb>.lv+.lv{margin-left:5px}
+
+ol.tl{margin-top:34px;position:relative}
+ol.tl::before{content:"";position:absolute;left:151px;top:14px;bottom:20px;width:1.5px;background:var(--rule)}
+ol.tl li{position:relative;display:grid;grid-template-columns:130px minmax(0,1fr);gap:44px;padding:13px 0}
+ol.tl li::before{content:"";position:absolute;left:146px;top:25px;width:11px;height:11px;border-radius:50%;background:var(--paper);border:2px solid var(--ink3);box-shadow:0 0 0 4px var(--paper)}
+ol.tl li.us::before{background:var(--fed);border-color:var(--fed)}ol.tl li.tw::before{background:var(--gold);border-color:var(--gold)}
+ol.tl .d{font-size:15.5px;font-weight:600;color:var(--ink2);line-height:1.85;font-variant-numeric:tabular-nums}
+ol.tl .d small{display:block;font-weight:400;font-size:13.5px;color:var(--ink3);line-height:1.5}
+ol.tl .e{font-size:16.5px;line-height:1.8}
+ol.tl li.big{padding:20px 0}
+ol.tl li.big::before{width:19px;height:19px;left:142px;top:34px;background:var(--gold);border-color:var(--gold)}
+ol.tl li.big .e{font-size:22px;font-family:var(--serif);line-height:1.6}
+ol.tl li.big .d{font-size:18px;color:var(--ink);font-weight:700}
+ol.tl li.fut::before{background:var(--paper);border:1.5px dashed var(--ink3)}
+
+.nx{margin-top:48px;border-top:2px solid var(--ink)}
+.nr{display:grid;grid-template-columns:232px minmax(0,1fr);gap:32px;padding:24px 0;border-bottom:1px solid var(--rule)}
+.nr .d{font-family:var(--serif);font-weight:700;font-size:22px;line-height:1.5}
+.nr .d.u{color:var(--ink3)}
+.nr .t{font-size:17px;line-height:1.85;color:var(--ink2)}
+.nr .t b:first-child{color:var(--ink)}
+.nr .turn{display:block;margin-top:8px;padding-left:22px;position:relative;color:var(--ink);font-size:16px}
+.nr .turn::before{content:"";position:absolute;left:0;top:.62em;width:11px;height:11px;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold)}
+.miss{margin-top:72px}
+.miss h3{font-size:22px}
+.miss ul{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin-top:14px}
+.miss li{font-size:16px;line-height:1.75;color:var(--ink2);padding:12px 0 12px 26px;border-top:1px solid var(--rule);position:relative}
+.miss li::before{content:"";position:absolute;left:0;top:22px;width:11px;height:11px;border:1.5px solid var(--ink3);border-radius:50%}
+.related{margin-top:72px}
+.related h3{font-size:22px}
+.related h3 small{display:block;font-weight:400;font-size:15px;color:var(--ink3)}
+.related ol{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin-top:14px}
+.related li{border-top:1px solid var(--rule);padding:16px 0 18px}
+.related .rq{display:block;font-family:var(--serif);font-weight:700;font-size:18px;line-height:1.6}
+.related .rw{display:block;font-size:15px;line-height:1.7;color:var(--ink2);margin-top:4px}
+
+/* ---------- 來源（深色底收尾） ---------- */
+section.src{background:var(--hero);color:var(--heroink);padding:96px 0 72px;--acc:var(--bright);--ink2:var(--heromut);--ink3:var(--heromut);--rule:var(--heroline);--ink:var(--heroink);--goldtx:var(--bright)}
+.src h2.sec .k{color:var(--bright)}.src h2.sec .c{font-size:30px}
+.src .trial{font-size:17px;line-height:1.9;margin-top:20px;color:var(--heromut)}
+.src .trial b{color:var(--heroink)}
+.src .dots{margin-top:36px;max-width:884px}
+.sdA{fill:var(--heroink)}.sdC{fill:none;stroke:var(--heromut);stroke-width:1.5}.sdU{fill:var(--srcu,var(--bright))}.sdB{fill:var(--hero2);stroke:var(--heroink);stroke-width:2.5}
+.sdt{font-size:12px!important;font-weight:700;pointer-events:none}.sdtA{fill:var(--hero)!important}.sdtU{fill:var(--srcut,var(--hero))!important}.sdtC,.sdtB{fill:var(--heroink)!important}
+.srck{margin-top:22px;color:var(--heromut)}.srck i{width:14px;height:14px;border-radius:50%}.srck .kA{background:var(--heroink)}.srck .kU{background:var(--srcu,var(--bright))}.srck .kC{box-shadow:inset 0 0 0 1.5px var(--heromut)}.srck .kB{background:var(--hero2);box-shadow:inset 0 0 0 2.5px var(--heroink)}.src .srcn{font-size:14px;margin-top:6px;color:var(--heromut)}
+.src .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 40px;margin-top:30px}.g>.stats{grid-column:text/end}
+.src .stat b{font-size:26px;line-height:1.4}.src .stat span{display:block;text-wrap:balance;font-size:15px;line-height:1.7;color:var(--heromut)}
+.src .fn{margin-top:44px}
+.g>.fn{grid-column:rail/end}
+.src .fn ol{columns:3;column-gap:52px;counter-reset:n}
+.src .fn li{break-inside:avoid;counter-increment:n;position:relative;padding:12px 0 14px 34px;border-top:1px solid var(--heroline);font-size:14px;line-height:1.75;color:var(--heromut);overflow-wrap:anywhere}
+.src .fn li::before{content:counter(n);position:absolute;left:0;top:12px;font-weight:700;color:var(--heroink)}
+.src .fn li a{color:var(--heroink);text-underline-offset:3px;text-decoration-color:var(--heroline)}
+.src .fn li .lv{margin-right:8px}.src .lvA{background:var(--heroink);color:var(--hero)}.src .lvB{box-shadow:inset 0 0 0 2px var(--heroink);color:var(--heroink)}.src .lvC{background:none;box-shadow:inset 0 0 0 1.5px var(--heromut);color:var(--heroink)}.src .lvU{background:var(--srcu,var(--bright));color:var(--srcut,var(--hero));box-shadow:none}
+.src .fn li:target{background:var(--hero2)}
+.src .foot{margin-top:40px;font-size:14px;line-height:1.85;color:var(--heromut)}
+
+/* ---------- 浮動提示 ---------- */
+#tip{position:fixed;z-index:50;pointer-events:none;background:var(--tip);color:var(--tipink);border-radius:4px;padding:9px 13px;font-size:14px;line-height:1.6;max-width:330px;opacity:0;transition:opacity .12s;box-shadow:0 6px 24px rgba(0,0,0,.22)}
+#tip.on{opacity:1}
+#tip b{display:block;font-size:15.5px}
+#tip.src{font-size:13.5px}
+
+/* ---------- 舊文章的 CSS 長條圖：沿用原本的標記，只換樣子 ---------- */
+.band .rowlab{font-size:15px;line-height:1.6;color:var(--ink2)}.band .track+.rowlab{margin-top:22px}.band .rowlab+.track{margin-top:7px}
+.track{position:relative;display:flex;gap:2px;height:40px;margin-top:12px}
+/* 顏色一律跟圖例同一個變數；沒有名字的段落是「剩下的部分」，用最淺的底 */
+.seg{height:100%;background:var(--rule2);box-shadow:inset 0 0 0 1px var(--rule)}.seg[class*=" "]{box-shadow:none}.seg.no{background:var(--b-oth)}.seg.ok{background:var(--ok)}.seg.ask{background:var(--b-add)}.seg.num{background:var(--b-net)}.seg.mid,.seg.hot{background:var(--gold)}.seg.bad{background:var(--bad)}
+.ticks{position:relative;height:26px;font-size:14px;color:var(--ink3)}.ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}.ticks span:first-child{transform:none}.ticks span:last-child{transform:translateX(-100%)}
+.keyl,.rkey{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14.5px;color:var(--ink2);margin-top:14px}
+.keyl span,.rkey span{display:inline-flex;align-items:center;gap:8px}.keyl i,.rkey i{width:13px;height:13px;border-radius:2px}
+.rr{display:grid;grid-template-columns:132px minmax(0,1fr) 150px;gap:16px;align-items:center;padding:7px 0}
+.rr .nm{font-size:16px;text-align:right}.rr.tw .nm{font-weight:700}
+.rr .tr{position:relative;height:22px}.rr .tr i{position:absolute;inset:0 auto 0 0;border-radius:0 4px 4px 0;background:var(--fed)}
+.rr .tr i.oth{background:var(--b-oth)}.rr .tr i.add{background:var(--b-add)}.rr.tw .tr i{background:var(--gold)}.card:has(.rkey) .rr.tw .tr i{background:var(--b-net);outline:2px solid var(--gold);outline-offset:2px}.card:has(.rkey) .rr.tw .tr i.add{background:var(--b-add)}.card:has(.rkey) .rr.tw .tr i.oth{background:var(--b-oth)}.rr .tr .thr{position:absolute;top:-7px;bottom:-7px;width:0;border-left:1.5px dashed var(--goldtx)}
+.rr .v b{font-size:17px}.rr .v small{display:block;text-wrap:balance;font-size:13.5px;color:var(--ink3);line-height:1.4}
+.sr{display:grid;grid-template-columns:210px minmax(0,1fr) 70px;gap:18px;align-items:center;padding:8px 0}
+.sr .nm{font-size:16px;font-weight:700;line-height:1.5}.sr .nm small{display:block;font-weight:400;font-size:14px;color:var(--ink3)}
+.sr .bar{display:flex;gap:2px;height:24px}.sr .bar i{display:flex;align-items:center;padding-left:8px;font-size:14px;font-weight:700;color:#fff;white-space:nowrap;min-width:0}
+.sr .bar i:last-child{border-radius:0 4px 4px 0}.bar .mfn{background:var(--s-mfn)}.bar .old{background:var(--s-old)}.sr .bar .old{color:var(--onfed,#fff)}.sr .bar .new{color:var(--onnew,#fff)}.bar .new{background:var(--s-new)}.sr .bar .sv-low{background:var(--rule);color:var(--ink)}.sr .bar i{overflow:hidden}
+.sr .tot{font-size:21px;font-weight:700;white-space:nowrap}
+.pr{display:grid;grid-template-columns:200px minmax(0,1fr);gap:22px;align-items:center;padding:12px 0}
+.pr .pn{font-size:18px;font-weight:700;line-height:1.5}.pr .pn.in{padding-left:18px}.pr .pn small{display:block;font-weight:400;font-size:14px;color:var(--ink3)}
+.pr .br{display:grid;grid-template-columns:70px minmax(0,1fr) 62px;gap:12px;align-items:center;padding:3px 0;font-size:14.5px}
+.pr .br .lb{font-size:14px;color:var(--ink3);text-align:right;fill:none}.pr .br .tr{height:18px}.pr .br .tr i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--ctx)}.pr .br .tr i.c-now{background:var(--s-old)}.pr .br .tr i.c-prop{background:var(--s-new)}.pr .br .tr i.c-alt{background:var(--bad)}.pr .br .tr i.c-zero{background:var(--fed);min-width:4px}.pr .br .val{font-weight:700}
+.ms .bars{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:20px;height:180px;align-items:end;border-bottom:1px solid var(--ink3)}
+.ms .bars>div{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.ms .bars b{font-size:19px}.ms .bars i{display:block;width:56px;background:var(--gold);border-radius:4px 4px 0 0}
+.ms .lab{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:20px;text-align:center;font-size:14.5px;margin-top:10px;line-height:1.5}.ms .lab small{display:block;color:var(--ink3);font-size:13.5px}
+.ms .ruler{display:flex;margin-top:14px;font-size:14px;color:var(--ink2)}.ms .ruler span{border-top:2px solid var(--rule);padding:6px 8px 0;text-align:center;text-wrap:balance}.ms .ruler .s{display:flex;justify-content:center;min-width:0;padding-left:0;padding-right:0;white-space:nowrap}.ms .ruler .wait{border-color:var(--gold);color:var(--goldtx);font-weight:700}
+
+.band .ticks .low{top:17px}.band .ticks:has(.low){height:44px}.ms .ruler .none-listed{border-color:var(--ctx);color:var(--ink3)}
+.units{display:grid;gap:20px}
+.urow{display:grid;grid-template-columns:190px minmax(0,1fr);gap:24px;align-items:start}
+.urow .nm{font-size:16px;font-weight:700;line-height:1.5}.urow .nm small{display:block;font-weight:400;font-size:14px;color:var(--ink3)}
+.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:3px;max-width:722px}
+.cells i{aspect-ratio:1;border-radius:2px;background:var(--fed)}.cells.plan i{background:var(--under)}.cells.real i{background:var(--ctx)}.cells.focus i{background:var(--gold)}
+.cells i.half{background:linear-gradient(90deg,var(--fed) 50%,var(--rule2) 50%)}.cells.plan i.half{background:linear-gradient(90deg,var(--under) 50%,var(--rule2) 50%)}.cells.real i.half{background:linear-gradient(90deg,var(--ctx) 50%,var(--rule2) 50%)}.cells.focus i.half{background:linear-gradient(90deg,var(--gold) 50%,var(--rule2) 50%)}
+
+/* 一步一步的流程、三欄說明、三個小數字、補充說明 */
+.chain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:40px}
+.chain li{position:relative;border-top:2px solid var(--fed);padding-top:16px;font-size:16px;line-height:1.75;color:var(--ink2)}
+.chain li::after{content:"";position:absolute;right:-25px;top:-6px;width:9px;height:9px;border-top:2px solid var(--fed);border-right:2px solid var(--fed);transform:rotate(45deg)}
+.chain li:last-child::after,.chain li:nth-child(3n)::after{display:none}
+.chain:has(>li:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr));gap:30px}.chain:has(>li:nth-child(4):last-child) li:nth-child(3)::after{display:block}.chain:has(>li:nth-child(4):last-child) li::after{right:-20px}
+.chain .step{display:flex;flex-direction:row-reverse;justify-content:flex-end;align-items:baseline;gap:10px;font-size:14.5px;color:var(--ink3)}
+.chain .num{font:900 28px/1 var(--serif);color:var(--fed)}
+.chain li b{display:block;font-size:18px;line-height:1.55;color:var(--ink);margin:8px 0 4px}
+.chain li.now-step{border-color:var(--gold)}.chain li.now-step .num,.chain li.now-step .step{color:var(--goldtx);font-weight:700}
+.srcs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13.5px;line-height:1.6;color:var(--ink3);margin-top:10px}.srcs sup{top:0;line-height:1}
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:48px}
+.fc{border-top:3px solid var(--c,var(--fed));padding-top:16px}.f-now{--c:var(--fed)}.g-mid{--c:var(--gold)}.g-out,.gout{--c:var(--ctx)}
+.fc h3{font-size:19px;line-height:1.6}.fc p{font-size:16px;line-height:1.8;color:var(--ink2);margin-top:10px}.fc p b{color:var(--ink)}
+.fc .eq{margin-top:16px;border-top:1px solid var(--rule);padding-top:10px;font-size:15px;font-weight:700}
+.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:32px}
+.cnt>div{border-top:1px solid var(--rule);padding-top:14px}.cnt>div>b{display:block;font-size:36px;line-height:1.2;letter-spacing:-.01em}.cnt>div>span{display:block;font-size:15px;line-height:1.7;color:var(--ink2);margin-top:6px}
+.assume{margin-top:32px;border-left:3px solid var(--gold);padding-left:22px;font-size:16px;line-height:1.85;color:var(--ink2)}.assume b{color:var(--ink)}
+.xlst,.pts{margin-top:20px;display:grid;gap:12px}.xlst li,.pts li{position:relative;padding-left:22px;font-size:16.5px;line-height:1.85;color:var(--ink2)}.xlst li::before,.pts li::before{content:"";position:absolute;left:2px;top:.82em;width:7px;height:7px;border-radius:50%;background:var(--fed)}.xlst b,.pts b{color:var(--ink)}
+.para,.txt{margin-top:24px}.tsub{display:block;font-size:14px;color:var(--ink3);line-height:1.6}
+.scroll-hint{display:none}
+.ptbl th.num,.ptbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.ptbl td:first-child{color:var(--ink);font-weight:700}
+.ptbl .code,.ptbl .subv{display:block;font-size:14px;color:var(--ink3);font-weight:400}.ptbl .hi{color:var(--goldtx)}.ptbl .grp td{font-weight:700;color:var(--ink);padding-top:26px}
+
+/* ---------- 窄螢幕 ---------- */
+@media (max-width:1180px){
+  .g{grid-template-columns:[rail text] minmax(0,1fr) [side end]}
+  .g>.w,.g>.full,.g>.lab{grid-column:text}
+  .g>p,.g>.take,.g>h2,.g>h3,.g>.oqs,.g>.gloss-pop{max-width:720px}
+  .rail{display:none}
+  .g>.fn{grid-column:text}.src .fn ol{columns:2}
+  .hero-in{grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:36px}
+  .concl .w{margin-top:20px}
+}
+@media (min-width:721px){.ctbl td.ponly{display:none}}
+@media (max-width:940px){
+  .hero-in{grid-template-columns:minmax(0,1fr);padding:28px 24px 44px}
+  .hero-v{max-width:600px}
+  .g3,.f3,.chain,.chain:has(>li:nth-child(4):last-child){grid-template-columns:1fr;gap:44px}
+  .chain li:nth-child(3n):not(:last-child)::after{display:block}.src .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .chain li::after,.chain:has(>li:nth-child(4):last-child) li::after{right:auto;left:8px;top:auto;bottom:-29px;transform:rotate(135deg)}
+  .cnt{gap:24px}
+  .cl,.gloss-pop dl,.miss ul,.related ol{grid-template-columns:1fr}
+  .src .fn ol{columns:1}
+  .g>.fn{grid-column:text}
+}
+@media (max-width:720px){
+  body{font-size:17px;line-height:1.88}
+  .g,.hero-in,.site,.prog{padding-left:20px;padding-right:20px}
+  .site{gap:20px;overflow:hidden;padding-top:16px;padding-bottom:12px}
+  .site nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:18px}
+  .site nav::after{content:"";flex:0 0 12px}
+  .hero-in{padding-top:20px}
+  .h1a{font-size:38px}.h1a.xlong{font-size:30px}.h1b{font-size:19px;margin-top:18px}
+  .kn{margin-top:-8px;padding-bottom:34px}
+  .asof{margin-top:20px}
+  .map-w{display:none}.map-n{display:block}
+  .mlg{grid-template-columns:repeat(4,auto);gap:8px}.mlg li{grid-template-columns:11px auto;column-gap:6px}.mlg i{width:11px;height:11px}.mlg b{font-size:16px}.mlg span{font-size:12.5px;white-space:nowrap}
+  .prog{grid-auto-flow:row;grid-auto-columns:auto;padding-top:20px;padding-bottom:22px}
+  .prog li{padding:0 0 16px 30px;display:flex;gap:12px;align-items:baseline}
+  .prog li b{font-size:16px;min-width:5.2em}
+  .prog li::before{top:7px}.prog li.now::before{left:-4px;top:4px}
+  .prog li::after,.prog li.next::after{left:5px;right:auto;top:18px;bottom:-7px;width:1px;height:auto}
+  .prog li.now::after{left:5px;top:24px;border-top:0;border-left:1px dashed var(--heromut);height:auto}
+  .prog li:last-child{padding-bottom:0}
+  .keys{grid-template-columns:1fr;padding:36px 0 34px}
+  .keys>div{padding:20px 0;border-left:0;border-top:1px solid var(--rule)}
+  .keys>div:first-child{border-top:0;padding-top:0}
+  .keys b{font-size:40px}.keys>div>span{margin-top:8px;font-size:15.5px}
+  .qa{grid-template-columns:1fr;gap:24px}
+  .know>div{grid-template-columns:1fr;gap:2px;padding:16px 0}
+  section{padding:72px 0 76px}
+  h2.sec .c{font-size:26px}
+  .take{font-size:18px;margin-top:20px}
+  .fig{margin-top:60px}.ft{font-size:21px}.fs{font-size:15px}
+  .plot-w{display:none}.plot-n{display:block}
+  h3.subh{font-size:21px;margin-top:60px}
+  .ctbl,.ctbl tbody,.ctbl tr,.ctbl td{display:block;width:auto}
+  .ctbl thead{display:none}
+  .ctbl tr{padding:16px 0;border-bottom:1px solid var(--rule)}
+  .ctbl td,.ctbl td:first-child{border:0;padding:0;width:auto}
+  .ctbl td:first-child{font-size:17.5px;margin-bottom:8px}
+  .ctbl td[data-l]{display:grid;grid-template-columns:102px minmax(0,1fr);gap:10px;padding:5px 0}
+  .ctbl td.ponly{color:var(--ink3)}
+  .ctbl td[data-l]::before{content:attr(data-l);color:var(--ink3);font-size:14px;line-height:1.5;padding-top:.3em;white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere}
+  .vr{grid-template-columns:1fr;gap:12px;padding:22px 0}.vr .h{font-size:20px}
+  .rul .r{grid-template-columns:minmax(0,1fr) auto;gap:4px 14px}.rul .why{grid-column:1/-1}
+  .nr{grid-template-columns:1fr;gap:6px}.nr .d{font-size:20px}
+  ol.tl::before{left:5px}ol.tl li{grid-template-columns:1fr;gap:0;padding:12px 0 12px 30px}
+  ol.tl li.big{padding:16px 0 18px 30px}
+  ol.tl li::before{left:0;top:21px}ol.tl li.big::before{left:-4px;top:24px}
+  ol.tl li.big .e{font-size:20px}
+  ol.tl .d small{display:inline;margin-left:8px}
+  .oq q{padding-right:8px;font-size:16px}
+  .src .dots,.src .srcn{display:none}.src .stat span{font-size:14px}
+  .urow{grid-template-columns:1fr;gap:8px}.cnt{grid-template-columns:1fr}.tbl-wrap:has(.ptbl){overflow-x:auto}.ptbl{min-width:620px}.ptbl.fit{min-width:0;font-size:15px}.ptbl.fit th{white-space:normal;font-size:13.5px}.ptbl.fit th,.ptbl.fit td{padding-right:12px}.scroll-hint{display:block;font-size:14px;color:var(--ink3);margin-top:20px}
+  .rr{grid-template-columns:88px minmax(0,1fr) 104px;gap:10px}.rr .nm{font-size:14.5px}.rr .v b{font-size:15px}
+  .sr{grid-template-columns:minmax(0,1fr) auto;row-gap:6px;padding:10px 0}.sr .tot{grid-area:1/2;align-self:end;font-size:19px}.sr .bar{grid-area:2/1/3/-1;height:26px}.sr .bar i{padding-left:6px;font-size:13px}
+  .pr{grid-template-columns:1fr;gap:4px}
+  .ms .lab{font-size:12px;gap:4px;letter-spacing:-.01em}.ms .lab small{font-size:12px}.ms .lab:has(>:nth-child(6)){gap:2px;font-size:11.5px;letter-spacing:-.03em}.ms .bars{gap:4px}.ms .ruler{font-size:13px}.ms .ruler span{padding-left:3px;padding-right:3px}.ms .bars b{font-size:15px}.ms .bars i{width:38px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#tip{transition:none}}
+@media print{.rail,#tip,.site nav{display:none}}
+
+/* D 級來源（匿名、社群）：虛線圈 */
+.lvD{background:none;box-shadow:none;border:1.5px dashed currentColor;color:var(--ink2)}.src .lvD{color:var(--heroink)}
+.sdD{fill:none;stroke:var(--heromut);stroke-width:1.5;stroke-dasharray:3 3}.sdtD{fill:var(--heroink)!important}.srck .kD{border:1.5px dashed var(--heromut);box-sizing:border-box}
+
+/* 對比補正（2026-12-20）：深色版主色偏亮，上面的字用深色 */
+:root[data-mode="dark"] .lvA{color:var(--paper)}:root[data-mode="dark"] .src .lvA{color:var(--hero)}
+:root[data-mode="dark"] .sr .bar i,:root[data-mode="dark"] .sr .bar .old,:root[data-mode="dark"] .sr .bar .new{color:var(--paper)}:root[data-mode="dark"] .sr .bar .sv-low{color:var(--ink)}
+/* ---------- 照內容畫的圖（fx）：只給 2026-12-22 起、有交 figures.json 的文章 ---------- */
+:root{--land:#f3eee2;--land2:#cdc3ad;--sea:#d3e4ea;--seatx:#2b6777;--landtx:#6b6043;--zoom:var(--tintB)}
+:root[data-mode="dark"]{--land:#2a2e29;--land2:#4d5144;--sea:#113640;--seatx:#86b9c6;--landtx:#a59c80;--zoom:#1b211d}
+/* 封面 */
+.cmap,.cvis{overflow:visible}.cmap text,.cvis text{font-family:var(--sans)}
+.map-w{display:block}.map-n{display:none}
+.hero:has(.cmap) .site{z-index:3}.hero:has(.cmap) .site::before{content:"";position:absolute;inset:0 -100vw;background:var(--hero);border-bottom:1px solid var(--heroline);z-index:-1}
+.hero:has(.cmap) .hero-in{max-width:none;padding:0 max(24px,calc((100vw - 1200px)/2));overflow:hidden;align-items:stretch}
+.hero:has(.cmap) .hero-t{position:relative;z-index:2;padding:54px 0 58px;align-self:center}
+.hero:has(.cmap) .hero-v{align-self:center;position:relative}
+.hero:has(.cmap) .hero-v .cap{position:relative;z-index:2;margin:0 0 26px -12px;width:fit-content;max-width:470px;padding:7px 12px;border-radius:4px;background:color-mix(in srgb,var(--hero) 90%,transparent)}
+.prog-w{background:var(--hero);z-index:2}.prog li{word-break:keep-all;overflow-wrap:anywhere}
+/* 圖例與字 */
+.q-lg svg{width:17px;height:17px;flex:none}
+.q-ink{fill:var(--ink)!important}.q-ink2{fill:var(--ink2)!important}.q-hot{fill:var(--goldtx)!important}.q-lab{font-size:13.5px}.q-ct{font-size:14.5px}.q-dim{fill:var(--ink3)!important}.q-warn{fill:var(--goldtx)!important;font-weight:700}
+.q-hl,.q-hs,.q-hp,.q-hz{paint-order:stroke;stroke-width:4.5px;stroke-linejoin:round}.q-hl{stroke:var(--land)}.q-hs{stroke:var(--sea)}.q-hp{stroke:var(--paper)}.q-hz{stroke:var(--zoom)}
+.tA .q-hp{stroke:var(--tintA)}.tB .q-hp{stroke:var(--tintB)}
+/* 四種語氣 */
+.q-hotf{fill:var(--gold)}.q-main{fill:var(--fed)}.q-soft{fill:var(--under)}.q-soft2{fill:color-mix(in srgb,var(--under) 45%,var(--paper))}.q-dimf{fill:var(--ctx)}.q-track{fill:var(--rule2)}.tB .q-track,.tA .q-track{fill:color-mix(in srgb,var(--ink) 7%,transparent)}
+.q-onA,.q-onB,.q-onH{font-weight:700;pointer-events:none}.q-onA{fill:var(--onA)!important}.q-onB{fill:var(--onB)!important}.q-onH{fill:var(--onH)!important}.q-on{font-size:17px}.q-ons{font-size:14px}.q-inb{font-size:13.5px;font-weight:700;pointer-events:none}
+.q-hatch{fill:var(--fed)}.q-hatched{stroke:var(--fed);stroke-width:1.2}.q-hatchedh{stroke:var(--gold)}
+.q-ref{stroke:var(--goldtx);stroke-width:1.5;stroke-dasharray:5 4}.q-need{stroke:var(--ink);stroke-width:1.6;stroke-dasharray:5 4}
+/* 地圖 */
+.q-sea{fill:var(--sea)}.q-land{fill:var(--land)}.q-shoal{fill:none;stroke:var(--seatx);stroke-opacity:.16;stroke-width:6;stroke-linejoin:round}.q-bord{fill:none;stroke:var(--land2);stroke-width:1}.q-bordx{stroke:var(--ink3);stroke-width:1.1;stroke-dasharray:4 3}
+.q-chot{fill:var(--gold);fill-opacity:.78}.q-cmain{fill:var(--fed);fill-opacity:.62}.q-csoft{fill:var(--fed);fill-opacity:.28}.q-cdim{fill:var(--ink3);fill-opacity:.34}.q-chot:hover,.q-cmain:hover,.q-csoft:hover,.q-cdim:hover{stroke:var(--ink);stroke-width:1.4}
+.q-sn{font-size:13.5px;fill:var(--seatx)!important;font-weight:500}.q-ln{font-size:13px;fill:var(--landtx)!important}
+.q-hit{fill:var(--gold);stroke:var(--paper);stroke-width:1.8}.q-claim{fill:var(--paper);stroke:var(--gold);stroke-width:2.8}.q-own{fill:var(--ink);stroke:var(--paper);stroke-width:1.5}.q-unk{fill:var(--ink3);stroke:var(--paper);stroke-width:1.5}.q-calm{fill:var(--fed);stroke:var(--paper);stroke-width:1.8}.q-note{fill:var(--ink3)}.q-city{fill:var(--ink);stroke:var(--paper);stroke-width:1.4}
+.q-hit:hover,.q-claim:hover,.q-own:hover,.q-unk:hover,.q-calm:hover{stroke:var(--ink)}.q-halo{fill:var(--gold);opacity:.2;pointer-events:none}
+.q-route{fill:none;stroke:var(--seatx);stroke-width:2.2;stroke-dasharray:1.5 5.5;stroke-linecap:round}.q-pline{fill:none;stroke:var(--ink2);stroke-width:2.4;stroke-dasharray:7 5}
+.q-focus{fill:none;stroke:var(--ink);stroke-width:1.6}.q-lead{stroke:var(--ink);stroke-width:1;stroke-opacity:.7}.q-scale{fill:none;stroke:var(--ink);stroke-width:1.4}
+/* 走勢 */
+.q-ln1,.q-ln2,.q-ln3,.q-lnh{fill:none;stroke-width:2.8;stroke-linejoin:round;stroke-linecap:round}.q-ln1{stroke:var(--fed)}.q-ln2{stroke:var(--under)}.q-ln3{stroke:var(--ink3)}.q-lnh{stroke:var(--gold);stroke-width:3.4}
+.q-pt1,.q-pt2,.q-pt3,.q-pth,.q-ptk{stroke:var(--paper);stroke-width:2}.q-pt1,.q-ptk{fill:var(--fed)}.q-pt2{fill:var(--under)}.q-pt3{fill:var(--ink3)}.q-pth{fill:var(--gold)}
+.q-pt0{fill:var(--paper);stroke:var(--ink3);stroke-width:2}.q-arr{fill:none;stroke:var(--fed);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:.7}.q-arrh{stroke:var(--gold);opacity:1}
+/* 矩陣 */
+.q-y{fill:var(--fed)}.q-tick,.q-stick{fill:none;stroke:var(--paper);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}.q-n{fill:var(--paper);stroke:var(--ctx);stroke-width:1.8}.tA .q-n{fill:var(--tintA)}.tB .q-n{fill:var(--tintB)}.q-y2{fill:var(--fed);pointer-events:none}.q-dash{stroke:var(--ink3);stroke-width:2.2;stroke-linecap:round}
+.q-band{fill:var(--fedsoft)}svg:has(>.q-band){overflow:visible}.fnote .nb sup:has(a:nth-of-type(5)){white-space:nowrap}
+/* 管子、圖案、票 */
+.q-pipe{fill:var(--rule2);stroke:var(--ink3);stroke-width:1.4}.tB .q-pipe,.tA .q-pipe{fill:color-mix(in srgb,var(--ink) 6%,transparent)}.q-fl{fill:var(--ink3)}.q-ext{fill:none;stroke:var(--ink3);stroke-width:1.4;stroke-dasharray:5 4}.q-x{fill:none;stroke:var(--gold);stroke-width:5;stroke-linecap:round}.q-gap{fill:var(--paper)}.tA .q-gap{fill:var(--tintA)}.tB .q-gap{fill:var(--tintB)}
+.q-q{font-size:17px;font-weight:700;paint-order:stroke;stroke:var(--paper);stroke-width:7px}.q-br{fill:none;stroke:var(--ink3);stroke-width:1.2}
+.q-i0{fill:var(--paper);stroke:var(--ink3);stroke-width:1.1}.tA .q-i0{fill:var(--tintA)}.tB .q-i0{fill:var(--tintB)}.q-gone{fill:none;stroke:var(--seatx);stroke-width:1.6;stroke-dasharray:4 3}.q-pan{fill:var(--rule2)}.tA .q-pan,.tB .q-pan{fill:color-mix(in srgb,var(--ink) 6%,transparent)}
+.q-no{fill:none;stroke:var(--ink3);stroke-width:1.4}
+/* 等級、時間線、達標章 */
+.q-lv{fill:color-mix(in srgb,var(--gold) var(--s),var(--paper))}.q-lva{fill:color-mix(in srgb,var(--gold) calc(var(--s)*.4),var(--paper))}
+.q-riser{stroke:var(--ink3);stroke-width:1.2;stroke-dasharray:2 3}.q-en{font-size:10.5px;fill:var(--ink3)!important;letter-spacing:.04em}
+.q-zoom{fill:var(--zoom)}.q-lane{stroke:var(--rule);stroke-width:2}.tB .q-lane,.tA .q-lane{stroke:color-mix(in srgb,var(--ink) 14%,transparent)}
+.q-stamp{fill:var(--fed)}.q-stamp0{fill:none;stroke:var(--goldtx);stroke-width:2;stroke-dasharray:5 4}
+.fig .plot use:hover{opacity:.85}
+@media (max-width:940px){.hero:has(.cmap) .hero-in{padding:0 24px;gap:0}.hero:has(.cmap) .hero-t{padding:30px 0 26px}.hero:has(.cmap) .hero-v{max-width:none}}
+@media (min-width:721px) and (max-width:940px){.hero:has(.cmap) .hero-v{margin:0 -24px;padding:0 52px 0 24px;overflow:hidden}}
+@media (min-width:721px) and (max-width:830px){.plot-w{margin-left:-16px;margin-right:-16px}}
+@media (max-width:720px){
+  .cnt{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.cnt>div b{font-size:27px}.cnt>div span{font-size:13px;line-height:1.6;word-break:keep-all}
+  section{padding:52px 0 54px}section.src,.src{padding-top:60px}.fig{margin-top:46px}h3.subh{margin-top:46px}.kn{padding-bottom:22px}
+  .map-w{display:none}.map-n{display:block}
+  .hero:has(.cmap) .hero-in{padding:0 20px}.hero:has(.cmap) .hero-t{padding:12px 0 0}.h1b{margin-top:14px}.asof{margin-top:12px}.hero:has(.cmap) .map-n{margin:0 -20px;width:calc(100% + 40px);overflow:hidden}.hero:has(.cmap) .hero-v .cap{margin:8px -12px 16px;background:none}
+  .prog{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr;padding:18px 14px 18px}
+  .prog li{display:block;padding:20px 0 0;font-size:12.5px;line-height:1.45;text-align:center}
+  .prog li b{font-size:13px;min-width:0;letter-spacing:-.02em}
+  .prog li::before,.prog li.now::before{left:50%;transform:translateX(-50%);top:3px}.prog li.now::before{top:-1px}
+  .prog li::after,.prog li.next::after,.prog li.now::after{left:50%;right:-50%;top:8px;bottom:auto;width:auto;height:1px}
+  .keys{padding:14px 0 18px}.keys>div,.keys>div:first-child{display:grid;grid-template-columns:128px minmax(0,1fr);gap:14px;align-items:center;padding:13px 0}
+  .keys b{font-size:30px;white-space:normal}.keys b small{font-size:.5em;margin-left:.2em}.keys>div>span{margin-top:0;font-size:15px;line-height:1.55}
+}
+/* 點開「看數字」：表格太寬就在自己的框裡左右滑，不要把整頁撐寬（2026-12-22 查到手機上會撐寬） */
+.dt[open]{min-width:0;max-width:100%}
+
+/* 這篇自帶的圖表樣式 */
+
+/* 12/19 以前文章的圖表補充 */
+:root{--mid-bg:color-mix(in srgb,var(--gold) 15%,var(--paper));--tw-bg:var(--mid-bg)}:root[data-mode="dark"]{--mid-bg:color-mix(in srgb,var(--gold) 26%,var(--paper));--bad-bg:color-mix(in srgb,var(--bad) 26%,var(--paper))}
+.ms .bars i{background:var(--b-net)}.ms .bars i.wait{background:var(--mid)}
+.seg.no{background:repeating-linear-gradient(45deg,var(--b-oth) 0 6px,transparent 6px 12px)}.seg.no[class*=" "]{box-shadow:inset 0 0 0 1px var(--b-oth)}.seg.oth,.seg.real{background:var(--b-oth)}.keyl i.hatch{background:repeating-linear-gradient(45deg,var(--b-oth) 0 3px,transparent 3px 6px)!important;box-shadow:inset 0 0 0 1px var(--b-oth)}
+.ptbl .hi,.ctbl .hi{color:var(--goldtx)}.ptbl .ok,.ctbl .ok{color:var(--acc)}.ptbl .bad,.ctbl .bad{color:var(--bad)}.ptbl tr.flip small{margin-left:.6em}
+.rr .nm small{display:block;font-weight:400;font-size:13.5px;color:var(--ink3)}
+.pchart .br .tr i.out{background:var(--bad)}.pr.now .pn{color:var(--goldtx)}
+ol.tl li.big.us::before{background:var(--fed);border-color:var(--fed)}ol.tl .d{word-break:keep-all;overflow-wrap:normal}
+ol.ladder,section ol.steps{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--rule)}ol.ladder li,section ol.steps li{position:relative;padding:11px 0 11px 26px;border-bottom:1px solid var(--rule);line-height:1.6;color:var(--ink2)}ol.ladder li b,section ol.steps li b{display:inline-block;min-width:9.5em;margin-right:14px;color:var(--ink)}ol.ladder li::before,section ol.steps li::before{content:"";position:absolute;left:2px;top:18px;width:11px;height:11px;border-radius:50%;box-sizing:border-box;border:1.5px solid var(--ink3)}ol.ladder li.done::before,section ol.steps li.done::before{background:var(--fed);border-color:var(--fed)}ol.ladder li.now::before,section ol.steps li.now::before{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 4px var(--mid-bg)}ol.ladder li.now b,section ol.steps li.now b{color:var(--goldtx)}
+.ruler{display:flex;margin-top:14px;font-size:14px;color:var(--ink2)}.ruler>span{border-top:2px solid var(--b-add);padding:6px 8px 0;text-align:center;min-width:0;text-wrap:balance}.ruler>span.wait{border-top-color:var(--gold)}.ms .ruler>span:not(.wait){border-top-color:var(--rule)}
+.bg-cards,.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 48px;margin-top:18px}.gloss{font-size:16px;line-height:1.8;color:var(--ink2)}.gloss>div,.bgc{border-top:1px solid var(--rule);padding-top:14px}.gloss>div>b:first-child{display:block;color:var(--ink)}.bgc h3{font-size:19px;line-height:1.6}.bgc p,.bgc li{font-size:16px;line-height:1.8;color:var(--ink2);margin-top:8px}.bgc ul,.myth ul{padding-left:1.2em;margin:0}
+.myth{margin-top:26px;background:var(--mid-bg);padding:18px 22px;font-size:16px;line-height:1.8}.myth h3{font-size:18px;color:var(--goldtx)}.myth li{margin-top:8px}
+.aside-fig sup a{color:var(--ink2)}.cc .top.row{float:none;flex-wrap:wrap;margin:0 0 8px}.card.cc .top{float:none;flex-wrap:wrap;align-items:center;margin:0 0 8px;font-size:18px;line-height:1.5}
+.rkey i.net{background:var(--b-net)}.rkey i.add{background:var(--b-add)}.rkey i.oth{background:var(--b-oth)}
+.nr .d small{display:block;font-family:var(--sans);font-weight:400;font-size:14.5px;line-height:1.6;color:var(--ink3)}
+.ctbl caption,.ptbl caption{text-align:left;font-weight:700;font-size:17px;line-height:1.6;padding:0 0 12px;color:var(--ink)}.ctbl caption.note,.ptbl caption.note{font-weight:400;font-size:15px;color:var(--ink2)}
+.ctbl td:first-child{min-width:7.6em}.ctbl td:first-child div>small{display:block}.g:empty{height:64px}.g>.g2{grid-column:text/end;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 40px;margin-top:80px}.g>.bg-cards,.g>.gloss,.g>.myth{grid-column:text/end}.g>.bg-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.chip{margin-right:.5em}.rul .r .chip{margin-right:0}.seg.ok,i[style*="var(--ok)"]{box-shadow:inset 0 0 0 1.5px var(--fed)}
+.f-prop{--c:var(--gold)}.f-alt{--c:var(--bad)}.qline{display:block;margin-top:8px;font-size:15px;line-height:1.7;color:var(--ink3)}section .kicker{font-size:14px;font-weight:700;color:var(--ink3);margin:0}
+.pr .br .tr i.c-zero{background:var(--ok)!important;min-width:4px}
+@media(max-width:820px){.ctbl caption{display:block;width:auto;padding:14px 0 4px}.ctbl td:first-child small{display:block}.ctbl td:first-child{min-width:0}.g>.g2,.g>.bg-cards{grid-template-columns:1fr}.g>.g2,.g>.bg-cards,.g>.gloss,.g>.myth{grid-column:text}ol.ladder li b,section ol.steps li b{display:block;margin-right:0}.ptbl:not(.fit) td:last-child:not(.num){min-width:15em}.bg-cards,.gloss{grid-template-columns:1fr}.ruler{font-size:13px}.ruler>span{padding-left:3px;padding-right:3px}.ruler>span:not(.s){min-width:3.6em}.ptbl td:first-child{min-width:7em}}
+.tone-mid>.h,.tone-bad>.h{padding:10px 14px}
+.fnote p{overflow-wrap:anywhere}.note .hi{color:var(--goldtx)}.note .ok{color:var(--acc)}.note .bad{color:var(--bad)}
+.fig>.plot2:first-child>.rul{border-top:0;margin-top:0;padding-top:0}.fig>.plot2:first-child>:first-child>h4:first-child,.fig>.plot2:first-child>:first-child>:first-child>h4:first-child{margin-top:0}
+</style><style>:root{--hero:#f2c14b;--hero2:#e8b231;--heroink:#16235c;--heromut:#4d4a2c;--heroline:#cf9c26;--bright:#16235c;--acc:#3552bf;--fed:#3552bf;--fedsoft:#dfe3f5;--gold:#bd7f06;--goldtx:#845600;--over:#3552bf;--under:#9fabdd;--t5:#9fabdd;--t10:#3552bf;--t15:#bd7f06;--tintA:#f4f5fb;--tintB:#fdf7e6;--srcu:#8c2a00;--srcut:#fff3d2;--onnew:#0a0f0d;--onA:#0b1512;--onB:#ffffff;--onH:#0b1512;--cland:#d3ab4d;--csea:#f2c14b;--cbord:#b09250;--csub:#8f7a53;--croute:#16235c}</style>
+</head>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="hatch" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="var(--rule)"/><line x1="0" y1="0" x2="0" y2="7" stroke="var(--ink3)" stroke-width="2"/></pattern></defs></svg>
+<header class="hero">
+<div class="site"><a class="brand" href="../../index.html">charles16888</a><nav aria-label="網站"><a href="../../category.html?cat=sectors">族群</a><a href="../../category.html?cat=taiex">大盤</a><a href="../../category.html?cat=calendar">行事曆</a><a href="../../category.html?cat=txo">選擇權</a><a href="../../category.html?cat=chips">籌碼</a><a href="../../category.html?cat=stocks">個股</a><a href="../../category.html?cat=research">研報統計</a><a href="../../category.html?cat=us-watch">美股觀察</a><a href="../../category.html?cat=ai-research">AI 研析</a><a href="../../category.html?cat=news-analysis" aria-current=page>新聞解析</a></nav></div>
+<div class="hero-in"><div class="hero-t"><p class="kick">新<span class="nb">聞解析</span></p>
+<h1><span class="h1a">美國11⁠月物價<br>漲得較慢</span><span class="h1b"><span class="ph">單月<wbr>只漲<wbr>0.1%，</span><span class="ph">比<wbr>一年前<wbr>仍<wbr>高<wbr>3.8%，</span><span class="ph">離<wbr>2%<wbr>目標<wbr>還遠</span></span></h1><p class="asof">原稿資料截至 2026-⁠12-⁠23 22:00（台灣時間）｜2026-⁠12-⁠26 14:<span class="nb">58 更新</span></p></div>
+<div class="hero-v"><svg class="map-w cvis" viewBox="0 0 622 440" role="img" aria-label="封面圖：封面的長條：美國 11 月物價比一年前漲多少，旁邊是聯準會的 2% 目標。" xmlns="http://www.w3.org/2000/svg"><rect x="38.67" y="55" width="130" height="351.4" fill="var(--heroline)" rx="4" /><text x="103.67" y="45.88" style="font-size:24px;font-weight:700;fill:var(--heroink)" text-anchor="middle">3.8%</text><text x="103.67" y="429.6" style="font-size:16px;font-weight:500;fill:var(--heroink)" text-anchor="middle">PCE物價</text><rect x="246" y="91.99" width="130" height="314.41" fill="var(--bright)" rx="4" /><text x="311" y="79.07" style="font-size:34px;font-weight:800;fill:var(--bright)" text-anchor="middle">3.4%</text><text x="311" y="429.6" style="font-size:16px;font-weight:700;fill:var(--heroink)" text-anchor="middle">核心PCE</text><rect x="453.33" y="221.45" width="130" height="184.95" fill="var(--heroline)" rx="4" /><text x="518.33" y="212.33" style="font-size:24px;font-weight:700;fill:var(--heroink)" text-anchor="middle">2%</text><text x="518.33" y="429.6" style="font-size:16px;font-weight:500;fill:var(--heroink)" text-anchor="middle">聯準會目標</text><rect x="0" y="406.4" width="622" height="1.5" fill="var(--heromut)" /></svg><svg class="map-n cvis" viewBox="0 0 390 300" role="img" aria-label="封面圖：封面的長條：美國 11 月物價比一年前漲多少，旁邊是聯準會的 2% 目標。" xmlns="http://www.w3.org/2000/svg"><rect x="25" y="40" width="80" height="234.45" fill="var(--heroline)" rx="4" /><text x="65" y="33.54" style="font-size:17px;font-weight:700;fill:var(--heroink)" text-anchor="middle">3.8%</text><text x="65" y="293.3" style="font-size:13px;font-weight:500;fill:var(--heroink)" text-anchor="middle">PCE物價</text><rect x="155" y="64.68" width="80" height="209.77" fill="var(--bright)" rx="4" /><text x="195" y="55.56" style="font-size:24px;font-weight:800;fill:var(--bright)" text-anchor="middle">3.4%</text><text x="195" y="293.3" style="font-size:13px;font-weight:700;fill:var(--heroink)" text-anchor="middle">核心PCE</text><rect x="285" y="151.06" width="80" height="123.39" fill="var(--heroline)" rx="4" /><text x="325" y="144.6" style="font-size:17px;font-weight:700;fill:var(--heroink)" text-anchor="middle">2%</text><text x="325" y="293.3" style="font-size:13px;font-weight:500;fill:var(--heroink)" text-anchor="middle">聯準會目標</text><rect x="0" y="274.45" width="390" height="1.5" fill="var(--heromut)" /></svg><p class="cap">封面的長條：美國 11 月物價比一年前漲多少，旁邊是聯準會的 2% <span class="nb">目標。</span></p></div></div><div class="prog-w"><ol class="prog" aria-label="進度（美東日期）：12 月 9 日聯準會升息一碼、12 月 23 日公布 11 月 PCE（現在）、1 月 13 日公布 12 月 CPI、1 月 27 日利率決議、1 月 28 日公布 12 月 PCE"><li class="done"><b>升息<wbr/>一碼</b><span class="pd">12-⁠09</span></li><li class="now"><b>本次<wbr/>PCE</b><span class="pd">12-⁠23</span></li><li class="next"><b>12⁠月<wbr/>CPI</b><span class="pd">01-⁠13</span></li><li class="next"><b>利率<wbr/>決議</b><span class="pd">01-⁠27</span></li><li class="next"><b>下<wbr/>份<wbr/>PCE</b><span class="pd">01-⁠28</span></li></ol></div></header>
+<div class="g"><div class="keys full" role="group" aria-label="三個重點：11 月核心 PCE 物價年增 3.4%，聯準會目標是 2%；11 月實質消費月增 0.3%，10 月修正後是負 0.1%；12 月 PCE 在 1 月 28 日公布，晚於 1 月 26 至 27 日的利率會議"><div><b>3.4%</b><span>11 月核心物價年增<br/>聯準會目標是 <span class="nb">2%<sup><a href="#fn1">1</a><a href="#fn5">5</a></sup></span></span></div><div><b>+0.3%</b><span>扣掉物價的消費月增<br/>10 月修正後是 -<span class="nb">0.1%<sup><a href="#fn1">1</a></sup></span></span></div><div><b>1/28</b><span>下一份報告公布日<br/>晚於 <span class="nb">1/26⁠～⁠27 利率會議<sup><a href="#fn2">2</a><a href="#fn11">11</a></sup></span></span></div></div></div>
+<div class="g concl-w"><div class="full concl-r"></div><h2 class="lab clh">先看結論</h2><div class="w clb"><dl class="know"><div><dt>之前已經知道的</dt><dd>11/25 首次公布的 10 月數字：物價比一年前高 3.8%，扣掉食品和能源的核心物價高 <span class="nb">3.3%。<sup><a href="#fn3">3</a></sup></span>美國聯準會（Fed）12/9 升息一碼（0.25 個百分點），利率區間來到 4%～<span class="nb">4.25%。<sup><a href="#fn5">5</a></sup></span></dd></div><div><dt>這次新增的</dt><dd>11 月物價單月只漲 0.1%，10 月是 0.3%；年增仍有 3.8%，核心 3.4%。民眾消費扣掉物價後增加 0.3%，10 月則從 0.0% 下修成 -<span class="nb">0.1%。<sup><a href="#fn1">1</a><a href="#fn3">3</a></sup></span></dd></div><div><dt>還沒定的</dt><dd>漲得較慢的只有 11 月這一個月，能不能延續還不知道。聯準會 1/26⁠～⁠27 開會時，也還看不到 12 月的 PC<span class="nb">E。<sup><a href="#fn2">2</a><a href="#fn11">11</a></sup></span></dd></div><div><dt>下一個驗證點</dt><dd>美東 1/13 公布的 12 月 CPI（消費者物價指數）。核心月增如果從 0.2% 回到 0.3%，物價漲得較慢就可能只是一<span class="nb">個月的事。<sup><a href="#fn9">9</a><a href="#fn14">14</a></sup></span></dd></div></dl><nav class="jump">
+<a href="#s1">看錢從哪來、花到哪 ↓</a>
+<a href="#s3">看物價這半年怎麼走 ↓</a>
+<a href="#s5">看和台灣的關係 ↓</a>
+</nav><details class="pop">
+<summary>來源等級說明</summary>
+<div>
+<p><span class="lv lvA">A</span> 政府或央行的公告、統計與時<span class="nb">程原文</span></p>
+<p><span class="lv lvB">B</span> 兩個以上獨立來源一致（這篇沒<span class="nb">有用到）</span></p>
+<p><span class="lv lvC">C</span> 單<span class="nb">一媒體</span></p>
+<p><span class="lv lvU">單方說法</span> 當事人自己的主張、分析<span class="nb">或預測</span></p>
+<p><span class="rj">研究者推算</span> 用官方數字換算出來的，文件沒有<span class="nb">直接寫</span></p>
+</div>
+</details></div></div>
+<main><div class="rail"><nav class="toc" aria-label="這篇的章節"><a href="#s1"><i>1</i><span>報告寫了什麼</span></a><a href="#s2"><i>2</i><span>容易誤會的地方</span></a><a href="#s3"><i>3</i><span>走勢與時間線</span></a><a href="#s4"><i>4</i><span>各方怎麼說</span></a><a href="#s5"><i>5</i><span>對台灣</span></a><a href="#s6"><i>6</i><span>接下來看什麼</span></a><a href="#sources"><i>·</i><span>來源</span></a></nav></div><section id="s1" class=""><div class="g"><h2 class="sec"><span class="k"><i>1</i>報告寫了什麼</span><span class="c"><span class="ph">美國<wbr>人 11 月<wbr>多花的<wbr>錢<wbr>比<wbr>多賺的<wbr>還多，</span><span class="ph">物價<wbr>漲<wbr>得<wbr>比 10 月慢</span></span></h2><p class="take">美國經濟分析局（BEA）美東 12/23 08:30（台灣 21:30）公布 11 月個人所得與支出。物價月增從 0.3% 降到 0.1%，扣掉物價的消費回到成長。和 10 月比，能花的錢多了 856 億美元，花出去的多了 960 億美元，所以存下來的變少，但還<span class="nb">是有存錢。<sup><a href="#fn1">1</a></sup></span></p><div class="g3 w">
+<div class="card gc gok">
+<h3><span class="ph">回升的：</span><span class="ph">消費</span></h3>
+<p class="sub">和 <span class="nb">10 月比</span></p>
+<ul>
+<li>帳面上的消費增加 892 億美元，月增 <span class="nb">0.4%。<sup><a href="#fn1">1</a></sup></span></li>
+<li>扣掉物價後的「實質消費」增加 576 億美元，月增 <span class="nb">0.3%。<sup><a href="#fn1">1</a></sup></span></li>
+<li>帳面增加的部分，服務占 704 億、商品占 <span class="nb">188 億美元。<sup><a href="#fn1">1</a></sup></span></li>
+</ul>
+</div>
+<div class="card gc g232">
+<h3><span class="ph">變少的：</span><span class="ph">儲蓄</span></h3>
+<p class="sub">和 <span class="nb">10 月比</span></p>
+<ul>
+<li>個人儲蓄是 1.04 兆美元，儲蓄率 <span class="nb">4.2%。<sup><a href="#fn1">1</a></sup></span></li>
+<li>比修正後的 10 月少 <span class="nb">105 億美元。<sup><a href="#fn24">24</a></sup></span></li>
+</ul>
+</div>
+<div class="card gc gno">
+<h3><span class="ph">還太高的：</span><span class="ph">物價</span></h3>
+<p class="sub">PCE 物<span class="nb">價指數</span></p>
+<ul>
+<li>比 10 月：整體漲 0.1%，核心漲 <span class="nb">0.2%。<sup><a href="#fn1">1</a></sup></span></li>
+<li>比一年前：整體漲 3.8%，核心漲 <span class="nb">3.4%。<sup><a href="#fn1">1</a></sup></span></li>
+<li>聯準會的目標是 <span class="nb">2%。<sup><a href="#fn5">5</a></sup></span></li>
+</ul>
+</div>
+</div><p>「PCE」在這份報告裡有兩個意思：一個是「PCE 消費支出」，也就是美國民眾花了多少錢；另一個是「PCE 物價」，也就是這些東西的價格漲了多少。聯準會 2% 的通膨目標，看的是 PCE <span class="nb">物價。</span></p><div class="oqs"><details class="oq"><summary><span><b>原文</b>BEA 11 月<wbr>新聞稿 PDF 第 2 頁，<wbr>物價<wbr>年增</span></summary><q>From the same month one year ago, the PCE price index for November increased 3.8 percent. Excluding food and energy, the PCE price index increased 3.4 percent from one year ago.</q></details></div><figure class="fig w"><figcaption><h3 class="ft"><span class="ph">能花的<wbr>錢<wbr>多 856 億美元，</span><span class="ph">花掉的<wbr>多 960 億，</span><span class="ph">儲蓄<wbr>因此<wbr>變少</span></h3><p class="fs">長度是 11 月比 10 月增加或減少多少，單位是億美元。可支配所得是繳完個人所得稅後能花的錢；負數代<span class="nb">表減少。</span></p></figcaption><div class="plot plot-w"><svg class="" viewBox="0 0 936 154" role="img" aria-label="能花的錢多 856 億美元，花掉的多 960 億，儲蓄因此變少" xmlns="http://www.w3.org/2000/svg"><text class="lbs" x="0" y="25" >可支配所得</text><text class="axs" x="0" y="42" >繳完個人所得稅後能花的錢</text><rect class="q-main" x="330.33" y="17.5" width="447.37" height="23" rx="3" data-t="可支配所得|856 億美元|繳完個人所得稅後能花的錢" /><text class="vlb" x="786.7" y="34.5" >856 億美元</text><text class="lbs lbh" x="0" y="75" >個人支出</text><text class="axs" x="0" y="92" >消費加上利息和移轉支付</text><rect class="q-hotf" x="330.33" y="67.5" width="501.72" height="23" rx="3" data-t="個人支出|960 億美元|消費加上利息和移轉支付" /><text class="vlb q-hot" x="841.05" y="84.5" >960 億美元</text><line class="grid" x1="0" y1="54" x2="936" y2="54"/><text class="lbs" x="0" y="125" >個人儲蓄</text><text class="axs" x="0" y="142" >存下來的錢變少</text><rect class="q-main" x="275.45" y="117.5" width="54.88" height="23" rx="3" data-t="個人儲蓄|−105 億美元|存下來的錢變少" /><text class="vlb" x="266.45" y="134.5" text-anchor="end" >−105 億美元</text><line class="grid" x1="0" y1="104" x2="936" y2="104"/><line class="axis" x1="330.33" y1="4" x2="330.33" y2="154"/></svg></div><div class="plot plot-n"><svg class="" viewBox="0 0 350 213" role="img" aria-label="能花的錢多 856 億美元，花掉的多 960 億，儲蓄因此變少" xmlns="http://www.w3.org/2000/svg"><text class="lbs" x="0" y="19" >可支配所得</text><text class="vlb" x="350" y="19" text-anchor="end" >856 億美元</text><rect class="q-track" x="0" y="26" width="350" height="13" rx="3" /><rect class="q-main" x="34.31" y="26" width="279.71" height="13" rx="3" data-t="可支配所得|856 億美元|繳完個人所得稅後能花的錢" /><line class="axis" x1="34.31" y1="23" x2="34.31" y2="42"/><text class="axs" x="0" y="54" >繳完個人所得稅後能花的錢</text><text class="lbs lbh" x="0" y="88" >個人支出</text><text class="vlb q-hot" x="350" y="88" text-anchor="end" >960 億美元</text><rect class="q-track" x="0" y="95" width="350" height="13" rx="3" /><rect class="q-hotf" x="34.31" y="95" width="313.69" height="13" rx="3" data-t="個人支出|960 億美元|消費加上利息和移轉支付" /><line class="axis" x1="34.31" y1="92" x2="34.31" y2="111"/><text class="axs" x="0" y="123" >消費加上利息和移轉支付</text><text class="lbs" x="0" y="157" >個人儲蓄</text><text class="vlb" x="350" y="157" text-anchor="end" >−105 億美元</text><rect class="q-track" x="0" y="164" width="350" height="13" rx="3" /><rect class="q-main" x="0" y="164" width="34.31" height="13" rx="3" data-t="個人儲蓄|−105 億美元|存下來的錢變少" /><line class="axis" x1="34.31" y1="161" x2="34.31" y2="180"/><text class="axs" x="0" y="192" >存下來的錢變少</text></svg></div><div class="ff"><div class="fnote"><p>金額都經過季節調整並換算成年率，也就是「照這個速度過一整年」的金額，不是 11 月單月的實際金額。儲蓄減少 105 億是 BEA 歷史比較表列出的數字；拿 856 減 960 會得到 104，差 1 億是<span class="nb">四捨五入。<sup><a href="#fn1">1</a><a href="#fn24">24</a></sup></span></p></div><details class="dt"><summary>看數字</summary><div class="dt-w"><table><thead><tr><th>項目</th><th>數值</th><th>說明</th></tr></thead><tbody><tr><td>可支配所得</td><td>856 億美元</td><td>繳完個人所得稅後能花的錢</td></tr><tr><td>個人支出</td><td>960 億美元</td><td>消費加上利息和移轉支付</td></tr><tr><td>個人儲蓄</td><td>−105 億美元</td><td>存下來的錢變少</td></tr></tbody></table></div></details></div></figure><p><b>錢從哪來：</b>稅前的個人所得增加 943 億美元（月增 0.3%），主要來自薪資、自營業者所得和利息收入。政府的社會福利給付減少，抵掉一部分：10 月有一筆一次性的聯邦醫療保險（Medicare）保費退款，<span class="nb">11 月沒有了。<sup><a href="#fn1">1</a></sup></span></p><p><b>錢去了哪：</b>個人所得稅多繳約 87 億美元，剩下可支配所得增加 856 億。支出增加的 960 億裡，892 億是消費，另外約 68 億是利息和移轉支付（例如付給別人或政府、沒有換回商<span class="nb">品的錢）。<sup><a href="#fn1">1</a></sup></span> <span class="rj">研究者推算</span></p><div class="oqs"><details class="oq"><summary><span><b>原文</b>BEA 11 月<wbr>新聞稿 PDF 第 1 頁，<wbr>支出<wbr>與儲蓄</span></summary><q>Personal outlays—the sum of PCE, personal interest payments, and personal current transfer payments—increased $96.0 billion in November. Personal saving was $1.04 trillion, and the personal saving rate—personal saving as a percentage of DPI—was 4.2 percent.</q></details></div><figure class="fig w"><figcaption><h3 class="ft"><span class="ph">餐飲<wbr>住宿<wbr>多花<wbr>最多，</span><span class="ph">16 類裡<wbr>只有<wbr>汽油<wbr>和能源<wbr>商品<wbr>花<wbr>得<wbr>比較少</span></h3><p class="fs">長度是各類消費金額比 10 月增減多少，單位是億美元，含物價變化。增加最多的五類和唯一減少的一類單獨列出，其他 10 類合併<span class="nb">成一條。</span></p></figcaption><div class="plot plot-w"><svg class="" viewBox="0 0 936 330" role="img" aria-label="餐飲住宿多花最多，16 類裡只有汽油和能源商品花得比較少" xmlns="http://www.w3.org/2000/svg"><text class="lbs" x="0" y="30" >餐飲住宿</text><rect class="q-main" x="493.2" y="14.5" width="123.08" height="23" rx="3" data-t="餐飲住宿|201 億美元" /><text class="vlb" x="625.28" y="31.5" >201 億美元</text><text class="lbs" x="0" y="69" >其他非耐久財</text><text class="axs" x="0" y="86" >食品、服飾、能源以外的消耗品</text><rect class="q-main" x="493.2" y="61.5" width="93.08" height="23" rx="3" data-t="其他非耐久財|152 億美元|食品、服飾、能源以外的消耗品" /><text class="vlb" x="595.28" y="78.5" >152 億美元</text><line class="grid" x1="0" y1="48" x2="936" y2="48"/><text class="lbs" x="0" y="124" >住房與水電</text><rect class="q-main" x="493.2" y="108.5" width="78.38" height="23" rx="3" data-t="住房與水電|128 億美元" /><text class="vlb" x="580.58" y="125.5" >128 億美元</text><line class="grid" x1="0" y1="98" x2="936" y2="98"/><text class="lbs" x="0" y="168" >休閒用品與車輛</text><rect class="q-main" x="493.2" y="152.5" width="52.66" height="23" rx="3" data-t="休閒用品與車輛|86 億美元" /><text class="vlb" x="554.86" y="169.5" >86 億美元</text><line class="grid" x1="0" y1="142" x2="936" y2="142"/><text class="lbs" x="0" y="212" >食品飲料</text><rect class="q-main" x="493.2" y="196.5" width="52.05" height="23" rx="3" data-t="食品飲料|85 億美元" /><text class="vlb" x="554.25" y="213.5" >85 億美元</text><line class="grid" x1="0" y1="186" x2="936" y2="186"/><text class="lbs" x="0" y="251" >其他 10 類合計</text><text class="axs" x="0" y="268" >每一類都增加</text><rect class="q-dimf" x="493.2" y="243.5" width="340.47" height="23" rx="3" data-t="其他 10 類合計|556 億美元|每一類都增加" /><text class="vlb" x="842.67" y="260.5" >556 億美元</text><line class="grid" x1="0" y1="230" x2="936" y2="230"/><text class="lbs lbh" x="0" y="301" >汽油與能源商品</text><text class="axs" x="0" y="318" >唯一減少的一類</text><rect class="q-hotf" x="299.08" y="293.5" width="194.11" height="23" rx="3" data-t="汽油與能源商品|−317 億美元|唯一減少的一類" /><text class="vlb q-hot" x="290.08" y="310.5" text-anchor="end" >−317 億美元</text><line class="grid" x1="0" y1="280" x2="936" y2="280"/><line class="axis" x1="493.2" y1="4" x2="493.2" y2="330"/></svg></div><div class="plot plot-n"><svg class="" viewBox="0 0 350 421" role="img" aria-label="餐飲住宿多花最多，16 類裡只有汽油和能源商品花得比較少" xmlns="http://www.w3.org/2000/svg"><text class="lbs" x="0" y="19" >餐飲住宿</text><text class="vlb" x="350" y="19" text-anchor="end" >201 億美元</text><rect class="q-track" x="0" y="26" width="350" height="13" rx="3" /><rect class="q-main" x="126.36" y="26" width="80.12" height="13" rx="3" data-t="餐飲住宿|201 億美元" /><line class="axis" x1="126.36" y1="23" x2="126.36" y2="42"/><text class="lbs" x="0" y="71" >其他非耐久財</text><text class="vlb" x="350" y="71" text-anchor="end" >152 億美元</text><rect class="q-track" x="0" y="78" width="350" height="13" rx="3" /><rect class="q-main" x="126.36" y="78" width="60.59" height="13" rx="3" data-t="其他非耐久財|152 億美元|食品、服飾、能源以外的消耗品" /><line class="axis" x1="126.36" y1="75" x2="126.36" y2="94"/><text class="axs" x="0" y="106" >食品、服飾、能源以外的消耗品</text><text class="lbs" x="0" y="140" >住房與水電</text><text class="vlb" x="350" y="140" text-anchor="end" >128 億美元</text><rect class="q-track" x="0" y="147" width="350" height="13" rx="3" /><rect class="q-main" x="126.36" y="147" width="51.02" height="13" rx="3" data-t="住房與水電|128 億美元" /><line class="axis" x1="126.36" y1="144" x2="126.36" y2="163"/><text class="lbs" x="0" y="192" >休閒用品與車輛</text><text class="vlb" x="350" y="192" text-anchor="end" >86 億美元</text><rect class="q-track" x="0" y="199" width="350" height="13" rx="3" /><rect class="q-main" x="126.36" y="199" width="34.28" height="13" rx="3" data-t="休閒用品與車輛|86 億美元" /><line class="axis" x1="126.36" y1="196" x2="126.36" y2="215"/><text class="lbs" x="0" y="244" >食品飲料</text><text class="vlb" x="350" y="244" text-anchor="end" >85 億美元</text><rect class="q-track" x="0" y="251" width="350" height="13" rx="3" /><rect class="q-main" x="126.36" y="251" width="33.88" height="13" rx="3" data-t="食品飲料|85 億美元" /><line class="axis" x1="126.36" y1="248" x2="126.36" y2="267"/><text class="lbs" x="0" y="296" >其他 10 類合計</text><text class="vlb" x="350" y="296" text-anchor="end" >556 億美元</text><rect class="q-track" x="0" y="303" width="350" height="13" rx="3" /><rect class="q-dimf" x="126.36" y="303" width="221.64" height="13" rx="3" data-t="其他 10 類合計|556 億美元|每一類都增加" /><line class="axis" x1="126.36" y1="300" x2="126.36" y2="319"/><text class="axs" x="0" y="331" >每一類都增加</text><text class="lbs lbh" x="0" y="365" >汽油與能源商品</text><text class="vlb q-hot" x="350" y="365" text-anchor="end" >−317 億美元</text><rect class="q-track" x="0" y="372" width="350" height="13" rx="3" /><rect class="q-hotf" x="0" y="372" width="126.36" height="13" rx="3" data-t="汽油與能源商品|−317 億美元|唯一減少的一類" /><line class="axis" x1="126.36" y1="369" x2="126.36" y2="388"/><text class="axs" x="0" y="400" >唯一減少的一類</text></svg></div><div class="ff"><div class="fnote"><p>金額同樣是年率，數字讀自新聞稿 PDF 第 2 頁的分類圖；「其他 10 類」<span class="nb">是加總。<span class="rj">研究者推算</span><sup><a href="#fn2">2</a></sup></span></p></div><details class="dt"><summary>看數字</summary><div class="dt-w"><table><thead><tr><th>項目</th><th>數值</th><th>說明</th></tr></thead><tbody><tr><td>餐飲住宿</td><td>201 億美元</td><td></td></tr><tr><td>其他非耐久財</td><td>152 億美元</td><td>食品、服飾、能源以外的消耗品</td></tr><tr><td>住房與水電</td><td>128 億美元</td><td></td></tr><tr><td>休閒用品與車輛</td><td>86 億美元</td><td></td></tr><tr><td>食品飲料</td><td>85 億美元</td><td></td></tr><tr><td>其他 10 類合計</td><td>556 億美元</td><td>每一類都增加</td></tr><tr><td>汽油與能源商品</td><td>−317 億美元</td><td>唯一減少的一類</td></tr></tbody></table></div></details></div></figure><p>汽油與其他能源商品的支出減少 <span class="nb">317 億美元。<sup><a href="#fn2">2</a></sup></span>同一個月，另一份物價統計 CPI 裡的汽油價格下跌 <span class="nb">8.6%。<sup><a href="#fn9">9</a></sup></span>金額減少可能來自降價，也可能來自用量，新聞稿沒<span class="nb">有拆開。</span></p><p>同一天公布的還有第 3 季國內生產毛額（GDP）第三次估計：扣掉物價後，換算成年率成長 4.3%，和前一次估計相同；其中消費下修，被投資和出口的上修抵銷。那是 7⁠～⁠9 月整季的數字，和這裡的 11 月月增是<span class="nb">兩種算法。<sup><a href="#fn10">10</a></sup></span></p><details class="gloss-pop w"><summary><span>名詞速查<small>11 個</small></span></summary><dl><div><dt>PCE（個人消費支出）</dt><dd>美國民眾買商品和服務花的錢，由 BEA 統計。用它算出的物價指數叫 PCE 物價指數，是聯準會通膨目標用<span class="nb">的指標。</span></dd></div><div><dt>核心</dt><dd>扣掉食品和能源，因為這兩類價格<span class="nb">起伏大。</span></dd></div><div><dt>截尾平均 PCE</dt><dd>達拉斯聯邦準備銀行編的指標：每個月把漲跌最極端的品項拿掉，再算平均，用來看物價的基<span class="nb">本走勢。</span></dd></div><div><dt>月增、年增</dt><dd>月增是和上個月比，年增是和一年前同一<span class="nb">個月比。</span></dd></div><div><dt>當期美元、實質</dt><dd>當期美元是帳面金額，含物價變化；實質是扣掉物價，看買的東西有沒<span class="nb">有變多。</span></dd></div><div><dt>可支配所得</dt><dd>個人所得扣掉個人所得稅，剩下能花或能<span class="nb">存的錢。</span></dd></div><div><dt>個人支出、消費支出</dt><dd>個人支出的範圍比較大，等於消費支出加上利息支付和移<span class="nb">轉支付。</span></dd></div><div><dt>儲蓄率</dt><dd>個人儲蓄占可支配所得<span class="nb">的比例。</span></dd></div><div><dt>年率</dt><dd>把一個月或一季的數字換算成一整年的規模。例如消費增加 892 億美元是年率，除以 12，單月大約多花 <span class="nb">74 億美元。<span class="rj">研究者推算</span></span></dd></div><div><dt>SEP（經濟預測摘要）</dt><dd>聯準會官員每季各自交出的預測，再整理成中位數，不是委員會<span class="nb">的決定。</span></dd></div><div><dt>第 4 季對第 4 季</dt><dd>拿今年第 4 季和去年第 4 季比。SEP 的通膨預測用這種算法，和單一月份的年<span class="nb">增不同。</span></dd></div></dl></details></div></section><section id="s2" class="tA"><div class="g"><h2 class="sec"><span class="k"><i>2</i>容易誤會的地方</span><span class="c"><span class="ph">儲蓄率 4.2% 不是<wbr>上升：</span><span class="ph">10 月的<wbr>舊<wbr>數字<wbr>已經<wbr>被改高</span></span></h2><p class="take">這份報告同時更新了 7⁠～⁠10 月的估計。拿 11 月的新數字去比 10 月的舊數字，很容易<span class="nb">看反方向。<sup><a href="#fn1">1</a></sup></span></p><div class="vs w">
+<div class="vr">
+<div class="h">…<wbr/>美<wbr/>核心PCE<wbr/>今晚<wbr/>出爐<wbr/>　<wbr/>小數點後<wbr/>第二位<wbr/>將決定<wbr/>Fed<wbr/>升息<wbr/>是否<wbr/>接近<wbr/>尾聲<small>鉅亨網標題，12/23 公布前的預告；本<span class="nb">文只看標題<sup><a href="#fn19">19</a></sup></span></small></div>
+<div class="o"><small>官方文件沒有設這<span class="nb">種門檻</span></small>BEA 新聞稿的增減率只列到小<span class="nb">數第一位。<sup><a href="#fn1">1</a></sup></span>聯準會 12/9 的聲明也沒有寫小數<span class="nb">位的標準。<sup><a href="#fn5">5</a></sup></span>主席 Warsh 在記者會提過 <q>to the right of the decimal point</q>（小數點右邊），意思是有些指標的小數位看起來變差，但 Warsh 不認為通<span class="nb">膨在惡化。<sup><a href="#fn7">7</a></sup></span>至於升息，官員預測的中位數是 2027 年底利率 4.6%，比 2026 年底的 4.1% 高 <span class="nb">0.5 個百分點。<sup><a href="#fn6">6</a><a href="#fn16">16</a></sup></span></div>
+</div>
+<div class="vr">
+<div class="h">「美國<wbr/>人 11 月<wbr/>多花了 0.4%」<small>容易誤會的地方，不是媒<span class="nb">體標題</span></small></div>
+<div class="o"><small>扣掉物價是 0.3%</small>0.4% 是帳面金額，裡面有一部分只是東西變貴。扣掉物價，實際多買的是 <span class="nb">0.3%。<sup><a href="#fn1">1</a></sup></span></div>
+</div>
+<div class="vr">
+<div class="h">「儲蓄率<wbr/>從 4.1% 升到 4.2%」<small>容易誤會的地方，不是媒<span class="nb">體標題</span></small></div>
+<div class="o"><small>儲蓄率其<span class="nb">實略降</span></small>11 月 25 日初次公布時，10 月儲蓄率是 <span class="nb">4.1%。<sup><a href="#fn3">3</a></sup></span>這次 BEA 把 10 月的數字修正為 4.3%。用同一份表來比，11 月的 4.2% 比前一個月低了 <span class="nb">0.1 個百分點。<sup><a href="#fn24">24</a></sup></span></div>
+</div>
+<div class="vr">
+<div class="h">「物價<wbr/>年<wbr/>增<wbr/>和上個月<wbr/>一樣，<wbr/>核心<wbr/>加快」<small>容易誤會的地方，不是媒<span class="nb">體標題</span></small></div>
+<div class="o"><small>比較基<span class="nb">準換了</span></small>10 月首次公布的整體物價年增率是 <span class="nb">3.8%。<sup><a href="#fn3">3</a></sup></span>BEA 在 12 月 23 日的歷史比較表把它修正為 3.9%。到了 11 月，整體物價年增率降到 3.8%，扣掉食品和能源的核心物價年增率卻從 3.3% 升到 <span class="nb">3.4%。<sup><a href="#fn1">1</a><a href="#fn24">24</a></sup></span></div>
+</div>
+</div><figure class="fig w"><figcaption><h3 class="ft"><span class="ph">10 月<wbr>被改了<wbr>什麼：</span><span class="ph">所得<wbr>改高，</span><span class="ph">消費<wbr>改低</span></h3><p class="fs">四個項目都是 10 月的月增率，單位是 %。先看 11/25 首次公布的數字，再看 12/23 修正後<span class="nb">的數字。</span></p></figcaption><ul class="lg q-lg"><li><svg viewBox="0 0 18 18" aria-hidden="true"><circle class="q-pt0" cx="9" cy="9" r="6.4" /></svg>11/25 公布</li><li><svg viewBox="0 0 18 18" aria-hidden="true"><circle class="q-calm" cx="9" cy="9" r="6.4" /></svg>12/23 修正</li></ul><div class="plot plot-w"><svg class="" viewBox="0 0 936 244" role="img" aria-label="10 月被改了什麼：所得改高，消費改低" xmlns="http://www.w3.org/2000/svg"><line class="grid" x1="145.44" y1="22" x2="145.44" y2="244"/><text class="axs" x="145.44" y="16" text-anchor="middle" >−0.2</text><line class="grid" x1="291.09" y1="22" x2="291.09" y2="244"/><text class="axs" x="291.09" y="16" text-anchor="middle" >0</text><line class="grid" x1="436.74" y1="22" x2="436.74" y2="244"/><text class="axs" x="436.74" y="16" text-anchor="middle" >0.2</text><line class="grid" x1="582.39" y1="22" x2="582.39" y2="244"/><text class="axs" x="582.39" y="16" text-anchor="middle" >0.4</text><line class="grid" x1="728.03" y1="22" x2="728.03" y2="244"/><text class="axs" x="728.03" y="16" text-anchor="middle" >0.6</text><line class="grid" x1="873.68" y1="22" x2="873.68" y2="244"/><text class="axs" x="873.68" y="16" text-anchor="middle" >0.8</text><text class="lbs" x="0" y="60" >個人所得</text><line class="grid" x1="0" y1="82" x2="936" y2="82"/><path class="q-arr" d="M807.86,56H865.68" /><path class="q-arr" d="M858.68,50.5L866.18,56L858.68,61.5" /><circle class="q-pt0" cx="800.86" cy="56" r="6.4" data-t="個人所得|11/25 公布：0.7%|12/23 修正：0.8%" /><circle class="q-main" cx="873.68" cy="56" r="7.4" data-t="個人所得|11/25 公布：0.7%|12/23 修正：0.8%" /><text class="vl q-ink2 q-hp" x="787.86" y="61.5" text-anchor="end" >0.7%</text><text class="vlb q-hp" x="886.68" y="61.5" >0.8%</text><text class="lbs" x="0" y="105" >帳面消費</text><text class="axs" x="0" y="122" >含物價變化</text><line class="grid" x1="0" y1="136" x2="936" y2="136"/><path class="q-arr" d="M502.56,109H444.74" /><path class="q-arr" d="M451.74,103.5L444.24,109L451.74,114.5" /><circle class="q-pt0" cx="509.56" cy="109" r="6.4" data-t="帳面消費|11/25 公布：0.3%|12/23 修正：0.2%" /><circle class="q-main" cx="436.74" cy="109" r="7.4" data-t="帳面消費|11/25 公布：0.3%|12/23 修正：0.2%" /><text class="vl q-ink2 q-hp" x="522.56" y="114.5" >0.3%</text><text class="vlb q-hp" x="423.74" y="114.5" text-anchor="end" >0.2%</text><text class="lbs lbh" x="0" y="159" >實質消費</text><text class="axs" x="0" y="176" >扣掉物價</text><line class="grid" x1="0" y1="190" x2="936" y2="190"/><path class="q-arr q-arrh" d="M284.09,163H226.27" /><path class="q-arr q-arrh" d="M233.27,157.5L225.77,163L233.27,168.5" /><circle class="q-pt0" cx="291.09" cy="163" r="6.4" data-t="實質消費|11/25 公布：0%|12/23 修正：−0.1%" /><circle class="q-hotf" cx="218.27" cy="163" r="7.4" data-t="實質消費|11/25 公布：0%|12/23 修正：−0.1%" /><text class="vl q-ink2 q-hp" x="304.09" y="168.5" >0%</text><text class="vlb q-hp q-hot" x="205.27" y="168.5" text-anchor="end" >−0.1%</text><text class="lbs" x="0" y="213" >核心物價</text><text class="axs" x="0" y="230" >沒有改</text><line class="grid" x1="0" y1="244" x2="936" y2="244"/><circle class="q-pt0" cx="509.56" cy="217" r="6.4" data-t="核心物價|11/25 公布：0.3%|12/23 修正：0.3%" /><circle class="q-main" cx="509.56" cy="217" r="7.4" data-t="核心物價|11/25 公布：0.3%|12/23 修正：0.3%" /><text class="vlb q-hp" x="522.56" y="222.5" >0.3%，沒變</text></svg></div><div class="plot plot-n"><svg class="" viewBox="0 0 350 278" role="img" aria-label="10 月被改了什麼：所得改高，消費改低" xmlns="http://www.w3.org/2000/svg"><line class="grid" x1="62.32" y1="22" x2="62.32" y2="278"/><text class="axs" x="62.32" y="16" text-anchor="middle" >−0.25</text><line class="grid" x1="107.39" y1="22" x2="107.39" y2="278"/><text class="axs" x="107.39" y="16" text-anchor="middle" >0</text><line class="grid" x1="152.46" y1="22" x2="152.46" y2="278"/><text class="axs" x="152.46" y="16" text-anchor="middle" >0.25</text><line class="grid" x1="197.54" y1="22" x2="197.54" y2="278"/><text class="axs" x="197.54" y="16" text-anchor="middle" >0.5</text><line class="grid" x1="242.61" y1="22" x2="242.61" y2="278"/><text class="axs" x="242.61" y="16" text-anchor="middle" >0.75</text><line class="grid" x1="287.68" y1="22" x2="287.68" y2="278"/><text class="axs" x="287.68" y="16" text-anchor="middle" >1</text><text class="lbs q-hp" x="0" y="48" >個人所得</text><path class="q-arr" d="M240.59,70H243.62" /><path class="q-arr" d="M236.62,64.5L244.12,70L236.62,75.5" /><circle class="q-pt0" cx="233.59" cy="70" r="6.4" data-t="個人所得|11/25 公布：0.7%|12/23 修正：0.8%" /><circle class="q-main" cx="251.62" cy="70" r="7.4" data-t="個人所得|11/25 公布：0.7%|12/23 修正：0.8%" /><text class="vl q-ink2 q-hp" x="220.59" y="75.5" text-anchor="end" >0.7%</text><text class="vlb q-hp" x="264.62" y="75.5" >0.8%</text><line class="grid" x1="0" y1="92" x2="350" y2="92"/><text class="lbs q-hp" x="0" y="110" >帳面消費</text><text class="axs q-hp" x="70.6" y="110" >含物價變化</text><path class="q-arr" d="M154.48,132H151.45" /><path class="q-arr" d="M158.45,126.5L150.95,132L158.45,137.5" /><circle class="q-pt0" cx="161.48" cy="132" r="6.4" data-t="帳面消費|11/25 公布：0.3%|12/23 修正：0.2%" /><circle class="q-main" cx="143.45" cy="132" r="7.4" data-t="帳面消費|11/25 公布：0.3%|12/23 修正：0.2%" /><text class="vl q-ink2 q-hp" x="174.48" y="137.5" >0.3%</text><text class="vlb q-hp" x="130.45" y="137.5" text-anchor="end" >0.2%</text><line class="grid" x1="0" y1="154" x2="350" y2="154"/><text class="lbs lbh q-hp" x="0" y="172" >實質消費</text><text class="axs q-hp" x="70.6" y="172" >扣掉物價</text><path class="q-arr q-arrh" d="M100.39,194H97.36" /><path class="q-arr q-arrh" d="M104.36,188.5L96.86,194L104.36,199.5" /><circle class="q-pt0" cx="107.39" cy="194" r="6.4" data-t="實質消費|11/25 公布：0%|12/23 修正：−0.1%" /><circle class="q-hotf" cx="89.36" cy="194" r="7.4" data-t="實質消費|11/25 公布：0%|12/23 修正：−0.1%" /><text class="vl q-ink2 q-hp" x="120.39" y="199.5" >0%</text><text class="vlb q-hp q-hot" x="76.36" y="199.5" text-anchor="end" >−0.1%</text><line class="grid" x1="0" y1="216" x2="350" y2="216"/><text class="lbs q-hp" x="0" y="234" >核心物價</text><text class="axs q-hp" x="70.6" y="234" >沒有改</text><circle class="q-pt0" cx="161.48" cy="256" r="6.4" data-t="核心物價|11/25 公布：0.3%|12/23 修正：0.3%" /><circle class="q-main" cx="161.48" cy="256" r="7.4" data-t="核心物價|11/25 公布：0.3%|12/23 修正：0.3%" /><text class="vlb q-hp" x="174.48" y="261.5" >0.3%，沒變</text></svg></div><div class="ff"><div class="fnote"><p>可支配所得月增 0.8%、整體物價月增 0.3%，兩次公布都一樣，沒<span class="nb">有畫出來。<sup><a href="#fn1">1</a><a href="#fn3">3</a></sup></span></p></div><details class="dt"><summary>看數字</summary><div class="dt-w"><table><thead><tr><th>項目</th><th>11/25 公布（%）</th><th>12/23 修正（%）</th></tr></thead><tbody><tr><td>個人所得</td><td>0.7</td><td>0.8</td></tr><tr><td>帳面消費</td><td>0.3</td><td>0.2</td></tr><tr><td>實質消費</td><td>0</td><td>−0.1</td></tr><tr><td>核心物價</td><td>0.3</td><td>0.3</td></tr></tbody></table></div></details></div></figure><p>實質消費 10 月首次公布時就已經小減 58 億美元，因為不到 0.1%，表上寫成 0.0%；這次改成 -<span class="nb">0.1%。<sup><a href="#fn1">1</a><a href="#fn3">3</a></sup></span>所以 11 月的 0.3%，是從一個比較低的起<span class="nb">點回升。</span></p><h3 class="subh"><span class="ph">兩種<wbr>物價指數：</span><span class="ph">整體<wbr>很接近，</span><span class="ph">核心差了 0.5 個百分點</span></h3><p class="note">CPI 是美國勞工統計局編的消費者物價指數，11 月的數字在 12/10 公布。下表把兩種指數的 11 月數字放<span class="nb">在一起。</span></p><div class="tbl-wrap w">
+<table class="ptbl fit">
+<thead><tr><th>指標</th><th>月增</th><th>年增</th></tr></thead>
+<tbody>
+<tr><td>PCE 物價</td><td class="num">0.1%</td><td class="num">3.8%</td></tr>
+<tr><td>CPI</td><td class="num">-0.1%</td><td class="num">3.7%</td></tr>
+<tr><td>核心 PCE</td><td class="num">0.2%</td><td class="num hi">3.4%</td></tr>
+<tr><td>核心 CPI</td><td class="num">0.2%</td><td class="num">2.9%</td></tr>
+</tbody>
+</table>
+</div><p class="note">核心年增 3.4% 和 2.9% 相差 0.5 個<span class="nb">百分點。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a><a href="#fn9">9</a></sup></span></p></div></section><section id="s3" class=""><div class="g"><h2 class="sec"><span class="k"><i>3</i>走勢與時間線</span><span class="c"><span class="ph">單月<wbr>漲<wbr>得慢，</span><span class="ph">但<wbr>核心<wbr>物價<wbr>年<wbr>增 3.4%，</span><span class="ph">三<wbr>年來<wbr>沒有<wbr>更高</span></span></h2><p class="take">月增只看一個月，11 月降到 0.1%。年增看的是 12 個月累積下來的變化，只有一個月變慢，很難把它拉低。核心年增從 6、7 月的 3.0% 走到 11 月的 <span class="nb">3.4%。<sup><a href="#fn1">1</a><a href="#fn4">4</a></sup></span>上一次到 3.4% 是 2023 年 11 月；比這更高的，要回到 2023 年 10 月的 <span class="nb">3.6%。<sup><a href="#fn24">24</a></sup></span></p><figure class="fig w first"><figcaption><h3 class="ft"><span class="ph">核心<wbr>物價<wbr>年<wbr>增<wbr>從 3.0% 回到 3.4%，</span><span class="ph">離 2% 更遠</span></h3><p class="fs">每個點是那個月的核心物價（扣掉食品和能源）比一年前高多少，單位是 %，從 2026 年 6 月到 11 月。</p></figcaption><div class="plot plot-w"><svg class="" viewBox="0 0 936 400" role="img" aria-label="核心物價年增從 3.0% 回到 3.4%，離 2% 更遠" xmlns="http://www.w3.org/2000/svg"><text class="ax" x="0" y="13" >%</text><line class="axis" x1="21.76" y1="364" x2="883.48" y2="364"/><text class="ax" x="13.76" y="368.5" text-anchor="end" >0</text><line class="grid" x1="21.76" y1="280.5" x2="883.48" y2="280.5"/><text class="ax" x="13.76" y="285" text-anchor="end" >1</text><line class="grid" x1="21.76" y1="197" x2="883.48" y2="197"/><text class="ax" x="13.76" y="201.5" text-anchor="end" >2</text><line class="grid" x1="21.76" y1="113.5" x2="883.48" y2="113.5"/><text class="ax" x="13.76" y="118" text-anchor="end" >3</text><line class="grid" x1="21.76" y1="30" x2="883.48" y2="30"/><text class="ax" x="13.76" y="34.5" text-anchor="end" >4</text><text class="ax" x="25.76" y="388" text-anchor="middle" >6月</text><text class="ax" x="196.1" y="388" text-anchor="middle" >7月</text><text class="ax" x="366.45" y="388" text-anchor="middle" >8月</text><text class="ax" x="536.79" y="388" text-anchor="middle" >9月</text><text class="ax" x="707.13" y="388" text-anchor="middle" >10月</text><text class="ax" x="877.48" y="388" text-anchor="middle" >11月</text><path class="q-lnh" d="M25.76,113.5L196.1,113.5L366.45,105.15L536.79,96.8L707.13,88.45L877.48,80.1" /><circle class="q-pth" cx="877.48" cy="80.1" r="4.6" /><circle class="q-ptk" cx="25.76" cy="113.5" r="4" /><text class="vl q-hp" x="46.66" y="135.5" text-anchor="middle" >6月　3</text><circle class="q-ptk" cx="536.79" cy="96.8" r="4" /><text class="vl q-hp" x="536.79" y="84.8" text-anchor="middle" >9月　3.2</text><text class="num20 q-hot" x="890.48" y="87.1" >3.4</text><rect class="hit" x="-59.42" y="30" width="170.34" height="334" data-t="6月|3 %" /><rect class="hit" x="110.93" y="30" width="170.34" height="334" data-t="7月|3 %" /><rect class="hit" x="281.27" y="30" width="170.34" height="334" data-t="8月|3.1 %" /><rect class="hit" x="451.62" y="30" width="170.34" height="334" data-t="9月|3.2 %" /><rect class="hit" x="621.96" y="30" width="170.34" height="334" data-t="10月|3.3 %" /><rect class="hit" x="792.31" y="30" width="170.34" height="334" data-t="11月|3.4 %" /></svg></div><div class="plot plot-n"><svg class="" viewBox="0 0 350 300" role="img" aria-label="核心物價年增從 3.0% 回到 3.4%，離 2% 更遠" xmlns="http://www.w3.org/2000/svg"><text class="axs" x="0" y="13" >%</text><line class="axis" x1="20.71" y1="270" x2="313.98" y2="270"/><text class="axs" x="12.71" y="274.5" text-anchor="end" >0</text><line class="grid" x1="20.71" y1="210" x2="313.98" y2="210"/><text class="axs" x="12.71" y="214.5" text-anchor="end" >1</text><line class="grid" x1="20.71" y1="150" x2="313.98" y2="150"/><text class="axs" x="12.71" y="154.5" text-anchor="end" >2</text><line class="grid" x1="20.71" y1="90" x2="313.98" y2="90"/><text class="axs" x="12.71" y="94.5" text-anchor="end" >3</text><line class="grid" x1="20.71" y1="30" x2="313.98" y2="30"/><text class="axs" x="12.71" y="34.5" text-anchor="end" >4</text><text class="axs" x="24.71" y="290" text-anchor="middle" >6月</text><text class="axs" x="81.37" y="290" text-anchor="middle" >7月</text><text class="axs" x="138.02" y="290" text-anchor="middle" >8月</text><text class="axs" x="194.67" y="290" text-anchor="middle" >9月</text><text class="axs" x="251.33" y="290" text-anchor="middle" >10月</text><text class="axs" x="307.98" y="290" text-anchor="middle" >11月</text><path class="q-lnh" d="M24.71,90L81.37,90L138.02,84L194.67,78L251.33,72L307.98,66" /><circle class="q-pth" cx="307.98" cy="66" r="4" /><circle class="q-ptk" cx="24.71" cy="90" r="4" /><text class="vl q-hp" x="27.28" y="112" text-anchor="middle" >3</text><circle class="q-ptk" cx="194.67" cy="78" r="4" /><text class="vl q-hp" x="194.67" y="66" text-anchor="middle" >3.2</text><text class="vlb q-hot" x="316.98" y="71.5" >3.4</text><rect class="hit" x="-3.62" y="30" width="56.65" height="240" data-t="6月|3 %" /><rect class="hit" x="53.04" y="30" width="56.65" height="240" data-t="7月|3 %" /><rect class="hit" x="109.69" y="30" width="56.65" height="240" data-t="8月|3.1 %" /><rect class="hit" x="166.35" y="30" width="56.65" height="240" data-t="9月|3.2 %" /><rect class="hit" x="223" y="30" width="56.65" height="240" data-t="10月|3.3 %" /><rect class="hit" x="279.66" y="30" width="56.65" height="240" data-t="11月|3.4 %" /></svg></div><div class="ff"><div class="fnote"><p>縱軸從 0 開始，刻度 2 的位置就是聯準會的 <span class="nb">2% 目標。<sup><a href="#fn5">5</a></sup></span>六個月都是 BEA 12/23 版的數字，取自達拉斯聯邦準備銀行同日更新的整理表（<span class="nb">12/26 查閱）。<sup><a href="#fn4">4</a></sup></span>8 月首次公布是 3.0%，現在是 3.1%；9 月首次公布是 3.1%，現在是 <span class="nb">3.2%。<sup><a href="#fn4">4</a><a href="#fn20">20</a><a href="#fn21">21</a></sup></span></p></div><details class="dt"><summary>看數字</summary><div class="dt-w"><table><thead><tr><th>時間</th><th>核心PCE物價（%）</th></tr></thead><tbody><tr><td>6⁠月</td><td>3</td></tr><tr><td>7⁠月</td><td>3</td></tr><tr><td>8⁠月</td><td>3.1</td></tr><tr><td>9⁠月</td><td>3.2</td></tr><tr><td>10⁠月</td><td>3.3</td></tr><tr><td>11⁠月</td><td>3.4</td></tr></tbody></table></div></details></div></figure><p>整體物價年增率從 5 月的 3.8% 降到 7 月的 3.4%，10 月又升到 3.9%，11 月回落到 <span class="nb">3.8%。<sup><a href="#fn1">1</a><a href="#fn4">4</a><a href="#fn24">24</a></sup></span></p><p>月增的部分，整體物價 9 月漲 0.5%、10 月漲 0.3%、11 月漲 0.1%；核心 8⁠～⁠10 月每個月都漲 0.3%，11 月是 0.2%。8、9 月分別用 10/29、11/25 新聞稿列<span class="nb">出的數字。<sup><a href="#fn1">1</a><a href="#fn3">3</a><a href="#fn20">20</a></sup></span></p><p>換一種算法，高低會不同。達拉斯聯邦準備銀行另外編「截尾平均」PCE，把漲跌最極端的品項拿掉。這家銀行 12/23 更新的結果是：11 月年增 2.4%，和 10 月一樣，比核心的 3.4% 低，但仍高於 2%。只看單月、換算成年率，則從 10 月的 2.8% 降到 11 月的 <span class="nb">2.4%。<sup><a href="#fn4">4</a></sup></span></p><figure class="fig w"><figcaption><h3 class="ft"><span class="ph">和 10 月比，</span><span class="ph">消費<wbr>由減<wbr>轉增，</span><span class="ph">物價<wbr>漲幅<wbr>縮小</span></h3><p class="fs">四個項目都是和前一個月相比的增減，單位是 %，低於 0 代表減少。先看 10 月，再看 11 月。消費和所得都已經扣<span class="nb">掉物價。</span></p></figcaption><ul class="lg q-lg"><li><svg viewBox="0 0 18 18" aria-hidden="true"><circle class="q-pt0" cx="9" cy="9" r="6.4" /></svg>10 月</li><li><svg viewBox="0 0 18 18" aria-hidden="true"><circle class="q-calm" cx="9" cy="9" r="6.4" /></svg>11 月</li></ul><div class="plot plot-w"><svg class="" viewBox="0 0 936 244" role="img" aria-label="和 10 月比，消費由減轉增，物價漲幅縮小" xmlns="http://www.w3.org/2000/svg"><line class="grid" x1="188.37" y1="22" x2="188.37" y2="244"/><text class="axs" x="188.37" y="16" text-anchor="middle" >−0.1</text><line class="grid" x1="302.59" y1="22" x2="302.59" y2="244"/><text class="axs" x="302.59" y="16" text-anchor="middle" >0</text><line class="grid" x1="416.81" y1="22" x2="416.81" y2="244"/><text class="axs" x="416.81" y="16" text-anchor="middle" >0.1</text><line class="grid" x1="531.03" y1="22" x2="531.03" y2="244"/><text class="axs" x="531.03" y="16" text-anchor="middle" >0.2</text><line class="grid" x1="645.24" y1="22" x2="645.24" y2="244"/><text class="axs" x="645.24" y="16" text-anchor="middle" >0.3</text><line class="grid" x1="759.46" y1="22" x2="759.46" y2="244"/><text class="axs" x="759.46" y="16" text-anchor="middle" >0.4</text><line class="grid" x1="873.68" y1="22" x2="873.68" y2="244"/><text class="axs" x="873.68" y="16" text-anchor="middle" >0.5</text><text class="lbs lbh" x="0" y="53" >實質消費</text><text class="axs" x="0" y="70" >扣掉物價</text><line class="grid" x1="0" y1="84" x2="936" y2="84"/><path class="q-arr q-arrh" d="M195.37,57H637.24" /><path class="q-arr q-arrh" d="M630.24,51.5L637.74,57L630.24,62.5" /><circle class="q-pt0" cx="188.37" cy="57" r="6.4" data-t="實質消費|10 月：−0.1%|11 月：0.3%" /><circle class="q-hotf" cx="645.24" cy="57" r="7.4" data-t="實質消費|10 月：−0.1%|11 月：0.3%" /><text class="vl q-ink2 q-hp" x="175.37" y="62.5" text-anchor="end" >−0.1%</text><text class="vlb q-hp q-hot" x="658.24" y="62.5" >0.3%</text><text class="lbs" x="0" y="107" >實質可支配所得</text><text class="axs" x="0" y="124" >扣掉物價</text><line class="grid" x1="0" y1="138" x2="936" y2="138"/><path class="q-arr" d="M866.68,111H653.24" /><path class="q-arr" d="M660.24,105.5L652.74,111L660.24,116.5" /><circle class="q-pt0" cx="873.68" cy="111" r="6.4" data-t="實質可支配所得|10 月：0.5%|11 月：0.3%" /><circle class="q-main" cx="645.24" cy="111" r="7.4" data-t="實質可支配所得|10 月：0.5%|11 月：0.3%" /><text class="vl q-ink2 q-hp" x="886.68" y="116.5" >0.5%</text><text class="vlb q-hp" x="632.24" y="116.5" text-anchor="end" >0.3%</text><text class="lbs" x="0" y="168" >整體物價</text><line class="grid" x1="0" y1="190" x2="936" y2="190"/><path class="q-arr" d="M638.24,164H424.81" /><path class="q-arr" d="M431.81,158.5L424.31,164L431.81,169.5" /><circle class="q-pt0" cx="645.24" cy="164" r="6.4" data-t="整體物價|10 月：0.3%|11 月：0.1%" /><circle class="q-main" cx="416.81" cy="164" r="7.4" data-t="整體物價|10 月：0.3%|11 月：0.1%" /><text class="vl q-ink2 q-hp" x="658.24" y="169.5" >0.3%</text><text class="vlb q-hp" x="403.81" y="169.5" text-anchor="end" >0.1%</text><text class="lbs" x="0" y="213" >核心物價</text><text class="axs" x="0" y="230" >扣掉食品和能源</text><line class="grid" x1="0" y1="244" x2="936" y2="244"/><path class="q-arr" d="M638.24,217H539.03" /><path class="q-arr" d="M546.03,211.5L538.53,217L546.03,222.5" /><circle class="q-pt0" cx="645.24" cy="217" r="6.4" data-t="核心物價|10 月：0.3%|11 月：0.2%" /><circle class="q-main" cx="531.03" cy="217" r="7.4" data-t="核心物價|10 月：0.3%|11 月：0.2%" /><text class="vl q-ink2 q-hp" x="658.24" y="222.5" >0.3%</text><text class="vlb q-hp" x="518.03" y="222.5" text-anchor="end" >0.2%</text></svg></div><div class="plot plot-n"><svg class="" viewBox="0 0 350 278" role="img" aria-label="和 10 月比，消費由減轉增，物價漲幅縮小" xmlns="http://www.w3.org/2000/svg"><line class="grid" x1="62.32" y1="22" x2="62.32" y2="278"/><text class="axs" x="62.32" y="16" text-anchor="middle" >−0.2</text><line class="grid" x1="118.66" y1="22" x2="118.66" y2="278"/><text class="axs" x="118.66" y="16" text-anchor="middle" >0</text><line class="grid" x1="175" y1="22" x2="175" y2="278"/><text class="axs" x="175" y="16" text-anchor="middle" >0.2</text><line class="grid" x1="231.34" y1="22" x2="231.34" y2="278"/><text class="axs" x="231.34" y="16" text-anchor="middle" >0.4</text><line class="grid" x1="287.68" y1="22" x2="287.68" y2="278"/><text class="axs" x="287.68" y="16" text-anchor="middle" >0.6</text><text class="lbs lbh q-hp" x="0" y="48" >實質消費</text><text class="axs q-hp" x="70.6" y="48" >扣掉物價</text><path class="q-arr q-arrh" d="M97.49,70H195.17" /><path class="q-arr q-arrh" d="M188.17,64.5L195.67,70L188.17,75.5" /><circle class="q-pt0" cx="90.49" cy="70" r="6.4" data-t="實質消費|10 月：−0.1%|11 月：0.3%" /><circle class="q-hotf" cx="203.17" cy="70" r="7.4" data-t="實質消費|10 月：−0.1%|11 月：0.3%" /><text class="vl q-ink2 q-hp" x="77.49" y="75.5" text-anchor="end" >−0.1%</text><text class="vlb q-hp q-hot" x="216.17" y="75.5" >0.3%</text><line class="grid" x1="0" y1="92" x2="350" y2="92"/><text class="lbs q-hp" x="0" y="110" >實質可支配所得</text><text class="axs q-hp" x="116.05" y="110" >扣掉物價</text><path class="q-arr" d="M252.51,132H211.17" /><path class="q-arr" d="M218.17,126.5L210.67,132L218.17,137.5" /><circle class="q-pt0" cx="259.51" cy="132" r="6.4" data-t="實質可支配所得|10 月：0.5%|11 月：0.3%" /><circle class="q-main" cx="203.17" cy="132" r="7.4" data-t="實質可支配所得|10 月：0.5%|11 月：0.3%" /><text class="vl q-ink2 q-hp" x="272.51" y="137.5" >0.5%</text><text class="vlb q-hp" x="190.17" y="137.5" text-anchor="end" >0.3%</text><line class="grid" x1="0" y1="154" x2="350" y2="154"/><text class="lbs q-hp" x="0" y="172" >整體物價</text><path class="q-arr" d="M196.17,194H154.83" /><path class="q-arr" d="M161.83,188.5L154.33,194L161.83,199.5" /><circle class="q-pt0" cx="203.17" cy="194" r="6.4" data-t="整體物價|10 月：0.3%|11 月：0.1%" /><circle class="q-main" cx="146.83" cy="194" r="7.4" data-t="整體物價|10 月：0.3%|11 月：0.1%" /><text class="vl q-ink2 q-hp" x="216.17" y="199.5" >0.3%</text><text class="vlb q-hp" x="133.83" y="199.5" text-anchor="end" >0.1%</text><line class="grid" x1="0" y1="216" x2="350" y2="216"/><text class="lbs q-hp" x="0" y="234" >核心物價</text><text class="axs q-hp" x="70.6" y="234" >扣掉食品和能源</text><path class="q-arr" d="M196.17,256H183" /><path class="q-arr" d="M190,250.5L182.5,256L190,261.5" /><circle class="q-pt0" cx="203.17" cy="256" r="6.4" data-t="核心物價|10 月：0.3%|11 月：0.2%" /><circle class="q-main" cx="175" cy="256" r="7.4" data-t="核心物價|10 月：0.3%|11 月：0.2%" /><text class="vl q-ink2 q-hp" x="216.17" y="261.5" >0.3%</text><text class="vlb q-hp" x="162" y="261.5" text-anchor="end" >0.2%</text></svg></div><div class="ff"><div class="fnote"><p>兩個月的數字都出自 12/23 新聞稿的同一張表，10 月是修正<span class="nb">後的數字。<sup><a href="#fn1">1</a></sup></span></p></div><details class="dt"><summary>看數字</summary><div class="dt-w"><table><thead><tr><th>項目</th><th>10 月（%）</th><th>11 月（%）</th></tr></thead><tbody><tr><td>實質消費</td><td>−0.1</td><td>0.3</td></tr><tr><td>實質可支配所得</td><td>0.5</td><td>0.3</td></tr><tr><td>整體物價</td><td>0.3</td><td>0.1</td></tr><tr><td>核心物價</td><td>0.3</td><td>0.2</td></tr></tbody></table></div></details></div></figure><p>消費和所得常常不同步：8 月實質消費增加 <span class="nb">0.6%，<sup><a href="#fn24">24</a></sup></span>10 月底公布的 8 月實質可支配所得卻<span class="nb">沒有增加；<sup><a href="#fn20">20</a></sup></span>10 月所得增加 0.5%，消費反而減少 <span class="nb">0.1%。<sup><a href="#fn1">1</a></sup></span></p><h3 class="subh"><span class="ph">從 9 月<wbr>到 12 月：</span><span class="ph">聯準會<wbr>升息<wbr>兩次，</span><span class="ph">核心<wbr>物價<wbr>年<wbr>增<wbr>還在升高</span></h3><ol class="tl w">
+<li class="us"><div class="d">2026-⁠09-⁠30</div><div class="e">BEA 公布 8 月報告，併入年度大修正，數字往回改到 2021 年 <span class="nb">1 月。<sup><a href="#fn21">21</a></sup></span></div></li>
+<li class="us"><div class="d">2026-⁠10-⁠29</div><div class="e">9 月報告首次公布：核心物價年增 3.1%，儲蓄率 <span class="nb">3.8%。<sup><a href="#fn20">20</a></sup></span></div></li>
+<li class="us"><div class="d">2026-⁠11-⁠25</div><div class="e">10 月報告首次公布：物價年增 3.8%、核心 3.3%，儲蓄率 <span class="nb">4.1%。<sup><a href="#fn3">3</a></sup></span></div></li>
+<li class="us"><div class="d">2026-⁠12-⁠09</div><div class="e">聯準會以 12 比 0 決定升息一碼到 4%⁠～⁠4.25%，這是繼 9 月之後，2026 年第<span class="nb">二次升息。<sup><a href="#fn5">5</a><a href="#fn16">16</a></sup></span></div></li>
+<li class="us"><div class="d">2026-⁠12-⁠10</div><div class="e">11 月 CPI 公布：整體比 10 月下降 0.1%，核心上升 <span class="nb">0.2%。<sup><a href="#fn9">9</a></sup></span></div></li>
+<li class="tw"><div class="d">2026-⁠12-⁠17</div><div class="e">台灣的中央銀行升息半碼（0.125 個<span class="nb">百分點）。<sup><a href="#fn15">15</a></sup></span></div></li>
+<li class="us big"><div class="d">2026-⁠12-⁠23</div><div class="e">11 月個人所得與支出公布：物價月增 0.1%、年增 3.8%，核心年增 3.4%，實質消費月增 <span class="nb">0.3%。<sup><a href="#fn1">1</a></sup></span></div></li>
+<li class="us"><div class="d">2026-⁠12-⁠23</div><div class="e">達拉斯聯邦準備銀行更新截尾平均 PCE：11 月年增 2.4%，和 <span class="nb">10 月相同。<sup><a href="#fn4">4</a></sup></span></div></li>
+<li class="fut"><div class="d">2027 年 1 月</div><div class="e">就業、CPI、利率決議和下一份 PCE 依序公布，日期列在<a href="#s6">接下來看什麼</a>。</div></li>
+</ol></div></section><section id="s4" class="tA"><div class="g"><h2 class="sec"><span class="k"><i>4</i>各方怎麼說</span><span class="c"><span class="ph">聯準會<wbr>說通膨<wbr>還太高，</span><span class="ph">監理<wbr>副主席 Bowman 12/16 就估 11 月<wbr>核心<wbr>年<wbr>增 3.4%</span></span></h2><p class="take">下面的說法都發生在 12/23 之前，講的是當時手上的數據，不是對這份 11 月報告的回應。BEA 只公布統計，沒有評<span class="nb">論利率。</span></p><figure class="fig w first"><figcaption><h3 class="ft">聯準會<wbr>官員 12 月<wbr>把 2027 年的<wbr>通膨<wbr>和利率<wbr>預測<wbr>都調高</h3><p class="fs">數字是官員預測的中位數，單位是 %。先看 9 月的預測，再看 12 月<span class="nb">的預測。</span></p></figcaption><ul class="lg q-lg"><li><svg viewBox="0 0 18 18" aria-hidden="true"><circle class="q-pt0" cx="9" cy="9" r="6.4" /></svg>9 月預測</li><li><svg viewBox="0 0 18 18" aria-hidden="true"><circle class="q-calm" cx="9" cy="9" r="6.4" /></svg>12 月預測</li></ul><div class="plot plot-w"><svg class="" viewBox="0 0 936 210" role="img" aria-label="聯準會官員 12 月把 2027 年的通膨和利率預測都調高" xmlns="http://www.w3.org/2000/svg"><line class="grid" x1="205.97" y1="22" x2="205.97" y2="188"/><text class="axs" x="205.97" y="16" text-anchor="middle" >2.5</text><line class="grid" x1="340.87" y1="22" x2="340.87" y2="188"/><text class="axs" x="340.87" y="16" text-anchor="middle" >3</text><line class="grid" x1="475.77" y1="22" x2="475.77" y2="188"/><text class="axs" x="475.77" y="16" text-anchor="middle" >3.5</text><line class="grid" x1="610.67" y1="22" x2="610.67" y2="188"/><text class="axs" x="610.67" y="16" text-anchor="middle" >4</text><line class="grid" x1="745.57" y1="22" x2="745.57" y2="188"/><text class="axs" x="745.57" y="16" text-anchor="middle" >4.5</text><line class="grid" x1="880.47" y1="22" x2="880.47" y2="188"/><text class="axs" x="880.47" y="16" text-anchor="middle" >5</text><text class="axs" x="936" y="205" text-anchor="end" >橫軸從 2.5 開始</text><text class="lbs" x="0" y="60" >2026 年核心 PCE</text><line class="grid" x1="0" y1="82" x2="936" y2="82"/><path class="q-arr" d="M441.79,56H429.81" /><path class="q-arr" d="M436.81,50.5L429.31,56L436.81,61.5" /><circle class="q-pt0" cx="448.79" cy="56" r="6.4" data-t="2026 年核心 PCE|9 月預測：3.4%|12 月預測：3.3%" /><circle class="q-main" cx="421.81" cy="56" r="7.4" data-t="2026 年核心 PCE|9 月預測：3.4%|12 月預測：3.3%" /><text class="vl q-ink2 q-hp" x="461.79" y="61.5" >3.4%</text><text class="vlb q-hp" x="408.81" y="61.5" text-anchor="end" >3.3%</text><text class="lbs" x="0" y="112" >2027 年核心 PCE</text><line class="grid" x1="0" y1="134" x2="936" y2="134"/><path class="q-arr" d="M212.97,108H251.93" /><path class="q-arr" d="M244.93,102.5L252.43,108L244.93,113.5" /><circle class="q-pt0" cx="205.97" cy="108" r="6.4" data-t="2027 年核心 PCE|9 月預測：2.5%|12 月預測：2.7%" /><circle class="q-main" cx="259.93" cy="108" r="7.4" data-t="2027 年核心 PCE|9 月預測：2.5%|12 月預測：2.7%" /><text class="vl q-ink2 q-hp" x="192.97" y="113.5" text-anchor="end" >2.5%</text><text class="vlb q-hp" x="272.93" y="113.5" >2.7%</text><text class="lbs lbh" x="0" y="157" >2027 年底利率</text><text class="axs" x="0" y="174" >目標區間的中間值</text><line class="grid" x1="0" y1="188" x2="936" y2="188"/><path class="q-arr q-arrh" d="M644.65,161H764.55" /><path class="q-arr q-arrh" d="M757.55,155.5L765.05,161L757.55,166.5" /><circle class="q-pt0" cx="637.65" cy="161" r="6.4" data-t="2027 年底利率|9 月預測：4.1%|12 月預測：4.6%" /><circle class="q-hotf" cx="772.55" cy="161" r="7.4" data-t="2027 年底利率|9 月預測：4.1%|12 月預測：4.6%" /><text class="vl q-ink2 q-hp" x="624.65" y="166.5" text-anchor="end" >4.1%</text><text class="vlb q-hp q-hot" x="785.55" y="166.5" >4.6%</text></svg></div><div class="plot plot-n"><svg class="" viewBox="0 0 350 238" role="img" aria-label="聯準會官員 12 月把 2027 年的通膨和利率預測都調高" xmlns="http://www.w3.org/2000/svg"><line class="grid" x1="55.53" y1="22" x2="55.53" y2="216"/><text class="axs" x="55.53" y="16" text-anchor="middle" >2</text><line class="grid" x1="135.18" y1="22" x2="135.18" y2="216"/><text class="axs" x="135.18" y="16" text-anchor="middle" >3</text><line class="grid" x1="214.82" y1="22" x2="214.82" y2="216"/><text class="axs" x="214.82" y="16" text-anchor="middle" >4</text><line class="grid" x1="294.47" y1="22" x2="294.47" y2="216"/><text class="axs" x="294.47" y="16" text-anchor="middle" >5</text><text class="axs" x="350" y="233" text-anchor="end" >橫軸從 2 開始</text><text class="lbs q-hp" x="0" y="48" >2026 年核心 PCE</text><circle class="q-pt0" cx="167.04" cy="70" r="6.4" data-t="2026 年核心 PCE|9 月預測：3.4%|12 月預測：3.3%" /><circle class="q-main" cx="159.07" cy="70" r="7.4" data-t="2026 年核心 PCE|9 月預測：3.4%|12 月預測：3.3%" /><text class="vlb q-hp" x="180.04" y="75.5" >3.4% → 3.3%</text><line class="grid" x1="0" y1="92" x2="350" y2="92"/><text class="lbs q-hp" x="0" y="110" >2027 年核心 PCE</text><path class="q-arr" d="M102.35,132H103.28" /><path class="q-arr" d="M96.28,126.5L103.78,132L96.28,137.5" /><circle class="q-pt0" cx="95.35" cy="132" r="6.4" data-t="2027 年核心 PCE|9 月預測：2.5%|12 月預測：2.7%" /><circle class="q-main" cx="111.28" cy="132" r="7.4" data-t="2027 年核心 PCE|9 月預測：2.5%|12 月預測：2.7%" /><text class="vl q-ink2 q-hp" x="82.35" y="137.5" text-anchor="end" >2.5%</text><text class="vlb q-hp" x="124.28" y="137.5" >2.7%</text><line class="grid" x1="0" y1="154" x2="350" y2="154"/><text class="lbs lbh q-hp" x="0" y="172" >2027 年底利率</text><text class="axs q-hp" x="119.84" y="172" >目標區間的中間值</text><path class="q-arr q-arrh" d="M229.79,194H254.61" /><path class="q-arr q-arrh" d="M247.61,188.5L255.11,194L247.61,199.5" /><circle class="q-pt0" cx="222.79" cy="194" r="6.4" data-t="2027 年底利率|9 月預測：4.1%|12 月預測：4.6%" /><circle class="q-hotf" cx="262.61" cy="194" r="7.4" data-t="2027 年底利率|9 月預測：4.1%|12 月預測：4.6%" /><text class="vl q-ink2 q-hp" x="209.79" y="199.5" text-anchor="end" >4.1%</text><text class="vlb q-hp q-hot" x="275.61" y="199.5" >4.6%</text></svg></div><div class="ff"><div class="fnote"><p>共 18 位官員交出預測。通膨是第 4 季對第 4 季的變化，不能直接拿 11 月年增 3.4% 來說高於或低於預測；利率是年底目標區間<span class="nb">的中間值。<sup><a href="#fn6">6</a></sup></span></p></div><details class="dt"><summary>看數字</summary><div class="dt-w"><table><thead><tr><th>項目</th><th>9 月預測（%）</th><th>12 月預測（%）</th></tr></thead><tbody><tr><td>2026 年核心 PCE</td><td>3.4</td><td>3.3</td></tr><tr><td>2027 年核心 PCE</td><td>2.5</td><td>2.7</td></tr><tr><td>2027 年底利率</td><td>4.1</td><td>4.6</td></tr></tbody></table></div></details></div></figure><div class="cl w"><div class="cc"><div class="top"><span class="lv lvA">A</span></div><p class="who"><span class="ph">聯準會<wbr>利率<wbr>決策<wbr>會議<wbr>（FOMC），</span><span class="ph">12/9 聲明</span></p><p class="say">聲明寫 <q>Inflation remains elevated.</q>（通膨仍然偏高），並說這次升息有助通膨及時回到 <span class="nb">2%。<sup><a href="#fn5">5</a></sup></span></p><p class="chk"><b>核對</b>11 月整體年增 3.8%、核心 3.4%，都還在 <span class="nb">2% 以上。<sup><a href="#fn1">1</a></sup></span></p></div><div class="cc"><div class="top"><span class="lv lvA">A</span></div><p class="who"><span class="ph">聯準會<wbr>官員<wbr>預測<wbr>（SEP），</span><span class="ph">12/9</span></p><p class="say">整體 PCE 通膨的中位數，2026 年 3.7%，和 9 月相同；2027 年 2.4%，9 月是 <span class="nb">2.3%。<sup><a href="#fn6">6</a></sup></span></p><p class="chk"><b>核對</b>這是每位官員各自的預測，不是會<span class="nb">議決定。</span></p></div><div class="cc"><div class="top"><span class="lv lvU">單方說法</span></div><p class="who"><span class="ph">聯準會<wbr>主席 Warsh，</span><span class="ph">12/9 記者會</span></p><p class="say">Warsh 說通膨太高，但不認為正在惡化。要不要再行動，標準是能不能有信心：基本通膨正清楚、而且以足夠的速度回到目標。下次會議會用同<span class="nb">一個標準。<sup><a href="#fn7">7</a></sup></span></p><details class="oq"><summary><span><b>原文</b>記者會<wbr>逐字<wbr>稿<wbr>（官方<wbr>初稿）<wbr>第 5 頁</span></summary><q>We have to be confident that underlying inflation is moving to our objective, clearly and at sufficient speed.</q></details><p class="chk"><b>核對</b>Warsh 當時引用的是 10 月數字，整體年增 3.8%、核心 <span class="nb">3.3%。<sup><a href="#fn7">7</a></sup></span></p></div><div class="cc"><div class="top"><span class="lv lvU">單方說法</span></div><p class="who"><span class="ph">紐約<wbr>聯邦<wbr>準備<wbr>銀行<wbr>總裁 Williams，</span><span class="ph">12/15 演說</span></p><p class="say">Williams 說通膨一直太高，基本趨勢還沒有往想要的方向走，經濟反而在轉強。Williams 的展望假設 2027 年可能適合再收緊一些，並聲明這是<span class="nb">個人看法。<sup><a href="#fn8">8</a></sup></span></p><details class="oq"><summary><span><b>原文</b>12/15 演說<wbr>「Monetary Policy and the Economic Outlook」<wbr>一節</span></summary><q>Recent data confirm that the underlying trends in inflation are not yet moving in the desired direction, and at the same time the economy is, if anything, strengthening.</q></details><p class="chk"><b>核對</b>和 Warsh 的說法不衝突，一個說還沒改善，一個說沒<span class="nb">有惡化。</span></p></div><div class="cc"><div class="top"><span class="lv lvU">單方說法</span></div><p class="who"><span class="ph">聯準會<wbr>負責<wbr>監理的<wbr>副主席 Bowman，</span><span class="ph">12/16 演說</span></p><p class="say">Bowman 用已公布的 CPI 和生產者物價推估，11 月核心 PCE 年增升到 3.4%、整體 3.7%。Bowman 也說，2025 年美國政府停擺讓年增率偏高約 0.2 個百分點，其餘的升幅大多來自能源，以及 AI 建設（Bowman 稱為 super intelligence）要用的材料和設備漲價。這是<span class="nb">個人看法。<sup><a href="#fn23">23</a></sup></span></p><details class="oq"><summary><span><b>原文</b>12/16 演說<wbr>「Inflation」<wbr>一節</span></summary><q>The latest consumer and producer price index data indicate that 12-month core personal consumption expenditures (PCE) inflation moved up further to 3.4 percent in November, with headline inflation at 3.7 percent.</q></details><p class="chk"><b>核對</b>BEA 公布的核心同樣是 3.4%，整體是 3.8%，比 Bowman 的推估高 <span class="nb">0.1 個百分點。<sup><a href="#fn1">1</a></sup></span> <span class="rj">研究者推算</span></p></div><div class="cc"><div class="top"><span class="lv lvU">單方說法</span></div><p class="who"><span class="ph">台灣的<wbr>中央銀行，</span><span class="ph">12/17</span></p><p class="say">央行說，聯準會等主要央行進一步升息，加上市場對 AI 投資報酬的疑慮加深、美國加強監管 AI，都讓國際金融市場<span class="nb">波動變大。<sup><a href="#fn15">15</a></sup></span></p><p class="chk"><b>核對</b>這是央行對 9 月以來情勢的判斷；對新台幣的分析見<a href="#s5">對台灣的影響</a>。</p></div></div></div></section><section id="s5" class="tB"><div class="g"><h2 class="sec"><span class="k"><i>5</i>對台灣</span><span class="c"><span class="ph">央行<wbr>說美國<wbr>通膨<wbr>偏<wbr>高<wbr>撐住<wbr>美元，</span><span class="ph">新<wbr>台<wbr>幣<wbr>貶值<wbr>主因<wbr>是<wbr>外資<wbr>匯出</span></span></h2><p class="take">台灣的央行 12/17 的資料寫，美國經濟有韌性、通膨持續偏高，市場預期聯準會還會升息，撐住美元。央行同一天也升息半碼，決議寫的理由是國內的<span class="nb">通膨壓力。<sup><a href="#fn15">15</a><a href="#fn16">16</a></sup></span></p><p><b>匯率：</b>從 2025 年底到 2026-⁠12-⁠14，美元指數（美元對一籃子主要貨幣的價位）升值 7.7%；新台幣從 31.438 元兌 1 美元貶到 33.040 元，貶幅 4.8%（同一份資料另一處寫 <span class="nb">4.9%）。<sup><a href="#fn16">16</a></sup></span></p><p><b>貶值的原因：</b>央行認為主因是外資匯出資金，加上國際美元走強，不是台灣和美國的利率差距。這是央行自<span class="nb">己的分析。<sup><a href="#fn16">16</a></sup></span> <span class="lv lvU">單方說法</span></p><p><b>利率：</b>重貼現率（銀行向央行借錢的利率）從 2% 調到 2.125%，12/18 生效。央行的理由是國內通膨壓力上升、擴散到更多商品和服務，而且 2027 年需求可能再<span class="nb">推高物價。<sup><a href="#fn15">15</a></sup></span>台灣 11 月 CPI 年增 <span class="nb">2.53%。<sup><a href="#fn18">18</a></sup></span></p><figure class="fig w"><figcaption><h3 class="ft"><span class="ph">11 月<wbr>對美<wbr>出口多了 85.9 億美元，</span><span class="ph">約<wbr>四分之三<wbr>是<wbr>資<wbr>通<wbr>與視聽產品</span></h3><p class="fs">總量是 2026 年 11 月台灣對美國出口比一年前多出的金額，單位是億美元，再拆成三類產品。資通與視聽產品包括電腦和電腦<span class="nb">零附件。</span></p></figcaption><div class="plot plot-w"><svg class="" viewBox="0 0 936 347.72" role="img" aria-label="11 月對美出口多了 85.9 億美元，約四分之三是資通與視聽產品" xmlns="http://www.w3.org/2000/svg"><text class="lbs" x="0" y="42" >對美出口增加</text><text class="num40" x="0" y="86" >85.9</text><text class="ax" x="0" y="110" >億美元</text><text class="ax" x="0" y="132" >11 月和一年前比</text><path class="q-hotf" d="M212,22C356,22 356,22 500,22H650v133.38H500C356,155.38 356,155.38 212,155.38z" data-t="資通與視聽產品|65.1 億美元|約四分之三" /><path class="q-hotf" d="M649.5,22H762l22,66.69L762,155.38H649.5z" data-t="資通與視聽產品|65.1 億美元|約四分之三" /><text class="q-on q-onH" x="506" y="94.69" >資通與視聽產品</text><text class="num32" x="796" y="91.69" >65.1</text><text class="ax" x="796" y="112.69" >億美元</text><text class="axs" x="506" y="172.38" >約四分之三</text><path class="q-main" d="M212,155.38C356,155.38 356,218.38 500,218.38H650v20.28H500C356,238.67 356,175.67 212,175.67z" data-t="電子零組件|9.9 億美元" /><path class="q-main" d="M649.5,218.38H762l12.09,10.14L762,238.67H649.5z" data-t="電子零組件|9.9 億美元" /><text class="vl lbh" x="506" y="210.38" >電子零組件</text><text class="num32" x="796" y="231.53" >9.9</text><text class="ax" x="796" y="252.53" >億美元</text><path class="q-dimf" d="M212,175.67C356,175.67 356,298.38 500,298.38H650v22.33H500C356,320.72 356,198 212,198z" data-t="其他|10.9 億美元|含機械、電機產品" /><path class="q-dimf" d="M649.5,298.38H762l12.7,11.17L762,320.72H649.5z" data-t="其他|10.9 億美元|含機械、電機產品" /><text class="vl lbh" x="506" y="290.38" >其他</text><text class="num32" x="796" y="312.55" >10.9</text><text class="ax" x="796" y="333.55" >億美元</text><text class="axs" x="506" y="337.72" >含機械、電機產品</text></svg></div><div class="plot plot-n"><svg class="" viewBox="0 0 350 357.43" role="img" aria-label="11 月對美出口多了 85.9 億美元，約四分之三是資通與視聽產品" xmlns="http://www.w3.org/2000/svg"><text class="lbs" x="0" y="16" >對美出口增加</text><text class="num32" x="0" y="49" >85.9</text><text class="axs" x="88.64" y="34" >億美元</text><text class="axs" x="88.64" y="51" >11 月和一年前比</text><path class="q-hotf" d="M0,78C70,78 70,78 140,78H208v89.43H140C70,167.43 70,167.43 0,167.43z" data-t="資通與視聽產品|65.1 億美元|約四分之三" /><path class="q-hotf" d="M207.5,78H260l12,44.71L260,167.43H207.5z" data-t="資通與視聽產品|65.1 億美元|約四分之三" /><text class="q-on q-ons q-onH" x="146" y="128.71" >資通與視聽產品</text><text class="num20" x="278" y="125.71" >65.1</text><text class="axs" x="278" y="141.71" >億美元</text><text class="axs" x="350" y="184.43" text-anchor="end" >約四分之三</text><path class="q-main" d="M0,167.43C70,167.43 70,222.43 140,222.43H208v13.6H140C70,236.03 70,181.03 0,181.03z" data-t="電子零組件|9.9 億美元" /><path class="q-main" d="M207.5,222.43H260l10.08,6.8L260,236.03H207.5z" data-t="電子零組件|9.9 億美元" /><text class="vl lbh" x="146" y="214.43" >電子零組件</text><text class="num20" x="278" y="235.43" >9.9</text><text class="axs" x="278" y="251.43" >億美元</text><path class="q-dimf" d="M0,181.03C70,181.03 70,296.43 140,296.43H208v14.97H140C70,311.4 70,196 0,196z" data-t="其他|10.9 億美元|含機械、電機產品" /><path class="q-dimf" d="M207.5,296.43H260l10.49,7.49L260,311.4H207.5z" data-t="其他|10.9 億美元|含機械、電機產品" /><text class="vl lbh" x="146" y="288.43" >其他</text><text class="num20" x="278" y="309.43" >10.9</text><text class="axs" x="278" y="325.43" >億美元</text><text class="axs" x="350" y="347.43" text-anchor="end" >含機械、電機產品</text></svg></div><div class="ff"><div class="fnote"><p>海關初步統計。「其他」包含機械增加 3.4 億、電機產品增加 3.2 億美元；其他的金額和四分之三都是算<span class="nb">出來的。<span class="rj">研究者推算</span><sup><a href="#fn17">17</a></sup></span></p></div><details class="dt"><summary>看數字</summary><div class="dt-w"><table><thead><tr><th>去向</th><th>億美元</th><th>說明</th></tr></thead><tbody><tr><td>資通與視聽產品</td><td>65.1</td><td>約四分之三</td></tr><tr><td>電子零組件</td><td>9.9</td><td></td></tr><tr><td>其他</td><td>10.9</td><td>含機械、電機產品</td></tr><tr><td>對美出口增加</td><td>85.9</td><td>11 月和一年前比</td></tr></tbody></table></div></details></div></figure><p>台灣 11 月對美國出口 330.1 億美元，比一年前增加 35.2%，占總出口 <span class="nb">35.6%。<sup><a href="#fn17">17</a></sup></span>增加的部分集中在資通與電子產品，所以美國 11 月實質消費增加 0.3%，不能直接換算成台灣<span class="nb">的出口。</span></p><p>經濟部 12/22 公布的外銷訂單也是同樣的情況：11 月接自美國的訂單是 560.1 億美元，比一年前多 275.7 億美元，其中資訊通信產品就多了 150.0 億美元。外銷訂單包含接單後在海外生產的部分，所以金額和海關<span class="nb">出口不同。<sup><a href="#fn25">25</a></sup></span></p></div></section><section id="s6" class=""><div class="g"><h2 class="sec"><span class="k"><i>6</i>接下來看什麼</span><span class="c"><span class="ph">接下來<wbr>看 1/13 的 CPI 和 1/27 的<wbr>利率<wbr>決議，</span><span class="ph">下<wbr>一份 PCE 要等到 1/28</span></span></h2><p class="take">11 月這份，是聯準會 1 月開會前最後一份 PCE 月報。會議前還會看到就業和 CPI。以下都是<span class="nb">美東日期。<sup><a href="#fn2">2</a><a href="#fn11">11</a></sup></span>美國 12/12 簽署的臨時撥款法，讓多數聯邦機關的經費延續到 2027-⁠03-⁠19，所以 1 月這幾份統計不會碰上<span class="nb">撥款到期。<sup><a href="#fn26">26</a></sup></span></p><div class="nx w">
+<div class="nr">
+<div class="d">2026-⁠12-⁠30</div>
+<div class="t"><b>看聯準會 12/9 的會議紀要。</b>如果多數官員認為基本通膨已經明顯改善，就和 Warsh、Williams 目前的公開說法不同。聯準會行事曆排定下午 2 點公布，是台灣時間 12/31 凌晨 <span class="nb">3 點。<sup><a href="#fn12">12</a></sup></span></div>
+</div>
+<div class="nr">
+<div class="d">2027-⁠01-⁠08</div>
+<div class="t"><b>看 12 月就業報告。</b>就業如果明顯轉弱，「消費和所得都在成長」這個判斷<span class="nb">就要重看。<sup><a href="#fn13">13</a></sup></span></div>
+</div>
+<div class="nr">
+<div class="d">2027-⁠01-⁠13</div>
+<div class="t"><b>看 12 月 CPI。</b>核心月增 8⁠～⁠10 月都是 0.3%，11 月是 0.2%。如果回到 0.3%，漲得較慢就可能只有 <span class="nb">11 月。<sup><a href="#fn9">9</a><a href="#fn14">14</a></sup></span></div>
+</div>
+<div class="nr">
+<div class="d">2027-⁠01-⁠27</div>
+<div class="t"><b>看聯準會的利率決議。</b>會議 1/26 開始，第二天公布結果。看利率有沒有變，也看聲明還寫不寫「通膨仍<span class="nb">然偏高」。<sup><a href="#fn5">5</a><a href="#fn11">11</a></sup></span></div>
+</div>
+<div class="nr">
+<div class="d">2027-⁠01-⁠28</div>
+<div class="t"><b>看 12 月 PCE 和第 4 季 GDP。</b>08:30 公布，台灣時間 21:30。11 月的物價月增如果被上修，這篇「漲得較慢」的判<span class="nb">斷就要改。<sup><a href="#fn2">2</a><a href="#fn22">22</a></sup></span></div>
+</div>
+</div><div class="miss w">
+<h3>這篇<wbr/>沒涵蓋的</h3>
+<ul>
+<li>物價增減率的小數第二位：要用指數的原始數值才能算，新聞稿沒有附。</li>
+<li>PCE 裡汽油和食品的價格各變多少，以及實質消費裡商品和服務各占多少：新聞稿沒有列。</li>
+<li>核心 PCE 比核心 CPI 高的原因：沒有查到針對 11 月數字的官方說明。</li>
+<li>聯準會官員對這份 11 月報告的看法：12/26 再查聯準會理事會的演說清單和新聞搜尋，還沒有查到。</li>
+<li>7⁠～⁠9 月的實質消費和實質所得修正後各是多少：這次有更新，但新聞稿和歷史比較表只列出其中幾個數字。</li>
+<li>鉅亨網那則報導的內文：只取得標題，不知道標題的說法出自誰。</li>
+</ul>
+</div><div class="related w">
+<h3>相關議題<small>這篇沒展開、值得再追的問題；之後做成解析會在這裡<span class="nb">加連結</span></small></h3>
+<ol>
+<li><span class="rq">核心PCE<wbr/>年<wbr/>增<wbr/>3.4%、<wbr/>核心<wbr/>CPI<wbr/>只有<wbr/>2.9%，<wbr/>差距<wbr/>來自<wbr/>哪些項目？</span><span class="rw">若差距來自少數估算項目，「核心物價還很高」的解讀要分開看。</span></li>
+<li><span class="rq">11⁠月<wbr/>汽油<wbr/>支出<wbr/>少<wbr/>317⁠億美元，<wbr/>多少<wbr/>是<wbr/>降價、<wbr/>多少<wbr/>是<wbr/>用<wbr/>得少？</span><span class="rw">能分清能源降價和實質需求轉弱，影響對實質消費的判斷。</span></li>
+<li><span class="rq">第4季<wbr/>實質消費<wbr/>比<wbr/>第3季<wbr/>放慢<wbr/>多少，<wbr/>商品<wbr/>和服務<wbr/>哪邊<wbr/>撐著？</span><span class="rw">10⁠月轉負、11⁠月回升，單月數字看不出這一季的趨勢。</span></li>
+<li><span class="rq">台灣<wbr/>對美<wbr/>出口<wbr/>扣掉<wbr/>資<wbr/>通<wbr/>與電子產品後，<wbr/>消費類<wbr/>商品<wbr/>今年<wbr/>增減<wbr/>多少？</span><span class="rw">可以檢驗美國消費數字和台灣出口的實際關聯有多大。</span></li>
+</ol>
+</div></div></section></main><section id="sources" class="src"><div class="g"><h2 class="sec"><span class="k"><i></i></span><span class="c">來源<wbr>與核對</span></h2><p class="trial"><b>這篇怎麼寫的：</b>11 月的數字以 BEA 12/23 新聞稿的網頁版、PDF 和歷史比較表為準，再和 10 月的新聞稿逐項對照，找出哪些數字被改。達拉斯聯邦準備銀行 12/23 更新的截尾平均和各月年增率，是 12/26 補查後加入的。CPI 新聞稿和兩份美國勞工統計局的時程，用的是網際網路檔案館的網頁副本。官員的說法引自聯準會和紐約聯邦準備銀行公布<span class="nb">的原文。</span></p><div class="w"><svg class="dots" viewBox="0 0 884 30" role="img" aria-label="註腳 26 則：官方原文 22 則、單方說法 3 則、單一媒體 1 則" xmlns="http://www.w3.org/2000/svg"><circle class="sd sdA" cx="15" cy="15" r="12.5" data-t="第 1 則|官方原文" /><text class="sdt sdtA" x="15" y="19.6" text-anchor="middle" >1</text><circle class="sd sdA" cx="49" cy="15" r="12.5" data-t="第 2 則|官方原文" /><text class="sdt sdtA" x="49" y="19.6" text-anchor="middle" >2</text><circle class="sd sdA" cx="83" cy="15" r="12.5" data-t="第 3 則|官方原文" /><text class="sdt sdtA" x="83" y="19.6" text-anchor="middle" >3</text><circle class="sd sdA" cx="117" cy="15" r="12.5" data-t="第 4 則|官方原文" /><text class="sdt sdtA" x="117" y="19.6" text-anchor="middle" >4</text><circle class="sd sdA" cx="151" cy="15" r="12.5" data-t="第 5 則|官方原文" /><text class="sdt sdtA" x="151" y="19.6" text-anchor="middle" >5</text><circle class="sd sdA" cx="185" cy="15" r="12.5" data-t="第 6 則|官方原文" /><text class="sdt sdtA" x="185" y="19.6" text-anchor="middle" >6</text><circle class="sd sdU" cx="219" cy="15" r="12.5" data-t="第 7 則|單方說法" /><text class="sdt sdtU" x="219" y="19.6" text-anchor="middle" >7</text><circle class="sd sdU" cx="253" cy="15" r="12.5" data-t="第 8 則|單方說法" /><text class="sdt sdtU" x="253" y="19.6" text-anchor="middle" >8</text><circle class="sd sdA" cx="287" cy="15" r="12.5" data-t="第 9 則|官方原文" /><text class="sdt sdtA" x="287" y="19.6" text-anchor="middle" >9</text><circle class="sd sdA" cx="321" cy="15" r="12.5" data-t="第 10 則|官方原文" /><text class="sdt sdtA" x="321" y="19.6" text-anchor="middle" >10</text><circle class="sd sdA" cx="355" cy="15" r="12.5" data-t="第 11 則|官方原文" /><text class="sdt sdtA" x="355" y="19.6" text-anchor="middle" >11</text><circle class="sd sdA" cx="389" cy="15" r="12.5" data-t="第 12 則|官方原文" /><text class="sdt sdtA" x="389" y="19.6" text-anchor="middle" >12</text><circle class="sd sdA" cx="423" cy="15" r="12.5" data-t="第 13 則|官方原文" /><text class="sdt sdtA" x="423" y="19.6" text-anchor="middle" >13</text><circle class="sd sdA" cx="457" cy="15" r="12.5" data-t="第 14 則|官方原文" /><text class="sdt sdtA" x="457" y="19.6" text-anchor="middle" >14</text><circle class="sd sdA" cx="491" cy="15" r="12.5" data-t="第 15 則|官方原文" /><text class="sdt sdtA" x="491" y="19.6" text-anchor="middle" >15</text><circle class="sd sdA" cx="525" cy="15" r="12.5" data-t="第 16 則|官方原文" /><text class="sdt sdtA" x="525" y="19.6" text-anchor="middle" >16</text><circle class="sd sdA" cx="559" cy="15" r="12.5" data-t="第 17 則|官方原文" /><text class="sdt sdtA" x="559" y="19.6" text-anchor="middle" >17</text><circle class="sd sdA" cx="593" cy="15" r="12.5" data-t="第 18 則|官方原文" /><text class="sdt sdtA" x="593" y="19.6" text-anchor="middle" >18</text><circle class="sd sdC" cx="627" cy="15" r="12.5" data-t="第 19 則|單一媒體" /><text class="sdt sdtC" x="627" y="19.6" text-anchor="middle" >19</text><circle class="sd sdA" cx="661" cy="15" r="12.5" data-t="第 20 則|官方原文" /><text class="sdt sdtA" x="661" y="19.6" text-anchor="middle" >20</text><circle class="sd sdA" cx="695" cy="15" r="12.5" data-t="第 21 則|官方原文" /><text class="sdt sdtA" x="695" y="19.6" text-anchor="middle" >21</text><circle class="sd sdA" cx="729" cy="15" r="12.5" data-t="第 22 則|官方原文" /><text class="sdt sdtA" x="729" y="19.6" text-anchor="middle" >22</text><circle class="sd sdU" cx="763" cy="15" r="12.5" data-t="第 23 則|單方說法" /><text class="sdt sdtU" x="763" y="19.6" text-anchor="middle" >23</text><circle class="sd sdA" cx="797" cy="15" r="12.5" data-t="第 24 則|官方原文" /><text class="sdt sdtA" x="797" y="19.6" text-anchor="middle" >24</text><circle class="sd sdA" cx="831" cy="15" r="12.5" data-t="第 25 則|官方原文" /><text class="sdt sdtA" x="831" y="19.6" text-anchor="middle" >25</text><circle class="sd sdA" cx="865" cy="15" r="12.5" data-t="第 26 則|官方原文" /><text class="sdt sdtA" x="865" y="19.6" text-anchor="middle" >26</text></svg><ul class="lg srck"><li><i class="kA"></i>官方原文 22 則</li><li><i class="kU"></i>單方說法 3 則</li><li><i class="kC"></i>單一媒體 1 則</li></ul><p class="note srcn">圓點裡的數字就是註<span class="nb">腳編號。</span></p></div><div class="stats">
+<div class="stat"><b>3.8%</b><span>11 月 PCE 物價<wbr/>年增</span></div>
+<div class="stat"><b>0.3%</b><span>11 月<wbr/>實質消費<wbr/>月增</span></div>
+<div class="stat"><b>4.2%</b><span>11 月<wbr/>個人<wbr/>儲蓄率</span></div>
+</div><div class="fn full2"><ol>
+<li id="fn1"><span class="lv lvA">A</span>美國經濟分析局（BEA），2026 年 11 月個人所得與支出新聞稿（網頁版），2026-⁠12-⁠23，<a href="https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026">bea.gov，personal-income-and-outlays-november-2026</a>。</li>
+<li id="fn2"><span class="lv lvA">A</span>BEA，同一份新聞稿 PDF 版，2026-⁠12-⁠23，<a href="https://www.bea.gov/sites/default/files/2026-12/pi1126.pdf">bea.gov，pi1126.pdf</a>。第 1 頁儲蓄率折線圖、第 2 頁消費分類圖與物價年增折線圖、第 3 頁下次公布日期。</li>
+<li id="fn3"><span class="lv lvA">A</span>BEA，2026 年 10 月個人所得與支出新聞稿，2026-⁠11-⁠25，<a href="https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026">bea.gov，personal-income-and-outlays-october-2026</a>。</li>
+<li id="fn4"><span class="lv lvA">A</span>達拉斯聯邦準備銀行，截尾平均 PCE 通膨率，2026-⁠12-⁠23 更新版，2026-⁠12-⁠26 查閱，<a href="https://www.dallasfed.org/research/pce">dallasfed.org，research/pce</a>。6⁠～⁠11 月的整體、核心與截尾平均年增率。</li>
+<li id="fn5"><span class="lv lvA">A</span>美國聯準會，FOMC 聲明，2026-⁠12-⁠09，<a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm">federalreserve.gov，monetary20261209a</a>。</li>
+<li id="fn6"><span class="lv lvA">A</span>美國聯準會，經濟預測摘要（SEP），2026-⁠12-⁠09，<a href="https://www.federalreserve.gov/monetarypolicy/files/fomcprojtabl20261209.pdf">federalreserve.gov，fomcprojtabl20261209.pdf</a>。第 2 頁表 1。</li>
+<li id="fn7"><span class="lv lvU">單方說法</span>美國聯準會主席 Warsh，記者會逐字稿（官方初稿），2026-⁠12-⁠09，<a href="https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261209.pdf">federalreserve.gov，FOMCpresconf20261209.pdf</a>。第 3、5、10、12 頁。</li>
+<li id="fn8"><span class="lv lvU">單方說法</span>紐約聯邦準備銀行總裁 Williams，演說「Undiscovered Country」，2026-⁠12-⁠15，<a href="https://www.newyorkfed.org/newsevents/speeches/2026/wil261215">newyorkfed.org，wil261215</a>。</li>
+<li id="fn9"><span class="lv lvA">A</span>美國勞工統計局（BLS），2026 年 11 月消費者物價指數新聞稿，2026-⁠12-⁠10，<a href="https://web.archive.org/web/20261215000000/https://www.bls.gov/news.release/cpi.nr0.htm">web.archive.org，BLS cpi.nr0 網頁副本</a>。</li>
+<li id="fn10"><span class="lv lvA">A</span>BEA，2026 年第 3 季 GDP 第三次估計，2026-⁠12-⁠23，<a href="https://www.bea.gov/news/2026/gdp-third-estimate-industries-corporate-profits-state-gdp-and-state-personal-income-3rd">bea.gov，gdp-third-estimate</a>。</li>
+<li id="fn11"><span class="lv lvA">A</span>美國聯準會，2027 年 FOMC 會期（修訂暫定版），2026-⁠11-⁠12，<a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm">federalreserve.gov，monetary20261112a</a>。</li>
+<li id="fn12"><span class="lv lvA">A</span>美國聯準會，2026 年 12 月行事曆，2026-⁠12-⁠26 查閱，<a href="https://www.federalreserve.gov/newsevents/2026-december.htm">federalreserve.gov，2026-december</a>。12/8⁠～⁠9 會議紀要的公布日期與時間。</li>
+<li id="fn13"><span class="lv lvA">A</span>BLS，就業報告公布時程，2026-⁠12-⁠15 網頁副本，<a href="https://web.archive.org/web/20261215000000/https://www.bls.gov/schedule/news_release/empsit.htm">web.archive.org，BLS empsit 時程</a>。</li>
+<li id="fn14"><span class="lv lvA">A</span>BLS，CPI 公布時程，2026-⁠12-⁠15 網頁副本，<a href="https://web.archive.org/web/20261215000000/https://www.bls.gov/schedule/news_release/cpi.htm">web.archive.org，BLS cpi 時程</a>。</li>
+<li id="fn15"><span class="lv lvA">A</span>中央銀行，理監事聯席會議決議新聞稿，2026-⁠12-⁠17，<a href="https://www.cbc.gov.tw/tw/cp-302-197347-b0c83-1.html">cbc.gov.tw，cp-302-⁠197347</a>。</li>
+<li id="fn16"><span class="lv lvA">A</span>中央銀行，理監事會後記者會參考資料，2026-⁠12-⁠17，<a href="https://www.cbc.gov.tw/tw/dl-231282-aa9bf3dff78a41d783016b9a6be8b2ee.html">cbc.gov.tw，dl-231282</a>。貶值原因屬央行自己的分析。</li>
+<li id="fn17"><span class="lv lvA">A</span>財政部，2026 年 11 月海關進出口貿易初步統計，2026-⁠12-⁠09，<a href="https://service.mof.gov.tw/public/Data/statistic/trade/news/11511/11511_%E4%B8%AD%E6%96%87%E6%96%B0%E8%81%9E%E7%A8%BF(%E4%B8%8A%E7%B6%B2).pdf">service.mof.gov.tw，11511 新聞稿</a>。</li>
+<li id="fn18"><span class="lv lvA">A</span>行政院主計總處，2026 年 11 月消費者物價新聞稿，<a href="https://www.dgbas.gov.tw/News_Content.aspx?n=3602&amp;s=236918">dgbas.gov.tw，s=236918</a>。</li>
+<li id="fn19"><span class="lv lvC">C</span>鉅亨網，標題，2026-⁠12-⁠23，<a href="https://news.cnyes.com/news/id/6702718">news.cnyes.com，6702718</a>。</li>
+<li id="fn20"><span class="lv lvA">A</span>BEA，2026 年 9 月個人所得與支出新聞稿，2026-⁠10-⁠29，<a href="https://www.bea.gov/news/2026/personal-income-and-outlays-september-2026">bea.gov，personal-income-and-outlays-september-2026</a>。</li>
+<li id="fn21"><span class="lv lvA">A</span>BEA，2026 年 8 月個人所得與支出新聞稿，2026-⁠09-⁠30，<a href="https://www.bea.gov/news/2026/personal-income-and-outlays-august-2026">bea.gov，personal-income-and-outlays-august-2026</a>。</li>
+<li id="fn22"><span class="lv lvA">A</span>BEA，2027 年統計公布時程，2026-⁠12-⁠26 查閱，<a href="https://www.bea.gov/news/schedule/next-year">bea.gov，schedule/next-year</a>。</li>
+<li id="fn23"><span class="lv lvU">單方說法</span>美國聯準會負責監理的副主席 Bowman，演說「Cross Currents in the U.S. Economy and Outlook for Monetary Policy」，2026-⁠12-⁠16，<a href="https://www.federalreserve.gov/newsevents/speech/bowman20261216a.htm">federalreserve.gov，bowman20261216a</a>。</li>
+<li id="fn24"><span class="lv lvA">A</span>BEA，2026 年 11 月個人所得與支出，<a href="https://www.bea.gov/sites/default/files/2026-12/pi1126-hist.xlsx">歷史比較表（Excel）</a>，2026-⁠12-⁠23。工作表 pihist 第 28、29、31 列列出整體物價、核心物價年增率和儲蓄率，可核對 10 月修正值；第 11 列是儲蓄增減金額，第 22 列是實質消費月增率。</li>
+<li id="fn25"><span class="lv lvA">A</span>經濟部統計處，115 年 11 月外銷訂單統計新聞稿，2026-⁠12-⁠22，<a href="https://www.moea.gov.tw/MNS/DOS/bulletin/wHandBulletin_File.ashx?file_id=59273">moea.gov.tw，file_id=59273</a>。第 1、3 頁。</li>
+<li id="fn26"><span class="lv lvA">A</span>美國白宮，H.R. 1520 簽署公告（2027 會計年度臨時撥款），2026-⁠12-⁠12，<a href="https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-1520-signed-into-law/">whitehouse.gov，h-r-1520-signed-into-law</a>。</li>
+</ol></div><p class="foot">原稿資料截至 2026-⁠12-⁠23 22:00（台灣時間）｜2026-⁠12-⁠26 14:58 更新。這頁是資訊整理，不是投<span class="nb">資建議。</span></p></div></section>
+<div id="tip" role="status"></div>
+<script>(function(){
+  var tip=document.getElementById('tip');
+  function show(parts,x,y,cls){
+    tip.className=cls||'';tip.textContent='';
+    parts.forEach(function(p,i){var e=document.createElement(i?'span':'b');e.textContent=p;e.style.display='block';tip.appendChild(e);});
+    tip.classList.add('on');
+    var w=tip.offsetWidth,h=tip.offsetHeight,X=x+16,Y=y+18;
+    if(X+w>innerWidth-10)X=Math.max(10,x-w-14);
+    if(Y+h>innerHeight-10)Y=y-h-14;
+    tip.style.left=X+'px';tip.style.top=Y+'px';
+  }
+  function hide(){tip.classList.remove('on');}
+  function look(ev){
+    var t=ev.target.closest&&ev.target.closest('[data-t]');
+    if(t){show(t.getAttribute('data-t').split('|'),ev.clientX,ev.clientY);return;}
+    var a=ev.target.closest&&ev.target.closest('sup a');
+    if(a){var li=document.querySelector(a.getAttribute('href'));
+      if(li){show(['來源 '+a.textContent,li.textContent.replace(/\s+/g,' ').trim().replace(/^(A|B|C|單方)/,'').slice(0,150)],ev.clientX,ev.clientY,'src');return;}}
+    hide();
+  }
+  document.addEventListener('pointermove',look,{passive:true});
+  document.addEventListener('pointerdown',look,{passive:true});   /* 手機：點一下也能看 */
+  document.addEventListener('pointerleave',hide);
+  addEventListener('scroll',hide,{passive:true});
+  var cur=document.querySelector('.site nav a[aria-current]'),nv=document.querySelector('.site nav');
+  if(cur&&nv&&nv.scrollWidth>nv.clientWidth)nv.scrollLeft=cur.offsetLeft-nv.offsetLeft-nv.clientWidth+cur.offsetWidth+20;
+  if(nv){var sc=function(){nv.classList.toggle('sc',nv.scrollLeft>4);};nv.addEventListener('scroll',sc,{passive:true});sc();}
+  var links=[].slice.call(document.querySelectorAll('.toc a'));
+  if(links.length&&'IntersectionObserver' in window){
+    var seen={};
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){seen[e.target.id]=e.isIntersecting;});
+      var cur=null;links.forEach(function(l){var id=l.getAttribute('href').slice(1);if(seen[id]&&!cur)cur=l;});
+      if(cur)links.forEach(function(l){l.classList.toggle('on',l===cur);});
+    },{rootMargin:'-18% 0px -70% 0px'});
+    links.forEach(function(l){var s=document.querySelector(l.getAttribute('href'));if(s)io.observe(s);});
+  }
+})();
+</script>
+</body>
+</html>
