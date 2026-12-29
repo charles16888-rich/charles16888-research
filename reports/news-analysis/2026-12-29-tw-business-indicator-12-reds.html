@@ -1,0 +1,856 @@
+<!doctype html>
+<html lang="zh-Hant" data-mode="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="robots" content="noindex, nofollow"><title>景氣燈號連12紅</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@300..900&amp;family=Noto+Sans+TC:wght@300..900&amp;family=Noto+Serif+TC:wght@400..900&amp;display=swap">
+<style>/* 新聞解析・新版樣式。顏色都在最上面的變數；每篇只要換 --hero 到 --gold 這一組，就是另一個主題色 */
+:root{
+  --sans:"Libre Franklin","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --serif:"Noto Serif TC","Songti TC",serif;
+  --paper:#fff;--ink:#17211c;--ink2:#46524b;--ink3:#5f6b64;--rule:#d9e1db;--rule2:#ebf0ec;
+  --hero:#14392b;--hero2:#1b4837;--heroink:#f7f3e2;--heromut:#b3c7ba;--heroline:#2e5c49;
+  --acc:#1b6b48;--gold:#be7e0a;--goldtx:#8a5a00;--bright:#ffdc73;
+  --tintA:#f2f6f1;--tintB:#fbf5db;
+  --t5:#dda62b;--t10:#c0740f;--t15:#8c4409;--in5:#17211c;--in10:#fff;--in15:#fff;
+  --fed:#1e7e54;--fedsoft:#d3e6da;--over:#23694a;--under:#8dbb9f;
+  --dem:#2f62b5;--rep:#c8402f;--ctx:#b9c4bd;--bad:#b3382a;--tip:#17211c;--tipink:#fff;
+  /* 舊文章圖例用到的變數名稱，對應到新顏色 */
+  --b-net:var(--fed);--b-add:var(--under);--b-oth:var(--ctx);--s-mfn:var(--ink3);--s-old:var(--fed);--s-new:var(--gold);
+  --ok:var(--fedsoft);--mid:var(--gold);--tw:var(--gold);--soft:var(--rule2);--ok-bg:var(--fedsoft);--acc-bg:var(--fedsoft);--mid-bg:var(--tintB);--tw-bg:var(--tintB);--bad-bg:color-mix(in srgb,var(--bad) 14%,var(--paper));--bg:var(--paper);--shadow:none;--line:var(--rule);--card:var(--paper);--muted:var(--ink3);
+}
+:root[data-mode="dark"]{
+  --paper:#0e1613;--ink:#edf2ee;--ink2:#b7c3bb;--ink3:#8b9891;--rule:#2b3832;--rule2:#1c2722;
+  --hero:#0b2a1e;--hero2:#113828;--heroink:#f7f3e2;--heromut:#a9beb1;--heroline:#275040;
+  --acc:#83d6ac;--gold:#c9921f;--goldtx:#f2ca62;--bright:#ffdc73;
+  --tintA:#131e19;--tintB:#1d1c11;
+  --t5:#7d6a2a;--t10:#c2962f;--t15:#ffd96b;--in5:#fff;--in10:#17211c;--in15:#17211c;
+  --fed:#2f9e6c;--fedsoft:#1d3b2e;--over:#3c7f5f;--under:#a7ddbe;
+  --dem:#6e9be8;--rep:#e8705e;--ctx:#56635b;--bad:#f0897b;--tip:#f4f7f5;--tipink:#101713;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:40px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.9 var(--sans);text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure,blockquote{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:inherit}
+b{font-weight:700}
+.ph{display:inline-block;text-wrap:balance}
+.h1a,.h1b,h2.sec .c,.ft,h3.subh,.vr .h,.rq,.gc h3,.fc h3,.chain li>b,.cc .who,.issue,.rr .nm,.rr .v small,.sr .nm,.pr .pn,.urow .nm,.rowlab,.ms .lab,.ms .ruler span{word-break:keep-all;overflow-wrap:anywhere}
+.vr .h small,.issue small{word-break:normal}.cc .who .ph{display:inline}.h1a,.issue,.rq,.vr .h,.rr .nm,.sr .nm,.pr .pn,.urow .nm,.rowlab,.ms .lab{text-wrap:balance}
+p,dd,li,.o,.why,.t,td>div{text-wrap:pretty}
+.h1a.long{font-size:clamp(32px,3.75vw,50px);line-height:1.32}
+.h1a.xlong{font-size:clamp(29px,3vw,40px);line-height:1.42}
+.site nav.sc{-webkit-mask-image:linear-gradient(90deg,transparent,#000 26px);mask-image:linear-gradient(90deg,transparent,#000 26px)}
+i{font-style:normal}
+svg{display:block;width:100%;height:auto}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
+
+/* ---------- 封面 ---------- */
+.hero{position:relative;background:var(--hero);color:var(--heroink);overflow:hidden}
+.hero-bg{position:absolute;inset:0;pointer-events:none}
+.hero-bg svg{position:absolute;width:100%;height:100%}
+.hero-bg path{fill:none;stroke:var(--hero2);stroke-width:1.5}
+.site{position:relative;max-width:1248px;margin:0 auto;padding:22px 24px;display:flex;align-items:baseline;gap:40px;font-size:15px}
+.site .brand{font-weight:800;font-size:17px;text-decoration:none;letter-spacing:.01em;white-space:nowrap}
+.site nav{display:flex;flex-wrap:wrap;gap:4px 22px}
+.site nav a{text-decoration:none;color:var(--heromut);white-space:nowrap;border-bottom:2px solid transparent;padding-bottom:3px}
+.site nav a:hover{color:var(--heroink)}
+.site nav a[aria-current]{color:var(--heroink);border-bottom-color:var(--bright)}
+.hero-in{position:relative;max-width:1248px;margin:0 auto;padding:52px 24px 64px;display:grid;grid-template-columns:minmax(0,1fr) 622px;gap:56px;align-items:center}
+.kick{font-size:15px;color:var(--heromut)}
+.hero h1{font-family:var(--serif);margin-top:20px}
+.h1a{display:block;font-weight:900;font-size:clamp(38px,4.7vw,64px);line-height:1.24;letter-spacing:.01em}
+.h1b{display:block;font-weight:600;font-size:clamp(20px,1.95vw,26px);line-height:1.62;margin-top:26px;color:var(--heroink)}
+.asof{margin-top:30px;font-size:14px;color:var(--heromut)}
+.hero-v .cap{font-size:15px;color:var(--heromut);margin-top:18px;line-height:1.7}
+.m0{fill:none;stroke:#5f8a75;stroke-width:1.5}.m5{fill:#8a7a35}.m10{fill:#cfa23a}.m15{fill:#ffdc73}
+.mt{font:500 12.5px/1 var(--sans);pointer-events:none}.mts{font:700 11.5px/1 var(--sans)}
+.mt0{fill:#b3c7ba}.mt5{fill:#fff}.mt10,.mt15{fill:#1a2a1f}
+.map rect:hover{stroke:#fff;stroke-width:2}
+.mlg{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:10px 18px;margin-top:22px}
+.mlg li{display:grid;grid-template-columns:14px auto;column-gap:9px;align-items:baseline}
+.mlg i{width:14px;height:14px;border-radius:2px;transform:translateY(1px)}
+.mlg i.m0{background:none;border:1.5px solid #5f8a75}.mlg i.m5{background:#8a7a35}.mlg i.m10{background:#cfa23a}.mlg i.m15{background:#ffdc73}
+.mlg b{font-size:20px;line-height:1.3}.mlg span{grid-column:2;font-size:14px;color:var(--heromut);line-height:1.5}
+.map-n{display:none}
+
+/* 進度 */
+.prog-w{position:relative;border-top:1px solid var(--heroline)}
+.prog{max-width:1248px;margin:0 auto;padding:26px 24px 30px;display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
+.prog li{position:relative;padding-top:26px;font-size:14px;line-height:1.5;color:var(--heromut);font-variant-numeric:tabular-nums}
+.prog li b{display:block;font-size:17px;font-weight:700;color:var(--heroink);line-height:1.5}
+.prog li::before{content:"";position:absolute;left:0;top:5px;width:11px;height:11px;border-radius:50%;background:var(--heroink);z-index:1}
+.prog li::after{content:"";position:absolute;left:11px;right:0;top:10px;height:1px;background:var(--heroink)}
+.prog li.now::before{background:var(--bright);width:19px;height:19px;top:1px;box-shadow:0 0 0 5px rgba(255,220,115,.22)}
+.prog li.now b,.prog li.now{color:var(--bright)}
+.prog li.now::after,.prog li.next::after{left:19px;background:none;border-top:1px dashed var(--heromut);height:0}
+.prog li.next::before{background:var(--hero);border:1.5px solid var(--heromut)}
+.prog li.next::after{left:11px}
+.prog li:last-child::after{display:none}
+.prog li.next b{color:var(--heromut)}
+
+/* ---------- 版面格線 ---------- */
+.g{max-width:1248px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:[rail] 188px 60px [text] minmax(0,664px) 40px [side] minmax(0,248px) [end]}
+.g>*{grid-column:text;min-width:0}
+.g>.w{grid-column:text/end}
+.g>.full{grid-column:rail/end}
+.g>.lab{grid-column:rail}
+
+/* 三個數字 */
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:64px 0 60px}
+.keys>div{padding:0 32px;border-left:1px solid var(--rule)}
+.keys>div:first-child{padding-left:0;border:0}
+.keys b{display:block;font-weight:700;font-size:clamp(34px,4vw,54px);line-height:1.1;letter-spacing:-.02em;white-space:nowrap}
+.keys b small{font-size:.42em;font-weight:700;letter-spacing:0;margin-left:.3em}
+.keys>div>span{display:block;margin-top:14px;font-size:16px;line-height:1.7;color:var(--ink2)}
+
+.kn{font-size:14.5px;line-height:1.75;color:var(--ink3);margin-top:-30px;padding-bottom:56px;max-width:820px}
+/* 先看結論 */
+.concl{border-top:1px solid var(--ink);padding-top:28px}
+.concl h2{font-family:var(--serif);font-weight:900;font-size:30px;line-height:1.3}
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:34px 56px}
+.qa h3{font-size:15px;font-weight:700;color:var(--acc);line-height:1.6}
+.qa p{font-size:18px;line-height:1.85;margin-top:4px}
+.qa .big{font-size:18px}
+.lead0{font-size:19px;line-height:1.85;margin-bottom:30px;max-width:664px}.how{margin-top:26px;max-width:664px}
+.c3{counter-reset:c3;border-top:1px solid var(--rule)}.c3>li{counter-increment:c3;position:relative;padding:16px 0 16px 40px;border-bottom:1px solid var(--rule);line-height:1.85}.c3>li::before{content:counter(c3);position:absolute;left:4px;top:14px;font:900 22px/1.5 var(--serif);color:var(--acc)}
+.know{margin-top:44px;border-top:1px solid var(--rule)}.clb>.know:first-child{margin-top:6px}
+.know>div{display:grid;grid-template-columns:168px minmax(0,1fr);gap:24px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.know dt{font-weight:700;font-size:16px;line-height:1.85}
+.know dd{font-size:16.5px;line-height:1.85;color:var(--ink2)}
+.jump{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:36px}
+.jump a{font-weight:700;font-size:16px;text-decoration:none;border-bottom:2px solid var(--gold);padding-bottom:2px}
+.jump a:hover{color:var(--acc)}
+.pop{margin-top:34px;font-size:15px}
+.pop summary{cursor:pointer;color:var(--ink2);font-weight:600}
+
+/* 左側目錄 */
+main{position:relative}
+.rail{position:absolute;top:0;bottom:0;left:0;right:0;max-width:1248px;margin:0 auto;padding:0 24px;pointer-events:none;z-index:2}
+.toc{position:sticky;top:56px;width:176px;padding:116px 0 80px;pointer-events:auto}
+.toc a{display:grid;grid-template-columns:20px 1fr;text-decoration:none;font-size:15px;line-height:1.55;color:var(--ink3);padding:7px 0}
+.toc a i{font-weight:700;font-variant-numeric:tabular-nums}
+.toc a:hover{color:var(--ink)}
+.toc a.on{color:var(--ink);font-weight:700}
+.toc a.on i{color:var(--gold)}
+
+/* ---------- 章節 ---------- */
+section{padding:112px 0 116px}
+section.tA{background:var(--tintA)}
+section.tB{background:var(--tintB)}
+h2.sec{font-weight:400}
+h2.sec .k{display:flex;align-items:baseline;gap:10px;font:700 16px/1.6 var(--sans);color:var(--acc)}
+h2.sec .k i{font:900 26px/1 var(--serif);color:var(--gold)}
+h2.sec .c{display:block;font-family:var(--serif);font-weight:700;font-size:clamp(26px,2.75vw,37px);line-height:1.46;margin-top:14px;text-wrap:balance}
+.take{font-size:20px;line-height:1.9;margin-top:28px}
+.g>p:not([class]){margin-top:28px}
+.note{font-size:15.5px;line-height:1.85;color:var(--ink2);margin-top:18px}
+h3.subh{font-size:23px;line-height:1.5;font-weight:700;margin-top:76px;text-wrap:balance}
+sup{font-size:11.5px;line-height:0;margin-left:2px;font-weight:600;vertical-align:baseline;position:relative;top:-.55em}
+/* 封面時間軸裡的註腳；手機上一長串註腳要能換行 */
+.hero sup a{color:inherit!important}.nb sup:has(a:nth-of-type(5)){white-space:normal}.nb sup:has(a:nth-of-type(5)) a+a::before{content:"\200B·"!important}
+sup a{color:var(--acc);text-decoration:none;padding:2px 1.5px}
+sup a+a::before{content:"·";padding-right:3px;color:var(--ink3)}
+sup a:hover{background:var(--acc);color:var(--paper);border-radius:3px}
+.rj{font-size:.8em;color:var(--goldtx);border-bottom:1px dashed var(--gold);white-space:nowrap;padding-bottom:1px}
+q{quotes:none}
+p q,.o q{font-family:Georgia,var(--serif);font-size:.97em;color:var(--ink);background:linear-gradient(transparent 62%,color-mix(in srgb,var(--gold) 26%,transparent) 0)}
+
+/* ---------- 圖 ---------- */
+.fig{margin-top:80px;border-top:2px solid var(--ink);padding-top:18px}
+.fig.first{margin-top:56px}
+.ft{font-size:24px;line-height:1.48;font-weight:700;text-wrap:balance}
+.fs{font-size:16px;line-height:1.75;color:var(--ink2);margin-top:6px;max-width:664px}
+.plot{margin-top:26px}
+.plot-n{display:none;max-width:460px}
+.plot2{margin-top:24px}.fig>.plot2:first-child{margin-top:8px}.lvc>div{white-space:nowrap}
+.ff{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:baseline;justify-content:space-between;margin-top:18px;padding-top:12px;border-top:1px solid var(--rule);font-size:14.5px;line-height:1.8;color:var(--ink2)}
+.ff .fnote{flex:1 1 440px;max-width:690px}
+.ff .fnote p+p{margin-top:8px}
+.dt{flex:0 0 auto}
+.dt[open]{flex:1 1 100%}
+.dt summary{cursor:pointer;font-weight:700;color:var(--ink);list-style:none;white-space:nowrap;border-bottom:2px solid var(--rule);display:inline-block;line-height:1.6}
+.dt summary::-webkit-details-marker{display:none}
+.dt summary:hover{border-color:var(--gold)}
+.dt-w{max-height:340px;overflow:auto;margin-top:14px;border-top:1px solid var(--ink)}
+.dt table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
+.dt th,.dt td{text-align:left;padding:7px 16px 7px 0;border-bottom:1px solid var(--rule2);white-space:nowrap}
+.dt th{position:sticky;top:0;background:var(--paper);color:var(--ink3);font-weight:600}
+section.tA .dt th{background:var(--tintA)}section.tB .dt th{background:var(--tintB)}
+.lg{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:16px;font-size:14.5px;color:var(--ink2)}
+.lg li{display:flex;align-items:center;gap:8px}
+.lg i{width:13px;height:13px;border-radius:2px;flex:none}
+svg text{font-family:var(--sans);fill:var(--ink);font-variant-numeric:tabular-nums}
+.ax{font-size:14px;fill:var(--ink3)!important}.axs{font-size:12.5px;fill:var(--ink3)!important}.axv{font-size:12px;fill:var(--ink2)!important}
+.axb{font-size:14px;font-weight:700}text.axv.axb{font-size:12.5px;fill:var(--ink)!important}
+.axk{font-size:13.5px;fill:var(--ink3)!important}
+.lb{font-size:15px}.lbs{font-size:15px}.lbb{font-size:19px;font-weight:700}.lbb2{font-size:16px;font-weight:700}.lbh{font-weight:700}
+.lbg{font-size:16px;font-weight:700;fill:var(--goldtx)!important}.lbgs{font-size:13px;font-weight:700;fill:var(--goldtx)!important}
+.an{font-size:14.5px;fill:var(--ink2)!important}
+.vl{font-size:13.5px;font-weight:600}.vlm{font-size:17px;font-weight:600;fill:var(--ink2)!important}.vlb{font-size:16px;font-weight:700}
+.num20{font-size:20px;font-weight:700}.num26{font-size:27px;font-weight:700;letter-spacing:-.01em}.num32{font-size:34px;font-weight:700;letter-spacing:-.02em}.num40{font-size:44px;font-weight:700;letter-spacing:-.02em}
+.grid{stroke:var(--rule);stroke-width:1}.axis{stroke:var(--ink3);stroke-width:1}.tick{stroke:var(--rule);stroke-width:1}
+.ref{stroke:var(--gold);stroke-width:1.5;stroke-dasharray:5 4}.refs{stroke:var(--goldtx)}.lead{stroke:var(--goldtx);stroke-width:1}
+.hit{fill:transparent}.hit:hover{fill:color-mix(in srgb,var(--ink) 6%,transparent)}
+.zone{fill:var(--rule2);opacity:.55}.zdown{fill:color-mix(in srgb,var(--gold) 13%,transparent);opacity:1}
+.zbar{}
+.t0{fill:var(--paper);stroke:var(--ink3);stroke-width:1.5}.t5{fill:var(--t5)}.t10{fill:var(--t10)}.t15{fill:var(--t15)}
+.zbar.t0{fill:var(--ctx);stroke:none}
+.dot{stroke:var(--paper);stroke-width:1.5}.dot.t0{stroke:var(--ink3)}
+.dot:hover,.cell:hover{stroke:var(--ink);stroke-width:2.5}
+.in{font-size:15px;font-weight:700;pointer-events:none}.ins{font-size:12px}
+.in0{fill:var(--ink)!important}.in5{fill:var(--in5)!important}.in10{fill:var(--in10)!important}.in15{fill:var(--in15)!important}
+.tmnb{font-size:21px;font-weight:700;pointer-events:none}.tmn{font-size:14px;font-weight:600;pointer-events:none}
+.tmvb{font-size:18px;pointer-events:none}.tmv{font-size:13px;pointer-events:none}
+.ic-g{fill:var(--fed)}.ic-y{fill:var(--t5)}.ic-d{fill:var(--t15);opacity:.55}.ic-s{fill:none;stroke:var(--fed);stroke-width:2.4;stroke-linecap:round}
+.nb{white-space:nowrap}
+.brk{fill:none;stroke:var(--goldtx);stroke-width:1.5}
+.cf{fill:var(--fedsoft)}.cs{fill:var(--gold)}
+.ln{fill:none;stroke:var(--fed);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}.avg{stroke:var(--ink3);stroke-width:1.5;stroke-dasharray:2 3}
+.pt{fill:var(--fed);stroke:var(--paper);stroke-width:2}
+.over{fill:var(--over)}.under{fill:var(--under)}.us{fill:var(--gold)}.us2{fill:color-mix(in srgb,var(--gold) 45%,var(--paper))}
+.onbar{fill:var(--ink)!important}
+.fedb{fill:var(--fedsoft)}.stb{fill:var(--gold)}.gain{fill:none;stroke:var(--goldtx);stroke-width:2;stroke-dasharray:4 3}.adm{fill:var(--ctx)}
+.onst{font-size:14.5px;font-weight:700;fill:#fff!important}.onfed{font-size:14px;fill:var(--ink2)!important}.onadm{font-size:14px;fill:var(--ink)!important}
+.s-dy{fill:var(--dem)}.s-ry{fill:var(--rep)}.s-dn{fill:var(--paper);stroke:var(--dem);stroke-width:1.6}.s-rn{fill:var(--paper);stroke:var(--rep);stroke-width:1.6}
+.s-dx,.s-rx{fill:var(--ctx)}.s-iy{fill:var(--ink)}
+.tA .s-dn,.tA .s-rn{fill:var(--tintA)}
+.lbs.dem,.lbs.rep{font-weight:700}
+.k-dem{background:var(--dem)}.k-rep{background:var(--rep)}.lg i.ho{background:none;border:2px solid}.lg i.k-dem.ho{border-color:var(--dem)}.lg i.k-rep.ho{border-color:var(--rep)}.lg i.k-nv{background:var(--ctx);border-radius:50%;width:7px;height:7px}
+.lg i.k-dem,.lg i.k-rep,.seat{border-radius:50%}
+.yea{fill:var(--over)}.nay{fill:none;stroke:var(--over);stroke-width:1.4}
+.arh{fill:color-mix(in srgb,var(--fed) 14%,transparent)}.arc{fill:var(--rule2)}.tB .arc{fill:color-mix(in srgb,var(--ink) 6%,transparent)}
+.lnh{stroke:var(--fed);stroke-width:3}.lnc{stroke:var(--ctx);stroke-width:3}
+.ptc{fill:var(--ctx)}.ptc2{fill:var(--ink3)}.pth{fill:var(--fed)}.ptho{fill:var(--paper);stroke:var(--fed);stroke-width:2}.tB .ptho{fill:var(--tintB)}
+.dumb{stroke:var(--fed);stroke-width:3;opacity:.5}
+.vseg{fill:var(--fed)}.vrest{fill:color-mix(in srgb,var(--ink) 14%,transparent)}.onv{font-size:15px;font-weight:700;fill:#fff!important;pointer-events:none}.onr{font-size:15px;font-weight:600;pointer-events:none}text.onvs{font-size:12.5px}
+.mfn{fill:var(--fed)}.nw{fill:var(--gold)}.axe{fill:url(#hatch)}.onmfn{font-size:14px;font-weight:600;fill:#fff!important;pointer-events:none}.onaxe{font-size:14px;font-weight:600;pointer-events:none}
+.tB .grid,.tB .tick{stroke:color-mix(in srgb,var(--ink) 14%,transparent)}
+.k5{background:var(--t5)}.k10{background:var(--t10)}.k15{background:var(--t15)}.k-fed{background:var(--fedsoft)}.k-st{background:var(--gold)}.k-over{background:var(--over)}.k-under{background:var(--under)}.k-us{background:var(--gold)}
+.k-mfn{background:var(--fed)}.k-nw{background:var(--gold)}.k-axe{background:repeating-linear-gradient(45deg,var(--ink3) 0 1.5px,transparent 1.5px 5px);box-shadow:inset 0 0 0 1px var(--ink3)}
+.k-yea{background:var(--over)}.lg i.k-nay{border:1.5px solid var(--over)}.k-adm{background:var(--ctx)}
+
+/* ---------- 各種版塊 ---------- */
+.card{background:none;border:0}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:80px}
+.gc{border-top:3px solid var(--c);padding-top:16px}
+.gok{--c:var(--fed)}.g232{--c:var(--gold)}.gno{--c:var(--ctx)}.gmid{--c:var(--gold)}
+.gc h3{font-size:22px;font-weight:700;line-height:1.5}
+.gc .sub{font-size:15px;color:var(--ink3);line-height:1.6}
+.gc ul{margin-top:14px}
+.gc li{font-size:16px;line-height:1.75;padding:12px 0;border-top:1px solid var(--rule)}
+
+.oqs{margin-top:44px;border-top:1px solid var(--rule)}
+.oq{border-bottom:1px solid var(--rule)}
+.oq summary{display:grid;grid-template-columns:minmax(0,1fr) 20px;gap:16px;cursor:pointer;list-style:none;padding:13px 0;font-size:15.5px;line-height:1.7;color:var(--ink2)}
+.oq summary::-webkit-details-marker{display:none}
+.oq summary>span,.src .stat span{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}.oq summary b{color:var(--acc);margin-right:10px}
+.oq summary::after{content:"";width:13px;height:13px;margin-top:7px;justify-self:end;background:linear-gradient(var(--ink2),var(--ink2)) center/13px 1.5px no-repeat,linear-gradient(var(--ink2),var(--ink2)) center/1.5px 13px no-repeat}
+.oq[open] summary::after{background:linear-gradient(var(--ink2),var(--ink2)) center/13px 1.5px no-repeat}
+.oq summary:hover{color:var(--ink)}
+.oq q{display:block;background:none;font-family:Georgia,var(--serif);font-size:17px;line-height:1.75;padding:4px 36px 22px 20px;margin-left:0;border-left:2px solid var(--gold);margin-bottom:20px}
+.vr .oq,.cc .oq{border:0;margin-top:10px}.vr .oq summary,.cc .oq summary{padding:6px 0;font-size:14.5px;border-top:1px dotted var(--rule)}
+
+.tbl-wrap{margin-top:26px}
+.ctbl,.ptbl{width:100%;border-collapse:collapse;font-size:16px;line-height:1.75;border-top:2px solid var(--ink)}
+.ctbl th,.ptbl th{font-size:14px;font-weight:600;color:var(--ink3);text-align:left;padding:10px 28px 10px 0;border-bottom:1px solid var(--rule);white-space:nowrap}
+.ctbl td,.ptbl td{vertical-align:top;padding:15px 28px 15px 0;border-bottom:1px solid var(--rule);color:var(--ink2)}
+.ctbl td:first-child{color:var(--ink);width:25%}.ctbl.cw td:first-child{width:auto}
+.ctbl td:nth-child(2){color:var(--ink)}
+
+.gloss-pop{margin-top:44px;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
+.gloss-pop>summary{display:flex;justify-content:space-between;align-items:baseline;cursor:pointer;list-style:none;padding:16px 0;font-weight:700;font-size:18px}
+.gloss-pop>summary small{font-weight:400;color:var(--ink3);font-size:15px;margin-left:12px}
+.gloss-pop>summary::-webkit-details-marker{display:none}
+.gloss-pop>summary::after{content:"展開";font-size:14.5px;color:var(--acc)}
+.gloss-pop[open]>summary::after{content:"收起"}
+.gloss-pop dl{display:grid;grid-template-columns:1fr 1fr;gap:26px 48px;padding:10px 0 32px}
+.gloss-pop .fold{padding:4px 0 32px}.gloss-pop .fold>:first-child{margin-top:0}
+.gloss-pop dt{font-weight:700;font-size:16.5px}
+.gloss-pop dd{font-size:15.5px;line-height:1.8;color:var(--ink2);margin-top:2px}
+
+.vs{margin-top:48px}
+.vr{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:48px;padding:26px 0;border-top:1px solid var(--rule)}
+.vr:first-child{border-top:2px solid var(--ink)}
+.vr .h{font-family:var(--serif);font-weight:700;font-size:21px;line-height:1.65}
+.vr .h small{display:block;font:400 14px/1.6 var(--sans);color:var(--ink3);margin-top:8px}
+.vr .o{font-size:16.5px;line-height:1.85;color:var(--ink2)}
+.vr .o small{display:block;font-size:14px;font-weight:700;color:var(--acc);line-height:1.6;margin-bottom:2px}
+
+.rul{margin-top:44px;border-top:2px solid var(--ink)}
+.rul .r{display:grid;grid-template-columns:minmax(0,5fr) 124px minmax(0,6fr);gap:28px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--rule)}
+.issue{font-weight:700;font-size:17px;line-height:1.6}
+.issue small{display:block;font-weight:400;font-size:14.5px;color:var(--ink3)}
+.why{font-size:16px;line-height:1.75;color:var(--ink2)}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:15.5px;font-weight:700;white-space:nowrap}
+.chip svg{width:17px;height:17px;flex:none}
+.ctbl .chip{gap:5px;margin-right:14px}.chip.ok,.chip.new{color:var(--acc)}.chip.mid{color:var(--goldtx)}.chip.bad{color:var(--bad)}.chip.out{color:var(--ink3)}
+
+.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin-top:26px}
+.cc{border-top:1px solid var(--rule);padding:22px 0 26px}
+.cc .who{font-family:var(--serif);font-weight:700;font-size:20px;line-height:1.5}
+.cc .role{font-size:14.5px;color:var(--ink3);line-height:1.6}
+.cc .say{font-size:16.5px;line-height:1.8;margin-top:10px}
+.cc .chk{font-size:15px;line-height:1.75;color:var(--ink2);margin-top:12px}
+.cc .chk b{color:var(--acc);margin-right:8px}
+.cc .top{float:right;display:flex;gap:6px;margin:4px 0 0 12px}
+.lv{font-family:var(--sans);display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;line-height:1;border-radius:10px;height:20px;min-width:20px;padding:0 6px;white-space:nowrap;vertical-align:2px}
+.lvA{background:var(--fed);color:var(--onfed,#fff)}.lvB{background:none;box-shadow:inset 0 0 0 1.5px var(--fed);color:var(--acc)}
+.lvC{background:var(--rule);color:var(--ink2)}.lvU{box-shadow:inset 0 0 0 1.5px var(--gold);color:var(--goldtx)}
+.tl .lv,.ctbl .lv{margin-left:8px}.nb>.lv+.rj,.nb>.lv+.lv{margin-left:5px}
+
+ol.tl{margin-top:34px;position:relative}
+ol.tl::before{content:"";position:absolute;left:151px;top:14px;bottom:20px;width:1.5px;background:var(--rule)}
+ol.tl li{position:relative;display:grid;grid-template-columns:130px minmax(0,1fr);gap:44px;padding:13px 0}
+ol.tl li::before{content:"";position:absolute;left:146px;top:25px;width:11px;height:11px;border-radius:50%;background:var(--paper);border:2px solid var(--ink3);box-shadow:0 0 0 4px var(--paper)}
+ol.tl li.us::before{background:var(--fed);border-color:var(--fed)}ol.tl li.tw::before{background:var(--gold);border-color:var(--gold)}
+ol.tl .d{font-size:15.5px;font-weight:600;color:var(--ink2);line-height:1.85;font-variant-numeric:tabular-nums}
+ol.tl .d small{display:block;font-weight:400;font-size:13.5px;color:var(--ink3);line-height:1.5}
+ol.tl .e{font-size:16.5px;line-height:1.8}
+ol.tl li.big{padding:20px 0}
+ol.tl li.big::before{width:19px;height:19px;left:142px;top:34px;background:var(--gold);border-color:var(--gold)}
+ol.tl li.big .e{font-size:22px;font-family:var(--serif);line-height:1.6}
+ol.tl li.big .d{font-size:18px;color:var(--ink);font-weight:700}
+ol.tl li.fut::before{background:var(--paper);border:1.5px dashed var(--ink3)}
+
+.nx{margin-top:48px;border-top:2px solid var(--ink)}
+.nr{display:grid;grid-template-columns:232px minmax(0,1fr);gap:32px;padding:24px 0;border-bottom:1px solid var(--rule)}
+.nr .d{font-family:var(--serif);font-weight:700;font-size:22px;line-height:1.5}
+.nr .d.u{color:var(--ink3)}
+.nr .t{font-size:17px;line-height:1.85;color:var(--ink2)}
+.nr .t b:first-child{color:var(--ink)}
+.nr .turn{display:block;margin-top:8px;padding-left:22px;position:relative;color:var(--ink);font-size:16px}
+.nr .turn::before{content:"";position:absolute;left:0;top:.62em;width:11px;height:11px;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold)}
+.miss{margin-top:72px}
+.miss h3{font-size:22px}
+.miss ul{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin-top:14px}
+.miss li{font-size:16px;line-height:1.75;color:var(--ink2);padding:12px 0 12px 26px;border-top:1px solid var(--rule);position:relative}
+.miss li::before{content:"";position:absolute;left:0;top:22px;width:11px;height:11px;border:1.5px solid var(--ink3);border-radius:50%}
+.related{margin-top:72px}
+.related h3{font-size:22px}
+.related h3 small{display:block;font-weight:400;font-size:15px;color:var(--ink3)}
+.related ol{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin-top:14px}
+.related li{border-top:1px solid var(--rule);padding:16px 0 18px}
+.related .rq{display:block;font-family:var(--serif);font-weight:700;font-size:18px;line-height:1.6}
+.related .rw{display:block;font-size:15px;line-height:1.7;color:var(--ink2);margin-top:4px}
+
+/* ---------- 來源（深色底收尾） ---------- */
+section.src{background:var(--hero);color:var(--heroink);padding:96px 0 72px;--acc:var(--bright);--ink2:var(--heromut);--ink3:var(--heromut);--rule:var(--heroline);--ink:var(--heroink);--goldtx:var(--bright)}
+.src h2.sec .k{color:var(--bright)}.src h2.sec .c{font-size:30px}
+.src .trial{font-size:17px;line-height:1.9;margin-top:20px;color:var(--heromut)}
+.src .trial b{color:var(--heroink)}
+.src .dots{margin-top:36px;max-width:884px}
+.sdA{fill:var(--heroink)}.sdC{fill:none;stroke:var(--heromut);stroke-width:1.5}.sdU{fill:var(--srcu,var(--bright))}.sdB{fill:var(--hero2);stroke:var(--heroink);stroke-width:2.5}
+.sdt{font-size:12px!important;font-weight:700;pointer-events:none}.sdtA{fill:var(--hero)!important}.sdtU{fill:var(--srcut,var(--hero))!important}.sdtC,.sdtB{fill:var(--heroink)!important}
+.srck{margin-top:22px;color:var(--heromut)}.srck i{width:14px;height:14px;border-radius:50%}.srck .kA{background:var(--heroink)}.srck .kU{background:var(--srcu,var(--bright))}.srck .kC{box-shadow:inset 0 0 0 1.5px var(--heromut)}.srck .kB{background:var(--hero2);box-shadow:inset 0 0 0 2.5px var(--heroink)}.src .srcn{font-size:14px;margin-top:6px;color:var(--heromut)}
+.src .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 40px;margin-top:30px}.g>.stats{grid-column:text/end}
+.src .stat b{font-size:26px;line-height:1.4}.src .stat span{display:block;text-wrap:balance;font-size:15px;line-height:1.7;color:var(--heromut)}
+.src .fn{margin-top:44px}
+.g>.fn{grid-column:rail/end}
+.src .fn ol{columns:3;column-gap:52px;counter-reset:n}
+.src .fn li{break-inside:avoid;counter-increment:n;position:relative;padding:12px 0 14px 34px;border-top:1px solid var(--heroline);font-size:14px;line-height:1.75;color:var(--heromut);overflow-wrap:anywhere}
+.src .fn li::before{content:counter(n);position:absolute;left:0;top:12px;font-weight:700;color:var(--heroink)}
+.src .fn li a{color:var(--heroink);text-underline-offset:3px;text-decoration-color:var(--heroline)}
+.src .fn li .lv{margin-right:8px}.src .lvA{background:var(--heroink);color:var(--hero)}.src .lvB{box-shadow:inset 0 0 0 2px var(--heroink);color:var(--heroink)}.src .lvC{background:none;box-shadow:inset 0 0 0 1.5px var(--heromut);color:var(--heroink)}.src .lvU{background:var(--srcu,var(--bright));color:var(--srcut,var(--hero));box-shadow:none}
+.src .fn li:target{background:var(--hero2)}
+.src .foot{margin-top:40px;font-size:14px;line-height:1.85;color:var(--heromut)}
+
+/* ---------- 浮動提示 ---------- */
+#tip{position:fixed;z-index:50;pointer-events:none;background:var(--tip);color:var(--tipink);border-radius:4px;padding:9px 13px;font-size:14px;line-height:1.6;max-width:330px;opacity:0;transition:opacity .12s;box-shadow:0 6px 24px rgba(0,0,0,.22)}
+#tip.on{opacity:1}
+#tip b{display:block;font-size:15.5px}
+#tip.src{font-size:13.5px}
+
+/* ---------- 舊文章的 CSS 長條圖：沿用原本的標記，只換樣子 ---------- */
+.band .rowlab{font-size:15px;line-height:1.6;color:var(--ink2)}.band .track+.rowlab{margin-top:22px}.band .rowlab+.track{margin-top:7px}
+.track{position:relative;display:flex;gap:2px;height:40px;margin-top:12px}
+/* 顏色一律跟圖例同一個變數；沒有名字的段落是「剩下的部分」，用最淺的底 */
+.seg{height:100%;background:var(--rule2);box-shadow:inset 0 0 0 1px var(--rule)}.seg[class*=" "]{box-shadow:none}.seg.no{background:var(--b-oth)}.seg.ok{background:var(--ok)}.seg.ask{background:var(--b-add)}.seg.num{background:var(--b-net)}.seg.mid,.seg.hot{background:var(--gold)}.seg.bad{background:var(--bad)}
+.ticks{position:relative;height:26px;font-size:14px;color:var(--ink3)}.ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}.ticks span:first-child{transform:none}.ticks span:last-child{transform:translateX(-100%)}
+.keyl,.rkey{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14.5px;color:var(--ink2);margin-top:14px}
+.keyl span,.rkey span{display:inline-flex;align-items:center;gap:8px}.keyl i,.rkey i{width:13px;height:13px;border-radius:2px}
+.rr{display:grid;grid-template-columns:132px minmax(0,1fr) 150px;gap:16px;align-items:center;padding:7px 0}
+.rr .nm{font-size:16px;text-align:right}.rr.tw .nm{font-weight:700}
+.rr .tr{position:relative;height:22px}.rr .tr i{position:absolute;inset:0 auto 0 0;border-radius:0 4px 4px 0;background:var(--fed)}
+.rr .tr i.oth{background:var(--b-oth)}.rr .tr i.add{background:var(--b-add)}.rr.tw .tr i{background:var(--gold)}.card:has(.rkey) .rr.tw .tr i{background:var(--b-net);outline:2px solid var(--gold);outline-offset:2px}.card:has(.rkey) .rr.tw .tr i.add{background:var(--b-add)}.card:has(.rkey) .rr.tw .tr i.oth{background:var(--b-oth)}.rr .tr .thr{position:absolute;top:-7px;bottom:-7px;width:0;border-left:1.5px dashed var(--goldtx)}
+.rr .v b{font-size:17px}.rr .v small{display:block;text-wrap:balance;font-size:13.5px;color:var(--ink3);line-height:1.4}
+.sr{display:grid;grid-template-columns:210px minmax(0,1fr) 70px;gap:18px;align-items:center;padding:8px 0}
+.sr .nm{font-size:16px;font-weight:700;line-height:1.5}.sr .nm small{display:block;font-weight:400;font-size:14px;color:var(--ink3)}
+.sr .bar{display:flex;gap:2px;height:24px}.sr .bar i{display:flex;align-items:center;padding-left:8px;font-size:14px;font-weight:700;color:#fff;white-space:nowrap;min-width:0}
+.sr .bar i:last-child{border-radius:0 4px 4px 0}.bar .mfn{background:var(--s-mfn)}.bar .old{background:var(--s-old)}.sr .bar .old{color:var(--onfed,#fff)}.sr .bar .new{color:var(--onnew,#fff)}.bar .new{background:var(--s-new)}.sr .bar .sv-low{background:var(--rule);color:var(--ink)}.sr .bar i{overflow:hidden}
+.sr .tot{font-size:21px;font-weight:700;white-space:nowrap}
+.pr{display:grid;grid-template-columns:200px minmax(0,1fr);gap:22px;align-items:center;padding:12px 0}
+.pr .pn{font-size:18px;font-weight:700;line-height:1.5}.pr .pn.in{padding-left:18px}.pr .pn small{display:block;font-weight:400;font-size:14px;color:var(--ink3)}
+.pr .br{display:grid;grid-template-columns:70px minmax(0,1fr) 62px;gap:12px;align-items:center;padding:3px 0;font-size:14.5px}
+.pr .br .lb{font-size:14px;color:var(--ink3);text-align:right;fill:none}.pr .br .tr{height:18px}.pr .br .tr i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--ctx)}.pr .br .tr i.c-now{background:var(--s-old)}.pr .br .tr i.c-prop{background:var(--s-new)}.pr .br .tr i.c-alt{background:var(--bad)}.pr .br .tr i.c-zero{background:var(--fed);min-width:4px}.pr .br .val{font-weight:700}
+.ms .bars{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:20px;height:180px;align-items:end;border-bottom:1px solid var(--ink3)}
+.ms .bars>div{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.ms .bars b{font-size:19px}.ms .bars i{display:block;width:56px;background:var(--gold);border-radius:4px 4px 0 0}
+.ms .lab{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:20px;text-align:center;font-size:14.5px;margin-top:10px;line-height:1.5}.ms .lab small{display:block;color:var(--ink3);font-size:13.5px}
+.ms .ruler{display:flex;margin-top:14px;font-size:14px;color:var(--ink2)}.ms .ruler span{border-top:2px solid var(--rule);padding:6px 8px 0;text-align:center;text-wrap:balance}.ms .ruler .s{display:flex;justify-content:center;min-width:0;padding-left:0;padding-right:0;white-space:nowrap}.ms .ruler .wait{border-color:var(--gold);color:var(--goldtx);font-weight:700}
+
+.band .ticks .low{top:17px}.band .ticks:has(.low){height:44px}.ms .ruler .none-listed{border-color:var(--ctx);color:var(--ink3)}
+.units{display:grid;gap:20px}
+.urow{display:grid;grid-template-columns:190px minmax(0,1fr);gap:24px;align-items:start}
+.urow .nm{font-size:16px;font-weight:700;line-height:1.5}.urow .nm small{display:block;font-weight:400;font-size:14px;color:var(--ink3)}
+.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:3px;max-width:722px}
+.cells i{aspect-ratio:1;border-radius:2px;background:var(--fed)}.cells.plan i{background:var(--under)}.cells.real i{background:var(--ctx)}.cells.focus i{background:var(--gold)}
+.cells i.half{background:linear-gradient(90deg,var(--fed) 50%,var(--rule2) 50%)}.cells.plan i.half{background:linear-gradient(90deg,var(--under) 50%,var(--rule2) 50%)}.cells.real i.half{background:linear-gradient(90deg,var(--ctx) 50%,var(--rule2) 50%)}.cells.focus i.half{background:linear-gradient(90deg,var(--gold) 50%,var(--rule2) 50%)}
+
+/* 一步一步的流程、三欄說明、三個小數字、補充說明 */
+.chain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:40px}
+.chain li{position:relative;border-top:2px solid var(--fed);padding-top:16px;font-size:16px;line-height:1.75;color:var(--ink2)}
+.chain li::after{content:"";position:absolute;right:-25px;top:-6px;width:9px;height:9px;border-top:2px solid var(--fed);border-right:2px solid var(--fed);transform:rotate(45deg)}
+.chain li:last-child::after,.chain li:nth-child(3n)::after{display:none}
+.chain:has(>li:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr));gap:30px}.chain:has(>li:nth-child(4):last-child) li:nth-child(3)::after{display:block}.chain:has(>li:nth-child(4):last-child) li::after{right:-20px}
+.chain .step{display:flex;flex-direction:row-reverse;justify-content:flex-end;align-items:baseline;gap:10px;font-size:14.5px;color:var(--ink3)}
+.chain .num{font:900 28px/1 var(--serif);color:var(--fed)}
+.chain li b{display:block;font-size:18px;line-height:1.55;color:var(--ink);margin:8px 0 4px}
+.chain li.now-step{border-color:var(--gold)}.chain li.now-step .num,.chain li.now-step .step{color:var(--goldtx);font-weight:700}
+.srcs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13.5px;line-height:1.6;color:var(--ink3);margin-top:10px}.srcs sup{top:0;line-height:1}
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:48px}
+.fc{border-top:3px solid var(--c,var(--fed));padding-top:16px}.f-now{--c:var(--fed)}.g-mid{--c:var(--gold)}.g-out,.gout{--c:var(--ctx)}
+.fc h3{font-size:19px;line-height:1.6}.fc p{font-size:16px;line-height:1.8;color:var(--ink2);margin-top:10px}.fc p b{color:var(--ink)}
+.fc .eq{margin-top:16px;border-top:1px solid var(--rule);padding-top:10px;font-size:15px;font-weight:700}
+.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:32px}
+.cnt>div{border-top:1px solid var(--rule);padding-top:14px}.cnt>div>b{display:block;font-size:36px;line-height:1.2;letter-spacing:-.01em}.cnt>div>span{display:block;font-size:15px;line-height:1.7;color:var(--ink2);margin-top:6px}
+.assume{margin-top:32px;border-left:3px solid var(--gold);padding-left:22px;font-size:16px;line-height:1.85;color:var(--ink2)}.assume b{color:var(--ink)}
+.xlst,.pts{margin-top:20px;display:grid;gap:12px}.xlst li,.pts li{position:relative;padding-left:22px;font-size:16.5px;line-height:1.85;color:var(--ink2)}.xlst li::before,.pts li::before{content:"";position:absolute;left:2px;top:.82em;width:7px;height:7px;border-radius:50%;background:var(--fed)}.xlst b,.pts b{color:var(--ink)}
+.para,.txt{margin-top:24px}.tsub{display:block;font-size:14px;color:var(--ink3);line-height:1.6}
+.scroll-hint{display:none}
+.ptbl th.num,.ptbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.ptbl td:first-child{color:var(--ink);font-weight:700}
+.ptbl .code,.ptbl .subv{display:block;font-size:14px;color:var(--ink3);font-weight:400}.ptbl .hi{color:var(--goldtx)}.ptbl .grp td{font-weight:700;color:var(--ink);padding-top:26px}
+
+/* ---------- 窄螢幕 ---------- */
+@media (max-width:1180px){
+  .g{grid-template-columns:[rail text] minmax(0,1fr) [side end]}
+  .g>.w,.g>.full,.g>.lab{grid-column:text}
+  .g>p,.g>.take,.g>h2,.g>h3,.g>.oqs,.g>.gloss-pop{max-width:720px}
+  .rail{display:none}
+  .g>.fn{grid-column:text}.src .fn ol{columns:2}
+  .hero-in{grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:36px}
+  .concl .w{margin-top:20px}
+}
+@media (min-width:721px){.ctbl td.ponly{display:none}}
+@media (max-width:940px){
+  .hero-in{grid-template-columns:minmax(0,1fr);padding:28px 24px 44px}
+  .hero-v{max-width:600px}
+  .g3,.f3,.chain,.chain:has(>li:nth-child(4):last-child){grid-template-columns:1fr;gap:44px}
+  .chain li:nth-child(3n):not(:last-child)::after{display:block}.src .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .chain li::after,.chain:has(>li:nth-child(4):last-child) li::after{right:auto;left:8px;top:auto;bottom:-29px;transform:rotate(135deg)}
+  .cnt{gap:24px}
+  .cl,.gloss-pop dl,.miss ul,.related ol{grid-template-columns:1fr}
+  .src .fn ol{columns:1}
+  .g>.fn{grid-column:text}
+}
+@media (max-width:720px){
+  body{font-size:17px;line-height:1.88}
+  .g,.hero-in,.site,.prog{padding-left:20px;padding-right:20px}
+  .site{gap:20px;overflow:hidden;padding-top:16px;padding-bottom:12px}
+  .site nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:18px}
+  .site nav::after{content:"";flex:0 0 12px}
+  .hero-in{padding-top:20px}
+  .h1a{font-size:38px}.h1a.xlong{font-size:30px}.h1b{font-size:19px;margin-top:18px}
+  .kn{margin-top:-8px;padding-bottom:34px}
+  .asof{margin-top:20px}
+  .map-w{display:none}.map-n{display:block}
+  .mlg{grid-template-columns:repeat(4,auto);gap:8px}.mlg li{grid-template-columns:11px auto;column-gap:6px}.mlg i{width:11px;height:11px}.mlg b{font-size:16px}.mlg span{font-size:12.5px;white-space:nowrap}
+  .prog{grid-auto-flow:row;grid-auto-columns:auto;padding-top:20px;padding-bottom:22px}
+  .prog li{padding:0 0 16px 30px;display:flex;gap:12px;align-items:baseline}
+  .prog li b{font-size:16px;min-width:5.2em}
+  .prog li::before{top:7px}.prog li.now::before{left:-4px;top:4px}
+  .prog li::after,.prog li.next::after{left:5px;right:auto;top:18px;bottom:-7px;width:1px;height:auto}
+  .prog li.now::after{left:5px;top:24px;border-top:0;border-left:1px dashed var(--heromut);height:auto}
+  .prog li:last-child{padding-bottom:0}
+  .keys{grid-template-columns:1fr;padding:36px 0 34px}
+  .keys>div{padding:20px 0;border-left:0;border-top:1px solid var(--rule)}
+  .keys>div:first-child{border-top:0;padding-top:0}
+  .keys b{font-size:40px}.keys>div>span{margin-top:8px;font-size:15.5px}
+  .qa{grid-template-columns:1fr;gap:24px}
+  .know>div{grid-template-columns:1fr;gap:2px;padding:16px 0}
+  section{padding:72px 0 76px}
+  h2.sec .c{font-size:26px}
+  .take{font-size:18px;margin-top:20px}
+  .fig{margin-top:60px}.ft{font-size:21px}.fs{font-size:15px}
+  .plot-w{display:none}.plot-n{display:block}
+  h3.subh{font-size:21px;margin-top:60px}
+  .ctbl,.ctbl tbody,.ctbl tr,.ctbl td{display:block;width:auto}
+  .ctbl thead{display:none}
+  .ctbl tr{padding:16px 0;border-bottom:1px solid var(--rule)}
+  .ctbl td,.ctbl td:first-child{border:0;padding:0;width:auto}
+  .ctbl td:first-child{font-size:17.5px;margin-bottom:8px}
+  .ctbl td[data-l]{display:grid;grid-template-columns:102px minmax(0,1fr);gap:10px;padding:5px 0}
+  .ctbl td.ponly{color:var(--ink3)}
+  .ctbl td[data-l]::before{content:attr(data-l);color:var(--ink3);font-size:14px;line-height:1.5;padding-top:.3em;white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere}
+  .vr{grid-template-columns:1fr;gap:12px;padding:22px 0}.vr .h{font-size:20px}
+  .rul .r{grid-template-columns:minmax(0,1fr) auto;gap:4px 14px}.rul .why{grid-column:1/-1}
+  .nr{grid-template-columns:1fr;gap:6px}.nr .d{font-size:20px}
+  ol.tl::before{left:5px}ol.tl li{grid-template-columns:1fr;gap:0;padding:12px 0 12px 30px}
+  ol.tl li.big{padding:16px 0 18px 30px}
+  ol.tl li::before{left:0;top:21px}ol.tl li.big::before{left:-4px;top:24px}
+  ol.tl li.big .e{font-size:20px}
+  ol.tl .d small{display:inline;margin-left:8px}
+  .oq q{padding-right:8px;font-size:16px}
+  .src .dots,.src .srcn{display:none}.src .stat span{font-size:14px}
+  .urow{grid-template-columns:1fr;gap:8px}.cnt{grid-template-columns:1fr}.tbl-wrap:has(.ptbl){overflow-x:auto}.ptbl{min-width:620px}.ptbl.fit{min-width:0;font-size:15px}.ptbl.fit th{white-space:normal;font-size:13.5px}.ptbl.fit th,.ptbl.fit td{padding-right:12px}.scroll-hint{display:block;font-size:14px;color:var(--ink3);margin-top:20px}
+  .rr{grid-template-columns:88px minmax(0,1fr) 104px;gap:10px}.rr .nm{font-size:14.5px}.rr .v b{font-size:15px}
+  .sr{grid-template-columns:minmax(0,1fr) auto;row-gap:6px;padding:10px 0}.sr .tot{grid-area:1/2;align-self:end;font-size:19px}.sr .bar{grid-area:2/1/3/-1;height:26px}.sr .bar i{padding-left:6px;font-size:13px}
+  .pr{grid-template-columns:1fr;gap:4px}
+  .ms .lab{font-size:12px;gap:4px;letter-spacing:-.01em}.ms .lab small{font-size:12px}.ms .lab:has(>:nth-child(6)){gap:2px;font-size:11.5px;letter-spacing:-.03em}.ms .bars{gap:4px}.ms .ruler{font-size:13px}.ms .ruler span{padding-left:3px;padding-right:3px}.ms .bars b{font-size:15px}.ms .bars i{width:38px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#tip{transition:none}}
+@media print{.rail,#tip,.site nav{display:none}}
+
+/* D 級來源（匿名、社群）：虛線圈 */
+.lvD{background:none;box-shadow:none;border:1.5px dashed currentColor;color:var(--ink2)}.src .lvD{color:var(--heroink)}
+.sdD{fill:none;stroke:var(--heromut);stroke-width:1.5;stroke-dasharray:3 3}.sdtD{fill:var(--heroink)!important}.srck .kD{border:1.5px dashed var(--heromut);box-sizing:border-box}
+
+/* 對比補正（2026-12-20）：深色版主色偏亮，上面的字用深色 */
+:root[data-mode="dark"] .lvA{color:var(--paper)}:root[data-mode="dark"] .src .lvA{color:var(--hero)}
+:root[data-mode="dark"] .sr .bar i,:root[data-mode="dark"] .sr .bar .old,:root[data-mode="dark"] .sr .bar .new{color:var(--paper)}:root[data-mode="dark"] .sr .bar .sv-low{color:var(--ink)}
+/* ---------- 照內容畫的圖（fx）：只給 2026-12-22 起、有交 figures.json 的文章 ---------- */
+:root{--land:#f3eee2;--land2:#cdc3ad;--sea:#d3e4ea;--seatx:#2b6777;--landtx:#6b6043;--zoom:var(--tintB)}
+:root[data-mode="dark"]{--land:#2a2e29;--land2:#4d5144;--sea:#113640;--seatx:#86b9c6;--landtx:#a59c80;--zoom:#1b211d}
+/* 封面 */
+.cmap,.cvis{overflow:visible}.cmap text,.cvis text{font-family:var(--sans)}
+.map-w{display:block}.map-n{display:none}
+.hero:has(.cmap) .site{z-index:3}.hero:has(.cmap) .site::before{content:"";position:absolute;inset:0 -100vw;background:var(--hero);border-bottom:1px solid var(--heroline);z-index:-1}
+.hero:has(.cmap) .hero-in{max-width:none;padding:0 max(24px,calc((100vw - 1200px)/2));overflow:hidden;align-items:stretch}
+.hero:has(.cmap) .hero-t{position:relative;z-index:2;padding:54px 0 58px;align-self:center}
+.hero:has(.cmap) .hero-v{align-self:center;position:relative}
+.hero:has(.cmap) .hero-v .cap{position:relative;z-index:2;margin:0 0 26px -12px;width:fit-content;max-width:470px;padding:7px 12px;border-radius:4px;background:color-mix(in srgb,var(--hero) 90%,transparent)}
+.prog-w{background:var(--hero);z-index:2}.prog li{word-break:keep-all;overflow-wrap:anywhere}
+/* 圖例與字 */
+.q-lg svg{width:17px;height:17px;flex:none}
+.q-ink{fill:var(--ink)!important}.q-ink2{fill:var(--ink2)!important}.q-hot{fill:var(--goldtx)!important}.q-lab{font-size:13.5px}.q-ct{font-size:14.5px}.q-dim{fill:var(--ink3)!important}.q-warn{fill:var(--goldtx)!important;font-weight:700}
+.q-hl,.q-hs,.q-hp,.q-hz{paint-order:stroke;stroke-width:4.5px;stroke-linejoin:round}.q-hl{stroke:var(--land)}.q-hs{stroke:var(--sea)}.q-hp{stroke:var(--paper)}.q-hz{stroke:var(--zoom)}
+.tA .q-hp{stroke:var(--tintA)}.tB .q-hp{stroke:var(--tintB)}
+/* 四種語氣 */
+.q-hotf{fill:var(--gold)}.q-main{fill:var(--fed)}.q-soft{fill:var(--under)}.q-soft2{fill:color-mix(in srgb,var(--under) 45%,var(--paper))}.q-dimf{fill:var(--ctx)}.q-track{fill:var(--rule2)}.tB .q-track,.tA .q-track{fill:color-mix(in srgb,var(--ink) 7%,transparent)}
+.q-onA,.q-onB,.q-onH{font-weight:700;pointer-events:none}.q-onA{fill:var(--onA)!important}.q-onB{fill:var(--onB)!important}.q-onH{fill:var(--onH)!important}.q-on{font-size:17px}.q-ons{font-size:14px}.q-inb{font-size:13.5px;font-weight:700;pointer-events:none}
+.q-hatch{fill:var(--fed)}.q-hatched{stroke:var(--fed);stroke-width:1.2}.q-hatchedh{stroke:var(--gold)}
+.q-ref{stroke:var(--goldtx);stroke-width:1.5;stroke-dasharray:5 4}.q-need{stroke:var(--ink);stroke-width:1.6;stroke-dasharray:5 4}
+/* 地圖 */
+.q-sea{fill:var(--sea)}.q-land{fill:var(--land)}.q-shoal{fill:none;stroke:var(--seatx);stroke-opacity:.16;stroke-width:6;stroke-linejoin:round}.q-bord{fill:none;stroke:var(--land2);stroke-width:1}.q-bordx{stroke:var(--ink3);stroke-width:1.1;stroke-dasharray:4 3}
+.q-chot{fill:var(--gold);fill-opacity:.78}.q-cmain{fill:var(--fed);fill-opacity:.62}.q-csoft{fill:var(--fed);fill-opacity:.28}.q-cdim{fill:var(--ink3);fill-opacity:.34}.q-chot:hover,.q-cmain:hover,.q-csoft:hover,.q-cdim:hover{stroke:var(--ink);stroke-width:1.4}
+.q-sn{font-size:13.5px;fill:var(--seatx)!important;font-weight:500}.q-ln{font-size:13px;fill:var(--landtx)!important}
+.q-hit{fill:var(--gold);stroke:var(--paper);stroke-width:1.8}.q-claim{fill:var(--paper);stroke:var(--gold);stroke-width:2.8}.q-own{fill:var(--ink);stroke:var(--paper);stroke-width:1.5}.q-unk{fill:var(--ink3);stroke:var(--paper);stroke-width:1.5}.q-calm{fill:var(--fed);stroke:var(--paper);stroke-width:1.8}.q-note{fill:var(--ink3)}.q-city{fill:var(--ink);stroke:var(--paper);stroke-width:1.4}
+.q-hit:hover,.q-claim:hover,.q-own:hover,.q-unk:hover,.q-calm:hover{stroke:var(--ink)}.q-halo{fill:var(--gold);opacity:.2;pointer-events:none}
+.q-route{fill:none;stroke:var(--seatx);stroke-width:2.2;stroke-dasharray:1.5 5.5;stroke-linecap:round}.q-pline{fill:none;stroke:var(--ink2);stroke-width:2.4;stroke-dasharray:7 5}
+.q-focus{fill:none;stroke:var(--ink);stroke-width:1.6}.q-lead{stroke:var(--ink);stroke-width:1;stroke-opacity:.7}.q-scale{fill:none;stroke:var(--ink);stroke-width:1.4}
+/* 走勢 */
+.q-ln1,.q-ln2,.q-ln3,.q-lnh{fill:none;stroke-width:2.8;stroke-linejoin:round;stroke-linecap:round}.q-ln1{stroke:var(--fed)}.q-ln2{stroke:var(--under)}.q-ln3{stroke:var(--ink3)}.q-lnh{stroke:var(--gold);stroke-width:3.4}
+.q-pt1,.q-pt2,.q-pt3,.q-pth,.q-ptk{stroke:var(--paper);stroke-width:2}.q-pt1,.q-ptk{fill:var(--fed)}.q-pt2{fill:var(--under)}.q-pt3{fill:var(--ink3)}.q-pth{fill:var(--gold)}
+.q-pt0{fill:var(--paper);stroke:var(--ink3);stroke-width:2}.q-arr{fill:none;stroke:var(--fed);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:.7}.q-arrh{stroke:var(--gold);opacity:1}
+/* 矩陣 */
+.q-y{fill:var(--fed)}.q-tick,.q-stick{fill:none;stroke:var(--paper);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}.q-n{fill:var(--paper);stroke:var(--ctx);stroke-width:1.8}.tA .q-n{fill:var(--tintA)}.tB .q-n{fill:var(--tintB)}.q-y2{fill:var(--fed);pointer-events:none}.q-dash{stroke:var(--ink3);stroke-width:2.2;stroke-linecap:round}
+.q-band{fill:var(--fedsoft)}svg:has(>.q-band){overflow:visible}.fnote .nb sup:has(a:nth-of-type(5)){white-space:nowrap}
+/* 管子、圖案、票 */
+.q-pipe{fill:var(--rule2);stroke:var(--ink3);stroke-width:1.4}.tB .q-pipe,.tA .q-pipe{fill:color-mix(in srgb,var(--ink) 6%,transparent)}.q-fl{fill:var(--ink3)}.q-ext{fill:none;stroke:var(--ink3);stroke-width:1.4;stroke-dasharray:5 4}.q-x{fill:none;stroke:var(--gold);stroke-width:5;stroke-linecap:round}.q-gap{fill:var(--paper)}.tA .q-gap{fill:var(--tintA)}.tB .q-gap{fill:var(--tintB)}
+.q-q{font-size:17px;font-weight:700;paint-order:stroke;stroke:var(--paper);stroke-width:7px}.q-br{fill:none;stroke:var(--ink3);stroke-width:1.2}
+.q-i0{fill:var(--paper);stroke:var(--ink3);stroke-width:1.1}.tA .q-i0{fill:var(--tintA)}.tB .q-i0{fill:var(--tintB)}.q-gone{fill:none;stroke:var(--seatx);stroke-width:1.6;stroke-dasharray:4 3}.q-pan{fill:var(--rule2)}.tA .q-pan,.tB .q-pan{fill:color-mix(in srgb,var(--ink) 6%,transparent)}
+.q-no{fill:none;stroke:var(--ink3);stroke-width:1.4}
+/* 等級、時間線、達標章 */
+.q-lv{fill:color-mix(in srgb,var(--gold) var(--s),var(--paper))}.q-lva{fill:color-mix(in srgb,var(--gold) calc(var(--s)*.4),var(--paper))}
+.q-riser{stroke:var(--ink3);stroke-width:1.2;stroke-dasharray:2 3}.q-en{font-size:10.5px;fill:var(--ink3)!important;letter-spacing:.04em}
+.q-zoom{fill:var(--zoom)}.q-lane{stroke:var(--rule);stroke-width:2}.tB .q-lane,.tA .q-lane{stroke:color-mix(in srgb,var(--ink) 14%,transparent)}
+.q-stamp{fill:var(--fed)}.q-stamp0{fill:none;stroke:var(--goldtx);stroke-width:2;stroke-dasharray:5 4}
+.fig .plot use:hover{opacity:.85}
+@media (max-width:940px){.hero:has(.cmap) .hero-in{padding:0 24px;gap:0}.hero:has(.cmap) .hero-t{padding:30px 0 26px}.hero:has(.cmap) .hero-v{max-width:none}}
+@media (min-width:721px) and (max-width:940px){.hero:has(.cmap) .hero-v{margin:0 -24px;padding:0 52px 0 24px;overflow:hidden}}
+@media (min-width:721px) and (max-width:830px){.plot-w{margin-left:-16px;margin-right:-16px}}
+@media (max-width:720px){
+  .cnt{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.cnt>div b{font-size:27px}.cnt>div span{font-size:13px;line-height:1.6;word-break:keep-all}
+  section{padding:52px 0 54px}section.src,.src{padding-top:60px}.fig{margin-top:46px}h3.subh{margin-top:46px}.kn{padding-bottom:22px}
+  .map-w{display:none}.map-n{display:block}
+  .hero:has(.cmap) .hero-in{padding:0 20px}.hero:has(.cmap) .hero-t{padding:12px 0 0}.h1b{margin-top:14px}.asof{margin-top:12px}.hero:has(.cmap) .map-n{margin:0 -20px;width:calc(100% + 40px);overflow:hidden}.hero:has(.cmap) .hero-v .cap{margin:8px -12px 16px;background:none}
+  .prog{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr;padding:18px 14px 18px}
+  .prog li{display:block;padding:20px 0 0;font-size:12.5px;line-height:1.45;text-align:center}
+  .prog li b{font-size:13px;min-width:0;letter-spacing:-.02em}
+  .prog li::before,.prog li.now::before{left:50%;transform:translateX(-50%);top:3px}.prog li.now::before{top:-1px}
+  .prog li::after,.prog li.next::after,.prog li.now::after{left:50%;right:-50%;top:8px;bottom:auto;width:auto;height:1px}
+  .keys{padding:14px 0 18px}.keys>div,.keys>div:first-child{display:grid;grid-template-columns:128px minmax(0,1fr);gap:14px;align-items:center;padding:13px 0}
+  .keys b{font-size:30px;white-space:normal}.keys b small{font-size:.5em;margin-left:.2em}.keys>div>span{margin-top:0;font-size:15px;line-height:1.55}
+}
+/* 點開「看數字」：表格太寬就在自己的框裡左右滑，不要把整頁撐寬（2026-12-22 查到手機上會撐寬） */
+.dt[open]{min-width:0;max-width:100%}
+
+/* 這篇自帶的圖表樣式 */
+
+/* 12/19 以前文章的圖表補充 */
+:root{--mid-bg:color-mix(in srgb,var(--gold) 15%,var(--paper));--tw-bg:var(--mid-bg)}:root[data-mode="dark"]{--mid-bg:color-mix(in srgb,var(--gold) 26%,var(--paper));--bad-bg:color-mix(in srgb,var(--bad) 26%,var(--paper))}
+.ms .bars i{background:var(--b-net)}.ms .bars i.wait{background:var(--mid)}
+.seg.no{background:repeating-linear-gradient(45deg,var(--b-oth) 0 6px,transparent 6px 12px)}.seg.no[class*=" "]{box-shadow:inset 0 0 0 1px var(--b-oth)}.seg.oth,.seg.real{background:var(--b-oth)}.keyl i.hatch{background:repeating-linear-gradient(45deg,var(--b-oth) 0 3px,transparent 3px 6px)!important;box-shadow:inset 0 0 0 1px var(--b-oth)}
+.ptbl .hi,.ctbl .hi{color:var(--goldtx)}.ptbl .ok,.ctbl .ok{color:var(--acc)}.ptbl .bad,.ctbl .bad{color:var(--bad)}.ptbl tr.flip small{margin-left:.6em}
+.rr .nm small{display:block;font-weight:400;font-size:13.5px;color:var(--ink3)}
+.pchart .br .tr i.out{background:var(--bad)}.pr.now .pn{color:var(--goldtx)}
+ol.tl li.big.us::before{background:var(--fed);border-color:var(--fed)}ol.tl .d{word-break:keep-all;overflow-wrap:normal}
+ol.ladder,section ol.steps{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--rule)}ol.ladder li,section ol.steps li{position:relative;padding:11px 0 11px 26px;border-bottom:1px solid var(--rule);line-height:1.6;color:var(--ink2)}ol.ladder li b,section ol.steps li b{display:inline-block;min-width:9.5em;margin-right:14px;color:var(--ink)}ol.ladder li::before,section ol.steps li::before{content:"";position:absolute;left:2px;top:18px;width:11px;height:11px;border-radius:50%;box-sizing:border-box;border:1.5px solid var(--ink3)}ol.ladder li.done::before,section ol.steps li.done::before{background:var(--fed);border-color:var(--fed)}ol.ladder li.now::before,section ol.steps li.now::before{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 4px var(--mid-bg)}ol.ladder li.now b,section ol.steps li.now b{color:var(--goldtx)}
+.ruler{display:flex;margin-top:14px;font-size:14px;color:var(--ink2)}.ruler>span{border-top:2px solid var(--b-add);padding:6px 8px 0;text-align:center;min-width:0;text-wrap:balance}.ruler>span.wait{border-top-color:var(--gold)}.ms .ruler>span:not(.wait){border-top-color:var(--rule)}
+.bg-cards,.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 48px;margin-top:18px}.gloss{font-size:16px;line-height:1.8;color:var(--ink2)}.gloss>div,.bgc{border-top:1px solid var(--rule);padding-top:14px}.gloss>div>b:first-child{display:block;color:var(--ink)}.bgc h3{font-size:19px;line-height:1.6}.bgc p,.bgc li{font-size:16px;line-height:1.8;color:var(--ink2);margin-top:8px}.bgc ul,.myth ul{padding-left:1.2em;margin:0}
+.myth{margin-top:26px;background:var(--mid-bg);padding:18px 22px;font-size:16px;line-height:1.8}.myth h3{font-size:18px;color:var(--goldtx)}.myth li{margin-top:8px}
+.aside-fig sup a{color:var(--ink2)}.cc .top.row{float:none;flex-wrap:wrap;margin:0 0 8px}.card.cc .top{float:none;flex-wrap:wrap;align-items:center;margin:0 0 8px;font-size:18px;line-height:1.5}
+.rkey i.net{background:var(--b-net)}.rkey i.add{background:var(--b-add)}.rkey i.oth{background:var(--b-oth)}
+.nr .d small{display:block;font-family:var(--sans);font-weight:400;font-size:14.5px;line-height:1.6;color:var(--ink3)}
+.ctbl caption,.ptbl caption{text-align:left;font-weight:700;font-size:17px;line-height:1.6;padding:0 0 12px;color:var(--ink)}.ctbl caption.note,.ptbl caption.note{font-weight:400;font-size:15px;color:var(--ink2)}
+.ctbl td:first-child{min-width:7.6em}.ctbl td:first-child div>small{display:block}.g:empty{height:64px}.g>.g2{grid-column:text/end;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 40px;margin-top:80px}.g>.bg-cards,.g>.gloss,.g>.myth{grid-column:text/end}.g>.bg-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.chip{margin-right:.5em}.rul .r .chip{margin-right:0}.seg.ok,i[style*="var(--ok)"]{box-shadow:inset 0 0 0 1.5px var(--fed)}
+.f-prop{--c:var(--gold)}.f-alt{--c:var(--bad)}.qline{display:block;margin-top:8px;font-size:15px;line-height:1.7;color:var(--ink3)}section .kicker{font-size:14px;font-weight:700;color:var(--ink3);margin:0}
+.pr .br .tr i.c-zero{background:var(--ok)!important;min-width:4px}
+@media(max-width:820px){.ctbl caption{display:block;width:auto;padding:14px 0 4px}.ctbl td:first-child small{display:block}.ctbl td:first-child{min-width:0}.g>.g2,.g>.bg-cards{grid-template-columns:1fr}.g>.g2,.g>.bg-cards,.g>.gloss,.g>.myth{grid-column:text}ol.ladder li b,section ol.steps li b{display:block;margin-right:0}.ptbl:not(.fit) td:last-child:not(.num){min-width:15em}.bg-cards,.gloss{grid-template-columns:1fr}.ruler{font-size:13px}.ruler>span{padding-left:3px;padding-right:3px}.ruler>span:not(.s){min-width:3.6em}.ptbl td:first-child{min-width:7em}}
+.tone-mid>.h,.tone-bad>.h{padding:10px 14px}
+.fnote p{overflow-wrap:anywhere}.note .hi{color:var(--goldtx)}.note .ok{color:var(--acc)}.note .bad{color:var(--bad)}
+.fig>.plot2:first-child>.rul{border-top:0;margin-top:0;padding-top:0}.fig>.plot2:first-child>:first-child>h4:first-child,.fig>.plot2:first-child>:first-child>:first-child>h4:first-child{margin-top:0}
+</style><style>:root{--hero:#a93c24;--hero2:#99331d;--heroink:#fff5ea;--heromut:#ffdccb;--heroline:#c9694f;--bright:#ffecca;--acc:#bd4a2f;--fed:#bd4a2f;--fedsoft:#f9e2da;--gold:#007e9b;--goldtx:#005f75;--over:#bd4a2f;--under:#e8ab97;--t5:#e8ab97;--t10:#bd4a2f;--t15:#007e9b;--tintA:#fdf6f3;--tintB:#eef5f5;--srcu:#ffc74a;--srcut:#3d1208;--onA:#0b1512;--onB:#ffffff;--onH:#ffffff;--cland:#b55640;--csea:#a93c24;--cbord:#c3745f;--csub:#d08f7d;--croute:#fff5ea}</style>
+</head>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="hatch" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="var(--rule)"/><line x1="0" y1="0" x2="0" y2="7" stroke="var(--ink3)" stroke-width="2"/></pattern></defs></svg>
+<header class="hero">
+<div class="site"><a class="brand" href="../../index.html">charles16888</a><nav aria-label="網站"><a href="../../category.html?cat=sectors">族群</a><a href="../../category.html?cat=taiex">大盤</a><a href="../../category.html?cat=calendar">行事曆</a><a href="../../category.html?cat=txo">選擇權</a><a href="../../category.html?cat=chips">籌碼</a><a href="../../category.html?cat=stocks">個股</a><a href="../../category.html?cat=research">研報統計</a><a href="../../category.html?cat=us-watch">美股觀察</a><a href="../../category.html?cat=ai-research">AI 研析</a><a href="../../category.html?cat=news-analysis" aria-current=page>新聞解析</a></nav></div>
+<div class="hero-in"><div class="hero-t"><p class="kick">新<span class="nb">聞解析</span></p>
+<h1><span class="h1a">台灣景氣紅燈<br>連亮12⁠個月</span><span class="h1b"><span class="ph">11⁠月<wbr>降到<wbr>39分，</span><span class="ph">領先指標<wbr>連<wbr>2⁠個月<wbr>下滑</span></span></h1><p class="asof">資料截至 2026-⁠12-⁠29 02:41（台<span class="nb">灣時間）</span></p></div>
+<div class="hero-v"><svg class="map-w cvis" viewBox="0 0 622 440" role="img" aria-label="封面圖：封面的長條：景氣紅燈連續亮 3 個月以上的四次，這次 12 個月最長。月數依國發會現行附表清點。" xmlns="http://www.w3.org/2000/svg"><rect x="21.77" y="318.55" width="111.96" height="87.85" fill="var(--heroline)" rx="4" /><text x="77.75" y="309.43" style="font-size:24px;font-weight:700;fill:var(--heroink)" text-anchor="middle">3 個月</text><text x="77.75" y="429.6" style="font-size:16px;font-weight:500;fill:var(--heroink)" text-anchor="middle">1987年</text><rect x="177.27" y="289.27" width="111.96" height="117.13" fill="var(--heroline)" rx="4" /><text x="233.25" y="280.15" style="font-size:24px;font-weight:700;fill:var(--heroink)" text-anchor="middle">4 個月</text><text x="233.25" y="429.6" style="font-size:16px;font-weight:500;fill:var(--heroink)" text-anchor="middle">2010年</text><rect x="332.77" y="142.85" width="111.96" height="263.55" fill="var(--heroline)" rx="4" /><text x="388.75" y="133.73" style="font-size:24px;font-weight:700;fill:var(--heroink)" text-anchor="middle">9 個月</text><text x="388.75" y="429.6" style="font-size:16px;font-weight:500;fill:var(--heroink)" text-anchor="middle">2021年</text><rect x="488.27" y="55" width="111.96" height="351.4" fill="var(--bright)" rx="4" /><text x="544.25" y="42.08" style="font-size:34px;font-weight:800;fill:var(--bright)" text-anchor="middle">12 個月</text><text x="544.25" y="429.6" style="font-size:16px;font-weight:700;fill:var(--heroink)" text-anchor="middle">這次</text><rect x="0" y="406.4" width="622" height="1.5" fill="var(--heromut)" /></svg><svg class="map-n cvis" viewBox="0 0 390 300" role="img" aria-label="封面圖：封面的長條：景氣紅燈連續亮 3 個月以上的四次，這次 12 個月最長。月數依國發會現行附表清點。" xmlns="http://www.w3.org/2000/svg"><rect x="13.65" y="215.84" width="70.2" height="58.61" fill="var(--heroline)" rx="4" /><text x="48.75" y="209.38" style="font-size:17px;font-weight:700;fill:var(--heroink)" text-anchor="middle">3 個月</text><text x="48.75" y="293.3" style="font-size:13px;font-weight:500;fill:var(--heroink)" text-anchor="middle">1987年</text><rect x="111.15" y="196.3" width="70.2" height="78.15" fill="var(--heroline)" rx="4" /><text x="146.25" y="189.84" style="font-size:17px;font-weight:700;fill:var(--heroink)" text-anchor="middle">4 個月</text><text x="146.25" y="293.3" style="font-size:13px;font-weight:500;fill:var(--heroink)" text-anchor="middle">2010年</text><rect x="208.65" y="98.61" width="70.2" height="175.84" fill="var(--heroline)" rx="4" /><text x="243.75" y="92.15" style="font-size:17px;font-weight:700;fill:var(--heroink)" text-anchor="middle">9 個月</text><text x="243.75" y="293.3" style="font-size:13px;font-weight:500;fill:var(--heroink)" text-anchor="middle">2021年</text><rect x="306.15" y="40" width="70.2" height="234.45" fill="var(--bright)" rx="4" /><text x="341.25" y="30.88" style="font-size:24px;font-weight:800;fill:var(--bright)" text-anchor="middle">12 個月</text><text x="341.25" y="293.3" style="font-size:13px;font-weight:700;fill:var(--heroink)" text-anchor="middle">這次</text><rect x="0" y="274.45" width="390" height="1.5" fill="var(--heromut)" /></svg><p class="cap">封面的長條：景氣紅燈連續亮 3 個月以上的四次，這次 12 個月最長。月數依國發會現行附<span class="nb">表清點。</span></p></div></div><div class="prog-w"><ol class="prog" aria-label="進度：11 月 27 日公布 10 月燈號、12 月 28 日公布 11 月燈號（現在）、2027 年 1 月 8 日出口數字、1 月 22 日貨幣數字、1 月 28 日公布 12 月燈號"><li class="done"><b>10⁠月<wbr/>燈號</b><span class="pd">11-⁠27</span></li><li class="now"><b>11⁠月<wbr/>燈號</b><span class="pd">12-⁠28</span></li><li class="next"><b>出口<wbr/>數字</b><span class="pd">01-⁠08</span></li><li class="next"><b>貨幣<wbr/>數字</b><span class="pd">01-⁠22</span></li><li class="next"><b>12⁠月<wbr/>燈號</b><span class="pd">01-⁠28</span></li></ol></div></header>
+<div class="g"><div class="keys full" role="group" aria-label="三個重點：紅燈連亮 12 個月，過去最長 9 個月；11 月 39 分，再少 2 分就不是紅燈；領先指標 11 月比上月下滑 0.18%"><div><b>12<small><span class="nb">個月</span></small></b><span>紅燈連續亮的月數<br/>過去最長 <span class="nb">9 個月<sup><a href="#fn3">3</a></sup></span></span></div><div><b>39<small>分</small></b><span>比 10 月少 1 分<br/>再少 2 分<span class="nb">就不是紅燈<sup><a href="#fn1">1</a><a href="#fn6">6</a></sup></span></span></div><div><b>-0.18%</b><span>11 月領先指標月變動<br/>10 月也改成 -<span class="nb">0.07%<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></span></span></div></div></div>
+<div class="g concl-w"><div class="full concl-r"></div><h2 class="lab clh">先看結論</h2><div class="w clb"><dl class="know"><div><dt>之前已經知道的</dt><dd>國發會 11/27 公布 10 月燈號是 40 分、紅燈，當時說領先指標比上月上升 <span class="nb">0.46%。<sup><a href="#fn4">4</a></sup></span></dd></div><div><dt>這次新增的</dt><dd>12/28 公布的 11 月燈號是 39 分，連續第 12 個月紅燈；1984 年以來，之前最長是 <span class="nb">9 個月。<span class="rj">研究者推算</span></span> 領先指標 11 月下滑 0.18%，10 月也從上升改成下滑 <span class="nb">0.07%。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn3">3</a></sup></span></dd></div><div><dt>還沒定的</dt><dd>領先指標每個月都會重算，10、11 月的下滑之後還可能再改。燈號離掉出紅燈只差 <span class="nb">2 分。<span class="rj">研究者推算</span><sup><a href="#fn6">6</a><a href="#fn9">9</a></sup></span></dd></div><div><dt>下一個驗證點</dt><dd>2027-⁠01-⁠28 下午 4 時，國發會公布 12 月燈號。分數在 37 分以下，連續紅<span class="nb">燈就中斷。<sup><a href="#fn1">1</a><a href="#fn6">6</a></sup></span></dd></div></dl><nav class="jump">
+<a href="#s1">看 39 分怎麼算、哪幾項在降溫 ↓</a>
+<a href="#s2">看 10 月怎麼從升改成降 ↓</a>
+<a href="#s6">看接下來哪一天看什麼 ↓</a>
+</nav><details class="pop">
+<summary>來源等級說明</summary>
+<div>
+<p><span class="lv lvA">A</span> 國發會、主計總處等主管機關的原文<span class="nb">或統計</span></p>
+<p><span class="lv lvB">B</span> 兩個以上獨立來源一致（這篇沒<span class="nb">有用到）</span></p>
+<p><span class="lv lvC">C</span> 媒體報導，包括幾家媒體轉述同一場<span class="nb">記者會</span></p>
+<p><span class="lv lvU">單方說法</span> 當事人自己的主張或預測（這篇沒有<span class="nb">單獨列）</span></p>
+<p><span class="rj">研究者推算</span> 用官方數字算出來或逐月清點出來的，文件沒有<span class="nb">直接寫</span></p>
+</div>
+</details></div></div>
+<main><div class="rail"><nav class="toc" aria-label="這篇的章節"><a href="#s1"><i>1</i><span>原文寫了什麼</span></a><a href="#s2"><i>2</i><span>標題差在哪</span></a><a href="#s3"><i>3</i><span>規模與時間線</span></a><a href="#s4"><i>4</i><span>各方怎麼說</span></a><a href="#s5"><i>5</i><span>對台灣</span></a><a href="#s6"><i>6</i><span>接下來看什麼</span></a><a href="#sources"><i>·</i><span>來源</span></a></nav></div><section id="s1" class=""><div class="g"><h2 class="sec"><span class="k"><i>1</i>原文寫了什麼</span><span class="c"><span class="ph">11 月 39 分<wbr>仍<wbr>是<wbr>紅燈，</span><span class="ph">少的 1 分<wbr>來自 M1B<wbr>（隨時<wbr>能動用的錢）<wbr>增速<wbr>變慢</span></span></h2><p class="take">景氣燈號由 9 項數據打分數加總，38 分以上是紅燈，代表景氣熱絡。11 月有 6 項紅燈，只有 M1B 換燈，從綠燈降到黃藍燈，國發會說是受資金淨匯出（流出台灣的錢比流進來的多）等影響。出口和生產還是紅燈，但增速比 <span class="nb">10 月慢。<sup><a href="#fn1">1</a><a href="#fn6">6</a><a href="#fn7">7</a></sup></span></p><div class="g3 w">
+<div class="card gc gok">
+<h3><span class="ph">同時指標：</span><span class="ph">上升</span></h3>
+<p class="sub">看現在<span class="nb">的景氣</span></p>
+<ul>
+<li>11 月是 107.21，比上月上升 <span class="nb">1.02%。<sup><a href="#fn1">1</a></sup></span></li>
+<li>7 項裡 6 項上升，只有批發、零售及餐飲業營業額下滑。國發會官員說，主要是前一年普發現金，墊高了比<span class="nb">較的基準。<sup><a href="#fn1">1</a><a href="#fn20">20</a></sup></span></li>
+</ul>
+</div>
+<div class="card gc g232">
+<h3><span class="ph">燈號：</span><span class="ph">紅燈，</span><span class="ph">少 1 分</span></h3>
+<p class="sub">給景氣<span class="nb">打分數</span></p>
+<ul>
+<li>11 月 39 分，10 月 <span class="nb">40 分。<sup><a href="#fn1">1</a></sup></span></li>
+<li>M1B 換燈，其他 8 項的燈<span class="nb">號都沒變。<sup><a href="#fn1">1</a></sup></span></li>
+</ul>
+</div>
+<div class="card gc gno">
+<h3><span class="ph">領先指標：</span><span class="ph">下滑</span></h3>
+<p class="sub">看接下來<span class="nb">的景氣</span></p>
+<ul>
+<li>11 月是 103.08，比上月下滑 <span class="nb">0.18%。<sup><a href="#fn1">1</a></sup></span></li>
+<li>7 項裡 5 項下滑，外銷訂單和建築開工這 <span class="nb">2 項上升。<sup><a href="#fn1">1</a></sup></span></li>
+</ul>
+</div>
+</div><div class="oqs"><details class="oq"><summary><span><b>原文</b>國發會 11 月份<wbr>景氣<wbr>概況<wbr>新聞稿，<wbr>第 1 段</span></summary><q>115⁠年11⁠月景氣對策信號綜合判斷分數為39分，較上月減少1分，燈號續呈紅燈；其中，貨幣總計數M1B受資金淨匯出等影響，由綠燈轉呈黃藍燈；另領先指標經回溯修正後轉為下滑，同時指標續呈上升，顯示國內經濟穩健成長，但須密切關注後續變化。</q></details></div><figure class="fig w"><figcaption><h3 class="ft"><span class="ph">39 分裡<wbr>有 30 分，</span><span class="ph">來自 6 個亮紅燈的<wbr>項目</span></h3><p class="fs">每一項依冷熱給 1 到 5 分：藍燈 1 分、黃藍燈 2 分、綠燈 3 分、黃紅燈 4 分、紅燈 5 分。從左邊的總分 39 分往右分成四條，每一條是一組項目拿到的分數，越粗分<span class="nb">數越多。</span></p></figcaption><div class="plot plot-w"><svg class="" viewBox="0 0 936 419.95" role="img" aria-label="39 分裡有 30 分，來自 6 個亮紅燈的項目" xmlns="http://www.w3.org/2000/svg"><text class="lbs" x="0" y="42" >11月總分</text><text class="num40" x="0" y="86" >39</text><text class="ax" x="0" y="110" >分</text><text class="ax" x="0" y="132" >滿分 45 分</text><path class="q-soft" d="M212,22C356,22 356,22 500,22H650v135.38H500C356,157.38 356,157.38 212,157.38z" data-t="6 項紅燈|30 分|每項 5 分" /><path class="q-soft" d="M649.5,22H762l22,67.69L762,157.38H649.5z" data-t="6 項紅燈|30 分|每項 5 分" /><text class="q-on q-onA" x="506" y="95.69" >6 項紅燈</text><text class="num32" x="796" y="92.69" >30</text><text class="ax" x="796" y="113.69" >分</text><text class="axs" x="506" y="174.38" >每項 5 分</text><path class="q-soft" d="M212,157.38C356,157.38 356,220.38 500,220.38H650v18.05H500C356,238.44 356,175.44 212,175.44z" data-t="加班工時|4 分|黃紅燈" /><path class="q-soft" d="M649.5,220.38H762l11.42,9.03L762,238.44H649.5z" data-t="加班工時|4 分|黃紅燈" /><text class="vl lbh" x="506" y="212.38" >加班工時</text><text class="num32" x="796" y="232.41" >4</text><text class="ax" x="796" y="253.41" >分</text><text class="axs" x="506" y="255.44" >黃紅燈</text><path class="q-soft" d="M212,175.44C356,175.44 356,301.44 500,301.44H650v13.54H500C356,314.97 356,188.97 212,188.97z" data-t="製造業氣候測驗點|3 分|綠燈" /><path class="q-soft" d="M649.5,301.44H762l10.06,6.77L762,314.97H649.5z" data-t="製造業氣候測驗點|3 分|綠燈" /><text class="vl lbh" x="506" y="293.44" >製造業氣候測驗點</text><text class="num32" x="796" y="311.21" >3</text><text class="ax" x="796" y="332.21" >分</text><text class="axs" x="506" y="331.97" >綠燈</text><path class="q-hotf" d="M212,188.97C356,188.97 356,381.44 500,381.44H650v9.03H500C356,390.46 356,198 212,198z" data-t="M1B|2 分|黃藍燈，10 月是 3 分" /><path class="q-hotf" d="M649.5,381.44H762l8.71,4.51L762,390.46H649.5z" data-t="M1B|2 分|黃藍燈，10 月是 3 分" /><text class="vl lbh" x="506" y="373.44" >M1B</text><text class="num32" x="796" y="388.95" >2</text><text class="ax" x="796" y="409.95" >分</text><text class="axs" x="506" y="407.46" >黃藍燈，10 月是 3 分</text></svg></div><div class="plot plot-n"><svg class="" viewBox="0 0 350 462.77" role="img" aria-label="39 分裡有 30 分，來自 6 個亮紅燈的項目" xmlns="http://www.w3.org/2000/svg"><text class="lbs" x="0" y="16" >11月總分</text><text class="num32" x="0" y="49" >39</text><text class="axs" x="56.36" y="34" >分</text><text class="axs" x="56.36" y="51" >滿分 45 分</text><path class="q-soft" d="M0,78C70,78 70,78 140,78H208v90.77H140C70,168.77 70,168.77 0,168.77z" data-t="6 項紅燈|30 分|每項 5 分" /><path class="q-soft" d="M207.5,78H260l12,45.38L260,168.77H207.5z" data-t="6 項紅燈|30 分|每項 5 分" /><text class="q-on q-ons q-onA" x="146" y="129.38" >6 項紅燈</text><text class="num20" x="278" y="126.38" >30</text><text class="axs" x="278" y="142.38" >分</text><text class="axs" x="350" y="185.77" text-anchor="end" >每項 5 分</text><path class="q-soft" d="M0,168.77C70,168.77 70,223.77 140,223.77H208v12.1H140C70,235.87 70,180.87 0,180.87z" data-t="加班工時|4 分|黃紅燈" /><path class="q-soft" d="M207.5,223.77H260l9.63,6.05L260,235.87H207.5z" data-t="加班工時|4 分|黃紅燈" /><text class="vl lbh" x="146" y="215.77" >加班工時</text><text class="num20" x="278" y="236.77" >4</text><text class="axs" x="278" y="252.77" >分</text><text class="axs" x="350" y="274.77" text-anchor="end" >黃紅燈</text><path class="q-soft" d="M0,180.87C70,180.87 70,312.77 140,312.77H208v9.08H140C70,321.85 70,189.95 0,189.95z" data-t="製造業氣候測驗點|3 分|綠燈" /><path class="q-soft" d="M207.5,312.77H260l8.72,4.54L260,321.85H207.5z" data-t="製造業氣候測驗點|3 分|綠燈" /><text class="vl lbh" x="146" y="304.77" >製造業氣候測驗點</text><text class="num20" x="278" y="325.77" >3</text><text class="axs" x="278" y="341.77" >分</text><text class="axs" x="350" y="363.77" text-anchor="end" >綠燈</text><path class="q-hotf" d="M0,189.95C70,189.95 70,401.77 140,401.77H208v6.05H140C70,407.82 70,196 0,196z" data-t="M1B|2 分|黃藍燈，10 月是 3 分" /><path class="q-hotf" d="M207.5,401.77H260l7.82,3.03L260,407.82H207.5z" data-t="M1B|2 分|黃藍燈，10 月是 3 分" /><text class="vl lbh" x="146" y="393.77" >M1B</text><text class="num20" x="278" y="414.77" >2</text><text class="axs" x="278" y="430.77" >分</text><text class="axs" x="350" y="452.77" text-anchor="end" >黃藍燈，10 月是 3 分</text></svg></div><div class="ff"><div class="fnote"><p>6 項紅燈是股價指數、工業生產、海關出口、機械及電機設備進口、製造業銷售量，以及批發、零售及餐飲業營業額。各項分數依官方公布的燈<span class="nb">號換算。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a><a href="#fn6">6</a></sup></span></p></div><details class="dt"><summary>看數字</summary><div class="dt-w"><table><thead><tr><th>去向</th><th>分</th><th>說明</th></tr></thead><tbody><tr><td>6 項紅燈</td><td>30</td><td>每項 5 分</td></tr><tr><td>加班工時</td><td>4</td><td>黃紅燈</td></tr><tr><td>製造業氣候測驗點</td><td>3</td><td>綠燈</td></tr><tr><td>M1B</td><td>2</td><td>黃藍燈，10 月是 3 分</td></tr><tr><td>11⁠月總分</td><td>39</td><td>滿分 45 分</td></tr></tbody></table></div></details></div></figure><figure class="fig w"><figcaption><h3 class="ft"><span class="ph">再少 2 分，</span><span class="ph">燈號<wbr>就會從紅燈<wbr>變成<wbr>黃<wbr>紅燈</span></h3><p class="fs">橫的方向是總分，從最低 9 分到最高 45 分。橫條是每一種燈號的範圍，點是最近兩個月<span class="nb">的分數。</span></p></figcaption><div class="plot plot-w"><svg class="" viewBox="0 0 936 328" role="img" aria-label="再少 2 分，燈號就會從紅燈變成黃紅燈" xmlns="http://www.w3.org/2000/svg"><line class="grid" x1="148.33" y1="24" x2="148.33" y2="326"/><text class="ax q-hp" x="148.33" y="18" text-anchor="middle" >10</text><line class="grid" x1="371.09" y1="24" x2="371.09" y2="326"/><text class="ax q-hp" x="371.09" y="18" text-anchor="middle" >20</text><line class="grid" x1="593.85" y1="24" x2="593.85" y2="326"/><text class="ax q-hp" x="593.85" y="18" text-anchor="middle" >30</text><line class="grid" x1="816.62" y1="24" x2="816.62" y2="326"/><text class="ax q-hp" x="816.62" y="18" text-anchor="middle" >40</text><text class="axs" x="0" y="18" >分</text><text class="lbs lbh" x="0" y="57" >藍燈（低迷）</text><rect class="q-soft" x="126.05" y="41" width="155.93" height="24" rx="3" data-t="藍燈（低迷）|9～16|9～16 分" /><text class="q-inb q-onA" x="134.05" y="58" >9～16</text><line class="grid" x1="0" y1="74" x2="936" y2="74"/><text class="lbs lbh" x="0" y="99" >黃藍燈（注意）</text><rect class="q-soft" x="304.26" y="83" width="111.38" height="24" rx="3" data-t="黃藍燈（注意）|17～22|17～22 分" /><text class="q-inb q-onA" x="312.26" y="100" >17～22</text><line class="grid" x1="0" y1="116" x2="936" y2="116"/><text class="lbs lbh" x="0" y="141" >綠燈（穩定）</text><rect class="q-soft" x="437.92" y="125" width="178.21" height="24" rx="3" data-t="綠燈（穩定）|23～31|23～31 分" /><text class="q-inb q-onA" x="445.92" y="142" >23～31</text><line class="grid" x1="0" y1="158" x2="936" y2="158"/><text class="lbs lbh" x="0" y="183" >黃紅燈（注意）</text><rect class="q-soft" x="638.41" y="167" width="111.38" height="24" rx="3" data-t="黃紅燈（注意）|32～37|32～37 分" /><text class="q-inb q-onA" x="646.41" y="184" >32～37</text><line class="grid" x1="0" y1="200" x2="936" y2="200"/><text class="lbs lbh" x="0" y="225" >紅燈（熱絡）</text><rect class="q-main" x="772.07" y="209" width="155.93" height="24" rx="3" data-t="紅燈（熱絡）|38～45|38～45 分" /><text class="q-inb q-onB" x="780.07" y="226" >38～45</text><line class="grid" x1="0" y1="242" x2="936" y2="242"/><text class="lbs lbh" x="0" y="267" >10 月的分數</text><circle class="q-calm" cx="816.62" cy="263" r="7" data-t="10 月的分數|40 分|40 分" /><text class="vl q-hp" x="825.62" y="268" >40 分</text><line class="grid" x1="0" y1="284" x2="936" y2="284"/><text class="lbs lbh" x="0" y="309" >11 月的分數</text><circle class="q-hit" cx="794.34" cy="305" r="7" data-t="11 月的分數|39 分|39 分" /><text class="vl q-hp q-hot" x="803.34" y="310" >39 分</text></svg></div><div class="plot plot-n"><svg class="" viewBox="0 0 350 510" role="img" aria-label="再少 2 分，燈號就會從紅燈變成黃紅燈" xmlns="http://www.w3.org/2000/svg"><line class="grid" x1="13.39" y1="24" x2="13.39" y2="508"/><text class="axs q-hp" x="14.96" y="18" text-anchor="middle" >10 分</text><line class="grid" x1="107.28" y1="24" x2="107.28" y2="508"/><text class="axs q-hp" x="107.28" y="18" text-anchor="middle" >20</text><line class="grid" x1="201.17" y1="24" x2="201.17" y2="508"/><text class="axs q-hp" x="201.17" y="18" text-anchor="middle" >30</text><line class="grid" x1="295.06" y1="24" x2="295.06" y2="508"/><text class="axs q-hp" x="295.06" y="18" text-anchor="middle" >40</text><text class="lbs lbh q-hp" x="0" y="49" >藍燈（低迷）</text><rect class="q-soft" x="4" y="58" width="65.72" height="24" rx="3" data-t="藍燈（低迷）|9～16|9～16 分" /><text class="q-inb q-onA" x="12" y="75" >9～16</text><line class="grid" x1="0" y1="100" x2="350" y2="100"/><text class="lbs lbh q-hp" x="0" y="117" >黃藍燈（注意）</text><rect class="q-soft" x="79.11" y="126" width="46.94" height="24" rx="3" data-t="黃藍燈（注意）|17～22|17～22 分" /><text class="vl q-hp" x="133.06" y="143" >17～22</text><line class="grid" x1="0" y1="168" x2="350" y2="168"/><text class="lbs lbh q-hp" x="0" y="185" >綠燈（穩定）</text><rect class="q-soft" x="135.44" y="194" width="75.11" height="24" rx="3" data-t="綠燈（穩定）|23～31|23～31 分" /><text class="q-inb q-onA" x="143.44" y="211" >23～31</text><line class="grid" x1="0" y1="236" x2="350" y2="236"/><text class="lbs lbh q-hp" x="0" y="253" >黃紅燈（注意）</text><rect class="q-soft" x="219.94" y="262" width="46.94" height="24" rx="3" data-t="黃紅燈（注意）|32～37|32～37 分" /><text class="vl q-hp" x="273.89" y="279" >32～37</text><line class="grid" x1="0" y1="304" x2="350" y2="304"/><text class="lbs lbh q-hp" x="0" y="321" >紅燈（熱絡）</text><rect class="q-main" x="276.28" y="330" width="65.72" height="24" rx="3" data-t="紅燈（熱絡）|38～45|38～45 分" /><text class="q-inb q-onB" x="284.28" y="347" >38～45</text><line class="grid" x1="0" y1="372" x2="350" y2="372"/><text class="lbs lbh q-hp" x="0" y="389" >10 月的分數</text><circle class="q-calm" cx="295.06" cy="410" r="7" data-t="10 月的分數|40 分|40 分" /><text class="vl q-hp" x="304.06" y="415" >40 分</text><line class="grid" x1="0" y1="440" x2="350" y2="440"/><text class="lbs lbh q-hp" x="0" y="457" >11 月的分數</text><circle class="q-hit" cx="285.67" cy="478" r="7" data-t="11 月的分數|39 分|39 分" /><text class="vl q-hp q-hot" x="294.67" y="483" >39 分</text></svg></div><div class="ff"><div class="fnote"><p>紅燈的下限是 38 分，39 分降到 37 分就是黃紅燈。黃紅燈和黃藍燈都是「注意」，提醒要看景氣是不是<span class="nb">在轉向。<span class="rj">研究者推算</span><sup><a href="#fn6">6</a><a href="#fn7">7</a></sup></span></p></div><details class="dt"><summary>看數字</summary><div class="dt-w"><table><thead><tr><th>項目</th><th>範圍</th><th>說明</th></tr></thead><tbody><tr><td>藍燈（低迷）</td><td>9⁠～⁠16 分</td><td>9⁠～⁠16</td></tr><tr><td>黃藍燈（注意）</td><td>17⁠～⁠22 分</td><td>17⁠～⁠22</td></tr><tr><td>綠燈（穩定）</td><td>23⁠～⁠31 分</td><td>23⁠～⁠31</td></tr><tr><td>黃紅燈（注意）</td><td>32⁠～⁠37 分</td><td>32⁠～⁠37</td></tr><tr><td>紅燈（熱絡）</td><td>38⁠～⁠45 分</td><td>38⁠～⁠45</td></tr><tr><td>10 月的分數</td><td>40 分</td><td>40 分</td></tr><tr><td>11 月的分數</td><td>39 分</td><td>39 分</td></tr></tbody></table></div></details></div></figure><figure class="fig w"><figcaption><h3 class="ft"><span class="ph">出口、<wbr>設備<wbr>進口<wbr>和生產<wbr>都還在大幅<wbr>成長，</span><span class="ph">但<wbr>比 10 月慢</span></h3><p class="fs">每一組是同一個項目 10 月和 11 月的年增率，也就是和前一年同一個月比增加多少，單位是 %。</p></figcaption><ul class="lg q-lg"><li><svg viewBox="0 0 18 18" aria-hidden="true"><circle class="q-pt0" cx="9" cy="9" r="6.4" /></svg>10 月</li><li><svg viewBox="0 0 18 18" aria-hidden="true"><circle class="q-calm" cx="9" cy="9" r="6.4" /></svg>11 月</li></ul><div class="plot plot-w"><svg class="" viewBox="0 0 936 400" role="img" aria-label="出口、設備進口和生產都還在大幅成長，但比 10 月慢" xmlns="http://www.w3.org/2000/svg"><line class="grid" x1="232.4" y1="22" x2="232.4" y2="400"/><text class="axs" x="232.4" y="16" text-anchor="middle" >0</text><line class="grid" x1="336.99" y1="22" x2="336.99" y2="400"/><text class="axs" x="336.99" y="16" text-anchor="middle" >20</text><line class="grid" x1="441.58" y1="22" x2="441.58" y2="400"/><text class="axs" x="441.58" y="16" text-anchor="middle" >40</text><line class="grid" x1="546.17" y1="22" x2="546.17" y2="400"/><text class="axs" x="546.17" y="16" text-anchor="middle" >60</text><line class="grid" x1="650.77" y1="22" x2="650.77" y2="400"/><text class="axs" x="650.77" y="16" text-anchor="middle" >80</text><line class="grid" x1="755.36" y1="22" x2="755.36" y2="400"/><text class="axs" x="755.36" y="16" text-anchor="middle" >100</text><line class="grid" x1="859.95" y1="22" x2="859.95" y2="400"/><text class="axs" x="859.95" y="16" text-anchor="middle" >120</text><text class="lbs" x="0" y="60" >機械及電機設備進口</text><line class="grid" x1="0" y1="82" x2="936" y2="82"/><path class="q-arr" d="M828.37,56H692.23" /><path class="q-arr" d="M699.23,50.5L691.73,56L699.23,61.5" /><circle class="q-pt0" cx="835.37" cy="56" r="6.4" data-t="機械及電機設備進口|10 月：115.3%|11 月：86.4%" /><circle class="q-main" cx="684.23" cy="56" r="7.4" data-t="機械及電機設備進口|10 月：115.3%|11 月：86.4%" /><text class="vl q-ink2 q-hp" x="848.37" y="61.5" >115.3%</text><text class="vlb q-hp" x="671.23" y="61.5" text-anchor="end" >86.4%</text><text class="lbs" x="0" y="112" >海關出口</text><line class="grid" x1="0" y1="134" x2="936" y2="134"/><path class="q-arr" d="M581.01,108H516.52" /><path class="q-arr" d="M523.52,102.5L516.02,108L523.52,113.5" /><circle class="q-pt0" cx="588.01" cy="108" r="6.4" data-t="海關出口|10 月：68%|11 月：52.8%" /><circle class="q-main" cx="508.52" cy="108" r="7.4" data-t="海關出口|10 月：68%|11 月：52.8%" /><text class="vl q-ink2 q-hp" x="601.01" y="113.5" >68%</text><text class="vlb q-hp" x="495.52" y="113.5" text-anchor="end" >52.8%</text><text class="lbs" x="0" y="164" >批發、零售及餐飲</text><line class="grid" x1="0" y1="186" x2="936" y2="186"/><circle class="q-pt0" cx="421.19" cy="160" r="6.4" data-t="批發、零售及餐飲|10 月：36.1%|11 月：33.6%" /><circle class="q-main" cx="408.12" cy="160" r="7.4" data-t="批發、零售及餐飲|10 月：36.1%|11 月：33.6%" /><text class="vlb q-hp" x="434.19" y="165.5" >36.1% → 33.6%</text><text class="lbs" x="0" y="216" >工業生產</text><line class="grid" x1="0" y1="238" x2="936" y2="238"/><circle class="q-pt0" cx="388.77" cy="212" r="6.4" data-t="工業生產|10 月：29.9%|11 月：27.5%" /><circle class="q-main" cx="376.22" cy="212" r="7.4" data-t="工業生產|10 月：29.9%|11 月：27.5%" /><text class="vlb q-hp" x="401.77" y="217.5" >29.9% → 27.5%</text><text class="lbs" x="0" y="261" >製造業銷售量</text><text class="axs" x="0" y="278" >幾乎持平</text><line class="grid" x1="0" y1="292" x2="936" y2="292"/><circle class="q-pt0" cx="350.28" cy="265" r="6.4" data-t="製造業銷售量|10 月：22.54%|11 月：22.51%" /><circle class="q-main" cx="350.12" cy="265" r="7.4" data-t="製造業銷售量|10 月：22.54%|11 月：22.51%" /><text class="vlb q-hp" x="363.28" y="270.5" >22.54% → 22.51%</text><text class="lbs lbh" x="0" y="315" >M1B</text><text class="axs" x="0" y="332" >唯一換燈的項目</text><line class="grid" x1="0" y1="346" x2="936" y2="346"/><circle class="q-pt0" cx="269.01" cy="319" r="6.4" data-t="M1B|10 月：7%|11 月：4.8%" /><circle class="q-hotf" cx="257.51" cy="319" r="7.4" data-t="M1B|10 月：7%|11 月：4.8%" /><text class="vlb q-hp q-hot" x="282.01" y="324.5" >7% → 4.8%</text><text class="lbs" x="0" y="369" >加班工時</text><text class="axs" x="0" y="386" >七項裡唯一加快</text><line class="grid" x1="0" y1="400" x2="936" y2="400"/><circle class="q-pt0" cx="260.12" cy="373" r="6.4" data-t="加班工時|10 月：5.3%|11 月：5.7%" /><circle class="q-main" cx="262.21" cy="373" r="7.4" data-t="加班工時|10 月：5.3%|11 月：5.7%" /><text class="vlb q-hp" x="275.21" y="378.5" >5.3% → 5.7%</text></svg></div><div class="plot plot-n"><svg class="" viewBox="0 0 350 464" role="img" aria-label="出口、設備進口和生產都還在大幅成長，但比 10 月慢" xmlns="http://www.w3.org/2000/svg"><line class="grid" x1="76.05" y1="22" x2="76.05" y2="464"/><text class="axs" x="76.05" y="16" text-anchor="middle" >0</text><line class="grid" x1="142.02" y1="22" x2="142.02" y2="464"/><text class="axs" x="142.02" y="16" text-anchor="middle" >50</text><line class="grid" x1="207.98" y1="22" x2="207.98" y2="464"/><text class="axs" x="207.98" y="16" text-anchor="middle" >100</text><line class="grid" x1="273.95" y1="22" x2="273.95" y2="464"/><text class="axs" x="273.95" y="16" text-anchor="middle" >150</text><text class="lbs q-hp" x="0" y="48" >機械及電機設備進口</text><path class="q-arr" d="M221.17,70H198.04" /><path class="q-arr" d="M205.04,64.5L197.54,70L205.04,75.5" /><circle class="q-pt0" cx="228.17" cy="70" r="6.4" data-t="機械及電機設備進口|10 月：115.3%|11 月：86.4%" /><circle class="q-main" cx="190.04" cy="70" r="7.4" data-t="機械及電機設備進口|10 月：115.3%|11 月：86.4%" /><text class="vl q-ink2 q-hp" x="241.17" y="75.5" >115.3%</text><text class="vlb q-hp" x="177.04" y="75.5" text-anchor="end" >86.4%</text><line class="grid" x1="0" y1="92" x2="350" y2="92"/><text class="lbs q-hp" x="0" y="110" >海關出口</text><path class="q-arr" d="M158.77,132H153.71" /><path class="q-arr" d="M160.71,126.5L153.21,132L160.71,137.5" /><circle class="q-pt0" cx="165.77" cy="132" r="6.4" data-t="海關出口|10 月：68%|11 月：52.8%" /><circle class="q-main" cx="145.71" cy="132" r="7.4" data-t="海關出口|10 月：68%|11 月：52.8%" /><text class="vl q-ink2 q-hp" x="178.77" y="137.5" >68%</text><text class="vlb q-hp" x="132.71" y="137.5" text-anchor="end" >52.8%</text><line class="grid" x1="0" y1="154" x2="350" y2="154"/><text class="lbs q-hp" x="0" y="172" >批發、零售及餐飲</text><circle class="q-pt0" cx="123.68" cy="194" r="6.4" data-t="批發、零售及餐飲|10 月：36.1%|11 月：33.6%" /><circle class="q-main" cx="120.38" cy="194" r="7.4" data-t="批發、零售及餐飲|10 月：36.1%|11 月：33.6%" /><text class="vlb q-hp" x="136.68" y="199.5" >36.1% → 33.6%</text><line class="grid" x1="0" y1="216" x2="350" y2="216"/><text class="lbs q-hp" x="0" y="234" >工業生產</text><circle class="q-pt0" cx="115.5" cy="256" r="6.4" data-t="工業生產|10 月：29.9%|11 月：27.5%" /><circle class="q-main" cx="112.33" cy="256" r="7.4" data-t="工業生產|10 月：29.9%|11 月：27.5%" /><text class="vlb q-hp" x="128.5" y="261.5" >29.9% → 27.5%</text><line class="grid" x1="0" y1="278" x2="350" y2="278"/><text class="lbs q-hp" x="0" y="296" >製造業銷售量</text><text class="axs q-hp" x="100.9" y="296" >幾乎持平</text><circle class="q-pt0" cx="105.79" cy="318" r="6.4" data-t="製造業銷售量|10 月：22.54%|11 月：22.51%" /><circle class="q-main" cx="105.75" cy="318" r="7.4" data-t="製造業銷售量|10 月：22.54%|11 月：22.51%" /><text class="vlb q-hp" x="118.79" y="323.5" >22.54% → 22.51%</text><line class="grid" x1="0" y1="340" x2="350" y2="340"/><text class="lbs lbh q-hp" x="0" y="358" >M1B</text><text class="axs q-hp" x="43.03" y="358" >唯一換燈的項目</text><circle class="q-pt0" cx="85.29" cy="380" r="6.4" data-t="M1B|10 月：7%|11 月：4.8%" /><circle class="q-hotf" cx="82.39" cy="380" r="7.4" data-t="M1B|10 月：7%|11 月：4.8%" /><text class="vlb q-hp q-hot" x="98.29" y="385.5" >7% → 4.8%</text><line class="grid" x1="0" y1="402" x2="350" y2="402"/><text class="lbs q-hp" x="0" y="420" >加班工時</text><text class="axs q-hp" x="70.6" y="420" >七項裡唯一加快</text><circle class="q-pt0" cx="83.05" cy="442" r="6.4" data-t="加班工時|10 月：5.3%|11 月：5.7%" /><circle class="q-main" cx="83.57" cy="442" r="7.4" data-t="加班工時|10 月：5.3%|11 月：5.7%" /><text class="vlb q-hp" x="96.57" y="447.5" >5.3% → 5.7%</text></svg></div><div class="ff"><div class="fnote"><p>10 月的數字用 12/28 修正後的版本。另外兩項沒有畫：股價指數只在表格列燈號，製造業營業氣候測驗點的單位是「點」，不<span class="nb">是年增率。<sup><a href="#fn1">1</a></sup></span></p></div><details class="dt"><summary>看數字</summary><div class="dt-w"><table><thead><tr><th>項目</th><th>10 月（%）</th><th>11 月（%）</th></tr></thead><tbody><tr><td>機械及電機設備進口</td><td>115.3</td><td>86.4</td></tr><tr><td>海關出口</td><td>68</td><td>52.8</td></tr><tr><td>批發、零售及餐飲</td><td>36.1</td><td>33.6</td></tr><tr><td>工業生產</td><td>29.9</td><td>27.5</td></tr><tr><td>製造業銷售量</td><td>22.54</td><td>22.51</td></tr><tr><td>M1B</td><td>7</td><td>4.8</td></tr><tr><td>加班工時</td><td>5.3</td><td>5.7</td></tr></tbody></table></div></details></div></figure><div class="tbl-wrap w">
+<table class="ctbl">
+<thead><tr><th>項目</th><th>11 月燈號</th><th>10 月到 11 月的變化</th></tr></thead>
+<tbody>
+<tr><td><div>貨幣總計數 M1B</div></td><td data-l="11 月​燈號"><div>黃藍燈，2 分（10 月是綠燈，3 分）</div></td><td data-l="10 月​到 11 月的​變化"><div>年增 7.0% 降到 <span class="nb">4.8%<sup><a href="#fn1">1</a></sup></span></div></td></tr>
+<tr><td><div>股<span class="nb">價指數</span></div></td><td data-l="11 月​燈號"><div>紅燈，5 分</div></td><td data-l="10 月​到 11 月的​變化"><div>增速較上月放緩，<span class="nb">分數不變<sup><a href="#fn1">1</a></sup></span></div></td></tr>
+<tr><td><div>工業生<span class="nb">產指數</span></div></td><td data-l="11 月​燈號"><div>紅燈，5 分</div></td><td data-l="10 月​到 11 月的​變化"><div>年增 29.9% 降到 <span class="nb">27.5%<sup><a href="#fn1">1</a></sup></span></div></td></tr>
+<tr><td><div>海關<span class="nb">出口值</span></div></td><td data-l="11 月​燈號"><div>紅燈，5 分</div></td><td data-l="10 月​到 11 月的​變化"><div>年增 68.0% 降到 <span class="nb">52.8%<sup><a href="#fn1">1</a></sup></span></div></td></tr>
+<tr><td><div>機械及電機設備<span class="nb">進口值</span></div></td><td data-l="11 月​燈號"><div>紅燈，5 分</div></td><td data-l="10 月​到 11 月的​變化"><div>年增 115.3% 降到 <span class="nb">86.4%<sup><a href="#fn1">1</a></sup></span></div></td></tr>
+<tr><td><div>製造業銷售<span class="nb">量指數</span></div></td><td data-l="11 月​燈號"><div>紅燈，5 分</div></td><td data-l="10 月​到 11 月的​變化"><div>年增 22.54% 降到 <span class="nb">22.51%<sup><a href="#fn1">1</a></sup></span></div></td></tr>
+<tr><td><div>批發、零售及餐飲業<span class="nb">營業額</span></div></td><td data-l="11 月​燈號"><div>紅燈，5 分</div></td><td data-l="10 月​到 11 月的​變化"><div>年增 36.1% 降到 <span class="nb">33.6%<sup><a href="#fn1">1</a></sup></span></div></td></tr>
+<tr><td><div>工業及服務業加<span class="nb">班工時</span></div></td><td data-l="11 月​燈號"><div>黃紅燈，4 分</div></td><td data-l="10 月​到 11 月的​變化"><div>年增 5.3% 升到 <span class="nb">5.7%<sup><a href="#fn1">1</a></sup></span></div></td></tr>
+<tr><td><div>製造業營業氣候<span class="nb">測驗點</span></div></td><td data-l="11 月​燈號"><div>綠燈，3 分</div></td><td data-l="10 月​到 11 月的​變化"><div>99.07 點升到 <span class="nb">99.66 點<sup><a href="#fn1">1</a></sup></span></div></td></tr>
+</tbody>
+</table>
+</div><p class="note">燈號用的是調整過季節因素的數字，所以和其他機關公布的不同：11 月出口年增，燈號是 52.8%，財政部是 44.8%（美元）或 53.1%（新臺幣）；M1B 年增，燈號是 4.8%，央行是 <span class="nb">4.69%。<sup><a href="#fn1">1</a><a href="#fn6">6</a><a href="#fn11">11</a><a href="#fn12">12</a></sup></span></p><details class="gloss-pop w"><summary><span>名詞速查<small>10 個</small></span></summary><dl><div><dt>景氣對策信號</dt><dd>就是景氣燈號，國發會用五種燈表示景氣冷熱。紅燈是熱絡，綠燈是穩定，藍燈<span class="nb">是低迷。</span></dd></div><div><dt>綜合判斷分數</dt><dd>9 項數據的得分加總，最低 9 分、最高 45 分，用來決定亮哪<span class="nb">一種燈。</span></dd></div><div><dt>檢查值</dt><dd>每一項的分級門檻。一項有四個檢查值，切成五段，對應<span class="nb">五種燈。</span></dd></div><div><dt>領先指標</dt><dd>用 7 項通常比景氣早變動的數據合成的指數，例如外銷訂單和建<span class="nb">築開工。</span></dd></div><div><dt>同時指標</dt><dd>用 7 項和景氣同步變動的數據合成的指數，例如工業生產和<span class="nb">用電量。</span></dd></div><div><dt>不含趨勢指數</dt><dd>把長期成長的部分拿掉，只看景氣起伏的版本。新聞說的領先指標升降，看的是<span class="nb">這一個。</span></dd></div><div><dt>回溯修正</dt><dd>每個月加入新資料後，把以前各月的數字整<span class="nb">條重算。</span></dd></div><div><dt>M1B</dt><dd>現金加上活期性存款，是民眾和企業隨時能動<span class="nb">用的錢。</span></dd></div><div><dt>年增率</dt><dd>和前一年同一個月比，增加或減少<span class="nb">的比例。</span></dd></div><div><dt>製造業營業氣候測驗點</dt><dd>台灣經濟研究院編的分數，反映製造業廠商對景氣<span class="nb">的看法。</span></dd></div></dl></details></div></section><section id="s2" class="tA"><div class="g"><h2 class="sec"><span class="k"><i>2</i>標題差在哪</span><span class="c"><span class="ph">領先指標<wbr>不是 11 月<wbr>才轉降：</span><span class="ph">國發會<wbr>重<wbr>算後，</span><span class="ph">10 月<wbr>就已經<wbr>下滑</span></span></h2><p class="take">11/27 公布時，10 月領先指標是上升 0.46%。一個月後整條數字重算，10 月變成下滑 0.07%，11 月再下滑 0.18%。所以現在看到的是連續 <span class="nb">2 個月下滑。<sup><a href="#fn2">2</a><a href="#fn4">4</a></sup></span></p><figure class="fig w first"><figcaption><h3 class="ft"><span class="ph">同一個 10 月，</span><span class="ph">上個月<wbr>公布時<wbr>還在升，</span><span class="ph">這次<wbr>改成<wbr>下滑</span></h3><p class="fs">兩條線都是領先指標（不含趨勢指數），差別只在公布的日期。看右邊：一條繼續往上，另一條從 9 月之後<span class="nb">往下彎。</span></p></figcaption><ul class="lg q-lg"><li><svg viewBox="0 0 18 18" aria-hidden="true"><path class="q-ln1" d="M0,9H18" /></svg>11/27 公布的版本</li><li><svg viewBox="0 0 18 18" aria-hidden="true"><path class="q-lnh" d="M0,9H18" /></svg>12/28 公布的版本</li></ul><div class="plot plot-w"><svg class="" viewBox="0 0 936 400" role="img" aria-label="同一個 10 月，上個月公布時還在升，這次改成下滑" xmlns="http://www.w3.org/2000/svg"><text class="ax" x="0" y="13" >指數</text><line class="axis" x1="38.16" y1="364" x2="794.19" y2="364"/><text class="ax" x="30.16" y="368.5" text-anchor="end" >98</text><line class="grid" x1="38.16" y1="280.5" x2="794.19" y2="280.5"/><text class="ax" x="30.16" y="285" text-anchor="end" >100</text><line class="grid" x1="38.16" y1="197" x2="794.19" y2="197"/><text class="ax" x="30.16" y="201.5" text-anchor="end" >102</text><line class="grid" x1="38.16" y1="113.5" x2="794.19" y2="113.5"/><text class="ax" x="30.16" y="118" text-anchor="end" >104</text><line class="grid" x1="38.16" y1="30" x2="794.19" y2="30"/><text class="ax" x="30.16" y="34.5" text-anchor="end" >106</text><text class="ax" x="42.16" y="388" text-anchor="middle" >2025/11</text><text class="ax" x="166.5" y="388" text-anchor="middle" >2026/1</text><text class="ax" x="290.84" y="388" text-anchor="middle" >2026/3</text><text class="ax" x="415.18" y="388" text-anchor="middle" >2026/5</text><text class="ax" x="539.52" y="388" text-anchor="middle" >2026/7</text><text class="ax" x="663.85" y="388" text-anchor="middle" >2026/9</text><text class="ax" x="788.19" y="388" text-anchor="middle" >2026/11</text><path class="q-ln1" d="M42.16,295.95L104.33,277.58L166.5,264.22L228.67,256.29L290.84,241.26L353.01,218.71L415.18,194.91L477.35,171.11L539.52,148.57L601.69,127.28L663.85,106.82L726.02,86.78" /><circle class="q-pt1" cx="726.02" cy="86.78" r="4.6" /><path class="q-lnh" d="M42.16,301.79L104.33,278.41L166.5,259.62L228.67,247.52L290.84,230.4L353.01,207.86L415.18,186.56L477.35,167.77L539.52,153.58L601.69,144.81L663.85,141.47L726.02,144.39L788.19,151.91" /><circle class="q-pth" cx="788.19" cy="151.91" r="4.6" /><text class="lbs lbh" x="739.02" y="83.78" >11/27 公布的版本</text><text class="vlb" x="739.02" y="101.78" >104.64</text><text class="lbs lbh q-hot" x="801.19" y="148.91" >12/28 公布的版本</text><text class="vlb q-hot" x="801.19" y="166.91" >103.08</text><rect class="hit" x="11.07" y="30" width="62.17" height="334" data-t="2025/11|11/27 公布的版本：99.63 指數|12/28 公布的版本：99.49 指數" /><rect class="hit" x="73.24" y="30" width="62.17" height="334" data-t="2025/12|11/27 公布的版本：100.07 指數|12/28 公布的版本：100.05 指數" /><rect class="hit" x="135.41" y="30" width="62.17" height="334" data-t="2026/1|11/27 公布的版本：100.39 指數|12/28 公布的版本：100.5 指數" /><rect class="hit" x="197.58" y="30" width="62.17" height="334" data-t="2026/2|11/27 公布的版本：100.58 指數|12/28 公布的版本：100.79 指數" /><rect class="hit" x="259.75" y="30" width="62.17" height="334" data-t="2026/3|11/27 公布的版本：100.94 指數|12/28 公布的版本：101.2 指數" /><rect class="hit" x="321.92" y="30" width="62.17" height="334" data-t="2026/4|11/27 公布的版本：101.48 指數|12/28 公布的版本：101.74 指數" /><rect class="hit" x="384.09" y="30" width="62.17" height="334" data-t="2026/5|11/27 公布的版本：102.05 指數|12/28 公布的版本：102.25 指數" /><rect class="hit" x="446.26" y="30" width="62.17" height="334" data-t="2026/6|11/27 公布的版本：102.62 指數|12/28 公布的版本：102.7 指數" /><rect class="hit" x="508.43" y="30" width="62.17" height="334" data-t="2026/7|11/27 公布的版本：103.16 指數|12/28 公布的版本：103.04 指數" /><rect class="hit" x="570.6" y="30" width="62.17" height="334" data-t="2026/8|11/27 公布的版本：103.67 指數|12/28 公布的版本：103.25 指數" /><rect class="hit" x="632.77" y="30" width="62.17" height="334" data-t="2026/9|11/27 公布的版本：104.16 指數|12/28 公布的版本：103.33 指數" /><rect class="hit" x="694.94" y="30" width="62.17" height="334" data-t="2026/10|11/27 公布的版本：104.64 指數|12/28 公布的版本：103.26 指數" /><rect class="hit" x="757.11" y="30" width="62.17" height="334" data-t="2026/11|11/27 公布的版本：沒有資料|12/28 公布的版本：103.08 指數" /><text class="axs" x="936" y="13" text-anchor="end" >縱軸從 98 開始</text></svg></div><div class="plot plot-n"><svg class="" viewBox="0 0 350 300" role="img" aria-label="同一個 10 月，上個月公布時還在升，這次改成下滑" xmlns="http://www.w3.org/2000/svg"><text class="axs" x="0" y="13" >指數</text><line class="axis" x1="35.36" y1="270" x2="282.79" y2="270"/><text class="axs" x="27.36" y="274.5" text-anchor="end" >98</text><line class="grid" x1="35.36" y1="210" x2="282.79" y2="210"/><text class="axs" x="27.36" y="214.5" text-anchor="end" >100</text><line class="grid" x1="35.36" y1="150" x2="282.79" y2="150"/><text class="axs" x="27.36" y="154.5" text-anchor="end" >102</text><line class="grid" x1="35.36" y1="90" x2="282.79" y2="90"/><text class="axs" x="27.36" y="94.5" text-anchor="end" >104</text><line class="grid" x1="35.36" y1="30" x2="282.79" y2="30"/><text class="axs" x="27.36" y="34.5" text-anchor="end" >106</text><text class="axs" x="39.36" y="290" text-anchor="middle" >2025/11</text><text class="axs" x="118.5" y="290" text-anchor="middle" >2026/3</text><text class="axs" x="197.65" y="290" text-anchor="middle" >2026/7</text><text class="axs" x="276.79" y="290" text-anchor="middle" >2026/11</text><path class="q-ln1" d="M39.36,221.1L59.14,207.9L78.93,198.3L98.72,192.6L118.5,181.8L138.29,165.6L158.07,148.5L177.86,131.4L197.65,115.2L217.43,99.9L237.22,85.2L257.01,70.8" /><circle class="q-pt1" cx="257.01" cy="70.8" r="4" /><path class="q-lnh" d="M39.36,225.3L59.14,208.5L78.93,195L98.72,186.3L118.5,174L138.29,157.8L158.07,142.5L177.86,129L197.65,118.8L217.43,112.5L237.22,110.1L257.01,112.2L276.79,117.6" /><circle class="q-pth" cx="276.79" cy="117.6" r="4" /><text class="vlb" x="266.01" y="76.3" >104.64</text><text class="vlb q-hot" x="285.79" y="123.1" >103.08</text><rect class="hit" x="29.46" y="30" width="19.79" height="240" data-t="2025/11|11/27 公布的版本：99.63 指數|12/28 公布的版本：99.49 指數" /><rect class="hit" x="49.25" y="30" width="19.79" height="240" data-t="2025/12|11/27 公布的版本：100.07 指數|12/28 公布的版本：100.05 指數" /><rect class="hit" x="69.04" y="30" width="19.79" height="240" data-t="2026/1|11/27 公布的版本：100.39 指數|12/28 公布的版本：100.5 指數" /><rect class="hit" x="88.82" y="30" width="19.79" height="240" data-t="2026/2|11/27 公布的版本：100.58 指數|12/28 公布的版本：100.79 指數" /><rect class="hit" x="108.61" y="30" width="19.79" height="240" data-t="2026/3|11/27 公布的版本：100.94 指數|12/28 公布的版本：101.2 指數" /><rect class="hit" x="128.4" y="30" width="19.79" height="240" data-t="2026/4|11/27 公布的版本：101.48 指數|12/28 公布的版本：101.74 指數" /><rect class="hit" x="148.18" y="30" width="19.79" height="240" data-t="2026/5|11/27 公布的版本：102.05 指數|12/28 公布的版本：102.25 指數" /><rect class="hit" x="167.97" y="30" width="19.79" height="240" data-t="2026/6|11/27 公布的版本：102.62 指數|12/28 公布的版本：102.7 指數" /><rect class="hit" x="187.75" y="30" width="19.79" height="240" data-t="2026/7|11/27 公布的版本：103.16 指數|12/28 公布的版本：103.04 指數" /><rect class="hit" x="207.54" y="30" width="19.79" height="240" data-t="2026/8|11/27 公布的版本：103.67 指數|12/28 公布的版本：103.25 指數" /><rect class="hit" x="227.33" y="30" width="19.79" height="240" data-t="2026/9|11/27 公布的版本：104.16 指數|12/28 公布的版本：103.33 指數" /><rect class="hit" x="247.11" y="30" width="19.79" height="240" data-t="2026/10|11/27 公布的版本：104.64 指數|12/28 公布的版本：103.26 指數" /><rect class="hit" x="266.9" y="30" width="19.79" height="240" data-t="2026/11|11/27 公布的版本：沒有資料|12/28 公布的版本：103.08 指數" /><text class="axs" x="350" y="13" text-anchor="end" >縱軸從 98 開始</text></svg></div><div class="ff"><div class="fnote"><p>10 月的指數從 104.64 改成 103.26，少了 1.38。11/27 的版本只到 <span class="nb">10 月。<span class="rj">研究者推算</span><sup><a href="#fn3">3</a><a href="#fn5">5</a></sup></span></p></div><details class="dt"><summary>看數字</summary><div class="dt-w"><table><thead><tr><th>時間</th><th>11/27 公布的版本（指數）</th><th>12/28 公布的版本（指數）</th></tr></thead><tbody><tr><td>2025/11</td><td>99.63</td><td>99.49</td></tr><tr><td>2025/12</td><td>100.07</td><td>100.05</td></tr><tr><td>2026/1</td><td>100.39</td><td>100.5</td></tr><tr><td>2026/2</td><td>100.58</td><td>100.79</td></tr><tr><td>2026/3</td><td>100.94</td><td>101.2</td></tr><tr><td>2026/4</td><td>101.48</td><td>101.74</td></tr><tr><td>2026/5</td><td>102.05</td><td>102.25</td></tr><tr><td>2026/6</td><td>102.62</td><td>102.7</td></tr><tr><td>2026/7</td><td>103.16</td><td>103.04</td></tr><tr><td>2026/8</td><td>103.67</td><td>103.25</td></tr><tr><td>2026/9</td><td>104.16</td><td>103.33</td></tr><tr><td>2026/10</td><td>104.64</td><td>103.26</td></tr><tr><td>2026/11</td><td>—</td><td>103.08</td></tr></tbody></table></div></details></div></figure><p>國發會每個月都會重算。通用說明列出四種原因：加入新資料、來源機關修正數據、季節調整，以及長期趨勢重估。這份說明寫於 2013 年，並稱整體走勢差異不大；這次為什麼連方向都改了，11 月新聞稿<span class="nb">沒有解釋。<sup><a href="#fn1">1</a><a href="#fn9">9</a></sup></span></p><p>同時指標也一起重算，但方向沒有變：10 月原本公布上升 0.38%，這次改成上升 <span class="nb">0.92%。<sup><a href="#fn2">2</a><a href="#fn4">4</a></sup></span></p><div class="oqs"><details class="oq"><summary><span><b>原文</b>國發會<wbr>問答<wbr>「為何<wbr>每月<wbr>發<wbr>布<wbr>之<wbr>景氣<wbr>指標，<wbr>均<wbr>回溯修正<wbr>歷史<wbr>資料？」<wbr>回覆<wbr>第 1 段</span></summary><q>目前本會每月均回溯修正景氣領先、同時及落後指標的歷史資料，主要基於下列原因：各構成項目每月加入新資料、原始資料發布機關修正數據、季節調整及長期趨勢等因素。為求以當期最新資訊精確反映景氣，每月發布景氣指標時均回溯修正整條時間數列，惟整體走勢差異並不大。</q></details></div><div class="vs w">
+<div class="vr">
+<div class="h">領先指標<wbr/>亦<wbr/>轉為<wbr/>下滑<small>鉅亨網內文，12/28</small></div>
+<div class="o"><small>要補<span class="nb">上起點</span></small>下滑從 10 月開始，11 月是第 2 個月。國發會 11/27 的說法還是 <q>領先及同時指標均續呈上升</q><span class="nb">。<sup><a href="#fn2">2</a><a href="#fn4">4</a><a href="#fn17">17</a></sup></span></div>
+</div>
+<div class="vr">
+<div class="h">國發會<wbr/>示警<wbr/>2027⁠年<wbr/>3大<wbr/>變數<wbr/>不容忽視<small>鉅亨網標題，12/28</small></div>
+<div class="o"><small>三項都有，年份是記者<span class="nb">會說的</span></small>新聞稿列了美國 AI 監管、各國關稅與出口管制、全球貨幣政策，但寫的是「展望未來」。談到「明年」的<span class="nb">是記者會。<sup><a href="#fn1">1</a><a href="#fn15">15</a><a href="#fn17">17</a></sup></span></div>
+</div>
+<div class="vr">
+<div class="h">國發會<wbr/>看好<wbr/>明年<wbr/>出口<wbr/>雙位數<wbr/>成長<small>自由財經標題，12/28</small></div>
+<div class="o"><small>數字是主計<span class="nb">總處的</span></small>國發會新聞稿寫的是 <q>我國出口動能可望延續</q>。雙位數的依據是主計總處預測 2027 年商品出口年增 18.63%，國發會官員在記者<span class="nb">會上引用。<sup><a href="#fn1">1</a><a href="#fn10">10</a><a href="#fn16">16</a><a href="#fn20">20</a></sup></span></div>
+</div>
+<div class="vr">
+<div class="h">持續<wbr/>刷新<wbr/>史上<wbr/>最長<wbr/>紅燈<wbr/>紀錄<small>中央社標題，12/28；工商時報也寫「創歷史最<span class="nb">長紀錄」</span></small></div>
+<div class="o"><small>1984 年以來<span class="nb">是最長</span></small>新聞稿只寫「續呈紅燈」。逐月清點國發會附表，這次 12 個月，之前最長是 9 個月。附表的分數從 1984 年 1 月<span class="nb">才開始。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a><a href="#fn3">3</a><a href="#fn18">18</a><a href="#fn19">19</a></sup></span></div>
+</div>
+<div class="vr">
+<div class="h">其餘<wbr/>八項<wbr/>燈號<wbr/>均<wbr/>維持<wbr/>不變<wbr/>（綠燈）<small>自由財經內文，12/28</small></div>
+<div class="o"><small>「不變」對，「綠燈」<span class="nb">不對</span></small>其餘 8 項是 6 項紅燈、1 項黃紅燈、<span class="nb">1 項綠燈。<sup><a href="#fn1">1</a><a href="#fn16">16</a></sup></span></div>
+</div>
+</div></div></section><section id="s3" class=""><div class="g"><h2 class="sec"><span class="k"><i>3</i>規模與時間線</span><span class="c"><span class="ph">紅燈<wbr>連<wbr>亮 12 個月，</span><span class="ph">比 2021 年<wbr>那次<wbr>多 3 個月；</span><span class="ph">領先指標 10 月起<wbr>往下</span></span></h2><p class="take">這波紅燈從 2025 年 12 月的 38 分開始，之後都在 39 到 41 分之間。反映現在的同時指標已經連升 14 個月，領先指標則在連升 14 個月之後，連降 <span class="nb">2 個月。<span class="rj">研究者推算</span><sup><a href="#fn3">3</a></sup></span></p><figure class="fig w first"><figcaption><h3 class="ft"><span class="ph">燈號<wbr>分數<wbr>一年來<wbr>都在紅燈區，</span><span class="ph">但<wbr>沒有<wbr>再往上</span></h3><p class="fs">每個點是一個月的總分，從 2023 年 12 月到 2026 年 11 月，共 36 個月。標出來的一段是這次的連<span class="nb">續紅燈。</span></p></figcaption><div class="plot plot-w"><svg class="" viewBox="0 0 936 400" role="img" aria-label="燈號分數一年來都在紅燈區，但沒有再往上" xmlns="http://www.w3.org/2000/svg"><text class="ax" x="0" y="13" >分</text><rect class="q-zoom" x="604.17" y="30" width="284.56" height="334" /><text class="lbgs" x="610.17" y="46" >連續 12 個月紅燈</text><line class="axis" x1="30.95" y1="364" x2="888.73" y2="364"/><text class="ax" x="22.95" y="368.5" text-anchor="end" >15</text><line class="grid" x1="30.95" y1="308.33" x2="888.73" y2="308.33"/><text class="ax" x="22.95" y="312.83" text-anchor="end" >20</text><line class="grid" x1="30.95" y1="252.67" x2="888.73" y2="252.67"/><text class="ax" x="22.95" y="257.17" text-anchor="end" >25</text><line class="grid" x1="30.95" y1="197" x2="888.73" y2="197"/><text class="ax" x="22.95" y="201.5" text-anchor="end" >30</text><line class="grid" x1="30.95" y1="141.33" x2="888.73" y2="141.33"/><text class="ax" x="22.95" y="145.83" text-anchor="end" >35</text><line class="grid" x1="30.95" y1="85.67" x2="888.73" y2="85.67"/><text class="ax" x="22.95" y="90.17" text-anchor="end" >40</text><line class="grid" x1="30.95" y1="30" x2="888.73" y2="30"/><text class="ax" x="22.95" y="34.5" text-anchor="end" >45</text><text class="ax" x="107.61" y="388" text-anchor="middle" >2024/3</text><text class="ax" x="204.5" y="388" text-anchor="middle" >2024/7</text><text class="ax" x="301.39" y="388" text-anchor="middle" >2024/11</text><text class="ax" x="398.28" y="388" text-anchor="middle" >2025/3</text><text class="ax" x="495.17" y="388" text-anchor="middle" >2025/7</text><text class="ax" x="592.06" y="388" text-anchor="middle" >2025/11</text><text class="ax" x="688.95" y="388" text-anchor="middle" >2026/3</text><text class="ax" x="785.84" y="388" text-anchor="middle" >2026/7</text><text class="ax" x="882.73" y="388" text-anchor="middle" >2026/11</text><path class="q-lnh" d="M34.95,286.07L59.17,230.4L83.39,208.13L107.61,185.87L131.84,141.33L156.06,130.2L180.28,107.93L204.5,141.33L228.73,96.8L252.95,152.47L277.17,174.73L301.39,152.47L325.62,107.93L349.84,141.33L374.06,119.07L398.28,141.33L422.51,163.6L446.73,185.87L470.95,208.13L495.17,208.13L519.39,185.87L543.62,152.47L567.84,141.33L592.06,119.07L616.28,107.93L640.51,96.8L664.73,74.53L688.95,96.8L713.17,85.67L737.4,96.8L761.62,74.53L785.84,74.53L810.06,85.67L834.29,74.53L858.51,85.67L882.73,96.8" /><circle class="q-pth" cx="882.73" cy="96.8" r="4.6" /><circle class="q-ptk" cx="34.95" cy="286.07" r="4" /><text class="vl q-hp" x="86.92" y="308.07" text-anchor="middle" >2023/12　22</text><circle class="q-ptk" cx="470.95" cy="208.13" r="4" /><text class="vl q-hp" x="470.95" y="230.13" text-anchor="middle" >2025/6　29</text><text class="num20 q-hot" x="895.73" y="103.8" >39</text><rect class="hit" x="22.84" y="30" width="24.22" height="334" data-t="2023/12|22 分" /><rect class="hit" x="47.06" y="30" width="24.22" height="334" data-t="2024/1|27 分" /><rect class="hit" x="71.28" y="30" width="24.22" height="334" data-t="2024/2|29 分" /><rect class="hit" x="95.5" y="30" width="24.22" height="334" data-t="2024/3|31 分" /><rect class="hit" x="119.73" y="30" width="24.22" height="334" data-t="2024/4|35 分" /><rect class="hit" x="143.95" y="30" width="24.22" height="334" data-t="2024/5|36 分" /><rect class="hit" x="168.17" y="30" width="24.22" height="334" data-t="2024/6|38 分" /><rect class="hit" x="192.39" y="30" width="24.22" height="334" data-t="2024/7|35 分" /><rect class="hit" x="216.62" y="30" width="24.22" height="334" data-t="2024/8|39 分" /><rect class="hit" x="240.84" y="30" width="24.22" height="334" data-t="2024/9|34 分" /><rect class="hit" x="265.06" y="30" width="24.22" height="334" data-t="2024/10|32 分" /><rect class="hit" x="289.28" y="30" width="24.22" height="334" data-t="2024/11|34 分" /><rect class="hit" x="313.5" y="30" width="24.22" height="334" data-t="2024/12|38 分" /><rect class="hit" x="337.73" y="30" width="24.22" height="334" data-t="2025/1|35 分" /><rect class="hit" x="361.95" y="30" width="24.22" height="334" data-t="2025/2|37 分" /><rect class="hit" x="386.17" y="30" width="24.22" height="334" data-t="2025/3|35 分" /><rect class="hit" x="410.39" y="30" width="24.22" height="334" data-t="2025/4|33 分" /><rect class="hit" x="434.62" y="30" width="24.22" height="334" data-t="2025/5|31 分" /><rect class="hit" x="458.84" y="30" width="24.22" height="334" data-t="2025/6|29 分" /><rect class="hit" x="483.06" y="30" width="24.22" height="334" data-t="2025/7|29 分" /><rect class="hit" x="507.28" y="30" width="24.22" height="334" data-t="2025/8|31 分" /><rect class="hit" x="531.51" y="30" width="24.22" height="334" data-t="2025/9|34 分" /><rect class="hit" x="555.73" y="30" width="24.22" height="334" data-t="2025/10|35 分" /><rect class="hit" x="579.95" y="30" width="24.22" height="334" data-t="2025/11|37 分" /><rect class="hit" x="604.17" y="30" width="24.22" height="334" data-t="2025/12|38 分" /><rect class="hit" x="628.4" y="30" width="24.22" height="334" data-t="2026/1|39 分" /><rect class="hit" x="652.62" y="30" width="24.22" height="334" data-t="2026/2|41 分" /><rect class="hit" x="676.84" y="30" width="24.22" height="334" data-t="2026/3|39 分" /><rect class="hit" x="701.06" y="30" width="24.22" height="334" data-t="2026/4|40 分" /><rect class="hit" x="725.28" y="30" width="24.22" height="334" data-t="2026/5|39 分" /><rect class="hit" x="749.51" y="30" width="24.22" height="334" data-t="2026/6|41 分" /><rect class="hit" x="773.73" y="30" width="24.22" height="334" data-t="2026/7|41 分" /><rect class="hit" x="797.95" y="30" width="24.22" height="334" data-t="2026/8|40 分" /><rect class="hit" x="822.17" y="30" width="24.22" height="334" data-t="2026/9|41 分" /><rect class="hit" x="846.4" y="30" width="24.22" height="334" data-t="2026/10|40 分" /><rect class="hit" x="870.62" y="30" width="24.22" height="334" data-t="2026/11|39 分" /><text class="axs" x="936" y="13" text-anchor="end" >縱軸從 15 開始</text></svg></div><div class="plot plot-n"><svg class="" viewBox="0 0 350 300" role="img" aria-label="燈號分數一年來都在紅燈區，但沒有再往上" xmlns="http://www.w3.org/2000/svg"><text class="axs" x="0" y="13" >分</text><rect class="q-zoom" x="220.43" y="30" width="95.75" height="240" /><text class="lbgs" x="226.43" y="46" >連續 12</text><text class="lbgs" x="226.43" y="62" >個月紅燈</text><line class="axis" x1="28.92" y1="270" x2="318.18" y2="270"/><text class="axs" x="20.92" y="274.5" text-anchor="end" >10</text><line class="grid" x1="28.92" y1="210" x2="318.18" y2="210"/><text class="axs" x="20.92" y="214.5" text-anchor="end" >20</text><line class="grid" x1="28.92" y1="150" x2="318.18" y2="150"/><text class="axs" x="20.92" y="154.5" text-anchor="end" >30</text><line class="grid" x1="28.92" y1="90" x2="318.18" y2="90"/><text class="axs" x="20.92" y="94.5" text-anchor="end" >40</text><line class="grid" x1="28.92" y1="30" x2="318.18" y2="30"/><text class="axs" x="20.92" y="34.5" text-anchor="end" >50</text><text class="axs" x="56.85" y="290" text-anchor="middle" >2024/3</text><text class="axs" x="120.69" y="290" text-anchor="middle" >2024/11</text><text class="axs" x="184.52" y="290" text-anchor="middle" >2025/7</text><text class="axs" x="248.35" y="290" text-anchor="middle" >2026/3</text><text class="axs" x="312.18" y="290" text-anchor="middle" >2026/11</text><path class="q-lnh" d="M32.92,198L40.9,168L48.88,156L56.85,144L64.83,120L72.81,114L80.79,102L88.77,120L96.75,96L104.73,126L112.71,138L120.69,126L128.67,102L136.65,120L144.62,108L152.6,120L160.58,132L168.56,144L176.54,156L184.52,156L192.5,144L200.48,126L208.46,120L216.44,108L224.41,102L232.39,96L240.37,84L248.35,96L256.33,90L264.31,96L272.29,84L280.27,84L288.25,90L296.23,84L304.2,90L312.18,96" /><circle class="q-pth" cx="312.18" cy="96" r="4" /><circle class="q-ptk" cx="32.92" cy="198" r="4" /><text class="vl q-hp" x="49.64" y="220" text-anchor="middle" >22</text><circle class="q-ptk" cx="176.54" cy="156" r="4" /><text class="vl q-hp" x="176.54" y="178" text-anchor="middle" >29</text><text class="vlb q-hot" x="321.18" y="101.5" >39</text><rect class="hit" x="28.93" y="30" width="7.98" height="240" data-t="2023/12|22 分" /><rect class="hit" x="36.91" y="30" width="7.98" height="240" data-t="2024/1|27 分" /><rect class="hit" x="44.89" y="30" width="7.98" height="240" data-t="2024/2|29 分" /><rect class="hit" x="52.87" y="30" width="7.98" height="240" data-t="2024/3|31 分" /><rect class="hit" x="60.84" y="30" width="7.98" height="240" data-t="2024/4|35 分" /><rect class="hit" x="68.82" y="30" width="7.98" height="240" data-t="2024/5|36 分" /><rect class="hit" x="76.8" y="30" width="7.98" height="240" data-t="2024/6|38 分" /><rect class="hit" x="84.78" y="30" width="7.98" height="240" data-t="2024/7|35 分" /><rect class="hit" x="92.76" y="30" width="7.98" height="240" data-t="2024/8|39 分" /><rect class="hit" x="100.74" y="30" width="7.98" height="240" data-t="2024/9|34 分" /><rect class="hit" x="108.72" y="30" width="7.98" height="240" data-t="2024/10|32 分" /><rect class="hit" x="116.7" y="30" width="7.98" height="240" data-t="2024/11|34 分" /><rect class="hit" x="124.68" y="30" width="7.98" height="240" data-t="2024/12|38 分" /><rect class="hit" x="132.66" y="30" width="7.98" height="240" data-t="2025/1|35 分" /><rect class="hit" x="140.63" y="30" width="7.98" height="240" data-t="2025/2|37 分" /><rect class="hit" x="148.61" y="30" width="7.98" height="240" data-t="2025/3|35 分" /><rect class="hit" x="156.59" y="30" width="7.98" height="240" data-t="2025/4|33 分" /><rect class="hit" x="164.57" y="30" width="7.98" height="240" data-t="2025/5|31 分" /><rect class="hit" x="172.55" y="30" width="7.98" height="240" data-t="2025/6|29 分" /><rect class="hit" x="180.53" y="30" width="7.98" height="240" data-t="2025/7|29 分" /><rect class="hit" x="188.51" y="30" width="7.98" height="240" data-t="2025/8|31 分" /><rect class="hit" x="196.49" y="30" width="7.98" height="240" data-t="2025/9|34 分" /><rect class="hit" x="204.47" y="30" width="7.98" height="240" data-t="2025/10|35 分" /><rect class="hit" x="212.45" y="30" width="7.98" height="240" data-t="2025/11|37 分" /><rect class="hit" x="220.43" y="30" width="7.98" height="240" data-t="2025/12|38 分" /><rect class="hit" x="228.4" y="30" width="7.98" height="240" data-t="2026/1|39 分" /><rect class="hit" x="236.38" y="30" width="7.98" height="240" data-t="2026/2|41 分" /><rect class="hit" x="244.36" y="30" width="7.98" height="240" data-t="2026/3|39 分" /><rect class="hit" x="252.34" y="30" width="7.98" height="240" data-t="2026/4|40 分" /><rect class="hit" x="260.32" y="30" width="7.98" height="240" data-t="2026/5|39 分" /><rect class="hit" x="268.3" y="30" width="7.98" height="240" data-t="2026/6|41 分" /><rect class="hit" x="276.28" y="30" width="7.98" height="240" data-t="2026/7|41 分" /><rect class="hit" x="284.26" y="30" width="7.98" height="240" data-t="2026/8|40 分" /><rect class="hit" x="292.24" y="30" width="7.98" height="240" data-t="2026/9|41 分" /><rect class="hit" x="300.22" y="30" width="7.98" height="240" data-t="2026/10|40 分" /><rect class="hit" x="308.19" y="30" width="7.98" height="240" data-t="2026/11|39 分" /><text class="axs" x="350" y="13" text-anchor="end" >縱軸從 10 開始</text></svg></div><div class="ff"><div class="fnote"><p>2025 年 6、7 月曾經降到 29 分，當時是綠燈。這波最高是 41 分，出現在 2026 年 2、6、7、<span class="nb">9 月。<sup><a href="#fn3">3</a></sup></span></p></div><details class="dt"><summary>看數字</summary><div class="dt-w"><table><thead><tr><th>時間</th><th>景氣燈號分數（分）</th></tr></thead><tbody><tr><td>2023/12</td><td>22</td></tr><tr><td>2024/1</td><td>27</td></tr><tr><td>2024/2</td><td>29</td></tr><tr><td>2024/3</td><td>31</td></tr><tr><td>2024/4</td><td>35</td></tr><tr><td>2024/5</td><td>36</td></tr><tr><td>2024/6</td><td>38</td></tr><tr><td>2024/7</td><td>35</td></tr><tr><td>2024/8</td><td>39</td></tr><tr><td>2024/9</td><td>34</td></tr><tr><td>2024/10</td><td>32</td></tr><tr><td>2024/11</td><td>34</td></tr><tr><td>2024/12</td><td>38</td></tr><tr><td>2025/1</td><td>35</td></tr><tr><td>2025/2</td><td>37</td></tr><tr><td>2025/3</td><td>35</td></tr><tr><td>2025/4</td><td>33</td></tr><tr><td>2025/5</td><td>31</td></tr><tr><td>2025/6</td><td>29</td></tr><tr><td>2025/7</td><td>29</td></tr><tr><td>2025/8</td><td>31</td></tr><tr><td>2025/9</td><td>34</td></tr><tr><td>2025/10</td><td>35</td></tr><tr><td>2025/11</td><td>37</td></tr><tr><td>2025/12</td><td>38</td></tr><tr><td>2026/1</td><td>39</td></tr><tr><td>2026/2</td><td>41</td></tr><tr><td>2026/3</td><td>39</td></tr><tr><td>2026/4</td><td>40</td></tr><tr><td>2026/5</td><td>39</td></tr><tr><td>2026/6</td><td>41</td></tr><tr><td>2026/7</td><td>41</td></tr><tr><td>2026/8</td><td>40</td></tr><tr><td>2026/9</td><td>41</td></tr><tr><td>2026/10</td><td>40</td></tr><tr><td>2026/11</td><td>39</td></tr></tbody></table></div></details></div></figure><div class="tbl-wrap w">
+<table class="ptbl fit">
+<thead><tr><th>紅燈連續 2 個月以上</th><th>月數</th></tr></thead>
+<tbody>
+<tr><td class="hi">2025 年 12 月～2026 年 11 月（還沒中斷）</td><td class="num hi">12</td></tr>
+<tr><td>2021 年 2⁠～⁠10 月</td><td class="num">9</td></tr>
+<tr><td>2010 年 1⁠～⁠4 月</td><td class="num">4</td></tr>
+<tr><td>1987 年 4⁠～⁠6 月</td><td class="num">3</td></tr>
+<tr><td>1984 年 1⁠～⁠2 月（附表的起點）</td><td class="num">至少 2</td></tr>
+<tr><td>1989 年 3⁠～⁠4 月</td><td class="num">2</td></tr>
+<tr><td>2010 年 7⁠～⁠8 月</td><td class="num">2</td></tr>
+</tbody>
+</table>
+</div><p class="note">依國發會現行附表逐月清點，附表的燈號分數從 1984 年 1 月開始，那個月已經是紅燈，所以那一次實際連續幾個月看<span class="nb">不出來。<span class="rj">研究者推算</span><sup><a href="#fn3">3</a></sup></span></p><figure class="fig w"><figcaption><h3 class="ft"><span class="ph">現在的<wbr>景氣<wbr>還在加溫，</span><span class="ph">預告<wbr>未來的<wbr>指標<wbr>已經<wbr>往下</span></h3><p class="fs">兩條線都是不含趨勢指數，看最近 12 個月。9 月以前一起上升，10 月起<span class="nb">分開走。</span></p></figcaption><ul class="lg q-lg"><li><svg viewBox="0 0 18 18" aria-hidden="true"><path class="q-lnh" d="M0,9H18" /></svg>領先指標</li><li><svg viewBox="0 0 18 18" aria-hidden="true"><path class="q-ln1" d="M0,9H18" /></svg>同時指標</li></ul><div class="plot plot-w"><svg class="" viewBox="0 0 936 400" role="img" aria-label="現在的景氣還在加溫，預告未來的指標已經往下" xmlns="http://www.w3.org/2000/svg"><text class="ax" x="0" y="13" >指數</text><line class="axis" x1="38.16" y1="364" x2="844.69" y2="364"/><text class="ax" x="30.16" y="368.5" text-anchor="end" >98</text><line class="grid" x1="38.16" y1="297.2" x2="844.69" y2="297.2"/><text class="ax" x="30.16" y="301.7" text-anchor="end" >100</text><line class="grid" x1="38.16" y1="230.4" x2="844.69" y2="230.4"/><text class="ax" x="30.16" y="234.9" text-anchor="end" >102</text><line class="grid" x1="38.16" y1="163.6" x2="844.69" y2="163.6"/><text class="ax" x="30.16" y="168.1" text-anchor="end" >104</text><line class="grid" x1="38.16" y1="96.8" x2="844.69" y2="96.8"/><text class="ax" x="30.16" y="101.3" text-anchor="end" >106</text><line class="grid" x1="38.16" y1="30" x2="844.69" y2="30"/><text class="ax" x="30.16" y="34.5" text-anchor="end" >108</text><text class="ax" x="114.57" y="388" text-anchor="middle" >2026/1</text><text class="ax" x="259.4" y="388" text-anchor="middle" >2026/3</text><text class="ax" x="404.22" y="388" text-anchor="middle" >2026/5</text><text class="ax" x="549.04" y="388" text-anchor="middle" >2026/7</text><text class="ax" x="693.87" y="388" text-anchor="middle" >2026/9</text><text class="ax" x="838.69" y="388" text-anchor="middle" >2026/11</text><path class="q-lnh" d="M42.16,295.53L114.57,280.5L186.98,270.81L259.4,257.12L331.81,239.08L404.22,222.05L476.63,207.02L549.04,195.66L621.46,188.65L693.87,185.98L766.28,188.32L838.69,194.33" /><circle class="q-pth" cx="838.69" cy="194.33" r="4.6" /><path class="q-ln1" d="M42.16,285.84L114.57,264.47L186.98,241.76L259.4,219.71L331.81,203.35L404.22,189.32L476.63,177.96L549.04,166.27L621.46,149.24L693.87,124.86L766.28,92.46L838.69,56.39" /><circle class="q-pt1" cx="838.69" cy="56.39" r="4.6" /><text class="lbs lbh" x="851.69" y="53.39" >同時指標</text><text class="vlb" x="851.69" y="71.39" >107.21</text><text class="lbs lbh q-hot" x="851.69" y="191.33" >領先指標</text><text class="vlb q-hot" x="851.69" y="209.33" >103.08</text><rect class="hit" x="5.95" y="30" width="72.41" height="334" data-t="2025/12|領先指標：100.05 指數|同時指標：100.34 指數" /><rect class="hit" x="78.37" y="30" width="72.41" height="334" data-t="2026/1|領先指標：100.5 指數|同時指標：100.98 指數" /><rect class="hit" x="150.78" y="30" width="72.41" height="334" data-t="2026/2|領先指標：100.79 指數|同時指標：101.66 指數" /><rect class="hit" x="223.19" y="30" width="72.41" height="334" data-t="2026/3|領先指標：101.2 指數|同時指標：102.32 指數" /><rect class="hit" x="295.6" y="30" width="72.41" height="334" data-t="2026/4|領先指標：101.74 指數|同時指標：102.81 指數" /><rect class="hit" x="368.01" y="30" width="72.41" height="334" data-t="2026/5|領先指標：102.25 指數|同時指標：103.23 指數" /><rect class="hit" x="440.43" y="30" width="72.41" height="334" data-t="2026/6|領先指標：102.7 指數|同時指標：103.57 指數" /><rect class="hit" x="512.84" y="30" width="72.41" height="334" data-t="2026/7|領先指標：103.04 指數|同時指標：103.92 指數" /><rect class="hit" x="585.25" y="30" width="72.41" height="334" data-t="2026/8|領先指標：103.25 指數|同時指標：104.43 指數" /><rect class="hit" x="657.66" y="30" width="72.41" height="334" data-t="2026/9|領先指標：103.33 指數|同時指標：105.16 指數" /><rect class="hit" x="730.08" y="30" width="72.41" height="334" data-t="2026/10|領先指標：103.26 指數|同時指標：106.13 指數" /><rect class="hit" x="802.49" y="30" width="72.41" height="334" data-t="2026/11|領先指標：103.08 指數|同時指標：107.21 指數" /><text class="axs" x="936" y="13" text-anchor="end" >縱軸從 98 開始</text></svg></div><div class="plot plot-n"><svg class="" viewBox="0 0 350 300" role="img" aria-label="現在的景氣還在加溫，預告未來的指標已經往下" xmlns="http://www.w3.org/2000/svg"><text class="axs" x="0" y="13" >指數</text><line class="axis" x1="45.08" y1="270" x2="282.96" y2="270"/><text class="axs" x="37.08" y="274.5" text-anchor="end" >97.5</text><line class="grid" x1="45.08" y1="210" x2="282.96" y2="210"/><text class="axs" x="37.08" y="214.5" text-anchor="end" >100</text><line class="grid" x1="45.08" y1="150" x2="282.96" y2="150"/><text class="axs" x="37.08" y="154.5" text-anchor="end" >102.5</text><line class="grid" x1="45.08" y1="90" x2="282.96" y2="90"/><text class="axs" x="37.08" y="94.5" text-anchor="end" >105</text><line class="grid" x1="45.08" y1="30" x2="282.96" y2="30"/><text class="axs" x="37.08" y="34.5" text-anchor="end" >107.5</text><text class="axs" x="90.51" y="290" text-anchor="middle" >2026/2</text><text class="axs" x="152.66" y="290" text-anchor="middle" >2026/5</text><text class="axs" x="214.81" y="290" text-anchor="middle" >2026/8</text><text class="axs" x="276.96" y="290" text-anchor="middle" >2026/11</text><path class="q-lnh" d="M49.08,208.8L69.79,198L90.51,191.04L111.23,181.2L131.94,168.24L152.66,156L173.37,145.2L194.09,137.04L214.81,132L235.52,130.08L256.24,131.76L276.96,136.08" /><circle class="q-pth" cx="276.96" cy="136.08" r="4" /><path class="q-ln1" d="M49.08,201.84L69.79,186.48L90.51,170.16L111.23,154.32L131.94,142.56L152.66,132.48L173.37,124.32L194.09,115.92L214.81,103.68L235.52,86.16L256.24,62.88L276.96,36.96" /><circle class="q-pt1" cx="276.96" cy="36.96" r="4" /><text class="vlb" x="285.96" y="42.46" >107.21</text><text class="vlb q-hot" x="285.96" y="141.58" >103.08</text><rect class="hit" x="38.72" y="30" width="20.72" height="240" data-t="2025/12|領先指標：100.05 指數|同時指標：100.34 指數" /><rect class="hit" x="59.44" y="30" width="20.72" height="240" data-t="2026/1|領先指標：100.5 指數|同時指標：100.98 指數" /><rect class="hit" x="80.15" y="30" width="20.72" height="240" data-t="2026/2|領先指標：100.79 指數|同時指標：101.66 指數" /><rect class="hit" x="100.87" y="30" width="20.72" height="240" data-t="2026/3|領先指標：101.2 指數|同時指標：102.32 指數" /><rect class="hit" x="121.58" y="30" width="20.72" height="240" data-t="2026/4|領先指標：101.74 指數|同時指標：102.81 指數" /><rect class="hit" x="142.3" y="30" width="20.72" height="240" data-t="2026/5|領先指標：102.25 指數|同時指標：103.23 指數" /><rect class="hit" x="163.02" y="30" width="20.72" height="240" data-t="2026/6|領先指標：102.7 指數|同時指標：103.57 指數" /><rect class="hit" x="183.73" y="30" width="20.72" height="240" data-t="2026/7|領先指標：103.04 指數|同時指標：103.92 指數" /><rect class="hit" x="204.45" y="30" width="20.72" height="240" data-t="2026/8|領先指標：103.25 指數|同時指標：104.43 指數" /><rect class="hit" x="225.16" y="30" width="20.72" height="240" data-t="2026/9|領先指標：103.33 指數|同時指標：105.16 指數" /><rect class="hit" x="245.88" y="30" width="20.72" height="240" data-t="2026/10|領先指標：103.26 指數|同時指標：106.13 指數" /><rect class="hit" x="266.6" y="30" width="20.72" height="240" data-t="2026/11|領先指標：103.08 指數|同時指標：107.21 指數" /><text class="axs" x="350" y="13" text-anchor="end" >縱軸從 97.5 開始</text></svg></div><div class="ff"><div class="fnote"><p>領先指標 11 月的 103.08，比 9 月高點 103.33 低 0.24%。<span class="nb"><span class="rj">研究者推算</span><sup><a href="#fn3">3</a></sup></span></p></div><details class="dt"><summary>看數字</summary><div class="dt-w"><table><thead><tr><th>時間</th><th>領先指標（指數）</th><th>同時指標（指數）</th></tr></thead><tbody><tr><td>2025/12</td><td>100.05</td><td>100.34</td></tr><tr><td>2026/1</td><td>100.5</td><td>100.98</td></tr><tr><td>2026/2</td><td>100.79</td><td>101.66</td></tr><tr><td>2026/3</td><td>101.2</td><td>102.32</td></tr><tr><td>2026/4</td><td>101.74</td><td>102.81</td></tr><tr><td>2026/5</td><td>102.25</td><td>103.23</td></tr><tr><td>2026/6</td><td>102.7</td><td>103.57</td></tr><tr><td>2026/7</td><td>103.04</td><td>103.92</td></tr><tr><td>2026/8</td><td>103.25</td><td>104.43</td></tr><tr><td>2026/9</td><td>103.33</td><td>105.16</td></tr><tr><td>2026/10</td><td>103.26</td><td>106.13</td></tr><tr><td>2026/11</td><td>103.08</td><td>107.21</td></tr></tbody></table></div></details></div></figure><p><b>同時指標為什麼還在大漲？</b>它是和上個月比，而且先扣掉長期趨勢。11 月 7 項裡有 6 項上升，升最多的是企業用電量，從 102.35 升到 103.17。國發會官員說，同時指標連升 14 個月，累計 7.67%，用附表<span class="nb">驗算相符。<sup><a href="#fn2">2</a><a href="#fn3">3</a><a href="#fn20">20</a></sup></span></p><p><b>領先指標下滑，是經濟縮小嗎？</b>不是這個意思。把長期趨勢加回去的「領先指標綜合指數」仍從 146.51 升到 148.51，只是比長<span class="nb">期趨勢慢。<sup><a href="#fn3">3</a></sup></span></p><p><b>以前領先指標下滑，後來怎麼了？</b>短的和長的結果不一樣。2021 年 2 到 5 月連降 4 個月，7 月起回升，紅燈一直亮到 10 月。另外兩次降得久，燈號都離開了紅燈：2021 年 12 月到 2022 年 10 月連降 11 個月，分數從 38 分降到 18 分；2024 年 8 月到 2025 年 7 月連降 12 個月，從 39 分降到 29 分。這次目前是 <span class="nb">2 個月。<span class="rj">研究者推算</span><sup><a href="#fn3">3</a></sup></span></p><figure class="fig w"><figcaption><h3 class="ft"><span class="ph">領先指標 7 項裡，</span><span class="ph">11 月<wbr>有 5 項<wbr>下滑，</span><span class="ph">不只是<wbr>金融<wbr>項目</span></h3><p class="fs">每一列是一個項目，三欄依序是 10 月原本公布的方向、10 月修正後的方向，和 11 月的方向，都是和前一<span class="nb">個月比。</span></p></figcaption><ul class="lg q-lg"><li><svg viewBox="0 0 18 18" aria-hidden="true"><circle class="q-y" cx="9" cy="9" r="7.4" /><path class="q-tick" d="M5.67,9.15l2.37,2.52l4.14,-4.88" /></svg>比前一個月上升</li><li><svg viewBox="0 0 18 18" aria-hidden="true"><circle class="q-n" cx="9" cy="9" r="6.6" /></svg>比前一個月下滑</li></ul><div class="plot plot-w"><svg class="" viewBox="0 0 936 368" role="img" aria-label="領先指標 7 項裡，11 月有 5 項下滑，不只是金融項目" xmlns="http://www.w3.org/2000/svg"><text class="lbb2" x="177.5" y="20" >10月原公布</text><text class="lbb2" x="430.33" y="20" >10月修正後</text><text class="lbb2" x="683.17" y="20" >11月</text><line class="axis" x1="0" y1="34" x2="936" y2="34"/><rect class="q-band" x="-10" y="36" width="956" height="42" rx="4" /><text class="lbs lbh" x="0" y="62" >外銷訂單動向指數</text><circle class="q-y" cx="186.5" cy="57" r="8.5" data-t="外銷訂單動向指數|10月原公布：上升" /><path class="q-tick" d="M182.68,57.17l2.72,2.89l4.76,-5.61" /><text class="q-ct" x="203.5" y="62" >上升</text><circle class="q-y" cx="439.33" cy="57" r="8.5" data-t="外銷訂單動向指數|10月修正後：上升" /><path class="q-tick" d="M435.51,57.17l2.72,2.89l4.76,-5.61" /><text class="q-ct" x="456.33" y="62" >上升</text><circle class="q-y" cx="692.17" cy="57" r="8.5" data-t="外銷訂單動向指數|11月：上升" /><path class="q-tick" d="M688.34,57.17l2.72,2.89l4.76,-5.61" /><text class="q-ct" x="709.17" y="62" >上升</text><line class="grid" x1="0" y1="80" x2="936" y2="80"/><rect class="q-band" x="-10" y="82" width="956" height="42" rx="4" /><text class="lbs lbh" x="0" y="108" >建築物開工樓地板面積</text><circle class="q-y" cx="186.5" cy="103" r="8.5" data-t="建築物開工樓地板面積|10月原公布：上升" /><path class="q-tick" d="M182.68,103.17l2.72,2.89l4.76,-5.61" /><text class="q-ct" x="203.5" y="108" >上升</text><circle class="q-y" cx="439.33" cy="103" r="8.5" data-t="建築物開工樓地板面積|10月修正後：上升" /><path class="q-tick" d="M435.51,103.17l2.72,2.89l4.76,-5.61" /><text class="q-ct" x="456.33" y="108" >上升</text><circle class="q-y" cx="692.17" cy="103" r="8.5" data-t="建築物開工樓地板面積|11月：上升" /><path class="q-tick" d="M688.34,103.17l2.72,2.89l4.76,-5.61" /><text class="q-ct" x="709.17" y="108" >上升</text><line class="grid" x1="0" y1="126" x2="936" y2="126"/><text class="lbs lbh" x="0" y="154" >受僱員工淨進入率</text><circle class="q-y" cx="186.5" cy="149" r="8.5" data-t="受僱員工淨進入率|10月原公布：上升" /><path class="q-tick" d="M182.68,149.17l2.72,2.89l4.76,-5.61" /><text class="q-ct" x="203.5" y="154" >上升</text><circle class="q-y" cx="439.33" cy="149" r="8.5" data-t="受僱員工淨進入率|10月修正後：上升" /><path class="q-tick" d="M435.51,149.17l2.72,2.89l4.76,-5.61" /><text class="q-ct" x="456.33" y="154" >上升</text><circle class="q-n" cx="692.17" cy="149" r="7.7" data-t="受僱員工淨進入率|11月：下滑" /><text class="q-ct q-dim" x="709.17" y="154" >下滑</text><line class="grid" x1="0" y1="172" x2="936" y2="172"/><text class="lbs lbh" x="0" y="200" >股價指數</text><circle class="q-y" cx="186.5" cy="195" r="8.5" data-t="股價指數|10月原公布：上升" /><path class="q-tick" d="M182.68,195.17l2.72,2.89l4.76,-5.61" /><text class="q-ct" x="203.5" y="200" >上升</text><circle class="q-n" cx="439.33" cy="195" r="7.7" data-t="股價指數|10月修正後：下滑" /><text class="q-ct q-dim" x="456.33" y="200" >下滑</text><circle class="q-n" cx="692.17" cy="195" r="7.7" data-t="股價指數|11月：下滑" /><text class="q-ct q-dim" x="709.17" y="200" >下滑</text><line class="grid" x1="0" y1="218" x2="936" y2="218"/><text class="lbs lbh" x="0" y="246" >實質 M1B</text><circle class="q-n" cx="186.5" cy="241" r="7.7" data-t="實質 M1B|10月原公布：下滑" /><text class="q-ct q-dim" x="203.5" y="246" >下滑</text><circle class="q-n" cx="439.33" cy="241" r="7.7" data-t="實質 M1B|10月修正後：下滑" /><text class="q-ct q-dim" x="456.33" y="246" >下滑</text><circle class="q-n" cx="692.17" cy="241" r="7.7" data-t="實質 M1B|11月：下滑" /><text class="q-ct q-dim" x="709.17" y="246" >下滑</text><line class="grid" x1="0" y1="264" x2="936" y2="264"/><text class="lbs lbh" x="0" y="292" >實質半導體設備進口值</text><circle class="q-n" cx="186.5" cy="287" r="7.7" data-t="實質半導體設備進口值|10月原公布：下滑" /><text class="q-ct q-dim" x="203.5" y="292" >下滑</text><circle class="q-n" cx="439.33" cy="287" r="7.7" data-t="實質半導體設備進口值|10月修正後：下滑" /><text class="q-ct q-dim" x="456.33" y="292" >下滑</text><circle class="q-n" cx="692.17" cy="287" r="7.7" data-t="實質半導體設備進口值|11月：下滑" /><text class="q-ct q-dim" x="709.17" y="292" >下滑</text><line class="grid" x1="0" y1="310" x2="936" y2="310"/><text class="lbs lbh" x="0" y="338" >製造業營業氣候測驗點</text><circle class="q-n" cx="186.5" cy="333" r="7.7" data-t="製造業營業氣候測驗點|10月原公布：下滑" /><text class="q-ct q-dim" x="203.5" y="338" >下滑</text><circle class="q-n" cx="439.33" cy="333" r="7.7" data-t="製造業營業氣候測驗點|10月修正後：下滑" /><text class="q-ct q-dim" x="456.33" y="338" >下滑</text><circle class="q-n" cx="692.17" cy="333" r="7.7" data-t="製造業營業氣候測驗點|11月：下滑" /><text class="q-ct q-dim" x="709.17" y="338" >下滑</text><line class="grid" x1="0" y1="356" x2="936" y2="356"/></svg></div><div class="plot plot-n"><svg class="" viewBox="0 0 350 437" role="img" aria-label="領先指標 7 項裡，11 月有 5 項下滑，不只是金融項目" xmlns="http://www.w3.org/2000/svg"><text class="lbgs" x="0" y="13" >10月原公布</text><text class="lbgs" x="116.67" y="13" >10月修正後</text><text class="lbgs" x="233.33" y="13" >11月</text><line class="axis" x1="0" y1="22" x2="350" y2="22"/><rect class="q-band" x="-6" y="24" width="362" height="55" rx="4" /><text class="vl" x="0" y="42" >外銷訂單動向指數</text><circle class="q-y" cx="8" cy="57" r="7.5" data-t="外銷訂單動向指數|10月原公布：上升" /><path class="q-tick" d="M4.62,57.15l2.4,2.55l4.2,-4.95" /><text class="axs q-ink" x="21" y="62" >上升</text><circle class="q-y" cx="124.67" cy="57" r="7.5" data-t="外銷訂單動向指數|10月修正後：上升" /><path class="q-tick" d="M121.29,57.15l2.4,2.55l4.2,-4.95" /><text class="axs q-ink" x="137.67" y="62" >上升</text><circle class="q-y" cx="241.33" cy="57" r="7.5" data-t="外銷訂單動向指數|11月：上升" /><path class="q-tick" d="M237.96,57.15l2.4,2.55l4.2,-4.95" /><text class="axs q-ink" x="254.33" y="62" >上升</text><line class="grid" x1="0" y1="81" x2="350" y2="81"/><rect class="q-band" x="-6" y="83" width="362" height="55" rx="4" /><text class="vl" x="0" y="101" >建築物開工樓地板面積</text><circle class="q-y" cx="8" cy="116" r="7.5" data-t="建築物開工樓地板面積|10月原公布：上升" /><path class="q-tick" d="M4.62,116.15l2.4,2.55l4.2,-4.95" /><text class="axs q-ink" x="21" y="121" >上升</text><circle class="q-y" cx="124.67" cy="116" r="7.5" data-t="建築物開工樓地板面積|10月修正後：上升" /><path class="q-tick" d="M121.29,116.15l2.4,2.55l4.2,-4.95" /><text class="axs q-ink" x="137.67" y="121" >上升</text><circle class="q-y" cx="241.33" cy="116" r="7.5" data-t="建築物開工樓地板面積|11月：上升" /><path class="q-tick" d="M237.96,116.15l2.4,2.55l4.2,-4.95" /><text class="axs q-ink" x="254.33" y="121" >上升</text><line class="grid" x1="0" y1="140" x2="350" y2="140"/><text class="vl" x="0" y="160" >受僱員工淨進入率</text><circle class="q-y" cx="8" cy="175" r="7.5" data-t="受僱員工淨進入率|10月原公布：上升" /><path class="q-tick" d="M4.62,175.15l2.4,2.55l4.2,-4.95" /><text class="axs q-ink" x="21" y="180" >上升</text><circle class="q-y" cx="124.67" cy="175" r="7.5" data-t="受僱員工淨進入率|10月修正後：上升" /><path class="q-tick" d="M121.29,175.15l2.4,2.55l4.2,-4.95" /><text class="axs q-ink" x="137.67" y="180" >上升</text><circle class="q-n" cx="241.33" cy="175" r="6.7" data-t="受僱員工淨進入率|11月：下滑" /><text class="axs q-dim" x="254.33" y="180" >下滑</text><line class="grid" x1="0" y1="199" x2="350" y2="199"/><text class="vl" x="0" y="219" >股價指數</text><circle class="q-y" cx="8" cy="234" r="7.5" data-t="股價指數|10月原公布：上升" /><path class="q-tick" d="M4.62,234.15l2.4,2.55l4.2,-4.95" /><text class="axs q-ink" x="21" y="239" >上升</text><circle class="q-n" cx="124.67" cy="234" r="6.7" data-t="股價指數|10月修正後：下滑" /><text class="axs q-dim" x="137.67" y="239" >下滑</text><circle class="q-n" cx="241.33" cy="234" r="6.7" data-t="股價指數|11月：下滑" /><text class="axs q-dim" x="254.33" y="239" >下滑</text><line class="grid" x1="0" y1="258" x2="350" y2="258"/><text class="vl" x="0" y="278" >實質 M1B</text><circle class="q-n" cx="8" cy="293" r="6.7" data-t="實質 M1B|10月原公布：下滑" /><text class="axs q-dim" x="21" y="298" >下滑</text><circle class="q-n" cx="124.67" cy="293" r="6.7" data-t="實質 M1B|10月修正後：下滑" /><text class="axs q-dim" x="137.67" y="298" >下滑</text><circle class="q-n" cx="241.33" cy="293" r="6.7" data-t="實質 M1B|11月：下滑" /><text class="axs q-dim" x="254.33" y="298" >下滑</text><line class="grid" x1="0" y1="317" x2="350" y2="317"/><text class="vl" x="0" y="337" >實質半導體設備進口值</text><circle class="q-n" cx="8" cy="352" r="6.7" data-t="實質半導體設備進口值|10月原公布：下滑" /><text class="axs q-dim" x="21" y="357" >下滑</text><circle class="q-n" cx="124.67" cy="352" r="6.7" data-t="實質半導體設備進口值|10月修正後：下滑" /><text class="axs q-dim" x="137.67" y="357" >下滑</text><circle class="q-n" cx="241.33" cy="352" r="6.7" data-t="實質半導體設備進口值|11月：下滑" /><text class="axs q-dim" x="254.33" y="357" >下滑</text><line class="grid" x1="0" y1="376" x2="350" y2="376"/><text class="vl" x="0" y="396" >製造業營業氣候測驗點</text><circle class="q-n" cx="8" cy="411" r="6.7" data-t="製造業營業氣候測驗點|10月原公布：下滑" /><text class="axs q-dim" x="21" y="416" >下滑</text><circle class="q-n" cx="124.67" cy="411" r="6.7" data-t="製造業營業氣候測驗點|10月修正後：下滑" /><text class="axs q-dim" x="137.67" y="416" >下滑</text><circle class="q-n" cx="241.33" cy="411" r="6.7" data-t="製造業營業氣候測驗點|11月：下滑" /><text class="axs q-dim" x="254.33" y="416" >下滑</text><line class="grid" x1="0" y1="435" x2="350" y2="435"/></svg></div><div class="ff"><div class="fnote"><p>股價指數的 10 月方向從上升改成下滑。受僱員工淨進入率是進入率減退出率，11 月只從 100.047 降到 100.046。這裡的製造業營業氣候測驗點扣掉了長期趨勢、也做過平滑，所以和燈號表裡的原始點數<span class="nb">方向不同。<sup><a href="#fn1">1</a><a href="#fn2">2</a><a href="#fn4">4</a></sup></span></p></div><details class="dt"><summary>看數字</summary><div class="dt-w"><table><thead><tr><th>項目</th><th>10⁠月原公布</th><th>10⁠月修正後</th><th>11⁠月</th></tr></thead><tbody><tr><td>外銷訂單動向指數</td><td>上升</td><td>上升</td><td>上升</td></tr><tr><td>建築物開工樓地板面積</td><td>上升</td><td>上升</td><td>上升</td></tr><tr><td>受僱員工淨進入率</td><td>上升</td><td>上升</td><td>下滑</td></tr><tr><td>股價指數</td><td>上升</td><td>下滑</td><td>下滑</td></tr><tr><td>實質 M1B</td><td>下滑</td><td>下滑</td><td>下滑</td></tr><tr><td>實質半導體設備進口值</td><td>下滑</td><td>下滑</td><td>下滑</td></tr><tr><td>製造業營業氣候測驗點</td><td>下滑</td><td>下滑</td><td>下滑</td></tr></tbody></table></div></details></div></figure><h3 class="subh"><span class="ph">從轉成<wbr>紅燈<wbr>到這次<wbr>公布，</span><span class="ph">一年多的<wbr>經過</span></h3><ol class="tl w">
+<li class="tw"><div class="d">2025-⁠12</div><div class="e">分數從 11 月的 37 分升到 38 分，黃紅燈轉成紅燈，是這波的第 <span class="nb">1 個月。<sup><a href="#fn3">3</a></sup></span></div></li>
+<li class="us"><div class="d">2026-⁠11-⁠25</div><div class="e">美國公布 301 調查結果，擬對台灣產品課最高 15% 的關稅，<span class="nb">還沒定案。<sup><a href="#fn22">22</a></sup></span></div></li>
+<li class="tw"><div class="d">2026-⁠11-⁠27</div><div class="e">國發會公布 10 月燈號 40 分。同一天，主計總處公布 2027 年經濟成長預測 <span class="nb">6.51%。<sup><a href="#fn4">4</a><a href="#fn10">10</a></sup></span></div></li>
+<li class="tw"><div class="d">2026-⁠12-⁠18</div><div class="e">立法院同意，每人 1 萬元的普發現金可以在總預算通過<span class="nb">前先動支。<sup><a href="#fn23">23</a></sup></span></div></li>
+<li class="us"><div class="d">2026-⁠12-⁠21</div><div class="e">美國國會把晶片出口管制法案（S.6088）<span class="nb">送交總統。<sup><a href="#fn13">13</a></sup></span></div></li>
+<li class="tw"><div class="d">2026-⁠12-⁠23</div><div class="e">央行公布 11 月 M1B 年增率降到 <span class="nb">4.69%。<sup><a href="#fn11">11</a></sup></span></div></li>
+<li class="us"><div class="d">2026-⁠12-⁠27</div><div class="e">美國總統川普說不簽署這項法案，但會讓它生效（美<span class="nb">東時間）。<sup><a href="#fn21">21</a></sup></span></div></li>
+<li class="tw big"><div class="d">2026-⁠12-⁠28</div><div class="e">國發會公布 11 月燈號 39 分，領先指標改為連 <span class="nb">2 個月下滑。<sup><a href="#fn1">1</a><a href="#fn2">2</a></sup></span></div></li>
+<li class="fut"><div class="d">2027 年 1 月</div><div class="e">出口和貨幣數字、美國 301 公聽會、普發現金入帳、聯準會會議和 12 月燈號陸續登場，日期和看法列在<a href="#s6">最後的檢核表</a>。</div></li>
+</ol></div></section><section id="s4" class="tA"><div class="g"><h2 class="sec"><span class="k"><i>4</i>各方怎麼說</span><span class="c"><span class="ph">國發會<wbr>官員<wbr>說領先指標<wbr>下滑<wbr>主要<wbr>來自<wbr>金融市場，</span><span class="ph">但<wbr>下滑的 5 項裡<wbr>有 3 項<wbr>不是<wbr>金融<wbr>項目</span></span></h2><p class="take">國發會的正式結論是經濟穩健成長，但要密切注意。負責發布的處長陳美菊把領先指標下滑歸因於國際金融市場波動。主計總處則在 11 月底把 AI 設施的進度列為 2027 年的第一項不<span class="nb">確定因素。<sup><a href="#fn1">1</a><a href="#fn10">10</a><a href="#fn16">16</a></sup></span></p><div class="cl w"><div class="cc"><div class="top"><span class="lv lvA">A</span></div><p class="who"><span class="ph">國發會<wbr>新聞稿，</span><span class="ph">2026-⁠12-⁠28</span></p><p class="say">AI 需求可望讓出口延續、帶動國內擴廠，調薪和政府規劃的普發現金可望撐住消費。要注意的是美國 AI 監管、各國關稅與出口管制，以及全球<span class="nb">貨幣政策。<sup><a href="#fn1">1</a></sup></span></p><details class="oq"><summary><span><b>原文</b>11 月份<wbr>景氣<wbr>概況<wbr>新聞稿，<wbr>第 2 段<wbr>最後<wbr>一句</span></summary><q>惟美國AI監管政策動向、主要國家關稅與出口管制措施變化，以及全球貨幣政策走向等，均增添全球經貿發展不確定性，仍須密切關注。</q></details><p class="chk"><b>核對</b>新聞稿的用語是「穩健成長」和「密切關注」，沒有說景<span class="nb">氣要反轉。<sup><a href="#fn1">1</a></sup></span></p></div><div class="cc"><div class="top"><span class="lv lvC">C</span></div><p class="who"><span class="ph">國發會<wbr>經濟<wbr>發展<wbr>處長<wbr>陳<wbr>美菊，</span><span class="ph">12-⁠28 記者會<wbr>（媒體<wbr>轉述）</span></p><p class="say">領先指標下滑主要受國際金融市場波動影響，M1B 和股價指數較明顯，接單還沒有明<span class="nb">顯受影響。<sup><a href="#fn15">15</a><a href="#fn16">16</a></sup></span></p><p class="say">2027 年會從強勁成長轉為溫和穩健。燈號裡的金融項目從第 2 季起受前一年數字墊高牽制，生產、出口這類實質項目的增幅可能從第 <span class="nb">3 季起放緩。<sup><a href="#fn15">15</a></sup></span></p><p class="say">美國晶片管制法案的影響有兩個管道：廠商的合規成本，和資料中心的<span class="nb">建置時程。<sup><a href="#fn15">15</a></sup></span></p><p class="chk"><b>核對</b>接單的說法有數字支持，經濟部公布 11 月外銷訂單 1,309.8 億美元，年增 79.4%。但經濟部也說，美國出口管制讓部分伺服器廠商來自東協的接單比上個月少。領先指標下滑的 5 項裡，半導體設備進口、製造業營業氣候測驗點、受僱員工淨進入率都不是<span class="nb">金融項目。<sup><a href="#fn1">1</a><a href="#fn25">25</a></sup></span></p></div><div class="cc"><div class="top"><span class="lv lvA">A</span></div><p class="who"><span class="ph">主計總處，</span><span class="ph">2026-⁠11-⁠27</span></p><p class="say">列了五項主要不確定因素：AI 設施落實時程（連同美國出口管制、AI 監管和融資成本）、AI 應用與硬體升級的步調、地緣政治對能源和原物料的影響與各國財政、貨幣政策的因應、美國 301 調查等關稅政策（301 調查是美國針對貿易對手做法的調查），以及 116 年度（2027 年）中央政府總預算<span class="nb">審議進度。<sup><a href="#fn10">10</a></sup></span></p><p class="chk"><b>核對</b>國發會列的三項這裡都有，另外多了 AI 應用的步調、能源和原物料價格，以及總<span class="nb">預算審議。<sup><a href="#fn1">1</a><a href="#fn10">10</a></sup></span></p></div></div></div></section><section id="s5" class="tB"><div class="g"><h2 class="sec"><span class="k"><i>5</i>對台灣</span><span class="c"><span class="ph">主計總處<wbr>預測<wbr>台灣 2027 年<wbr>仍<wbr>會成長，</span><span class="ph">但<wbr>出口<wbr>年<wbr>增<wbr>從 46.67% 降到 18.63%</span></span></h2><p class="take">11 月燈號少的 1 分來自 M1B，出口和生產項目仍是紅燈。往後看，主計總處預測 2027 年經濟成長 6.51%，約是 2026 年 <span class="nb">13.28% 的一半。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a><a href="#fn10">10</a></sup></span></p><figure class="fig w first"><figcaption><h3 class="ft"><span class="ph">2027 年<wbr>出口、<wbr>投資<wbr>和消費<wbr>都還會增加，</span><span class="ph">但<wbr>增幅<wbr>都比 2026 年小</span></h3><p class="fs">每一組是主計總處對同一個項目 2026 年和 2027 年的預測，單位是 %，數字變小代表成長變慢，不<span class="nb">是減少。</span></p></figcaption><ul class="lg q-lg"><li><svg viewBox="0 0 18 18" aria-hidden="true"><circle class="q-pt0" cx="9" cy="9" r="6.4" /></svg>2026 年</li><li><svg viewBox="0 0 18 18" aria-hidden="true"><circle class="q-calm" cx="9" cy="9" r="6.4" /></svg>2027 年</li></ul><div class="plot plot-w"><svg class="" viewBox="0 0 936 238" role="img" aria-label="2027 年出口、投資和消費都還會增加，但增幅都比 2026 年小" xmlns="http://www.w3.org/2000/svg"><line class="grid" x1="217.9" y1="22" x2="217.9" y2="238"/><text class="axs" x="217.9" y="16" text-anchor="middle" >0</text><line class="grid" x1="346.18" y1="22" x2="346.18" y2="238"/><text class="axs" x="346.18" y="16" text-anchor="middle" >10</text><line class="grid" x1="474.46" y1="22" x2="474.46" y2="238"/><text class="axs" x="474.46" y="16" text-anchor="middle" >20</text><line class="grid" x1="602.74" y1="22" x2="602.74" y2="238"/><text class="axs" x="602.74" y="16" text-anchor="middle" >30</text><line class="grid" x1="731.02" y1="22" x2="731.02" y2="238"/><text class="axs" x="731.02" y="16" text-anchor="middle" >40</text><line class="grid" x1="859.3" y1="22" x2="859.3" y2="238"/><text class="axs" x="859.3" y="16" text-anchor="middle" >50</text><text class="lbs lbh" x="0" y="60" >商品出口（美元）</text><line class="grid" x1="0" y1="82" x2="936" y2="82"/><path class="q-arr q-arrh" d="M809.58,56H464.89" /><path class="q-arr q-arrh" d="M471.89,50.5L464.39,56L471.89,61.5" /><circle class="q-pt0" cx="816.58" cy="56" r="6.4" data-t="商品出口（美元）|2026 年：46.67%|2027 年：18.63%" /><circle class="q-hotf" cx="456.89" cy="56" r="7.4" data-t="商品出口（美元）|2026 年：46.67%|2027 年：18.63%" /><text class="vl q-ink2 q-hp" x="829.58" y="61.5" >46.67%</text><text class="vlb q-hp q-hot" x="443.89" y="61.5" text-anchor="end" >18.63%</text><text class="lbs" x="0" y="112" >民間投資</text><line class="grid" x1="0" y1="134" x2="936" y2="134"/><path class="q-arr" d="M402.04,108H291.84" /><path class="q-arr" d="M298.84,102.5L291.34,108L298.84,113.5" /><circle class="q-pt0" cx="409.04" cy="108" r="6.4" data-t="民間投資|2026 年：14.9%|2027 年：5.14%" /><circle class="q-main" cx="283.84" cy="108" r="7.4" data-t="民間投資|2026 年：14.9%|2027 年：5.14%" /><text class="vl q-ink2 q-hp" x="422.04" y="113.5" >14.9%</text><text class="vlb q-hp" x="270.84" y="113.5" text-anchor="end" >5.14%</text><text class="lbs" x="0" y="164" >經濟成長率</text><line class="grid" x1="0" y1="186" x2="936" y2="186"/><path class="q-arr" d="M381.26,160H309.41" /><path class="q-arr" d="M316.41,154.5L308.91,160L316.41,165.5" /><circle class="q-pt0" cx="388.26" cy="160" r="6.4" data-t="經濟成長率|2026 年：13.28%|2027 年：6.51%" /><circle class="q-main" cx="301.41" cy="160" r="7.4" data-t="經濟成長率|2026 年：13.28%|2027 年：6.51%" /><text class="vl q-ink2 q-hp" x="401.26" y="165.5" >13.28%</text><text class="vlb q-hp" x="288.41" y="165.5" text-anchor="end" >6.51%</text><text class="lbs" x="0" y="216" >民間消費</text><line class="grid" x1="0" y1="238" x2="936" y2="238"/><path class="q-arr" d="M271.71,212H264.38" /><path class="q-arr" d="M271.38,206.5L263.88,212L271.38,217.5" /><circle class="q-pt0" cx="278.71" cy="212" r="6.4" data-t="民間消費|2026 年：4.74%|2027 年：3%" /><circle class="q-main" cx="256.38" cy="212" r="7.4" data-t="民間消費|2026 年：4.74%|2027 年：3%" /><text class="vl q-ink2 q-hp" x="291.71" y="217.5" >4.74%</text><text class="vlb q-hp" x="243.38" y="217.5" text-anchor="end" >3%</text></svg></div><div class="plot plot-n"><svg class="" viewBox="0 0 350 278" role="img" aria-label="2027 年出口、投資和消費都還會增加，但增幅都比 2026 年小" xmlns="http://www.w3.org/2000/svg"><line class="grid" x1="76.7" y1="22" x2="76.7" y2="278"/><text class="axs" x="76.7" y="16" text-anchor="middle" >0</text><line class="grid" x1="142.23" y1="22" x2="142.23" y2="278"/><text class="axs" x="142.23" y="16" text-anchor="middle" >20</text><line class="grid" x1="207.77" y1="22" x2="207.77" y2="278"/><text class="axs" x="207.77" y="16" text-anchor="middle" >40</text><line class="grid" x1="273.3" y1="22" x2="273.3" y2="278"/><text class="axs" x="273.3" y="16" text-anchor="middle" >60</text><text class="lbs lbh q-hp" x="0" y="48" >商品出口（美元）</text><path class="q-arr q-arrh" d="M222.62,70H145.74" /><path class="q-arr q-arrh" d="M152.74,64.5L145.24,70L152.74,75.5" /><circle class="q-pt0" cx="229.62" cy="70" r="6.4" data-t="商品出口（美元）|2026 年：46.67%|2027 年：18.63%" /><circle class="q-hotf" cx="137.74" cy="70" r="7.4" data-t="商品出口（美元）|2026 年：46.67%|2027 年：18.63%" /><text class="vl q-ink2 q-hp" x="242.62" y="75.5" >46.67%</text><text class="vlb q-hp q-hot" x="124.74" y="75.5" text-anchor="end" >18.63%</text><line class="grid" x1="0" y1="92" x2="350" y2="92"/><text class="lbs q-hp" x="0" y="110" >民間投資</text><path class="q-arr" d="M118.52,132H101.54" /><path class="q-arr" d="M108.54,126.5L101.04,132L108.54,137.5" /><circle class="q-pt0" cx="125.52" cy="132" r="6.4" data-t="民間投資|2026 年：14.9%|2027 年：5.14%" /><circle class="q-main" cx="93.54" cy="132" r="7.4" data-t="民間投資|2026 年：14.9%|2027 年：5.14%" /><text class="vl q-ink2 q-hp" x="138.52" y="137.5" >14.9%</text><text class="vlb q-hp" x="80.54" y="137.5" text-anchor="end" >5.14%</text><line class="grid" x1="0" y1="154" x2="350" y2="154"/><text class="lbs q-hp" x="0" y="172" >經濟成長率</text><path class="q-arr" d="M113.21,194H106.03" /><path class="q-arr" d="M113.03,188.5L105.53,194L113.03,199.5" /><circle class="q-pt0" cx="120.21" cy="194" r="6.4" data-t="經濟成長率|2026 年：13.28%|2027 年：6.51%" /><circle class="q-main" cx="98.03" cy="194" r="7.4" data-t="經濟成長率|2026 年：13.28%|2027 年：6.51%" /><text class="vl q-ink2 q-hp" x="133.21" y="199.5" >13.28%</text><text class="vlb q-hp" x="85.03" y="199.5" text-anchor="end" >6.51%</text><line class="grid" x1="0" y1="216" x2="350" y2="216"/><text class="lbs q-hp" x="0" y="234" >民間消費</text><circle class="q-pt0" cx="92.23" cy="256" r="6.4" data-t="民間消費|2026 年：4.74%|2027 年：3%" /><circle class="q-main" cx="86.53" cy="256" r="7.4" data-t="民間消費|2026 年：4.74%|2027 年：3%" /><text class="vlb q-hp" x="105.23" y="261.5" >4.74% → 3%</text></svg></div><div class="ff"><div class="fnote"><p>兩年都是 11/27 公布的預測數。商品出口是美元金額的年增率，其他三項已經<span class="nb">扣掉物價。<sup><a href="#fn10">10</a></sup></span></p></div><details class="dt"><summary>看數字</summary><div class="dt-w"><table><thead><tr><th>項目</th><th>2026 年（%）</th><th>2027 年（%）</th></tr></thead><tbody><tr><td>商品出口（美元）</td><td>46.67</td><td>18.63</td></tr><tr><td>民間投資</td><td>14.9</td><td>5.14</td></tr><tr><td>經濟成長率</td><td>13.28</td><td>6.51</td></tr><tr><td>民間消費</td><td>4.74</td><td>3</td></tr></tbody></table></div></details></div></figure><p>換成金額，2027 年商品出口預測是 1 兆 1,135 億美元，2026 年是 9,386 億美元。消費者物價（CPI）預測上漲 1.96%，比 2026 年的 <span class="nb">2.07% 略低。<sup><a href="#fn10">10</a></sup></span></p><div class="g3 w">
+<div class="card gc gok">
+<h3>撐住<wbr/>出口<wbr/>和投資的</h3>
+<p class="sub">國發會、主<span class="nb">計總處</span></p>
+<ul>
+<li>全球雲端業者持續擴充 AI <span class="nb">設施。<sup><a href="#fn1">1</a></sup></span></li>
+<li>國際大廠用長約綁定產能，帶動國內供<span class="nb">應鏈擴廠。<sup><a href="#fn1">1</a><a href="#fn10">10</a></sup></span></li>
+</ul>
+</div>
+<div class="card gc g232">
+<h3>撐住<wbr/>消費的</h3>
+<p class="sub"><span class="nb">國發會</span></p>
+<ul>
+<li>軍公教薪資和最低<span class="nb">工資調升。<sup><a href="#fn1">1</a></sup></span></li>
+<li>政府普發現金每人 1 萬元，財政部初步規劃 <span class="nb">2027-⁠01-⁠26 首批入帳。<sup><a href="#fn1">1</a><a href="#fn23">23</a></sup></span></li>
+<li>企業獲利好，可能調薪、<span class="nb">發獎金。<sup><a href="#fn1">1</a></sup></span></li>
+</ul>
+</div>
+<div class="card gc gno">
+<h3>可能<wbr/>拖慢的</h3>
+<p class="sub">主計總處、<span class="nb">行政院</span></p>
+<ul>
+<li>美國擴大出口管制、加強 AI 監管，以及融資<span class="nb">成本上升。<sup><a href="#fn10">10</a></sup></span></li>
+<li>美國 301 調查。美方擬對台灣產品課關稅，和一般關稅、既有的 301 關稅合計最高 15%；已適用 232 關稅的鋼鋁、汽車、半導體等不在內。美方如果認為台灣的承諾不到位，考慮提高到最高 <span class="nb">25%。<sup><a href="#fn10">10</a><a href="#fn22">22</a></sup></span></li>
+</ul>
+</div>
+</div></div></section><section id="s6" class=""><div class="g"><h2 class="sec"><span class="k"><i>6</i>接下來看什麼</span><span class="c"><span class="ph">1 月 28 日<wbr>看<wbr>兩件事：</span><span class="ph">分數<wbr>會不會<wbr>到 37 分以下，</span><span class="ph">領先指標<wbr>會不會<wbr>再改</span></span></h2><div class="nx w">
+<div class="nr">
+<div class="d">2027-⁠01-⁠02<br/>（推估）</div>
+<div class="t"><b>看美國晶片出口管制法案有沒有生效。</b>12/21 送交總統，10 天內不簽也不否決就會成為法律，生效日是扣除週日算出來的（美國時間）。生效後也不是全部馬上上路，部分配套規則給主管機關 60 到 270 天去訂。如果沒有生效，「出口管制升高」這項變數就<span class="nb">要改寫。<span class="rj">研究者推算</span><sup><a href="#fn13">13</a><a href="#fn21">21</a><a href="#fn24">24</a></sup></span></div>
+</div>
+<div class="nr">
+<div class="d">2027-⁠01-⁠08<br/>16:00</div>
+<div class="t"><b>看財政部的 12 月進出口統計。</b>出口和機械設備進口現在各拿 5 分。如果年增率降到讓兩項都掉一個燈，其他項目不變，總分就是 37 分，連續紅燈<span class="nb">會中斷。<span class="rj">研究者推算</span><sup><a href="#fn1">1</a><a href="#fn6">6</a><a href="#fn12">12</a></sup></span></div>
+</div>
+<div class="nr">
+<div class="d">2027-⁠01-⁠22<br/>16:20</div>
+<div class="t"><b>看央行的 12 月 M1B 年增率。</b>繼續下降，M1B 可能再掉一個燈；回升的話，11 月的降燈比較<span class="nb">像一次性。<sup><a href="#fn11">11</a></sup></span></div>
+</div>
+<div class="nr">
+<div class="d">2027-⁠01-⁠25</div>
+<div class="t"><b>看美國 301 調查的公聽會（美東時間上午 10 時）。</b>書面意見在 1/5 截止。美方擬對台灣課最高 15% 的關稅，稅率和實施日都還沒定。如果改採最高 25%，「出口可望延續」的判斷<span class="nb">就要重看。<sup><a href="#fn1">1</a><a href="#fn22">22</a></sup></span></div>
+</div>
+<div class="nr">
+<div class="d">2027-⁠01-⁠26</div>
+<div class="t"><b>看普發現金有沒有如期入帳。</b>這是財政部初步規劃的首批入帳日，行政院 1 月上旬會再說明細節。國發會和主計總處都把它算進 2027 年的消費支撐，如果延後，消費的助力也會<span class="nb">跟著延後。<sup><a href="#fn1">1</a><a href="#fn10">10</a><a href="#fn23">23</a></sup></span></div>
+</div>
+<div class="nr">
+<div class="d">2027-⁠01-⁠26⁠～<wbr>⁠27</div>
+<div class="t"><b>看美國聯準會的利率決定（美國時間）。</b>國發會把全球貨幣政策列為三項變數之一，聲明偏向升息或降息，會改變這項風<span class="nb">險的方向。<sup><a href="#fn1">1</a><a href="#fn14">14</a></sup></span></div>
+</div>
+<div class="nr">
+<div class="d">2027-⁠01-⁠28<br/>16:00</div>
+<div class="t"><b>看國發會的 12 月燈號。</b>37 分以下，連續紅燈就停在 12 個月。領先指標如果再降，就是連 3 個月；如果 10、11 月又被改回上升，「轉為下滑」的說法<span class="nb">就要打折。<sup><a href="#fn1">1</a><a href="#fn6">6</a></sup></span></div>
+</div>
+</div><div class="miss w">
+<h3>這篇<wbr/>沒涵蓋的</h3>
+<ul>
+<li>每一項各要到多少才換燈：官方以圖表公布，本文未列，所以也沒有寫出口或 M1B 離換燈還差多少。</li>
+<li>10 月領先指標從上升改成下滑，是四種修正原因裡的哪一種造成的。</li>
+<li>燈號制度從 1977 年發布以來修訂過 9 次，早年分數和當年公布的是否相同，沒有<span class="nb">逐一比對。<sup><a href="#fn8">8</a></sup></span></li>
+<li>日期查過國發會、主計總處、中央銀行、財政部和行政院經貿談判辦公室的文件；主計總處哪一天公布 2026 年第 4 季經濟成長概估，沒有查到官方預告。</li>
+<li>學者或其他機構對這次燈號有沒有不同看法，沒有另外去查。</li>
+<li>12 月燈號會是幾分，本文不預測。</li>
+</ul>
+</div><div class="related w">
+<h3>相關議題<small>這篇沒展開、值得再追的問題；之後做成解析會在這裡<span class="nb">加連結</span></small></h3>
+<ol>
+<li><span class="rq">景氣<wbr/>指標<wbr/>首次<wbr/>公布的<wbr/>轉折，<wbr/>事後<wbr/>有<wbr/>多少<wbr/>會被回溯修正<wbr/>翻掉？</span><span class="rw">10 月領先指標由升改降，答案決定「轉跌」這個訊號能信幾分。</span></li>
+<li><span class="rq">紅燈 39 分裡，<wbr/>有<wbr/>多少<wbr/>來自 AI 供應鏈、<wbr/>有<wbr/>多少<wbr/>來自<wbr/>內需<wbr/>與傳產？</span><span class="rw">能分清這波紅燈是全面熱，還是集中在少數產業。</span></li>
+<li><span class="rq">過去<wbr/>幾次<wbr/>紅燈<wbr/>結束後，<wbr/>領先指標<wbr/>提早<wbr/>幾個<wbr/>月<wbr/>轉向？</span><span class="rw">可檢驗這次連兩月下滑，在歷史上算不算有意義的訊號。</span></li>
+<li><span class="rq">M1B 增速<wbr/>放緩，<wbr/>有<wbr/>多少<wbr/>是<wbr/>資金<wbr/>匯出、<wbr/>多少<wbr/>是<wbr/>股市<wbr/>交割<wbr/>款<wbr/>減少？</span><span class="rw">M1B 是這次唯一換燈的項目，原因不同，回升條件也不同。</span></li>
+</ol>
+</div></div></section></main><section id="sources" class="src"><div class="g"><h2 class="sec"><span class="k"><i></i></span><span class="c">來源<wbr>與核對</span></h2><p class="trial"><b>這篇怎麼寫的：</b>分數、燈號和指標以國發會 12/28 的新聞稿與附表為準，並和 11/27 的版本逐月對照。連續紅燈的月數是從附表清點的。記者會上的說法只有媒體轉述，沒有逐字稿可<span class="nb">以核對。</span></p><div class="w"><svg class="dots" viewBox="0 0 884 30" role="img" aria-label="註腳 25 則：官方原文 17 則、單方說法 0 則、單一媒體 8 則" xmlns="http://www.w3.org/2000/svg"><circle class="sd sdA" cx="15" cy="15" r="12.5" data-t="第 1 則|官方原文" /><text class="sdt sdtA" x="15" y="19.6" text-anchor="middle" >1</text><circle class="sd sdA" cx="49" cy="15" r="12.5" data-t="第 2 則|官方原文" /><text class="sdt sdtA" x="49" y="19.6" text-anchor="middle" >2</text><circle class="sd sdA" cx="83" cy="15" r="12.5" data-t="第 3 則|官方原文" /><text class="sdt sdtA" x="83" y="19.6" text-anchor="middle" >3</text><circle class="sd sdA" cx="117" cy="15" r="12.5" data-t="第 4 則|官方原文" /><text class="sdt sdtA" x="117" y="19.6" text-anchor="middle" >4</text><circle class="sd sdA" cx="151" cy="15" r="12.5" data-t="第 5 則|官方原文" /><text class="sdt sdtA" x="151" y="19.6" text-anchor="middle" >5</text><circle class="sd sdA" cx="185" cy="15" r="12.5" data-t="第 6 則|官方原文" /><text class="sdt sdtA" x="185" y="19.6" text-anchor="middle" >6</text><circle class="sd sdA" cx="219" cy="15" r="12.5" data-t="第 7 則|官方原文" /><text class="sdt sdtA" x="219" y="19.6" text-anchor="middle" >7</text><circle class="sd sdA" cx="253" cy="15" r="12.5" data-t="第 8 則|官方原文" /><text class="sdt sdtA" x="253" y="19.6" text-anchor="middle" >8</text><circle class="sd sdA" cx="287" cy="15" r="12.5" data-t="第 9 則|官方原文" /><text class="sdt sdtA" x="287" y="19.6" text-anchor="middle" >9</text><circle class="sd sdA" cx="321" cy="15" r="12.5" data-t="第 10 則|官方原文" /><text class="sdt sdtA" x="321" y="19.6" text-anchor="middle" >10</text><circle class="sd sdA" cx="355" cy="15" r="12.5" data-t="第 11 則|官方原文" /><text class="sdt sdtA" x="355" y="19.6" text-anchor="middle" >11</text><circle class="sd sdA" cx="389" cy="15" r="12.5" data-t="第 12 則|官方原文" /><text class="sdt sdtA" x="389" y="19.6" text-anchor="middle" >12</text><circle class="sd sdA" cx="423" cy="15" r="12.5" data-t="第 13 則|官方原文" /><text class="sdt sdtA" x="423" y="19.6" text-anchor="middle" >13</text><circle class="sd sdA" cx="457" cy="15" r="12.5" data-t="第 14 則|官方原文" /><text class="sdt sdtA" x="457" y="19.6" text-anchor="middle" >14</text><circle class="sd sdC" cx="491" cy="15" r="12.5" data-t="第 15 則|單一媒體" /><text class="sdt sdtC" x="491" y="19.6" text-anchor="middle" >15</text><circle class="sd sdC" cx="525" cy="15" r="12.5" data-t="第 16 則|單一媒體" /><text class="sdt sdtC" x="525" y="19.6" text-anchor="middle" >16</text><circle class="sd sdC" cx="559" cy="15" r="12.5" data-t="第 17 則|單一媒體" /><text class="sdt sdtC" x="559" y="19.6" text-anchor="middle" >17</text><circle class="sd sdC" cx="593" cy="15" r="12.5" data-t="第 18 則|單一媒體" /><text class="sdt sdtC" x="593" y="19.6" text-anchor="middle" >18</text><circle class="sd sdC" cx="627" cy="15" r="12.5" data-t="第 19 則|單一媒體" /><text class="sdt sdtC" x="627" y="19.6" text-anchor="middle" >19</text><circle class="sd sdC" cx="661" cy="15" r="12.5" data-t="第 20 則|單一媒體" /><text class="sdt sdtC" x="661" y="19.6" text-anchor="middle" >20</text><circle class="sd sdC" cx="695" cy="15" r="12.5" data-t="第 21 則|單一媒體" /><text class="sdt sdtC" x="695" y="19.6" text-anchor="middle" >21</text><circle class="sd sdA" cx="729" cy="15" r="12.5" data-t="第 22 則|官方原文" /><text class="sdt sdtA" x="729" y="19.6" text-anchor="middle" >22</text><circle class="sd sdA" cx="763" cy="15" r="12.5" data-t="第 23 則|官方原文" /><text class="sdt sdtA" x="763" y="19.6" text-anchor="middle" >23</text><circle class="sd sdA" cx="797" cy="15" r="12.5" data-t="第 24 則|官方原文" /><text class="sdt sdtA" x="797" y="19.6" text-anchor="middle" >24</text><circle class="sd sdC" cx="831" cy="15" r="12.5" data-t="第 25 則|單一媒體" /><text class="sdt sdtC" x="831" y="19.6" text-anchor="middle" >25</text></svg><ul class="lg srck"><li><i class="kA"></i>官方原文 17 則</li><li><i class="kC"></i>單一媒體 8 則</li></ul><p class="note srcn">圓點裡的數字就是註<span class="nb">腳編號。</span></p></div><div class="stats">
+<div class="stat"><b>39 分</b><span>11 月<wbr/>燈號<wbr/>總分，<wbr/>紅燈<wbr/>下限<wbr/>是 38 分</span></div>
+<div class="stat"><b>12 個月</b><span>這波<wbr/>紅燈<wbr/>連續的<wbr/>月數</span></div>
+<div class="stat"><b>6.51%</b><span>主計總處<wbr/>預測的 2027 年<wbr/>經濟<wbr/>成長率</span></div>
+</div><div class="fn full2"><ol>
+<li id="fn1"><span class="lv lvA">A</span>國發會，115 年 11 月份景氣概況新聞稿，2026-⁠12-⁠28，<a href="https://www.ndc.gov.tw/nc_332_40803">ndc.gov.tw，nc_332_40803</a>。分數、9 項燈號、領先與同時指標、展望、下次發布日期。</li>
+<li id="fn2"><span class="lv lvA">A</span>國發會，115 年 11 月份景氣概況新聞稿 PDF，2026-⁠12-⁠28，<a href="https://ws.ndc.gov.tw/Download.ashx?u=LzAwMS9hZG1pbmlzdHJhdG9yLzEwL3JlbGZpbGUvNjIxNy80MDgwMy8yNzJhZDVjMi1jOGYzLTQzZmYtYTFiZS1mZmFiYWY1NDEwNzgucGRm&amp;n=MTE15bm0MTHmnIjku73mma%2fmsKPmpoLms4HmlrDogZ7nqL8ucGRm&amp;icon=.pdf">ws.ndc.gov.tw，11 月新聞稿</a>。表 1 領先指標、表 2 同時指標的各月數字與構成項目。</li>
+<li id="fn3"><span class="lv lvA">A</span>國發會，115 年 11 月新聞稿附件數列，2026-⁠12-⁠28，<a href="https://ws.ndc.gov.tw/Download.ashx?u=LzAwMS9hZG1pbmlzdHJhdG9yLzEwL3JlbGZpbGUvNjIxNy80MDgwMy85NGU4Y2E4ZC1kMjM3LTQ5M2MtOTRjNS04YzNmNGQxZjRmMTAucGRm&amp;n=MTE1MTHmlrDogZ7nqL%2fpmYTku7bmlbjliJcucGRm&amp;icon=.pdf">ws.ndc.gov.tw，11 月附件數列</a>。逐月指數、燈號分數與燈號。</li>
+<li id="fn4"><span class="lv lvA">A</span>國發會，115 年 10 月份景氣概況新聞稿，2026-⁠11-⁠27，<a href="https://www.ndc.gov.tw/nc_332_40723">ndc.gov.tw，nc_332_40723</a>。當時公布的 10 月領先指標與構成項目方向。</li>
+<li id="fn5"><span class="lv lvA">A</span>國發會，115 年 10 月新聞稿附件數列，2026-⁠11-⁠27，<a href="https://ws.ndc.gov.tw/Download.ashx?u=LzAwMS9hZG1pbmlzdHJhdG9yLzEwL3JlbGZpbGUvNjIxNy80MDcyMy8wY2Y3M2Q5Yy0xNThkLTQyZGYtYTFlOC1lYzIxMzQ1ZDQ3YWYucGRm&amp;n=MTE1MTDmlrDogZ7nqL%2fpmYTku7bmlbjliJcucGRm&amp;icon=.pdf">ws.ndc.gov.tw，10 月附件數列</a>。修正前的逐月指數。</li>
+<li id="fn6"><span class="lv lvA">A</span>國發會，問答「景氣對策信號如何編製？」，<a href="https://www.ndc.gov.tw/nc_336_25586">ndc.gov.tw，nc_336_25586</a>。各燈得分、總分範圍、季節調整。</li>
+<li id="fn7"><span class="lv lvA">A</span>國發會，景氣對策信號簡介，<a href="https://www.ndc.gov.tw/nc_335_2236">ndc.gov.tw，nc_335_2236</a>。各燈號的意義。</li>
+<li id="fn8"><span class="lv lvA">A</span>國發會，景氣燈號編製方法及資料來源，<a href="https://ws.ndc.gov.tw/Download.ashx?u=LzAwMS9hZG1pbmlzdHJhdG9yLzEwL3JlbGZpbGUvNTYyNC8yMjM2LzMxNThmODY0LTE4YzYtNDAzNC04YTEzLWIwY2QxMDMwOTU2ZS5wZGY%3d&amp;n=5pmv5rCj54eI6Jmf57eo6KO95pa55rOV5Y%2bK6LOH5paZ5L6G5rqQLemZhOaqlC5wZGY%3d&amp;icon=.pdf">ws.ndc.gov.tw，編製方法</a>。制度修訂年份、各項資料來源。</li>
+<li id="fn9"><span class="lv lvA">A</span>國發會，問答「為何每月發布之景氣指標，均回溯修正歷史資料？」，2013-⁠09-⁠04，<a href="https://www.ndc.gov.tw/News_Content.aspx?n=CFE1B745364D2499&amp;sms=814775938D6333B4&amp;s=B15C89960B8791CF">ndc.gov.tw，回溯修正問答</a>。</li>
+<li id="fn10"><span class="lv lvA">A</span>行政院主計總處，國民所得統計及國內經濟情勢展望，2026-⁠11-⁠27，<a href="https://ws.dgbas.gov.tw/001/Upload/463/relfile/10980/236908/news11511.pdf">ws.dgbas.gov.tw，news11511.pdf</a>。2026、2027 年預測與主要不確定因素。</li>
+<li id="fn11"><span class="lv lvA">A</span>中央銀行，115 年 11 月金融情況，2026-⁠12-⁠23，<a href="https://www.cbc.gov.tw/tw/cp-302-197408-29f19-1.html">cbc.gov.tw，11 月金融情況</a>。M1B 年增率（未經季節調整）、下次發布時間。</li>
+<li id="fn12"><span class="lv lvA">A</span>財政部，115 年 11 月海關進出口貿易初步統計，2026-⁠12-⁠09，<a href="https://service.mof.gov.tw/public/Data/statistic/trade/news/11511/11511_%E4%B8%AD%E6%96%87%E6%96%B0%E8%81%9E%E7%A8%BF(%E4%B8%8A%E7%B6%B2).pdf">service.mof.gov.tw，11 月進出口統計</a>。出口年增率、下次發布日期。</li>
+<li id="fn13"><span class="lv lvA">A</span>美國政府出版局，S.6088（Export Controls Modernization Act of 2026）法案狀態，<a href="https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s6088.xml">govinfo.gov，BILLSTATUS-⁠119s6088</a>。2026-⁠12-⁠21 送交總統。</li>
+<li id="fn14"><span class="lv lvA">A</span>美國聯準會，會議行事曆，<a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm">federalreserve.gov，fomccalendars</a>。2027 年第一次會議日期。</li>
+<li id="fn15"><span class="lv lvC">C</span>中央社，「景氣燈號連12紅創紀錄　國發會估明年成長溫和穩健」，2026-⁠12-⁠28，<a href="https://www.cna.com.tw/news/afe/202612280232.aspx">cna.com.tw，202612280232</a>。陳美菊記者會談話的轉述。</li>
+<li id="fn16"><span class="lv lvC">C</span>自由財經，「景氣燈號連12紅 國發會看好明年出口雙位數成長」，2026-⁠12-⁠28，<a href="https://ec.ltn.com.tw/article/breakingnews/5686242">ec.ltn.com.tw，5686242</a>。和註 15 是同一場記者會。</li>
+<li id="fn17"><span class="lv lvC">C</span>鉅亨網，「〈景氣燈號〉連12紅！11⁠月景氣守住39分 國發會示警2027⁠年3大變數不容忽視」，2026-⁠12-⁠28，<a href="https://news.cnyes.com/news/id/6706591">news.cnyes.com，6706591</a>。</li>
+<li id="fn18"><span class="lv lvC">C</span>工商時報，「國發會11⁠月景氣燈號連12⁠月亮紅 創歷史最長紀錄」，2026-⁠12-⁠28，<a href="https://www.ctee.com.tw/news/20261228701532-430104">ctee.com.tw，20261228701532</a>。</li>
+<li id="fn19"><span class="lv lvC">C</span>中央社，「11⁠月景氣燈號連12紅　持續刷新史上最長紅燈紀錄」，2026-⁠12-⁠28，<a href="https://www.cna.com.tw/news/afe/202612280167.aspx">cna.com.tw，202612280167</a>。</li>
+<li id="fn20"><span class="lv lvC">C</span>經濟日報網站（聯合報記者），「連12紅 國發會發布11⁠月景氣燈號續亮紅燈」，2026-⁠12-⁠28，<a href="https://money.udn.com/money/story/10869/9966606">money.udn.com，9966606</a>。同時指標累計升幅、引用主計總處出口預測。</li>
+<li id="fn21"><span class="lv lvC">C</span>CNBC，川普不簽署晶片出口管制法案、讓它自動生效的報導，2026-⁠12-⁠27，<a href="https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html">cnbc.com，trump-chip-export-control-bill</a>。</li>
+<li id="fn22"><span class="lv lvA">A</span>行政院經貿談判辦公室，美國 301 調查案（製造業產能過剩），2026-⁠11-⁠25，<a href="https://www.ey.gov.tw/otn/89892B5C9BD388FD/7042d7fb-79d8-4085-9808-7c7a2fc18765">ey.gov.tw，美國 301 調查案</a>。擬課稅率、排除品項、意見截止日與公聽會日期。</li>
+<li id="fn23"><span class="lv lvA">A</span>財政部，「AI紅利全民共享」普發現金新聞稿，2026-⁠12-⁠23，<a href="https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=6064a7b95432499a8fb315d761036e33">mof.gov.tw，普發現金新聞稿</a>。立法院同意先動支、登記與入帳的初步規劃。</li>
+<li id="fn24"><span class="lv lvA">A</span>美國政府出版局，S.6088 國會通過版全文，<a href="https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/xml/BILLS-119s6088enr.xml">govinfo.gov，BILLS-⁠119s6088enr</a>。各項配套規則的期限。</li>
+<li id="fn25"><span class="lv lvC">C</span>經濟日報網站（中央社），「經部：今年全年外銷訂單有望首破1.2⁠兆美元　年增逾6成」，2026-⁠12-⁠22，<a href="https://money.udn.com/money/story/10869/9956087">money.udn.com，9956087</a>。轉述經濟部公布的 11 月外銷訂單與說明。</li>
+</ol></div><p class="foot">資料截至 2026-⁠12-⁠29 02:41（台灣時間）。這頁是資訊整理，不是投<span class="nb">資建議。</span></p></div></section>
+<div id="tip" role="status"></div>
+<script>(function(){
+  var tip=document.getElementById('tip');
+  function show(parts,x,y,cls){
+    tip.className=cls||'';tip.textContent='';
+    parts.forEach(function(p,i){var e=document.createElement(i?'span':'b');e.textContent=p;e.style.display='block';tip.appendChild(e);});
+    tip.classList.add('on');
+    var w=tip.offsetWidth,h=tip.offsetHeight,X=x+16,Y=y+18;
+    if(X+w>innerWidth-10)X=Math.max(10,x-w-14);
+    if(Y+h>innerHeight-10)Y=y-h-14;
+    tip.style.left=X+'px';tip.style.top=Y+'px';
+  }
+  function hide(){tip.classList.remove('on');}
+  function look(ev){
+    var t=ev.target.closest&&ev.target.closest('[data-t]');
+    if(t){show(t.getAttribute('data-t').split('|'),ev.clientX,ev.clientY);return;}
+    var a=ev.target.closest&&ev.target.closest('sup a');
+    if(a){var li=document.querySelector(a.getAttribute('href'));
+      if(li){show(['來源 '+a.textContent,li.textContent.replace(/\s+/g,' ').trim().replace(/^(A|B|C|單方)/,'').slice(0,150)],ev.clientX,ev.clientY,'src');return;}}
+    hide();
+  }
+  document.addEventListener('pointermove',look,{passive:true});
+  document.addEventListener('pointerdown',look,{passive:true});   /* 手機：點一下也能看 */
+  document.addEventListener('pointerleave',hide);
+  addEventListener('scroll',hide,{passive:true});
+  var cur=document.querySelector('.site nav a[aria-current]'),nv=document.querySelector('.site nav');
+  if(cur&&nv&&nv.scrollWidth>nv.clientWidth)nv.scrollLeft=cur.offsetLeft-nv.offsetLeft-nv.clientWidth+cur.offsetWidth+20;
+  if(nv){var sc=function(){nv.classList.toggle('sc',nv.scrollLeft>4);};nv.addEventListener('scroll',sc,{passive:true});sc();}
+  var links=[].slice.call(document.querySelectorAll('.toc a'));
+  if(links.length&&'IntersectionObserver' in window){
+    var seen={};
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){seen[e.target.id]=e.isIntersecting;});
+      var cur=null;links.forEach(function(l){var id=l.getAttribute('href').slice(1);if(seen[id]&&!cur)cur=l;});
+      if(cur)links.forEach(function(l){l.classList.toggle('on',l===cur);});
+    },{rootMargin:'-18% 0px -70% 0px'});
+    links.forEach(function(l){var s=document.querySelector(l.getAttribute('href'));if(s)io.observe(s);});
+  }
+})();
+</script>
+</body>
+</html>
