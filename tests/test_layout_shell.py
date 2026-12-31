@@ -31,6 +31,13 @@ class LayoutShellTests(unittest.TestCase):
                 for ref in re.findall(r'(?:src|href)="(assets/[^"?]+)', html):
                     self.assertTrue((ROOT / ref).is_file(), ref)
 
+    def test_shell_pages_link_to_the_simplified_site(self) -> None:
+        for page in ("index.html", "category.html"):
+            with self.subTest(page=page):
+                html = (ROOT / page).read_text(encoding="utf-8")
+                self.assertEqual(1, html.count('<a class="lang" href="https://charles16888-cn.pages.dev/"'))
+        self.assertIn("lg.href += 'category.html' + location.search", self.js)
+
     def test_home_does_not_read_stale_market_summary(self) -> None:
         self.assertNotIn("market_summary", self.js)
 
