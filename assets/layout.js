@@ -174,6 +174,9 @@
     document.addEventListener('pointerleave', hide);
     addEventListener('scroll', hide, { passive: true });
 
+    // 繁簡切換：分類頁連到另一站的同一個分類
+    var lg = document.querySelector('.site .lang');
+    if (lg && PAGE === 'category') lg.href += 'category.html' + location.search;
     var nv = document.querySelector('.site nav'), cur = nv && nv.querySelector('a[aria-current]');
     if (nv) {
       if (cur && nv.scrollWidth > nv.clientWidth) nv.scrollLeft = cur.offsetLeft - nv.offsetLeft - nv.clientWidth + cur.offsetWidth + 20;
