@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>2027 每週前200報酬分布 v2（還原除權息/增資/減資）</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root {
+  --bg:#F4F6F9; --surface:#fff; --ink:#1F2937; --muted:#6B7280;
+  --primary:#1E3A5F; --up:#C62828; --up-bg:#FFEBEE; --down:#2E7D32; --down-bg:#E8F5E9;
+  --border:#E5E7EB; --shadow:0 8px 24px rgba(30,58,95,.06); --accent:#5C6BC0;
+}
+* { box-sizing:border-box; }
+body { margin:0; font-family:"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif;
+  background:var(--bg); color:var(--ink); line-height:1.6; font-size:14px; }
+.wrap { max-width:1180px; margin:0 auto; padding:24px 18px 56px; }
+h1 { font-size:24px; color:var(--primary); margin:0 0 8px; }
+h2 { font-size:16px; color:var(--primary); margin:0 0 10px; }
+.muted { color:var(--muted); font-size:12.5px; }
+.badge { display:inline-block; background:#E8EEF5; color:var(--primary);
+  padding:3px 10px; border-radius:999px; font-size:12px; font-weight:600; margin-bottom:10px; margin-right:6px; }
+.badge.v2 { background:#EDE7F6; color:#4527A0; }
+.hero { background:var(--surface); border-radius:16px; padding:20px 22px; box-shadow:var(--shadow);
+  border-left:4px solid var(--primary); margin-bottom:16px; }
+.controls { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:12px; }
+select, button { font:inherit; padding:8px 12px; border-radius:10px; border:1px solid var(--border); background:#fff; }
+button { cursor:pointer; background:var(--primary); color:#fff; border:none; }
+button.secondary { background:#fff; color:var(--primary); border:1px solid var(--primary); }
+.legend { display:flex; flex-wrap:wrap; gap:10px; margin-top:8px; }
+.legend span { padding:2px 8px; border-radius:999px; font-size:12px; font-weight:600; }
+.up-pill { background:var(--up-bg); color:var(--up); }
+.down-pill { background:var(--down-bg); color:var(--down); }
+.adj-pill { background:#EDE7F6; color:#4527A0; }
+.grid { display:grid; grid-template-columns:1fr; gap:14px; }
+@media(min-width:960px) { .grid { grid-template-columns:1.4fr 1fr; } }
+.card { background:var(--surface); border-radius:14px; padding:16px; box-shadow:var(--shadow); }
+.chart-wrap { position:relative; height:320px; }
+.chart-wrap.sm { height:280px; }
+.stats { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 12px; }
+.stats span { background:var(--bg); border-radius:999px; padding:4px 10px; font-size:12px; }
+.kpi-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+@media(min-width:700px) { .kpi-row { grid-template-columns:repeat(4,1fr); } }
+.kpi { background:var(--bg); border-radius:12px; padding:12px 14px; }
+.kpi .lab { font-size:12px; color:var(--muted); }
+.kpi .val { font-size:22px; font-weight:700; font-variant-numeric:tabular-nums; }
+.kpi .val.up { color:var(--up); }
+.kpi .val.down { color:var(--down); }
+.up { color:var(--up); } .down { color:var(--down); }
+table { width:100%; border-collapse:collapse; font-size:12.5px; }
+th,td { border-bottom:1px solid var(--border); padding:6px 4px; text-align:left; font-variant-numeric:tabular-nums; }
+th { color:var(--muted); font-weight:600; }
+.two-col { display:grid; grid-template-columns:1fr; gap:12px; }
+@media(min-width:800px) { .two-col { grid-template-columns:1fr 1fr; } }
+.tag { display:inline-block; font-size:10px; padding:1px 6px; border-radius:999px; background:#EDE7F6; color:#4527A0; margin-left:4px; }
+.footer { margin-top:28px; text-align:center; color:var(--muted); font-size:12px; }
+.method { font-size:12.5px; color:var(--muted); }
+.method code { background:#EEF2F7; padding:1px 5px; border-radius:4px; font-size:11.5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div>
+    <span class="badge">台股習慣：紅漲／綠跌 · 研究統計 · 非投資建議</span>
+    <span class="badge v2">v2 還原：除權息 · 增資 · 減資</span>
+  </div>
+  <div class="hero">
+    <h1>2027 每週極端漲跌前 100 + 前 200 報酬分布（v2 還原版）</h1>
+    <p class="muted" style="margin:0">
+      範圍：None → None（共 0 個有交易週）
+      · 產出 2027-01-01T20:10:18
+    </p>
+    <p class="method" style="margin:8px 0 0">
+      週報酬還原：<code>r = (P<sub>end</sub>/P<sub>pre</sub>) × Π(前收/參考價) − 1</code>，
+      事件落在 <code>pre &lt; 除權息或減資日 ≤ end</code> 才調整。
+      資料源：TWSE TWT49U／TWTAUU、TPEx 除權息計算結果表。
+    </p>
+    <div class="legend">
+      <span class="up-pill">紅 = 上漲區間／漲幅榜</span>
+      <span class="down-pill">綠 = 下跌區間／跌幅榜</span>
+      <span class="adj-pill">紫 = 本週有還原事件</span>
+    </div>
+    <div class="controls">
+      <label>選擇週次
+        <select id="weekSel"></select>
+      </label>
+      <button type="button" id="btnPrev" class="secondary">上一週</button>
+      <button type="button" id="btnNext" class="secondary">下一週</button>
+      <button type="button" id="btnLatest">跳到最近一週</button>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:14px">
+    <h2>全市場 ±20% 週累積家數（還原後）</h2>
+    <p class="muted">統計對象：當週可算報酬的全部普通股（非僅前 100）。門檻：週報酬 ≥ +20% 或 ≤ −20%。</p>
+    <div class="kpi-row" id="kpiRow"></div>
+    <div class="chart-wrap sm" style="margin-top:12px"><canvas id="thrChart"></canvas></div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2 id="chartTitle">前 200 報酬分布（還原後）</h2>
+      <p class="muted" id="chartCap">看本週極端 200 家的還原週報酬落在哪些區間。右尾長＝暴漲多；左尾長＝暴跌多。</p>
+      <div class="stats" id="statPills"></div>
+      <div class="chart-wrap"><canvas id="distChart"></canvas></div>
+    </div>
+    <div class="card">
+      <h2>本週摘要</h2>
+      <div id="weekMeta" class="muted"></div>
+      <div class="two-col" style="margin-top:12px">
+        <div>
+          <h2 class="up">漲幅 Top 10（還原）</h2>
+          <table><thead><tr><th>#</th><th>代碼</th><th>名稱</th><th>週報酬</th></tr></thead>
+          <tbody id="gainerBody"></tbody></table>
+        </div>
+        <div>
+          <h2 class="down">跌幅 Top 10（還原）</h2>
+          <table><thead><tr><th>#</th><th>代碼</th><th>名稱</th><th>週報酬</th></tr></thead>
+          <tbody id="loserBody"></tbody></table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h2>完整前 100 漲／跌（還原後）</h2>
+    <p class="muted">完整保留前 100 名，未做流動性刪除。標「還原」表示該週期間發生除權息／增資／減資並已調整。</p>
+    <div class="two-col">
+      <div style="overflow:auto; max-height:420px">
+        <table><thead><tr><th>#</th><th>代碼</th><th>名稱</th><th>還原報酬</th><th>原始</th></tr></thead>
+        <tbody id="gainerAll"></tbody></table>
+      </div>
+      <div style="overflow:auto; max-height:420px">
+        <table><thead><tr><th>#</th><th>代碼</th><th>名稱</th><th>還原報酬</th><th>原始</th></tr></thead>
+        <tbody id="loserAll"></tbody></table>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h2>本週套用還原的標的（最多列 50）</h2>
+    <p class="muted">來自官方除權息／減資表；factor = 除權息前收盤 ÷ 參考價（減資則為停止買賣前收盤 ÷ 恢復買賣參考價）。</p>
+    <div style="overflow:auto; max-height:320px">
+      <table>
+        <thead><tr><th>代碼</th><th>名稱</th><th>原始%</th><th>還原%</th><th>事件</th></tr></thead>
+        <tbody id="adjBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="footer">
+    v2 還原版 · 非投資建議 · 紅漲綠跌 · daily_price + TWSE/TPEx 除權息減資表
+  </div>
+</div>
+<script>
+const DATA = {"year": 2027, "version": "v2_restored", "from_week": null, "to_week": null, "n_weeks": 0, "generated_at": "2027-01-01T20:10:18", "methodology": {"return_formula_raw": "P_end / P_pre - 1", "return_formula_adj": " (P_end / P_pre) * Π(pre_close/ref_price) - 1 ", "corporate_actions": ["除權息（TWSE TWT49U / TPEx exDailyQ）", "現金增資配股（含於除權參考價；TPEx 另標 has_cash_increase）", "減資恢復買賣（TWSE TWTAUU）"], "event_window": "pre_date < event_date <= end_date", "threshold_stats": "全市場普通股還原後週報酬 ≥+20% / ≤-20% 家數", "ca_cache": "corporate_actions_cache_2027_2027.json", "ca_summary": {"n_events": 30, "n_ex_div": 18, "n_ex_right": 10, "n_ex_right_div": 0, "n_cash_increase": 4, "n_capital_reduction": 2, "date_min": "2026-12-15", "date_max": "2027-01-04"}}, "threshold_series": [], "color_convention": {"up": "#C62828", "down": "#2E7D32"}, "weeks": []};
+const UP = '#C62828', DOWN = '#2E7D32', ACCENT = '#5C6BC0';
+const weeks = DATA.weeks;
+const series = DATA.threshold_series || [];
+const sel = document.getElementById('weekSel');
+weeks.forEach((w, i) => {
+  const opt = document.createElement('option');
+  opt.value = i;
+  opt.textContent = w.week_id + '  (' + w.session_dates[0] + ' ~ ' + w.session_dates[w.session_dates.length-1] + ')';
+  sel.appendChild(opt);
+});
+sel.value = String(weeks.length - 1);
+
+let distChart, thrChart;
+
+function buildThrChart(activeIdx) {
+  const labels = series.map(s => s.week_id.replace(String(DATA.year) + '-', ''));
+  const up = series.map(s => s.n_up_ge_20);
+  const dn = series.map(s => s.n_down_le_20);
+  const pointR = series.map((_, i) => i === activeIdx ? 5 : 2);
+  if (thrChart) thrChart.destroy();
+  thrChart = new Chart(document.getElementById('thrChart'), {
+    type: 'line',
+    data: {
+      labels,
+      datasets: [
+        {
+          label: '上漲 ≥20% 家數',
+          data: up,
+          borderColor: UP,
+          backgroundColor: 'rgba(198,40,40,.12)',
+          tension: 0.2,
+          pointRadius: pointR,
+          fill: false
+        },
+        {
+          label: '下跌 ≤-20% 家數',
+          data: dn,
+          borderColor: DOWN,
+          backgroundColor: 'rgba(46,125,50,.12)',
+          tension: 0.2,
+          pointRadius: pointR,
+          fill: false
+        }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } }
+      },
+      scales: {
+        x: { ticks: { maxRotation: 45, font: { size: 9 }, autoSkip: true, maxTicksLimit: 20 } },
+        y: { beginAtZero: true, ticks: { font: { size: 10 }, precision: 0 } }
+      }
+    }
+  });
+}
+
+function fmtPct(v) {
+  if (v == null || isNaN(v)) return '—';
+  return (v >= 0 ? '+' : '') + Number(v).toFixed(2) + '%';
+}
+
+function render(idx) {
+  const w = weeks[idx];
+  const st = w.distribution.stats;
+  const th = w.threshold_stats;
+  document.getElementById('chartTitle').textContent = w.week_id + ' 前 200 報酬分布（還原後 %）';
+  document.getElementById('weekMeta').innerHTML =
+    '交易日：' + w.session_dates.join('、') + '<br>基準價日 ' + w.pre_date + ' → 週末 ' + w.end_date +
+    '<br>可算報酬普通股約 ' + w.universe_size + ' 檔 · 分布樣本 n=' + st.n +
+    '<br>本週發生還原事件：' + (w.n_adjusted_in_universe || 0) + ' 檔';
+
+  document.getElementById('kpiRow').innerHTML = [
+    { lab: '上漲 ≥+20% 家數', val: th.n_up_ge_20, cls: 'up' },
+    { lab: '下跌 ≤−20% 家數', val: th.n_down_le_20, cls: 'down' },
+    { lab: '（未還原）漲≥20%', val: th.n_up_ge_20_raw, cls: '' },
+    { lab: '（未還原）跌≤-20%', val: th.n_down_le_20_raw, cls: '' }
+  ].map(k =>
+    '<div class="kpi"><div class="lab">' + k.lab + '</div><div class="val ' + k.cls + '">' + k.val + '</div></div>'
+  ).join('');
+
+  document.getElementById('statPills').innerHTML = [
+    '中位 ' + st.median_pct + '%',
+    'P10 ' + st.p10_pct + '%',
+    'P90 ' + st.p90_pct + '%',
+    '<span class="up">最大漲 ' + st.max_pct + '%</span>',
+    '<span class="down">最大跌 ' + st.min_pct + '%</span>'
+  ].map(x => '<span>' + x + '</span>').join('');
+
+  const labels = w.distribution.bins.map(b => b.from_pct + '~' + b.to_pct);
+  const counts = w.distribution.bins.map(b => b.count);
+  const colors = w.distribution.bins.map(b => b.from_pct >= 0 ? UP : DOWN);
+  if (distChart) distChart.destroy();
+  distChart = new Chart(document.getElementById('distChart'), {
+    type: 'bar',
+    data: { labels, datasets: [{ label: '家數', data: counts, backgroundColor: colors }] },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { ticks: { maxRotation: 45, font: { size: 10 } } },
+        y: { beginAtZero: true, ticks: { font: { size: 10 } } }
+      }
+    }
+  });
+
+  function fillTop(id, rows, cls) {
+    document.getElementById(id).innerHTML = rows.map(r =>
+      '<tr><td>' + r.rank + '</td><td>' + r.code + '</td><td>' + r.name +
+      (r.adjusted ? '<span class="tag">還原</span>' : '') +
+      '</td><td class="' + cls + '">' + fmtPct(r.ret_pct) + '</td></tr>'
+    ).join('');
+  }
+  function fillAll(id, rows, cls) {
+    document.getElementById(id).innerHTML = rows.map(r =>
+      '<tr><td>' + r.rank + '</td><td>' + r.code + '</td><td>' + r.name +
+      (r.adjusted ? '<span class="tag">還原</span>' : '') +
+      '</td><td class="' + cls + '">' + fmtPct(r.ret_pct) +
+      '</td><td class="muted">' + fmtPct(r.ret_raw_pct) + '</td></tr>'
+    ).join('');
+  }
+  fillTop('gainerBody', w.gainers_top10, 'up');
+  fillTop('loserBody', w.losers_top10, 'down');
+  fillAll('gainerAll', w.gainers, 'up');
+  fillAll('loserAll', w.losers, 'down');
+
+  const adj = w.adjusted_this_week || [];
+  document.getElementById('adjBody').innerHTML = adj.length ? adj.map(r => {
+    const ev = (r.ca_events || []).map(e =>
+      e.date + ' ' + (e.ca_type || '') + ' f=' + Number(e.factor).toFixed(4)
+    ).join('；');
+    return '<tr><td>' + r.code + '</td><td>' + r.name +
+      '</td><td>' + fmtPct(r.ret_raw_pct) +
+      '</td><td>' + fmtPct(r.ret_pct) +
+      '</td><td class="muted">' + ev + '</td></tr>';
+  }).join('') : '<tr><td colspan="5" class="muted">本週無除權息／增資／減資還原事件</td></tr>';
+
+  buildThrChart(idx);
+}
+
+function cur() { return parseInt(sel.value, 10); }
+sel.addEventListener('change', () => render(cur()));
+document.getElementById('btnPrev').onclick = () => {
+  const i = Math.max(0, cur() - 1); sel.value = String(i); render(i);
+};
+document.getElementById('btnNext').onclick = () => {
+  const i = Math.min(weeks.length - 1, cur() + 1); sel.value = String(i); render(i);
+};
+document.getElementById('btnLatest').onclick = () => {
+  sel.value = String(weeks.length - 1); render(weeks.length - 1);
+};
+render(weeks.length - 1);
+</script>
+</body>
+</html>
